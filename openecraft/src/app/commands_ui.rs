@@ -237,16 +237,12 @@ impl App {
             // ------------------------------------------------------------ file
             Cmd::Backstage => self.backstage = if self.backstage.is_some() { None } else { Some(crate::ribbon::Page::Home) },
             Cmd::StartPage => {}
-            Cmd::NewProject => {
-                let mut prj = Project::new_default();
-                prj.xref.page = self.shell.xref_page;
-                self.replace_project(prj, None);
-            }
+            Cmd::NewProject => self.replace_project(self.new_project(), None),
             Cmd::CloseProject => {
                 // No project stays open: the start page takes the place of the pages, the
                 // layout and the tools of the project (an empty project, saved nowhere,
                 // stays behind it until a project is opened).
-                self.replace_project(Project::new_default(), None);
+                self.replace_project(self.new_project(), None);
                 self.closed = true;
                 self.floating.retain(|p| !commands::pane_needs_project(*p));
                 self.remote.list();

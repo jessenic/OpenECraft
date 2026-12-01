@@ -108,8 +108,10 @@ jump labels), what interruption points refer to (all other points, star from the
 point, pairs in schematic order, or a chain from page to page; the check reports a point
 without partner) and whether coils draw a contact image. Command:
 `set_cross_references`. Lists of locations (reports, the PLC overview, terminal strips)
-always name the full page. *New projects* beside the page setting is a user setting:
-the page naming of projects created with *New project*.
+always name the full page, and so does a reference whose short name is also the full
+name of another page (a top-level page `19` beside `1.4.19`). *Default for new
+projects* below the page setting is a user setting: the page naming of the projects
+created with *New project* (a project template carries its own).
 
 In a chain an outgoing interruption point (its arrow points right or down) refers only
 to the incoming points of the next page with the same name, an incoming point (arrow

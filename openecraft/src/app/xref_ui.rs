@@ -56,16 +56,14 @@ impl App {
             for p in [XrefPage::Full, XrefPage::LocalInSection] {
                 ui.radio_value(&mut x.page, p, page_title(p));
             }
-            ui.horizontal(|ui| {
-                ui.label(tr("New projects:"));
-                egui::ComboBox::from_id_salt("xref_page_default").selected_text(page_title(self.shell.xref_page)).show_ui(ui, |ui| {
-                    for p in [XrefPage::Full, XrefPage::LocalInSection] {
-                        ui.selectable_value(&mut self.shell.xref_page, p, page_title(p));
-                    }
-                });
-            })
-            .response
-            .on_hover_text(tr("User setting: the page of the target in projects created with New project"));
+            ui.separator();
+            ui.label(RichText::new(tr("Default for new projects")).strong())
+                .on_hover_text(tr("User setting: the page of the target in projects created with New project"));
+            egui::ComboBox::from_id_salt("xref_page_default").selected_text(page_title(self.shell.xref_page)).show_ui(ui, |ui| {
+                for p in [XrefPage::Full, XrefPage::LocalInSection] {
+                    ui.selectable_value(&mut self.shell.xref_page, p, page_title(p));
+                }
+            });
             ui.separator();
             ui.label(RichText::new(tr("Interruption points refer to")).strong());
             for m in [InterruptionMode::All, InterruptionMode::Star, InterruptionMode::Pairs, InterruptionMode::Chain] {

@@ -134,6 +134,10 @@ fn references_within_a_section_name_the_page_by_its_number_in_the_section() {
     assert_eq!(same.reference_from(&prj, 1), format!("/19.{}", column(2)), "same section");
     assert_eq!(other.reference_from(&prj, 1), format!("/2.2.{}", column(3)), "another section");
     assert_eq!(same.reference(&prj), format!("/1.19.{}", column(2)), "absolute locations keep the full name");
+    // A top-level page of that number: the short name would mean it, so the full one stays.
+    let id = prj.new_id();
+    prj.pages.push(Page::new(id, "19", "", PageKind::Schematic));
+    assert_eq!(same.reference_from(&prj, 1), format!("/1.19.{}", column(2)), "ambiguous");
     let json = serde_json::to_string(&prj.xref).unwrap();
     assert!(json.contains("LocalInSection"), "{json}");
     assert!(!serde_json::to_string(&crate::model::CrossRefs::default()).unwrap().contains("page"));
@@ -170,4 +174,23 @@ fn chained_interruption_points_refer_to_the_next_and_previous_page() {
     assert_eq!(ids(out3), [in4]);
     assert_eq!(ids(in4), [out3]);
     assert!(crate::analysis::Analysis::checked(&prj).issues.iter().all(|i| !i.message().contains("no counterpart")));
+}
+
+#[test]
+fn a_chain_runs_on_from_the_first_page_and_back_from_the_last_whatever_the_arrows() {
+    let mut prj = Project::default();
+    let id = prj.new_id();
+    prj.pages.push(Page::new(id, "2", "", PageKind::Schematic));
+    let mut put = |page: usize, rot: u8| {
+        let id = prj.new_id();
+        prj.pages[page].symbols.push(SymbolInst { id, sym: "intr".into(), pos: p(200.0, 100.0), rot, label: "L+".into(), ..Default::default() });
+        id
+    };
+    // The first page's point comes in, the last page's goes out: drawn the wrong way.
+    let (first, last) = (put(0, 1), put(1, 3));
+    prj.xref.interruptions = InterruptionMode::Chain;
+    let idx = Index::build(&prj);
+    let ids = |me: u64| idx.interruption_targets(&prj, "L+", me).iter().map(|l| l.sym_id).collect::<Vec<_>>();
+    assert_eq!(ids(first), [last]);
+    assert_eq!(ids(last), [first]);
 }

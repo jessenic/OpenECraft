@@ -124,9 +124,11 @@ druckt), worauf Unterbrechungspunkte verweisen (alle anderen Punkte, Stern vom e
 Punkt aus, Paare in Schaltplanreihenfolge oder eine Kette von Seite zu Seite; die Prüfung
 meldet einen Punkt ohne Partner) und ob Spulen einen Kontaktspiegel zeichnen. Befehl:
 `set_cross_references`. Ortslisten (Auswertungen, die SPS-Übersicht, Klemmenleisten)
-nennen immer die volle Seite. *Neue Projekte* neben der Seiteneinstellung ist eine
-Benutzereinstellung: die Seitennennung der Projekte, die mit *Neues Projekt* angelegt
-werden.
+nennen immer die volle Seite, ebenso ein Verweis, dessen kurzer Name auch der volle Name
+einer anderen Seite ist (eine Seite `19` ohne Abschnitt neben `1.4.19`). *Standard für
+neue Projekte* unter der Seiteneinstellung ist eine Benutzereinstellung: die
+Seitennennung der Projekte, die mit *Neues Projekt* angelegt werden (eine Projektvorlage
+bringt ihre eigene mit).
 
 In einer Kette verweist ein abgehender Unterbrechungspunkt (sein Pfeil zeigt nach rechts
 oder unten) nur auf die ankommenden Punkte der nächsten Seite mit demselben Namen, ein

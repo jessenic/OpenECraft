@@ -472,6 +472,16 @@ impl SymbolDef {
             })
     }
 
+    /// The connection point of an arrow symbol (interruption point) and the direction of
+    /// its arrow from it, towards the centre of the bounds; without a pin the arrow
+    /// starts at the middle of the top edge.
+    pub fn arrow(&self, pos: P, rot: u8, mirror: bool) -> (P, P) {
+        let b = self.world_bounds(pos, rot, mirror);
+        let c = b.center();
+        let pin = self.pins.first().map(|pin| pos + pin.pos.transform(rot, mirror)).unwrap_or(p(c.x, b.min.y));
+        (pin, c - pin)
+    }
+
     pub fn world_bounds(&self, pos: P, rot: u8, mirror: bool) -> R {
         let corners = [
             self.bounds.min,

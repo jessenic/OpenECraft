@@ -8,9 +8,10 @@ its GitHub release ([docs/releasing.md](docs/releasing.md)).
 - **Cross references name the page within its section:** *Cross references › Page of
   the target* can name a target page in the section of the page the reference is on by
   its number within the section (`/19.4` instead of `/1.4.19.4` on page `1.4.14`), as
-  WSCAD prints its jump labels; targets in other sections keep the full name, and lists
-  of locations (reports, PLC overview, terminal strips) always do. *New projects* sets
-  it for projects created with *New project* (user setting). Command:
+  WSCAD prints its jump labels; targets in other sections keep the full name, as do
+  short names that are also the full name of another page and lists of locations
+  (reports, PLC overview, terminal strips, position properties). *Default for new
+  projects* sets it for projects created with *New project* (user setting). Command:
   `set_cross_references --page local`
   ([schematic](docs/features/schematic.md#live-cross-references)).
 - **Interruption points in a chain:** the new mode *Chain* of *Interruption points

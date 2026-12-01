@@ -125,9 +125,11 @@ puntos de interrupción (todos los demás puntos, estrella desde el primer punto
 el orden del esquema o una cadena de página en página; la comprobación notifica un punto
 sin pareja) y si las bobinas dibujan una imagen de contactos. Comando:
 `set_cross_references`. Las listas de posiciones (informes, la vista general del PLC,
-regletas de bornes) nombran siempre la página completa. *Proyectos nuevos* junto al
-ajuste de la página es un ajuste de usuario: el nombre de página de los proyectos
-creados con *Nuevo proyecto*.
+regletas de bornes) nombran siempre la página completa, igual que una referencia cuyo
+nombre corto es también el nombre completo de otra página (una página `19` sin sección
+junto a `1.4.19`). *Predeterminado para proyectos nuevos* bajo el ajuste de la página es
+un ajuste de usuario: el nombre de página de los proyectos creados con *Nuevo proyecto*
+(una plantilla de proyecto trae el suyo).
 
 En una cadena, un punto de interrupción saliente (su flecha apunta a la derecha o hacia
 abajo) remite solo a los puntos entrantes de la página siguiente con el mismo nombre, y

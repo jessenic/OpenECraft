@@ -123,8 +123,10 @@ points, en étoile à partir du premier point, par paires dans l'ordre du schém
 chaîne de page en page ; la vérification signale un point sans partenaire) et si les
 bobines dessinent une image de contacts. Commande : `set_cross_references`. Les listes
 d'emplacements (rapports, vue d'ensemble API, borniers) nomment toujours la page complète.
-*Nouveaux projets* à côté du réglage de la page est un réglage utilisateur : le nom de
-page des projets créés avec *Nouveau projet*.
+Il en va de même d'un renvoi dont le nom court est aussi le nom complet d'une autre page
+(une page `19` hors section à côté de `1.4.19`). *Par défaut pour les nouveaux projets*
+sous le réglage de la page est un réglage utilisateur : le nom de page des projets créés
+avec *Nouveau projet* (un modèle de projet apporte le sien).
 
 En chaîne, un point d'interruption sortant (sa flèche pointe à droite ou vers le bas) ne
 renvoie qu'aux points entrants de la page suivante portant le même nom, un point entrant

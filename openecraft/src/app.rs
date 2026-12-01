@@ -851,7 +851,7 @@ impl App {
             Action::ShowServer => {
                 // Unsaved work of the last session stays; otherwise no project of it is open.
                 if !self.session.dirty() {
-                    self.replace_project(Project::new_default(), None);
+                    self.replace_project(self.new_project(), None);
                 }
                 self.show_pane(Pane::Tool(ToolPane::ProjectServer));
                 self.remote.list();
@@ -967,6 +967,13 @@ impl App {
                 }
             }
         }
+    }
+
+    /// An empty project with the user's defaults for new projects.
+    fn new_project(&self) -> Project {
+        let mut prj = Project::new_default();
+        prj.xref.page = self.shell.xref_page;
+        prj
     }
 
     fn replace_project(&mut self, prj: Project, file_name: Option<String>) {
