@@ -526,6 +526,7 @@ Decimals	Ondalık basamak
 Default	Varsayılan
 Default (part data or definition)	Varsayılan (parça verileri veya tanım)
 Default ({})	Varsayılan ({})
+Default for new projects	Yeni projeler için varsayılan
 Default label	Varsayılan yazı
 Default medium	Varsayılan ortam
 Default rules	Varsayılan kurallar
@@ -1328,7 +1329,6 @@ New project from template	Şablondan yeni proje
 New project from {}	{} şablonundan yeni proje
 New project scheme from the selected one	Seçili şemadan yeni proje şeması
 New project, not saved yet	Yeni proje, henüz kaydedilmedi
-Default for new projects	Yeni projeler için varsayılan
 New report page	Yeni rapor sayfası
 New request	Yeni talep
 New revision	Yeni revizyon

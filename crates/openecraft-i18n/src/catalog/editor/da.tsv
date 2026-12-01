@@ -526,6 +526,7 @@ Decimals	Decimaler
 Default	Standard
 Default (part data or definition)	Standard (artikeldata eller definition)
 Default ({})	Standard ({})
+Default for new projects	Standard for nye projekter
 Default label	Standardetiket
 Default medium	Standardmedie
 Default rules	Standardregler
@@ -1328,7 +1329,6 @@ New project from template	Nyt projekt fra skabelon
 New project from {}	Nyt projekt fra {}
 New project scheme from the selected one	Nyt projektskema ud fra det valgte
 New project, not saved yet	Nyt projekt, ikke gemt endnu
-Default for new projects	Standard for nye projekter
 New report page	Ny rapportside
 New request	Ny anmodning
 New revision	Ny revision

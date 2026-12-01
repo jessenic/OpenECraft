@@ -526,6 +526,7 @@ Decimals	Desimaalit
 Default	Oletus
 Default (part data or definition)	Oletus (osan tiedot tai määrittely)
 Default ({})	Oletus ({})
+Default for new projects	Oletus uusille projekteille
 Default label	Oletusnimitys
 Default medium	Oletusväliaine
 Default rules	Oletussäännöt
@@ -1328,7 +1329,6 @@ New project from template	Uusi projekti mallista
 New project from {}	Uusi projekti mallista {}
 New project scheme from the selected one	Uusi projektiskeema valitusta
 New project, not saved yet	Uusi projekti, ei vielä tallennettu
-Default for new projects	Oletus uusille projekteille
 New report page	Uusi raporttisivu
 New request	Uusi pyyntö
 New revision	Uusi revisio

@@ -526,6 +526,7 @@ Decimals	Decimaler
 Default	Standard
 Default (part data or definition)	Standard (artikeldata eller definition)
 Default ({})	Standard ({})
+Default for new projects	Standard för nya projekt
 Default label	Standardetikett
 Default medium	Standardmedium
 Default rules	Standardregler
@@ -1328,7 +1329,6 @@ New project from template	Nytt projekt från mall
 New project from {}	Nytt projekt från {}
 New project scheme from the selected one	Nytt projektschema från det markerade
 New project, not saved yet	Nytt projekt, inte sparat än
-Default for new projects	Standard för nya projekt
 New report page	Ny rapportsida
 New request	Ny begäran
 New revision	Ny revision

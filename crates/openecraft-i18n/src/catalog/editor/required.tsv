@@ -652,6 +652,7 @@ Decimals	Nachkommastellen	Décimales	Decimales
 Default	Vorgabe	Par défaut	Predeterminado
 Default (part data or definition)	Vorgabe (Artikeldaten oder Definition)	Par défaut (données d'article ou définition)	Predeterminado (datos del artículo o definición)
 Default ({})	Standard ({})	Par défaut ({})	Predeterminado ({})
+Default for new projects	Standard für neue Projekte	Par défaut pour les nouveaux projets	Predeterminado para proyectos nuevos
 Default function text	Standardfunktionstext	Texte de fonction par défaut	Texto de función predeterminado
 Default label	Standardbezeichnung	Désignation par défaut	Designación predeterminada
 Default medium	Standardmedium	Fluide par défaut	Medio predeterminado
@@ -1564,7 +1565,6 @@ New project from template	Neues Projekt aus Vorlage	Nouveau projet à partir d'u
 New project from {}	Neues Projekt aus {}	Nouveau projet à partir de {}	Proyecto nuevo a partir de {}
 New project scheme from the selected one	Neues Projektschema aus dem gewählten	Nouveau schéma de projet à partir du schéma choisi	Nuevo esquema de proyecto a partir del seleccionado
 New project, not saved yet	Neues Projekt, noch nicht gespeichert	Nouveau projet, pas encore enregistré	Proyecto nuevo, aún no guardado
-Default for new projects	Standard für neue Projekte	Par défaut pour les nouveaux projets	Predeterminado para proyectos nuevos
 New report page	Neue Berichtsseite	Nouvelle page de rapport	Nueva página de informe
 New request	Neuer Antrag	Nouvelle demande	Nueva solicitud
 New revision	Neue Revision	Nouvelle révision	Nueva revisión

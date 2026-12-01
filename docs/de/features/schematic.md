@@ -161,8 +161,7 @@ ihre Gegenstücke auf anderen Seiten. *Verbindungen › Querverweise…* legt da
 (Präfix, Trennzeichen, Zeile: `/3.4`, `3-4`, `/3.4.B`), wann die Struktur der Zielseite
 gezeigt wird (wenn sie abweicht, immer, nie), wie die Zielseite genannt wird (mit vollem
 Namen oder nur mit ihrer Nummer im Abschnitt, wenn sie im Abschnitt der Seite mit dem
-Verweis liegt: `/19.4` statt `/1.4.19.4` auf Seite `1.4.14`, wie WSCAD seine Sprungmarken
-druckt), worauf Unterbrechungspunkte verweisen (alle anderen Punkte, Stern vom ersten
+Verweis liegt: `/19.4` statt `/1.4.19.4` auf Seite `1.4.14`), worauf Unterbrechungspunkte verweisen (alle anderen Punkte, Stern vom ersten
 Punkt aus, Paare in Schaltplanreihenfolge oder eine Kette von Seite zu Seite; die Prüfung
 meldet einen Punkt ohne Partner) und ob Spulen einen Kontaktspiegel zeichnen. Befehl:
 `set_cross_references`. Ortslisten (Auswertungen, die SPS-Übersicht, Klemmenleisten)

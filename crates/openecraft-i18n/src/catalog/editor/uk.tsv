@@ -525,6 +525,7 @@ Decimals	Десяткові знаки
 Default	За замовчуванням
 Default (part data or definition)	За замовчуванням (дані виробу або визначення)
 Default ({})	За замовчуванням ({})
+Default for new projects	Типово для нових проєктів
 Default label	Стандартна мітка
 Default medium	Стандартне середовище
 Default rules	Стандартні правила
@@ -1327,7 +1328,6 @@ New project from template	Новий проєкт із шаблону
 New project from {}	Новий проєкт із {}
 New project scheme from the selected one	Нова схема проєкту на основі вибраної
 New project, not saved yet	Новий проєкт, ще не збережений
-Default for new projects	Типово для нових проєктів
 New report page	Нова сторінка звіту
 New request	Новий запит
 New revision	Нова ревізія

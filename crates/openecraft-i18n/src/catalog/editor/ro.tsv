@@ -526,6 +526,7 @@ Decimals	Zecimale
 Default	Implicit
 Default (part data or definition)	Implicit (date de articol sau definiție)
 Default ({})	Implicit ({})
+Default for new projects	Implicit pentru proiecte noi
 Default label	Etichetă implicită
 Default medium	Mediu implicit
 Default rules	Reguli implicite
@@ -1328,7 +1329,6 @@ New project from template	Proiect nou din șablon
 New project from {}	Proiect nou din {}
 New project scheme from the selected one	Schemă de proiect nouă din cea selectată
 New project, not saved yet	Proiect nou, încă nesalvat
-Default for new projects	Implicit pentru proiecte noi
 New report page	Pagină de raport nouă
 New request	Cerere nouă
 New revision	Revizie nouă

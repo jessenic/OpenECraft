@@ -525,6 +525,7 @@ Decimals	Знаков после запятой
 Default	По умолчанию
 Default (part data or definition)	По умолчанию (данные изделия или определение)
 Default ({})	По умолчанию ({})
+Default for new projects	По умолчанию для новых проектов
 Default label	Подпись по умолчанию
 Default medium	Среда по умолчанию
 Default rules	Правила по умолчанию
@@ -1327,7 +1328,6 @@ New project from template	Новый проект из шаблона
 New project from {}	Новый проект из {}
 New project scheme from the selected one	Новая схема проекта на основе выбранной
 New project, not saved yet	Новый проект, ещё не сохранён
-Default for new projects	По умолчанию для новых проектов
 New report page	Новый лист отчёта
 New request	Новый запрос
 New revision	Новая ревизия

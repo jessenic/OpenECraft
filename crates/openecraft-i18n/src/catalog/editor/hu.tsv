@@ -526,6 +526,7 @@ Decimals	Tizedesjegyek
 Default	Alapértelmezett
 Default (part data or definition)	Alapértelmezés (alkatrészadatok vagy definíció)
 Default ({})	Alapértelmezett ({})
+Default for new projects	Alapértelmezés új projektekhez
 Default label	Alapértelmezett felirat
 Default medium	Alapértelmezett közeg
 Default rules	Alapértelmezett szabályok
@@ -1328,7 +1329,6 @@ New project from template	Új projekt sablonból
 New project from {}	Új projekt ebből: {}
 New project scheme from the selected one	Új projektséma a kijelöltből
 New project, not saved yet	Új projekt, még nincs mentve
-Default for new projects	Alapértelmezés új projektekhez
 New report page	Új kimutatásoldal
 New request	Új kérelem
 New revision	Új revízió

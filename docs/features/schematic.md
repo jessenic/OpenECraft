@@ -140,8 +140,7 @@ counterparts on other pages. *Connections › Cross references…* sets the form
 separator, row: `/3.4`, `3-4`, `/3.4.B`), when the structure of the target page is
 shown (when it differs, always, never), how the target page is named (its full name,
 or only its number within the section when it is in the section of the page the
-reference is on: `/19.4` instead of `/1.4.19.4` on page `1.4.14`, as WSCAD prints its
-jump labels), what interruption points refer to (all other points, star from the first
+reference is on: `/19.4` instead of `/1.4.19.4` on page `1.4.14`), what interruption points refer to (all other points, star from the first
 point, pairs in schematic order, or a chain from page to page; the check reports a point
 without partner) and whether coils draw a contact image. Command:
 `set_cross_references`. Lists of locations (reports, the PLC overview, terminal strips)

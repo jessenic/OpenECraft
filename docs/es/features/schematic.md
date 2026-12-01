@@ -163,7 +163,7 @@ cruzadas…* fija el formato (prefijo, separador, fila: `/3.4`, `3-4`, `/3.4.B`)
 se muestra la estructura de la página de destino (cuando difiere, siempre, nunca), cómo
 se nombra la página de destino (su nombre completo, o solo su número dentro de la sección
 cuando está en la sección de la página de la referencia: `/19.4` en lugar de `/1.4.19.4`
-en la página `1.4.14`, como WSCAD imprime sus etiquetas de salto), a qué remiten los
+en la página `1.4.14`), a qué remiten los
 puntos de interrupción (todos los demás puntos, estrella desde el primer punto, pares en
 el orden del esquema o una cadena de página en página; la comprobación notifica un punto
 sin pareja) y si las bobinas dibujan una imagen de contactos. Comando:

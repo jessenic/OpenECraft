@@ -526,6 +526,7 @@ Decimals	Miejsca dziesiętne
 Default	Domyślne
 Default (part data or definition)	Domyślne (dane artykułu lub definicja)
 Default ({})	Domyślnie ({})
+Default for new projects	Domyślnie dla nowych projektów
 Default label	Domyślna etykieta
 Default medium	Medium domyślne
 Default rules	Reguły domyślne
@@ -1329,7 +1330,6 @@ New project from template	Nowy projekt z szablonu
 New project from {}	Nowy projekt z {}
 New project scheme from the selected one	Nowy schemat projektu z wybranego
 New project, not saved yet	Nowy projekt, jeszcze niezapisany
-Default for new projects	Domyślnie dla nowych projektów
 New report page	Nowa strona raportu
 New request	Nowy wniosek
 New revision	Nowa rewizja

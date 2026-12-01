@@ -161,8 +161,7 @@ renvoient à leurs homologues sur d'autres pages. *Liaisons › Renvois…* règ
 (préfixe, séparateur, ligne : `/3.4`, `3-4`, `/3.4.B`), quand la structure de la page
 cible est montrée (quand elle diffère, toujours, jamais), comment la page cible est nommée
 (son nom complet, ou seulement son numéro dans la section quand elle est dans la section
-de la page du renvoi : `/19.4` au lieu de `/1.4.19.4` sur la page `1.4.14`, comme WSCAD
-imprime ses renvois), ce à quoi les points d'interruption renvoient (tous les autres
+de la page du renvoi : `/19.4` au lieu de `/1.4.19.4` sur la page `1.4.14`), ce à quoi les points d'interruption renvoient (tous les autres
 points, en étoile à partir du premier point, par paires dans l'ordre du schéma, ou en
 chaîne de page en page ; la vérification signale un point sans partenaire) et si les
 bobines dessinent une image de contacts. Commande : `set_cross_references`. Les listes
