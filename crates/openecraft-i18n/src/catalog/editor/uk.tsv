@@ -280,6 +280,7 @@ Card	Плата
 Cards without station: {}	Плати без станції: {}
 Cell temperatures of the strings	Температури елементів ланцюжків
 Centre	Центр
+Chain: outgoing points to the next page, incoming points to the previous one	Ланцюжок: вихідні точки на наступну сторінку, вхідні на попередню
 Change project properties of the selected projects	Змінити властивості вибраних проєктів
 Change request	Запит на зміну
 Change requests	Запити на зміни
@@ -1319,6 +1320,7 @@ New project from template	Новий проєкт із шаблону
 New project from {}	Новий проєкт із {}
 New project scheme from the selected one	Нова схема проєкту на основі вибраної
 New project, not saved yet	Новий проєкт, ще не збережений
+New projects:	Нові проєкти:
 New report page	Нова сторінка звіту
 New request	Новий запит
 New revision	Нова ревізія
@@ -1429,6 +1431,7 @@ Number cores	Нумерувати жили
 Number devices	Нумерувати пристрої
 Number prefix	Префікс номера
 Number wires	Нумерувати проводи
+Number within the section if the target is in the same section	Номер у розділі, якщо ціль у тому самому розділі
 Numbering	Нумерація
 Numbers removed from {} wires	Номери вилучено з проводів: {}
 Numeric	Числовий
@@ -1565,6 +1568,7 @@ Page macro {} inserted as page {}	Макрос сторінки {} вставл�
 Page macro: {}	Макрос сторінки: {}
 Page name / number	Назва / номер сторінки
 Page numbers count	Нумерація сторінок
+Page of the target	Сторінка цілі
 Page properties…	Властивості сторінки…
 Page template {} saved	Шаблон сторінки {} збережено
 Page templates (JSON) from another project	Шаблони сторінок (JSON) з іншого проєкту
@@ -2409,6 +2413,7 @@ Used on {} of {} pages	Використовується на {} з {} сторі
 User / group	Користувач / група
 User defined property	Користувацька властивість
 User names, separated by commas	Імена користувачів через кому
+User setting: the page of the target in projects created with New project	Налаштування користувача: сторінка цілі в проєктах, створених командою Новий проєкт
 Value set	Набір значень
 Value sets	Набори значень
 Values	Значення

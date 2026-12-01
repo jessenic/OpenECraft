@@ -375,7 +375,7 @@ Installation site aspect (++) of the page; the devices on the page move along	А
 Installation site filter (++)	Фільтр місця встановлення (++)
 Integration profiles and status	Профілі та стан інтеграції
 Interruption point {} is not vertical: its texts already run along the conductor	Точка розриву {} не вертикальна: її тексти вже йдуть уздовж провідника
-Interruption points refer to: all (default), star or pairs	Точки розриву посилаються на: all (за замовчуванням), star або pairs
+Interruption points refer to: all (default), star, pairs or chain	Точки розриву посилаються на: all (за замовчуванням), star, pairs або chain
 Invalid answer of the plugin: {}	Недійсна відповідь плагіна: {}
 Invalid segment name: {}	Недійсна назва сегмента: {}
 Invalid title block elements: {}	Недійсні елементи основного напису: {}
@@ -647,6 +647,7 @@ PV arrays on roofs are mounted parallel, tilted or east_west	Фотоелект�
 Page macro name	Назва макросу сторінки
 Page macro that generates its schematic	Макрос сторінки, що генерує його схему
 Page name (default: all pages)	Назва сторінки (типово: усі сторінки)
+Page of the target: full (default) or local (number within the section if both pages are in the same section)	Сторінка цілі: full (за замовчуванням) або local (номер у розділі, якщо обидві сторінки в одному розділі)
 Page {} is generated and cannot be edited	Сторінка {} генерується, її не можна редагувати
 Page {} is out in subproject {}: insert or discard the subproject first	Сторінку {} винесено в підпроєкт {}: спочатку вставте підпроєкт назад або відкиньте його
 Pages with a suffix (3.a) stay sub-pages of the page before (default true)	Сторінки із суфіксом (3.a) залишаються підсторінками попередньої сторінки (за замовчуванням true)

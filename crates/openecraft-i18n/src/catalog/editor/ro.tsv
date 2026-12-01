@@ -280,6 +280,7 @@ Card	Card
 Cards without station: {}	Carduri fără stație: {}
 Cell temperatures of the strings	Temperaturile celulelor șirurilor
 Centre	Centru
+Chain: outgoing points to the next page, incoming points to the previous one	Lanț: punctele de ieșire spre pagina următoare, cele de intrare spre cea anterioară
 Change project properties of the selected projects	Modificarea proprietăților de proiect ale proiectelor selectate
 Change request	Cerere de modificare
 Change requests	Cereri de modificare
@@ -1320,6 +1321,7 @@ New project from template	Proiect nou din șablon
 New project from {}	Proiect nou din {}
 New project scheme from the selected one	Schemă de proiect nouă din cea selectată
 New project, not saved yet	Proiect nou, încă nesalvat
+New projects:	Proiecte noi:
 New report page	Pagină de raport nouă
 New request	Cerere nouă
 New revision	Revizie nouă
@@ -1430,6 +1432,7 @@ Number cores	Numerotare fire
 Number devices	Numerotare dispozitive
 Number prefix	Prefix număr
 Number wires	Numerotare conductoare
+Number within the section if the target is in the same section	Număr în secțiune dacă ținta este în aceeași secțiune
 Numbering	Numerotare
 Numbers removed from {} wires	Numerele au fost eliminate de la {} conductoare
 Numeric	Numeric
@@ -1566,6 +1569,7 @@ Page macro {} inserted as page {}	Macro-ul de pagină {} a fost inserat ca pagin
 Page macro: {}	Macro de pagină: {}
 Page name / number	Nume / număr pagină
 Page numbers count	Numerotarea paginilor
+Page of the target	Pagina țintei
 Page properties…	Proprietăți pagină…
 Page template {} saved	Șablonul de pagină {} a fost salvat
 Page templates (JSON) from another project	Șabloane de pagină (JSON) din alt proiect
@@ -2410,6 +2414,7 @@ Used on {} of {} pages	Utilizat pe {} din {} pagini
 User / group	Utilizator / grup
 User defined property	Proprietate definită de utilizator
 User names, separated by commas	Nume de utilizator, separate prin virgule
+User setting: the page of the target in projects created with New project	Setare de utilizator: pagina țintei în proiectele create cu Proiect nou
 Value set	Set de valori
 Value sets	Seturi de valori
 Values	Valori

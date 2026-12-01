@@ -373,7 +373,7 @@ Installation site aspect (++) of the page; the devices on the page move along	�
 Installation site filter (++)	설치 장소 필터(++)
 Integration profiles and status	통합 프로필 및 상태
 Interruption point {} is not vertical: its texts already run along the conductor	중단점 {}은(는) 수직이 아닙니다. 해당 텍스트는 이미 도체를 따라갑니다
-Interruption points refer to: all (default), star or pairs	중단점의 참조 대상: all(기본값), star 또는 pairs
+Interruption points refer to: all (default), star, pairs or chain	중단점의 참조 대상: all(기본값), star, pairs 또는 chain
 Invalid answer of the plugin: {}	플러그인의 응답이 잘못되었습니다: {}
 Invalid segment name: {}	잘못된 세그먼트 이름: {}
 Invalid title block elements: {}	잘못된 표제란 요소: {}

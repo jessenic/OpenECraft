@@ -280,6 +280,7 @@ Card	Kart
 Cards without station: {}	İstasyonsuz kartlar: {}
 Cell temperatures of the strings	Dizilerin hücre sıcaklıkları
 Centre	Merkez
+Chain: outgoing points to the next page, incoming points to the previous one	Zincir: çıkan noktalar sonraki sayfaya, gelen noktalar öncekine
 Change project properties of the selected projects	Seçili projelerin proje özelliklerini değiştir
 Change request	Değişiklik talebi
 Change requests	Değişiklik talepleri
@@ -1320,6 +1321,7 @@ New project from template	Şablondan yeni proje
 New project from {}	{} şablonundan yeni proje
 New project scheme from the selected one	Seçili şemadan yeni proje şeması
 New project, not saved yet	Yeni proje, henüz kaydedilmedi
+New projects:	Yeni projeler:
 New report page	Yeni rapor sayfası
 New request	Yeni talep
 New revision	Yeni revizyon
@@ -1430,6 +1432,7 @@ Number cores	Damarları numaralandır
 Number devices	Cihazları numaralandır
 Number prefix	Numara öneki
 Number wires	Telleri numaralandır
+Number within the section if the target is in the same section	Hedef aynı bölümdeyse bölüm içindeki numara
 Numbering	Numaralandırma
 Numbers removed from {} wires	{} telden numaralar kaldırıldı
 Numeric	Sayısal
@@ -1566,6 +1569,7 @@ Page macro {} inserted as page {}	{} sayfa makrosu {} sayfası olarak eklendi
 Page macro: {}	Sayfa makrosu: {}
 Page name / number	Sayfa adı / numarası
 Page numbers count	Sayfa numaralandırma
+Page of the target	Hedefin sayfası
 Page properties…	Sayfa özellikleri…
 Page template {} saved	Sayfa şablonu {} kaydedildi
 Page templates (JSON) from another project	Başka bir projeden sayfa şablonları (JSON)
@@ -2410,6 +2414,7 @@ Used on {} of {} pages	{} / {} sayfada kullanılıyor
 User / group	Kullanıcı / grup
 User defined property	Kullanıcı tanımlı özellik
 User names, separated by commas	Virgülle ayrılmış kullanıcı adları
+User setting: the page of the target in projects created with New project	Kullanıcı ayarı: Yeni proje ile oluşturulan projelerde hedefin sayfası
 Value set	Değer kümesi
 Value sets	Değer kümeleri
 Values	Değerler

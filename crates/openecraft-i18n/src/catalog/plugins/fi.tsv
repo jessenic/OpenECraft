@@ -375,7 +375,7 @@ Installation site aspect (++) of the page; the devices on the page move along	Si
 Installation site filter (++)	Asennuspaikkasuodatin (++)
 Integration profiles and status	Integraatioprofiilit ja -tila
 Interruption point {} is not vertical: its texts already run along the conductor	Katkaisupiste {} ei ole pystysuora: sen tekstit kulkevat jo johtimen suuntaisesti
-Interruption points refer to: all (default), star or pairs	Katkoskohdat viittaavat: all (oletus), star tai pairs
+Interruption points refer to: all (default), star, pairs or chain	Katkoskohdat viittaavat: all (oletus), star, pairs tai chain
 Invalid answer of the plugin: {}	Laajennuksen virheellinen vastaus: {}
 Invalid segment name: {}	Virheellinen segmentin nimi: {}
 Invalid title block elements: {}	Virheelliset nimiön elementit: {}
@@ -647,6 +647,7 @@ PV arrays on roofs are mounted parallel, tilted or east_west	Katoilla olevat aur
 Page macro name	Sivumakron nimi
 Page macro that generates its schematic	Sivumakro, joka luo sen piirikaavion
 Page name (default: all pages)	Sivun nimi (oletus: kaikki sivut)
+Page of the target: full (default) or local (number within the section if both pages are in the same section)	Kohteen sivu: full (oletus) tai local (numero osion sisällä, jos molemmat sivut ovat samassa osiossa)
 Page {} is generated and cannot be edited	Sivu {} on luotu automaattisesti, eikä sitä voi muokata
 Page {} is out in subproject {}: insert or discard the subproject first	Sivu {} on irrotettu aliprojektiin {}: lisää aliprojekti ensin takaisin tai hylkää se
 Pages with a suffix (3.a) stay sub-pages of the page before (default true)	Sivut, joilla on pääte (3.a), pysyvät edellisen sivun alasivuina (oletus true)

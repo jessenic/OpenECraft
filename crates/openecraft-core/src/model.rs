@@ -1777,6 +1777,17 @@ pub enum XrefStructure {
     Never,
 }
 
+/// How a cross reference names the page it points to.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize, Default)]
+pub enum XrefPage {
+    /// The full page name (`/1.4.19.4`).
+    #[default]
+    Full,
+    /// Only the number within the section if the target is in the section of the
+    /// page the reference is on (`/19.4`), else the full name.
+    LocalInSection,
+}
+
 /// Which counterparts an interruption point refers to.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize, Default)]
 pub enum InterruptionMode {
@@ -1788,6 +1799,10 @@ pub enum InterruptionMode {
     Star,
     /// In schematic order, the 1st and 2nd, 3rd and 4th … refer to each other.
     Pairs,
+    /// From page to page: an outgoing point (arrow to the right or down) refers to the
+    /// incoming points of the next page with the name, an incoming point to the
+    /// outgoing points of the previous one (`+24V` running over many pages).
+    Chain,
 }
 
 /// How cross references are shown: `/3.4`, `/3.4.B`, `=A1/3.4` …
@@ -1804,6 +1819,8 @@ pub struct CrossRefs {
     #[serde(skip_serializing_if = "is_zero")]
     pub structure: XrefStructure,
     #[serde(skip_serializing_if = "is_zero")]
+    pub page: XrefPage,
+    #[serde(skip_serializing_if = "is_zero")]
     pub interruptions: InterruptionMode,
     /// Coils draw no contact image.
     #[serde(skip_serializing_if = "std::ops::Not::not")]
@@ -1812,7 +1829,7 @@ pub struct CrossRefs {
 
 impl Default for CrossRefs {
     fn default() -> Self {
-        CrossRefs { prefix: "/".into(), separator: ".".into(), row: false, structure: XrefStructure::Different, interruptions: InterruptionMode::All, hide_contact_image: false }
+        CrossRefs { prefix: "/".into(), separator: ".".into(), row: false, structure: XrefStructure::Different, page: XrefPage::Full, interruptions: InterruptionMode::All, hide_contact_image: false }
     }
 }
 

@@ -280,6 +280,7 @@ Card	Karta
 Cards without station: {}	Karty bez stacji: {}
 Cell temperatures of the strings	Temperatury ogniw łańcuchów
 Centre	Środek
+Chain: outgoing points to the next page, incoming points to the previous one	Łańcuch: punkty wychodzące do następnej strony, wchodzące do poprzedniej
 Change project properties of the selected projects	Zmień właściwości projektu zaznaczonych projektów
 Change request	Wniosek o zmianę
 Change requests	Wnioski o zmianę
@@ -1321,6 +1322,7 @@ New project from template	Nowy projekt z szablonu
 New project from {}	Nowy projekt z {}
 New project scheme from the selected one	Nowy schemat projektu z wybranego
 New project, not saved yet	Nowy projekt, jeszcze niezapisany
+New projects:	Nowe projekty:
 New report page	Nowa strona raportu
 New request	Nowy wniosek
 New revision	Nowa rewizja
@@ -1431,6 +1433,7 @@ Number cores	Numeruj żyły
 Number devices	Numeruj urządzenia
 Number prefix	Prefiks numeru
 Number wires	Numeruj przewody
+Number within the section if the target is in the same section	Numer w sekcji, jeśli cel jest w tej samej sekcji
 Numbering	Numeracja
 Numbers removed from {} wires	Usunięto numery z przewodów: {}
 Numeric	Liczbowy
@@ -1567,6 +1570,7 @@ Page macro {} inserted as page {}	Makro strony {} wstawiono jako stronę {}
 Page macro: {}	Makro strony: {}
 Page name / number	Nazwa / numer strony
 Page numbers count	Numeracja stron
+Page of the target	Strona celu
 Page properties…	Właściwości strony…
 Page template {} saved	Zapisano szablon strony {}
 Page templates (JSON) from another project	Szablony stron (JSON) z innego projektu
@@ -2412,6 +2416,7 @@ Used on {} of {} pages	Użyte na {} z {} stron
 User / group	Użytkownik / grupa
 User defined property	Właściwość zdefiniowana przez użytkownika
 User names, separated by commas	Nazwy użytkowników oddzielone przecinkami
+User setting: the page of the target in projects created with New project	Ustawienie użytkownika: strona celu w projektach tworzonych poleceniem Nowy projekt
 Value set	Zestaw wartości
 Value sets	Zestawy wartości
 Values	Wartości

@@ -117,11 +117,24 @@ Kontakte zeigen, wo ihre Spule ist (`/3.4`), Spulen zeigen einen
 Kontaktspiegel mit allen Kontakten und deren Orten, Unterbrechungspunkte verweisen auf
 ihre Gegenstücke auf anderen Seiten. *Verbindungen › Querverweise…* legt das Format fest
 (Präfix, Trennzeichen, Zeile: `/3.4`, `3-4`, `/3.4.B`), wann die Struktur der Zielseite
-gezeigt wird (wenn sie abweicht, immer, nie), worauf Unterbrechungspunkte verweisen (alle
-anderen Punkte, Stern vom ersten Punkt aus oder Paare in Schaltplanreihenfolge; die
-Prüfung meldet einen Punkt ohne Partner) und ob Spulen einen Kontaktspiegel zeichnen.
-Befehl:
-`set_cross_references`.
+gezeigt wird (wenn sie abweicht, immer, nie), wie die Zielseite genannt wird (mit vollem
+Namen oder nur mit ihrer Nummer im Abschnitt, wenn sie im Abschnitt der Seite mit dem
+Verweis liegt: `/19.4` statt `/1.4.19.4` auf Seite `1.4.14`, wie WSCAD seine Sprungmarken
+druckt), worauf Unterbrechungspunkte verweisen (alle anderen Punkte, Stern vom ersten
+Punkt aus, Paare in Schaltplanreihenfolge oder eine Kette von Seite zu Seite; die Prüfung
+meldet einen Punkt ohne Partner) und ob Spulen einen Kontaktspiegel zeichnen. Befehl:
+`set_cross_references`. Ortslisten (Auswertungen, die SPS-Übersicht, Klemmenleisten)
+nennen immer die volle Seite. *Neue Projekte* neben der Seiteneinstellung ist eine
+Benutzereinstellung: die Seitennennung der Projekte, die mit *Neues Projekt* angelegt
+werden.
+
+In einer Kette verweist ein abgehender Unterbrechungspunkt (sein Pfeil zeigt nach rechts
+oder unten) nur auf die ankommenden Punkte der nächsten Seite mit demselben Namen, ein
+ankommender Punkt (Pfeil nach links oder oben) nur auf die abgehenden Punkte der vorigen
+solchen Seite: ein `+24V` über viele Seiten zeigt die nächste und die vorige Seite statt
+einer langen Liste. Kommt der Leiter auf der nächsten Seite an mehreren Punkten an, nennt
+der abgehende Punkt sie alle, und jeder verweist auf ihn zurück. Die erste Seite verweist
+weiter, die letzte zurück; Punkte auf nur einer Seite verweisen aufeinander.
 
 Der Name und der Querverweis eines Unterbrechungspunkts folgen dem Pfeil: bei
 waagerechten Punkten der Name über und der Querverweis unter dem Leiter, am

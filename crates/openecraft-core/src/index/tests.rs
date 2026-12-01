@@ -107,3 +107,67 @@ fn reference_format_and_structure() {
     assert_eq!(r, format!("2-{}-{}", frame.column_of(loc.pos), frame.row_of(loc.pos)));
     assert!(!prj.xref.is_default());
 }
+
+#[test]
+fn references_within_a_section_name_the_page_by_its_number_in_the_section() {
+    let mut prj = Project::default();
+    let one = crate::sections::add(&mut prj, 0, "Supply");
+    let two = crate::sections::add(&mut prj, 0, "Control");
+    for (name, section) in [("1.14", one), ("1.19", one), ("2.2", two)] {
+        let id = prj.new_id();
+        let mut pg = Page::new(id, name, "", PageKind::Schematic);
+        pg.section = section;
+        let id = prj.new_id();
+        pg.symbols.push(SymbolInst { id, sym: "intr".into(), pos: p(60.0, 100.0), label: "A".into(), ..Default::default() });
+        prj.pages.push(pg);
+    }
+    let idx = Index::build(&prj);
+    let at = |page: usize| idx.interruptions["A"].iter().find(|l| l.page == page).copied().unwrap();
+    let columns: Vec<String> = (0..prj.pages.len()).map(|page| crate::frame::of_page(&prj, page).column_of(p(60.0, 100.0)).to_string()).collect();
+    let column = |page: usize| columns[page].clone();
+    let (same, other) = (at(2), at(3));
+    assert_eq!(prj.xref.page, XrefPage::Full);
+    assert_eq!(same.reference_from(&prj, 1), format!("/1.19.{}", column(2)), "full name by default");
+
+    prj.xref.page = XrefPage::LocalInSection;
+    assert!(!prj.xref.is_default());
+    assert_eq!(same.reference_from(&prj, 1), format!("/19.{}", column(2)), "same section");
+    assert_eq!(other.reference_from(&prj, 1), format!("/2.2.{}", column(3)), "another section");
+    assert_eq!(same.reference(&prj), format!("/1.19.{}", column(2)), "absolute locations keep the full name");
+    let json = serde_json::to_string(&prj.xref).unwrap();
+    assert!(json.contains("LocalInSection"), "{json}");
+    assert!(!serde_json::to_string(&crate::model::CrossRefs::default()).unwrap().contains("page"));
+}
+
+#[test]
+fn chained_interruption_points_refer_to_the_next_and_previous_page() {
+    let mut prj = Project::default();
+    for name in ["2", "3", "4"] {
+        let id = prj.new_id();
+        prj.pages.push(Page::new(id, name, "", PageKind::Schematic));
+    }
+    // rot 3: the arrow points right (outgoing), rot 1: left (incoming).
+    let mut put = |page: usize, x: f32, y: f32, rot: u8| {
+        let id = prj.new_id();
+        prj.pages[page].symbols.push(SymbolInst { id, sym: "intr".into(), pos: p(x, y), rot, label: "+24V".into(), ..Default::default() });
+        id
+    };
+    let out1 = put(0, 380.0, 100.0, 3);
+    let in2 = put(1, 20.0, 100.0, 1);
+    let out2 = put(1, 380.0, 100.0, 3);
+    let in3a = put(2, 20.0, 100.0, 1);
+    let in3b = put(2, 20.0, 200.0, 1);
+    let out3 = put(2, 380.0, 100.0, 3);
+    let in4 = put(3, 20.0, 100.0, 1);
+    prj.xref.interruptions = InterruptionMode::Chain;
+    let idx = Index::build(&prj);
+    let ids = |me: u64| idx.interruption_targets(&prj, "+24V", me).iter().map(|l| l.sym_id).collect::<Vec<_>>();
+    assert_eq!(ids(out1), [in2]);
+    assert_eq!(ids(in2), [out1]);
+    assert_eq!(ids(out2), [in3a, in3b], "both points the conductor comes in at");
+    assert_eq!(ids(in3a), [out2]);
+    assert_eq!(ids(in3b), [out2]);
+    assert_eq!(ids(out3), [in4]);
+    assert_eq!(ids(in4), [out3]);
+    assert!(crate::analysis::Analysis::checked(&prj).issues.iter().all(|i| !i.message().contains("no counterpart")));
+}

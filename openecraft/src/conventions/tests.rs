@@ -161,7 +161,7 @@ const CORE_RULES: &[(&str, &[&str])] = &[
     // 3 the project file format (data only)
     ("model", &["geom", "symbols", "symlib"]),
     // 4 evaluation of the model
-    ("index", &["frame", "geom", "model", "structure", "symbols"]),
+    ("index", &["frame", "geom", "model", "sections", "structure", "symbols"]),
     ("netlist", &["device_boxes", "geom", "harness", "issue", "model", "panel", "potentials", "strips", "symbols", "symlib", "wirenum"]),
     ("structure", &["geom", "model", "ops", "sections"]),
     ("sections", &["model"]),

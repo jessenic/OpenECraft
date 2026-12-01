@@ -76,8 +76,13 @@ fn cross_reference_settings() {
     let x = run(&mut s, "set_cross_references", json!({ "row": true, "interruptions": "pairs", "contact_image": false })).unwrap();
     assert_eq!((x["row"].as_bool(), x["interruptions"].as_str(), x["contact_image"].as_bool()), (Some(true), Some("pairs"), Some(false)));
     assert!(run(&mut s, "set_cross_references", json!({ "structure": "sometimes" })).is_err());
+    assert_eq!(x["page"].as_str(), Some("full"));
+    let x = run(&mut s, "set_cross_references", json!({ "page": "local" })).unwrap();
+    assert_eq!(x["page"].as_str(), Some("local"));
+    assert!(run(&mut s, "set_cross_references", json!({ "page": "short" })).is_err());
     let x = s.project().unwrap().xref.clone();
     assert!(x.row && x.hide_contact_image);
+    assert_eq!(x.page, openecraft_core::model::XrefPage::LocalInSection);
 }
 
 #[test]

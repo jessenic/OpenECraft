@@ -280,6 +280,7 @@ Card	Cartão
 Cards without station: {}	Cartões sem estação: {}
 Cell temperatures of the strings	Temperaturas de célula das strings
 Centre	Centro
+Chain: outgoing points to the next page, incoming points to the previous one	Cadeia: pontos de saída para a página seguinte, pontos de entrada para a anterior
 Change project properties of the selected projects	Alterar propriedades de projeto dos projetos selecionados
 Change request	Solicitação de alteração
 Change requests	Solicitações de alteração
@@ -1320,6 +1321,7 @@ New project from template	Novo projeto a partir de modelo
 New project from {}	Novo projeto a partir de {}
 New project scheme from the selected one	Novo esquema de projeto a partir do selecionado
 New project, not saved yet	Projeto novo, ainda não salvo
+New projects:	Novos projetos:
 New report page	Nova página de relatório
 New request	Nova solicitação
 New revision	Nova revisão
@@ -1430,6 +1432,7 @@ Number cores	Numerar veias
 Number devices	Numerar dispositivos
 Number prefix	Prefixo de número
 Number wires	Numerar fios
+Number within the section if the target is in the same section	Número na seção se o destino estiver na mesma seção
 Numbering	Numeração
 Numbers removed from {} wires	Números removidos de {} fios
 Numeric	Numérico
@@ -1566,6 +1569,7 @@ Page macro {} inserted as page {}	Macro de página {} inserida como página {}
 Page macro: {}	Macro de página: {}
 Page name / number	Nome / número da página
 Page numbers count	Numeração das páginas
+Page of the target	Página do destino
 Page properties…	Propriedades da página…
 Page template {} saved	Modelo de página {} salvo
 Page templates (JSON) from another project	Modelos de página (JSON) de outro projeto
@@ -2410,6 +2414,7 @@ Used on {} of {} pages	Usado em {} de {} páginas
 User / group	Usuário / grupo
 User defined property	Propriedade definida pelo usuário
 User names, separated by commas	Nomes de usuário, separados por vírgulas
+User setting: the page of the target in projects created with New project	Configuração do usuário: a página do destino em projetos criados com Novo projeto
 Value set	Conjunto de valores
 Value sets	Conjuntos de valores
 Values	Valores

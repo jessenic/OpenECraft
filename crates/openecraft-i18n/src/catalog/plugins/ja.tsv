@@ -373,7 +373,7 @@ Installation site aspect (++) of the page; the devices on the page move along	�
 Installation site filter (++)	設置場所フィルター (++)
 Integration profiles and status	統合プロファイルとステータス
 Interruption point {} is not vertical: its texts already run along the conductor	割り込み点 {} は垂直ではありません。そのテキストは既に導体に沿っています
-Interruption points refer to: all (default), star or pairs	中断ポイントの参照先: all (既定)、star または pairs
+Interruption points refer to: all (default), star, pairs or chain	中断ポイントの参照先: all (既定)、star、pairs または chain
 Invalid answer of the plugin: {}	プラグインの応答が無効です: {}
 Invalid segment name: {}	無効なセグメント名: {}
 Invalid title block elements: {}	無効な表題欄要素: {}

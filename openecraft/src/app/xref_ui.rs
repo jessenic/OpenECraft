@@ -2,7 +2,7 @@
 
 use openecraft_i18n::{tr, tr_fmt};
 use super::App;
-use openecraft_core::model::{InterruptionMode, XrefStructure};
+use openecraft_core::model::{InterruptionMode, XrefPage, XrefStructure};
 use egui::RichText;
 
 pub fn structure_title(s: XrefStructure) -> &'static str {
@@ -13,11 +13,19 @@ pub fn structure_title(s: XrefStructure) -> &'static str {
     }
 }
 
+pub fn page_title(p: XrefPage) -> &'static str {
+    match p {
+        XrefPage::Full => tr("Full page name"),
+        XrefPage::LocalInSection => tr("Number within the section if the target is in the same section"),
+    }
+}
+
 pub fn interruption_title(m: InterruptionMode) -> &'static str {
     match m {
         InterruptionMode::All => tr("All other points of the name"),
         InterruptionMode::Star => tr("Star: the first point refers to all, the others to it"),
         InterruptionMode::Pairs => tr("Pairs in schematic order (1-2, 3-4 …)"),
+        InterruptionMode::Chain => tr("Chain: outgoing points to the next page, incoming points to the previous one"),
     }
 }
 
@@ -44,8 +52,23 @@ impl App {
                 ui.radio_value(&mut x.structure, s, structure_title(s));
             }
             ui.separator();
+            ui.label(RichText::new(tr("Page of the target")).strong());
+            for p in [XrefPage::Full, XrefPage::LocalInSection] {
+                ui.radio_value(&mut x.page, p, page_title(p));
+            }
+            ui.horizontal(|ui| {
+                ui.label(tr("New projects:"));
+                egui::ComboBox::from_id_salt("xref_page_default").selected_text(page_title(self.shell.xref_page)).show_ui(ui, |ui| {
+                    for p in [XrefPage::Full, XrefPage::LocalInSection] {
+                        ui.selectable_value(&mut self.shell.xref_page, p, page_title(p));
+                    }
+                });
+            })
+            .response
+            .on_hover_text(tr("User setting: the page of the target in projects created with New project"));
+            ui.separator();
             ui.label(RichText::new(tr("Interruption points refer to")).strong());
-            for m in [InterruptionMode::All, InterruptionMode::Star, InterruptionMode::Pairs] {
+            for m in [InterruptionMode::All, InterruptionMode::Star, InterruptionMode::Pairs, InterruptionMode::Chain] {
                 ui.radio_value(&mut x.interruptions, m, interruption_title(m));
             }
             ui.separator();

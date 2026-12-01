@@ -280,6 +280,7 @@ Card	Kaart
 Cards without station: {}	Kaarten zonder station: {}
 Cell temperatures of the strings	Celtemperaturen van de strings
 Centre	Midden
+Chain: outgoing points to the next page, incoming points to the previous one	Keten: uitgaande punten naar de volgende pagina, inkomende naar de vorige
 Change project properties of the selected projects	Projecteigenschappen van de geselecteerde projecten wijzigen
 Change request	Wijzigingsverzoek
 Change requests	Wijzigingsverzoeken
@@ -1320,6 +1321,7 @@ New project from template	Nieuw project uit sjabloon
 New project from {}	Nieuw project uit {}
 New project scheme from the selected one	Nieuw projectschema op basis van het geselecteerde
 New project, not saved yet	Nieuw project, nog niet opgeslagen
+New projects:	Nieuwe projecten:
 New report page	Nieuwe rapportpagina
 New request	Nieuw verzoek
 New revision	Nieuwe revisie
@@ -1430,6 +1432,7 @@ Number cores	Aders nummeren
 Number devices	Apparaten nummeren
 Number prefix	Nummervoorvoegsel
 Number wires	Draden nummeren
+Number within the section if the target is in the same section	Nummer binnen de sectie als het doel in dezelfde sectie ligt
 Numbering	Nummering
 Numbers removed from {} wires	Nummers van {} draden verwijderd
 Numeric	Numeriek
@@ -1566,6 +1569,7 @@ Page macro {} inserted as page {}	Paginamacro {} ingevoegd als pagina {}
 Page macro: {}	Paginamacro: {}
 Page name / number	Paginanaam / -nummer
 Page numbers count	Paginanummering
+Page of the target	Pagina van het doel
 Page properties…	Pagina-eigenschappen…
 Page template {} saved	Paginasjabloon {} opgeslagen
 Page templates (JSON) from another project	Paginasjablonen (JSON) uit een ander project
@@ -2410,6 +2414,7 @@ Used on {} of {} pages	Gebruikt op {} van {} pagina's
 User / group	Gebruiker / groep
 User defined property	Door de gebruiker gedefinieerde eigenschap
 User names, separated by commas	Gebruikersnamen, gescheiden door komma's
+User setting: the page of the target in projects created with New project	Gebruikersinstelling: de pagina van het doel in projecten die met Nieuw project worden gemaakt
 Value set	Waardenset
 Value sets	Waardensets
 Values	Waarden

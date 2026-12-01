@@ -375,7 +375,7 @@ Installation site aspect (++) of the page; the devices on the page move along	As
 Installation site filter (++)	Filter installatieplaats (++)
 Integration profiles and status	Integratieprofielen en -status
 Interruption point {} is not vertical: its texts already run along the conductor	Onderbrekingspunt {} is niet verticaal: de teksten lopen al langs de geleider
-Interruption points refer to: all (default), star or pairs	Onderbrekingspunten verwijzen naar: all (standaard), star of pairs
+Interruption points refer to: all (default), star, pairs or chain	Onderbrekingspunten verwijzen naar: all (standaard), star, pairs of chain
 Invalid answer of the plugin: {}	Ongeldig antwoord van de plugin: {}
 Invalid segment name: {}	Ongeldige segmentnaam: {}
 Invalid title block elements: {}	Ongeldige titelblokelementen: {}
@@ -647,6 +647,7 @@ PV arrays on roofs are mounted parallel, tilted or east_west	PV-velden op daken 
 Page macro name	Naam van de paginamacro
 Page macro that generates its schematic	Paginamacro die het schema ervan genereert
 Page name (default: all pages)	Paginanaam (standaard: alle pagina's)
+Page of the target: full (default) or local (number within the section if both pages are in the same section)	Pagina van het doel: full (standaard) of local (nummer binnen de sectie als beide pagina's in dezelfde sectie liggen)
 Page {} is generated and cannot be edited	Pagina {} wordt gegenereerd en kan niet worden bewerkt
 Page {} is out in subproject {}: insert or discard the subproject first	Pagina {} is uitbesteed in deelproject {}: voeg het deelproject eerst weer in of verwerp het
 Pages with a suffix (3.a) stay sub-pages of the page before (default true)	Pagina's met een achtervoegsel (3.a) blijven subpagina's van de vorige pagina (standaard true)

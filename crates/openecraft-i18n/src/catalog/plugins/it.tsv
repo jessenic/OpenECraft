@@ -375,7 +375,7 @@ Installation site aspect (++) of the page; the devices on the page move along	As
 Installation site filter (++)	Filtro sito di installazione (++)
 Integration profiles and status	Profili e stato dell'integrazione
 Interruption point {} is not vertical: its texts already run along the conductor	Il punto di interruzione {} non è verticale: i suoi testi seguono già il conduttore
-Interruption points refer to: all (default), star or pairs	I punti di interruzione rimandano a: all (predefinito), star o pairs
+Interruption points refer to: all (default), star, pairs or chain	I punti di interruzione rimandano a: all (predefinito), star, pairs o chain
 Invalid answer of the plugin: {}	Risposta del plugin non valida: {}
 Invalid segment name: {}	Nome del segmento non valido: {}
 Invalid title block elements: {}	Elementi del cartiglio non validi: {}
@@ -647,6 +647,7 @@ PV arrays on roofs are mounted parallel, tilted or east_west	I campi FV sui tett
 Page macro name	Nome macro di pagina
 Page macro that generates its schematic	Macro di pagina che genera il suo schema
 Page name (default: all pages)	Nome della pagina (predefinito: tutte le pagine)
+Page of the target: full (default) or local (number within the section if both pages are in the same section)	Pagina della destinazione: full (predefinito) o local (numero nella sezione se entrambe le pagine sono nella stessa sezione)
 Page {} is generated and cannot be edited	La pagina {} è generata e non può essere modificata
 Page {} is out in subproject {}: insert or discard the subproject first	La pagina {} è fuori nel sottoprogetto {}: reinserisci o scarta prima il sottoprogetto
 Pages with a suffix (3.a) stay sub-pages of the page before (default true)	Le pagine con un suffisso (3.a) restano sottopagine della pagina precedente (predefinito true)

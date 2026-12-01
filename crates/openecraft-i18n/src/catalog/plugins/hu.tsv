@@ -375,7 +375,7 @@ Installation site aspect (++) of the page; the devices on the page move along	Az
 Installation site filter (++)	Telepítésihely-szűrő (++)
 Integration profiles and status	Integrációs profilok és állapot
 Interruption point {} is not vertical: its texts already run along the conductor	A(z) {} megszakítási pont nem függőleges: a szövegei már a vezető mentén futnak
-Interruption points refer to: all (default), star or pairs	A megszakítási pontok hivatkozása: all (alapértelmezett), star vagy pairs
+Interruption points refer to: all (default), star, pairs or chain	A megszakítási pontok hivatkozása: all (alapértelmezett), star, pairs vagy chain
 Invalid answer of the plugin: {}	Érvénytelen bővítményválasz: {}
 Invalid segment name: {}	Érvénytelen szegmensnév: {}
 Invalid title block elements: {}	Érvénytelen szövegmező-elemek: {}
@@ -647,6 +647,7 @@ PV arrays on roofs are mounted parallel, tilted or east_west	A tetőkön lévő 
 Page macro name	Oldalmakró neve
 Page macro that generates its schematic	A kapcsolási rajzát generáló oldalmakró
 Page name (default: all pages)	Lapnév (alapértelmezés: minden lap)
+Page of the target: full (default) or local (number within the section if both pages are in the same section)	A cél oldala: full (alapértelmezett) vagy local (szakaszon belüli szám, ha mindkét oldal ugyanabban a szakaszban van)
 Page {} is generated and cannot be edited	A(z) {} oldal generált, nem szerkeszthető
 Page {} is out in subproject {}: insert or discard the subproject first	A(z) {} oldal ki van emelve a(z) {} alprojektbe: előbb illessze vissza vagy vesse el az alprojektet
 Pages with a suffix (3.a) stay sub-pages of the page before (default true)	Az utótaggal rendelkező oldalak (3.a) az előző oldal aloldalai maradnak (alapértelmezés: true)

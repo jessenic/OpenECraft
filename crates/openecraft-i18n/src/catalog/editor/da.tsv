@@ -280,6 +280,7 @@ Card	Kort
 Cards without station: {}	Kort uden station: {}
 Cell temperatures of the strings	Celletemperaturer for strengene
 Centre	Midte
+Chain: outgoing points to the next page, incoming points to the previous one	Kæde: udgående punkter til næste side, indgående til forrige
 Change project properties of the selected projects	Ændr projektegenskaber for de valgte projekter
 Change request	Ændringsanmodning
 Change requests	Ændringsanmodninger
@@ -1320,6 +1321,7 @@ New project from template	Nyt projekt fra skabelon
 New project from {}	Nyt projekt fra {}
 New project scheme from the selected one	Nyt projektskema ud fra det valgte
 New project, not saved yet	Nyt projekt, ikke gemt endnu
+New projects:	Nye projekter:
 New report page	Ny rapportside
 New request	Ny anmodning
 New revision	Ny revision
@@ -1430,6 +1432,7 @@ Number cores	Nummerér ledere
 Number devices	Nummerér enheder
 Number prefix	Nummerpræfiks
 Number wires	Nummerér ledninger
+Number within the section if the target is in the same section	Nummer i afsnittet, hvis målet er i samme afsnit
 Numbering	Nummerering
 Numbers removed from {} wires	Numre fjernet fra {} ledninger
 Numeric	Tal
@@ -1566,6 +1569,7 @@ Page macro {} inserted as page {}	Sidemakroen {} er indsat som side {}
 Page macro: {}	Sidemakro: {}
 Page name / number	Sidenavn / -nummer
 Page numbers count	Sidenummerering
+Page of the target	Målets side
 Page properties…	Sideegenskaber…
 Page template {} saved	Sideskabelonen {} er gemt
 Page templates (JSON) from another project	Sideskabeloner (JSON) fra et andet projekt
@@ -2410,6 +2414,7 @@ Used on {} of {} pages	Brugt på {} af {} sider
 User / group	Bruger / gruppe
 User defined property	Brugerdefineret egenskab
 User names, separated by commas	Brugernavne, adskilt af kommaer
+User setting: the page of the target in projects created with New project	Brugerindstilling: målets side i projekter oprettet med Nyt projekt
 Value set	Værdisæt
 Value sets	Værdisæt
 Values	Værdier

@@ -101,10 +101,23 @@ Contacts show where their coil is (`/3.4`), coils show a
 contact image with all contacts and their locations, interruption points reference their
 counterparts on other pages. *Connections › Cross references…* sets the format (prefix,
 separator, row: `/3.4`, `3-4`, `/3.4.B`), when the structure of the target page is
-shown (when it differs, always, never), what interruption points refer to (all
-other points, star from the first point, or pairs in schematic order; the check
-reports a point without partner) and whether coils draw a contact image. Command:
-`set_cross_references`.
+shown (when it differs, always, never), how the target page is named (its full name,
+or only its number within the section when it is in the section of the page the
+reference is on: `/19.4` instead of `/1.4.19.4` on page `1.4.14`, as WSCAD prints its
+jump labels), what interruption points refer to (all other points, star from the first
+point, pairs in schematic order, or a chain from page to page; the check reports a point
+without partner) and whether coils draw a contact image. Command:
+`set_cross_references`. Lists of locations (reports, the PLC overview, terminal strips)
+always name the full page. *New projects* beside the page setting is a user setting:
+the page naming of projects created with *New project*.
+
+In a chain an outgoing interruption point (its arrow points right or down) refers only
+to the incoming points of the next page with the same name, an incoming point (arrow
+left or up) only to the outgoing points of the previous such page, so that a `+24V`
+running over many pages shows the next and the previous page instead of a long list.
+When the conductor comes in at several points of the next page, the outgoing point
+lists them all, and each of them refers back to it. The first page refers on, the last
+back; points all on one page refer to each other.
 
 The name and the cross reference of an interruption point follow the arrow: for
 horizontal points the name above and the cross reference below the conductor, ending at

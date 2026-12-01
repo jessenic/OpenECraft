@@ -86,7 +86,8 @@ pub static COMMANDS: &[Spec] = &[
             optional("separator", Kind::Str, tr_const!("Between page and column (default .)")),
             optional("row", Kind::Bool, tr_const!("Show the row after the column")),
             optional("structure", Kind::Str, tr_const!("Structure of the target page: different (default), always or never")),
-            optional("interruptions", Kind::Str, tr_const!("Interruption points refer to: all (default), star or pairs")),
+            optional("page", Kind::Str, tr_const!("Page of the target: full (default) or local (number within the section if both pages are in the same section)")),
+            optional("interruptions", Kind::Str, tr_const!("Interruption points refer to: all (default), star, pairs or chain")),
             optional("contact_image", Kind::Bool, tr_const!("Draw the contact image below coils (default true)")),
         ],
         run: set_cross_references,
@@ -449,11 +450,19 @@ fn set_cross_references(prj: &mut Project, a: &Args) -> Result<Value, String> {
             other => return Err(tr_fmt!("Unknown setting: {}", other)),
         };
     }
+    if let Some(v) = a.str("page") {
+        x.page = match v.trim().to_ascii_lowercase().as_str() {
+            "full" => XrefPage::Full,
+            "local" => XrefPage::LocalInSection,
+            other => return Err(tr_fmt!("Unknown setting: {}", other)),
+        };
+    }
     if let Some(v) = a.str("interruptions") {
         x.interruptions = match v.trim().to_ascii_lowercase().as_str() {
             "all" => InterruptionMode::All,
             "star" => InterruptionMode::Star,
             "pairs" => InterruptionMode::Pairs,
+            "chain" => InterruptionMode::Chain,
             other => return Err(tr_fmt!("Unknown setting: {}", other)),
         };
     }
@@ -462,12 +471,17 @@ fn set_cross_references(prj: &mut Project, a: &Args) -> Result<Value, String> {
         XrefStructure::Always => "always",
         XrefStructure::Never => "never",
     };
+    let page = match x.page {
+        XrefPage::Full => "full",
+        XrefPage::LocalInSection => "local",
+    };
     let interruptions = match x.interruptions {
         InterruptionMode::All => "all",
         InterruptionMode::Star => "star",
         InterruptionMode::Pairs => "pairs",
+        InterruptionMode::Chain => "chain",
     };
-    Ok(json!({ "prefix": x.prefix, "separator": x.separator, "row": x.row, "structure": structure, "interruptions": interruptions, "contact_image": !x.hide_contact_image }))
+    Ok(json!({ "prefix": x.prefix, "separator": x.separator, "row": x.row, "structure": structure, "page": page, "interruptions": interruptions, "contact_image": !x.hide_contact_image }))
 }
 
 fn list_cross_references(prj: &mut Project, a: &Args) -> Result<Value, String> {

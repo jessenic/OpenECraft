@@ -279,10 +279,15 @@ pub fn set(prj: &mut Project, frame: PlotFrame) {
 /// Cross reference of a page position: `/3.4` (page name and column), formatted after
 /// the project's cross reference settings (prefix, separator, row).
 pub fn reference(prj: &Project, page_i: usize, pos: P) -> String {
+    reference_named(prj, page_i, &prj.pages[page_i].name, pos)
+}
+
+/// [`reference`] with `page` in place of the page name.
+pub fn reference_named(prj: &Project, page_i: usize, page: &str, pos: P) -> String {
     let x = &prj.xref;
     let frame = of_page(prj, page_i);
     let row = if x.row { format!("{}{}", x.separator, frame.row_of(pos)) } else { String::new() };
-    format!("{}{}{}{}{row}", x.prefix, prj.pages[page_i].name, x.separator, frame.column_of(pos))
+    format!("{}{page}{}{}{row}", x.prefix, x.separator, frame.column_of(pos))
 }
 
 #[cfg(test)]

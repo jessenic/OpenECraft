@@ -280,6 +280,7 @@ Card	Kort
 Cards without station: {}	Kort utan station: {}
 Cell temperatures of the strings	Celltemperaturer för strängarna
 Centre	Mitten
+Chain: outgoing points to the next page, incoming points to the previous one	Kedja: utgående punkter till nästa sida, inkommande till föregående
 Change project properties of the selected projects	Ändra projektegenskaper för de markerade projekten
 Change request	Ändringsbegäran
 Change requests	Ändringsbegäranden
@@ -1320,6 +1321,7 @@ New project from template	Nytt projekt från mall
 New project from {}	Nytt projekt från {}
 New project scheme from the selected one	Nytt projektschema från det markerade
 New project, not saved yet	Nytt projekt, inte sparat än
+New projects:	Nya projekt:
 New report page	Ny rapportsida
 New request	Ny begäran
 New revision	Ny revision
@@ -1430,6 +1432,7 @@ Number cores	Numrera ledare
 Number devices	Numrera apparater
 Number prefix	Nummerprefix
 Number wires	Numrera ledningar
+Number within the section if the target is in the same section	Nummer inom avsnittet om målet ligger i samma avsnitt
 Numbering	Numrering
 Numbers removed from {} wires	Nummer borttagna från {} ledningar
 Numeric	Tal
@@ -1566,6 +1569,7 @@ Page macro {} inserted as page {}	Sidmakro {} infogat som sida {}
 Page macro: {}	Sidmakro: {}
 Page name / number	Sidnamn / -nummer
 Page numbers count	Sidnumrering
+Page of the target	Målets sida
 Page properties…	Sidegenskaper…
 Page template {} saved	Sidmall {} sparad
 Page templates (JSON) from another project	Sidmallar (JSON) från ett annat projekt
@@ -2410,6 +2414,7 @@ Used on {} of {} pages	Används på {} av {} sidor
 User / group	Användare / grupp
 User defined property	Användardefinierad egenskap
 User names, separated by commas	Användarnamn, åtskilda med kommatecken
+User setting: the page of the target in projects created with New project	Användarinställning: målets sida i projekt som skapas med Nytt projekt
 Value set	Värdeuppsättning
 Value sets	Värdeuppsättningar
 Values	Värden

@@ -375,7 +375,7 @@ Installation site aspect (++) of the page; the devices on the page move along	As
 Installation site filter (++)	Filtru de amplasament (++)
 Integration profiles and status	Profiluri de integrare și stare
 Interruption point {} is not vertical: its texts already run along the conductor	Punctul de întrerupere {} nu este vertical: textele lui merg deja de-a lungul conductorului
-Interruption points refer to: all (default), star or pairs	Punctele de întrerupere fac referire la: all (implicit), star sau pairs
+Interruption points refer to: all (default), star, pairs or chain	Punctele de întrerupere fac referire la: all (implicit), star, pairs sau chain
 Invalid answer of the plugin: {}	Răspuns nevalid al pluginului: {}
 Invalid segment name: {}	Nume de segment nevalid: {}
 Invalid title block elements: {}	Elemente de cartuș nevalide: {}
@@ -647,6 +647,7 @@ PV arrays on roofs are mounted parallel, tilted or east_west	Câmpurile PV pe ac
 Page macro name	Nume macro de pagină
 Page macro that generates its schematic	Macro de pagină care generează schema sa
 Page name (default: all pages)	Numele paginii (implicit: toate paginile)
+Page of the target: full (default) or local (number within the section if both pages are in the same section)	Pagina țintei: full (implicit) sau local (număr în secțiune dacă ambele pagini sunt în aceeași secțiune)
 Page {} is generated and cannot be edited	Pagina {} este generată și nu poate fi editată
 Page {} is out in subproject {}: insert or discard the subproject first	Pagina {} este scoasă în subproiectul {}: mai întâi reinserați subproiectul sau renunțați la el
 Pages with a suffix (3.a) stay sub-pages of the page before (default true)	Paginile cu sufix (3.a) rămân subpagini ale paginii anterioare (implicit true)

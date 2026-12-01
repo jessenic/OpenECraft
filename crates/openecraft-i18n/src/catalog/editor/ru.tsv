@@ -280,6 +280,7 @@ Card	Плата
 Cards without station: {}	Платы без станции: {}
 Cell temperatures of the strings	Температуры элементов цепочек
 Centre	По центру
+Chain: outgoing points to the next page, incoming points to the previous one	Цепочка: исходящие точки на следующую страницу, входящие на предыдущую
 Change project properties of the selected projects	Изменить свойства выбранных проектов
 Change request	Запрос на изменение
 Change requests	Запросы на изменение
@@ -1319,6 +1320,7 @@ New project from template	Новый проект из шаблона
 New project from {}	Новый проект из {}
 New project scheme from the selected one	Новая схема проекта на основе выбранной
 New project, not saved yet	Новый проект, ещё не сохранён
+New projects:	Новые проекты:
 New report page	Новый лист отчёта
 New request	Новый запрос
 New revision	Новая ревизия
@@ -1429,6 +1431,7 @@ Number cores	Нумеровать жилы
 Number devices	Пронумеровать устройства
 Number prefix	Префикс номера
 Number wires	Нумеровать провода
+Number within the section if the target is in the same section	Номер в разделе, если цель в том же разделе
 Numbering	Нумерация
 Numbers removed from {} wires	Номера удалены у проводов: {}
 Numeric	Числовой
@@ -1565,6 +1568,7 @@ Page macro {} inserted as page {}	Макрос листа {} вставлен к
 Page macro: {}	Макрос листа: {}
 Page name / number	Имя / номер листа
 Page numbers count	Нумерация листов
+Page of the target	Страница цели
 Page properties…	Свойства листа…
 Page template {} saved	Шаблон листа {} сохранён
 Page templates (JSON) from another project	Шаблоны листов (JSON) из другого проекта
@@ -2409,6 +2413,7 @@ Used on {} of {} pages	Используется на {} из {} листов
 User / group	Пользователь / группа
 User defined property	Пользовательское свойство
 User names, separated by commas	Имена пользователей через запятую
+User setting: the page of the target in projects created with New project	Настройка пользователя: страница цели в проектах, созданных командой Новый проект
 Value set	Набор значений
 Value sets	Наборы значений
 Values	Значения

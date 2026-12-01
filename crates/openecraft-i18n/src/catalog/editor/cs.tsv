@@ -280,6 +280,7 @@ Card	Karta
 Cards without station: {}	Karty bez stanice: {}
 Cell temperatures of the strings	Teploty článků stringů
 Centre	Střed
+Chain: outgoing points to the next page, incoming points to the previous one	Řetěz: odchozí body na další stránku, příchozí na předchozí
 Change project properties of the selected projects	Změnit vlastnosti vybraných projektů
 Change request	Požadavek na změnu
 Change requests	Požadavky na změnu
@@ -1320,6 +1321,7 @@ New project from template	Nový projekt ze šablony
 New project from {}	Nový projekt z {}
 New project scheme from the selected one	Nové projektové schéma z vybraného
 New project, not saved yet	Nový projekt, zatím neuložený
+New projects:	Nové projekty:
 New report page	Nová stránka výkazu
 New request	Nový požadavek
 New revision	Nová revize
@@ -1430,6 +1432,7 @@ Number cores	Očíslovat žíly
 Number devices	Očíslovat přístroje
 Number prefix	Předpona čísla
 Number wires	Očíslovat vodiče
+Number within the section if the target is in the same section	Číslo v oddílu, pokud je cíl ve stejném oddílu
 Numbering	Číslování
 Numbers removed from {} wires	Čísla odebrána z {} vodičů
 Numeric	Číselný
@@ -1566,6 +1569,7 @@ Page macro {} inserted as page {}	Makro stránky {} vloženo jako stránka {}
 Page macro: {}	Makro stránky: {}
 Page name / number	Název / číslo stránky
 Page numbers count	Číslování stránek
+Page of the target	Stránka cíle
 Page properties…	Vlastnosti stránky…
 Page template {} saved	Šablona stránky {} uložena
 Page templates (JSON) from another project	Šablony stránek (JSON) z jiného projektu
@@ -2410,6 +2414,7 @@ Used on {} of {} pages	Použito na {} z {} stránek
 User / group	Uživatel / skupina
 User defined property	Uživatelsky definovaná vlastnost
 User names, separated by commas	Uživatelská jména oddělená čárkami
+User setting: the page of the target in projects created with New project	Uživatelské nastavení: stránka cíle v projektech vytvořených příkazem Nový projekt
 Value set	Sada hodnot
 Value sets	Sady hodnot
 Values	Hodnoty

@@ -5,6 +5,19 @@ its GitHub release ([docs/releasing.md](docs/releasing.md)).
 
 ## [0.1.5] - unreleased
 
+- **Cross references name the page within its section:** *Cross references › Page of
+  the target* can name a target page in the section of the page the reference is on by
+  its number within the section (`/19.4` instead of `/1.4.19.4` on page `1.4.14`), as
+  WSCAD prints its jump labels; targets in other sections keep the full name, and lists
+  of locations (reports, PLC overview, terminal strips) always do. *New projects* sets
+  it for projects created with *New project* (user setting). Command:
+  `set_cross_references --page local`
+  ([schematic](docs/features/schematic.md#live-cross-references)).
+- **Interruption points in a chain:** the new mode *Chain* of *Interruption points
+  refer to* links a potential such as `+24V` from page to page: an outgoing point
+  (arrow right or down) refers to the incoming points of the next page with the name,
+  an incoming point to the outgoing points of the previous page, instead of every
+  other page in a long list. Command: `set_cross_references --interruptions chain`.
 - **Document kind of a page (`&`, IEC 61355):** a page can carry a document kind as
   the fourth part of its designation (`=F1+MC&EFS/3`). Its codes are project data in
   the structure management, in the order of the pages: DCC of IEC 61355-1 (a template

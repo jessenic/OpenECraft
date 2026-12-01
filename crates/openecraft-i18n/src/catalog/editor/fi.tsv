@@ -280,6 +280,7 @@ Card	Kortti
 Cards without station: {}	Kortit ilman asemaa: {}
 Cell temperatures of the strings	Merkkijonojen kennolämpötilat
 Centre	Keskikohta
+Chain: outgoing points to the next page, incoming points to the previous one	Ketju: lähtevät pisteet seuraavalle sivulle, tulevat edelliselle
 Change project properties of the selected projects	Muuta valittujen projektien ominaisuuksia
 Change request	Muutospyyntö
 Change requests	Muutospyynnöt
@@ -1320,6 +1321,7 @@ New project from template	Uusi projekti mallista
 New project from {}	Uusi projekti mallista {}
 New project scheme from the selected one	Uusi projektiskeema valitusta
 New project, not saved yet	Uusi projekti, ei vielä tallennettu
+New projects:	Uudet projektit:
 New report page	Uusi raporttisivu
 New request	Uusi pyyntö
 New revision	Uusi revisio
@@ -1430,6 +1432,7 @@ Number cores	Numeroi johtimet
 Number devices	Numeroi laitteet
 Number prefix	Numeron etuliite
 Number wires	Numeroi johdot
+Number within the section if the target is in the same section	Numero osion sisällä, jos kohde on samassa osiossa
 Numbering	Numerointi
 Numbers removed from {} wires	Numerot poistettu {} johdosta
 Numeric	Luku
@@ -1566,6 +1569,7 @@ Page macro {} inserted as page {}	Sivumakro {} lisätty sivuksi {}
 Page macro: {}	Sivumakro: {}
 Page name / number	Sivun nimi / numero
 Page numbers count	Sivunumerointi
+Page of the target	Kohteen sivu
 Page properties…	Sivun ominaisuudet…
 Page template {} saved	Sivumalli {} tallennettu
 Page templates (JSON) from another project	Sivumallit (JSON) toisesta projektista
@@ -2410,6 +2414,7 @@ Used on {} of {} pages	Käytössä {} sivulla {} sivusta
 User / group	Käyttäjä / ryhmä
 User defined property	Käyttäjän määrittämä ominaisuus
 User names, separated by commas	Käyttäjänimet pilkuin erotettuina
+User setting: the page of the target in projects created with New project	Käyttäjän asetus: kohteen sivu projekteissa, jotka luodaan komennolla Uusi projekti
 Value set	Arvojoukko
 Value sets	Arvojoukot
 Values	Arvot

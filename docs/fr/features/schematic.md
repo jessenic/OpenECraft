@@ -115,11 +115,24 @@ Les contacts montrent où se trouve leur bobine (`/3.4`), les bobines montrent u
 image de contacts avec tous les contacts et leurs emplacements, les points d'interruption
 renvoient à leurs homologues sur d'autres pages. *Liaisons › Renvois…* règle le format
 (préfixe, séparateur, ligne : `/3.4`, `3-4`, `/3.4.B`), quand la structure de la page
-cible est montrée (quand elle diffère, toujours, jamais), ce à quoi les points
-d'interruption renvoient (tous les autres points, en étoile à partir du premier point, ou
-par paires dans l'ordre du schéma ; la vérification signale un point sans partenaire) et
-si les bobines dessinent une image de contacts. Commande :
-`set_cross_references`.
+cible est montrée (quand elle diffère, toujours, jamais), comment la page cible est nommée
+(son nom complet, ou seulement son numéro dans la section quand elle est dans la section
+de la page du renvoi : `/19.4` au lieu de `/1.4.19.4` sur la page `1.4.14`, comme WSCAD
+imprime ses renvois), ce à quoi les points d'interruption renvoient (tous les autres
+points, en étoile à partir du premier point, par paires dans l'ordre du schéma, ou en
+chaîne de page en page ; la vérification signale un point sans partenaire) et si les
+bobines dessinent une image de contacts. Commande : `set_cross_references`. Les listes
+d'emplacements (rapports, vue d'ensemble API, borniers) nomment toujours la page complète.
+*Nouveaux projets* à côté du réglage de la page est un réglage utilisateur : le nom de
+page des projets créés avec *Nouveau projet*.
+
+En chaîne, un point d'interruption sortant (sa flèche pointe à droite ou vers le bas) ne
+renvoie qu'aux points entrants de la page suivante portant le même nom, un point entrant
+(flèche à gauche ou vers le haut) qu'aux points sortants de la page précédente : un `+24V`
+sur de nombreuses pages montre la page suivante et la précédente au lieu d'une longue
+liste. Si le conducteur arrive en plusieurs points de la page suivante, le point sortant
+les cite tous et chacun renvoie à lui. La première page renvoie à la suite, la dernière
+en arrière ; des points sur une seule page renvoient les uns aux autres.
 
 Le nom et le renvoi d'un point d'interruption suivent la flèche : pour les points
 horizontaux, le nom au-dessus et le renvoi au-dessous du conducteur, se terminant au

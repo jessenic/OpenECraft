@@ -117,11 +117,26 @@ Los contactos muestran dónde está su bobina (`/3.4`), las bobinas muestran una
 imagen de contactos con todos los contactos y sus posiciones, y los puntos de
 interrupción remiten a sus homólogos en otras páginas. *Conexiones › Referencias
 cruzadas…* fija el formato (prefijo, separador, fila: `/3.4`, `3-4`, `/3.4.B`), cuándo
-se muestra la estructura de la página de destino (cuando difiere, siempre, nunca), a qué
-remiten los puntos de interrupción (todos los demás puntos, estrella desde el primer
-punto, o pares en el orden del esquema; la comprobación notifica un punto sin pareja) y
-si las bobinas dibujan una imagen de contactos. Comando:
-`set_cross_references`.
+se muestra la estructura de la página de destino (cuando difiere, siempre, nunca), cómo
+se nombra la página de destino (su nombre completo, o solo su número dentro de la sección
+cuando está en la sección de la página de la referencia: `/19.4` en lugar de `/1.4.19.4`
+en la página `1.4.14`, como WSCAD imprime sus etiquetas de salto), a qué remiten los
+puntos de interrupción (todos los demás puntos, estrella desde el primer punto, pares en
+el orden del esquema o una cadena de página en página; la comprobación notifica un punto
+sin pareja) y si las bobinas dibujan una imagen de contactos. Comando:
+`set_cross_references`. Las listas de posiciones (informes, la vista general del PLC,
+regletas de bornes) nombran siempre la página completa. *Proyectos nuevos* junto al
+ajuste de la página es un ajuste de usuario: el nombre de página de los proyectos
+creados con *Nuevo proyecto*.
+
+En una cadena, un punto de interrupción saliente (su flecha apunta a la derecha o hacia
+abajo) remite solo a los puntos entrantes de la página siguiente con el mismo nombre, y
+un punto entrante (flecha a la izquierda o hacia arriba) solo a los puntos salientes de
+la página anterior: un `+24V` que recorre muchas páginas muestra la página siguiente y la
+anterior en lugar de una larga lista. Si el conductor entra por varios puntos de la
+página siguiente, el punto saliente los nombra todos y cada uno remite a él. La primera
+página remite hacia delante, la última hacia atrás; los puntos de una sola página
+remiten entre sí.
 
 El nombre y la referencia cruzada de un punto de interrupción siguen a la flecha: en los
 puntos horizontales, el nombre encima y la referencia cruzada debajo del conductor,

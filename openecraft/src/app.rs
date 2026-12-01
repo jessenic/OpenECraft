@@ -145,6 +145,8 @@ struct ShellState {
     view_3d: crate::panel_ui::Prefs3d,
     /// The title bar shows the frame time and the frames per second.
     frame_stats: bool,
+    /// How cross references of new projects name the target page.
+    xref_page: openecraft_core::model::XrefPage,
     /// Extend the schematic placement crosshair to the edges of the canvas.
     full_crosshair: bool,
     /// Cross-select mode: the schematic and the panel layout select the same.
@@ -200,6 +202,7 @@ impl Default for ShellState {
             wall_opacity: crate::panel_ui::WALL_OPACITY,
             view_3d: crate::panel_ui::Prefs3d::default(),
             frame_stats: false,
+            xref_page: openecraft_core::model::XrefPage::Full,
             full_crosshair: false,
             cross_select: false,
             double_click_other: false,

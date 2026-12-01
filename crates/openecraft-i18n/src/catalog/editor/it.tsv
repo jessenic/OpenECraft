@@ -280,6 +280,7 @@ Card	Scheda
 Cards without station: {}	Schede senza stazione: {}
 Cell temperatures of the strings	Temperature di cella delle stringhe
 Centre	Centro
+Chain: outgoing points to the next page, incoming points to the previous one	Catena: punti uscenti alla pagina successiva, punti entranti alla precedente
 Change project properties of the selected projects	Modifica le proprietà di progetto dei progetti selezionati
 Change request	Richiesta di modifica
 Change requests	Richieste di modifica
@@ -1320,6 +1321,7 @@ New project from template	Nuovo progetto da modello
 New project from {}	Nuovo progetto da {}
 New project scheme from the selected one	Nuovo schema di progetto da quello selezionato
 New project, not saved yet	Nuovo progetto, non ancora salvato
+New projects:	Nuovi progetti:
 New report page	Nuova pagina di report
 New request	Nuova richiesta
 New revision	Nuova revisione
@@ -1430,6 +1432,7 @@ Number cores	Numera anime
 Number devices	Numera dispositivi
 Number prefix	Prefisso numero
 Number wires	Numera conduttori
+Number within the section if the target is in the same section	Numero nella sezione se la destinazione è nella stessa sezione
 Numbering	Numerazione
 Numbers removed from {} wires	Numeri rimossi da {} conduttori
 Numeric	Numerico
@@ -1566,6 +1569,7 @@ Page macro {} inserted as page {}	Macro di pagina {} inserita come pagina {}
 Page macro: {}	Macro di pagina: {}
 Page name / number	Nome / numero pagina
 Page numbers count	Numerazione delle pagine
+Page of the target	Pagina della destinazione
 Page properties…	Proprietà pagina…
 Page template {} saved	Modello di pagina {} salvato
 Page templates (JSON) from another project	Modelli di pagina (JSON) da un altro progetto
@@ -2410,6 +2414,7 @@ Used on {} of {} pages	Utilizzato in {} di {} pagine
 User / group	Utente / gruppo
 User defined property	Proprietà definita dall'utente
 User names, separated by commas	Nomi utente, separati da virgole
+User setting: the page of the target in projects created with New project	Impostazione utente: la pagina della destinazione nei progetti creati con Nuovo progetto
 Value set	Set di valori
 Value sets	Set di valori
 Values	Valori

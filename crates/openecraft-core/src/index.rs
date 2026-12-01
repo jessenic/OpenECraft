@@ -1,7 +1,7 @@
 //! Device / cross-reference index of a project.
 
 use crate::geom::P;
-use crate::model::{natural_cmp, DeviceBoxRole, InterruptionMode, PageKind, Project, XrefStructure};
+use crate::model::{natural_cmp, DeviceBoxRole, InterruptionMode, PageKind, Project, XrefPage, XrefStructure};
 use crate::structure;
 use crate::symbols::Func;
 use std::collections::{BTreeMap, HashMap};
@@ -21,7 +21,8 @@ impl Loc {
     }
 
     /// Cross reference as shown on page `from`: the designation is left out if both
-    /// pages have the same.
+    /// pages have the same; with [`XrefPage::LocalInSection`] the page is named by its
+    /// number within the section if both pages are in the same section.
     pub fn reference_from(&self, prj: &Project, from: usize) -> String {
         let (page, here) = (&prj.pages[self.page], &prj.pages[from]);
         let full = match prj.xref.structure {
@@ -29,10 +30,13 @@ impl Loc {
             XrefStructure::Never => false,
             XrefStructure::Different => structure::page_designation(page) != structure::page_designation(here),
         };
+        let local = prj.xref.page == XrefPage::LocalInSection && crate::sections::of_page(prj, self.page) == crate::sections::of_page(prj, from);
+        let name = if local { crate::sections::local_name(prj, self.page) } else { page.name.as_str() };
+        let reference = crate::frame::reference_named(prj, self.page, name, self.pos);
         if full {
-            self.reference(prj)
+            format!("{}{reference}", structure::page_designation(page))
         } else {
-            crate::frame::reference(prj, self.page, self.pos)
+            reference
         }
     }
 
@@ -119,6 +123,26 @@ impl Index {
                 let partner = if at % 2 == 0 { at + 1 } else { at - 1 };
                 all.get(partner).copied().into_iter().collect()
             }
+            InterruptionMode::Chain => {
+                let here = all[at].page;
+                let mut pages: Vec<usize> = all.iter().map(|l| l.page).collect();
+                pages.dedup();
+                let k = pages.iter().position(|p| *p == here).unwrap_or(0);
+                let (prev, next) = (k.checked_sub(1).map(|i| pages[i]), pages.get(k + 1).copied());
+                // The first page goes on, the last one comes from before.
+                let forward = match (prev, next) {
+                    (None, _) => true,
+                    (_, None) => false,
+                    _ => outgoing(prj, &all[at]),
+                };
+                let Some(page) = (if forward { next } else { prev }) else {
+                    // All on one page: they refer to each other.
+                    return all.into_iter().filter(|l| l.sym_id != me).collect();
+                };
+                let there: Vec<Loc> = all.into_iter().filter(|l| l.page == page).collect();
+                let ends: Vec<Loc> = there.iter().filter(|l| outgoing(prj, l) != forward).copied().collect();
+                if ends.is_empty() { there } else { ends }
+            }
         }
     }
 
@@ -128,6 +152,17 @@ impl Index {
         v.sort_by(|a, b| natural_cmp(a, b));
         v
     }
+}
+
+/// Does the arrow of an interruption point run to the right or down, so that the
+/// conductor goes on at a later page?
+fn outgoing(prj: &Project, l: &Loc) -> bool {
+    let Some(s) = prj.pages[l.page].symbols.iter().find(|s| s.id == l.sym_id) else { return true };
+    let Some(def) = prj.symbol(&s.sym) else { return true };
+    let c = def.world_bounds(s.pos, s.rot, s.mirror).center();
+    let Some(pin) = def.pins.first() else { return true };
+    let dir = c - (s.pos + pin.pos.transform(s.rot, s.mirror));
+    if dir.x.abs() > dir.y.abs() { dir.x > 0.0 } else { dir.y > 0.0 }
 }
 
 #[cfg(test)]
