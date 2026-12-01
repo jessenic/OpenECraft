@@ -57,6 +57,7 @@ Ambient temperature of the conductors in °C	导体的环境温度 (°C)
 An outline needs {} points at least	轮廓至少需要 {} 个点
 Anchor along the axis: free, start:<mm>, center:<mm>, end:<mm> or stretch:<mm>,<mm>	沿轴的锚定：free、start:<mm>、center:<mm>、end:<mm> 或 stretch:<mm>,<mm>
 Angle in degrees, counter-clockwise	角度（度），逆时针
+Aspects separated by commas, e.g. function,location	方面，以逗号分隔，例如 function,location
 Aspects separated by commas, e.g. function,location,document (document: the document kind & of the page designation; leaving it out removes its codes)	方面，以逗号分隔，例如 function,location,document（document：页标识中的文档类型 &；省略它会删除其代码）
 Aspects separated by commas, e.g. function,location,document; empty: one level per page designation	方面，以逗号分隔，例如 function,location,document；留空：每个页标识一个层级
 Assigns a function definition to a placed symbol (designations and scheme are taken over)	将功能定义分配给已放置的符号（采用标识和方案）
@@ -314,6 +315,9 @@ Function (= without the sign; empty: the parent's)	功能（不含 = 号；留�
 Function aspect (=) of the page; the devices on the page move along	页的功能面 (=)；页上的设备随之移动
 Function definition key	功能定义键
 Function filter (= A1, A*; empty = any)	功能筛选（= A1、A*；空 = 任意）
+Functional assignment (==) the box sets; empty = inherited	结构框设置的功能分配 (==)；空 = 继承
+Functional assignment aspect (==) of the page; the devices on the page move along	页的功能分配方面 (==)；页上的设备随之移动
+Functional assignment filter (==)	功能分配筛选 (==)
 Further device tags of the loop, separated by commas or blanks	回路的其他设备标识符，以逗号或空格分隔
 Fuse overview	熔断器一览
 Gap between devices side by side	并排设备之间的间距
@@ -369,6 +373,7 @@ Inner height in mm (0 = no limit)	内高，单位 mm（0 = 无限制）
 Inner radius as a multiple of the thickness	内半径为厚度的倍数
 Inner width in mm (0 = no limit)	内宽，单位 mm（0 = 无限制）
 Inserts a 3D macro as an assembly: anchored items at their place, the others relative to x / y on the face	将 3D 宏作为组件插入：锚定元素放到其位置，其他元素相对于面上的 x / y 放置
+Installation plan: the aspects of the device tags shown, comma separated (assignment, function, installation, location, other, product or ==, =, ++, +, #, -); all: the full tag	安装平面图：显示的设备标识符方面，以逗号分隔（assignment、function、installation、location、other、product 或 ==、=、++、+、#、-）；all：完整标识符
 Installation site aspect (++) of the page; the devices on the page move along	页的安装地点方面 (++)；页上的设备随之移动
 Installation site filter (++)	安装地点筛选 (++)
 Integration profiles and status	集成配置文件和状态
@@ -427,8 +432,10 @@ Lists the T-junctions, corners, crossings and bridges with their routing and the
 Lists the accessories that fit a part or the parts of a device, and the parts an accessory fits (project parts, built-in and bundled catalogs)	列出适配某部件或某设备部件的附件，以及某附件适配的部件（项目部件、内置和随附目录）
 Lists the copper bars developed flat: length, bends in their order, holes, problems, and the cutting from stock lengths	列出展开的铜排：长度、按顺序排列的折弯、孔、问题以及从库存长度下料
 Lists the device descriptions of PLC hardware: imported ones, from the project parts and the built-in generic ones	列出 PLC 硬件的设备描述：导入的、来自项目部件的以及内置的通用设备描述
+Lists the devices by their type (%, the type aspect of IEC 81346-1): the type set for them (property device.type_designation), else the type number of their part	按类型列出设备（%，IEC 81346-1 的类型方面）：为其设置的类型（属性 device.type_designation），否则为其部件的型号
 Lists the devices of the single-line diagram and the power devices of the schematic with their status: planned, engineered, not in the single-line diagram or not matching	列出单线图中的设备和原理图中的动力设备及其状态：已规划、已设计、不在单线图中或不匹配
 Lists the devices with cross references and assigned parts	列出带有交叉引用和已分配部件的设备
+Lists the devices with their letter-code class (set for the device in device.letter_class, from its symbol or from the product group of its part) and whether their letters fit the project's scheme	列出设备及其字母代码类别（在 device.letter_class 中为设备设置、来自其符号或来自其部件的产品组），以及其字母是否符合项目的方案
 Lists the enclosures with their system, components (assembly), items per face and assemblies	列出机柜及其系统、构件（组件）、每个面的元素和组件
 Lists the fluid device groups (valve terminals, service units, manifolds) with their devices in slot order	列出流体设备组（阀岛、气源处理单元、汇流板）及其按位置顺序排列的设备
 Lists the fluid devices with solenoids or links and the electrical devices linked to them	列出带电磁线圈或关联的流体设备以及与其关联的电气设备
@@ -630,6 +637,9 @@ Operations	工序
 Option name	选项名称
 Option name, e.g. STARTER	选项名称，例如 STARTER
 Options and rules of the configurator	配置器的选项和规则
+Other aspect (#) of the page; the devices on the page move along	页的其他方面 (#)；页上的设备随之移动
+Other aspect (#) the box sets; empty = inherited	结构框设置的其他方面 (#)；空 = 继承
+Other aspect filter (#)	其他方面筛选 (#)
 Other end of the wire, e.g. -X1:3: only this wire	导线的另一端，如 -X1:3：仅此导线
 Other end, e.g. -X1:3	另一端，例如 -X1:3
 Outer diameter in mm, 0 = estimated	外径 (mm)，0 = 估算
@@ -893,7 +903,7 @@ Stock bar	原料铜排
 Stock length of rails, ducts and busbars	导轨、线槽和母线的库存长度
 Stock length of the bars	铜排的库存长度
 Stores the calibrated factors	存储校准系数
-Structure identifiers, aspects and work areas	结构标识符、方面和工作区域
+Structure identifiers, aspects, work areas and letter codes	结构标识符、方面、工作区和字母代码
 Structure of the target page: different (default), always or never	目标页的结构：different（默认）、always 或 never
 Subprojects, model options and the project data check	子项目、模型选项和项目数据检查
 Supply (voltage, earthing system, short-circuit currents) and installation conditions of the conductors; changes the given values	电源进线（电压、接地系统、短路电流）和导体的敷设条件；更改指定的值
@@ -1083,6 +1093,7 @@ Y position in mm (downwards)	Y 位置 (mm)（向下）
 Z of the point in mm from the rear wall of the enclosure	点的 Z，单位 mm，从机柜后壁起
 along needs the side auto	along 需要侧为 auto
 any, wires, cables or tubes	any、wires、cables 或 tubes
+assignment (==), function (=), installation (++), location (+), other (#), product (-) or document (&)	assignment (==)、function (=)、installation (++)、location (+)、other (#)、product (-) 或 document (&)
 auto, above, below, left or right; drops the texts placed by hand	auto、above、below、left 或 right；放弃手动放置的文本
 auto, tapped, through, rivet_nut, rivet, stud, clip or adhesive (rails: screwed or riveted)	auto、tapped、through、rivet_nut、stud、clip 或 adhesive
 bare, ferrule, twin_ferrule, ring, fork, pin, blade, receptacle, or auto (as the layout sets ferrules)	bare, ferrule, twin_ferrule, ring, fork, pin, blade, receptacle，或 auto（按布局的管型端子设置）

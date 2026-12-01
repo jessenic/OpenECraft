@@ -209,7 +209,7 @@ fn tag_parts_shorten_the_tags() {
     prj.layout.enclosures[ri].items[k].tag = "=SD1+F1-X1.6".into();
     assert!(draw(&prj).texts.iter().any(|t| t == "=SD1+F1-X1.6"), "the full tag by default");
     let last = prj.pages.len() - 1;
-    prj.pages[last].plan.tag_parts = TagParts { function: false, installation: false, location: false, product: true };
+    prj.pages[last].plan.tag_parts = TagParts { product: true, ..TagParts::NONE };
     let rec = draw(&prj);
     assert!(rec.texts.iter().any(|t| t == "-X1.6"));
     assert!(!rec.texts.iter().any(|t| t == "=SD1+F1-X1.6"));

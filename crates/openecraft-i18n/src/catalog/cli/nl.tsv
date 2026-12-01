@@ -9,6 +9,7 @@ Adds an image (e.g. the company logo) to a title block of the project; without a
 Adds the company's form library of the parts server (title blocks, report schemes, plot frames) to the project	Voegt de formulierbibliotheek van het bedrijf van de onderdelenserver (titelblokken, rapportschema's, plotkaders) aan het project toe
 Adds the definitions and schemes of a property library file to the project	Voegt de definities en schema's van een eigenschappenbibliotheekbestand toe aan het project
 All project files of a folder	Alle projectbestanden van een map
+Also list the code of every object class	Ook de code van elke objectklasse weergeven
 Also return the facets: values of groups, manufacturers, catalogs, lifecycle and technical data with their counts	Ook de facetten retourneren: waarden van groepen, fabrikanten, catalogi, levenscyclus en technische gegevens met hun aantallen
 Also save the project in this local file	Het project ook in dit lokale bestand opslaan
 Also take over values changed on both sides since the last export	Ook waarden overnemen die sinds de laatste export aan beide kanten zijn gewijzigd
@@ -130,6 +131,7 @@ Lists the exports (built-in and of plugins): name for export, title, file extens
 Lists the folders and files of a Vault folder, or searches the file properties below it (or in the whole vault)	Toont de mappen en bestanden van een Vault-map, of doorzoekt de bestandseigenschappen daaronder (of in de hele vault)
 Lists the project templates (the bundled ones and those of the templates folder: --templates / OPENECRAFT_TEMPLATES) with their parameters, formulas and the pages a condition leaves out	Toont de projectsjablonen (de meegeleverde en die van de sjablonenmap: --templates / OPENECRAFT_TEMPLATES) met hun parameters, formules en de pagina's die een voorwaarde weglaat
 Lists the reports (built-in and of plugins): name for report and title	Toont de rapporten (ingebouwd en van plugins): naam voor report en titel
+Lists the schemes of letter codes for device tags (IEC 81346-2 and those of plugins) and the one of the project; with scheme, chooses the one new devices get and the check compares the tags with	Toont de schema's van lettercodes voor apparaataanduidingen (IEC 81346-2 en die van plug-ins) en dat van het project; met scheme kiest het het schema dat nieuwe apparaten krijgen en waarmee de controle de aanduidingen vergelijkt
 Lists the users of the parts server (administrators only)	Toont de gebruikers van de artikelserver (alleen beheerders)
 Loaded plugins (built-in and from the plugin folders of --plugins / OPENECRAFT_PLUGINS) with their commands, checks, reports and exports; enables or disables one for this session	Geladen plugins (ingebouwd en uit de pluginmappen van --plugins / OPENECRAFT_PLUGINS) met hun opdrachten, controles, rapporten en exports; schakelt er een in of uit voor deze sessie
 Local file to put into the vault	Lokaal bestand dat in de vault wordt geplaatst
@@ -144,6 +146,7 @@ Name of a built-in template (list_structure_templates)	Naam van een ingebouwde s
 Name of a template (list_project_templates) or a template file	Naam van een sjabloon (list_project_templates) of een sjabloonbestand
 Name of the importer (default: chosen by the extension)	Naam van de importeerder (standaard: gekozen op basis van de extensie)
 Name of the knowledge vault (default Vault)	Naam van de knowledge vault (standaard Vault)
+Name of the scheme to choose; none = the letters of the symbols, unchecked	Naam van het te kiezen schema; none = de letters van de symbolen, ongecontroleerd
 Name of the template (default: its template name, otherwise the project name)	Naam van de sjabloon (standaard: de sjabloonnaam, anders de projectnaam)
 New accounts wait for the approval of an administrator (true) or sign in at once (false)	Nieuwe accounts wachten op goedkeuring door een beheerder (true) of melden zich meteen aan (false)
 New file name (save as)	Nieuwe bestandsnaam (opslaan als)
@@ -216,6 +219,7 @@ Redoes the last undone change	Voert de laatst ongedaan gemaakte wijziging opnieu
 Remove the grants of the user or group (only of this role and scope, if given)	De toekenningen van de gebruiker of groep verwijderen (alleen van deze rol en dit bereik, indien opgegeven)
 Remove the parts assigned so far	De tot nu toe toegewezen artikelen verwijderen
 Removes a file from a part on the parts server	Verwijdert een bestand van een artikel op de artikelserver
+Rename the devices whose letters do not fit the scheme	De apparaten hernoemen waarvan de letters niet bij het schema passen
 Replace a template of the same name	Een sjabloon met dezelfde naam vervangen
 Replace the file at path if it exists	Het bestand op path vervangen als het bestaat
 Replace the project parts by their newer server versions	De projectartikelen vervangen door hun nieuwere serverversies
@@ -283,6 +287,7 @@ Undoes the last change	Maakt de laatste wijziging ongedaan
 Unknown command: {}. Run openecraft-cli help for a list.	Onbekende opdracht: {}. Voer openecraft-cli help uit voor een lijst.
 Unknown example {}: see list_examples	Onbekend voorbeeld {}: zie list_examples
 Unknown format {}: give oec, oecp or oecz	Onbekende indeling {}: geef oec, oecp of oecz op
+Unknown letter code scheme: {}	Onbekend lettercodeschema: {}
 Unknown page type: {} (schematic, overview, graphic, cover, mounting, drilling, installation_plan or a report of list_reports)	Onbekend paginatype: {} (schematic, overview, graphic, cover, mounting, drilling, installation_plan of een rapport uit list_reports)
 Unknown part {} (parts server: {})	Onbekend artikel {} (artikelserver: {})
 Unknown plugin: {}	Onbekende plugin: {}

@@ -59,6 +59,7 @@ Ambient temperature of the conductors in °C	Johtimien ympäristön lämpötila 
 An outline needs {} points at least	Ääriviiva tarvitsee vähintään {} pistettä
 Anchor along the axis: free, start:<mm>, center:<mm>, end:<mm> or stretch:<mm>,<mm>	Ankkuri akselin suuntaisesti: free, start:<mm>, center:<mm>, end:<mm> tai stretch:<mm>,<mm>
 Angle in degrees, counter-clockwise	Kulma asteina, vastapäivään
+Aspects separated by commas, e.g. function,location	Aspektit pilkuin erotettuina, esim. function,location
 Aspects separated by commas, e.g. function,location,document (document: the document kind & of the page designation; leaving it out removes its codes)	Aspektit pilkuin erotettuina, esim. function,location,document (document: sivun tunnuksen dokumenttilaji &; sen pois jättäminen poistaa sen koodit)
 Aspects separated by commas, e.g. function,location,document; empty: one level per page designation	Aspektit pilkuin erotettuina, esim. function,location,document; tyhjä: yksi taso sivun tunnusta kohden
 Assigns a function definition to a placed symbol (designations and scheme are taken over)	Määrittää toimintomäärittelyn sijoitetulle symbolille (nimitykset ja skeema otetaan käyttöön)
@@ -316,6 +317,9 @@ Function (= without the sign; empty: the parent's)	Toiminto (= ilman merkkiä; t
 Function aspect (=) of the page; the devices on the page move along	Sivun toiminta-aspekti (=); sivun laitteet siirtyvät mukana
 Function definition key	Toimintomäärittelyn avain
 Function filter (= A1, A*; empty = any)	Toimintosuodatin (= A1, A*; tyhjä = mikä tahansa)
+Functional assignment (==) the box sets; empty = inherited	Laatikon asettama toiminnallinen kohdistus (==); tyhjä = peritty
+Functional assignment aspect (==) of the page; the devices on the page move along	Sivun toiminnallisen kohdistuksen aspekti (==); sivun laitteet siirtyvät mukana
+Functional assignment filter (==)	Toiminnallisen kohdistuksen suodatin (==)
 Further device tags of the loop, separated by commas or blanks	Piirin muut laitetunnukset pilkuilla tai välilyönneillä erotettuina
 Fuse overview	Sulakekatsaus
 Gap between devices side by side	Vierekkäisten laitteiden välinen rako
@@ -371,6 +375,7 @@ Inner height in mm (0 = no limit)	Sisäkorkeus mm (0 = ei rajaa)
 Inner radius as a multiple of the thickness	Sisäsäde paksuuden monikertana
 Inner width in mm (0 = no limit)	Sisäleveys mm (0 = ei rajaa)
 Inserts a 3D macro as an assembly: anchored items at their place, the others relative to x / y on the face	Lisää 3D-makron kokoonpanona: ankkuroidut kohteet paikoilleen, muut suhteessa pinnan x / y -koordinaatteihin
+Installation plan: the aspects of the device tags shown, comma separated (assignment, function, installation, location, other, product or ==, =, ++, +, #, -); all: the full tag	Asennuskaavio: näytettävät laitetunnusten aspektit pilkuin erotettuina (assignment, function, installation, location, other, product tai ==, =, ++, +, #, -); all: koko tunnus
 Installation site aspect (++) of the page; the devices on the page move along	Sivun asennuspaikka-aspekti (++); sivun laitteet siirtyvät mukana
 Installation site filter (++)	Asennuspaikkasuodatin (++)
 Integration profiles and status	Integraatioprofiilit ja -tila
@@ -433,8 +438,10 @@ Lists the T-junctions, corners, crossings and bridges with their routing and the
 Lists the accessories that fit a part or the parts of a device, and the parts an accessory fits (project parts, built-in and bundled catalogs)	Luettelee lisävarusteet, jotka sopivat osaan tai laitteen osiin, ja osat, joihin lisävaruste sopii (projektin osat, sisäänrakennetut ja mukana toimitetut luettelot)
 Lists the copper bars developed flat: length, bends in their order, holes, problems, and the cutting from stock lengths	Luettelee kuparikiskot oikaistuina: pituus, taivutukset järjestyksessä, reiät, ongelmat sekä leikkaus varastopituuksista
 Lists the device descriptions of PLC hardware: imported ones, from the project parts and the built-in generic ones	Luettelee PLC-laitteiston laitekuvaukset: tuodut, projektin osista saadut ja sisäiset yleiset
+Lists the devices by their type (%, the type aspect of IEC 81346-1): the type set for them (property device.type_designation), else the type number of their part	Luettelee laitteet tyypin mukaan (%, IEC 81346-1:n tyyppinäkökulma): niille asetettu tyyppi (ominaisuus device.type_designation), muuten niiden nimikkeen tyyppinumero
 Lists the devices of the single-line diagram and the power devices of the schematic with their status: planned, engineered, not in the single-line diagram or not matching	Luettelee yksinapaisen kaavion laitteet ja piirikaavion tehopiirin laitteet tiloineen: suunniteltu, toteutettu, ei yksinapaisessa kaaviossa tai ei vastaa
 Lists the devices with cross references and assigned parts	Luettelee laitteet ristiviittauksineen ja määritettyine osineen
+Lists the devices with their letter-code class (set for the device in device.letter_class, from its symbol or from the product group of its part) and whether their letters fit the project's scheme	Luettelee laitteet kirjaintunnuksen luokkineen (asetettu laitteelle ominaisuudessa device.letter_class, sen symbolista tai sen nimikkeen tuoteryhmästä) ja kertoo, sopivatko niiden kirjaimet projektin skeemaan
 Lists the enclosures with their system, components (assembly), items per face and assemblies	Luettelee kotelot järjestelmineen, komponentteineen (kokoonpano), pintakohtaisine kohteineen ja kokoonpanoineen
 Lists the fluid device groups (valve terminals, service units, manifolds) with their devices in slot order	Luettelee fluidilaiteryhmät (venttiiliterminaalit, huoltoyksiköt, jakotukit) laitteineen paikkajärjestyksessä
 Lists the fluid devices with solenoids or links and the electrical devices linked to them	Luettelee fluidilaitteet, joilla on magneettikeloja tai linkkejä, sekä niihin linkitetyt sähkölaitteet
@@ -636,6 +643,9 @@ Operations	Työvaiheet
 Option name	Vaihtoehdon nimi
 Option name, e.g. STARTER	Vaihtoehdon nimi, esim. STARTER
 Options and rules of the configurator	Konfiguraattorin vaihtoehdot ja säännöt
+Other aspect (#) of the page; the devices on the page move along	Sivun muu aspekti (#); sivun laitteet siirtyvät mukana
+Other aspect (#) the box sets; empty = inherited	Laatikon asettama muu aspekti (#); tyhjä = peritty
+Other aspect filter (#)	Muun aspektin suodatin (#)
 Other end of the wire, e.g. -X1:3: only this wire	Johtimen toinen pää, esim. -X1:3: vain tämä johdin
 Other end, e.g. -X1:3	Toinen pää, esim. -X1:3
 Outer diameter in mm, 0 = estimated	Ulkohalkaisija millimetreinä, 0 = arvioitu
@@ -900,7 +910,7 @@ Stock bar	Varastotanko
 Stock length of rails, ducts and busbars	Kiskojen, kourujen ja kokoojakiskojen varastopituus
 Stock length of the bars	Kiskojen varastopituus
 Stores the calibrated factors	Tallentaa kalibroidut kertoimet
-Structure identifiers, aspects and work areas	Rakennetunnukset, näkökulmat ja työalueet
+Structure identifiers, aspects, work areas and letter codes	Rakennetunnukset, aspektit, työalueet ja kirjaintunnukset
 Structure of the target page: different (default), always or never	Kohdesivun rakenne: different (oletus), always tai never
 Subprojects, model options and the project data check	Aliprojektit, mallin vaihtoehdot ja projektitietojen tarkistus
 Supply (voltage, earthing system, short-circuit currents) and installation conditions of the conductors; changes the given values	Syöttö (jännite, maadoitusjärjestelmä, oikosulkuvirrat) ja johtimien asennusolosuhteet; muuttaa annetut arvot
@@ -1090,6 +1100,7 @@ Y position in mm (downwards)	Y-sijainti millimetreinä (alaspäin)
 Z of the point in mm from the rear wall of the enclosure	Pisteen Z millimetreinä kotelon takaseinästä
 along needs the side auto	along vaatii sivun auto
 any, wires, cables or tubes	any, wires, cables tai tubes
+assignment (==), function (=), installation (++), location (+), other (#), product (-) or document (&)	assignment (==), function (=), installation (++), location (+), other (#), product (-) tai document (&)
 auto, above, below, left or right; drops the texts placed by hand	auto, above, below, left tai right; hylkää käsin sijoitetut tekstit
 auto, tapped, through, rivet_nut, rivet, stud, clip or adhesive (rails: screwed or riveted)	auto, tapped, through, rivet_nut, rivet, stud, clip tai adhesive
 bare, ferrule, twin_ferrule, ring, fork, pin, blade, receptacle, or auto (as the layout sets ferrules)	bare, ferrule, twin_ferrule, ring, fork, pin, blade, receptacle tai auto (asettelun pääteholkkiasetuksen mukaan)

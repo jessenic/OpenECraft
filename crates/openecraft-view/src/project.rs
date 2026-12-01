@@ -41,6 +41,74 @@ pub fn device_groups<'a>(tags: impl IntoIterator<Item = &'a String>) -> Vec<(Str
     groups
 }
 
+/// [`device_groups`] with every device also in the groups of its further reference
+/// designations (`=B2-K5` puts it under `=B2` as well).
+pub fn device_groups_in<'a>(prj: &Project, tags: impl IntoIterator<Item = &'a String>) -> Vec<(String, Vec<&'a String>)> {
+    let tags: Vec<&String> = tags.into_iter().collect();
+    let mut groups = device_groups(tags.iter().copied());
+    for tag in tags {
+        for d in structure::further_designations(prj, tag).iter().filter(|d| structure::is_designation(d)) {
+            let st = Dt::parse(d).structure();
+            if st.is_empty() {
+                continue;
+            }
+            match groups.iter_mut().find(|g| g.0 == st) {
+                Some(g) if !g.1.contains(&tag) => g.1.push(tag),
+                Some(_) => {}
+                None => groups.push((st, vec![tag])),
+            }
+        }
+    }
+    groups.sort_by(|a, b| natural_cmp(&a.0, &b.0));
+    groups
+}
+
+/// A level of the structure tree: the structure up to it (`=A1.P2`), its text (`.P2`),
+/// its title with the description of the identifier, the items of exactly this
+/// structure and the levels below.
+#[derive(Clone, Debug, PartialEq)]
+pub struct Node<T> {
+    pub structure: String,
+    pub label: String,
+    pub title: String,
+    pub items: Vec<T>,
+    pub children: Vec<Node<T>>,
+}
+
+/// Groups by structure ([`structure_groups`], [`device_groups`]) as a tree of the
+/// levels of their structures (`=A1` › `.P2` › `+CAB1`), in the order of the groups;
+/// the group without structure is a node with an empty structure.
+pub fn structure_tree<T>(prj: &Project, groups: Vec<(String, Vec<T>)>) -> Vec<Node<T>> {
+    let mut roots: Vec<Node<T>> = Vec::new();
+    for (st, items) in groups {
+        let steps = structure::steps(&st);
+        if steps.is_empty() {
+            roots.push(Node { structure: String::new(), label: String::new(), title: String::new(), items, children: Vec::new() });
+            continue;
+        }
+        let mut items = Some(items);
+        let mut level = &mut roots;
+        let last = steps.len() - 1;
+        for (k, step) in steps.into_iter().enumerate() {
+            let pos = match level.iter().position(|n| n.structure == step.structure) {
+                Some(p) => p,
+                None => {
+                    let desc = prj.structures.entry(step.aspect, &step.id).map(|e| e.description.as_str()).filter(|d| !d.is_empty());
+                    let title = desc.map_or_else(|| step.label.clone(), |d| format!("{}  {d}", step.label));
+                    level.push(Node { structure: step.structure, label: step.label, title, items: Vec::new(), children: Vec::new() });
+                    level.len() - 1
+                }
+            };
+            let node = &mut level[pos];
+            if k == last {
+                node.items.extend(items.take().unwrap_or_default());
+            }
+            level = &mut node.children;
+        }
+    }
+    roots
+}
+
 /// The name of a device in a list grouped by structure: without the structure when
 /// the list has groups.
 pub fn device_title(tag: &str, structured: bool) -> String {

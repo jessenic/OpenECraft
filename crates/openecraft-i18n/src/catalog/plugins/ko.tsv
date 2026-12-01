@@ -57,6 +57,7 @@ Ambient temperature of the conductors in °C	도체의 주위 온도(°C)
 An outline needs {} points at least	외곽선에는 최소 {}개의 점이 필요합니다
 Anchor along the axis: free, start:<mm>, center:<mm>, end:<mm> or stretch:<mm>,<mm>	축 방향 앵커: free, start:<mm>, center:<mm>, end:<mm> 또는 stretch:<mm>,<mm>
 Angle in degrees, counter-clockwise	각도(도), 시계 반대 방향
+Aspects separated by commas, e.g. function,location	쉼표로 구분된 측면(예: function,location)
 Aspects separated by commas, e.g. function,location,document (document: the document kind & of the page designation; leaving it out removes its codes)	쉼표로 구분된 측면, 예: function,location,document(document: 페이지 식별자의 문서 종류 &, 생략하면 해당 코드가 제거됨)
 Aspects separated by commas, e.g. function,location,document; empty: one level per page designation	쉼표로 구분된 측면, 예: function,location,document, 비워 두면 페이지 식별자마다 한 레벨
 Assigns a function definition to a placed symbol (designations and scheme are taken over)	배치된 심볼에 기능 정의를 지정합니다(명칭과 스키마를 가져옴)
@@ -314,6 +315,9 @@ Function (= without the sign; empty: the parent's)	기능(= 기호 제외, 비�
 Function aspect (=) of the page; the devices on the page move along	페이지의 기능 측면(=). 페이지의 장치가 함께 이동합니다
 Function definition key	기능 정의 키
 Function filter (= A1, A*; empty = any)	기능 필터(= A1, A*, 비우면 모두)
+Functional assignment (==) the box sets; empty = inherited	박스가 설정하는 기능 할당(==). 비우면 상속
+Functional assignment aspect (==) of the page; the devices on the page move along	페이지의 기능 할당 측면(==). 페이지의 장치가 함께 이동합니다
+Functional assignment filter (==)	기능 할당 필터(==)
 Further device tags of the loop, separated by commas or blanks	쉼표나 공백으로 구분된 루프의 추가 장치 태그
 Fuse overview	퓨즈 개요
 Gap between devices side by side	나란히 배치된 장치 간 간격
@@ -369,6 +373,7 @@ Inner height in mm (0 = no limit)	내부 높이(mm, 0 = 제한 없음)
 Inner radius as a multiple of the thickness	두께의 배수로 나타낸 내측 반경
 Inner width in mm (0 = no limit)	내부 폭(mm, 0 = 제한 없음)
 Inserts a 3D macro as an assembly: anchored items at their place, the others relative to x / y on the face	3D 매크로를 어셈블리로 삽입합니다: 앵커가 있는 항목은 제자리에, 나머지는 면의 x / y를 기준으로
+Installation plan: the aspects of the device tags shown, comma separated (assignment, function, installation, location, other, product or ==, =, ++, +, #, -); all: the full tag	설치 평면도: 표시할 장치 태그의 측면, 쉼표로 구분(assignment, function, installation, location, other, product 또는 ==, =, ++, +, #, -). all: 전체 태그
 Installation site aspect (++) of the page; the devices on the page move along	페이지의 설치 장소 측면(++). 페이지의 장치가 함께 이동합니다
 Installation site filter (++)	설치 장소 필터(++)
 Integration profiles and status	통합 프로필 및 상태
@@ -427,8 +432,10 @@ Lists the T-junctions, corners, crossings and bridges with their routing and the
 Lists the accessories that fit a part or the parts of a device, and the parts an accessory fits (project parts, built-in and bundled catalogs)	부품 또는 장치의 부품에 맞는 액세서리와 액세서리가 맞는 부품을 나열합니다(프로젝트 부품, 내장 및 번들 카탈로그)
 Lists the copper bars developed flat: length, bends in their order, holes, problems, and the cutting from stock lengths	펼친 동바를 나열합니다: 길이, 순서대로의 굽힘, 구멍, 문제 및 재고 길이에서의 절단
 Lists the device descriptions of PLC hardware: imported ones, from the project parts and the built-in generic ones	PLC 하드웨어의 장치 설명을 나열합니다: 가져온 설명, 프로젝트 부품의 설명 및 기본 제공 일반 설명
+Lists the devices by their type (%, the type aspect of IEC 81346-1): the type set for them (property device.type_designation), else the type number of their part	장치를 유형별로 나열합니다(%, IEC 81346-1의 유형 관점): 설정된 유형(속성 device.type_designation), 없으면 부품의 형식 번호
 Lists the devices of the single-line diagram and the power devices of the schematic with their status: planned, engineered, not in the single-line diagram or not matching	단선도의 장치와 회로도의 전력 장치를 상태(계획됨, 설계됨, 단선도에 없음, 일치하지 않음)와 함께 나열합니다
 Lists the devices with cross references and assigned parts	상호 참조 및 지정된 부품과 함께 장치를 나열합니다
+Lists the devices with their letter-code class (set for the device in device.letter_class, from its symbol or from the product group of its part) and whether their letters fit the project's scheme	장치와 그 문자 코드 클래스(device.letter_class에서 장치에 설정, 심볼에서 또는 부품의 제품 그룹에서)를 나열하고 문자가 프로젝트 체계에 맞는지 표시합니다
 Lists the enclosures with their system, components (assembly), items per face and assemblies	시스템, 구성 요소(어셈블리), 면별 항목 및 어셈블리와 함께 외함을 나열합니다
 Lists the fluid device groups (valve terminals, service units, manifolds) with their devices in slot order	유체 장치 그룹(밸브 터미널, 서비스 유닛, 매니폴드)을 자리 순서대로 장치와 함께 나열합니다
 Lists the fluid devices with solenoids or links and the electrical devices linked to them	솔레노이드 또는 연결이 있는 유체 장치와 이에 연결된 전기 장치를 나열합니다
@@ -630,6 +637,9 @@ Operations	작업
 Option name	옵션 이름
 Option name, e.g. STARTER	옵션 이름(예: STARTER)
 Options and rules of the configurator	컨피규레이터의 옵션 및 규칙
+Other aspect (#) of the page; the devices on the page move along	페이지의 기타 측면(#). 페이지의 장치가 함께 이동합니다
+Other aspect (#) the box sets; empty = inherited	박스가 설정하는 기타 측면(#). 비우면 상속
+Other aspect filter (#)	기타 측면 필터(#)
 Other end of the wire, e.g. -X1:3: only this wire	전선의 다른 끝(예: -X1:3): 이 전선만
 Other end, e.g. -X1:3	다른 쪽 끝(예: -X1:3)
 Outer diameter in mm, 0 = estimated	외경(mm), 0 = 추정
@@ -893,7 +903,7 @@ Stock bar	원자재 바
 Stock length of rails, ducts and busbars	레일, 덕트 및 부스바의 재고 길이
 Stock length of the bars	바의 재고 길이
 Stores the calibrated factors	보정된 계수를 저장합니다
-Structure identifiers, aspects and work areas	구조 식별자, 측면 및 작업 영역
+Structure identifiers, aspects, work areas and letter codes	구조 식별자, 측면, 작업 영역 및 문자 코드
 Structure of the target page: different (default), always or never	대상 페이지의 구조: different(기본값), always 또는 never
 Subprojects, model options and the project data check	하위 프로젝트, 모델 옵션 및 프로젝트 데이터 검사
 Supply (voltage, earthing system, short-circuit currents) and installation conditions of the conductors; changes the given values	전원 공급(전압, 접지 계통, 단락 전류) 및 도체의 설치 조건. 지정된 값을 변경합니다
@@ -1083,6 +1093,7 @@ Y position in mm (downwards)	Y 위치(mm, 아래쪽 방향)
 Z of the point in mm from the rear wall of the enclosure	외함 후면 벽부터 점의 Z(mm)
 along needs the side auto	along에는 측면 auto가 필요합니다
 any, wires, cables or tubes	any, wires, cables 또는 tubes
+assignment (==), function (=), installation (++), location (+), other (#), product (-) or document (&)	assignment(==), function(=), installation(++), location(+), other(#), product(-) 또는 document(&)
 auto, above, below, left or right; drops the texts placed by hand	auto, above, below, left 또는 right. 수동으로 배치된 텍스트를 버립니다
 auto, tapped, through, rivet_nut, rivet, stud, clip or adhesive (rails: screwed or riveted)	auto, tapped, through, rivet_nut, rivet, stud, clip 또는 adhesive
 bare, ferrule, twin_ferrule, ring, fork, pin, blade, receptacle, or auto (as the layout sets ferrules)	bare, ferrule, twin_ferrule, ring, fork, pin, blade, receptacle 또는 auto(레이아웃의 페룰 설정을 따름)

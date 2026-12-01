@@ -9,6 +9,7 @@ Adds an image (e.g. the company logo) to a title block of the project; without a
 Adds the company's form library of the parts server (title blocks, report schemes, plot frames) to the project	将零件服务器上的公司表单库（标题栏、报表方案、图框）添加到项目中
 Adds the definitions and schemes of a property library file to the project	将属性库文件的定义和方案添加到项目中
 All project files of a folder	文件夹中的所有项目文件
+Also list the code of every object class	同时列出每个对象类别的代码
 Also return the facets: values of groups, manufacturers, catalogs, lifecycle and technical data with their counts	同时返回分面：组、制造商、目录、生命周期和技术数据的值及其数量
 Also save the project in this local file	同时将项目保存到此本地文件
 Also take over values changed on both sides since the last export	同时采用自上次导出以来双方都已更改的值
@@ -126,6 +127,7 @@ Lists the exports (built-in and of plugins): name for export, title, file extens
 Lists the folders and files of a Vault folder, or searches the file properties below it (or in the whole vault)	列出 Vault 文件夹中的文件夹和文件，或搜索其下（或整个 Vault）的文件属性
 Lists the project templates (the bundled ones and those of the templates folder: --templates / OPENECRAFT_TEMPLATES) with their parameters, formulas and the pages a condition leaves out	列出项目模板（内置模板和模板文件夹中的模板：--templates / OPENECRAFT_TEMPLATES）及其参数、公式和被条件省略的页
 Lists the reports (built-in and of plugins): name for report and title	列出报表（内置和插件的）：用于 report 的名称和标题
+Lists the schemes of letter codes for device tags (IEC 81346-2 and those of plugins) and the one of the project; with scheme, chooses the one new devices get and the check compares the tags with	列出设备标识符的字母代码方案（IEC 81346-2 及插件提供的方案）和项目的方案；使用 scheme 时选择新设备使用、检查用来比较标识符的方案
 Lists the users of the parts server (administrators only)	列出部件服务器的用户（仅限管理员）
 Loaded plugins (built-in and from the plugin folders of --plugins / OPENECRAFT_PLUGINS) with their commands, checks, reports and exports; enables or disables one for this session	已加载的插件（内置插件以及来自 --plugins / OPENECRAFT_PLUGINS 插件文件夹的插件）及其命令、检查、报表和导出；为本会话启用或禁用插件
 Local file to put into the vault	要放入 Vault 的本地文件
@@ -139,6 +141,7 @@ Name of a built-in template (list_structure_templates)	内置模板的名称 (li
 Name of a template (list_project_templates) or a template file	模板名称 (list_project_templates) 或模板文件
 Name of the importer (default: chosen by the extension)	导入器的名称（默认：按扩展名选择）
 Name of the knowledge vault (default Vault)	知识库名称（默认 Vault）
+Name of the scheme to choose; none = the letters of the symbols, unchecked	要选择的方案名称；none = 使用符号的字母，不检查
 Name of the template (default: its template name, otherwise the project name)	模板名称（默认：其模板名称，否则为项目名称）
 New accounts wait for the approval of an administrator (true) or sign in at once (false)	新帐户等待管理员批准 (true) 或立即登录 (false)
 New file name (save as)	新文件名（另存为）
@@ -209,6 +212,7 @@ Redoes the last undone change	恢复上次撤消的更改
 Remove the grants of the user or group (only of this role and scope, if given)	删除用户或组的授权（如已指定，则仅删除该角色和范围的授权）
 Remove the parts assigned so far	移除迄今已分配的部件
 Removes a file from a part on the parts server	从部件服务器上的部件中删除文件
+Rename the devices whose letters do not fit the scheme	重命名字母不符合方案的设备
 Replace a template of the same name	替换同名模板
 Replace the file at path if it exists	如果 path 处的文件已存在则替换
 Replace the project parts by their newer server versions	用服务器上的更新版本替换项目部件
@@ -276,6 +280,7 @@ Undoes the last change	撤消上次更改
 Unknown command: {}. Run openecraft-cli help for a list.	未知命令：{}。运行 openecraft-cli help 查看列表。
 Unknown example {}: see list_examples	未知示例 {}：请参阅 list_examples
 Unknown format {}: give oec, oecp or oecz	未知格式 {}：请指定 oec、oecp 或 oecz
+Unknown letter code scheme: {}	未知字母代码方案：{}
 Unknown page type: {} (schematic, overview, graphic, cover, mounting, drilling, installation_plan or a report of list_reports)	未知页面类型：{}（schematic、overview、graphic、cover、installation_plan 或 list_reports 中的报表）
 Unknown part {} (parts server: {})	未知部件 {}（部件服务器：{}）
 Unknown plugin: {}	未知插件：{}

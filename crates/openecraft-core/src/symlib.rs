@@ -91,6 +91,7 @@ impl Default for UserSymbol {
             name: "New symbol".into(),
             library: "User".into(),
             letter: "A".into(),
+            class: String::new(),
             func: Func::Main { mirror: false },
             domain: SymbolDomain::Electrical,
             default_label: String::new(),
@@ -416,6 +417,7 @@ pub fn from_def(def: &SymbolDef, existing: &[UserSymbol]) -> UserSymbol {
         name,
         library: "User".into(),
         letter: def.letter.into(),
+        class: existing.iter().find(|u| u.key == def.key).map(|u| u.class.clone()).unwrap_or_default(),
         func: def.func,
         domain: match def.category {
             Category::Fluid => SymbolDomain::Fluid,

@@ -1,8 +1,11 @@
 # English<TAB>Magyar – the website (website/): the page and its demos (texts without a line are shown in English). Sorted by the English text: cargo run -p openecraft-i18n --example tidy
 20 languages, switched while working: menus, generated reports and check messages follow at once.	20 nyelv, munka közben váltható: a menük, a létrehozott kimutatások és az ellenőrzési üzenetek azonnal követik.
+2009, one letter	2009, egy betű
+2009, two letters	2009, két betű
 3D	3D
 3D models	3D-modellek
 A click in a room puts them on the nearest wall at their mounting height or on the ceiling, drawn with the symbols of installation plans after IEC 60617-11.	Egy kattintás a helyiségben a legközelebbi falra helyezi őket a szerelési magasságukban vagy a mennyezetre, az IEC 60617-11 szerinti installációs tervek szimbólumaival rajzolva.
+A code has up to three letters: the main class, a subclass and a class below it, as in B, BG and BGB for a position switch. A tag may use the level that is precise enough.	Egy kód legfeljebb három betűből áll: a főosztály, egy alosztály és egy alatta lévő osztály, mint B, BG és BGB egy helyzetkapcsolónál. Egy azonosító azt a szintet használhatja, amely elég pontos.
 A command line, an MCP server for AI agents and plugins in any language add checks, reports, exports and commands.	Parancssor, MCP-szerver MI-ügynököknek és bármilyen nyelven írt bővítmények adnak hozzá ellenőrzéseket, kimutatásokat, exportokat és parancsokat.
 A community project for many years	Évek óta közösségi projekt
 A free, open source alternative to AutoCAD Electrical	Az AutoCAD Electrical ingyenes, nyílt forráskódú alternatívája
@@ -13,23 +16,31 @@ A link that opens this example at this place. Your changes are not part of it.	H
 A look inside	Pillantás a belsejébe
 A minute with OpenECraft: from the schematic to the panel in 3D	Egy perc az OpenECrafttal: a kapcsolási rajztól a 3D-s szekrényig
 A parts database with mounting data and 3D models, imports from EDZ, BMEcat and STEP, shared through the parts server.	Alkatrész-adatbázis szerelési adatokkal és 3D-modellekkel, importálás EDZ, BMEcat és STEP formátumból, megosztva az alkatrészszerveren keresztül.
+A project chooses its letter codes: IEC 81346-2 of 2009 with one or two letters, of 2019, or the older DIN 40719-2. The check reports tags that do not fit, and the devices can be renamed at once.	Egy projekt maga választja ki a betűkódjait: a 2009-es IEC 81346-2 egy vagy két betűvel, a 2019-es, vagy a régebbi DIN 40719-2. Az ellenőrzés jelzi a nem illeszkedő azonosítókat, és a készülékek egyszerre átnevezhetők.
+A reference designation names one object of a plant so that everyone means the same: =A1+CAB1-K1 is the device K1 that serves the function A1 and sits in the cabinet CAB1.	A referenciajelölés egy létesítmény egy objektumát nevezi meg úgy, hogy mindenki ugyanazt értse alatta: =A1+CAB1-K1 a K1 készülék, amely az A1 funkciót szolgálja, és a CAB1 szekrényben van.
 A scan or PDF of the drawing goes under a level, to scale by measuring one dimension. Find rooms detects the walls, doors and windows, Make rooms turns them into rooms.	A rajz szkennelt képe vagy PDF-je egy szint alá kerül, egy méret lemérésével méretarányosan. A Helyiségek felismerése megtalálja a falakat, ajtókat és ablakokat, a Helyiségek létrehozása helyiségeket készít belőlük.
 A schematic page of the demo project, drawn by OpenECraft	A bemutató projekt egy kapcsolási rajz oldala, az OpenECraft rajzolásában
 A tutorial from the first page	Oktatóanyag az első oldaltól
+A view the project defines for itself	Egy nézet, amelyet a projekt maga határoz meg
 About 330 IEC 60617 symbols, NFPA, GB, GOST and JIS sets, fluid power, P&ID and installation plans, and an editor for your own symbols.	Mintegy 330 IEC 60617 szimbólum, NFPA, GB, GOST és JIS készletek, fluidtechnika, P&ID és telepítési tervek, valamint szerkesztő a saját szimbólumokhoz.
 All documents in the repository	A tároló összes dokumentuma
 All of it is in the current release and described in the documentation.	Mindez megtalálható a jelenlegi kiadásban, és le van írva a dokumentációban.
 Answers about OpenECraft: is it free, where does it run, can it read EPLAN and DWG data, does it work offline, and is it ready for real projects?	Válaszok az OpenECraftról: ingyenes-e, hol fut, olvas-e EPLAN- és DWG-adatokat, működik-e offline, és készen áll-e valódi projektekre?
+Arrangement drawing of equipment	Berendezések elrendezési rajza
 Ask questions, show your projects and talk with other users and the developers on the Discord server of the project.	Tegyél fel kérdéseket, mutasd meg a projektjeidet, és beszélgess más felhasználókkal és a fejlesztőkkel a projekt Discord-szerverén.
+Aspect	Aspektus
+Aspects and their signs	Aspektusok és jeleik
 At a glance	Áttekintés
 AutoCAD Electrical adds electrical controls design to AutoCAD. OpenECraft is a program of its own for the same work: device-oriented schematics, reports and the panel in 3D, free and on any operating system. It is young, and this page says where.	Az AutoCAD Electrical villamos vezérléstervezéssel egészíti ki az AutoCAD-et. Az OpenECraft önálló program ugyanerre a munkára: készülékorientált kapcsolási rajzok, kimutatások és a szekrény 3D-ben, ingyen és bármely operációs rendszeren. Fiatal program, és ez az oldal megmondja, miben.
 Autodesk, AutoCAD and DWG are trademarks of Autodesk, Inc. OpenECraft is not affiliated with Autodesk.	Az Autodesk, az AutoCAD és a DWG az Autodesk, Inc. védjegyei. Az OpenECraft nem áll kapcsolatban az Autodeskkel.
+Basic rules: aspects, levels, designation of relations	Alapszabályok: aspektusok, szintek, kapcsolatok jelölése
 Before you switch	Mielőtt váltana
 Bill of materials, terminal, cable and plug diagrams as live pages, own drawn forms and a project check that follows every change.	Anyagjegyzék, sorkapocs-, kábel- és csatlakozótervek naprakészen tartott oldalakként, saját rajzolt űrlapok és minden változást követő projektellenőrzés.
 Both are free and open source. QElectroTech is a long-standing program for drawing electrical schematics. OpenECraft is younger and device-oriented: the schematic is a model that writes the reports, checks itself and carries on into the panel layout.	Mindkettő ingyenes és nyílt forráskódú. A QElectroTech régóta bevált program villamos kapcsolási rajzok rajzolásához. Az OpenECraft fiatalabb és készülékorientált: a kapcsolási rajz egy modell, amely megírja a kimutatásokat, ellenőrzi önmagát, és a szekrényelrendezésben folytatódik.
 Browse the symbols	Szimbólumok böngészése
 Building installation	Épületinstalláció
 Built for scripts and AI agents	Szkriptekhez és MI-ügynökökhöz készült
+Cable diagrams	Kábeltervek
 Cable length and voltage drop	Kábelhossz és feszültségesés
 Calculate	Számítás
 Calculate the voltage drop	Feszültségesés kiszámítása
@@ -39,7 +50,9 @@ Categories	Kategóriák
 Chat on Discord	Csevegés a Discordon
 Choose Insert as report page to put the diagram into the project. The pages update when the schematic changes.	A Beszúrás kimutatásoldalként paranccsal a terv a projektbe kerül. Az oldalak frissülnek, ha a kapcsolási rajz változik.
 Choose a file first	Először válasszon fájlt
+Circuit diagram	Kapcsolási rajz
 Circuits as a single-line diagram	Áramkörök egyvonalas rajzként
+Classes of objects and their letter codes	Objektumosztályok és betűkódjaik
 Click to explore the panel	Kattintson a szekrény felfedezéséhez
 Click to work in the editor	Kattintson a szerkesztőben való munkához
 Climate of the enclosure	Szekrényklíma
@@ -48,10 +61,13 @@ Coils and contacts form one device with live cross references and contact images
 Coming from EPLAN or AutoCAD Electrical	Váltás EPLAN-ról vagy AutoCAD Electricalról
 Command line and MCP	Parancssor és MCP
 Commercial, proprietary	Kereskedelmi, zárt forráskódú
+Common devices in the four ways of writing	Gyakori készülékek a négy írásmódban
 Community	Közösség
 Comparison	Összehasonlítás
 Concepts: devices with tags, structure identifiers after IEC 81346, cross references, macros and generated report pages, as in other device-oriented tools.	Fogalmak: készülékek azonosítókkal, struktúraazonosítók az IEC 81346 szerint, kereszthivatkozások, makrók és létrehozott kimutatásoldalak, ahogy más készülékközpontú eszközökben is.
 Conductor sizing, short circuit and selectivity, load calculation, EMC and safety functions after ISO 13849-1.	Vezetékméretezés, rövidzárlat és szelektivitás, terhelésszámítás, EMC és biztonsági funkciók az ISO 13849-1 szerint.
+Connection and terminal diagrams	Bekötési és sorkapocstervek
+Construction works and building services (RDS-CW)	Építmények és épületgépészet (RDS-CW)
 Copy link	Hivatkozás másolása
 Copy this link:	Másolja ki ezt a hivatkozást:
 Cost and license	Költség és licenc
@@ -72,6 +88,7 @@ Device-oriented electrical engineering; panel layout in 3D, fluid power and more
 Device-oriented schematics	Készülékközpontú kapcsolási rajzok
 Devices at real size on rails and plates, virtual wiring with duct fill levels, drilling data, enclosure climate, rooms and buildings.	Készülékek valós méretben síneken és lapokon, virtuális huzalozás a csatornák telítettségével, fúrási adatok, szekrényklíma, helyiségek és épületek.
 Distribution boards	Elosztók
+Document kinds of IEC 61355	Az IEC 61355 dokumentumfajtái
 Does OpenECraft work offline?	Működik az OpenECraft offline?
 Download the PDF	PDF letöltése
 Download the latest release	A legújabb kiadás letöltése
@@ -89,7 +106,9 @@ EPLAN Electric P8 is the established tool of control panel engineering. OpenECra
 EPLAN and EPLAN Electric P8 are trademarks of EPLAN GmbH & Co. KG. Autodesk, AutoCAD and AutoCAD Electrical are trademarks of Autodesk, Inc. QElectroTech is the name of an independent open source project.	Az EPLAN és az EPLAN Electric P8 az EPLAN GmbH & Co. KG védjegyei. Az Autodesk, az AutoCAD és az AutoCAD Electrical az Autodesk, Inc. védjegyei. A QElectroTech egy független nyílt forráskódú projekt neve.
 EPLAN is a trademark of EPLAN GmbH & Co. KG. OpenECraft is not affiliated with EPLAN.	Az EPLAN az EPLAN GmbH & Co. KG védjegye. Az OpenECraft nem áll kapcsolatban az EPLAN-nal.
 EPLAN parts XML, BMEcat catalogs and the CSV and JSON parts files of OpenECraft.	EPLAN alkatrész-XML, BMEcat-katalógusok, valamint az OpenECraft CSV- és JSON-alkatrészfájljai.
+Each aspect is a tree: an identifier can have levels, as in =A1.P2 for the second pump of the plant A1.	Minden aspektus egy fa: egy azonosítónak lehetnek szintjei, mint =A1.P2 az A1 létesítmény második szivattyújánál.
 Each example builds on the one before: from push buttons and lamps through a self-holding relay and a star-delta starter to PLC, panel layout and whole buildings.	Minden példa az előzőre épül: nyomógomboktól és jelzőlámpáktól egy öntartó relén és egy csillag-delta indítón át a PLC-ig, a szekrényelrendezésig és teljes épületekig.
+Edition	Kiadás
 Electrical CAD for schematics, cabinet layouts and building installation	Villamos CAD kapcsolási rajzokhoz, szekrényelrendezésekhez és épületvillamossághoz
 Electrical CAD with disciplines for control cabinets, building automation and electrical installation	Villamos CAD kapcsolószekrények, épületautomatizálás és villanyszerelés szakterületeivel
 Electrical controls design as a toolset of AutoCAD	Vezérlések villamos tervezése az AutoCAD eszközkészleteként
@@ -187,6 +206,8 @@ IEC 60617 for schematics, with NFPA, GB, GOST and JIS sets, ISO 1219 for fluid p
 IEC 60617 symbols, structure identifiers after IEC 81346 and reports as in industry, so what is learned carries over to other tools.	IEC 60617 szimbólumok, struktúraazonosítók az IEC 81346 szerint és kimutatások, mint az iparban, így a tanultak más eszközökben is hasznosíthatók.
 Import parts into Devices › Parts management from CSV, BMEcat, EPLAN parts XML or EDZ files, or use the example catalog.	Importáljon alkatrészeket a Készülékek › Alkatrészkezelés pontba CSV-, BMEcat-, EPLAN alkatrész-XML- vagy EDZ-fájlokból, vagy használja a mintakatalógust.
 In Master data › Forms, switch the terminal diagram to its graphical form or choose its columns.	A Törzsadatok › Űrlapok alatt állítsa át a sorkapocstervet grafikus formájára, vagy válassza ki az oszlopait.
+In OpenECraft	Az OpenECraftban
+In OpenECraft a project chooses one of these schemes in the structure management: new devices get its letters, the check reports the tags that do not fit, and one click renames them. Plugins add the schemes of a company.	Az OpenECraftban a projekt a struktúrakezelésben választja ki az egyik sémát: az új készülékek annak betűit kapják, az ellenőrzés jelzi a nem illeszkedő azonosítókat, és egy kattintással átnevezhetők. A bővítmények egy vállalat sémáit adják hozzá.
 In OpenECraft an imported drawing becomes the graphics of a schematic page, and every page of a project is exported as DXF or DWG.	Az OpenECraftban az importált rajz egy kapcsolásirajz-oldal grafikája lesz, és a projekt minden oldala exportálható DXF vagy DWG formátumba.
 In OpenECraft the terminal diagram is a report: it is written from the terminals of the schematic and follows every change. You draw the circuit, not the list.	Az OpenECraftban a sorkapocsterv kimutatás: a kapcsolási rajz sorkapcsaiból készül, és minden változást követ. Ön az áramkört rajzolja, nem a listát.
 In a project file on your computer. Nothing is uploaded. A team can run the project server in its own network to work on shared projects.	Egy projektfájlban, az Ön számítógépén. Semmi nem töltődik fel. Egy csapat a saját hálózatában futtathatja a projektszervert, hogy közös projekteken dolgozzon.
@@ -224,6 +245,9 @@ Look at a DXF or DWG drawing and save it as SVG, PDF or the other of the two for
 Looking for a free alternative to EPLAN Electric P8 or AutoCAD Electrical, or for more than drawing schematics? Here is how OpenECraft compares: what it does, what the others are known for, and where OpenECraft is still young.	Ingyenes alternatívát keres az EPLAN Electric P8 vagy az AutoCAD Electrical helyett, vagy többet, mint kapcsolási rajzok rajzolása? Így viszonyul hozzájuk az OpenECraft: mit tud, miről ismertek a többiek, és hol fiatal még az OpenECraft.
 Looking for an open source alternative to EPLAN or AutoCAD Electrical? How OpenECraft compares in license, platforms and features, and where it is still young.	Nyílt forráskódú alternatívát keres az EPLAN vagy az AutoCAD Electrical helyett? Hogyan viszonyul az OpenECraft licenc, platformok és funkciók tekintetében, és hol fiatal még.
 Made for your work	Az Ön munkájához készült
+Manufacturing and processing systems (RDS-MS)	Gyártó- és feldolgozórendszerek (RDS-MS)
+Many CAE programs add two signs that build on the standard: == for a functional assignment above the functions and ++ for the installation site above the locations.	Sok CAE-program két, a szabványra épülő jelet ad hozzá: == a funkciók feletti funkcionális hozzárendeléshez és ++ a szerelési helyek feletti telepítési helyhez.
+Many codes of two letters stay as they were. Some move: a push button is -SF in the edition of 2009 and -SJ in the edition of 2019, a brake -QL and -RL.	Sok kétbetűs kód változatlan marad. Néhány megváltozik: a nyomógomb a 2009-es kiadásban -SF, a 2019-esben -SJ, a fék -QL, illetve -RL.
 Maturity	Érettség
 Menu	Menü
 More examples	További példák
@@ -295,6 +319,8 @@ PDF, DXF, DWG and SVG; the panel as glTF, STEP, IGES, IFC and JT; connectors for
 PLC and automation	PLC és automatizálás
 Page not found	Az oldal nem található
 Page not found – OpenECraft	Az oldal nem található – OpenECraft
+Pages and structure boxes carry the aspects, devices take them, and tags show only what differs from their page.	Az oldalak és a struktúrakeretek hordozzák az aspektusokat, a készülékek átveszik őket, és az azonosítók csak azt mutatják, ami eltér az oldaluktól.
+Pages carry a document kind with codes of the project, and the navigator groups the devices by their type as well.	Az oldalak a projekt kódjaival dokumentumfajtát hordoznak, és a navigátor a készülékeket típus szerint is csoportosítja.
 Paid license	Fizetős licenc
 Panel builders	Kapcsolószekrény-gyártók
 Panel layout in 3D	Szekrényelrendezés 3D-ben
@@ -302,6 +328,7 @@ Parts and data portal	Alkatrészek és adatportál
 Parts come in from CSV, BMEcat, EPLAN parts XML and EDZ files, with STEP models for the panel.	Az alkatrészek CSV-, BMEcat-, EPLAN alkatrész-XML- és EDZ-fájlokból érkeznek, STEP-modellekkel a szekrényhez.
 Parts file (EDZ, XML, CSV, JSON)	Alkatrészfájl (EDZ, XML, CSV, JSON)
 Parts in the documentation	Alkatrészek a dokumentációban
+Parts list	Alkatrészlista
 Parts server, project server and the web editor as Docker images for your own network.	Alkatrészszerver, projektszerver és a webes szerkesztő Docker-képfájlokként a saját hálózatához.
 Parts: EDZ files of the EPLAN Data Portal and EPLAN XML part files are imported with their data; the 2D window macros of EDZ files become symbols and their 3D macros the 3D model of the part.	Alkatrészek: az EPLAN Data Portal EDZ-fájljai és az EPLAN XML alkatrészfájlok az adataikkal együtt importálhatók; az EDZ-fájlok 2D ablakmakróiból szimbólumok, 3D makróiból pedig az alkatrész 3D modellje lesz.
 Pick DXF or DWG. The drawing has the pages with their frames, symbols, wires and texts.	Válassza a DXF vagy a DWG formátumot. A rajz az oldalakat tartalmazza kereteikkel, szimbólumaikkal, vezetékeikkel és szövegeikkel.
@@ -311,6 +338,7 @@ Platforms	Platformok
 Platforms and data	Platformok és adatok
 Pneumatic and hydraulic circuits linked to the electrics, wire harnesses with KBL export and nailboards.	A villamos részhez kapcsolt pneumatikus és hidraulikus körök, kábelkötegek KBL-exporttal és szerelőtáblák.
 Potentials with colours and cross-sections, cables with cores, automatic wire, device and page numbering.	Potenciálok színekkel és keresztmetszetekkel, kábelek erekkel, a vezetékek, készülékek és oldalak automatikus számozása.
+Power supply systems (RDS-PS)	Energiaellátó rendszerek (RDS-PS)
 Production data	Gyártási adatok
 Project check	Projektellenőrzés
 Projects of other electrical CAD programs cannot be imported yet; a project is drawn anew in OpenECraft.	Más villamos CAD-programok projektjei még nem importálhatók; a projektet az OpenECraftban újra meg kell rajzolni.
@@ -319,10 +347,14 @@ Public	Nyilvános
 Push button	Nyomógomb
 QElectroTech is the name of an independent open source project. OpenECraft is not affiliated with it.	A QElectroTech egy független nyílt forráskódú projekt neve. Az OpenECraft nem áll vele kapcsolatban.
 Questions and answers about OpenECraft	Kérdések és válaszok az OpenECraftról
+Read about the designations	Olvasson a jelölésekről
 Read the answers	A válaszok elolvasása
 Read the documentation	A dokumentáció elolvasása
 Read the guides	Az útmutatók elolvasása
 Read the news	A hírek elolvasása
+Reference designations	Referenciajelölések
+Reference designations after IEC 81346	Referenciajelölések az IEC 81346 szerint
+Reference designations after IEC 81346 – OpenECraft	Referenciajelölések az IEC 81346 szerint – OpenECraft
 Report a problem	Hiba bejelentése
 Reports and checks	Kimutatások és ellenőrzések
 Reports that write themselves	Kimutatások, amelyek megírják önmagukat
@@ -355,6 +387,7 @@ Sheet {} of the example: {}	A példa {}. lapja: {}
 Short guides for common tasks in OpenECraft: terminal diagram, wire list, bill of materials and DXF or DWG export, each with a live demo to try.	Rövid útmutatók az OpenECraft gyakori feladataihoz: sorkapocsterv, vezetéklista, anyagjegyzék és DXF- vagy DWG-exportálás, mindegyikhez kipróbálható élő bemutatóval.
 Short guides for the documents a control cabinet needs. Each opens the live demo at the step it describes, so you can try it before you install anything.	Rövid útmutatók azokhoz a dokumentumokhoz, amelyekre egy kapcsolószekrénynek szüksége van. Mindegyik az általa leírt lépésnél nyitja meg az élő bemutatót, így kipróbálhatja, mielőtt bármit telepítene.
 Short guides: terminal diagram, wire list, bill of materials, DXF and DWG export.	Rövid útmutatók: sorkapocsterv, vezetéklista, anyagjegyzék, DXF- és DWG-exportálás.
+Sign	Jel
 Single functions of OpenECraft for a value or a file of your own. They run in your browser with the code of the editor: nothing is uploaded, and nothing needs an account.	Az OpenECraft egyes funkciói saját értékhez vagy saját fájlhoz. A böngészőjében futnak a szerkesztő kódjával: semmi nem töltődik fel, és semmihez nem kell fiók.
 Single-phase or DC	Egyfázisú vagy DC
 Size of the drawing	A rajz mérete
@@ -372,6 +405,7 @@ Tap to explore the panel	Koppintson a szekrény felfedezéséhez
 Tap to work in the editor	Koppintson a szerkesztőben való munkához
 Teach electrical planning with free, open source CAE software that runs in the browser: a tutorial, example projects from the first circuit up and 20 languages.	Tanítson villamos tervezést ingyenes, nyílt forráskódú CAE-szoftverrel, amely a böngészőben fut: oktatóanyag, példaprojektek az első áramkörtől kezdve és 20 nyelv.
 Teams and revisions	Csapatok és revíziók
+Templates start the structure of a machine, a manufacturing line, a power supply system or a building.	A sablonok egy gép, egy gyártósor, egy energiaellátó rendszer vagy egy épület struktúráját indítják el.
 Terminals with the same tag form a strip; the terminal diagram lists every terminal with both of its sides.	Az azonos azonosítójú sorkapcsok egy lécet alkotnak; a sorkapocsterv minden sorkapcsot mindkét oldalával felsorol.
 Terminals, plugs and PLC in the documentation	Sorkapcsok, csatlakozódugók és PLC a dokumentációban
 Terminals, plugs, PLC	Sorkapcsok, csatlakozódugók, PLC
@@ -379,8 +413,11 @@ The Connection list shows the connections of a schematic that has no panel layou
 The Strips / plugs navigator shows each strip in rail order; a click shows a placed terminal in the schematic.	A Lécek / csatlakozódugók navigátor minden lécet a sín szerinti sorrendben mutat; egy kattintás megmutatja az elhelyezett sorkapcsot a kapcsolási rajzon.
 The bill of materials sums the parts of the devices, terminals, cables, harnesses, panel layout material, ferrules and marker material.	Az anyagjegyzék összesíti a készülékek, sorkapcsok, kábelek, kábelkötegek, a szekrényelrendezés anyagai, az érvéghüvelyek és a jelölőanyagok alkatrészeit.
 The calculations in the documentation	A számítások a dokumentációban
+The classes are named after the inherent function of the object, what it does by its nature, and not after the use it has in one plant.	Az osztályokat az objektum eredendő funkciójáról nevezték el, arról, amit természeténél fogva tesz, és nem arról, amire egy adott létesítményben használják.
 The demo could not start in this browser. It needs WebGL and WebAssembly.	A bemutató nem indult el ebben a böngészőben. WebGL és WebAssembly szükséges hozzá.
+The device itself is the last level of the product aspect: its letter code after IEC 81346-2 says what it is for, its number tells it apart.	Maga a készülék a termékaspektus utolsó szintje: az IEC 81346-2 szerinti betűkódja megmondja, mire szolgál, a száma pedig megkülönbözteti a többitől.
 The drawing is put on a page as OpenECraft imports it into a project: a drawing larger than the sheet is scaled to fit.	A rajz úgy kerül az oldalra, ahogyan az OpenECraft egy projektbe importálja: a lapnál nagyobb rajzot a program a laphoz méretezi.
+The edition of 2019	A 2019-es kiadás
 The example projects include a conveyor with PLC and control cabinet, a pump station with structure identifiers, two bayed floor-standing enclosures with busbars and climate, and the main low-voltage distribution of an industrial plant. Open them in the live demo or in the web editor.	A példaprojektek között van egy szállítószalag PLC-vel és kapcsolószekrénnyel, egy szivattyútelep struktúraazonosítókkal, két sorolt, padlón álló szekrény gyűjtősínekkel és klímával, valamint egy ipari üzem kisfeszültségű főelosztója. Nyissa meg őket az élő bemutatóban vagy a webes szerkesztőben.
 The example projects with their sheets as pictures, their PDF and a link that opens them in the live demo.	A mintaprojektek lapjaikkal képként, PDF-jükkel és egy hivatkozással, amely megnyitja őket az élő bemutatóban.
 The examples include building services with water supply and PV storage, transformer-rated metering with PV and grid protection, and an office building with roof, stair and installation.	A példák között van épületgépészet vízellátással és napelemes tárolóval, áramváltós mérés napelemmel és hálózatvédelemmel, valamint egy irodaépület tetővel, lépcsővel és szereléssel.
@@ -390,13 +427,17 @@ The first {} of {} parts	Az első {} a(z) {} alkatrészből
 The first {} of {} rows	Az első {} sor a(z) {} sorból
 The full editor as a web application. Nothing to install, your projects stay on your computer.	A teljes szerkesztő webalkalmazásként. Nincs mit telepíteni, a projektjei a számítógépén maradnak.
 The items become devices with tags in their rooms, and a generated single-line page shows every circuit with its protective device and cable.	Az elemekből azonosítóval ellátott készülékek lesznek a helyiségeikben, és egy létrehozott egyvonalas oldal minden áramkört megmutat a védőkészülékével és a kábelével.
+The letter N stands for covering objects, and spaces such as rooms have a classification of their own.	Az N betű a burkoló objektumokat jelöli, a terek, például a helyiségek pedig saját osztályozással rendelkeznek.
 The limit is yours to set: 3 % is common for lighting and 5 % for other loads, and the regulations of your country decide.	A határértéket Ön adja meg: világításnál 3%, egyéb fogyasztóknál 5% a szokásos, és az Ön országának előírásai a mérvadók.
 The links to the source code, the downloads and the documentation lead to other sites, which have privacy notices of their own.	A forráskódra, a letöltésekre és a dokumentációra mutató hivatkozások más webhelyekre vezetnek, amelyeknek saját adatvédelmi tájékoztatójuk van.
 The live demo runs the editor's own code in your browser; the web editor is the whole program, nothing to install.	Az élő bemutató a szerkesztő saját kódját futtatja az Ön böngészőjében; a webes szerkesztő a teljes program, nincs mit telepíteni.
 The live demos, the console and the exports run in your browser. The project you edit here is not sent anywhere.	Az élő bemutatók, a konzol és az exportok az Ön böngészőjében futnak. Az itt szerkesztett projektet a rendszer sehová sem küldi el.
 The name is used only to compare, and what this page says about the other product is general public information as of November 2026.	A nevet csak összehasonlításra használjuk, és amit ez az oldal a másik termékről mond, az 2026. novemberi állapot szerinti általános, nyilvános információ.
+The page gives the general content of the standards in our own words. It does not replace the standards, which alone are binding.	Az oldal a szabványok általános tartalmát saját szavainkkal adja vissza. Nem helyettesíti a szabványokat, egyedül azok kötelező érvényűek.
+The pages of a project carry a document kind after the sign &: a technical area (E for electrical engineering) and the class of the document. The full name of a page, =A1+CAB1&EFS/3, says what the page is about and what kind of drawing it is.	Egy projekt oldalai a & jel után dokumentumfajtát viselnek: egy műszaki területet (E a villamosmérnöki területhez) és a dokumentum osztályát. Egy oldal teljes neve, =A1+CAB1&EFS/3, megmondja, miről szól az oldal, és milyen fajta rajz.
 The panel in 3D	A szekrény 3D-ben
 The parts of all devices, terminals, cables and the panel, summed into one list.	Az összes készülék, sorkapocs, kábel és a szekrény alkatrészei egyetlen listában összesítve.
+The parts of the series	A sorozat részei
 The project check follows every change and leads to the place of each message, so students see their mistakes at once.	A projektellenőrzés minden változást követ, és minden üzenet helyére elvezet, így a tanulók azonnal látják a hibáikat.
 The reactance of the cable is taken as 0.08 mΩ per metre. It matters for large cross-sections and a low power factor.	A kábel reaktanciáját méterenként 0,08 mΩ értékkel vesszük figyelembe. Nagy keresztmetszeteknél és kis teljesítménytényezőnél számít.
 The resistivity is the one of the conductor in operation, 1.25 times its value at 20 °C (IEC 60364-5-52): 0.0225 Ω·mm²/m for copper and 0.036 Ω·mm²/m for aluminium.	A fajlagos ellenállás az üzemelő vezetőé, a 20 °C-on érvényes érték 1,25-szöröse (IEC 60364-5-52): réznél 0,0225 Ω·mm²/m, alumíniumnál 0,036 Ω·mm²/m.
@@ -405,6 +446,8 @@ The routed wires as a checklist for the workshop, with the current wire in 3D, i
 The same export is a command of the command line and the MCP server, so a script can write the drawings of every project.	Ugyanez az export a parancssor és az MCP-szerver parancsa, így egy szkript minden projekt rajzait kiírhatja.
 The same project, seen in the workshop: enclosure, rails, ducts and devices at real size, with the wires routed through the ducts. Switch between the enclosures, the rooms and the site of an example.	Ugyanaz a projekt a műhelyből nézve: szekrény, sínek, csatornák és készülékek valós méretben, a vezetékek a csatornákon át vezetve. Váltson egy példa szekrényei, helyiségei és telke között.
 The schematic editor with ribbon and page navigator	A kapcsolásirajz-szerkesztő menüszalaggal és oldalnavigátorral
+The series replaced IEC 61346 and, in Germany, DIN 40719-2. Older schematics still show its letters, such as -H1 for a signal lamp and -V1 for a diode.	A sorozat váltotta fel az IEC 61346-ot és Németországban a DIN 40719-2-t. Régebbi kapcsolási rajzokon még a betűi láthatók, például -H1 jelzőlámpához és -V1 diódához.
+The structure management defines the identifiers with their descriptions and shows their levels as a tree, as the navigator does with pages and devices.	A struktúrakezelés meghatározza az azonosítókat a leírásukkal, és a szintjeiket faként mutatja, ahogy a navigátor az oldalakat és a készülékeket.
 The symbol library of OpenECraft, the free open source electrical CAE: IEC 60617, NFPA, GB, GOST, JIS, fluid power, P&ID and installation plan symbols.	Az OpenECraft, az ingyenes, nyílt forráskódú villamos CAE szimbólumkönyvtára: IEC 60617, NFPA, GB, GOST, JIS, fluidtechnikai, P&ID- és villanyszerelési tervszimbólumok.
 The symbol library, the example projects, tools for your own files, guides, the documentation and the news.	A szimbólumkönyvtár, a mintaprojektek, eszközök a saját fájljaihoz, útmutatók, a dokumentáció és a hírek.
 The table shows the main data of at most 500 parts; the CSV and JSON files have all parts with all their data.	A táblázat legfeljebb 500 alkatrész fő adatait mutatja; a CSV- és JSON-fájlok minden alkatrészt tartalmaznak az összes adatukkal.
@@ -445,13 +488,18 @@ Voltage drop calculator, DXF and DWG viewer, EDZ and parts file viewer: in your 
 Voltage drop in percent	Feszültségesés százalékban
 WSCAD is a trademark of WSCAD GmbH. OpenECraft is not affiliated with WSCAD.	A WSCAD a WSCAD GmbH védjegye. Az OpenECraft nem áll kapcsolatban a WSCAD-dal.
 WSCAD is an established electrical CAD for control cabinets, building automation and installation. OpenECraft covers schematics, the panel in 3D and installation plans in one free program for any operating system. It is young, and this page says where.	A WSCAD bevált villamos CAD kapcsolószekrényekhez, épületautomatizáláshoz és villanyszereléshez. Az OpenECraft a kapcsolási rajzokat, a 3D-s szekrényt és a villanyszerelési terveket egyetlen ingyenes programban fedi le, bármely operációs rendszeren. Fiatal program, és ez az oldal megmondja, miben.
+What =A1+CAB1-K1 says: the aspects function, product, location and type, their levels and the parts of IEC 81346.	Mit mond az =A1+CAB1-K1: a funkció, termék, szerelési hely és típus aspektusok, szintjeik és az IEC 81346 részei.
 What OpenECraft does today	Amit az OpenECraft ma tud
+What a reference designation such as =A1+CAB1-K1 says: its aspects and levels, the parts of IEC 81346 and the document kinds of IEC 61355.	Mit mond egy referenciajelölés, például =A1+CAB1-K1: aspektusai és szintjei, az IEC 81346 részei és az IEC 61355 dokumentumfajtái.
 What comes across	Mi hozható át
 What comes across, and what does not yet.	Mi vihető át, és mi még nem.
 What is new in every release, with a feed for your feed reader.	Az egyes kiadások újdonságai, hírcsatornával a hírolvasójához.
+What it answers	Mire ad választ
 What it does not read, such as hatches and pictures, is listed below the drawing.	Amit nem olvas be, például a sraffozásokat és a képeket, a rajz alatt sorolja fel.
 What it reads	Mit olvas be
 What people ask before they try it: the cost, the platforms, the data of other tools and how far the project is.	Amit az emberek kérdeznek, mielőtt kipróbálnák: a költség, a platformok, más eszközök adatai és az, hogy hol tart a projekt.
+What the object is for: =PUMP1, =A1	Mire szolgál az objektum: =PUMP1, =A1
+What the object is: -K1, or -U1-K1 inside the assembly U1	Mi az objektum: -K1, vagy -U1-K1 az U1 szerelvényen belül
 What your shop gets	Amit a cége kap
 When you want a free, long-standing open source program for drawing electrical schematics.	Ha ingyenes, régóta létező nyílt forráskódú programot szeretne villamos kapcsolási rajzok rajzolására.
 When you want schematics, reports, panel layout in 3D and the workshop in one free program, on any operating system or in the browser and open to scripts and AI agents, and a young project suits you.	Ha kapcsolási rajzokat, kimutatásokat, 3D-s szekrényelrendezést és a műhelyt szeretné egyetlen ingyenes programban, bármely operációs rendszeren vagy a böngészőben, szkriptek és MI-ügynökök számára nyitottan, és egy fiatal projekt megfelel Önnek.
@@ -460,11 +508,13 @@ When your customers ask for their project files, your company has standardised o
 Where OpenECraft is still young	Ahol az OpenECraft még fiatal
 Where are my projects stored?	Hol tárolódnak a projektjeim?
 Where do I get help?	Hol kapok segítséget?
+Where the object is: +CAB1, +L01.R101	Hol van az objektum: +CAB1, +L01.R101
 Whether you build control cabinets, plan buildings or teach: see what OpenECraft does for you, and how it compares with the tools you know.	Akár kapcsolószekrényeket épít, akár épületeket tervez vagy tanít: nézze meg, mit tesz Önért az OpenECraft, és hogyan viszonyul az Ön által ismert eszközökhöz.
 Which formats can it export?	Milyen formátumokba tud exportálni?
 Which one fits?	Melyik illik Önhöz?
 Which operating systems does OpenECraft run on?	Mely operációs rendszereken fut az OpenECraft?
 Which standards do the symbols follow?	Mely szabványokat követik a szimbólumok?
+Which type the object is, new in the edition of 2022: %3RT2015	Milyen típusú az objektum, újdonság a 2022-es kiadásban: %3RT2015
 Why it suits a classroom	Miért illik a tanórákhoz
 Why people look at OpenECraft	Miért figyelnek fel az OpenECraftra
 Width × height × depth (mm)	Szélesség × magasság × mélység (mm)
@@ -482,6 +532,7 @@ Yes. The desktop program needs no internet connection. The web editor runs in yo
 commands for scripts and AI agents	parancs szkriptekhez és MI-ügynökökhöz
 contributors	közreműködő
 example projects	példaprojekt
+in preparation	előkészületben
 k is 2 for a single-phase or DC circuit, where the current flows there and back, and 1.732, the square root of 3, for a three-phase circuit with the voltage between the lines.	A k értéke 2 egyfázisú vagy egyenáramú áramkörnél, ahol az áram oda és vissza folyik, és 1,732, azaz 3 négyzetgyöke háromfázisú áramkörnél, a vonali feszültséggel számolva.
 languages	nyelv
 none up to 240 mm²	240 mm²-ig egyik sem

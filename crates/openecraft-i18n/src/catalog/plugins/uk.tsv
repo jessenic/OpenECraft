@@ -59,6 +59,7 @@ Ambient temperature of the conductors in °C	Температура навкол
 An outline needs {} points at least	Контуру потрібно щонайменше {} точок
 Anchor along the axis: free, start:<mm>, center:<mm>, end:<mm> or stretch:<mm>,<mm>	Прив’язка вздовж осі: free, start:<mm>, center:<mm>, end:<mm> або stretch:<mm>,<mm>
 Angle in degrees, counter-clockwise	Кут у градусах, проти годинникової стрілки
+Aspects separated by commas, e.g. function,location	Аспекти через кому, напр. function,location
 Aspects separated by commas, e.g. function,location,document (document: the document kind & of the page designation; leaving it out removes its codes)	Аспекти через кому, напр. function,location,document (document: вид документа & у позначенні сторінки; без нього його коди видаляються)
 Aspects separated by commas, e.g. function,location,document; empty: one level per page designation	Аспекти через кому, напр. function,location,document; порожньо: один рівень на позначення сторінки
 Assigns a function definition to a placed symbol (designations and scheme are taken over)	Призначає визначення функції розміщеному символу (позначення та схема переносяться)
@@ -316,6 +317,9 @@ Function (= without the sign; empty: the parent's)	Функція (= без зн
 Function aspect (=) of the page; the devices on the page move along	Аспект функції (=) сторінки; пристрої сторінки переміщуються разом із нею
 Function definition key	Ключ визначення функції
 Function filter (= A1, A*; empty = any)	Фільтр функції (= A1, A*; порожньо = будь-яка)
+Functional assignment (==) the box sets; empty = inherited	Функціональна належність (==), яку задає рамка; порожньо = успадковується
+Functional assignment aspect (==) of the page; the devices on the page move along	Аспект функціональної належності (==) сторінки; пристрої сторінки переміщуються разом із нею
+Functional assignment filter (==)	Фільтр функціональної належності (==)
 Further device tags of the loop, separated by commas or blanks	Інші позначення пристроїв контуру, розділені комами або пробілами
 Fuse overview	Огляд запобіжників
 Gap between devices side by side	Проміжок між пристроями, розташованими поруч
@@ -371,6 +375,7 @@ Inner height in mm (0 = no limit)	Внутрішня висота в мм (0 = �
 Inner radius as a multiple of the thickness	Внутрішній радіус як кратне товщини
 Inner width in mm (0 = no limit)	Внутрішня ширина в мм (0 = без обмежень)
 Inserts a 3D macro as an assembly: anchored items at their place, the others relative to x / y on the face	Вставляє 3D-макрос як збірку: прив’язані елементи – на їхнє місце, інші – відносно x / y на грані
+Installation plan: the aspects of the device tags shown, comma separated (assignment, function, installation, location, other, product or ==, =, ++, +, #, -); all: the full tag	План електроустановки: показувані аспекти позначень пристроїв через кому (assignment, function, installation, location, other, product або ==, =, ++, +, #, -); all: повне позначення
 Installation site aspect (++) of the page; the devices on the page move along	Аспект місця встановлення (++) сторінки; пристрої сторінки переміщуються разом із нею
 Installation site filter (++)	Фільтр місця встановлення (++)
 Integration profiles and status	Профілі та стан інтеграції
@@ -433,8 +438,10 @@ Lists the T-junctions, corners, crossings and bridges with their routing and the
 Lists the accessories that fit a part or the parts of a device, and the parts an accessory fits (project parts, built-in and bundled catalogs)	Виводить приладдя, що підходить до виробу або виробів пристрою, і вироби, до яких підходить приладдя (вироби проєкту, вбудовані та постачені каталоги)
 Lists the copper bars developed flat: length, bends in their order, holes, problems, and the cutting from stock lengths	Перелічує розгортки мідних шин: довжина, згини в порядку виконання, отвори, проблеми та розкрій зі складських довжин
 Lists the device descriptions of PLC hardware: imported ones, from the project parts and the built-in generic ones	Перелічує описи пристроїв апаратного забезпечення ПЛК: імпортовані, з виробів проєкту та вбудовані універсальні
+Lists the devices by their type (%, the type aspect of IEC 81346-1): the type set for them (property device.type_designation), else the type number of their part	Виводить пристрої за їхнім типом (%, аспект типу IEC 81346-1): заданий для них тип (властивість device.type_designation), інакше номер типу їхнього виробу
 Lists the devices of the single-line diagram and the power devices of the schematic with their status: planned, engineered, not in the single-line diagram or not matching	Перелічує пристрої однолінійної схеми та силові пристрої схеми з їхнім станом: заплановано, спроєктовано, немає в однолінійній схемі або не відповідає
 Lists the devices with cross references and assigned parts	Перелічує пристрої з перехресними посиланнями та призначеними виробами
+Lists the devices with their letter-code class (set for the device in device.letter_class, from its symbol or from the product group of its part) and whether their letters fit the project's scheme	Виводить пристрої з їхнім класом літерного коду (заданим для пристрою в device.letter_class, за їхнім символом або за групою продуктів їхнього виробу) і повідомляє, чи відповідають їхні літери схемі проєкту
 Lists the enclosures with their system, components (assembly), items per face and assemblies	Перелічує корпуси з їхньою системою, компонентами (збірка), елементами на кожній грані та збірками
 Lists the fluid device groups (valve terminals, service units, manifolds) with their devices in slot order	Перелічує групи гідропневматичних пристроїв (клапанні острови, блоки підготовки повітря, розподільні плити) з їхніми пристроями в порядку місць
 Lists the fluid devices with solenoids or links and the electrical devices linked to them	Перелічує гідропневматичні пристрої з котушками або зв’язками та пов’язані з ними електричні пристрої
@@ -636,6 +643,9 @@ Operations	Операції
 Option name	Назва параметра
 Option name, e.g. STARTER	Назва параметра, напр. STARTER
 Options and rules of the configurator	Опції та правила конфігуратора
+Other aspect (#) of the page; the devices on the page move along	Інший аспект (#) сторінки; пристрої сторінки переміщуються разом із нею
+Other aspect (#) the box sets; empty = inherited	Інший аспект (#), який задає рамка; порожньо = успадковується
+Other aspect filter (#)	Фільтр іншого аспекту (#)
 Other end of the wire, e.g. -X1:3: only this wire	Інший кінець проводу, напр. -X1:3: лише цей провід
 Other end, e.g. -X1:3	Інший кінець, напр. -X1:3
 Outer diameter in mm, 0 = estimated	Зовнішній діаметр у мм, 0 = оцінюється
@@ -900,7 +910,7 @@ Stock bar	Складський пруток
 Stock length of rails, ducts and busbars	Складська довжина рейок, каналів і збірних шин
 Stock length of the bars	Складська довжина шин
 Stores the calibrated factors	Зберігає відкалібровані коефіцієнти
-Structure identifiers, aspects and work areas	Ідентифікатори структури, аспекти та робочі області
+Structure identifiers, aspects, work areas and letter codes	Структурні позначення, аспекти, робочі області та літерні коди
 Structure of the target page: different (default), always or never	Структура цільової сторінки: different (за замовчуванням), always або never
 Subprojects, model options and the project data check	Підпроєкти, опції моделі та перевірка даних проєкту
 Supply (voltage, earthing system, short-circuit currents) and installation conditions of the conductors; changes the given values	Живлення (напруга, тип системи заземлення, струми короткого замикання) та умови прокладання провідників; змінює вказані значення
@@ -1090,6 +1100,7 @@ Y position in mm (downwards)	Положення Y у мм (донизу)
 Z of the point in mm from the rear wall of the enclosure	Z точки в мм від задньої стінки корпусу
 along needs the side auto	along потребує сторони auto
 any, wires, cables or tubes	any, wires, cables або tubes
+assignment (==), function (=), installation (++), location (+), other (#), product (-) or document (&)	assignment (==), function (=), installation (++), location (+), other (#), product (-) або document (&)
 auto, above, below, left or right; drops the texts placed by hand	auto, above, below, left або right; відкидає тексти, розміщені вручну
 auto, tapped, through, rivet_nut, rivet, stud, clip or adhesive (rails: screwed or riveted)	auto, tapped, through, rivet_nut, rivet, stud, clip або adhesive
 bare, ferrule, twin_ferrule, ring, fork, pin, blade, receptacle, or auto (as the layout sets ferrules)	bare, ferrule, twin_ferrule, ring, fork, pin, blade, receptacle або auto (за налаштуванням наконечників компонування)

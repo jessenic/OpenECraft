@@ -89,6 +89,50 @@ chevauchent sans que l'un soit à l'intérieur de l'autre, et les appareils à l
 d'un cadre dont le repère a une autre valeur pour un aspect que le cadre fixe.
 Commandes `add_structure_box`, `update_structure_box`, `list_structure_boxes`.
 
+**Aspects et niveaux.** Outre la fonction et l'emplacement, les pages et les cadres de
+structure peuvent porter une affectation fonctionnelle (`==`), un lieu d'installation
+(`++`), un autre aspect (`#`) et un produit de niveau supérieur (`-`), dans l'ordre
+d'un repère `==PRD=A1++HALL1+CAB1#S1-U1-K1` ; la *Gestion des identificateurs de
+structure* choisit ceux que les pages utilisent. Un identifiant peut avoir des niveaux
+séparés par un point (`=A1.P2`) : la gestion des identificateurs les montre en arbre,
+et le navigateur d'appareils regroupe les appareils par niveaux. Renommer un niveau
+renomme aussi les niveaux en dessous. Les projets qui utilisent ces aspects ou des
+codes lettres sont écrits au format de fichier 3. Des modèles
+commencent la structure d'une machine, d'une installation de procédé, d'une ligne de
+fabrication, d'un réseau d'alimentation électrique ou d'un bâtiment avec des
+identifiants d'exemple.
+
+**Codes lettres.** *Gestion des identificateurs de structure › Codes lettres* choisit
+comment s'écrivent les lettres des repères d'appareil : IEC 81346-2:2009 avec une
+lettre (`-K1` relais, `-Q1` contacteur) ou deux lettres (`-KF1`, `-QA1`), IEC
+81346-2:2019 (`-SJ1` bouton-poussoir) ou l'ancienne DIN 40719-2 (`-H1` témoin
+d'avertissement). Les nouveaux appareils reçoivent le code de leur classe (relais,
+contacteur, fusible, moteur …) : celle choisie dans la propriété *Classe des codes
+lettres* de l'appareil, sinon celle du symbole de sa fonction principale (un relais avec
+des contacts principaux est un contacteur ; un symbole utilisateur a la classe choisie
+dans l'éditeur de symboles), sinon celle du groupe de produits de son article. La
+vérification *Codes lettres des repères d'appareil* signale les repères qui ne
+conviennent pas et les classes que le projet ne connaît pas, et *Renommer les
+appareils* les renomme avec toutes leurs fonctions (un repère déjà pris reçoit le
+numéro suivant). Sans choix, les appareils reçoivent les lettres de leurs symboles et
+rien n'est vérifié. Les plugins ajoutent leurs propres schémas, aussi avec leurs
+propres classes. Ligne de commande : `letter_schemes`, `list_letter_classes`.
+
+**Types.** L'aspect type de l'IEC 81346-1:2022 (`%`) est le type attribué dans la
+propriété *Désignation de type (%)* d'un appareil, sinon la référence de type de son
+article : le navigateur d'appareils regroupe les appareils d'après lui, et la liste des
+appareils le montre dès qu'un appareil a son propre type. Commande
+`list_type_designations`.
+
+**Autres désignations.** Un objet peut avoir plusieurs désignations de référence, une
+dans chaque structure à laquelle il appartient. Un appareil garde son repère et reçoit
+les autres dans sa propriété *Autres désignations de référence*, une par ligne
+(`=B2-K5`, ou `=B2` là où il garde son nom) : le navigateur d'appareils le montre aussi
+dans ces structures et le trouve par elles, la liste des appareils les montre, renommer
+un identificateur les renomme, et la vérification signale les identificateurs non
+définis qu'elles contiennent, les désignations mal formées et celles qui sont le repère
+d'un autre appareil.
+
 **Type de document (`&`, IEC 61355).** Les pages peuvent aussi porter un type de
 document, la quatrième partie de la désignation de page (`=F1+MC&EFS/3`) : il s'active
 avec *Type de document &* dans la gestion des identificateurs de structure, où l'on

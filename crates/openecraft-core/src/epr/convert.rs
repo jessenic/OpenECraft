@@ -869,7 +869,7 @@ impl<'a> Converter<'a> {
                     let fits = size[0] / scale <= b.x - a.x - PLAN_ROOM.0 && size[1] / scale <= b.y - a.y - PLAN_ROOM.1;
                     page.scale = if fits { scale } else { 1.0 };
                     // The tags as the old program writes them: without the plant.
-                    page.plan.tag_parts = TagParts { function: false, installation: false, location: false, product: true };
+                    page.plan.tag_parts = TagParts { product: true, ..TagParts::NONE };
                 }
                 None => self.content(at, &mut page),
             }

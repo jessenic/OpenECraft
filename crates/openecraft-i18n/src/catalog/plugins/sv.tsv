@@ -59,6 +59,7 @@ Ambient temperature of the conductors in °C	Ledarnas omgivningstemperatur i °C
 An outline needs {} points at least	En kontur behöver minst {} punkter
 Anchor along the axis: free, start:<mm>, center:<mm>, end:<mm> or stretch:<mm>,<mm>	Förankring längs axeln: free, start:<mm>, center:<mm>, end:<mm> eller stretch:<mm>,<mm>
 Angle in degrees, counter-clockwise	Vinkel i grader, moturs
+Aspects separated by commas, e.g. function,location	Aspekter åtskilda med kommatecken, t.ex. function,location
 Aspects separated by commas, e.g. function,location,document (document: the document kind & of the page designation; leaving it out removes its codes)	Aspekter åtskilda med kommatecken, t.ex. function,location,document (document: dokumentslaget & i sidbeteckningen; utelämnas det tas dess koder bort)
 Aspects separated by commas, e.g. function,location,document; empty: one level per page designation	Aspekter åtskilda med kommatecken, t.ex. function,location,document; tomt: en nivå per sidbeteckning
 Assigns a function definition to a placed symbol (designations and scheme are taken over)	Tilldelar en placerad symbol en funktionsdefinition (beteckningar och schema överförs)
@@ -316,6 +317,9 @@ Function (= without the sign; empty: the parent's)	Funktion (= utan tecknet; tom
 Function aspect (=) of the page; the devices on the page move along	Sidans funktionsaspekt (=); apparaterna på sidan följer med
 Function definition key	Nyckel för funktionsdefinition
 Function filter (= A1, A*; empty = any)	Funktionsfilter (= A1, A*; tomt = valfritt)
+Functional assignment (==) the box sets; empty = inherited	Funktionell tillordning (==) som rutan anger; tomt = ärvs
+Functional assignment aspect (==) of the page; the devices on the page move along	Sidans aspekt för funktionell tillordning (==); apparaterna på sidan följer med
+Functional assignment filter (==)	Filter för funktionell tillordning (==)
 Further device tags of the loop, separated by commas or blanks	Ytterligare apparatbeteckningar för slingan, åtskilda med kommatecken eller blanksteg
 Fuse overview	Säkringsöversikt
 Gap between devices side by side	Avstånd mellan apparater sida vid sida
@@ -371,6 +375,7 @@ Inner height in mm (0 = no limit)	Inre höjd i mm (0 = obegränsad)
 Inner radius as a multiple of the thickness	Innerradie som en multipel av tjockleken
 Inner width in mm (0 = no limit)	Inre bredd i mm (0 = obegränsad)
 Inserts a 3D macro as an assembly: anchored items at their place, the others relative to x / y on the face	Infogar ett 3D-makro som en byggrupp: förankrade objekt på sin plats, de övriga relativt x / y på ytan
+Installation plan: the aspects of the device tags shown, comma separated (assignment, function, installation, location, other, product or ==, =, ++, +, #, -); all: the full tag	Installationsritning: de visade aspekterna av apparatbeteckningarna, kommaavgränsade (assignment, function, installation, location, other, product eller ==, =, ++, +, #, -); all: hela beteckningen
 Installation site aspect (++) of the page; the devices on the page move along	Sidans uppställningsplatsaspekt (++); apparaterna på sidan följer med
 Installation site filter (++)	Filter för uppställningsplats (++)
 Integration profiles and status	Integrationsprofiler och status
@@ -433,8 +438,10 @@ Lists the T-junctions, corners, crossings and bridges with their routing and the
 Lists the accessories that fit a part or the parts of a device, and the parts an accessory fits (project parts, built-in and bundled catalogs)	Listar tillbehör som passar till en artikel eller en enhets artiklar, och de artiklar ett tillbehör passar till (projektartiklar, inbyggda och medföljande kataloger)
 Lists the copper bars developed flat: length, bends in their order, holes, problems, and the cutting from stock lengths	Listar kopparskenorna i utvikt form: längd, bockningar i ordning, hål, problem och kapningen från lagerlängder
 Lists the device descriptions of PLC hardware: imported ones, from the project parts and the built-in generic ones	Listar enhetsbeskrivningarna för PLC-hårdvara: importerade, från projektartiklarna och de inbyggda generiska
+Lists the devices by their type (%, the type aspect of IEC 81346-1): the type set for them (property device.type_designation), else the type number of their part	Listar apparaterna efter typ (%, typaspekten i IEC 81346-1): typen som angetts för dem (egenskapen device.type_designation), annars typnumret på deras artikel
 Lists the devices of the single-line diagram and the power devices of the schematic with their status: planned, engineered, not in the single-line diagram or not matching	Listar apparaterna i enlinjeschemat och kraftapparaterna i kretsschemat med deras status: planerad, projekterad, inte i enlinjeschemat eller matchar inte
 Lists the devices with cross references and assigned parts	Listar apparaterna med korsreferenser och tilldelade artiklar
+Lists the devices with their letter-code class (set for the device in device.letter_class, from its symbol or from the product group of its part) and whether their letters fit the project's scheme	Listar apparaterna med deras bokstavskodsklass (angiven för apparaten i device.letter_class, från dess symbol eller från dess artikels produktgrupp) och om deras bokstäver passar projektets schema
 Lists the enclosures with their system, components (assembly), items per face and assemblies	Listar kapslingarna med deras system, komponenter (byggrupp), objekt per yta och byggrupper
 Lists the fluid device groups (valve terminals, service units, manifolds) with their devices in slot order	Listar fluidapparatgrupperna (ventilterminaler, luftberedningsaggregat, fördelarblock) med deras apparater i platsordning
 Lists the fluid devices with solenoids or links and the electrical devices linked to them	Listar fluidapparaterna med magnetspolar eller länkar och de elektriska apparater som är länkade till dem
@@ -636,6 +643,9 @@ Operations	Operationer
 Option name	Alternativnamn
 Option name, e.g. STARTER	Alternativnamn, t.ex. STARTER
 Options and rules of the configurator	Konfiguratorns alternativ och regler
+Other aspect (#) of the page; the devices on the page move along	Sidans andra aspekt (#); apparaterna på sidan följer med
+Other aspect (#) the box sets; empty = inherited	Annan aspekt (#) som rutan anger; tomt = ärvs
+Other aspect filter (#)	Filter för annan aspekt (#)
 Other end of the wire, e.g. -X1:3: only this wire	Ledarens andra ände, t.ex. -X1:3: bara denna ledare
 Other end, e.g. -X1:3	Andra änden, t.ex. -X1:3
 Outer diameter in mm, 0 = estimated	Ytterdiameter i mm, 0 = uppskattad
@@ -900,7 +910,7 @@ Stock bar	Lagerstång
 Stock length of rails, ducts and busbars	Lagerlängd för skenor, kanaler och samlingsskenor
 Stock length of the bars	Skenornas lagerlängd
 Stores the calibrated factors	Sparar de kalibrerade faktorerna
-Structure identifiers, aspects and work areas	Strukturbeteckningar, aspekter och arbetsområden
+Structure identifiers, aspects, work areas and letter codes	Strukturbeteckningar, aspekter, arbetsområden och bokstavskoder
 Structure of the target page: different (default), always or never	Målsidans struktur: different (standard), always eller never
 Subprojects, model options and the project data check	Delprojekt, modellalternativ och kontrollen av projektdata
 Supply (voltage, earthing system, short-circuit currents) and installation conditions of the conductors; changes the given values	Matning (spänning, jordningssystem, kortslutningsströmmar) och förläggningsförhållanden för ledarna; ändrar de angivna värdena
@@ -1090,6 +1100,7 @@ Y position in mm (downwards)	Y-position i mm (nedåt)
 Z of the point in mm from the rear wall of the enclosure	Punktens Z i mm från kapslingens bakvägg
 along needs the side auto	along kräver sidan auto
 any, wires, cables or tubes	any, wires, cables eller tubes
+assignment (==), function (=), installation (++), location (+), other (#), product (-) or document (&)	assignment (==), function (=), installation (++), location (+), other (#), product (-) eller document (&)
 auto, above, below, left or right; drops the texts placed by hand	auto, above, below, left eller right; kasserar manuellt placerade texter
 auto, tapped, through, rivet_nut, rivet, stud, clip or adhesive (rails: screwed or riveted)	auto, tapped, through, rivet_nut, rivet, stud, clip eller adhesive
 bare, ferrule, twin_ferrule, ring, fork, pin, blade, receptacle, or auto (as the layout sets ferrules)	bare, ferrule, twin_ferrule, ring, fork, pin, blade, receptacle eller auto (enligt layoutens inställning för ändhylsor)

@@ -102,6 +102,7 @@ Bare conductor	Çıplak iletken
 Basis	Dayanak
 Battery	Batarya
 Battery capacity	Batarya kapasitesi
+Battery storage	Batarya depolama
 Baud rate	Baud hızı
 Baying kit	Yan yana bağlama kiti
 Beacon, rotating	Döner ikaz lambası
@@ -118,7 +119,6 @@ Bonding conductor {} refers to the unknown bonding point {}	Kuşaklama iletkeni 
 Bonding conductor {} – {} has no cross-section	Kuşaklama iletkeni {} – {} için kesit yok
 Bonding conductor {} – {} has {} mm², at least {} mm² are required	Kuşaklama iletkeni {} – {}: {} mm², en az {} mm² gerekli
 Both ends	Her iki uç
-Brake	Fren
 Brake (electromagnetic)	Fren (elektromanyetik)
 Brake torque	Fren torku
 Brake voltage	Fren gerilimi
@@ -133,6 +133,8 @@ Bridge rectifier, form B	Köprü doğrultucu, form B
 Bridge rectifier, form C	Köprü doğrultucu, form C
 Bridge rectifier, form D	Köprü doğrultucu, form D
 Build the floor plans of the sheets as a building with levels and rooms in the layout, with their doors and devices; such a sheet becomes the installation plan page of its level	Sayfaların kat planlarını montaj alanında katları ve odaları olan bir bina olarak, kapıları ve cihazlarıyla kur; böyle bir sayfa kendi katının tesisat planı sayfası olur
+Building (levels and rooms as locations)	Bina (konum olarak katlar ve odalar)
+Building 1	Bina 1
 Buildings, levels and shafts	Binalar, katlar ve şaftlar
 Bundle	Demet
 Bundle list	Demet listesi
@@ -232,9 +234,11 @@ Circuit breaker 4-pole	Devre kesici 4 kutuplu
 Circuit diagrams	Devre şemaları
 Circuits, protective devices, switches and terminals labelled	Devreler, koruma cihazları, anahtarlar ve klemensler etiketli
 Circular milling	Dairesel frezeleme
+Classes of the edition of 2019 after the inherent function: -KF1 relay, -QA1 contactor, -SJ1 push button	2019 baskısının doğal fonksiyona göre sınıfları: -KF1 röle, -QA1 kontaktör, -SJ1 buton
 Clip / snap-on	Klips / geçmeli
 Clockwise	Sağa dönüş
 Cloud	Bulut
+Clutch	Kavrama
 Clutch (electromagnetic)	Kavrama (elektromanyetik)
 Coil and timing	Bobin ve zamanlama
 Coil voltage type	Bobin gerilimi tipi
@@ -244,6 +248,7 @@ Column Segment is missing	Segment sütunu eksik
 Column {} cannot be changed	{} sütunu değiştirilemez
 Commissioning date	Devreye alma tarihi
 Communication	İletişim
+Communication and data	İletişim ve veri
 Communication module	İletişim modülü
 Compact enclosure (wall-mounted)	Kompakt pano (duvara monte)
 Completed	Tamamlandı
@@ -298,6 +303,7 @@ Control voltage type	Kumanda gerilimi tipi
 Conventional touch voltage limit UL (V)	Geleneksel dokunma gerilimi sınırı UL (V)
 Converted from file format {} to {}: {}	{} dosya formatından {} formatına dönüştürüldü: {}
 Conveyor	Konveyör
+Conveyors	Konveyörler
 Coolant	Soğutucu
 Cooler	Soğutucu
 Cooling method	Soğutma yöntemi
@@ -322,7 +328,6 @@ Counter switch NO	Sayma şalteri NA
 Country of origin	Menşe ülke
 Cover	Kapak
 Cover and front matter	Kapak ve ön sayfalar
-Cover sheet	Kapak sayfası
 Cover sheet, single-line overview, schematic pages, bill of materials, enclosure climate and short circuit reports	Kapak sayfası, tek hatlı genel bakış, şema sayfaları, malzeme listesi, pano iklimlendirme ve kısa devre raporları
 Cover sheet, table of contents, schematic pages with function and location, device list, bill of materials, terminal and cable diagrams	Kapak sayfası, içindekiler, fonksiyon ve konumlu şema sayfaları, cihaz listesi, malzeme listesi, klemens ve kablo şemaları
 Create projects	Proje oluştur
@@ -357,7 +362,9 @@ DC -	DC -
 DC control circuits should be blue (IEC 60204-1, 13.2.4)	DC kumanda devreleri mavi olmalıdır (IEC 60204-1, 13.2.4)
 DC control circuits should be blue (NFPA 79, 13.2.4)	DC kumanda devreleri mavi olmalıdır (NFPA 79, 13.2.4)
 DC/DC converter	DC/DC dönüştürücü
+DIN 40719-2 / IEC 61346-2 (older schematics)	DIN 40719-2 / IEC 61346-2 (eski şemalar)
 DWG export failed: {}	DWG dışa aktarımı başarısız oldu: {}
+Data or antenna outlet	Veri veya anten prizi
 Data outlet	Veri prizi
 Data sheet	Veri sayfası
 Date of the approval of the last revision	Son revizyonun onay tarihi
@@ -404,7 +411,6 @@ Digital input / output module	Dijital giriş / çıkış modülü
 Digital input module	Dijital giriş modülü
 Digital output module	Dijital çıkış modülü
 Dimmer (installation)	Dimmer (tesisat)
-Diode	Diyot
 Directional valve	Yön kontrol valfi
 Disconnect switch 3-pole (NFPA)	Ayırıcı şalter 3 kutuplu (NFPA)
 Disconnect terminal	Ayırıcı klemens
@@ -422,7 +428,6 @@ Displacement	Deplasman hacmi
 Distribution board	Dağıtım panosu
 Distribution board (IEC 61439)	Dağıtım panosu (IEC 61439)
 Division by zero in the formula	Formülde sıfıra bölme
-Document	Belge
 Document (embedded file)	Belge (gömülü dosya)
 Document A4 portrait	Belge A4 dikey
 Document kind	Belge türü
@@ -535,6 +540,8 @@ Fail-safe	Arıza emniyetli
 Fan 1-phase	Fan 1 fazlı
 Fan 3-phase	Fan 3 fazlı
 Fan 3-phase, 6 terminals	Fan 3 fazlı, 6 bağlantı ucu
+Feeder 1	Fider 1
+Feeder 2	Fider 2
 Ferrule	Kablo yüksüğü
 Ferrule from	Başlangıçta yüksük
 Ferrule to	Bitişte yüksük
@@ -556,6 +563,7 @@ Filter rating	Filtre inceliği
 Fire barriers and protection against thermal effects	Yangın bariyerleri ve termal etkilere karşı koruma
 Firmware version	Donanım yazılımı sürümü
 First end only	Yalnızca ilk uç
+First floor	Birinci kat
 Fitting	Rakor
 Fittings	Rakorlar
 Flame retardant	Alev geciktirici
@@ -570,6 +578,7 @@ Floor-standing baying system	Yere monte yan yana dizilebilir sistem
 Flow	Debi
 Flow control valve, adjustable	Akış kontrol valfi, ayarlanabilir
 Flow rate	Debi
+Flow sensor	Debi sensörü
 Flow switch NC	Akış şalteri NK
 Flow switch NO	Akış şalteri NA
 Flow switch NO (NFPA)	Akış şalteri NA (NFPA)
@@ -606,8 +615,10 @@ Function and location	Fonksiyon ve konum
 Function category	Fonksiyon kategorisi
 Function of the page	Sayfanın fonksiyonu
 Function, installation site and location	Fonksiyon, kurulum yeri ve konum
+Functional assignment	Fonksiyonel atama
+Functional assignment (==)	Fonksiyonel atama (==)
 Functional bonding	Fonksiyonel eş potansiyel kuşaklama
-Fuse	Sigorta
+Further reference designations	Diğer referans tanımları
 Fuse (NFPA)	Sigorta (NFPA)
 Fuse (single-line)	Sigorta (tek hat)
 Fuse 2-pole	Sigorta 2 kutuplu
@@ -660,6 +671,7 @@ Generic function	Genel fonksiyon
 Graphics A4 portrait	Grafik A4 dikey
 Greenline	Greenline
 Grid and system protection relay (voltage and frequency)	Şebeke ve tesis koruma rölesi (gerilim ve frekans)
+Ground floor	Zemin kat
 Grounded conductors must be white or grey (NFPA 79, 13.2.3)	Topraklanmış iletkenler beyaz veya gri olmalıdır (NFPA 79, 13.2.3)
 HMI	HMI
 HTML document for printing	Yazdırma için HTML belgesi
@@ -672,9 +684,11 @@ Harness nailboard drawing to scale (SVG)	Ölçekli kablo demeti çivili tahta ç
 Harness {}: connection {} – {} does not exist in the schematic	Kablo demeti {}: {} – {} bağlantısı şemada mevcut değil
 Hazardous area zone	Tehlikeli bölge
 Heat exchanger	Isı eşanjörü
+Heater	Isıtıcı
 Heating (W)	Isıtma (W)
 Heating element	Isıtıcı eleman
 Heating element three-phase	Üç fazlı ısıtıcı eleman
+Heating, ventilation and air conditioning	Isıtma, havalandırma ve iklimlendirme
 Higher-level product (-)	Üst düzey ürün (-)
 Higher-level product of the page	Sayfanın üst düzey ürünü
 Highest (°C)	En yüksek (°C)
@@ -691,6 +705,7 @@ Horn (NFPA)	Korna (NFPA)
 Horn / buzzer	Korna / buzzer
 Horn / buzzer HA (GB)	Korna / buzzer HA (GB)
 Horn / buzzer HA (GOST)	Korna / buzzer HA (GOST)
+Horn, buzzer, bell	Korna, buzzer, zil
 Hose	Hortum
 Hose configuration	Hortum yapılandırması
 Hose defaults	Hortum varsayılanları
@@ -716,6 +731,8 @@ I sc max (A)	I sc maks. (A)
 IEC 60204-1 (machinery: phases BK, DC control BU)	IEC 60204-1 (makineler: fazlar BK, DC kumanda BU)
 IEC 60445 (phases BN, BK, GY)	IEC 60445 (fazlar BN, BK, GY)
 IEC 61131-3 (%IX0.0 / %QX0.0)	IEC 61131-3 (%IX0.0 / %QX0.0)
+IEC 81346-2:2009, one letter	IEC 81346-2:2009, tek harf
+IEC 81346-2:2009, two letters	IEC 81346-2:2009, iki harf
 IP address	IP adresi
 Id {} is used more than once	{} kimliği birden fazla kez kullanılıyor
 Ik max (A)	Ik max (A)
@@ -739,6 +756,7 @@ Indicator lamp, flashing	Sinyal lambası, flaşlı
 Inductive sensor, 2-wire	Endüktif sensör, 2 telli
 Inductive sensor, 3-wire	Endüktif sensör, 3 telli
 Inductor	Endüktör
+Inductor, choke	Endüktör, şok bobini
 Industrial control panels for North America: listed components, AWG cross-sections, conductor colours	Kuzey Amerika için endüstriyel kumanda panoları: listeli bileşenler, AWG kesitleri, iletken renkleri
 Info	Bilgi
 Initial value	Başlangıç değeri
@@ -781,6 +799,7 @@ Invalid length {}	Geçersiz uzunluk {}
 Invalid property key: {}	Geçersiz özellik anahtarı: {}
 Inverter / charger	İnvertör / şarj cihazı
 Inverter DC/AC	İnvertör DC/AC
+Inverter, DC/DC converter, charge controller	İnvertör, DC/DC dönüştürücü, şarj kontrol cihazı
 Isolating and switching devices in the right places	Ayırma ve anahtarlama cihazları doğru yerlerde
 Item	Öğe
 Item ID	Öğe kimliği
@@ -816,11 +835,15 @@ Legend plate text	Etiket metni
 Length (m)	Uzunluk (m)
 Length (mm)	Uzunluk (mm)
 Length known (not calculated)	Uzunluk biliniyor (hesaplanmadı)
+Letter codes of the device tags	Cihaz etiketlerinin harf kodları
 Letter landscape	Letter yatay
 Letters (A, B, C)	Harfler (A, B, C)
+Letters before IEC 81346: -K1 relay and contactor, -H1 signal lamp, -V1 diode, -Y1 solenoid valve	IEC 81346 öncesi harfler: -K1 röle ve kontaktör, -H1 sinyal lambası, -V1 diyot, -Y1 solenoid valf
+Level sensor	Seviye sensörü
 Level switch	Seviye şalteri
 Lifecycle state	Yaşam döngüsü durumu
 Light source	Işık kaynağı
+Lighting	Aydınlatma
 Lighting outlet	Aydınlatma çıkışı
 Limit switch NC (NFPA)	Limit şalteri NK (NFPA)
 Limit switch NO (NFPA)	Limit şalteri NA (NFPA)
@@ -833,6 +856,7 @@ Loads behind it: {}	Arkasındaki yükler: {}
 Location of the page	Sayfanın konumu
 Longest RCD trip time at 5 × IΔn (ms)	5 × IΔn'de en uzun kaçak akım rölesi açma süresi (ms)
 Longest RCD trip time at IΔn (ms)	IΔn'de en uzun kaçak akım rölesi açma süresi (ms)
+Low voltage main distribution	Alçak gerilim ana dağıtım
 Low-voltage switchgear assemblies: rated diversity, temperature rise, documentation	Alçak gerilim anahtarlama düzenleri: anma çeşitlilik faktörü, sıcaklık artışı, dokümantasyon
 Lowest insulation resistance of the mains (MΩ)	Şebekenin en düşük yalıtım direnci (MΩ)
 Lubricant	Yağlayıcı
@@ -851,18 +875,21 @@ Macro	Makro
 Magnetic sensor	Manyetik sensör
 Magnetic trip current	Manyetik açma akımı
 Main bonding	Ana eş potansiyel kuşaklama
+Main classes of the edition of 2009, as most schematics use them: -K1 relay, -Q1 contactor, -S1 push button	Çoğu şemanın kullandığı biçimde 2009 baskısının ana sınıfları: -K1 röle, -Q1 kontaktör, -S1 buton
 Main contact 1-pole	Ana kontak 1 kutuplu
 Main contacts 3-pole	Ana kontaklar 3 kutuplu
 Main contacts 3-pole (NFPA)	Ana kontaklar 3 kutuplu (NFPA)
 Main contacts 3-pole NC	Ana kontaklar 3 kutuplu NK
 Main contacts 3-pole, automatic tripping	Ana kontaklar 3 kutuplu, otomatik açmalı
 Main contacts 4-pole	Ana kontaklar 4 kutuplu
+Main distribution board	Ana dağıtım panosu
 Main function	Ana fonksiyon
 Main function with contact image	Kontak görüntülü ana fonksiyon
 Main switch	Ana şalter
 Main switch 1-pole	Ana şalter 1 kutuplu
 Main switch 2-pole	Ana şalter 2 kutuplu
 Main switch 3-pole	Ana şalter 3 kutuplu
+Main switchboard	Ana şalt panosu
 Mains	Şebeke
 Mains and delta contactor	Şebeke ve üçgen kontaktörü
 Mains frequency	Şebeke frekansı
@@ -878,6 +905,7 @@ Manual switch NO	El şalteri NA
 Manual switch NO, latching	El şalteri NA, kalıcı
 Manual work	El işçiliği
 Manufacturer's table	Üretici tablosu
+Manufacturing line (stations as levels)	Üretim hattı (seviye olarak istasyonlar)
 Marking (CSV)	Etiketleme (CSV)
 Marking (Excel)	Etiketleme (Excel)
 Mating faces	Eşleşme yüzleri
@@ -899,8 +927,11 @@ Measuring transducer	Ölçüm dönüştürücüsü
 Mechanical data	Mekanik veriler
 Mechanical endurance (operating cycles)	Mekanik ömür (anahtarlama çevrimi)
 Medium temperature range	Akışkan sıcaklığı aralığı
+Medium voltage	Orta gerilim
+Medium voltage switchgear	Orta gerilim şalt tesisi
 Message levels	Mesaj seviyeleri
 Metal cable carrier	Metal kablo taşıyıcı
+Meter	Sayaç
 Minimum ambient temperature	Minimum ortam sıcaklığı
 Minimum bending radius	Minimum bükülme yarıçapı
 Minimum clearance	Minimum mesafe
@@ -911,8 +942,8 @@ Mirrored	Yansıtılmış
 Mission time	Görev süresi
 Moisture	Nem
 Moment of inertia	Atalet momenti
+Monitoring and protection	İzleme ve koruma
 Motion detector	Hareket dedektörü
-Motor	Motor
 Motor (NFPA)	Motor (NFPA)
 Motor (single-line)	Motor (tek hat)
 Motor 1-phase	Motor, 1 fazlı
@@ -1069,6 +1100,7 @@ OpenDocument file	OpenDocument dosyası
 Operating hours	Çalışma saatleri
 Operating range of the coil	Bobinin çalışma aralığı
 Operator desk	Operatör masası
+Operator panel	Operatör paneli
 Option {} is inactive: its content is hidden	{} seçeneği etkin değil: içeriği gizli
 Option {}: {}	{} seçeneği: {}
 Option {}: {} assigned objects no longer exist	{} seçeneği: atanmış {} nesne artık mevcut değil
@@ -1076,6 +1108,7 @@ Optocoupler	Optokuplör
 Order numbers	Sipariş numaraları
 Order status	Sipariş durumu
 Ordered	Sipariş edildi
+Other aspect (#)	Diğer yön (#)
 Other bus device	Diğer bus cihazı
 Other module	Diğer modül
 Other properties	Diğer özellikler
@@ -1158,12 +1191,15 @@ Page property of the property database (by key)	Özellik veritabanının sayfa �
 Page structure (=A1+CAB1)	Sayfa yapısı (=A1+CAB1)
 Page {}	Sayfa {}
 Page {} has no single-line symbols	{} sayfasında tek hatlı sembol yok
+Page {} is released: unlock it to rename its devices	{} sayfası yayımlanmış: cihazlarını yeniden adlandırmak için kilidini açın
 Page {} shows an enclosure that no longer exists	{} sayfası artık mevcut olmayan bir pano gösteriyor
 Page {}: its enclosure no longer exists	Sayfa {}: panosu artık mevcut değil
 Page {}: mounting layout pages stay in the main project	{} sayfası: montaj yerleşimi sayfaları ana projede kalır
 Page {}: unknown symbol {}	{} sayfası: bilinmeyen sembol {}
 Pages of subproject {} cannot be taken out again	{} alt projesinin sayfaları tekrar dışarı alınamaz
 Pages: names and ranges, e.g. 1-3, 5 (default: all pages)	Sayfalar: adlar ve aralıklar, ör. 1-3, 5 (varsayılan: tüm sayfalar)
+Panel 1	Pano 1
+Panel 2	Pano 2
 Panel layout in 3D (IFC)	3D pano yerleşimi (IFC)
 Panel layout in 3D (IGES)	3D pano yerleşimi (IGES)
 Panel layout in 3D (JT)	3D pano yerleşimi (JT)
@@ -1199,6 +1235,7 @@ Photoelectric sensor, diffuse, 4-wire	Fotoelektrik sensör, cisimden yansımalı
 Photoelectric sensor, retro-reflective, 3-wire	Fotoelektrik sensör, reflektörlü, 3 telli
 Photoelectric sensor, retro-reflective, 4-wire	Fotoelektrik sensör, reflektörlü, 4 telli
 Photoresistor (LDR)	Foto direnç (LDR)
+Photovoltaics	Fotovoltaik
 Pick-up power	Çekme gücü
 Pick-up time	Çekme süresi
 Pilot lamp PL (JIS)	Sinyal lambası PL (JIS)
@@ -1223,6 +1260,7 @@ Plug female socket	Fiş dişi soketi
 Plug male pin	Fiş erkek pini
 Plug pin and socket	Fiş pini ve soketi
 Plug tag, e.g. -X10 (default: all plugs)	Konnektör etiketi, ör. -X10 (varsayılan: tüm konnektörler)
+Plug, socket outlet	Fiş, priz
 Plug-in jumper	Geçme köprü
 Plug: female socket	Fiş: dişi soket
 Plug: male pin	Fiş: erkek pin
@@ -1270,6 +1308,7 @@ Power supply	Enerji beslemesi
 Power supply AC/DC	Güç kaynağı AC/DC
 Power supply and transformers	Güç kaynağı ve transformatörler
 Power supply load budget	Güç kaynağı yük bilançosu
+Power supply system (feeders as levels)	Enerji besleme sistemi (seviye olarak fiderler)
 PowerPoint presentation	PowerPoint sunusu
 Pre-arcing energy	Ön ark enerjisi
 Preset counter, 1 stage	Ön ayarlı sayaç, 1 kademeli
@@ -1279,6 +1318,7 @@ Pressure gauge	Manometre
 Pressure line	Basınç hattı
 Pressure regulator	Basınç regülatörü
 Pressure relief valve	Basınç emniyet valfi
+Pressure sensor	Basınç sensörü
 Pressure switch	Basınç şalteri
 Pressure switch NC	Basınç şalteri NK
 Pressure switch NO	Basınç şalteri NA
@@ -1296,7 +1336,7 @@ Process range end	Proses aralığı sonu
 Process range start	Proses aralığı başlangıcı
 Procurement	Satın alma
 Procurement order list (CSV)	Satın alma sipariş listesi (CSV)
-Product	Ürün
+Production line 1	Üretim hattı 1
 Production of {}{} failed: {}	{}{} üretimi başarısız oldu: {}
 Production wire list (CSV)	Üretim tel listesi (CSV)
 Project description	Proje açıklaması
@@ -1375,6 +1415,7 @@ Rated short-time withstand current	Anma kısa süreli dayanım akımı
 Rated speed	Anma devri
 Rated torque	Anma momenti
 Rectangular punch	Dikdörtgen zımba
+Rectifier	Doğrultucu
 Rectifier / inverter AC/DC, bidirectional	Doğrultucu / invertör AC/DC, çift yönlü
 Redline	Redline
 Redundancy	Yedeklilik
@@ -1408,7 +1449,6 @@ Residual current device 2-pole	Kaçak akım koruma cihazı 2 kutuplu
 Residual current device 3-pole	Kaçak akım koruma cihazı 3 kutuplu
 Residual current device 4-pole	Kaçak akım koruma cihazı 4 kutuplu
 Residual current type	Kaçak akım tipi
-Resistor	Direnç
 Response time	Tepki süresi
 Return / exhaust line	Dönüş / egzoz hattı
 Revision overview (changes)	Revizyon genel bakışı (değişiklikler)
@@ -1427,6 +1467,9 @@ Rockwell (Local:1:I.Data.0)	Rockwell (Local:1:I.Data.0)
 Roller switch NC	Makaralı şalter NK
 Roller switch NO	Makaralı şalter NA
 Roof top	Çatı
+Room 001	Oda 001
+Room 002	Oda 002
+Room 101	Oda 101
 Room floor	Oda zemini
 Room {} stands outside the plot boundary	{} odası arsa sınırının dışında
 Round punch	Yuvarlak zımba
@@ -1445,6 +1488,7 @@ SVG image (one page)	SVG görüntüsü (tek sayfa)
 Saddle jumper	Eyer tipi köprü
 Safe torque off (STO)	Güvenli tork kapatma (STO)
 Safety	Güvenlik
+Safety and security	Emniyet ve güvenlik
 Safety category	Güvenlik kategorisi
 Safety function {} has no subsystems	Güvenlik fonksiyonu {} için alt sistem yok
 Safety function {} reaches PL {}, PL {} is required	Güvenlik fonksiyonu {} PL {} seviyesine ulaşıyor, PL {} gerekli
@@ -1502,6 +1546,7 @@ Semiconductor contactor 3-pole	Yarı iletken kontaktör 3 kutuplu
 Sensing distance	Algılama mesafesi
 Sensing principle	Algılama prensibi
 Sensor and measurement	Sensör ve ölçüm
+Sensor, measuring transducer	Sensör, ölçüm transdüseri
 Sensors	Sensörler
 Sequential (1, 2, 3 …)	Sıralı (1, 2, 3 …)
 Serial number	Seri numarası
@@ -1547,8 +1592,10 @@ Skipped	Atlandı
 Sliding to the left	Sola sürgülü
 Sliding to the right	Sağa sürgülü
 Smoke alarm	Duman dedektörü
+Smoke detector	Duman dedektörü
 Socket outlet	Priz
 Socket outlet three-phase	Üç fazlı priz
+Socket outlets and power	Prizler ve güç
 Socket side (female)	Soket tarafı (dişi)
 Soft starter	Yumuşak yolverici
 Solar charge controller	Güneş şarj kontrol cihazı
@@ -1578,6 +1625,9 @@ Start date	Başlangıç tarihi
 Starting current ratio	Kalkış akımı oranı
 Starting torque	Kalkış momenti
 State of the project: draft, in review, approved, released	Projenin durumu: taslak, incelemede, onaylandı, yayımlandı
+Station 10: feeding	İstasyon 10: besleme
+Station 20: assembly	İstasyon 20: montaj
+Station 30: testing	İstasyon 30: test
 Station name (PROFINET)	İstasyon adı (PROFINET)
 Station name {} is used {} times	İstasyon adı {} {} kez kullanılıyor
 Station {} is not connected to bus {}	İstasyon {}, {} bus'ına bağlı değil
@@ -1601,11 +1651,13 @@ Structure identifier {} contains the sign {} of a page aspect: page designations
 Structure identifier {} is not defined in the structure management	Yapı tanımlayıcısı {} yapı yönetiminde tanımlı değil
 Structure identifier {} must not contain blanks or the signs = + - & # / :	Yapı tanımlayıcısı {} boşluk veya = + - & # / : işaretlerini içeremez
 Structure identifiers	Yapı tanımlayıcıları
+Subclasses of the edition of 2009: -KF1 relay, -QA1 contactor, -SF1 push button	2009 baskısının alt sınıfları: -KF1 röle, -QA1 kontaktör, -SF1 buton
 Subnet mask	Alt ağ maskesi
 Subproject {} is already out	{} alt projesi zaten dışarıda
 Subproject {} is being edited outside (since {})	{} alt projesi dışarıda düzenleniyor ({} tarihinden beri)
 Subproject {} was not taken out of this project	{} alt projesi bu projeden dışarı alınmadı
 Subproject {}: {} of its pages no longer exist	{} alt projesi: sayfalarından {} tanesi artık mevcut değil
+Substation 1	Trafo merkezi 1
 Substitute value	İkame değer
 Subsystem {} has no devices	Alt sistem {} içinde cihaz yok
 Suction line	Emme hattı
@@ -1615,6 +1667,7 @@ Supplementary bonding	Tamamlayıcı eş potansiyel kuşaklama
 Supplementary field	Ek alan
 Supplementary fields	Ek alanlar
 Suppliers	Tedarikçiler
+Supply and metering	Besleme ve ölçüm
 Supply network	Şebeke tipi
 Supply voltage	Besleme gerilimi
 Supply {} V / 50 Hz, TN-S	Besleme {} V / 50 Hz, TN-S
@@ -1638,7 +1691,6 @@ Switching frequency	Anahtarlama frekansı
 Switching output	Anahtarlama çıkışı
 Syntax error in the formula at {}	Formülde {} konumunda sözdizimi hatası
 T-junction on page {} does not fit its wires: it needs one wire in its direction, two across and no connection point there	Sayfa {} üzerindeki T parçası tellerine uymuyor: yönünde bir tel, enine iki tel gerekir ve orada bağlantı noktası olmamalı
-Table of contents	İçindekiler
 Tabloid landscape	Tabloid yatay
 Tachometer	Takometre
 Tank	Tank
@@ -1650,6 +1702,7 @@ Target	Hedef
 Temperature	Sıcaklık
 Temperature controller	Sıcaklık kontrol cihazı
 Temperature range	Sıcaklık aralığı
+Temperature sensor	Sıcaklık sensörü
 Temperature switch	Sıcaklık şalteri
 Temperature switch NC	Sıcaklık şalteri NK
 Temperature switch NO (NFPA)	Sıcaklık şalteri NA (NFPA)
@@ -1706,6 +1759,7 @@ The index of the project names no file layout: it was not written by OpenECraft	
 The item is no frame in an opening of a side wall	Öğe, bir yan duvar açıklığındaki bir çerçeve değil
 The kind of the devices drawn as {} in floor plans: they stand in their rooms as device connection boxes	Kat planlarında {} olarak çizilen cihazların türü: odalarında cihaz bağlantı kutusu olarak dururlar
 The last page cannot be deleted	Son sayfa silinemez
+The letter code scheme needs a name	Harf kodu düzeninin bir adı olmalıdır
 The levels of multi-level terminals: terminals with the same number were put on levels in their order	Çok katlı klemenslerin katları: aynı numaralı klemensler sıralarına göre katlara yerleştirildi
 The macro box has no items left	Makro kutusunda hiç öğe kalmadı
 The netlist has no component {} with connected pins	Net listesinde pinleri bağlı bir {} bileşeni yok
@@ -1787,6 +1841,7 @@ Touch sensor, 2-wire	Dokunmatik sensör, 2 telli
 Touch sensor, 3-wire	Dokunmatik sensör, 3 telli
 Transformation ratio	Dönüştürme oranı
 Transformer (single-line)	Transformatör (tek hat)
+Transformer 1	Transformatör 1
 Transformer 1-phase with screen	Ekranlı transformatör 1 fazlı
 Transformer 1-phase, centre tap	Transformatör 1 fazlı, orta uçlu
 Transformer 1-phase, multiple taps	Transformatör 1 fazlı, çok kademeli
@@ -1825,7 +1880,9 @@ Twin ferrule {} mm² {}	İkiz yüksük {} mm² {}
 Twin ferrules	İkiz yüksükler
 Two connection symbols on page {} lie on the same point	Sayfa {} üzerinde iki bağlantı sembolü aynı noktada
 Two-way switch (installation)	Vaviyen anahtar (tesisat)
+Type designation (%)	Tip tanımı (%)
 Type numbers	Tip numaraları
+Type of the part (%)	Parçanın tipi (%)
 U max (V)	U maks. (V)
 U mean (V)	U ort. (V)
 U min (V)	U min. (V)
@@ -1856,6 +1913,7 @@ Utilization category	Kullanım kategorisi
 Vacuum	Vakum
 Valve function	Valf fonksiyonu
 Valve terminal	Valf adası
+Valve, solenoid valve	Valf, solenoid valf
 Var-hour meter	Reaktif enerji sayacı
 Varistor	Varistör
 Varmeter	Varmetre
@@ -2215,11 +2273,14 @@ yellow	sarı
 {}: terminals {} are {} mm above the floor, at least {} mm required	{0}: {1} klemensleri zeminden {2} mm yukarıda, en az {3} mm gerekli
 {}: the busbar system with {} bars joins {} conductors ({}): short circuit	{}: {} baralı bara sistemi {} iletkeni birleştiriyor ({}): kısa devre
 {}: the busbar {} of earth electrode {} does not exist	{0}: topraklama elektrodu {2} için {1} barası yok
+{}: the class {} has the letter code {} in {}	{}: {} sınıfının harf kodu {} ({})
 {}: the cutout for {} reaches over the joint between the door leaves and is cut by hand	{}: {} için kesim kapı kanatları arasındaki ek yerinin üzerine taşıyor ve elle yapılır
 {}: the device {} of PV array {} does not exist	{0}: PV dizisi {2} için {1} cihazı mevcut değil
 {}: the earthing busbar {} of PV array {} does not exist	{0}: PV dizisi {2} için topraklama barası {1} yok
 {}: the freestanding PV array {} stands on {}	{}: arazi tipi PV dizisi {}, {} üzerinde duruyor
 {}: the freestanding PV arrays {} and {} stand on each other	{}: arazi tipi PV dizileri {} ve {} üst üste duruyor
+{}: the further designation {} is not a reference designation	{}: ek tanım {} bir referans tanımı değil
+{}: the further designation {} is the tag of another device	{}: ek tanım {} başka bir cihazın etiketi
 {}: the generator junction box {} of PV array {} does not exist	{0}: PV dizisi {2} için jeneratör bağlantı kutusu {1} yok
 {}: the lightning protection has no earth electrode	{}: yıldırımdan korunmanın topraklama elektrodu yok
 {}: the lightning protection has no walls to run along: the building has no rooms or roofs	{}: yıldırımdan korunmanın boyunca uzanacağı duvarlar yok: binada oda veya çatı yok
@@ -2228,6 +2289,7 @@ yellow	sarı
 {}: the strings of PV array {} connect {} modules, the array has {}	{}: PV dizisi {} içindeki diziler {} modül bağlıyor, dizide {} var
 {}: the {} ({} x {} mm) is larger than the working area of {}	{0}: {1} ({2} x {3} mm), {4} çalışma alanından büyük
 {}: the {} is {} mm thick, {} takes at most {} mm	{0}: {1} {2} mm kalınlığında, {3} en fazla {4} mm alır
+{}: there is no letter-code class {}	{}: {} harf kodu sınıfı yok
 {}: voltage drop {} V ({} %) above {} %	{}: gerilim düşümü {} V (%{}), %{} sınırının üzerinde
 {}: wire colour {} differs from the potential definition ({})	{}: {} tel rengi potansiyel tanımından farklı ({})
 {}: wire without core designation	{}: damar tanımı olmayan tel

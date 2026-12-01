@@ -1180,17 +1180,19 @@ pub fn link_device(prj: &mut Project, sc: &Circuit, tag: &str, item: u64) -> Res
     adopt(prj, tag, item, placed_in_room(prj, tag))
 }
 
-/// Letter code of the device tags of a kind of item (IEC 81346-2).
-pub fn code(kind: Kind) -> &'static str {
-    match kind {
-        Kind::Socket => "XD",
-        Kind::Switch => "SF",
-        Kind::Light => "EA",
-        Kind::Heater => "EB",
-        Kind::Junction | Kind::Connection => "XD",
-        Kind::Data | Kind::Aerial => "XF",
-        Kind::Smoke => "BF",
-    }
+/// Letter code of the device tags of a kind of item (IEC 81346-2): the code of its
+/// class in the project's letter codes, else a subclass of the edition of 2009.
+pub fn code(prj: &Project, kind: Kind) -> String {
+    let (class, letters) = match kind {
+        Kind::Socket => ("plug", "XD"),
+        Kind::Switch => ("manual_switch", "SF"),
+        Kind::Light => ("luminaire", "EA"),
+        Kind::Heater => ("heater", "EB"),
+        Kind::Junction | Kind::Connection => ("terminal", "XD"),
+        Kind::Data | Kind::Aerial => ("signal_outlet", "XF"),
+        Kind::Smoke => ("smoke_detector", "BF"),
+    };
+    crate::letter_codes::letter_for(prj, Some(class), letters)
 }
 
 /// Item `item` (placed in a room without a device tag, see [`place_at`]) becomes device
@@ -1506,7 +1508,7 @@ pub fn into_schematic(prj: &mut Project, breaker: &str, item: u64, opts: &Option
     let tag = match opts.tag.as_deref().map(str::trim).filter(|t| !t.is_empty()) {
         Some(t) if tag_used(prj, t) => return Err(tr_fmt!("{} is used already", t)),
         Some(t) => t.to_string(),
-        None => free_tag(prj, &format!("{}-{}", room, code(kind))),
+        None => free_tag(prj, &format!("{}-{}", room, code(prj, kind))),
     };
     let cable = match opts.cable.as_deref().map(str::trim).filter(|t| !t.is_empty()) {
         Some(c) if cable_used(prj, c) => return Err(tr_fmt!("{} is used already", c)),

@@ -17,6 +17,22 @@ fn the_table_of_contents_shows_the_levels_of_the_page_tree() {
 }
 
 #[test]
+fn the_device_list_shows_own_types_and_further_designations() {
+    use crate::structure::{FURTHER_DESIGNATIONS, TYPE_DESIGNATION};
+    let mut prj = demo_project();
+    let plain = table(&prj, &Analysis::build(&prj), ReportKind::DeviceList);
+    assert!(!plain.header_texts().contains(&"Type designation (%)"));
+    let tag = plain.rows[0][0].clone();
+    let values = &mut prj.devices.entry(tag).or_default().values;
+    values.insert(TYPE_DESIGNATION.into(), "CON-1".into());
+    values.insert(FURTHER_DESIGNATIONS.into(), "=B2-K5\n=C3".into());
+    let t = table(&prj, &Analysis::build(&prj), ReportKind::DeviceList);
+    assert_eq!(t.header_texts().len(), plain.header_texts().len() + 2);
+    let (ty, further) = (t.header_texts().iter().position(|h| *h == "Type designation (%)").unwrap(), t.header_texts().iter().position(|h| *h == "Further reference designations").unwrap());
+    assert_eq!((t.rows[0][ty].as_str(), t.rows[0][further].as_str()), ("%CON-1", "=B2-K5, =C3"));
+}
+
+#[test]
 fn metered_cable_unknown_lengths_keep_partial_material_totals_uncertain() {
     use crate::parts::Part;
     let mut prj=Project::default();

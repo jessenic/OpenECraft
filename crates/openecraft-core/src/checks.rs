@@ -64,6 +64,7 @@ pub fn builtin() -> Vec<Check> {
             v.extend(crate::structure_boxes::problems(prj));
             v
         }),
+        entry("letter_codes", tr_const!("Letter codes of the device tags"), |prj, _| crate::letter_codes::problems(prj)),
         entry("translations", tr_const!("Project languages"), |prj, _| check_translations(prj)),
         entry("harnesses", tr_const!("Harnesses"), check_harnesses),
         entry("open_wire_ends", tr_const!("Open wire ends"), |prj, _| check_open_wire_ends(prj)),

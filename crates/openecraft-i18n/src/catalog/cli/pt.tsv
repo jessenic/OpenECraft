@@ -9,6 +9,7 @@ Adds an image (e.g. the company logo) to a title block of the project; without a
 Adds the company's form library of the parts server (title blocks, report schemes, plot frames) to the project	Adiciona ao projeto a biblioteca de formulários da empresa do servidor de peças (selos, esquemas de relatório, molduras de desenho)
 Adds the definitions and schemes of a property library file to the project	Adiciona ao projeto as definições e esquemas de um arquivo de biblioteca de propriedades
 All project files of a folder	Todos os arquivos de projeto de uma pasta
+Also list the code of every object class	Listar também o código de cada classe de objetos
 Also return the facets: values of groups, manufacturers, catalogs, lifecycle and technical data with their counts	Retornar também as facetas: valores de grupos, fabricantes, catálogos, ciclo de vida e dados técnicos com suas contagens
 Also save the project in this local file	Salvar também o projeto neste arquivo local
 Also take over values changed on both sides since the last export	Adotar também valores alterados em ambos os lados desde a última exportação
@@ -130,6 +131,7 @@ Lists the exports (built-in and of plugins): name for export, title, file extens
 Lists the folders and files of a Vault folder, or searches the file properties below it (or in the whole vault)	Lista as pastas e os arquivos de uma pasta do Vault ou pesquisa as propriedades de arquivo abaixo dela (ou em todo o vault)
 Lists the project templates (the bundled ones and those of the templates folder: --templates / OPENECRAFT_TEMPLATES) with their parameters, formulas and the pages a condition leaves out	Lista os modelos de projeto (os incluídos e os da pasta de modelos: --templates / OPENECRAFT_TEMPLATES) com seus parâmetros, fórmulas e as páginas que uma condição omite
 Lists the reports (built-in and of plugins): name for report and title	Lista os relatórios (integrados e de plug-ins): nome para report e título
+Lists the schemes of letter codes for device tags (IEC 81346-2 and those of plugins) and the one of the project; with scheme, chooses the one new devices get and the check compares the tags with	Lista os esquemas de códigos de letras para identificadores de dispositivo (IEC 81346-2 e os de plugins) e o do projeto; com scheme, escolhe o que os novos dispositivos recebem e com o qual a verificação compara os identificadores
 Lists the users of the parts server (administrators only)	Lista os usuários do servidor de peças (somente administradores)
 Loaded plugins (built-in and from the plugin folders of --plugins / OPENECRAFT_PLUGINS) with their commands, checks, reports and exports; enables or disables one for this session	Plug-ins carregados (integrados e das pastas de plug-ins de --plugins / OPENECRAFT_PLUGINS) com seus comandos, verificações, relatórios e exportações; ativa ou desativa um para esta sessão
 Local file to put into the vault	Arquivo local a colocar no vault
@@ -144,6 +146,7 @@ Name of a built-in template (list_structure_templates)	Nome de um modelo integra
 Name of a template (list_project_templates) or a template file	Nome de um modelo (list_project_templates) ou um arquivo de modelo
 Name of the importer (default: chosen by the extension)	Nome do importador (padrão: escolhido pela extensão)
 Name of the knowledge vault (default Vault)	Nome do vault (padrão Vault)
+Name of the scheme to choose; none = the letters of the symbols, unchecked	Nome do esquema a escolher; none = as letras dos símbolos, sem verificação
 Name of the template (default: its template name, otherwise the project name)	Nome do modelo (padrão: seu nome de modelo, caso contrário o nome do projeto)
 New accounts wait for the approval of an administrator (true) or sign in at once (false)	Novas contas aguardam a aprovação de um administrador (true) ou entram na hora (false)
 New file name (save as)	Novo nome de arquivo (salvar como)
@@ -216,6 +219,7 @@ Redoes the last undone change	Refaz a última alteração desfeita
 Remove the grants of the user or group (only of this role and scope, if given)	Remover as concessões do usuário ou grupo (somente desta função e escopo, se informados)
 Remove the parts assigned so far	Remover as peças atribuídas até agora
 Removes a file from a part on the parts server	Remove um arquivo de uma peça no servidor de peças
+Rename the devices whose letters do not fit the scheme	Renomear os dispositivos cujas letras não estão de acordo com o esquema
 Replace a template of the same name	Substituir um modelo com o mesmo nome
 Replace the file at path if it exists	Substituir o arquivo em path se existir
 Replace the project parts by their newer server versions	Substituir as peças do projeto por suas versões mais recentes do servidor
@@ -283,6 +287,7 @@ Undoes the last change	Desfaz a última alteração
 Unknown command: {}. Run openecraft-cli help for a list.	Comando desconhecido: {}. Execute openecraft-cli help para obter uma lista.
 Unknown example {}: see list_examples	Exemplo desconhecido {}: veja list_examples
 Unknown format {}: give oec, oecp or oecz	Formato {} desconhecido: informe oec, oecp ou oecz
+Unknown letter code scheme: {}	Esquema de códigos de letras desconhecido: {}
 Unknown page type: {} (schematic, overview, graphic, cover, mounting, drilling, installation_plan or a report of list_reports)	Tipo de página desconhecido: {} (schematic, overview, graphic, cover, mounting, drilling, installation_plan ou um relatório de list_reports)
 Unknown part {} (parts server: {})	Peça desconhecida {} (servidor de peças: {})
 Unknown plugin: {}	Plug-in desconhecido: {}

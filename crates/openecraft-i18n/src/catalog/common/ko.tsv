@@ -38,6 +38,7 @@ Bill of materials	자재 명세서
 Bold	굵게
 Bottom	바닥
 Bottom with removable gland plate	분리형 글랜드 플레이트가 있는 바닥
+Brake	브레이크
 Breaking capacity	차단 용량
 Breaking capacity of {} below the fault current at the origin	{}의 차단 용량이 인입점의 고장 전류보다 낮음
 Bridge	브리지
@@ -67,6 +68,7 @@ Characteristic	특성
 Check settings	검사 설정
 Checks	검사
 Circuit	회로
+Circuit breaker	차단기
 Circuits	회로
 Class	클래스
 Classes	클래스
@@ -98,6 +100,7 @@ Connections	연결
 Connector	커넥터
 Contact voltage UB (V)	접촉 전압 UB (V)
 Contactor	접촉기
+Content	내용
 Control	제어
 Control voltage	제어 전압
 Controller	컨트롤러
@@ -108,6 +111,7 @@ Cores	심선
 Corner	모서리
 Cost of running closer than the segregation distance	분리 거리보다 가깝게 지나는 경우의 비용
 Count	개수
+Cover sheet	표지
 Created by	작성자
 Cross references	상호 참조
 Cross-section	단면적
@@ -142,10 +146,13 @@ Device {}	장치 {}
 Devices	장치
 Diameter (mm)	직경(mm)
 Dimensions	치수
+Diode	다이오드
 Direction	방향
 Discard	폐기
 Discard changes	변경 내용 취소
+Disconnector, main switch	단로기, 주 스위치
 Display	표시
+Document	문서
 Document kind (&) of the page, e.g. EFS (codes: list_structure); empty: none	페이지의 문서 종류(&), 예: EFS(코드: list_structure), 비워 두면 없음
 Documentation	문서
 Documents	문서
@@ -211,6 +218,7 @@ Function test	기능 시험
 Function text	기능 텍스트
 Functional safety	기능 안전
 Functions	기능
+Fuse	퓨즈
 General	일반
 Generator junction box (device) the strings run to, from there a DC main cable to each inverter; empty: none	스트링이 연결되는 접속함 (장치), 거기서 각 인버터로 직류 간선이 갑니다; 비어 있음: 없음
 Gives up a subproject: its pages are unlocked again	하위 프로젝트를 포기합니다. 해당 페이지의 잠금이 다시 해제됩니다
@@ -276,12 +284,14 @@ Legal and privacy	법적 고지 및 개인정보 보호
 Legal notice	법적 고지
 Legal notice of the operator, disclaimer and privacy notice	운영자의 법적 고지, 면책 조항 및 개인정보 처리방침
 Length	길이
+Letter-code class	문자 코드 클래스
 Level	레벨
 Lifecycle	수명 주기
 Light	밝게
 Limit (%)	한계(%)
 Limits	한계값
 Line	선
+Linear motor	리니어 모터
 Link	링크
 Linked	연결됨
 Load	부하
@@ -316,6 +326,7 @@ Module	모듈
 Modules	모듈
 Modules in series	직렬 모듈
 Modules side by side in a row	한 열에 나란히 놓인 모듈
+Motor	모터
 Motor protection switch	모터 보호 스위치
 Mounted	장착됨
 Mounting	장착
@@ -394,6 +405,7 @@ Operating pressure	작동 압력
 Option {}: {} is not one of its choices	옵션 {0}: {1}은(는) 선택 항목에 없습니다
 Order number	주문 번호
 Other	기타
+Other aspect	기타 측면
 Outer diameter	외경
 Output	출력
 Output voltage (V)	출력 전압 (V)
@@ -453,6 +465,7 @@ Polarity	극성
 Poles	극수
 Ports	포트
 Position	위치
+Position switch, proximity sensor	위치 스위치, 근접 센서
 Potential	전위
 Potential name	전위 이름
 Potential overview	전위 개요
@@ -469,6 +482,7 @@ Price unit	가격 단위
 Privacy	개인정보 보호
 Problems	문제
 Process engineering	프로세스 엔지니어링
+Product	제품
 Product group	제품 그룹
 Product subgroup	제품 하위 그룹
 Product top group	제품 상위 그룹
@@ -489,6 +503,7 @@ Protective conductor (Ω)	보호 도체 (Ω)
 Protective device	보호 장치
 Protective measure	보호 조치
 Pump	펌프
+Push button, switch	푸시 버튼, 스위치
 Quantity	수량
 Quantity (default 1)	수량(기본값 1)
 Quantity unit	수량 단위
@@ -512,6 +527,7 @@ Register entry	등기
 Reject	거부
 Relative humidity	상대 습도
 Relay	릴레이
+Relay, time relay, counter	릴레이, 타이머 릴레이, 카운터
 Released	릴리스됨
 Released pages cannot be moved	릴리스된 페이지는 이동할 수 없습니다
 Remark	비고
@@ -530,6 +546,7 @@ Reports	보고서
 Represented by	대표자
 Required	필요
 Reserve	예비
+Resistor	저항기
 Resolution	분해능
 Responsible for the content	내용 책임자
 Result	결과
@@ -583,6 +600,7 @@ Side	측
 Sign in	로그인
 Sign out	로그아웃
 Sign the report	보고서 서명
+Signal lamp	표시등
 Signed	서명됨
 Signed by {} on {}	{}이(가) {}에 서명
 Signed in as {}	{}(으)로 로그인됨
@@ -621,6 +639,7 @@ Symbolic address	심볼릭 주소
 Symbols	심볼
 System	시스템
 T-junction	T분기점
+Table of contents	목차
 Tables	테이블
 Tag	태그
 Technical characteristics	기술 특성
@@ -648,6 +667,7 @@ The template has no parameter {}	템플릿에 매개 변수 {}이(가) 없습니
 There is a connection symbol at this point already	이 지점에는 이미 연결 기호가 있습니다
 Thermal	열
 This page sets no cookies, uses no tracking and loads nothing from other servers.	이 페이지는 쿠키를 설정하지 않고, 추적을 사용하지 않으며, 다른 서버에서 아무것도 불러오지 않습니다.
+Thyristor, triac, transistor	사이리스터, 트라이액, 트랜지스터
 Time	시간
 Title block	표제란
 To	끝

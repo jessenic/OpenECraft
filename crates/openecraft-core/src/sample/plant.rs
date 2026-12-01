@@ -64,7 +64,7 @@ pub(super) fn project() -> Project {
             ("=SUP+FLD-BP1", &["GEN.PT-10BAR-420"]),
             ("=SUP+FLD-X10", &["GEN.CON-M12-4"]),
             ("=P1+CAB1-Q1", &["GEN.MPS-2.5-4A", "GEN.MPS-AUX-1NO1NC"]),
-            ("=P1+CAB1-K1", &["GEN.CT-9A-24DC"]),
+            ("=P1+CAB1-Q2", &["GEN.CT-9A-24DC"]),
             ("=P1+CAB1-X1", &["GEN.TB-2.5", "GEN.TB-PE-2.5"]),
             ("=P1+CAB1-P1", &["GEN.LMP-RD-24"]),
             ("=P1+FLD-M1", &["GEN.MOT-0.75KW"]),
@@ -106,7 +106,7 @@ fn single_line(prj: &mut Project, section: u64) {
     g.w(80.0, 60.0, 260.0, 60.0);
     g.text(80.0, 54.0, "3/N/PE AC 400 V 50 Hz", 2.5);
     g.sym("sl_mps", 100.0, 84.0, 0, "=P1+CAB1-Q1", "", "Pump 1").w(100.0, 60.0, 100.0, 76.0);
-    g.sym("sl_contactor", 100.0, 116.0, 0, "=P1+CAB1-K1", "", "").w(100.0, 92.0, 100.0, 108.0);
+    g.sym("sl_contactor", 100.0, 116.0, 0, "=P1+CAB1-Q2", "", "").w(100.0, 92.0, 100.0, 108.0);
     g.sym("sl_motor", 100.0, 148.0, 0, "=P1+FLD-M1", "", "").w(100.0, 124.0, 100.0, 140.0);
     g.sym("sl_cb", 200.0, 84.0, 0, "=P2+CAB1-F1", "", "Pump 2").w(200.0, 60.0, 200.0, 76.0);
     // The frequency converter has no single-line symbol: a note stands for it.
@@ -153,7 +153,7 @@ fn pump_dol(prj: &mut Project, section: u64) {
     for x in [60.0, 68.0, 76.0] {
         g.w(x, 84.0, x, 108.0);
     }
-    g.sym("main3", 60.0, 112.0, 0, "-K1", "", "Pump 1");
+    g.sym("main3", 60.0, 112.0, 0, "-Q2", "", "Pump 1");
     feeder_to_motor(&mut g, 84.0, 116.0);
 
     let page = sec_page(g.prj, section, "2", "Control pump 1", PageKind::Schematic, "P1", "CAB1");
@@ -161,12 +161,12 @@ fn pump_dol(prj: &mut Project, section: u64) {
     dc_rails(&mut g);
     g.sym("no", 60.0, 60.0, 0, "-Q1", "", "").pins(&["13", "14"]).w(60.0, 24.0, 60.0, 56.0);
     g.sym("plc_in", 60.0, 84.0, 0, "=PLC-A1", "I0.0", "Pump 1 ready").w(60.0, 64.0, 60.0, 80.0);
-    g.sym("no", 110.0, 60.0, 0, "-K1", "", "").pins(&["13", "14"]).w(110.0, 24.0, 110.0, 56.0);
+    g.sym("no", 110.0, 60.0, 0, "-Q2", "", "").pins(&["13", "14"]).w(110.0, 24.0, 110.0, 56.0);
     g.sym("plc_in", 110.0, 84.0, 0, "=PLC-A1", "I0.1", "Pump 1 running").w(110.0, 64.0, 110.0, 80.0);
     g.sym("level_no", 160.0, 60.0, 0, "+FLD-BL1", "", "Dry-run protection").w(160.0, 24.0, 160.0, 56.0);
     g.sym("plc_in", 160.0, 84.0, 0, "=PLC-A1", "I0.2", "Pump 1 water level").w(160.0, 64.0, 160.0, 80.0);
     g.sym("plc_out", 240.0, 120.0, 0, "=PLC-A2", "Q0.0", "Pump 1 on");
-    g.sym("coil", 240.0, 200.0, 0, "-K1", "", "Pump 1").w(240.0, 124.0, 240.0, 196.0).w(240.0, 204.0, 240.0, 236.0);
+    g.sym("coil", 240.0, 200.0, 0, "-Q2", "", "Pump 1").w(240.0, 124.0, 240.0, 196.0).w(240.0, 204.0, 240.0, 236.0);
     g.sym("plc_out", 300.0, 120.0, 0, "=PLC-A2", "Q0.1", "Pump 1 fault");
     g.sym("lamp", 300.0, 200.0, 0, "-P1", "", "Fault pump 1").w(300.0, 124.0, 300.0, 196.0).w(300.0, 204.0, 300.0, 236.0);
 }

@@ -102,6 +102,7 @@ Bare conductor	Conductor dezizolat
 Basis	Bază
 Battery	Baterie
 Battery capacity	Capacitatea bateriei
+Battery storage	Stocare în baterii
 Baud rate	Rată baud
 Baying kit	Set de alăturare
 Beacon, rotating	Girofar
@@ -118,7 +119,6 @@ Bonding conductor {} refers to the unknown bonding point {}	Conductorul de legă
 Bonding conductor {} – {} has no cross-section	Conductorul de legătură echipotențială {} – {} nu are secțiune
 Bonding conductor {} – {} has {} mm², at least {} mm² are required	Conductorul de legătură echipotențială {} – {} are {} mm², sunt necesari cel puțin {} mm²
 Both ends	Ambele capete
-Brake	Frână
 Brake (electromagnetic)	Frână (electromagnetică)
 Brake torque	Cuplu de frânare
 Brake voltage	Tensiune de frână
@@ -133,6 +133,8 @@ Bridge rectifier, form B	Redresor în punte, forma B
 Bridge rectifier, form C	Redresor în punte, forma C
 Bridge rectifier, form D	Redresor în punte, forma D
 Build the floor plans of the sheets as a building with levels and rooms in the layout, with their doors and devices; such a sheet becomes the installation plan page of its level	Construiește planurile foilor ca o clădire cu niveluri și încăperi în spațiul de montaj, cu ușile și aparatele lor; o astfel de foaie devine pagina planului de instalare a nivelului său
+Building (levels and rooms as locations)	Clădire (niveluri și încăperi ca locuri de montare)
+Building 1	Clădirea 1
 Buildings, levels and shafts	Clădiri, niveluri și puțuri
 Bundle	Mănunchi
 Bundle list	Listă de mănunchiuri
@@ -232,9 +234,11 @@ Circuit breaker 4-pole	Întrerupător automat tetrapolar
 Circuit diagrams	Scheme electrice
 Circuits, protective devices, switches and terminals labelled	Circuite, dispozitive de protecție, întrerupătoare și borne marcate
 Circular milling	Frezare circulară
+Classes of the edition of 2019 after the inherent function: -KF1 relay, -QA1 contactor, -SJ1 push button	Clasele ediției din 2019 după funcția inerentă: -KF1 releu, -QA1 contactor, -SJ1 buton
 Clip / snap-on	Clemă / fixare prin clic
 Clockwise	Sens orar
 Cloud	Nor
+Clutch	Cuplaj
 Clutch (electromagnetic)	Cuplaj (electromagnetic)
 Coil and timing	Bobină și temporizare
 Coil voltage type	Tipul tensiunii bobinei
@@ -244,6 +248,7 @@ Column Segment is missing	Lipsește coloana Segment
 Column {} cannot be changed	Coloana {} nu poate fi modificată
 Commissioning date	Data punerii în funcțiune
 Communication	Comunicație
+Communication and data	Comunicație și date
 Communication module	Modul de comunicație
 Compact enclosure (wall-mounted)	Carcasă compactă (montaj pe perete)
 Completed	Finalizat
@@ -298,6 +303,7 @@ Control voltage type	Tipul tensiunii de comandă
 Conventional touch voltage limit UL (V)	Tensiune de atingere limită convențională UL (V)
 Converted from file format {} to {}: {}	Convertit din formatul de fișier {} în {}: {}
 Conveyor	Transportor
+Conveyors	Transportoare
 Coolant	Agent de răcire
 Cooler	Răcitor
 Cooling method	Metodă de răcire
@@ -322,7 +328,6 @@ Counter switch NO	Comutator de numărare ND
 Country of origin	Țara de origine
 Cover	Copertă
 Cover and front matter	Copertă și pagini introductive
-Cover sheet	Pagină de copertă
 Cover sheet, single-line overview, schematic pages, bill of materials, enclosure climate and short circuit reports	Pagină de copertă, prezentare monofilară, pagini de schemă, listă de materiale, rapoarte privind climatul carcasei și scurtcircuitul
 Cover sheet, table of contents, schematic pages with function and location, device list, bill of materials, terminal and cable diagrams	Pagină de copertă, cuprins, pagini de schemă cu funcție și loc de montare, listă de dispozitive, listă de materiale, scheme de borne și de cabluri
 Create projects	Creare proiecte
@@ -357,7 +362,9 @@ DC -	DC -
 DC control circuits should be blue (IEC 60204-1, 13.2.4)	Circuitele de comandă în c.c. ar trebui să fie albastre (IEC 60204-1, 13.2.4)
 DC control circuits should be blue (NFPA 79, 13.2.4)	Circuitele de comandă în c.c. ar trebui să fie albastre (NFPA 79, 13.2.4)
 DC/DC converter	Convertor c.c./c.c.
+DIN 40719-2 / IEC 61346-2 (older schematics)	DIN 40719-2 / IEC 61346-2 (scheme mai vechi)
 DWG export failed: {}	Exportul DWG nu a reușit: {}
+Data or antenna outlet	Priză de date sau de antenă
 Data outlet	Priză de date
 Data sheet	Fișă tehnică
 Date of the approval of the last revision	Data aprobării ultimei revizii
@@ -404,7 +411,6 @@ Digital input / output module	Modul de intrări / ieșiri digitale
 Digital input module	Modul de intrări digitale
 Digital output module	Modul de ieșiri digitale
 Dimmer (installation)	Variator de lumină (instalații)
-Diode	Diodă
 Directional valve	Distribuitor
 Disconnect switch 3-pole (NFPA)	Separator tripolar (NFPA)
 Disconnect terminal	Bornă cu separare
@@ -422,7 +428,6 @@ Displacement	Cilindree
 Distribution board	Tablou de distribuție
 Distribution board (IEC 61439)	Tablou de distribuție (IEC 61439)
 Division by zero in the formula	Împărțire la zero în formulă
-Document	Document
 Document (embedded file)	Document (fișier încorporat)
 Document A4 portrait	Document A4 portret
 Document kind	Tip de document
@@ -535,6 +540,8 @@ Fail-safe	Cu securitate intrinsecă la defect
 Fan 1-phase	Ventilator monofazat
 Fan 3-phase	Ventilator trifazat
 Fan 3-phase, 6 terminals	Ventilator trifazat, 6 borne
+Feeder 1	Fider 1
+Feeder 2	Fider 2
 Ferrule	Manșon de capăt
 Ferrule from	Manșon de capăt de la
 Ferrule to	Manșon de capăt la
@@ -556,6 +563,7 @@ Filter rating	Finețe de filtrare
 Fire barriers and protection against thermal effects	Bariere antifoc și protecție împotriva efectelor termice
 Firmware version	Versiune firmware
 First end only	Doar primul capăt
+First floor	Etajul 1
 Fitting	Racord
 Fittings	Racorduri
 Flame retardant	Ignifug
@@ -570,6 +578,7 @@ Floor-standing baying system	Sistem de dulapuri alăturabile (pe pardoseală)
 Flow	Debit
 Flow control valve, adjustable	Supapă de reglare a debitului, reglabilă
 Flow rate	Debit
+Flow sensor	Senzor de debit
 Flow switch NC	Comutator de debit NÎ
 Flow switch NO	Comutator de debit ND
 Flow switch NO (NFPA)	Comutator de debit ND (NFPA)
@@ -606,8 +615,10 @@ Function and location	Funcție și loc de montare
 Function category	Categorie de funcție
 Function of the page	Funcția paginii
 Function, installation site and location	Funcție, amplasament și loc de montare
+Functional assignment	Alocare funcțională
+Functional assignment (==)	Alocare funcțională (==)
 Functional bonding	Legătură echipotențială funcțională
-Fuse	Siguranță fuzibilă
+Further reference designations	Alte denumiri de referință
 Fuse (NFPA)	Siguranță fuzibilă (NFPA)
 Fuse (single-line)	Siguranță fuzibilă (monofilar)
 Fuse 2-pole	Siguranță fuzibilă bipolară
@@ -660,6 +671,7 @@ Generic function	Funcție generică
 Graphics A4 portrait	Grafică A4 portret
 Greenline	Greenline
 Grid and system protection relay (voltage and frequency)	Releu de protecție a rețelei și instalației (tensiune și frecvență)
+Ground floor	Parter
 Grounded conductors must be white or grey (NFPA 79, 13.2.3)	Conductoarele legate la pământ trebuie să fie albe sau gri (NFPA 79, 13.2.3)
 HMI	HMI
 HTML document for printing	Document HTML pentru tipărire
@@ -672,9 +684,11 @@ Harness nailboard drawing to scale (SVG)	Desen de planșetă a cablajului la sca
 Harness {}: connection {} – {} does not exist in the schematic	Cablajul {}: conexiunea {} – {} nu există în schemă
 Hazardous area zone	Zonă cu pericol de explozie
 Heat exchanger	Schimbător de căldură
+Heater	Încălzitor
 Heating (W)	Încălzire (W)
 Heating element	Element de încălzire
 Heating element three-phase	Element de încălzire trifazat
+Heating, ventilation and air conditioning	Încălzire, ventilație și climatizare
 Higher-level product (-)	Produs de nivel superior (-)
 Higher-level product of the page	Produsul de nivel superior al paginii
 Highest (°C)	Maxim (°C)
@@ -691,6 +705,7 @@ Horn (NFPA)	Claxon (NFPA)
 Horn / buzzer	Claxon / sonerie
 Horn / buzzer HA (GB)	Claxon / buzer HA (GB)
 Horn / buzzer HA (GOST)	Claxon / buzer HA (GOST)
+Horn, buzzer, bell	Claxon, buzer, sonerie
 Hose	Furtun
 Hose configuration	Configurație furtunuri
 Hose defaults	Valori implicite ale furtunurilor
@@ -716,6 +731,8 @@ I sc max (A)	I sc max. (A)
 IEC 60204-1 (machinery: phases BK, DC control BU)	IEC 60204-1 (mașini: faze BK, comandă DC BU)
 IEC 60445 (phases BN, BK, GY)	IEC 60445 (faze BN, BK, GY)
 IEC 61131-3 (%IX0.0 / %QX0.0)	IEC 61131-3 (%IX0.0 / %QX0.0)
+IEC 81346-2:2009, one letter	IEC 81346-2:2009, o literă
+IEC 81346-2:2009, two letters	IEC 81346-2:2009, două litere
 IP address	Adresă IP
 Id {} is used more than once	ID-ul {} este folosit de mai multe ori
 Ik max (A)	Ik max (A)
@@ -739,6 +756,7 @@ Indicator lamp, flashing	Lampă de semnalizare, intermitentă
 Inductive sensor, 2-wire	Senzor inductiv, 2 fire
 Inductive sensor, 3-wire	Senzor inductiv, 3 fire
 Inductor	Bobină (inductanță)
+Inductor, choke	Inductanță, bobină de șoc
 Industrial control panels for North America: listed components, AWG cross-sections, conductor colours	Tablouri de comandă industriale pentru America de Nord: componente listate, secțiuni AWG, culori ale conductoarelor
 Info	Informație
 Initial value	Valoare inițială
@@ -781,6 +799,7 @@ Invalid length {}	Lungime nevalidă {}
 Invalid property key: {}	Cheie de proprietate nevalidă: {}
 Inverter / charger	Invertor / încărcător
 Inverter DC/AC	Invertor c.c./c.a.
+Inverter, DC/DC converter, charge controller	Invertor, convertor c.c./c.c., regulator de încărcare
 Isolating and switching devices in the right places	Dispozitive de separare și comutare în locurile potrivite
 Item	Element
 Item ID	ID articol
@@ -816,11 +835,15 @@ Legend plate text	Text plăcuță de marcare
 Length (m)	Lungime (m)
 Length (mm)	Lungime (mm)
 Length known (not calculated)	Lungime cunoscută (necalculată)
+Letter codes of the device tags	Codurile de litere ale identificatorilor de dispozitiv
 Letter landscape	Letter vedere
 Letters (A, B, C)	Litere (A, B, C)
+Letters before IEC 81346: -K1 relay and contactor, -H1 signal lamp, -V1 diode, -Y1 solenoid valve	Litere dinainte de IEC 81346: -K1 releu și contactor, -H1 lampă de semnalizare, -V1 diodă, -Y1 electrovalvă
+Level sensor	Senzor de nivel
 Level switch	Comutator de nivel
 Lifecycle state	Stare ciclu de viață
 Light source	Sursă de lumină
+Lighting	Iluminat
 Lighting outlet	Punct de iluminat
 Limit switch NC (NFPA)	Limitator de cursă NÎ (NFPA)
 Limit switch NO (NFPA)	Limitator de cursă ND (NFPA)
@@ -833,6 +856,7 @@ Loads behind it: {}	Consumatori în aval: {}
 Location of the page	Locul de montare al paginii
 Longest RCD trip time at 5 × IΔn (ms)	Timp maxim de declanșare DDR la 5 × IΔn (ms)
 Longest RCD trip time at IΔn (ms)	Timp maxim de declanșare DDR la IΔn (ms)
+Low voltage main distribution	Distribuție principală de joasă tensiune
 Low-voltage switchgear assemblies: rated diversity, temperature rise, documentation	Ansambluri de aparataj de joasă tensiune: factor de diversitate nominal, încălzire, documentație
 Lowest insulation resistance of the mains (MΩ)	Rezistența de izolație minimă a rețelei (MΩ)
 Lubricant	Lubrifiant
@@ -851,18 +875,21 @@ Macro	Macro
 Magnetic sensor	Senzor magnetic
 Magnetic trip current	Curent de declanșare electromagnetică
 Main bonding	Legătură echipotențială principală
+Main classes of the edition of 2009, as most schematics use them: -K1 relay, -Q1 contactor, -S1 push button	Clasele principale ale ediției din 2009, așa cum le folosesc majoritatea schemelor: -K1 releu, -Q1 contactor, -S1 buton
 Main contact 1-pole	Contact principal monopolar
 Main contacts 3-pole	Contacte principale tripolare
 Main contacts 3-pole (NFPA)	Contacte principale tripolare (NFPA)
 Main contacts 3-pole NC	Contacte principale tripolare NÎ
 Main contacts 3-pole, automatic tripping	Contacte principale tripolare, declanșare automată
 Main contacts 4-pole	Contacte principale tetrapolare
+Main distribution board	Tablou principal de distribuție
 Main function	Funcție principală
 Main function with contact image	Funcție principală cu imaginea contactelor
 Main switch	Întrerupător principal
 Main switch 1-pole	Întrerupător principal monopolar
 Main switch 2-pole	Întrerupător principal bipolar
 Main switch 3-pole	Separator principal tripolar
+Main switchboard	Tablou general
 Mains	Rețea
 Mains and delta contactor	Contactor de rețea și de triunghi
 Mains frequency	Frecvența rețelei
@@ -878,6 +905,7 @@ Manual switch NO	Comutator manual ND
 Manual switch NO, latching	Comutator manual ND, cu reținere
 Manual work	Lucru manual
 Manufacturer's table	Tabelul producătorului
+Manufacturing line (stations as levels)	Linie de fabricație (stații ca niveluri)
 Marking (CSV)	Marcare (CSV)
 Marking (Excel)	Marcare (Excel)
 Mating faces	Fețe de cuplare
@@ -899,8 +927,11 @@ Measuring transducer	Traductor de măsură
 Mechanical data	Date mecanice
 Mechanical endurance (operating cycles)	Durabilitate mecanică (cicluri de comutare)
 Medium temperature range	Domeniu de temperatură a mediului
+Medium voltage	Medie tensiune
+Medium voltage switchgear	Aparataj de medie tensiune
 Message levels	Niveluri de mesaj
 Metal cable carrier	Suport metalic de cabluri
+Meter	Contor
 Minimum ambient temperature	Temperatură ambiantă minimă
 Minimum bending radius	Rază minimă de curbură
 Minimum clearance	Distanță minimă
@@ -911,8 +942,8 @@ Mirrored	Oglindit
 Mission time	Durată de misiune
 Moisture	Umiditate
 Moment of inertia	Moment de inerție
+Monitoring and protection	Monitorizare și protecție
 Motion detector	Detector de mișcare
-Motor	Motor
 Motor (NFPA)	Motor (NFPA)
 Motor (single-line)	Motor (monofilar)
 Motor 1-phase	Motor monofazat
@@ -1069,6 +1100,7 @@ OpenDocument file	Fișier OpenDocument
 Operating hours	Ore de funcționare
 Operating range of the coil	Domeniul de funcționare al bobinei
 Operator desk	Pupitru de comandă
+Operator panel	Panou de operare
 Option {} is inactive: its content is hidden	Opțiunea {} este inactivă: conținutul său este ascuns
 Option {}: {}	Opțiunea {}: {}
 Option {}: {} assigned objects no longer exist	Opțiunea {}: {} obiecte atribuite nu mai există
@@ -1076,6 +1108,7 @@ Optocoupler	Optocuplor
 Order numbers	Numere de comandă
 Order status	Stare comandă
 Ordered	Comandat
+Other aspect (#)	Alt aspect (#)
 Other bus device	Alt participant la magistrală
 Other module	Alt modul
 Other properties	Alte proprietăți
@@ -1158,12 +1191,15 @@ Page property of the property database (by key)	Proprietate de pagină din baza 
 Page structure (=A1+CAB1)	Structura paginii (=A1+CAB1)
 Page {}	Pagina {}
 Page {} has no single-line symbols	Pagina {} nu are simboluri monofilare
+Page {} is released: unlock it to rename its devices	Pagina {} este aprobată: deblocați-o pentru a-i redenumi dispozitivele
 Page {} shows an enclosure that no longer exists	Pagina {} afișează o carcasă care nu mai există
 Page {}: its enclosure no longer exists	Pagina {}: carcasa sa nu mai există
 Page {}: mounting layout pages stay in the main project	Pagina {}: paginile planului de montaj rămân în proiectul principal
 Page {}: unknown symbol {}	Pagina {}: simbol necunoscut {}
 Pages of subproject {} cannot be taken out again	Paginile subproiectului {} nu pot fi extrase din nou
 Pages: names and ranges, e.g. 1-3, 5 (default: all pages)	Pagini: nume și intervale, de ex. 1-3, 5 (implicit: toate paginile)
+Panel 1	Tablou 1
+Panel 2	Tablou 2
 Panel layout in 3D (IFC)	Amplasare în tablou în 3D (IFC)
 Panel layout in 3D (IGES)	Amplasare în tablou în 3D (IGES)
 Panel layout in 3D (JT)	Amplasare în tablou în 3D (JT)
@@ -1199,6 +1235,7 @@ Photoelectric sensor, diffuse, 4-wire	Senzor fotoelectric, difuz, 4 fire
 Photoelectric sensor, retro-reflective, 3-wire	Senzor fotoelectric, cu reflector, 3 fire
 Photoelectric sensor, retro-reflective, 4-wire	Senzor fotoelectric, cu reflector, 4 fire
 Photoresistor (LDR)	Fotorezistor (LDR)
+Photovoltaics	Fotovoltaic
 Pick-up power	Putere de anclanșare
 Pick-up time	Timp de anclanșare
 Pilot lamp PL (JIS)	Lampă de semnalizare PL (JIS)
@@ -1223,6 +1260,7 @@ Plug female socket	Mufă mamă de conector
 Plug male pin	Pin tată de conector
 Plug pin and socket	Pin de conector și mufă
 Plug tag, e.g. -X10 (default: all plugs)	Identificatorul conectorului, de ex. -X10 (implicit: toți conectorii)
+Plug, socket outlet	Conector, priză
 Plug-in jumper	Punte de inserție
 Plug: female socket	Conector: mufă mamă
 Plug: male pin	Conector: pin tată
@@ -1270,6 +1308,7 @@ Power supply	Alimentare
 Power supply AC/DC	Sursă de alimentare c.a./c.c.
 Power supply and transformers	Alimentare cu energie și transformatoare
 Power supply load budget	Bilanțul de sarcină al surselor de alimentare
+Power supply system (feeders as levels)	Sistem de alimentare cu energie (fideri ca niveluri)
 PowerPoint presentation	Prezentare PowerPoint
 Pre-arcing energy	Energie de prearc
 Preset counter, 1 stage	Contor cu preselecție, 1 treaptă
@@ -1279,6 +1318,7 @@ Pressure gauge	Manometru
 Pressure line	Conductă de presiune
 Pressure regulator	Regulator de presiune
 Pressure relief valve	Supapă de limitare a presiunii
+Pressure sensor	Senzor de presiune
 Pressure switch	Presostat
 Pressure switch NC	Presostat NÎ
 Pressure switch NO	Presostat ND
@@ -1296,7 +1336,7 @@ Process range end	Sfârșitul domeniului de proces
 Process range start	Începutul domeniului de proces
 Procurement	Achiziții
 Procurement order list (CSV)	Listă de comenzi pentru achiziții (CSV)
-Product	Produs
+Production line 1	Linia de producție 1
 Production of {}{} failed: {}	Producția {}{} a eșuat: {}
 Production wire list (CSV)	Listă de conductoare pentru producție (CSV)
 Project description	Descrierea proiectului
@@ -1375,6 +1415,7 @@ Rated short-time withstand current	Curent nominal de scurtă durată admisibil
 Rated speed	Turație nominală
 Rated torque	Cuplu nominal
 Rectangular punch	Poanson dreptunghiular
+Rectifier	Redresor
 Rectifier / inverter AC/DC, bidirectional	Redresor / invertor c.a./c.c., bidirecțional
 Redline	Redline
 Redundancy	Redundanță
@@ -1408,7 +1449,6 @@ Residual current device 2-pole	Dispozitiv diferențial rezidual bipolar
 Residual current device 3-pole	Dispozitiv diferențial rezidual tripolar
 Residual current device 4-pole	Dispozitiv diferențial rezidual tetrapolar
 Residual current type	Tip de curent rezidual
-Resistor	Rezistor
 Response time	Timp de răspuns
 Return / exhaust line	Conductă de retur / evacuare
 Revision overview (changes)	Prezentare revizii (modificări)
@@ -1427,6 +1467,9 @@ Rockwell (Local:1:I.Data.0)	Rockwell (Local:1:I.Data.0)
 Roller switch NC	Comutator cu rolă NÎ
 Roller switch NO	Comutator cu rolă ND
 Roof top	Acoperiș
+Room 001	Încăperea 001
+Room 002	Încăperea 002
+Room 101	Încăperea 101
 Room floor	Pardoseala încăperii
 Room {} stands outside the plot boundary	Încăperea {} se află în afara limitei terenului
 Round punch	Poanson rotund
@@ -1445,6 +1488,7 @@ SVG image (one page)	Imagine SVG (o pagină)
 Saddle jumper	Punte de inserție
 Safe torque off (STO)	Cuplu oprit în siguranță (STO)
 Safety	Siguranță
+Safety and security	Siguranță și securitate
 Safety category	Categorie de siguranță
 Safety function {} has no subsystems	Funcția de securitate {} nu are subsisteme
 Safety function {} reaches PL {}, PL {} is required	Funcția de securitate {} atinge PL {}, este necesar PL {}
@@ -1502,6 +1546,7 @@ Semiconductor contactor 3-pole	Contactor semiconductor tripolar
 Sensing distance	Distanță de detecție
 Sensing principle	Principiu de detecție
 Sensor and measurement	Senzori și măsurare
+Sensor, measuring transducer	Senzor, traductor de măsură
 Sensors	Senzori
 Sequential (1, 2, 3 …)	Secvențial (1, 2, 3 …)
 Serial number	Număr de serie
@@ -1547,11 +1592,14 @@ Skipped	Omis
 Sliding to the left	Glisant spre stânga
 Sliding to the right	Glisant spre dreapta
 Smoke alarm	Detector de fum
+Smoke detector	Detector de fum
 Socket outlet	Priză
 Socket outlet three-phase	Priză trifazată
+Socket outlets and power	Prize și forță
 Socket side (female)	Partea mufelor (mamă)
 Soft starter	Demaror progresiv
 Solar charge controller	Regulator de încărcare solară
+Solenoid	Electromagnet
 Solenoid (NFPA)	Solenoid (NFPA)
 Solenoid actuator	Electromagnet de acționare
 Solenoid valve coil	Bobină de electrovalvă
@@ -1578,6 +1626,9 @@ Start date	Data de început
 Starting current ratio	Raportul curentului de pornire
 Starting torque	Cuplu de pornire
 State of the project: draft, in review, approved, released	Starea proiectului: ciornă, în verificare, aprobat, eliberat
+Station 10: feeding	Stația 10: alimentare
+Station 20: assembly	Stația 20: asamblare
+Station 30: testing	Stația 30: testare
 Station name (PROFINET)	Nume stație (PROFINET)
 Station name {} is used {} times	Numele de stație {} este folosit de {} ori
 Station {} is not connected to bus {}	Stația {} nu este conectată la magistrala {}
@@ -1601,11 +1652,13 @@ Structure identifier {} contains the sign {} of a page aspect: page designations
 Structure identifier {} is not defined in the structure management	Identificatorul de structură {} nu este definit în gestionarea structurii
 Structure identifier {} must not contain blanks or the signs = + - & # / :	Identificatorul de structură {} nu trebuie să conțină spații sau semnele = + - & # / :
 Structure identifiers	Identificatori de structură
+Subclasses of the edition of 2009: -KF1 relay, -QA1 contactor, -SF1 push button	Subclasele ediției din 2009: -KF1 releu, -QA1 contactor, -SF1 buton
 Subnet mask	Mască de subrețea
 Subproject {} is already out	Subproiectul {} este deja extras
 Subproject {} is being edited outside (since {})	Subproiectul {} este editat în exterior (de la {})
 Subproject {} was not taken out of this project	Subproiectul {} nu a fost extras din acest proiect
 Subproject {}: {} of its pages no longer exist	Subproiectul {}: {} dintre paginile sale nu mai există
+Substation 1	Substația 1
 Substitute value	Valoare de substituție
 Subsystem {} has no devices	Subsistemul {} nu are dispozitive
 Suction line	Conductă de aspirație
@@ -1615,6 +1668,7 @@ Supplementary bonding	Legătură echipotențială suplimentară
 Supplementary field	Câmp suplimentar
 Supplementary fields	Câmpuri suplimentare
 Suppliers	Furnizori
+Supply and metering	Alimentare și contorizare
 Supply network	Tip de rețea
 Supply voltage	Tensiune de alimentare
 Supply {} V / 50 Hz, TN-S	Alimentare {} V / 50 Hz, TN-S
@@ -1638,7 +1692,6 @@ Switching frequency	Frecvență de comutare
 Switching output	Ieșire de comutare
 Syntax error in the formula at {}	Eroare de sintaxă în formulă la {}
 T-junction on page {} does not fit its wires: it needs one wire in its direction, two across and no connection point there	Piesa T de pe pagina {} nu se potrivește firelor sale: are nevoie de un fir în direcția ei, două transversal și niciun punct de conexiune acolo
-Table of contents	Cuprins
 Tabloid landscape	Tabloid vedere
 Tachometer	Tahometru
 Tank	Rezervor
@@ -1650,6 +1703,7 @@ Target	Destinație
 Temperature	Temperatură
 Temperature controller	Regulator de temperatură
 Temperature range	Domeniu de temperatură
+Temperature sensor	Senzor de temperatură
 Temperature switch	Termostat
 Temperature switch NC	Termostat NÎ
 Temperature switch NO (NFPA)	Termostat ND (NFPA)
@@ -1706,6 +1760,7 @@ The index of the project names no file layout: it was not written by OpenECraft	
 The item is no frame in an opening of a side wall	Elementul nu este un cadru într-o deschidere a unui perete lateral
 The kind of the devices drawn as {} in floor plans: they stand in their rooms as device connection boxes	Tipul aparatelor desenate ca {} în planuri: stau în încăperile lor ca doze de conectare pentru aparate
 The last page cannot be deleted	Ultima pagină nu poate fi ștearsă
+The letter code scheme needs a name	Schema de coduri de litere are nevoie de un nume
 The levels of multi-level terminals: terminals with the same number were put on levels in their order	Nivelurile bornelor cu mai multe niveluri: bornele cu același număr au fost puse pe niveluri în ordinea lor
 The macro box has no items left	Caseta macro nu mai are elemente
 The netlist has no component {} with connected pins	Lista de conexiuni nu are nicio componentă {} cu pini conectați
@@ -1787,6 +1842,7 @@ Touch sensor, 2-wire	Senzor tactil, 2 fire
 Touch sensor, 3-wire	Senzor tactil, 3 fire
 Transformation ratio	Raport de transformare
 Transformer (single-line)	Transformator (monofilar)
+Transformer 1	Transformatorul 1
 Transformer 1-phase with screen	Transformator monofazat cu ecran
 Transformer 1-phase, centre tap	Transformator monofazat, priză mediană
 Transformer 1-phase, multiple taps	Transformator monofazat, prize multiple
@@ -1825,7 +1881,9 @@ Twin ferrule {} mm² {}	Manșon dublu {} mm² {}
 Twin ferrules	Manșoane duble
 Two connection symbols on page {} lie on the same point	Două simboluri de conexiune de pe pagina {} se află în același punct
 Two-way switch (installation)	Comutator cap-scară (instalații)
+Type designation (%)	Denumire de tip (%)
 Type numbers	Numere de tip
+Type of the part (%)	Tipul articolului (%)
 U max (V)	U max. (V)
 U mean (V)	U medie (V)
 U min (V)	U min. (V)
@@ -1856,6 +1914,7 @@ Utilization category	Categorie de utilizare
 Vacuum	Vid
 Valve function	Funcție de supapă
 Valve terminal	Insulă de ventile
+Valve, solenoid valve	Ventil, electrovalvă
 Var-hour meter	Contor de energie reactivă
 Varistor	Varistor
 Varmeter	Varmetru
@@ -2215,11 +2274,14 @@ yellow	galben
 {}: terminals {} are {} mm above the floor, at least {} mm required	{}: bornele {} sunt la {} mm deasupra podelei, sunt necesari cel puțin {} mm
 {}: the busbar system with {} bars joins {} conductors ({}): short circuit	{}: sistemul de bare cu {} bare unește {} conductoare ({}): scurtcircuit
 {}: the busbar {} of earth electrode {} does not exist	{}: bara {} a prizei de pământ {} nu există
+{}: the class {} has the letter code {} in {}	{}: clasa {} are codul de litere {} în {}
 {}: the cutout for {} reaches over the joint between the door leaves and is cut by hand	{}: decupajul pentru {} trece peste îmbinarea dintre canaturile ușii și se face manual
 {}: the device {} of PV array {} does not exist	{}: dispozitivul {} al câmpului fotovoltaic {} nu există
 {}: the earthing busbar {} of PV array {} does not exist	{}: bara de împământare {} a câmpului PV {} nu există
 {}: the freestanding PV array {} stands on {}	{}: câmpul PV la sol {} stă pe {}
 {}: the freestanding PV arrays {} and {} stand on each other	{}: câmpurile PV la sol {} și {} se suprapun
+{}: the further designation {} is not a reference designation	{}: denumirea suplimentară {} nu este o denumire de referință
+{}: the further designation {} is the tag of another device	{}: denumirea suplimentară {} este identificatorul altui dispozitiv
 {}: the generator junction box {} of PV array {} does not exist	{}: cutia de joncțiune a generatorului {} a câmpului PV {} nu există
 {}: the lightning protection has no earth electrode	{}: protecția contra trăsnetului nu are priză de pământ
 {}: the lightning protection has no walls to run along: the building has no rooms or roofs	{}: protecția contra trăsnetului nu are pereți de-a lungul cărora să meargă: clădirea nu are încăperi sau acoperișuri
@@ -2228,6 +2290,7 @@ yellow	galben
 {}: the strings of PV array {} connect {} modules, the array has {}	{}: șirurile câmpului fotovoltaic {} conectează {} module, câmpul are {}
 {}: the {} ({} x {} mm) is larger than the working area of {}	{}: {} ({} x {} mm) este mai mare decât zona de lucru a {}
 {}: the {} is {} mm thick, {} takes at most {} mm	{}: {} are grosimea de {} mm, {} acceptă cel mult {} mm
+{}: there is no letter-code class {}	{}: nu există clasa de cod de litere {}
 {}: voltage drop {} V ({} %) above {} %	{}: cădere de tensiune {} V ({} %) peste {} %
 {}: wire colour {} differs from the potential definition ({})	{}: culoarea conductorului {} diferă de definiția potențialului ({})
 {}: wire without core designation	{}: conductor fără denumire de fir

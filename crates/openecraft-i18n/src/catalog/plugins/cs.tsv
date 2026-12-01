@@ -59,6 +59,7 @@ Ambient temperature of the conductors in °C	Okolní teplota vodičů v °C
 An outline needs {} points at least	Obrys potřebuje alespoň {} bodů
 Anchor along the axis: free, start:<mm>, center:<mm>, end:<mm> or stretch:<mm>,<mm>	Ukotvení podél osy: free, start:<mm>, center:<mm>, end:<mm> nebo stretch:<mm>,<mm>
 Angle in degrees, counter-clockwise	Úhel ve stupních, proti směru hodinových ručiček
+Aspects separated by commas, e.g. function,location	Aspekty oddělené čárkami, např. function,location
 Aspects separated by commas, e.g. function,location,document (document: the document kind & of the page designation; leaving it out removes its codes)	Aspekty oddělené čárkami, např. function,location,document (document: druh dokumentu & označení stránky; jeho vynechání odstraní jeho kódy)
 Aspects separated by commas, e.g. function,location,document; empty: one level per page designation	Aspekty oddělené čárkami, např. function,location,document; prázdné: jedna úroveň na označení stránky
 Assigns a function definition to a placed symbol (designations and scheme are taken over)	Přiřadí umístěnému symbolu definici funkce (převezmou se označení a schéma)
@@ -316,6 +317,9 @@ Function (= without the sign; empty: the parent's)	Funkce (= bez znaménka; prá
 Function aspect (=) of the page; the devices on the page move along	Funkční aspekt (=) stránky; přístroje na stránce se přesunou s ním
 Function definition key	Klíč definice funkce
 Function filter (= A1, A*; empty = any)	Filtr funkce (= A1, A*; prázdné = libovolné)
+Functional assignment (==) the box sets; empty = inherited	Funkční přiřazení (==), které rámeček nastavuje; prázdné = zděděno
+Functional assignment aspect (==) of the page; the devices on the page move along	Aspekt funkčního přiřazení (==) stránky; přístroje na stránce se přesunou s ním
+Functional assignment filter (==)	Filtr funkčního přiřazení (==)
 Further device tags of the loop, separated by commas or blanks	Další označení přístrojů smyčky, oddělená čárkami nebo mezerami
 Fuse overview	Přehled jištění
 Gap between devices side by side	Mezera mezi přístroji vedle sebe
@@ -371,6 +375,7 @@ Inner height in mm (0 = no limit)	Vnitřní výška v mm (0 = bez omezení)
 Inner radius as a multiple of the thickness	Vnitřní poloměr jako násobek tloušťky
 Inner width in mm (0 = no limit)	Vnitřní šířka v mm (0 = bez omezení)
 Inserts a 3D macro as an assembly: anchored items at their place, the others relative to x / y on the face	Vloží 3D makro jako sestavu: ukotvené prvky na své místo, ostatní relativně k x / y na ploše
+Installation plan: the aspects of the device tags shown, comma separated (assignment, function, installation, location, other, product or ==, =, ++, +, #, -); all: the full tag	Instalační plán: zobrazené aspekty označení přístrojů, oddělené čárkami (assignment, function, installation, location, other, product nebo ==, =, ++, +, #, -); all: celé označení
 Installation site aspect (++) of the page; the devices on the page move along	Aspekt místa instalace (++) stránky; přístroje na stránce se přesunou s ním
 Installation site filter (++)	Filtr místa instalace (++)
 Integration profiles and status	Integrační profily a stav
@@ -433,8 +438,10 @@ Lists the T-junctions, corners, crossings and bridges with their routing and the
 Lists the accessories that fit a part or the parts of a device, and the parts an accessory fits (project parts, built-in and bundled catalogs)	Vypisuje příslušenství hodící se k dílu nebo dílům přístroje a díly, ke kterým se příslušenství hodí (díly projektu, vestavěné a dodané katalogy)
 Lists the copper bars developed flat: length, bends in their order, holes, problems, and the cutting from stock lengths	Vypíše rozvinuté měděné přípojnice: délku, ohyby v pořadí, otvory, problémy a dělení ze skladových délek
 Lists the device descriptions of PLC hardware: imported ones, from the project parts and the built-in generic ones	Vypíše popisy zařízení hardwaru PLC: importované, z artiklů projektu a vestavěné obecné
+Lists the devices by their type (%, the type aspect of IEC 81346-1): the type set for them (property device.type_designation), else the type number of their part	Vypíše přístroje podle typu (%, typový aspekt IEC 81346-1): typ nastavený pro ně (vlastnost device.type_designation), jinak typové číslo jejich artiklu
 Lists the devices of the single-line diagram and the power devices of the schematic with their status: planned, engineered, not in the single-line diagram or not matching	Vypíše přístroje jednopólového schématu a silové přístroje schématu zapojení s jejich stavem: plánováno, zpracováno, není v jednopólovém schématu nebo neodpovídá
 Lists the devices with cross references and assigned parts	Vypíše přístroje s křížovými odkazy a přiřazenými artikly
+Lists the devices with their letter-code class (set for the device in device.letter_class, from its symbol or from the product group of its part) and whether their letters fit the project's scheme	Vypíše přístroje s jejich třídou písmenného kódu (nastavenou pro přístroj v device.letter_class, z jejich symbolu nebo ze skupiny výrobků jejich artiklu) a zda jejich písmena odpovídají schématu projektu
 Lists the enclosures with their system, components (assembly), items per face and assemblies	Vypíše skříně s jejich systémem, komponentami (sestavou), prvky na každé ploše a sestavami
 Lists the fluid device groups (valve terminals, service units, manifolds) with their devices in slot order	Vypíše skupiny tekutinových přístrojů (ventilové terminály, jednotky úpravy vzduchu, rozvodové bloky) s jejich přístroji v pořadí míst
 Lists the fluid devices with solenoids or links and the electrical devices linked to them	Vypíše tekutinové přístroje s cívkami nebo propojeními a elektrické přístroje s nimi propojené
@@ -636,6 +643,9 @@ Operations	Operace
 Option name	Název volby
 Option name, e.g. STARTER	Název volby, např. STARTER
 Options and rules of the configurator	Volby a pravidla konfigurátoru
+Other aspect (#) of the page; the devices on the page move along	Jiný aspekt (#) stránky; přístroje na stránce se přesunou s ním
+Other aspect (#) the box sets; empty = inherited	Jiný aspekt (#), který rámeček nastavuje; prázdné = zděděno
+Other aspect filter (#)	Filtr jiného aspektu (#)
 Other end of the wire, e.g. -X1:3: only this wire	Druhý konec vodiče, např. -X1:3: jen tento vodič
 Other end, e.g. -X1:3	Druhý konec, např. -X1:3
 Outer diameter in mm, 0 = estimated	Vnější průměr v mm, 0 = odhadnuto
@@ -900,7 +910,7 @@ Stock bar	Skladová tyč
 Stock length of rails, ducts and busbars	Skladová délka lišt, kanálů a přípojnic
 Stock length of the bars	Skladová délka přípojnic
 Stores the calibrated factors	Uloží zkalibrované součinitele
-Structure identifiers, aspects and work areas	Identifikátory struktury, aspekty a pracovní oblasti
+Structure identifiers, aspects, work areas and letter codes	Identifikátory struktury, aspekty, pracovní oblasti a písmenné kódy
 Structure of the target page: different (default), always or never	Struktura cílové stránky: different (výchozí), always nebo never
 Subprojects, model options and the project data check	Podprojekty, volby modelu a kontrola dat projektu
 Supply (voltage, earthing system, short-circuit currents) and installation conditions of the conductors; changes the given values	Napájení (napětí, soustava uzemnění, zkratové proudy) a podmínky uložení vodičů; změní zadané hodnoty
@@ -1090,6 +1100,7 @@ Y position in mm (downwards)	Poloha Y v mm (směrem dolů)
 Z of the point in mm from the rear wall of the enclosure	Z bodu v mm od zadní stěny skříně
 along needs the side auto	along vyžaduje stranu auto
 any, wires, cables or tubes	any, wires, cables nebo tubes
+assignment (==), function (=), installation (++), location (+), other (#), product (-) or document (&)	assignment (==), function (=), installation (++), location (+), other (#), product (-) nebo document (&)
 auto, above, below, left or right; drops the texts placed by hand	auto, above, below, left nebo right; zahodí ručně umístěné texty
 auto, tapped, through, rivet_nut, rivet, stud, clip or adhesive (rails: screwed or riveted)	auto, tapped, through, rivet_nut, rivet, stud, clip nebo adhesive
 bare, ferrule, twin_ferrule, ring, fork, pin, blade, receptacle, or auto (as the layout sets ferrules)	bare, ferrule, twin_ferrule, ring, fork, pin, blade, receptacle nebo auto (podle nastavení dutinek v rozvržení)

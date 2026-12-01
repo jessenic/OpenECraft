@@ -1,0 +1,79 @@
+title: Reference designations after IEC 81346 – OpenECraft
+description: What a reference designation such as =A1+CAB1-K1 says: its aspects and levels, the parts of IEC 81346 and the document kinds of IEC 61355.
+kind: page
+
+<section class="hero page-hero">
+    <div class="hero-text">
+        <p class="eyebrow" data-t>Reference</p>
+        <h1 data-t>Reference designations after IEC 81346</h1>
+        <p class="lead" data-t>A reference designation names one object of a plant so that everyone means the same: =A1+CAB1-K1 is the device K1 that serves the function A1 and sits in the cabinet CAB1.</p>
+    </div>
+</section>
+
+<section class="band">
+    <h2 data-t>Aspects and their signs</h2>
+    <div class="table-scroll reference"><table class="reference">
+        <thead><tr><th data-t>Sign</th><th data-t>Aspect</th><th data-t>What it answers</th></tr></thead>
+        <tbody>
+            <tr><th>=</th><td data-t>Function</td><td data-t>What the object is for: =PUMP1, =A1</td></tr>
+            <tr><th>-</th><td data-t>Product</td><td data-t>What the object is: -K1, or -U1-K1 inside the assembly U1</td></tr>
+            <tr><th>+</th><td data-t>Location</td><td data-t>Where the object is: +CAB1, +L01.R101</td></tr>
+            <tr><th>%</th><td data-t>Type</td><td data-t>Which type the object is, new in the edition of 2022: %3RT2015</td></tr>
+            <tr><th>#</th><td data-t>Other aspect</td><td data-t>A view the project defines for itself</td></tr>
+        </tbody>
+    </table></div>
+    <ul class="points">
+        <li data-t>Each aspect is a tree: an identifier can have levels, as in =A1.P2 for the second pump of the plant A1.</li>
+        <li data-t>The device itself is the last level of the product aspect: its letter code after IEC 81346-2 says what it is for, its number tells it apart.</li>
+        <li data-t>Many CAE programs add two signs that build on the standard: == for a functional assignment above the functions and ++ for the installation site above the locations.</li>
+    </ul>
+</section>
+
+<section class="band">
+    <h2 data-t>The parts of the series</h2>
+    <div class="table-scroll reference"><table class="reference">
+        <thead><tr><th data-t>Part</th><th data-t>Content</th><th data-t>Edition</th></tr></thead>
+        <tbody>
+            <tr><th>81346-1</th><td data-t>Basic rules: aspects, levels, designation of relations</td><td>2022</td></tr>
+            <tr><th>81346-2</th><td data-t>Classes of objects and their letter codes</td><td>2019</td></tr>
+            <tr><th>81346-10</th><td data-t>Power supply systems (RDS-PS)</td><td>2022</td></tr>
+            <tr><th>81346-12</th><td data-t>Construction works and building services (RDS-CW)</td><td>2018</td></tr>
+            <tr><th>81346-14</th><td data-t>Manufacturing and processing systems (RDS-MS)</td><td data-t>in preparation</td></tr>
+        </tbody>
+    </table></div>
+    <p class="text" data-t>The series replaced IEC 61346 and, in Germany, DIN 40719-2. Older schematics still show its letters, such as -H1 for a signal lamp and -V1 for a diode.</p>
+</section>
+
+<section class="band">
+    <h2 data-t>Document kinds of IEC 61355</h2>
+    <p class="text" data-t>The pages of a project carry a document kind after the sign &amp;: a technical area (E for electrical engineering) and the class of the document. The full name of a page, =A1+CAB1&amp;EFS/3, says what the page is about and what kind of drawing it is.</p>
+    <div class="table-scroll reference"><table class="reference">
+        <thead><tr><th data-t>Code</th><th data-t>Document</th></tr></thead>
+        <tbody>
+            <tr><th>&amp;EAA</th><td data-t>Cover sheet</td></tr>
+            <tr><th>&amp;EAB</th><td data-t>Table of contents</td></tr>
+            <tr><th>&amp;EFS</th><td data-t>Circuit diagram</td></tr>
+            <tr><th>&amp;EMA</th><td data-t>Connection and terminal diagrams</td></tr>
+            <tr><th>&amp;EMB</th><td data-t>Cable diagrams</td></tr>
+            <tr><th>&amp;EPB</th><td data-t>Parts list</td></tr>
+            <tr><th>&amp;ELU</th><td data-t>Arrangement drawing of equipment</td></tr>
+        </tbody>
+    </table></div>
+</section>
+
+<section class="band">
+    <h2 data-t>In OpenECraft</h2>
+    <ul class="points">
+        <li data-t>Pages and structure boxes carry the aspects, devices take them, and tags show only what differs from their page.</li>
+        <li data-t>The structure management defines the identifiers with their descriptions and shows their levels as a tree, as the navigator does with pages and devices.</li>
+        <li data-t>A project chooses its letter codes: IEC 81346-2 of 2009 with one or two letters, of 2019, or the older DIN 40719-2. The check reports tags that do not fit, and the devices can be renamed at once.</li>
+        <li data-t>Pages carry a document kind with codes of the project, and the navigator groups the devices by their type as well.</li>
+        <li data-t>Templates start the structure of a machine, a manufacturing line, a power supply system or a building.</li>
+    </ul>
+    <div class="actions">
+        <a class="button" href="@/reference/iec-81346-letter-codes/" data-t>See the letter codes</a>
+        <a class="button ghost" href="~/docs/schematic/" data-t>The schematic in the documentation</a>
+        <a class="button ghost" href="@/reference/" data-t>More tables</a>
+    </div>
+    <p class="fine" data-t>The page gives the general content of the standards in our own words. It does not replace the standards, which alone are binding.</p>
+</section>

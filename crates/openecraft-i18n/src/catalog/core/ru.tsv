@@ -102,6 +102,7 @@ Bare conductor	Зачищенная жила
 Basis	Основание
 Battery	Батарея
 Battery capacity	Ёмкость батареи
+Battery storage	Аккумуляторный накопитель
 Baud rate	Скорость передачи
 Baying kit	Соединительный комплект
 Beacon, rotating	Проблесковый маячок
@@ -118,7 +119,6 @@ Bonding conductor {} refers to the unknown bonding point {}	Проводник �
 Bonding conductor {} – {} has no cross-section	У проводника уравнивания потенциалов {} – {} не задано сечение
 Bonding conductor {} – {} has {} mm², at least {} mm² are required	Проводник уравнивания потенциалов {} – {} имеет сечение {} мм², требуется не менее {} мм²
 Both ends	Оба конца
-Brake	Тормоз
 Brake (electromagnetic)	Тормоз (электромагнитный)
 Brake torque	Тормозной момент
 Brake voltage	Напряжение тормоза
@@ -133,6 +133,8 @@ Bridge rectifier, form B	Мостовой выпрямитель, форма B
 Bridge rectifier, form C	Мостовой выпрямитель, форма C
 Bridge rectifier, form D	Мостовой выпрямитель, форма D
 Build the floor plans of the sheets as a building with levels and rooms in the layout, with their doors and devices; such a sheet becomes the installation plan page of its level	Построить планы помещений с листов как здание с уровнями и помещениями в монтажном пространстве, с их дверями и устройствами; такой лист становится страницей плана инсталляции своего уровня
+Building (levels and rooms as locations)	Здание (этажи и помещения как места установки)
+Building 1	Здание 1
 Buildings, levels and shafts	Здания, уровни и шахты
 Bundle	Пучок
 Bundle list	Список пучков
@@ -232,9 +234,11 @@ Circuit breaker 4-pole	Силовой выключатель 4-полюсный
 Circuit diagrams	Принципиальные схемы
 Circuits, protective devices, switches and terminals labelled	Цепи, защитные устройства, выключатели и клеммы промаркированы
 Circular milling	Круговое фрезерование
+Classes of the edition of 2019 after the inherent function: -KF1 relay, -QA1 contactor, -SJ1 push button	Классы редакции 2019 года по присущей функции: -KF1 реле, -QA1 контактор, -SJ1 кнопка
 Clip / snap-on	Защёлка
 Clockwise	Вращение вправо
 Cloud	Облако
+Clutch	Муфта
 Clutch (electromagnetic)	Муфта (электромагнитная)
 Coil and timing	Катушка и временные характеристики
 Coil voltage type	Род тока катушки
@@ -244,6 +248,7 @@ Column Segment is missing	Отсутствует столбец Segment
 Column {} cannot be changed	Столбец {} нельзя изменить
 Commissioning date	Дата ввода в эксплуатацию
 Communication	Связь
+Communication and data	Связь и данные
 Communication module	Коммуникационный модуль
 Compact enclosure (wall-mounted)	Компактный корпус (настенный)
 Completed	Завершено
@@ -298,6 +303,7 @@ Control voltage type	Род тока управления
 Conventional touch voltage limit UL (V)	Условное предельное напряжение прикосновения UL (В)
 Converted from file format {} to {}: {}	Преобразовано из формата файла {} в {}: {}
 Conveyor	Конвейер
+Conveyors	Конвейеры
 Coolant	Охлаждающая жидкость
 Cooler	Охладитель
 Cooling method	Способ охлаждения
@@ -322,7 +328,6 @@ Counter switch NO	Выключатель счётчика, замыкающий 
 Country of origin	Страна происхождения
 Cover	Титульный лист
 Cover and front matter	Титульный лист и вводная часть
-Cover sheet	Титульный лист
 Cover sheet, single-line overview, schematic pages, bill of materials, enclosure climate and short circuit reports	Титульный лист, однолинейный обзор, листы схем, спецификация, отчёты по климату шкафа и короткому замыканию
 Cover sheet, table of contents, schematic pages with function and location, device list, bill of materials, terminal and cable diagrams	Титульный лист, содержание, листы схем с функциональным назначением и местом установки, список устройств, спецификация, схемы клемм и кабелей
 Create projects	Создание проектов
@@ -357,7 +362,9 @@ DC -	DC -
 DC control circuits should be blue (IEC 60204-1, 13.2.4)	Цепи управления постоянного тока должны быть синими (IEC 60204-1, 13.2.4)
 DC control circuits should be blue (NFPA 79, 13.2.4)	Цепи управления постоянного тока должны быть синими (NFPA 79, 13.2.4)
 DC/DC converter	Преобразователь DC/DC
+DIN 40719-2 / IEC 61346-2 (older schematics)	DIN 40719-2 / IEC 61346-2 (старые схемы)
 DWG export failed: {}	Сбой экспорта DWG: {}
+Data or antenna outlet	Розетка передачи данных или антенная розетка
 Data outlet	Розетка передачи данных
 Data sheet	Технический паспорт
 Date of the approval of the last revision	Дата утверждения последнего изменения
@@ -404,7 +411,6 @@ Digital input / output module	Модуль дискретных входов / �
 Digital input module	Модуль дискретных входов
 Digital output module	Модуль дискретных выходов
 Dimmer (installation)	Светорегулятор (электроустановочный)
-Diode	Диод
 Directional valve	Распределитель
 Disconnect switch 3-pole (NFPA)	Разъединитель 3-полюсный (NFPA)
 Disconnect terminal	Клемма с размыкателем
@@ -422,7 +428,6 @@ Displacement	Рабочий объём
 Distribution board	Распределительный щит
 Distribution board (IEC 61439)	Распределительный щит (IEC 61439)
 Division by zero in the formula	Деление на ноль в формуле
-Document	Документ
 Document (embedded file)	Документ (встроенный файл)
 Document A4 portrait	Документ A4 книжная
 Document kind	Вид документа
@@ -535,6 +540,8 @@ Fail-safe	Отказобезопасный
 Fan 1-phase	Вентилятор однофазный
 Fan 3-phase	Вентилятор трёхфазный
 Fan 3-phase, 6 terminals	Вентилятор трёхфазный, 6 выводов
+Feeder 1	Фидер 1
+Feeder 2	Фидер 2
 Ferrule	Наконечник
 Ferrule from	Наконечник, начало
 Ferrule to	Наконечник, конец
@@ -556,6 +563,7 @@ Filter rating	Тонкость фильтрации
 Fire barriers and protection against thermal effects	Противопожарные перегородки и защита от тепловых воздействий
 Firmware version	Версия микропрограммы
 First end only	Только первый конец
+First floor	Второй этаж
 Fitting	Фитинг
 Fittings	Фитинги
 Flame retardant	Не распространяющий горение
@@ -570,6 +578,7 @@ Floor-standing baying system	Напольная система шкафов в �
 Flow	Расход
 Flow control valve, adjustable	Дроссель, регулируемый
 Flow rate	Расход
+Flow sensor	Датчик расхода
 Flow switch NC	Реле протока, размыкающий контакт
 Flow switch NO	Реле протока, замыкающий контакт
 Flow switch NO (NFPA)	Реле протока, замыкающий контакт (NFPA)
@@ -606,8 +615,10 @@ Function and location	Функциональное назначение и ме�
 Function category	Категория функции
 Function of the page	Функциональное назначение листа
 Function, installation site and location	Функциональное назначение, объект установки и место установки
+Functional assignment	Функциональная принадлежность
+Functional assignment (==)	Функциональная принадлежность (==)
 Functional bonding	Функциональное уравнивание потенциалов
-Fuse	Предохранитель
+Further reference designations	Другие референсные обозначения
 Fuse (NFPA)	Предохранитель (NFPA)
 Fuse (single-line)	Предохранитель (однолинейное изображение)
 Fuse 2-pole	Предохранитель 2-полюсный
@@ -660,6 +671,7 @@ Generic function	Общая функция
 Graphics A4 portrait	Графика A4 книжная
 Greenline	Зелёная правка
 Grid and system protection relay (voltage and frequency)	Реле защиты сети и установки (напряжение и частота)
+Ground floor	Первый этаж
 Grounded conductors must be white or grey (NFPA 79, 13.2.3)	Заземлённые проводники должны быть белыми или серыми (NFPA 79, 13.2.3)
 HMI	HMI
 HTML document for printing	Документ HTML для печати
@@ -672,9 +684,11 @@ Harness nailboard drawing to scale (SVG)	Чертёж плаза жгута в �
 Harness {}: connection {} – {} does not exist in the schematic	Жгут {}: соединение {} – {} отсутствует на схеме
 Hazardous area zone	Взрывоопасная зона
 Heat exchanger	Теплообменник
+Heater	Нагреватель
 Heating (W)	Обогрев (W)
 Heating element	Нагревательный элемент
 Heating element three-phase	Нагревательный элемент трёхфазный
+Heating, ventilation and air conditioning	Отопление, вентиляция и кондиционирование
 Higher-level product (-)	Вышестоящее изделие (-)
 Higher-level product of the page	Вышестоящий продукт листа
 Highest (°C)	Максимум (°C)
@@ -691,6 +705,7 @@ Horn (NFPA)	Гудок (NFPA)
 Horn / buzzer	Сирена / зуммер
 Horn / buzzer HA (GB)	Гудок / зуммер HA (GB)
 Horn / buzzer HA (GOST)	Гудок / зуммер HA (ГОСТ)
+Horn, buzzer, bell	Сирена, зуммер, звонок
 Hose	Шланг
 Hose configuration	Конфигурация шлангов
 Hose defaults	Параметры шлангов по умолчанию
@@ -716,6 +731,8 @@ I sc max (A)	I кз макс. (А)
 IEC 60204-1 (machinery: phases BK, DC control BU)	IEC 60204-1 (машины: фазы BK, управление DC BU)
 IEC 60445 (phases BN, BK, GY)	IEC 60445 (фазы BN, BK, GY)
 IEC 61131-3 (%IX0.0 / %QX0.0)	IEC 61131-3 (%IX0.0 / %QX0.0)
+IEC 81346-2:2009, one letter	IEC 81346-2:2009, одна буква
+IEC 81346-2:2009, two letters	IEC 81346-2:2009, две буквы
 IP address	IP-адрес
 Id {} is used more than once	Идентификатор {} используется несколько раз
 Ik max (A)	Ik max (A)
@@ -739,6 +756,7 @@ Indicator lamp, flashing	Сигнальная лампа, мигающая
 Inductive sensor, 2-wire	Индуктивный датчик, 2-проводный
 Inductive sensor, 3-wire	Индуктивный датчик, 3-проводный
 Inductor	Катушка индуктивности
+Inductor, choke	Катушка индуктивности, дроссель
 Industrial control panels for North America: listed components, AWG cross-sections, conductor colours	Промышленные шкафы управления для Северной Америки: сертифицированные компоненты, сечения AWG, цвета проводников
 Info	Информация
 Initial value	Начальное значение
@@ -781,6 +799,7 @@ Invalid length {}	Недопустимая длина {}
 Invalid property key: {}	Недопустимый ключ свойства: {}
 Inverter / charger	Инвертор / зарядное устройство
 Inverter DC/AC	Инвертор DC/AC
+Inverter, DC/DC converter, charge controller	Инвертор, преобразователь DC/DC, контроллер заряда
 Isolating and switching devices in the right places	Устройства отключения и коммутации в нужных местах
 Item	Элемент
 Item ID	ID позиции
@@ -816,11 +835,15 @@ Legend plate text	Текст маркировочной таблички
 Length (m)	Длина (м)
 Length (mm)	Длина (мм)
 Length known (not calculated)	Длина известна (не рассчитана)
+Letter codes of the device tags	Буквенные коды обозначений устройств
 Letter landscape	Letter альбомная
 Letters (A, B, C)	Буквы (A, B, C)
+Letters before IEC 81346: -K1 relay and contactor, -H1 signal lamp, -V1 diode, -Y1 solenoid valve	Буквы до IEC 81346: -K1 реле и контактор, -H1 сигнальная лампа, -V1 диод, -Y1 электромагнитный клапан
+Level sensor	Датчик уровня
 Level switch	Сигнализатор уровня
 Lifecycle state	Состояние жизненного цикла
 Light source	Источник света
+Lighting	Освещение
 Lighting outlet	Вывод для светильника
 Limit switch NC (NFPA)	Концевой выключатель, размыкающий (NFPA)
 Limit switch NO (NFPA)	Концевой выключатель, замыкающий (NFPA)
@@ -833,6 +856,7 @@ Loads behind it: {}	Нижестоящие нагрузки: {}
 Location of the page	Место установки листа
 Longest RCD trip time at 5 × IΔn (ms)	Наибольшее время срабатывания УЗО при 5 × IΔn (мс)
 Longest RCD trip time at IΔn (ms)	Наибольшее время срабатывания УЗО при IΔn (мс)
+Low voltage main distribution	Главный распределительный щит НН
 Low-voltage switchgear assemblies: rated diversity, temperature rise, documentation	Низковольтные комплектные устройства: номинальный коэффициент разновремённости, превышение температуры, документация
 Lowest insulation resistance of the mains (MΩ)	Наименьшее сопротивление изоляции сети (МОм)
 Lubricant	Смазка
@@ -851,18 +875,21 @@ Macro	Макрос
 Magnetic sensor	Магнитный датчик
 Magnetic trip current	Ток срабатывания электромагнитного расцепителя
 Main bonding	Основное уравнивание потенциалов
+Main classes of the edition of 2009, as most schematics use them: -K1 relay, -Q1 contactor, -S1 push button	Основные классы редакции 2009 года, как их использует большинство схем: -K1 реле, -Q1 контактор, -S1 кнопка
 Main contact 1-pole	Главный контакт 1-полюсный
 Main contacts 3-pole	Главные контакты 3-полюсные
 Main contacts 3-pole (NFPA)	Главные контакты 3-полюсные (NFPA)
 Main contacts 3-pole NC	Главные контакты 3-полюсные, размыкающие
 Main contacts 3-pole, automatic tripping	Главные контакты 3-полюсные, с автоматическим отключением
 Main contacts 4-pole	Главные контакты 4-полюсные
+Main distribution board	Главный распределительный щит
 Main function	Главная функция
 Main function with contact image	Главная функция с зеркалом контактов
 Main switch	Главный выключатель
 Main switch 1-pole	Главный выключатель 1-полюсный
 Main switch 2-pole	Главный выключатель 2-полюсный
 Main switch 3-pole	Главный выключатель 3-полюсный
+Main switchboard	Главное распределительное устройство
 Mains	Сеть
 Mains and delta contactor	Сетевой контактор и контактор треугольника
 Mains frequency	Частота сети
@@ -878,6 +905,7 @@ Manual switch NO	Ручной выключатель, замыкающий ко�
 Manual switch NO, latching	Ручной выключатель, замыкающий контакт, с фиксацией
 Manual work	Ручная работа
 Manufacturer's table	Таблица производителя
+Manufacturing line (stations as levels)	Производственная линия (станции как уровни)
 Marking (CSV)	Маркировка (CSV)
 Marking (Excel)	Маркировка (Excel)
 Mating faces	Стороны сочленения
@@ -899,8 +927,11 @@ Measuring transducer	Измерительный преобразователь
 Mechanical data	Механические характеристики
 Mechanical endurance (operating cycles)	Механическая износостойкость (циклы коммутации)
 Medium temperature range	Диапазон температуры среды
+Medium voltage	Среднее напряжение
+Medium voltage switchgear	Распределительное устройство среднего напряжения
 Message levels	Уровни сообщений
 Metal cable carrier	Металлическая кабельная конструкция
+Meter	Счётчик
 Minimum ambient temperature	Минимальная температура окружающей среды
 Minimum bending radius	Минимальный радиус изгиба
 Minimum clearance	Минимальное расстояние
@@ -911,8 +942,8 @@ Mirrored	Отражено
 Mission time	Срок эксплуатации
 Moisture	Влажность
 Moment of inertia	Момент инерции
+Monitoring and protection	Контроль и защита
 Motion detector	Датчик движения
-Motor	Двигатель
 Motor (NFPA)	Двигатель (NFPA)
 Motor (single-line)	Двигатель (однолинейное изображение)
 Motor 1-phase	Двигатель однофазный
@@ -1069,6 +1100,7 @@ OpenDocument file	Файл OpenDocument
 Operating hours	Наработка в часах
 Operating range of the coil	Рабочий диапазон катушки
 Operator desk	Пульт оператора
+Operator panel	Пульт оператора
 Option {} is inactive: its content is hidden	Опция {} неактивна: её содержимое скрыто
 Option {}: {}	Опция {}: {}
 Option {}: {} assigned objects no longer exist	Опция {}: назначенных объектов больше не существует: {}
@@ -1076,6 +1108,7 @@ Optocoupler	Оптрон
 Order numbers	Номера для заказа
 Order status	Статус заказа
 Ordered	Заказано
+Other aspect (#)	Прочий аспект (#)
 Other bus device	Прочий абонент шины
 Other module	Прочий модуль
 Other properties	Прочие свойства
@@ -1158,12 +1191,15 @@ Page property of the property database (by key)	Свойство листа из
 Page structure (=A1+CAB1)	Структура листа (=A1+CAB1)
 Page {}	Страница {}
 Page {} has no single-line symbols	На листе {} нет однолинейных символов
+Page {} is released: unlock it to rename its devices	Лист {} выпущен: разблокируйте его, чтобы переименовать его устройства
 Page {} shows an enclosure that no longer exists	На листе {} показан корпус, которого больше нет
 Page {}: its enclosure no longer exists	Лист {}: его корпус больше не существует
 Page {}: mounting layout pages stay in the main project	Лист {}: листы монтажного плана остаются в основном проекте
 Page {}: unknown symbol {}	Страница {}: неизвестный символ {}
 Pages of subproject {} cannot be taken out again	Листы подпроекта {} нельзя вынести повторно
 Pages: names and ranges, e.g. 1-3, 5 (default: all pages)	Листы: имена и диапазоны, например 1-3, 5 (по умолчанию: все листы)
+Panel 1	Шкаф 1
+Panel 2	Шкаф 2
 Panel layout in 3D (IFC)	Компоновка шкафа в 3D (IFC)
 Panel layout in 3D (IGES)	Компоновка шкафа в 3D (IGES)
 Panel layout in 3D (JT)	Компоновка шкафа в 3D (JT)
@@ -1199,6 +1235,7 @@ Photoelectric sensor, diffuse, 4-wire	Оптический датчик дифф
 Photoelectric sensor, retro-reflective, 3-wire	Оптический датчик с отражателем, 3-проводный
 Photoelectric sensor, retro-reflective, 4-wire	Оптический датчик с отражателем, 4-проводный
 Photoresistor (LDR)	Фоторезистор (LDR)
+Photovoltaics	Фотовольтаика
 Pick-up power	Мощность срабатывания
 Pick-up time	Время срабатывания
 Pilot lamp PL (JIS)	Сигнальная лампа PL (JIS)
@@ -1223,6 +1260,7 @@ Plug female socket	Гнездо штекера
 Plug male pin	Штырь штекера
 Plug pin and socket	Контакт штекера: штырь и гнездо
 Plug tag, e.g. -X10 (default: all plugs)	Обозначение разъёма, напр. -X10 (по умолчанию: все разъёмы)
+Plug, socket outlet	Вилка, розетка
 Plug-in jumper	Вставная перемычка
 Plug: female socket	Штекер: гнездо
 Plug: male pin	Штекер: штырь
@@ -1270,6 +1308,7 @@ Power supply	Электропитание
 Power supply AC/DC	Блок питания AC/DC
 Power supply and transformers	Электропитание и трансформаторы
 Power supply load budget	Баланс нагрузки блоков питания
+Power supply system (feeders as levels)	Система электроснабжения (фидеры как уровни)
 PowerPoint presentation	Презентация PowerPoint
 Pre-arcing energy	Интеграл Джоуля плавления
 Preset counter, 1 stage	Счётчик с предустановкой, 1 ступень
@@ -1279,6 +1318,7 @@ Pressure gauge	Манометр
 Pressure line	Напорная линия
 Pressure regulator	Регулятор давления
 Pressure relief valve	Предохранительный клапан
+Pressure sensor	Датчик давления
 Pressure switch	Реле давления
 Pressure switch NC	Реле давления, размыкающий контакт
 Pressure switch NO	Реле давления, замыкающее
@@ -1296,7 +1336,7 @@ Process range end	Конец диапазона процесса
 Process range start	Начало диапазона процесса
 Procurement	Закупки
 Procurement order list (CSV)	Список заказов для закупок (CSV)
-Product	Продукт
+Production line 1	Производственная линия 1
 Production of {}{} failed: {}	Сбой изготовления {}{}: {}
 Production wire list (CSV)	Производственный список проводов (CSV)
 Project description	Описание проекта
@@ -1375,6 +1415,7 @@ Rated short-time withstand current	Номинальный кратковреме
 Rated speed	Номинальная частота вращения
 Rated torque	Номинальный момент
 Rectangular punch	Прямоугольный пуансон
+Rectifier	Выпрямитель
 Rectifier / inverter AC/DC, bidirectional	Выпрямитель / инвертор AC/DC, двунаправленный
 Redline	Красная правка
 Redundancy	Резервирование
@@ -1408,7 +1449,6 @@ Residual current device 2-pole	Устройство защитного откл�
 Residual current device 3-pole	Устройство защитного отключения 3-полюсное
 Residual current device 4-pole	Устройство защитного отключения 4-полюсное
 Residual current type	Тип по дифференциальному току
-Resistor	Резистор
 Response time	Время отклика
 Return / exhaust line	Линия возврата / выпуска
 Revision overview (changes)	Обзор ревизий (изменения)
@@ -1427,6 +1467,9 @@ Rockwell (Local:1:I.Data.0)	Rockwell (Local:1:I.Data.0)
 Roller switch NC	Роликовый выключатель, размыкающий контакт
 Roller switch NO	Роликовый выключатель, замыкающий контакт
 Roof top	Кровля
+Room 001	Помещение 001
+Room 002	Помещение 002
+Room 101	Помещение 101
 Room floor	Пол помещения
 Room {} stands outside the plot boundary	Помещение {} находится за границей участка
 Round punch	Круглый пуансон
@@ -1445,6 +1488,7 @@ SVG image (one page)	Изображение SVG (один лист)
 Saddle jumper	Седловая перемычка
 Safe torque off (STO)	Безопасное отключение крутящего момента (STO)
 Safety	Безопасность
+Safety and security	Безопасность и охрана
 Safety category	Категория безопасности
 Safety function {} has no subsystems	У функции безопасности {} нет подсистем
 Safety function {} reaches PL {}, PL {} is required	Функция безопасности {} достигает PL {}, требуется PL {}
@@ -1502,6 +1546,7 @@ Semiconductor contactor 3-pole	Полупроводниковый контакт
 Sensing distance	Расстояние срабатывания
 Sensing principle	Принцип обнаружения
 Sensor and measurement	Датчики и измерения
+Sensor, measuring transducer	Датчик, измерительный преобразователь
 Sensors	Датчики
 Sequential (1, 2, 3 …)	Последовательно (1, 2, 3 …)
 Serial number	Серийный номер
@@ -1547,11 +1592,14 @@ Skipped	Пропущено
 Sliding to the left	Раздвижная влево
 Sliding to the right	Раздвижная вправо
 Smoke alarm	Дымовой извещатель
+Smoke detector	Дымовой извещатель
 Socket outlet	Розетка
 Socket outlet three-phase	Розетка трёхфазная
+Socket outlets and power	Розетки и силовая сеть
 Socket side (female)	Сторона гнёзд (розетка)
 Soft starter	Устройство плавного пуска
 Solar charge controller	Солнечный контроллер заряда
+Solenoid	Электромагнит
 Solenoid (NFPA)	Электромагнит (NFPA)
 Solenoid actuator	Тяговый электромагнит
 Solenoid valve coil	Катушка электромагнитного клапана
@@ -1578,6 +1626,9 @@ Start date	Дата начала
 Starting current ratio	Кратность пускового тока
 Starting torque	Пусковой момент
 State of the project: draft, in review, approved, released	Состояние проекта: черновик, на проверке, утверждено, выпущено
+Station 10: feeding	Станция 10: подача
+Station 20: assembly	Станция 20: сборка
+Station 30: testing	Станция 30: испытания
 Station name (PROFINET)	Имя устройства (PROFINET)
 Station name {} is used {} times	Имя станции {} используется {} раз
 Station {} is not connected to bus {}	Станция {} не подключена к шине {}
@@ -1601,11 +1652,13 @@ Structure identifier {} contains the sign {} of a page aspect: page designations
 Structure identifier {} is not defined in the structure management	Идентификатор структуры {} не определён в управлении структурой
 Structure identifier {} must not contain blanks or the signs = + - & # / :	Идентификатор структуры {} не должен содержать пробелов и знаков = + - & # / :
 Structure identifiers	Идентификаторы структуры
+Subclasses of the edition of 2009: -KF1 relay, -QA1 contactor, -SF1 push button	Подклассы редакции 2009 года: -KF1 реле, -QA1 контактор, -SF1 кнопка
 Subnet mask	Маска подсети
 Subproject {} is already out	Подпроект {} уже вынесен
 Subproject {} is being edited outside (since {})	Подпроект {} редактируется отдельно (с {})
 Subproject {} was not taken out of this project	Подпроект {} не выносился из этого проекта
 Subproject {}: {} of its pages no longer exist	Подпроект {}: его листов больше не существует: {}
+Substation 1	Подстанция 1
 Substitute value	Замещающее значение
 Subsystem {} has no devices	В подсистеме {} нет устройств
 Suction line	Всасывающая линия
@@ -1615,6 +1668,7 @@ Supplementary bonding	Дополнительное уравнивание пот
 Supplementary field	Дополнительное поле
 Supplementary fields	Дополнительные поля
 Suppliers	Поставщики
+Supply and metering	Электроснабжение и учёт
 Supply network	Тип сети
 Supply voltage	Напряжение питания
 Supply {} V / 50 Hz, TN-S	Питание {} V / 50 Hz, TN-S
@@ -1638,7 +1692,6 @@ Switching frequency	Частота коммутаций
 Switching output	Коммутационный выход
 Syntax error in the formula at {}	Синтаксическая ошибка в формуле в месте {}
 T-junction on page {} does not fit its wires: it needs one wire in its direction, two across and no connection point there	Т-образный узел на странице {} не соответствует своим проводам: нужен один провод в его направлении, два поперёк и никакой точки подключения там
-Table of contents	Содержание
 Tabloid landscape	Tabloid альбомная
 Tachometer	Тахометр
 Tank	Бак
@@ -1650,6 +1703,7 @@ Target	Цель
 Temperature	Температура
 Temperature controller	Регулятор температуры
 Temperature range	Диапазон температур
+Temperature sensor	Датчик температуры
 Temperature switch	Реле температуры
 Temperature switch NC	Термовыключатель, размыкающий
 Temperature switch NO (NFPA)	Реле температуры, замыкающий контакт (NFPA)
@@ -1706,6 +1760,7 @@ The index of the project names no file layout: it was not written by OpenECraft	
 The item is no frame in an opening of a side wall	Элемент не является рамкой в проёме боковой стенки
 The kind of the devices drawn as {} in floor plans: they stand in their rooms as device connection boxes	Вид устройств, нарисованных на планах помещений как {}: они стоят в своих помещениях как коробки подключения устройств
 The last page cannot be deleted	Последний лист нельзя удалить
+The letter code scheme needs a name	Системе буквенных кодов нужно имя
 The levels of multi-level terminals: terminals with the same number were put on levels in their order	Уровни многоуровневых клемм: клеммы с одинаковым номером размещены по уровням в их порядке
 The macro box has no items left	В рамке макроса не осталось элементов
 The netlist has no component {} with connected pins	В списке цепей нет компонента {} с подключёнными контактами
@@ -1787,6 +1842,7 @@ Touch sensor, 2-wire	Датчик касания, 2-проводный
 Touch sensor, 3-wire	Датчик касания, 3-проводный
 Transformation ratio	Коэффициент трансформации
 Transformer (single-line)	Трансформатор (однолинейное изображение)
+Transformer 1	Трансформатор 1
 Transformer 1-phase with screen	Трансформатор однофазный с экраном
 Transformer 1-phase, centre tap	Трансформатор однофазный, со средней точкой
 Transformer 1-phase, multiple taps	Трансформатор однофазный, с несколькими отводами
@@ -1825,7 +1881,9 @@ Twin ferrule {} mm² {}	Двойной наконечник-гильза {} мм
 Twin ferrules	Двойные наконечники-гильзы
 Two connection symbols on page {} lie on the same point	Два символа соединений на странице {} лежат в одной точке
 Two-way switch (installation)	Проходной выключатель (электроустановочный)
+Type designation (%)	Обозначение типа (%)
 Type numbers	Номера типов
+Type of the part (%)	Тип изделия (%)
 U max (V)	U макс. (В)
 U mean (V)	U средн. (В)
 U min (V)	U мин. (В)
@@ -1856,6 +1914,7 @@ Utilization category	Категория применения
 Vacuum	Вакуум
 Valve function	Функция клапана
 Valve terminal	Пневмоостров
+Valve, solenoid valve	Клапан, электромагнитный клапан
 Var-hour meter	Счётчик реактивной энергии
 Varistor	Варистор
 Varmeter	Варметр
@@ -2215,11 +2274,14 @@ yellow	жёлтый
 {}: terminals {} are {} mm above the floor, at least {} mm required	{}: клеммы {} находятся на высоте {} мм над полом, требуется не менее {} мм
 {}: the busbar system with {} bars joins {} conductors ({}): short circuit	{}: система сборных шин с {} шинами соединяет {} проводника ({}): короткое замыкание
 {}: the busbar {} of earth electrode {} does not exist	{}: шины {} заземлителя {} не существует
+{}: the class {} has the letter code {} in {}	{}: класс {} имеет буквенный код {} в {}
 {}: the cutout for {} reaches over the joint between the door leaves and is cut by hand	{}: вырез для {} выходит за стык между створками двери и выполняется вручную
 {}: the device {} of PV array {} does not exist	{}: устройство {} фотоэлектрического поля {} не существует
 {}: the earthing busbar {} of PV array {} does not exist	{}: шины заземления {} фотоэлектрического поля {} не существует
 {}: the freestanding PV array {} stands on {}	{}: наземное фотоэлектрическое поле {} стоит на {}
 {}: the freestanding PV arrays {} and {} stand on each other	{}: наземные фотоэлектрические поля {} и {} накладываются друг на друга
+{}: the further designation {} is not a reference designation	{}: дополнительное обозначение {} не является референсным обозначением
+{}: the further designation {} is the tag of another device	{}: дополнительное обозначение {} является обозначением другого устройства
 {}: the generator junction box {} of PV array {} does not exist	{}: генераторной соединительной коробки {} фотоэлектрического поля {} не существует
 {}: the lightning protection has no earth electrode	{}: у молниезащиты нет заземлителя
 {}: the lightning protection has no walls to run along: the building has no rooms or roofs	{}: у молниезащиты нет стен, вдоль которых она проходит: у здания нет помещений и крыш
@@ -2228,6 +2290,7 @@ yellow	жёлтый
 {}: the strings of PV array {} connect {} modules, the array has {}	{}: цепочки фотоэлектрического поля {} соединяют {} модулей, в поле {}
 {}: the {} ({} x {} mm) is larger than the working area of {}	{}: {} ({} x {} мм) больше рабочей зоны {}
 {}: the {} is {} mm thick, {} takes at most {} mm	{}: толщина {} – {} мм, {} обрабатывает не более {} мм
+{}: there is no letter-code class {}	{}: класса буквенного кода {} нет
 {}: voltage drop {} V ({} %) above {} %	{}: падение напряжения {} V ({} %) выше {} %
 {}: wire colour {} differs from the potential definition ({})	{}: цвет провода {} отличается от определения потенциала ({})
 {}: wire without core designation	{}: провод без обозначения жилы

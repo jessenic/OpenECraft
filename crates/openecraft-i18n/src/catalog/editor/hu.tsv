@@ -8,6 +8,7 @@
 (empty)	(üres)
 (included)	(tartalmazza)
 (no cable highlighted)	(nincs kiemelt kábel)
+(no part)	(nincs alkatrész)
 (none)	(nincs)
 (project default)	(projekt alapértelmezése)
 (repairable)	(javítható)
@@ -135,6 +136,7 @@ All	Összes
 All connections take the values of their connection definition points	Minden összeköttetés átveszi az összeköttetés-definíciós pontjainak értékeit
 All devices are numbered already.	Minden készülék számozva van már.
 All devices between these heights (11.2.1); 0 … 0 switches the check off	Minden készülék e magasságok között (11.2.1); 0 … 0 kikapcsolja az ellenőrzést
+All devices fit	Minden készülék illeszkedik
 All devices with mounting data are placed.	Minden szerelési adattal rendelkező készülék el van helyezve.
 All enclosures	Összes szekrény
 All groups	Összes csoport
@@ -449,7 +451,6 @@ Connects free connection points of the selected symbols with facing ones	Összek
 Connects to the project server and shows its projects, without the project of the last session	Csatlakozik a projektkiszolgálóhoz és megjeleníti a projektjeit, az utolsó munkamenet projektje nélkül
 Consecutive addresses from the start byte, in schematic order	Egymást követő címek a kezdőbájttól, a kapcsolási rajz sorrendjében
 Contact image below coils	Érintkezőtükör a tekercsek alatt
-Content	Tartalom
 Content of an inactive option is hidden: it is not drawn, evaluated, reported or exported.	Az inaktív opció tartalma rejtve van: nem kerül megrajzolásra, kiértékelésre, kimutatásba vagy exportálásra.
 Control point {} added to {}: routing again…	{}. támpont hozzáadva ({}): újrafektetés…
 Control point {} of {} moved: routing again…	{}. támpont ({}) áthelyezve: újrafektetés…
@@ -906,6 +907,7 @@ Generator junction box	Generátor csatlakozódoboz
 Generic	Általános
 German zones (DIN 18015-3)	Német zónák (DIN 18015-3)
 Getting started	Első lépések
+Gives the devices whose letters do not fit the code of their class (all their functions); a tag that is taken gets the next number	A nem illeszkedő betűjelű készülékeknek az osztályuk kódját adja (minden funkciójukra); a foglalt azonosító a következő számot kapja
 Global variable list with direct addresses for CODESYS, TwinCAT and others	Globális változólista közvetlen címekkel a CODESYS, a TwinCAT és más rendszerek számára
 Go on working locally; Save saves to a local file	Munka folytatása helyben; a Mentés helyi fájlba ment
 Go to page	Ugrás az oldalra
@@ -922,6 +924,7 @@ Grid {} mm	Rács {} mm
 Group as assembly	Csoportosítás szerelvényként
 Group column	Csoportosító oszlop
 Group in the symbol list, e.g. your company	Csoport a szimbólumlistában, pl. az Ön cége
+Group the devices by their type (%, the type number of their part)	Készülékek csoportosítása típus szerint (%, az alkatrészük típusszáma)
 Groups shown	Megjelenített csoportok
 HEATER=yes	FUTES=igen
 Hardware configuration and PLC tags for TIA Portal and other PLC tools	Hardverkonfiguráció és PLC-változók a TIA Portalhoz és más PLC-eszközökhöz
@@ -946,6 +949,7 @@ Hide PV modules	PV modulok elrejtése
 Hide the Discord button (shown again in Settings › Appearance)	Discord gomb elrejtése (újra megjelenítés: Beállítások › Megjelenés)
 Hide the details, the buttons and the note	A részletek, a gombok és a megjegyzés elrejtése
 Hide the groups you do not need and put the commands you use most into own groups.	Rejtse el a szükségtelen csoportokat, a leggyakrabban használt parancsokat pedig tegye saját csoportokba.
+Hide the levels below	Az alsóbb szintek elrejtése
 Highest phase unbalance	Legnagyobb fázisaszimmetria
 Highest voltage (open circuit at the lowest temperature), mean and lowest voltage (at maximum power at the mean and the highest temperature), current at maximum power, peak power	Legnagyobb feszültség (üresjárás a legalacsonyabb hőmérsékleten), átlagos és legkisebb feszültség (maximális teljesítménynél az átlagos és a legmagasabb hőmérsékleten), áram maximális teljesítménynél, csúcsteljesítmény
 Highest: the lowest voltage	Legmagasabb: a legkisebb feszültség
@@ -1130,6 +1134,8 @@ Length of a shield pigtail where there is no shield clamp	Az árnyékolás-pigta
 Length of the rod	A rúdföldelő hossza
 Length of wires that are not routed in the panel layout	A szekrényelrendezésben nem vezetett vezetékek hossza
 Length {} mm	Hossz: {} mm
+Letter codes	Betűkódok
+Letters of the symbols (not checked)	A szimbólumok betűi (nincs ellenőrzés)
 Letters, digits, space, - _ . (up to 64 characters)	Betűk, számjegyek, szóköz, - _ . (legfeljebb 64 karakter)
 Level of a multi-level terminal: upper levels sit on the block of the terminal before, or on the block of their designation where a terminal of it has its level on the symbol	Emeletes sorkapocs szintje: a felső szintek az előző sorkapocs blokkján ülnek, vagy a jelölésük blokkján, ha annak egy sorkapcsa a szimbólumon kapta a szintjét
 Level of this kind of message	Ennek az üzenettípusnak a szintje
@@ -1298,6 +1304,7 @@ New building	Új épület
 New cable	Új kábel
 New change request	Új módosítási kérelem
 New cover sheet	Új fedlap
+New devices get the letters of the scheme; the check compares the tags with it	Az új készülékek a séma betűit kapják; az ellenőrzés ezzel veti össze az azonosítókat
 New document page…	Új dokumentumoldal…
 New empty	Új, üres
 New enclosure	Új szekrény
@@ -1817,11 +1824,13 @@ Removes the definitions no page or device uses	Eltávolítja azokat a definíci�
 Removes the option; its content stays in the project	Eltávolítja az opciót; a tartalma a projektben marad
 Rename	Átnevezés
 Rename device	Készülék átnevezése
+Rename devices	Készülékek átnevezése
 Rename device…	Készülék átnevezése…
 Rename in the whole project	Átnevezés a teljes projektben
 Rename property	Tulajdonság átnevezése
 Renames the code on all pages	Átnevezi a kódot az összes oldalon
 Renames the devices (all their functions, also on other pages)	Átnevezi a készülékeket (az összes funkciójukat, más oldalakon is)
+Renames the identifier and the levels below it on all pages and in all device tags	Átnevezi az azonosítót és az alatta lévő szinteket az összes oldalon és az összes készülékazonosítóban
 Renames the identifier on all pages and in all device tags	Átnevezi az azonosítót az összes oldalon és az összes készülékazonosítóban
 Rename…	Átnevezés…
 Renumber 1 … n	Újraszámozás 1 … n
@@ -2093,6 +2102,7 @@ Show project manager	Projektkezelő megjelenítése
 Show the button of the Discord server	A Discord-szerver gombjának megjelenítése
 Show the details, the buttons and the note	A részletek, a gombok és a megjegyzés megjelenítése
 Show the enclosures bayed to this one as well	Az ehhez sorolt szekrények megjelenítése is
+Show the levels below	Az alsóbb szintek megjelenítése
 Show the messages accepted as checked	Az ellenőrzöttként elfogadott üzenetek megjelenítése
 Show the modules of the PV arrays see-through in the 3D view: the wiring of the modules to each other under them is seen	A PV mezők moduljainak átlátszó megjelenítése a 3D nézetben: látszik alattuk a modulok egymás közötti huzalozása
 Show the other wires	A többi vezeték megjelenítése
@@ -2460,6 +2470,7 @@ Welcome to OpenECraft	Üdvözli az OpenECraft
 What is new	Újdonságok
 What is selected in the panel layout or the 3D view on its page of the schematic: the main function of a device, the wires of a connection, the cores of a cable	Ami a szekrényelrendezésben vagy a 3D nézetben ki van jelölve, a kapcsolási rajz saját lapján: egy készülék fő funkciója, egy összeköttetés vezetékei, egy kábel erei
 What is selected in the schematic is selected in the panel layout and the 3D view too, and the other way round: devices, terminals, wires and cables	Ami a kapcsolási rajzon ki van jelölve, az a szekrényelrendezésben és a 3D nézetben is ki lesz jelölve, és fordítva: készülékek, sorkapcsok, vezetékek és kábelek
+What its devices are for (IEC 81346-2): gives them the letters of the project's scheme and lets the check compare their tags	Mire szolgálnak a készülékei (IEC 81346-2): megadja nekik a projekt sémájának betűit, és az ellenőrzés összevetheti az azonosítóikat
 What should be checked or changed?	Mit kell ellenőrizni vagy módosítani?
 What's new in OpenECraft {}	Az OpenECraft {} újdonságai
 Wheel and touch	Görgő és érintés
@@ -2572,6 +2583,8 @@ e.g. HALL1, PLANT2	pl. HALL1, PLANT2
 e.g. IEC 61355-1 (DCC)	pl. IEC 61355-1 (DCC)
 e.g. Motors	pl. Motorok
 e.g. NAME=Pump; POWER={POWER}	pl. NAME=Szivattyú; POWER={POWER}
+e.g. PRD, UTIL	pl. PRD, UTIL
+e.g. S1, OPT2	pl. S1, OPT2
 e.g. STARTER=DOL	pl. STARTER=DOL
 e.g. U1, U1-A2	pl. U1, U1-A2
 e.g. W	pl. W
@@ -2715,6 +2728,7 @@ x y	x y
 {} device descriptions imported	{} eszközleírás importálva
 {} devices	{} készülék
 {} devices added	{} készülék hozzáadva
+{} devices do not fit	{} készülék nem illeszkedik
 {} devices get a new tag	{} készülék kap új azonosítót
 {} devices placed, {} wires routed ({} m)	{} készülék elhelyezve, {} vezeték fektetve ({} m)
 {} devices renamed	{} készülék átnevezve

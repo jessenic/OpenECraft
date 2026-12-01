@@ -61,6 +61,23 @@ fn text_encoding_and_metrics() {
     assert_eq!(pdf_string("1.5 mm² – x"), "1.5 mm\\262 \\226 x");
     assert_eq!(pdf_string("Ω"), "?");
     assert!((text_width("A", 10.0) - 6.67).abs() < 0.01);
+    // Text strings (bookmarks, title, file names): literals for ASCII, else UTF-16BE.
+    assert_eq!(text_string("=A1/1 (Main)"), "(=A1/1 \\(Main\\))");
+    assert_eq!(text_string("Łódź – Ω"), "<FEFF014100F30064017A00202013002003A9>");
+    assert_eq!(text_string("𝔸"), "<FEFFD835DD38>");
+}
+
+#[test]
+fn bookmarks_title_and_file_names_keep_their_letters() {
+    let mut prj = demo_project();
+    prj.info.name = "Zakład Łódź".into();
+    prj.pages[0].description = "Zasilanie główne – łączniki".into();
+    let pdf = document(&prj);
+    let utf16 = |s: &str| s.encode_utf16().map(|u| format!("{u:04X}")).collect::<String>();
+    assert!(pdf.contains(&format!("/Title <FEFF{}>", utf16("Zakład Łódź"))), "document title");
+    let first = format!("{} {}", crate::structure::page_full_name(&prj.pages[0]), prj.pages[0].description);
+    assert!(pdf.contains(&format!("/Title <FEFF{}>", utf16(&first))), "bookmark of the first page");
+    assert!(!pdf.contains("Zak?ad"));
 }
 
 fn png(color_type: u8) -> Vec<u8> {

@@ -9,6 +9,7 @@ Adds an image (e.g. the company logo) to a title block of the project; without a
 Adds the company's form library of the parts server (title blocks, report schemes, plot frames) to the project	Adaugă în proiect biblioteca de formulare a firmei de pe serverul de piese (cartușe, scheme de rapoarte, chenare)
 Adds the definitions and schemes of a property library file to the project	Adaugă în proiect definițiile și schemele unui fișier de bibliotecă de proprietăți
 All project files of a folder	Toate fișierele de proiect ale unui folder
+Also list the code of every object class	Listează și codul fiecărei clase de obiecte
 Also return the facets: values of groups, manufacturers, catalogs, lifecycle and technical data with their counts	Returnează și fațetele: valorile grupelor, producătorilor, cataloagelor, ciclului de viață și datelor tehnice cu numărul lor
 Also save the project in this local file	Salvează proiectul și în acest fișier local
 Also take over values changed on both sides since the last export	Preia și valorile modificate pe ambele părți de la ultimul export
@@ -130,6 +131,7 @@ Lists the exports (built-in and of plugins): name for export, title, file extens
 Lists the folders and files of a Vault folder, or searches the file properties below it (or in the whole vault)	Listează folderele și fișierele unui folder Vault sau caută în proprietățile fișierelor de sub acesta (sau în întregul vault)
 Lists the project templates (the bundled ones and those of the templates folder: --templates / OPENECRAFT_TEMPLATES) with their parameters, formulas and the pages a condition leaves out	Listează șabloanele de proiect (cele integrate și cele din folderul de șabloane: --templates / OPENECRAFT_TEMPLATES) cu parametrii, formulele lor și paginile pe care le omite o condiție
 Lists the reports (built-in and of plugins): name for report and title	Listează rapoartele (integrate și ale pluginurilor): numele pentru report și titlul
+Lists the schemes of letter codes for device tags (IEC 81346-2 and those of plugins) and the one of the project; with scheme, chooses the one new devices get and the check compares the tags with	Listează schemele de coduri literale pentru identificatorii de dispozitiv (IEC 81346-2 și cele ale pluginurilor) și schema proiectului; cu scheme alege schema pe care o primesc dispozitivele noi și cu care verificarea compară identificatorii
 Lists the users of the parts server (administrators only)	Listează utilizatorii serverului de articole (numai administratori)
 Loaded plugins (built-in and from the plugin folders of --plugins / OPENECRAFT_PLUGINS) with their commands, checks, reports and exports; enables or disables one for this session	Pluginuri încărcate (integrate și din folderele de pluginuri din --plugins / OPENECRAFT_PLUGINS) cu comenzile, verificările, rapoartele și exporturile lor; activează sau dezactivează unul pentru această sesiune
 Local file to put into the vault	Fișierul local de plasat în vault
@@ -144,6 +146,7 @@ Name of a built-in template (list_structure_templates)	Numele unui șablon integ
 Name of a template (list_project_templates) or a template file	Numele unui șablon (list_project_templates) sau un fișier de șablon
 Name of the importer (default: chosen by the extension)	Numele importatorului (implicit: ales după extensie)
 Name of the knowledge vault (default Vault)	Numele seifului de cunoștințe (implicit Vault)
+Name of the scheme to choose; none = the letters of the symbols, unchecked	Numele schemei de ales; none = literele simbolurilor, fără verificare
 Name of the template (default: its template name, otherwise the project name)	Numele șablonului (implicit: numele său de șablon, altfel numele proiectului)
 New accounts wait for the approval of an administrator (true) or sign in at once (false)	Conturile noi așteaptă aprobarea unui administrator (true) sau se conectează imediat (false)
 New file name (save as)	Nume de fișier nou (salvare ca)
@@ -216,6 +219,7 @@ Redoes the last undone change	Reface ultima modificare anulată
 Remove the grants of the user or group (only of this role and scope, if given)	Eliminarea atribuirilor utilizatorului sau grupului (numai pentru acest rol și domeniu, dacă sunt indicate)
 Remove the parts assigned so far	Eliminare articole atribuite până acum
 Removes a file from a part on the parts server	Elimină un fișier al unui articol de pe serverul de articole
+Rename the devices whose letters do not fit the scheme	Redenumirea dispozitivelor ale căror litere nu corespund schemei
 Replace a template of the same name	Înlocuiește un șablon cu același nume
 Replace the file at path if it exists	Înlocuiește fișierul din path dacă există
 Replace the project parts by their newer server versions	Înlocuirea articolelor proiectului cu versiunile lor mai noi de pe server
@@ -283,6 +287,7 @@ Undoes the last change	Anulează ultima modificare
 Unknown command: {}. Run openecraft-cli help for a list.	Comandă necunoscută: {}. Rulați openecraft-cli help pentru o listă.
 Unknown example {}: see list_examples	Exemplu necunoscut {}: vezi list_examples
 Unknown format {}: give oec, oecp or oecz	Format necunoscut {}: indicați oec, oecp sau oecz
+Unknown letter code scheme: {}	Schemă de coduri de litere necunoscută: {}
 Unknown page type: {} (schematic, overview, graphic, cover, mounting, drilling, installation_plan or a report of list_reports)	Tip de pagină necunoscut: {} (schematic, overview, graphic, cover, mounting, drilling, installation_plan sau un raport din list_reports)
 Unknown part {} (parts server: {})	Articol necunoscut {} (server de articole: {})
 Unknown plugin: {}	Plugin necunoscut: {}

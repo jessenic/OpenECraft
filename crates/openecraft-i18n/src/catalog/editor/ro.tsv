@@ -8,6 +8,7 @@
 (empty)	(gol)
 (included)	(inclus)
 (no cable highlighted)	(niciun cablu evidențiat)
+(no part)	(fără articol)
 (none)	(niciunul)
 (project default)	(implicit proiect)
 (repairable)	(reparabil)
@@ -135,6 +136,7 @@ All	Toate
 All connections take the values of their connection definition points	Toate conexiunile preiau valorile punctelor lor de definire a conexiunii
 All devices are numbered already.	Toate dispozitivele sunt deja numerotate.
 All devices between these heights (11.2.1); 0 … 0 switches the check off	Toate dispozitivele între aceste înălțimi (11.2.1); 0 … 0 dezactivează verificarea
+All devices fit	Toate dispozitivele corespund
 All devices with mounting data are placed.	Toate dispozitivele cu date de montaj sunt plasate.
 All enclosures	Toate carcasele
 All groups	Toate grupele
@@ -449,7 +451,6 @@ Connects free connection points of the selected symbols with facing ones	Conecte
 Connects to the project server and shows its projects, without the project of the last session	Se conectează la serverul de proiecte și îi afișează proiectele, fără proiectul ultimei sesiuni
 Consecutive addresses from the start byte, in schematic order	Adrese consecutive de la octetul de start, în ordinea din schemă
 Contact image below coils	Imaginea contactelor sub bobine
-Content	Conținut
 Content of an inactive option is hidden: it is not drawn, evaluated, reported or exported.	Conținutul unei opțiuni inactive este ascuns: nu este desenat, evaluat, raportat sau exportat.
 Control point {} added to {}: routing again…	Punctul de trecere {} a fost adăugat la {}: se pozează din nou…
 Control point {} of {} moved: routing again…	Punctul de trecere {} al {} a fost mutat: se pozează din nou…
@@ -906,6 +907,7 @@ Generator junction box	Cutie de joncțiune a generatorului
 Generic	Generic
 German zones (DIN 18015-3)	Zone germane (DIN 18015-3)
 Getting started	Primii pași
+Gives the devices whose letters do not fit the code of their class (all their functions); a tag that is taken gets the next number	Atribuie dispozitivelor ale căror litere nu corespund codul clasei lor (tuturor funcțiilor lor); un identificator deja folosit primește următorul număr
 Global variable list with direct addresses for CODESYS, TwinCAT and others	Listă de variabile globale cu adrese directe pentru CODESYS, TwinCAT și altele
 Go on working locally; Save saves to a local file	Continuă lucrul local; Salvează salvează într-un fișier local
 Go to page	Salt la pagină
@@ -922,6 +924,7 @@ Grid {} mm	Grilă {} mm
 Group as assembly	Grupare ca ansamblu
 Group column	Coloană de grupare
 Group in the symbol list, e.g. your company	Grup în lista de simboluri, de ex. compania dvs.
+Group the devices by their type (%, the type number of their part)	Gruparea dispozitivelor după tip (%, numărul de tip al articolului lor)
 Groups shown	Grupuri afișate
 HEATER=yes	ÎNCĂLZIRE=da
 Hardware configuration and PLC tags for TIA Portal and other PLC tools	Configurație hardware și variabile PLC pentru TIA Portal și alte instrumente PLC
@@ -946,6 +949,7 @@ Hide PV modules	Ascunde modulele PV
 Hide the Discord button (shown again in Settings › Appearance)	Ascunde butonul Discord (reafișat în Setări › Aspect)
 Hide the details, the buttons and the note	Ascunde detaliile, butoanele și nota
 Hide the groups you do not need and put the commands you use most into own groups.	Ascundeți grupurile de care nu aveți nevoie și puneți comenzile cele mai folosite în grupuri proprii.
+Hide the levels below	Ascunde nivelurile inferioare
 Highest phase unbalance	Cel mai mare dezechilibru de fază
 Highest voltage (open circuit at the lowest temperature), mean and lowest voltage (at maximum power at the mean and the highest temperature), current at maximum power, peak power	Tensiunea cea mai mare (în gol la temperatura cea mai scăzută), tensiunea medie și cea mai mică (la putere maximă la temperatura medie și cea mai ridicată), curentul la putere maximă, puterea de vârf
 Highest: the lowest voltage	Cea mai ridicată: tensiunea cea mai mică
@@ -1130,6 +1134,8 @@ Length of a shield pigtail where there is no shield clamp	Lungimea unui pigtail 
 Length of the rod	Lungimea electrodului
 Length of wires that are not routed in the panel layout	Lungimea conductoarelor care nu sunt trasate în amplasarea în tablou
 Length {} mm	Lungime {} mm
+Letter codes	Coduri de litere
+Letters of the symbols (not checked)	Literele simbolurilor (neverificate)
 Letters, digits, space, - _ . (up to 64 characters)	Litere, cifre, spațiu, - _ . (până la 64 de caractere)
 Level of a multi-level terminal: upper levels sit on the block of the terminal before, or on the block of their designation where a terminal of it has its level on the symbol	Nivelul unei borne multinivel: nivelurile superioare se află pe blocul bornei anterioare, sau pe blocul denumirii lor dacă una dintre bornele ei are nivelul pe simbol
 Level of this kind of message	Nivelul acestui tip de mesaj
@@ -1298,6 +1304,7 @@ New building	Clădire nouă
 New cable	Cablu nou
 New change request	Cerere de modificare nouă
 New cover sheet	Pagină de copertă nouă
+New devices get the letters of the scheme; the check compares the tags with it	Dispozitivele noi primesc literele schemei; verificarea compară identificatorii cu ea
 New document page…	Pagină de document nouă…
 New empty	Nou, gol
 New enclosure	Carcasă nouă
@@ -1817,11 +1824,13 @@ Removes the definitions no page or device uses	Elimină definițiile pe care nu 
 Removes the option; its content stays in the project	Elimină opțiunea; conținutul său rămâne în proiect
 Rename	Redenumire
 Rename device	Redenumire dispozitiv
+Rename devices	Redenumire dispozitive
 Rename device…	Redenumire dispozitiv…
 Rename in the whole project	Redenumire în tot proiectul
 Rename property	Redenumire proprietate
 Renames the code on all pages	Redenumește codul pe toate paginile
 Renames the devices (all their functions, also on other pages)	Redenumește dispozitivele (toate funcțiile lor, inclusiv pe alte pagini)
+Renames the identifier and the levels below it on all pages and in all device tags	Redenumește identificatorul și nivelurile de sub el pe toate paginile și în toți identificatorii de dispozitiv
 Renames the identifier on all pages and in all device tags	Redenumește identificatorul pe toate paginile și în toți identificatorii de dispozitiv
 Rename…	Redenumire…
 Renumber 1 … n	Renumerotare 1 … n
@@ -2093,6 +2102,7 @@ Show project manager	Afișează managerul de proiecte
 Show the button of the Discord server	Afișează butonul serverului Discord
 Show the details, the buttons and the note	Afișează detaliile, butoanele și nota
 Show the enclosures bayed to this one as well	Afișare și a carcaselor alăturate acesteia
+Show the levels below	Afișează nivelurile inferioare
 Show the messages accepted as checked	Afișare mesaje acceptate ca verificate
 Show the modules of the PV arrays see-through in the 3D view: the wiring of the modules to each other under them is seen	Afișează transparent modulele câmpurilor PV în vizualizarea 3D: se vede cablarea modulelor între ele sub ele
 Show the other wires	Afișare celelalte conductoare
@@ -2460,6 +2470,7 @@ Welcome to OpenECraft	Bun venit în OpenECraft
 What is new	Noutăți
 What is selected in the panel layout or the 3D view on its page of the schematic: the main function of a device, the wires of a connection, the cores of a cable	Ce este selectat în amplasarea în tablou sau în vederea 3D, pe pagina sa din schemă: funcția principală a unui dispozitiv, conductoarele unei conexiuni, firele unui cablu
 What is selected in the schematic is selected in the panel layout and the 3D view too, and the other way round: devices, terminals, wires and cables	Ce este selectat în schemă este selectat și în amplasarea în tablou și în vederea 3D, și invers: dispozitive, borne, conductoare și cabluri
+What its devices are for (IEC 81346-2): gives them the letters of the project's scheme and lets the check compare their tags	La ce servesc dispozitivele sale (IEC 81346-2): le dă literele schemei proiectului și permite verificării să le compare identificatorii
 What should be checked or changed?	Ce trebuie verificat sau modificat?
 What's new in OpenECraft {}	Noutăți în OpenECraft {}
 Wheel and touch	Rotiță și atingere
@@ -2572,6 +2583,8 @@ e.g. HALL1, PLANT2	de ex. HALL1, PLANT2
 e.g. IEC 61355-1 (DCC)	de ex. IEC 61355-1 (DCC)
 e.g. Motors	de ex. Motoare
 e.g. NAME=Pump; POWER={POWER}	de ex. NAME=Pompă; POWER={POWER}
+e.g. PRD, UTIL	de ex. PRD, UTIL
+e.g. S1, OPT2	de ex. S1, OPT2
 e.g. STARTER=DOL	de ex. STARTER=DOL
 e.g. U1, U1-A2	de ex. U1, U1-A2
 e.g. W	de ex. W
@@ -2715,6 +2728,7 @@ x y	x y
 {} device descriptions imported	{} descrieri de dispozitiv importate
 {} devices	{} aparate
 {} devices added	{} dispozitive adăugate
+{} devices do not fit	{} dispozitive nu corespund
 {} devices get a new tag	{} dispozitive primesc un identificator nou
 {} devices placed, {} wires routed ({} m)	{} dispozitive plasate, {} conductoare pozate ({} m)
 {} devices renamed	{} dispozitive redenumite

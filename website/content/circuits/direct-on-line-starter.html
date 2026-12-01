@@ -17,7 +17,7 @@ kind: page
 <section class="band">
     <h2 data-t>The schematic</h2>
     <div class="gallery sheets">
-        <figure><img loading="lazy" src="~/examples/pump-station/page-4.svg" alt="Power circuit of a pump started direct on line by the motor protection switch -Q1 and the contactor -K1" data-t-alt="Power circuit of a pump started direct on line by the motor protection switch -Q1 and the contactor -K1" /><figcaption data-t>Power circuit</figcaption></figure>
+        <figure><img loading="lazy" src="~/examples/pump-station/page-4.svg" alt="Power circuit of a pump started direct on line by the motor protection switch -Q1 and the contactor -Q2" data-t-alt="Power circuit of a pump started direct on line by the motor protection switch -Q1 and the contactor -Q2" /><figcaption data-t>Power circuit</figcaption></figure>
         <figure><img loading="lazy" src="~/examples/pump-station/page-5.svg" alt="Control circuit of the pump with the inputs and outputs of the PLC" data-t-alt="Control circuit of the pump with the inputs and outputs of the PLC" /><figcaption data-t>Control circuit</figcaption></figure>
     </div>
     <p class="sub" data-t>Drawn by the SVG export of OpenECraft from the example project.</p>
@@ -27,13 +27,13 @@ kind: page
     <h2 data-t>How it works</h2>
     <ol class="points steps">
         <li data-t>The motor protection switch -Q1 protects the motor against short circuit and overload. Its contact 13/14 tells the PLC input I0.0 that the pump is ready.</li>
-        <li data-t>The PLC output Q0.0 switches the coil of the contactor -K1, which connects the motor to L1, L2 and L3 through the terminals -X1.</li>
-        <li data-t>The contact 13/14 of -K1 reports to the input I0.1 that the pump runs; the float switch -BL1 at I0.2 keeps it from running dry.</li>
+        <li data-t>The PLC output Q0.0 switches the coil of the contactor -Q2, which connects the motor to L1, L2 and L3 through the terminals -X1.</li>
+        <li data-t>The contact 13/14 of -Q2 reports to the input I0.1 that the pump runs; the float switch -BL1 at I0.2 keeps it from running dry.</li>
         <li data-t>On a fault the PLC lights the lamp -P1 through its output Q0.1.</li>
     </ol>
     <ul class="points">
         <li data-t>A motor started direct on line draws several times its rated current for a few seconds. For larger motors a star-delta starter, a soft starter or a frequency converter keeps the current down.</li>
-        <li data-t>The devices carry structure identifiers after IEC 81346: =P1+CAB1-K1 is the contactor of pump 1 in cabinet 1, +FLD-M1 the motor in the field.</li>
+        <li data-t>The devices carry structure identifiers after IEC 81346: =P1+CAB1-Q2 is the contactor of pump 1 in cabinet 1, +FLD-M1 the motor in the field.</li>
     </ul>
 </section>
 
@@ -43,7 +43,7 @@ kind: page
         <thead><tr><th data-t>Tag</th><th data-t>Device</th><th data-t>Task</th></tr></thead>
         <tbody>
             <tr><th>-Q1</th><td data-t>Motor protection switch</td><td data-t>Protects the motor against short circuit and overload</td></tr>
-            <tr><th>-K1</th><td data-t>Contactor</td><td data-t>Switches the motor</td></tr>
+            <tr><th>-Q2</th><td data-t>Contactor</td><td data-t>Switches the motor</td></tr>
             <tr><th>-X1</th><td data-t>Terminal strip</td><td data-t>Leads to the motor in the field</td></tr>
             <tr><th>+FLD-M1</th><td data-t>Three-phase motor, 0.75 kW</td><td data-t>Pump</td></tr>
             <tr><th>+FLD-BL1</th><td data-t>Float switch</td><td data-t>Protection against running dry</td></tr>

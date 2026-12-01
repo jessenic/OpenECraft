@@ -59,6 +59,7 @@ Ambient temperature of the conductors in °C	Temperatura ambiente dei conduttori
 An outline needs {} points at least	Un contorno richiede almeno {} punti
 Anchor along the axis: free, start:<mm>, center:<mm>, end:<mm> or stretch:<mm>,<mm>	Ancoraggio lungo l'asse: free, start:<mm>, center:<mm>, end:<mm> o stretch:<mm>,<mm>
 Angle in degrees, counter-clockwise	Angolo in gradi, in senso antiorario
+Aspects separated by commas, e.g. function,location	Aspetti separati da virgole, ad es. function,location
 Aspects separated by commas, e.g. function,location,document (document: the document kind & of the page designation; leaving it out removes its codes)	Aspetti separati da virgole, ad es. function,location,document (document: il tipo di documento & della designazione della pagina; ometterlo rimuove i suoi codici)
 Aspects separated by commas, e.g. function,location,document; empty: one level per page designation	Aspetti separati da virgole, ad es. function,location,document; vuoto: un livello per designazione di pagina
 Assigns a function definition to a placed symbol (designations and scheme are taken over)	Assegna una definizione di funzione a un simbolo posizionato (designazioni e schema vengono acquisiti)
@@ -316,6 +317,9 @@ Function (= without the sign; empty: the parent's)	Funzione (= senza il segno; v
 Function aspect (=) of the page; the devices on the page move along	Aspetto funzione (=) della pagina; i dispositivi della pagina lo seguono
 Function definition key	Chiave della definizione di funzione
 Function filter (= A1, A*; empty = any)	Filtro funzione (= A1, A*; vuoto = qualsiasi)
+Functional assignment (==) the box sets; empty = inherited	Assegnazione funzionale (==) impostata dal riquadro; vuoto = ereditata
+Functional assignment aspect (==) of the page; the devices on the page move along	Aspetto assegnazione funzionale (==) della pagina; i dispositivi della pagina lo seguono
+Functional assignment filter (==)	Filtro assegnazione funzionale (==)
 Further device tags of the loop, separated by commas or blanks	Altre sigle dispositivo del loop, separate da virgole o spazi
 Fuse overview	Panoramica dei fusibili
 Gap between devices side by side	Distanza tra dispositivi affiancati
@@ -371,6 +375,7 @@ Inner height in mm (0 = no limit)	Altezza interna in mm (0 = nessun limite)
 Inner radius as a multiple of the thickness	Raggio interno come multiplo dello spessore
 Inner width in mm (0 = no limit)	Larghezza interna in mm (0 = nessun limite)
 Inserts a 3D macro as an assembly: anchored items at their place, the others relative to x / y on the face	Inserisce una macro 3D come assieme: gli elementi ancorati al loro posto, gli altri rispetto a x / y sulla faccia
+Installation plan: the aspects of the device tags shown, comma separated (assignment, function, installation, location, other, product or ==, =, ++, +, #, -); all: the full tag	Piano di installazione: gli aspetti delle sigle dispositivo mostrati, separati da virgola (assignment, function, installation, location, other, product o ==, =, ++, +, #, -); all: la sigla completa
 Installation site aspect (++) of the page; the devices on the page move along	Aspetto sito di installazione (++) della pagina; i dispositivi della pagina lo seguono
 Installation site filter (++)	Filtro sito di installazione (++)
 Integration profiles and status	Profili e stato dell'integrazione
@@ -433,8 +438,10 @@ Lists the T-junctions, corners, crossings and bridges with their routing and the
 Lists the accessories that fit a part or the parts of a device, and the parts an accessory fits (project parts, built-in and bundled catalogs)	Elenca gli accessori compatibili con un articolo o con gli articoli di un dispositivo e gli articoli con cui è compatibile un accessorio (articoli del progetto, cataloghi integrati e inclusi)
 Lists the copper bars developed flat: length, bends in their order, holes, problems, and the cutting from stock lengths	Elenca le barre di rame sviluppate in piano: lunghezza, piegature nel loro ordine, fori, problemi e il taglio dalle lunghezze di magazzino
 Lists the device descriptions of PLC hardware: imported ones, from the project parts and the built-in generic ones	Elenca le descrizioni dispositivo dell'hardware PLC: quelle importate, quelle dagli articoli del progetto e quelle generiche integrate
+Lists the devices by their type (%, the type aspect of IEC 81346-1): the type set for them (property device.type_designation), else the type number of their part	Elenca i dispositivi per tipo (%, l'aspetto tipo della IEC 81346-1): il tipo impostato per loro (proprietà device.type_designation), altrimenti il numero di tipo del loro articolo
 Lists the devices of the single-line diagram and the power devices of the schematic with their status: planned, engineered, not in the single-line diagram or not matching	Elenca i dispositivi dello schema unifilare e i dispositivi di potenza dello schema con il loro stato: pianificato, progettato, non nello schema unifilare o non corrispondente
 Lists the devices with cross references and assigned parts	Elenca i dispositivi con i riferimenti incrociati e gli articoli assegnati
+Lists the devices with their letter-code class (set for the device in device.letter_class, from its symbol or from the product group of its part) and whether their letters fit the project's scheme	Elenca i dispositivi con la loro classe di codice letterale (impostata per il dispositivo in device.letter_class, dal suo simbolo o dal gruppo prodotti del suo articolo) e indica se le loro lettere corrispondono allo schema del progetto
 Lists the enclosures with their system, components (assembly), items per face and assemblies	Elenca gli armadi con sistema, componenti (assieme), elementi per faccia e assiemi
 Lists the fluid device groups (valve terminals, service units, manifolds) with their devices in slot order	Elenca i gruppi di dispositivi fluidici (isole di valvole, gruppi trattamento aria, collettori) con i loro dispositivi nell'ordine dei posti
 Lists the fluid devices with solenoids or links and the electrical devices linked to them	Elenca i dispositivi fluidici con bobine o collegamenti e i dispositivi elettrici a essi collegati
@@ -636,6 +643,9 @@ Operations	Operazioni
 Option name	Nome opzione
 Option name, e.g. STARTER	Nome opzione, ad es. STARTER
 Options and rules of the configurator	Opzioni e regole del configuratore
+Other aspect (#) of the page; the devices on the page move along	Altro aspetto (#) della pagina; i dispositivi della pagina lo seguono
+Other aspect (#) the box sets; empty = inherited	Altro aspetto (#) impostato dal riquadro; vuoto = ereditato
+Other aspect filter (#)	Filtro altro aspetto (#)
 Other end of the wire, e.g. -X1:3: only this wire	Altra estremità del filo, ad es. -X1:3: solo questo filo
 Other end, e.g. -X1:3	Altra estremità, ad es. -X1:3
 Outer diameter in mm, 0 = estimated	Diametro esterno in mm, 0 = stimato
@@ -900,7 +910,7 @@ Stock bar	Barra di magazzino
 Stock length of rails, ducts and busbars	Lunghezza di magazzino di guide, canaline e sbarre
 Stock length of the bars	Lunghezza di magazzino delle barre
 Stores the calibrated factors	Salva i fattori calibrati
-Structure identifiers, aspects and work areas	Identificativi di struttura, aspetti e aree di lavoro
+Structure identifiers, aspects, work areas and letter codes	Identificatori di struttura, aspetti, aree di lavoro e codici letterali
 Structure of the target page: different (default), always or never	Struttura della pagina di destinazione: different (predefinito), always o never
 Subprojects, model options and the project data check	Sottoprogetti, opzioni del modello e verifica dei dati del progetto
 Supply (voltage, earthing system, short-circuit currents) and installation conditions of the conductors; changes the given values	Alimentazione (tensione, sistema di distribuzione, correnti di cortocircuito) e condizioni di posa dei conduttori; modifica i valori indicati
@@ -1090,6 +1100,7 @@ Y position in mm (downwards)	Posizione Y in mm (verso il basso)
 Z of the point in mm from the rear wall of the enclosure	Z del punto in mm dalla parete posteriore dell'armadio
 along needs the side auto	along richiede il lato auto
 any, wires, cables or tubes	any, wires, cables o tubes
+assignment (==), function (=), installation (++), location (+), other (#), product (-) or document (&)	assignment (==), function (=), installation (++), location (+), other (#), product (-) o document (&)
 auto, above, below, left or right; drops the texts placed by hand	auto, above, below, left o right; scarta i testi posizionati manualmente
 auto, tapped, through, rivet_nut, rivet, stud, clip or adhesive (rails: screwed or riveted)	auto, tapped, through, rivet_nut, rivet, stud, clip o adhesive
 bare, ferrule, twin_ferrule, ring, fork, pin, blade, receptacle, or auto (as the layout sets ferrules)	bare, ferrule, twin_ferrule, ring, fork, pin, blade, receptacle o auto (secondo l'impostazione dei puntalini del layout)

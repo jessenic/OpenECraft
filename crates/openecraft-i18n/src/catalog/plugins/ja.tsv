@@ -57,6 +57,7 @@ Ambient temperature of the conductors in °C	導体の周囲温度 (°C)
 An outline needs {} points at least	輪郭には {} 点以上が必要です
 Anchor along the axis: free, start:<mm>, center:<mm>, end:<mm> or stretch:<mm>,<mm>	軸方向のアンカー: free、start:<mm>、center:<mm>、end:<mm>、または stretch:<mm>,<mm>
 Angle in degrees, counter-clockwise	角度（度）、反時計回り
+Aspects separated by commas, e.g. function,location	アスペクト (カンマ区切り、例: function,location)
 Aspects separated by commas, e.g. function,location,document (document: the document kind & of the page designation; leaving it out removes its codes)	カンマ区切りのアスペクト、例: function,location,document (document: ページ識別子の文書種別 &。省略するとそのコードが削除されます)
 Aspects separated by commas, e.g. function,location,document; empty: one level per page designation	カンマ区切りのアスペクト、例: function,location,document。空欄: ページ識別子ごとに 1 レベル
 Assigns a function definition to a placed symbol (designations and scheme are taken over)	配置済みのシンボルに機能定義を割り当てます (名称とスキームが引き継がれます)
@@ -314,6 +315,9 @@ Function (= without the sign; empty: the parent's)	機能 (= 記号なし。空�
 Function aspect (=) of the page; the devices on the page move along	ページの機能アスペクト (=)。ページ上のデバイスも一緒に移動します
 Function definition key	機能定義のキー
 Function filter (= A1, A*; empty = any)	機能フィルター (= A1、A*。空 = すべて)
+Functional assignment (==) the box sets; empty = inherited	ボックスが設定する機能割り当て (==)。空 = 継承
+Functional assignment aspect (==) of the page; the devices on the page move along	ページの機能割り当てアスペクト (==)。ページ上のデバイスも一緒に移動します
+Functional assignment filter (==)	機能割り当てフィルター (==)
 Further device tags of the loop, separated by commas or blanks	ループのその他のデバイスタグ (カンマまたはスペース区切り)
 Fuse overview	ヒューズ一覧
 Gap between devices side by side	横に並んだデバイス間の間隔
@@ -369,6 +373,7 @@ Inner height in mm (0 = no limit)	内高 (mm) (0 = 制限なし)
 Inner radius as a multiple of the thickness	板厚に対する内側半径の倍率
 Inner width in mm (0 = no limit)	内幅 (mm) (0 = 制限なし)
 Inserts a 3D macro as an assembly: anchored items at their place, the others relative to x / y on the face	3D マクロをアセンブリとして挿入します: アンカー付きのアイテムは所定の位置に、その他は面上の x / y を基準に配置
+Installation plan: the aspects of the device tags shown, comma separated (assignment, function, installation, location, other, product or ==, =, ++, +, #, -); all: the full tag	設置図: 表示するデバイスタグのアスペクト (カンマ区切り: assignment、function、installation、location、other、product または ==、=、++、+、#、-)。all: 完全なタグ
 Installation site aspect (++) of the page; the devices on the page move along	ページの設置場所アスペクト (++)。ページ上のデバイスも一緒に移動します
 Installation site filter (++)	設置場所フィルター (++)
 Integration profiles and status	統合プロファイルとステータス
@@ -427,8 +432,10 @@ Lists the T-junctions, corners, crossings and bridges with their routing and the
 Lists the accessories that fit a part or the parts of a device, and the parts an accessory fits (project parts, built-in and bundled catalogs)	部品または機器の部品に適合するアクセサリと、アクセサリが適合する部品を一覧表示します（プロジェクト部品、内蔵および同梱カタログ）
 Lists the copper bars developed flat: length, bends in their order, holes, problems, and the cutting from stock lengths	展開した銅バーを一覧表示します: 長さ、順序どおりの曲げ、穴、問題、定尺材からの切断
 Lists the device descriptions of PLC hardware: imported ones, from the project parts and the built-in generic ones	PLC ハードウェアのデバイス記述を一覧表示します: インポートしたもの、プロジェクト部品からのもの、組み込みの汎用のもの
+Lists the devices by their type (%, the type aspect of IEC 81346-1): the type set for them (property device.type_designation), else the type number of their part	デバイスをタイプ別に一覧表示します（%、IEC 81346-1 のタイプアスペクト）：設定されたタイプ（プロパティ device.type_designation）、なければ部品の型番
 Lists the devices of the single-line diagram and the power devices of the schematic with their status: planned, engineered, not in the single-line diagram or not matching	単線結線図のデバイスと回路図の動力デバイスを状態 (計画済み、設計済み、単線結線図にない、一致しない) とともに一覧表示します
 Lists the devices with cross references and assigned parts	相互参照と割り当てられた部品を含むデバイスを一覧表示します
+Lists the devices with their letter-code class (set for the device in device.letter_class, from its symbol or from the product group of its part) and whether their letters fit the project's scheme	デバイスとその英字コードのクラス（device.letter_class でデバイスに設定、シンボルから、または部品の製品グループから）を一覧表示し、英字がプロジェクトの方式に合うかを示します
 Lists the enclosures with their system, components (assembly), items per face and assemblies	エンクロージャーを、システム、構成部品 (アセンブリ)、面ごとのアイテム、アセンブリと共に一覧表示します
 Lists the fluid device groups (valve terminals, service units, manifolds) with their devices in slot order	流体デバイスグループ (バルブターミナル、エアサービスユニット、マニホールド) を、位置順のデバイスと共に一覧表示します
 Lists the fluid devices with solenoids or links and the electrical devices linked to them	ソレノイドまたはリンクを持つ流体デバイスと、それにリンクされた電気デバイスを一覧表示します
@@ -630,6 +637,9 @@ Operations	工程
 Option name	オプション名
 Option name, e.g. STARTER	オプション名 (例: STARTER)
 Options and rules of the configurator	コンフィギュレーターのオプションとルール
+Other aspect (#) of the page; the devices on the page move along	ページのその他のアスペクト (#)。ページ上のデバイスも一緒に移動します
+Other aspect (#) the box sets; empty = inherited	ボックスが設定するその他のアスペクト (#)。空 = 継承
+Other aspect filter (#)	その他のアスペクトフィルター (#)
 Other end of the wire, e.g. -X1:3: only this wire	電線のもう一方の端（例：-X1:3）：この電線のみ
 Other end, e.g. -X1:3	もう一方の端 (例: -X1:3)
 Outer diameter in mm, 0 = estimated	外径 (mm、0 = 推定)
@@ -893,7 +903,7 @@ Stock bar	定尺バー
 Stock length of rails, ducts and busbars	レール、ダクト、ブスバーの定尺長
 Stock length of the bars	バーの定尺長
 Stores the calibrated factors	補正係数を保存
-Structure identifiers, aspects and work areas	構造識別子、アスペクト、作業領域
+Structure identifiers, aspects, work areas and letter codes	構造識別子、アスペクト、作業領域、英字コード
 Structure of the target page: different (default), always or never	参照先ページの構造: different (既定)、always または never
 Subprojects, model options and the project data check	サブプロジェクト、モデルオプション、プロジェクトデータのチェック
 Supply (voltage, earthing system, short-circuit currents) and installation conditions of the conductors; changes the given values	電源供給 (電圧、系統接地方式、短絡電流) と導体の布設条件。指定された値を変更します
@@ -1083,6 +1093,7 @@ Y position in mm (downwards)	Y 位置 (mm、下向き)
 Z of the point in mm from the rear wall of the enclosure	エンクロージャー背面壁からの点の Z (mm)
 along needs the side auto	along には側 auto が必要です
 any, wires, cables or tubes	any、wires、cables、または tubes
+assignment (==), function (=), installation (++), location (+), other (#), product (-) or document (&)	assignment (==)、function (=)、installation (++)、location (+)、other (#)、product (-)、または document (&)
 auto, above, below, left or right; drops the texts placed by hand	auto、above、below、left または right。手動で配置したテキストを破棄します
 auto, tapped, through, rivet_nut, rivet, stud, clip or adhesive (rails: screwed or riveted)	auto、tapped、through、rivet_nut、stud、clip、または adhesive
 bare, ferrule, twin_ferrule, ring, fork, pin, blade, receptacle, or auto (as the layout sets ferrules)	bare, ferrule, twin_ferrule, ring, fork, pin, blade, receptacle、または auto（レイアウトのフェルール設定に従う）

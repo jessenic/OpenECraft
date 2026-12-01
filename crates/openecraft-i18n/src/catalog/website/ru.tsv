@@ -1,8 +1,11 @@
 # English<TAB>Русский – the website (website/): the page and its demos (texts without a line are shown in English). Sorted by the English text: cargo run -p openecraft-i18n --example tidy
 20 languages, switched while working: menus, generated reports and check messages follow at once.	20 языков, переключаемых во время работы: меню, создаваемые отчёты и сообщения проверок меняются сразу.
+2009, one letter	2009, одна буква
+2009, two letters	2009, две буквы
 3D	3D
 3D models	3D-модели
 A click in a room puts them on the nearest wall at their mounting height or on the ceiling, drawn with the symbols of installation plans after IEC 60617-11.	Щелчок в помещении ставит их на ближайшую стену на их высоте монтажа или на потолок, а рисуются они символами планов электроустановки по IEC 60617-11.
+A code has up to three letters: the main class, a subclass and a class below it, as in B, BG and BGB for a position switch. A tag may use the level that is precise enough.	Код состоит не более чем из трёх букв: основной класс, подкласс и класс под ним, например B, BG и BGB для позиционного выключателя. Обозначение может использовать тот уровень, который достаточно точен.
 A command line, an MCP server for AI agents and plugins in any language add checks, reports, exports and commands.	Командная строка, сервер MCP для ИИ-агентов и плагины на любом языке добавляют проверки, отчёты, экспорт и команды.
 A community project for many years	Проект сообщества уже много лет
 A free, open source alternative to AutoCAD Electrical	Бесплатная альтернатива AutoCAD Electrical с открытым исходным кодом
@@ -13,23 +16,31 @@ A link that opens this example at this place. Your changes are not part of it.	�
 A look inside	Взгляд изнутри
 A minute with OpenECraft: from the schematic to the panel in 3D	Минута с OpenECraft: от схемы до шкафа в 3D
 A parts database with mounting data and 3D models, imports from EDZ, BMEcat and STEP, shared through the parts server.	База изделий с монтажными данными и 3D-моделями, импорт из EDZ, BMEcat и STEP, общий доступ через сервер изделий.
+A project chooses its letter codes: IEC 81346-2 of 2009 with one or two letters, of 2019, or the older DIN 40719-2. The check reports tags that do not fit, and the devices can be renamed at once.	Проект выбирает свои буквенные коды: IEC 81346-2 2009 года с одной или двумя буквами, 2019 года или более старый DIN 40719-2. Проверка сообщает о несоответствующих обозначениях, а устройства можно переименовать за один раз.
+A reference designation names one object of a plant so that everyone means the same: =A1+CAB1-K1 is the device K1 that serves the function A1 and sits in the cabinet CAB1.	Референсное обозначение называет один объект установки так, чтобы все понимали одно и то же: =A1+CAB1-K1 – это устройство K1, которое выполняет функцию A1 и находится в шкафу CAB1.
 A scan or PDF of the drawing goes under a level, to scale by measuring one dimension. Find rooms detects the walls, doors and windows, Make rooms turns them into rooms.	Скан или PDF чертежа помещается под уровень и масштабируется измерением одного размера. Найти помещения распознаёт стены, двери и окна, Создать помещения превращает их в помещения.
 A schematic page of the demo project, drawn by OpenECraft	Страница схемы демонстрационного проекта, нарисованная OpenECraft
 A tutorial from the first page	Учебник с первой страницы
+A view the project defines for itself	Представление, которое проект определяет сам
 About 330 IEC 60617 symbols, NFPA, GB, GOST and JIS sets, fluid power, P&ID and installation plans, and an editor for your own symbols.	Около 330 символов IEC 60617, наборы NFPA, GB, ГОСТ и JIS, гидропневматика, P&ID и планы установки, а также редактор собственных символов.
 All documents in the repository	Все документы в репозитории
 All of it is in the current release and described in the documentation.	Всё это есть в текущей версии и описано в документации.
 Answers about OpenECraft: is it free, where does it run, can it read EPLAN and DWG data, does it work offline, and is it ready for real projects?	Ответы об OpenECraft: бесплатен ли он, где работает, читает ли данные EPLAN и DWG, работает ли без сети и готов ли к реальным проектам?
+Arrangement drawing of equipment	Чертёж расположения оборудования
 Ask questions, show your projects and talk with other users and the developers on the Discord server of the project.	Задавайте вопросы, показывайте свои проекты и общайтесь с другими пользователями и разработчиками на Discord-сервере проекта.
+Aspect	Аспект
+Aspects and their signs	Аспекты и их знаки
 At a glance	Коротко
 AutoCAD Electrical adds electrical controls design to AutoCAD. OpenECraft is a program of its own for the same work: device-oriented schematics, reports and the panel in 3D, free and on any operating system. It is young, and this page says where.	AutoCAD Electrical добавляет к AutoCAD проектирование электрических систем управления. OpenECraft – самостоятельная программа для той же работы: схемы, ориентированные на устройства, отчёты и шкаф в 3D, бесплатно и в любой операционной системе. Он молод, и эта страница говорит, в чём именно.
 Autodesk, AutoCAD and DWG are trademarks of Autodesk, Inc. OpenECraft is not affiliated with Autodesk.	Autodesk, AutoCAD и DWG являются товарными знаками Autodesk, Inc. OpenECraft не связан с Autodesk.
+Basic rules: aspects, levels, designation of relations	Основные правила: аспекты, уровни, обозначение связей
 Before you switch	Прежде чем перейти
 Bill of materials, terminal, cable and plug diagrams as live pages, own drawn forms and a project check that follows every change.	Спецификация, схемы клемм, кабелей и штекеров в виде обновляемых страниц, собственные нарисованные формы и проверка проекта, которая следит за каждым изменением.
 Both are free and open source. QElectroTech is a long-standing program for drawing electrical schematics. OpenECraft is younger and device-oriented: the schematic is a model that writes the reports, checks itself and carries on into the panel layout.	Обе программы бесплатны и имеют открытый исходный код. QElectroTech – давно существующая программа для черчения электрических схем. OpenECraft моложе и ориентирован на устройства: схема – это модель, которая пишет отчёты, проверяет сама себя и продолжается в компоновке шкафа.
 Browse the symbols	Просмотреть символы
 Building installation	Электроустановки зданий
 Built for scripts and AI agents	Создан для скриптов и ИИ-агентов
+Cable diagrams	Схемы кабелей
 Cable length and voltage drop	Длина кабеля и падение напряжения
 Calculate	Рассчитать
 Calculate the voltage drop	Рассчитать падение напряжения
@@ -39,7 +50,9 @@ Categories	Категории
 Chat on Discord	Чат в Discord
 Choose Insert as report page to put the diagram into the project. The pages update when the schematic changes.	Выберите Вставить как лист отчёта, чтобы поместить схему в проект. Листы обновляются при изменении схемы.
 Choose a file first	Сначала выберите файл
+Circuit diagram	Принципиальная схема
 Circuits as a single-line diagram	Цепи в виде однолинейной схемы
+Classes of objects and their letter codes	Классы объектов и их буквенные коды
 Click to explore the panel	Щёлкните, чтобы осмотреть шкаф
 Click to work in the editor	Щёлкните, чтобы работать в редакторе
 Climate of the enclosure	Климат шкафа
@@ -48,10 +61,13 @@ Coils and contacts form one device with live cross references and contact images
 Coming from EPLAN or AutoCAD Electrical	Переход с EPLAN или AutoCAD Electrical
 Command line and MCP	Командная строка и MCP
 Commercial, proprietary	Коммерческая, проприетарная
+Common devices in the four ways of writing	Распространённые устройства в четырёх вариантах записи
 Community	Сообщество
 Comparison	Сравнение
 Concepts: devices with tags, structure identifiers after IEC 81346, cross references, macros and generated report pages, as in other device-oriented tools.	Принципы: устройства с обозначениями, идентификаторы структуры по IEC 81346, перекрёстные ссылки, макросы и создаваемые страницы отчётов, как в других инструментах, ориентированных на устройства.
 Conductor sizing, short circuit and selectivity, load calculation, EMC and safety functions after ISO 13849-1.	Выбор сечений проводников, короткое замыкание и селективность, расчёт нагрузок, ЭМС и функции безопасности по ISO 13849-1.
+Connection and terminal diagrams	Схемы подключений и клемм
+Construction works and building services (RDS-CW)	Строительные сооружения и инженерные системы зданий (RDS-CW)
 Copy link	Копировать ссылку
 Copy this link:	Скопируйте эту ссылку:
 Cost and license	Стоимость и лицензия
@@ -72,6 +88,7 @@ Device-oriented electrical engineering; panel layout in 3D, fluid power and more
 Device-oriented schematics	Схемы, ориентированные на устройства
 Devices at real size on rails and plates, virtual wiring with duct fill levels, drilling data, enclosure climate, rooms and buildings.	Устройства в натуральную величину на рейках и панелях, виртуальный монтаж проводов с заполнением каналов, данные сверления, климат шкафа, помещения и здания.
 Distribution boards	Распределительные щиты
+Document kinds of IEC 61355	Виды документов по IEC 61355
 Does OpenECraft work offline?	Работает ли OpenECraft без сети?
 Download the PDF	Скачать PDF
 Download the latest release	Скачать последнюю версию
@@ -89,7 +106,9 @@ EPLAN Electric P8 is the established tool of control panel engineering. OpenECra
 EPLAN and EPLAN Electric P8 are trademarks of EPLAN GmbH & Co. KG. Autodesk, AutoCAD and AutoCAD Electrical are trademarks of Autodesk, Inc. QElectroTech is the name of an independent open source project.	EPLAN и EPLAN Electric P8 являются товарными знаками EPLAN GmbH & Co. KG. Autodesk, AutoCAD и AutoCAD Electrical являются товарными знаками Autodesk, Inc. QElectroTech является названием независимого проекта с открытым исходным кодом.
 EPLAN is a trademark of EPLAN GmbH & Co. KG. OpenECraft is not affiliated with EPLAN.	EPLAN является товарным знаком EPLAN GmbH & Co. KG. OpenECraft не связан с EPLAN.
 EPLAN parts XML, BMEcat catalogs and the CSV and JSON parts files of OpenECraft.	XML изделий EPLAN, каталоги BMEcat и файлы изделий CSV и JSON программы OpenECraft.
+Each aspect is a tree: an identifier can have levels, as in =A1.P2 for the second pump of the plant A1.	Каждый аспект – это дерево: идентификатор может иметь уровни, как =A1.P2 для второго насоса установки A1.
 Each example builds on the one before: from push buttons and lamps through a self-holding relay and a star-delta starter to PLC, panel layout and whole buildings.	Каждый пример опирается на предыдущий: от кнопок и ламп через реле с самоподхватом и пуск звезда-треугольник до ПЛК, компоновки шкафа и целых зданий.
+Edition	Редакция
 Electrical CAD for schematics, cabinet layouts and building installation	Электротехническая САПР для схем, компоновки шкафов и электроустановок зданий
 Electrical CAD with disciplines for control cabinets, building automation and electrical installation	Электротехническая САПР с разделами для шкафов управления, автоматизации зданий и электромонтажа
 Electrical controls design as a toolset of AutoCAD	Проектирование электрических систем управления как набор инструментов AutoCAD
@@ -187,6 +206,8 @@ IEC 60617 for schematics, with NFPA, GB, GOST and JIS sets, ISO 1219 for fluid p
 IEC 60617 symbols, structure identifiers after IEC 81346 and reports as in industry, so what is learned carries over to other tools.	Символы IEC 60617, идентификаторы структуры по IEC 81346 и отчёты как в промышленности, поэтому полученные знания применимы и в других инструментах.
 Import parts into Devices › Parts management from CSV, BMEcat, EPLAN parts XML or EDZ files, or use the example catalog.	Импортируйте изделия в Устройства › Управление изделиями из файлов CSV, BMEcat, XML изделий EPLAN или EDZ либо используйте каталог-пример.
 In Master data › Forms, switch the terminal diagram to its graphical form or choose its columns.	В Основные данные › Формы переключите схему клемм на графическую форму или выберите её столбцы.
+In OpenECraft	В OpenECraft
+In OpenECraft a project chooses one of these schemes in the structure management: new devices get its letters, the check reports the tags that do not fit, and one click renames them. Plugins add the schemes of a company.	В OpenECraft проект выбирает одну из этих систем в управлении структурой: новые устройства получают её буквы, проверка сообщает о несоответствующих обозначениях, а один щелчок переименовывает их. Плагины добавляют системы компании.
 In OpenECraft an imported drawing becomes the graphics of a schematic page, and every page of a project is exported as DXF or DWG.	В OpenECraft импортированный чертёж становится графикой листа схемы, а каждый лист проекта экспортируется в DXF или DWG.
 In OpenECraft the terminal diagram is a report: it is written from the terminals of the schematic and follows every change. You draw the circuit, not the list.	В OpenECraft схема клемм – это отчёт: он составляется по клеммам схемы и следует за каждым изменением. Вы чертите цепь, а не список.
 In a project file on your computer. Nothing is uploaded. A team can run the project server in its own network to work on shared projects.	В файле проекта на вашем компьютере. Ничего никуда не отправляется. Команда может запустить сервер проектов в собственной сети, чтобы работать над общими проектами.
@@ -224,6 +245,9 @@ Look at a DXF or DWG drawing and save it as SVG, PDF or the other of the two for
 Looking for a free alternative to EPLAN Electric P8 or AutoCAD Electrical, or for more than drawing schematics? Here is how OpenECraft compares: what it does, what the others are known for, and where OpenECraft is still young.	Ищете бесплатную альтернативу EPLAN Electric P8 или AutoCAD Electrical или нечто большее, чем рисование схем? Вот как выглядит OpenECraft в сравнении: что он умеет, чем известны другие и в чём OpenECraft ещё молод.
 Looking for an open source alternative to EPLAN or AutoCAD Electrical? How OpenECraft compares in license, platforms and features, and where it is still young.	Ищете альтернативу EPLAN или AutoCAD Electrical с открытым исходным кодом? Как OpenECraft выглядит по лицензии, платформам и возможностям и в чём он ещё молод.
 Made for your work	Создан для вашей работы
+Manufacturing and processing systems (RDS-MS)	Производственные и технологические системы (RDS-MS)
+Many CAE programs add two signs that build on the standard: == for a functional assignment above the functions and ++ for the installation site above the locations.	Многие CAE-программы добавляют два знака, основанных на стандарте: == для функциональной принадлежности над функциями и ++ для объекта установки над местами установки.
+Many codes of two letters stay as they were. Some move: a push button is -SF in the edition of 2009 and -SJ in the edition of 2019, a brake -QL and -RL.	Многие двухбуквенные коды остались прежними. Некоторые изменились: кнопка в редакции 2009 года – -SF, а в редакции 2019 года – -SJ, тормоз – -QL и -RL.
 Maturity	Зрелость
 Menu	Меню
 More examples	Другие примеры
@@ -295,6 +319,8 @@ PDF, DXF, DWG and SVG; the panel as glTF, STEP, IGES, IFC and JT; connectors for
 PLC and automation	ПЛК и автоматизация
 Page not found	Страница не найдена
 Page not found – OpenECraft	Страница не найдена – OpenECraft
+Pages and structure boxes carry the aspects, devices take them, and tags show only what differs from their page.	Аспекты задаются листами и рамками структуры, устройства получают их, а обозначения показывают только то, что отличается от их листа.
+Pages carry a document kind with codes of the project, and the navigator groups the devices by their type as well.	Листы несут вид документа с кодами проекта, а навигатор группирует устройства также по их типу.
 Paid license	Платная лицензия
 Panel builders	Производители электрошкафов
 Panel layout in 3D	Компоновка шкафа в 3D
@@ -302,6 +328,7 @@ Parts and data portal	Изделия и портал данных
 Parts come in from CSV, BMEcat, EPLAN parts XML and EDZ files, with STEP models for the panel.	Изделия поступают из файлов CSV, BMEcat, XML изделий EPLAN и EDZ, с моделями STEP для шкафа.
 Parts file (EDZ, XML, CSV, JSON)	Файл изделий (EDZ, XML, CSV, JSON)
 Parts in the documentation	Изделия в документации
+Parts list	Перечень элементов
 Parts server, project server and the web editor as Docker images for your own network.	Сервер изделий, сервер проектов и веб-редактор в виде образов Docker для вашей сети.
 Parts: EDZ files of the EPLAN Data Portal and EPLAN XML part files are imported with their data; the 2D window macros of EDZ files become symbols and their 3D macros the 3D model of the part.	Изделия: файлы EDZ из EPLAN Data Portal и файлы изделий EPLAN XML импортируются со своими данными; 2D-макросы окон из файлов EDZ становятся символами, а их 3D-макросы 3D-моделью изделия.
 Pick DXF or DWG. The drawing has the pages with their frames, symbols, wires and texts.	Выберите DXF или DWG. Чертёж содержит листы с их рамками, символами, проводами и текстами.
@@ -311,6 +338,7 @@ Platforms	Платформы
 Platforms and data	Платформы и данные
 Pneumatic and hydraulic circuits linked to the electrics, wire harnesses with KBL export and nailboards.	Пневматические и гидравлические схемы, связанные с электрической частью, жгуты с экспортом KBL и сборочные плазы.
 Potentials with colours and cross-sections, cables with cores, automatic wire, device and page numbering.	Потенциалы с цветами и сечениями, кабели с жилами, автоматическая нумерация проводов, устройств и страниц.
+Power supply systems (RDS-PS)	Системы энергоснабжения (RDS-PS)
 Production data	Производственные данные
 Project check	Проверка проекта
 Projects of other electrical CAD programs cannot be imported yet; a project is drawn anew in OpenECraft.	Проекты других электротехнических САПР пока импортировать нельзя; проект чертится в OpenECraft заново.
@@ -319,10 +347,14 @@ Public	Открытый
 Push button	Кнопка
 QElectroTech is the name of an independent open source project. OpenECraft is not affiliated with it.	QElectroTech является названием независимого проекта с открытым исходным кодом. OpenECraft с ним не связан.
 Questions and answers about OpenECraft	Вопросы и ответы об OpenECraft
+Read about the designations	Читать об обозначениях
 Read the answers	Читать ответы
 Read the documentation	Читать документацию
 Read the guides	Читать руководства
 Read the news	Читать новости
+Reference designations	Референсные обозначения
+Reference designations after IEC 81346	Референсные обозначения по IEC 81346
+Reference designations after IEC 81346 – OpenECraft	Референсные обозначения по IEC 81346 – OpenECraft
 Report a problem	Сообщить о проблеме
 Reports and checks	Отчёты и проверки
 Reports that write themselves	Отчёты, которые пишут себя сами
@@ -355,6 +387,7 @@ Sheet {} of the example: {}	Лист {} примера: {}
 Short guides for common tasks in OpenECraft: terminal diagram, wire list, bill of materials and DXF or DWG export, each with a live demo to try.	Краткие руководства по типовым задачам в OpenECraft: схема клемм, список проводов, спецификация и экспорт DXF или DWG, каждое с живой демонстрацией, которую можно попробовать.
 Short guides for the documents a control cabinet needs. Each opens the live demo at the step it describes, so you can try it before you install anything.	Краткие руководства по документам, которые нужны шкафу управления. Каждое открывает живую демонстрацию на шаге, который оно описывает, так что вы можете попробовать, прежде чем что-либо устанавливать.
 Short guides: terminal diagram, wire list, bill of materials, DXF and DWG export.	Краткие руководства: схема клемм, список проводов, спецификация, экспорт DXF и DWG.
+Sign	Знак
 Single functions of OpenECraft for a value or a file of your own. They run in your browser with the code of the editor: nothing is uploaded, and nothing needs an account.	Отдельные функции OpenECraft для вашего собственного значения или файла. Они работают в вашем браузере на коде редактора: ничего никуда не отправляется, и учётная запись не нужна.
 Single-phase or DC	Одна фаза или постоянный ток
 Size of the drawing	Размер чертежа
@@ -372,6 +405,7 @@ Tap to explore the panel	Коснитесь, чтобы осмотреть шк�
 Tap to work in the editor	Коснитесь, чтобы работать в редакторе
 Teach electrical planning with free, open source CAE software that runs in the browser: a tutorial, example projects from the first circuit up and 20 languages.	Преподавайте электропроектирование с бесплатной CAE-программой с открытым исходным кодом, работающей в браузере: учебник, примеры проектов начиная с первой цепи и 20 языков.
 Teams and revisions	Команды и ревизии
+Templates start the structure of a machine, a manufacturing line, a power supply system or a building.	Шаблоны задают начальную структуру машины, производственной линии, системы электроснабжения или здания.
 Terminals with the same tag form a strip; the terminal diagram lists every terminal with both of its sides.	Клеммы с одинаковым обозначением образуют колодку; схема клемм перечисляет каждую клемму с обеими её сторонами.
 Terminals, plugs and PLC in the documentation	Клеммы, штекеры и ПЛК в документации
 Terminals, plugs, PLC	Клеммы, штекеры, ПЛК
@@ -379,8 +413,11 @@ The Connection list shows the connections of a schematic that has no panel layou
 The Strips / plugs navigator shows each strip in rail order; a click shows a placed terminal in the schematic.	Навигатор Колодки / штекеры показывает каждую колодку в порядке на рейке; щелчок показывает размещённую клемму на схеме.
 The bill of materials sums the parts of the devices, terminals, cables, harnesses, panel layout material, ferrules and marker material.	Спецификация суммирует изделия устройств, клемм, кабелей, жгутов, материалов компоновки шкафа, наконечников и маркировочных материалов.
 The calculations in the documentation	Расчёты в документации
+The classes are named after the inherent function of the object, what it does by its nature, and not after the use it has in one plant.	Классы названы по присущей функции объекта – тому, что он делает по своей природе, а не по его применению в конкретной установке.
 The demo could not start in this browser. It needs WebGL and WebAssembly.	Не удалось запустить демонстрацию в этом браузере. Нужны WebGL и WebAssembly.
+The device itself is the last level of the product aspect: its letter code after IEC 81346-2 says what it is for, its number tells it apart.	Само устройство – последний уровень аспекта продукта: его буквенный код по IEC 81346-2 говорит, для чего оно служит, а номер отличает его от других.
 The drawing is put on a page as OpenECraft imports it into a project: a drawing larger than the sheet is scaled to fit.	Чертёж помещается на лист так, как OpenECraft импортирует его в проект: чертёж больше листа масштабируется, чтобы поместиться.
+The edition of 2019	Редакция 2019 года
 The example projects include a conveyor with PLC and control cabinet, a pump station with structure identifiers, two bayed floor-standing enclosures with busbars and climate, and the main low-voltage distribution of an industrial plant. Open them in the live demo or in the web editor.	Среди примеров проектов есть конвейер с ПЛК и шкафом управления, насосная станция с идентификаторами структуры, два состыкованных напольных шкафа со сборными шинами и климатом и главный распределительный щит НН промышленного предприятия. Откройте их в живой демонстрации или в веб-редакторе.
 The example projects with their sheets as pictures, their PDF and a link that opens them in the live demo.	Примеры проектов с листами в виде изображений, с PDF и ссылкой, которая открывает их в живой демонстрации.
 The examples include building services with water supply and PV storage, transformer-rated metering with PV and grid protection, and an office building with roof, stair and installation.	Среди примеров есть инженерные системы здания с водоснабжением и накопителем СЭС, трансформаторный учёт с СЭС и защитой сети и офисное здание с крышей, лестницей и электроустановкой.
@@ -390,13 +427,17 @@ The first {} of {} parts	Первые {} из {} изделий
 The first {} of {} rows	Первые {} из {} строк
 The full editor as a web application. Nothing to install, your projects stay on your computer.	Полный редактор как веб-приложение. Ничего не нужно устанавливать, ваши проекты остаются на вашем компьютере.
 The items become devices with tags in their rooms, and a generated single-line page shows every circuit with its protective device and cable.	Элементы становятся устройствами с обозначениями в своих помещениях, а создаваемая однолинейная страница показывает каждую цепь с её защитным устройством и кабелем.
+The letter N stands for covering objects, and spaces such as rooms have a classification of their own.	Буква N обозначает ограждающие объекты, а у пространств, например помещений, есть собственная классификация.
 The limit is yours to set: 3 % is common for lighting and 5 % for other loads, and the regulations of your country decide.	Предел задаёте вы: обычно 3 % для освещения и 5 % для прочих нагрузок, а решают нормы вашей страны.
 The links to the source code, the downloads and the documentation lead to other sites, which have privacy notices of their own.	Ссылки на исходный код, загрузки и документацию ведут на другие сайты, у которых свои уведомления о конфиденциальности.
 The live demo runs the editor's own code in your browser; the web editor is the whole program, nothing to install.	Живая демонстрация выполняет собственный код редактора в вашем браузере; веб-редактор является полной программой, ничего не нужно устанавливать.
 The live demos, the console and the exports run in your browser. The project you edit here is not sent anywhere.	Живые демонстрации, консоль и экспорт работают в вашем браузере. Проект, который вы здесь редактируете, никуда не отправляется.
 The name is used only to compare, and what this page says about the other product is general public information as of November 2026.	Название используется только для сравнения, а то, что эта страница говорит о другом продукте, является общедоступной информацией по состоянию на ноябрь 2026 года.
+The page gives the general content of the standards in our own words. It does not replace the standards, which alone are binding.	Эта страница излагает общее содержание стандартов своими словами. Она не заменяет стандарты: обязательную силу имеют только они.
+The pages of a project carry a document kind after the sign &: a technical area (E for electrical engineering) and the class of the document. The full name of a page, =A1+CAB1&EFS/3, says what the page is about and what kind of drawing it is.	Листы проекта несут вид документа после знака &: техническую область (E – электротехника) и класс документа. Полное имя листа, =A1+CAB1&EFS/3, говорит, к чему относится лист и что это за чертёж.
 The panel in 3D	Шкаф в 3D
 The parts of all devices, terminals, cables and the panel, summed into one list.	Изделия всех устройств, клемм, кабелей и шкафа, суммированные в один список.
+The parts of the series	Части серии
 The project check follows every change and leads to the place of each message, so students see their mistakes at once.	Проверка проекта следит за каждым изменением и ведёт к месту каждого сообщения, поэтому учащиеся сразу видят свои ошибки.
 The reactance of the cable is taken as 0.08 mΩ per metre. It matters for large cross-sections and a low power factor.	Реактивное сопротивление кабеля принимается равным 0,08 мОм на метр. Оно существенно при больших сечениях и низком коэффициенте мощности.
 The resistivity is the one of the conductor in operation, 1.25 times its value at 20 °C (IEC 60364-5-52): 0.0225 Ω·mm²/m for copper and 0.036 Ω·mm²/m for aluminium.	Удельное сопротивление берётся для проводника в работе, в 1,25 раза больше значения при 20 °C (IEC 60364-5-52): 0,0225 Ом·мм²/м для меди и 0,036 Ом·мм²/м для алюминия.
@@ -405,6 +446,8 @@ The routed wires as a checklist for the workshop, with the current wire in 3D, i
 The same export is a command of the command line and the MCP server, so a script can write the drawings of every project.	Тот же экспорт является командой командной строки и сервера MCP, так что скрипт может записать чертежи каждого проекта.
 The same project, seen in the workshop: enclosure, rails, ducts and devices at real size, with the wires routed through the ducts. Switch between the enclosures, the rooms and the site of an example.	Тот же проект, каким его видят в цеху: корпус, рейки, каналы и устройства в натуральную величину, с проводами, проложенными по каналам. Переключайтесь между корпусами, помещениями и участком примера.
 The schematic editor with ribbon and page navigator	Редактор схем с лентой и навигатором страниц
+The series replaced IEC 61346 and, in Germany, DIN 40719-2. Older schematics still show its letters, such as -H1 for a signal lamp and -V1 for a diode.	Серия заменила IEC 61346, а в Германии – DIN 40719-2. На старых схемах всё ещё встречаются их буквы, например -H1 для сигнальной лампы и -V1 для диода.
+The structure management defines the identifiers with their descriptions and shows their levels as a tree, as the navigator does with pages and devices.	Управление структурой определяет идентификаторы с их описаниями и показывает их уровни в виде дерева, как навигатор показывает листы и устройства.
 The symbol library of OpenECraft, the free open source electrical CAE: IEC 60617, NFPA, GB, GOST, JIS, fluid power, P&ID and installation plan symbols.	Библиотека символов OpenECraft, бесплатной электротехнической CAE с открытым исходным кодом: символы IEC 60617, NFPA, GB, GOST, JIS, гидропневматики, P&ID и планов электроустановок.
 The symbol library, the example projects, tools for your own files, guides, the documentation and the news.	Библиотека символов, примеры проектов, инструменты для ваших собственных файлов, руководства, документация и новости.
 The table shows the main data of at most 500 parts; the CSV and JSON files have all parts with all their data.	Таблица показывает основные данные не более чем 500 изделий; файлы CSV и JSON содержат все изделия со всеми их данными.
@@ -445,13 +488,18 @@ Voltage drop calculator, DXF and DWG viewer, EDZ and parts file viewer: in your 
 Voltage drop in percent	Падение напряжения в процентах
 WSCAD is a trademark of WSCAD GmbH. OpenECraft is not affiliated with WSCAD.	WSCAD является товарным знаком WSCAD GmbH. OpenECraft не связан с WSCAD.
 WSCAD is an established electrical CAD for control cabinets, building automation and installation. OpenECraft covers schematics, the panel in 3D and installation plans in one free program for any operating system. It is young, and this page says where.	WSCAD – признанная электротехническая САПР для шкафов управления, автоматизации зданий и электромонтажа. OpenECraft охватывает схемы, шкаф в 3D и планы электроустановок в одной бесплатной программе для любой операционной системы. Он молод, и эта страница говорит, в чём именно.
+What =A1+CAB1-K1 says: the aspects function, product, location and type, their levels and the parts of IEC 81346.	Что означает =A1+CAB1-K1: аспекты функции, продукта, места установки и типа, их уровни и части IEC 81346.
 What OpenECraft does today	Что OpenECraft умеет сегодня
+What a reference designation such as =A1+CAB1-K1 says: its aspects and levels, the parts of IEC 81346 and the document kinds of IEC 61355.	Что говорит референсное обозначение вроде =A1+CAB1-K1: его аспекты и уровни, части IEC 81346 и виды документов IEC 61355.
 What comes across	Что можно перенести
 What comes across, and what does not yet.	Что можно перенести, а что пока нет.
 What is new in every release, with a feed for your feed reader.	Что нового в каждой версии, с лентой для вашей программы чтения лент.
+What it answers	На какой вопрос отвечает
 What it does not read, such as hatches and pictures, is listed below the drawing.	То, что он не читает, например штриховки и изображения, перечислено под чертежом.
 What it reads	Что он читает
 What people ask before they try it: the cost, the platforms, the data of other tools and how far the project is.	О чём спрашивают, прежде чем попробовать: стоимость, платформы, данные других инструментов и насколько продвинулся проект.
+What the object is for: =PUMP1, =A1	Для чего служит объект: =PUMP1, =A1
+What the object is: -K1, or -U1-K1 inside the assembly U1	Чем является объект: -K1 или -U1-K1 внутри сборки U1
 What your shop gets	Что получает ваше предприятие
 When you want a free, long-standing open source program for drawing electrical schematics.	Если вам нужна бесплатная, давно существующая программа с открытым исходным кодом для рисования электрических схем.
 When you want schematics, reports, panel layout in 3D and the workshop in one free program, on any operating system or in the browser and open to scripts and AI agents, and a young project suits you.	Если вам нужны схемы, отчёты, компоновка шкафа в 3D и цех в одной бесплатной программе, в любой операционной системе или в браузере и открытой для скриптов и ИИ-агентов, и вас устраивает молодой проект.
@@ -460,11 +508,13 @@ When your customers ask for their project files, your company has standardised o
 Where OpenECraft is still young	В чём OpenECraft ещё молод
 Where are my projects stored?	Где хранятся мои проекты?
 Where do I get help?	Где получить помощь?
+Where the object is: +CAB1, +L01.R101	Где находится объект: +CAB1, +L01.R101
 Whether you build control cabinets, plan buildings or teach: see what OpenECraft does for you, and how it compares with the tools you know.	Собираете ли вы шкафы управления, проектируете здания или преподаёте: посмотрите, что OpenECraft делает для вас и как он выглядит на фоне знакомых вам инструментов.
 Which formats can it export?	В какие форматы он экспортирует?
 Which one fits?	Какой вам подходит?
 Which operating systems does OpenECraft run on?	В каких операционных системах работает OpenECraft?
 Which standards do the symbols follow?	Каким стандартам соответствуют символы?
+Which type the object is, new in the edition of 2022: %3RT2015	Какого типа объект, новое в редакции 2022 года: %3RT2015
 Why it suits a classroom	Почему он подходит для занятий
 Why people look at OpenECraft	Почему обращают внимание на OpenECraft
 Width × height × depth (mm)	Ширина × высота × глубина (мм)
@@ -482,6 +532,7 @@ Yes. The desktop program needs no internet connection. The web editor runs in yo
 commands for scripts and AI agents	команд для скриптов и ИИ-агентов
 contributors	участников
 example projects	примеров проектов
+in preparation	в разработке
 k is 2 for a single-phase or DC circuit, where the current flows there and back, and 1.732, the square root of 3, for a three-phase circuit with the voltage between the lines.	k равно 2 для однофазной цепи или цепи постоянного тока, где ток течёт туда и обратно, и 1,732, квадратному корню из 3, для трёхфазной цепи с линейным напряжением.
 languages	языков
 none up to 240 mm²	нет до 240 мм²

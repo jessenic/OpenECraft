@@ -86,6 +86,37 @@ and are shown translated. Issues of a check carry either a finished text
 which `Issue::message()` renders in the current language; the `check` tool reports the
 template as `key` next to the message.
 
+A **letter code scheme** says how the letters of device tags are written: the code of
+every object class of `openecraft_core::letter_codes::CLASSES` (`relay`, `contactor`,
+`fuse`, `motor`, `cable`, …), further accepted codes after `|`:
+
+```rust
+use openecraft_api::LetterScheme;
+
+reg.letter_scheme(LetterScheme {
+    name: "company_x".into(),
+    title: "Company X".into(),
+    description: "Two letters, contactors as KM".into(),
+    codes: [("contactor".to_string(), "KM|QA".to_string()), ("relay".to_string(), "KA".to_string()), ("winch".to_string(), "MW".to_string())].into(),
+    classes: [("winch".to_string(), "Winch".to_string())].into(),
+    one_letter: false,
+});
+```
+
+A project that chooses the scheme (*Structure management › Letter codes*,
+`letter_schemes`) stores it with its codes, so it stays readable without the plugin:
+new devices get the first code of their class, the check *Letter codes of the device
+tags* reports tags whose letters fit none of the codes (a coarser or finer level counts,
+`Q` and `QAA` fit `QA`), and the conversion renames them. A class without a code keeps
+the letters of the symbol (only the first one with `one_letter`). The built-in schemes
+(IEC 81346-2:2009 with one or two letters, IEC 81346-2:2019, DIN 40719-2) are entries of
+the plugin `structure`; `letter_schemes` with `codes` lists the classes.
+
+A scheme can bring classes of its own (`classes`, key → title) with their codes:
+devices get them as they get the built-in ones, from the class set for them (property
+`device.letter_class`), from a user symbol or from the product group of their part; the
+check reports a device of a class the project does not know.
+
 ## External plugins
 
 An external plugin is a program in any language in a folder of its own:
@@ -132,7 +163,7 @@ project; using a separate updated CLI does not give an older editor these featur
 
 | Request | Answer |
 | --- | --- |
-| `{"method": "describe"}` | `{"commands": [{"name", "help", "params": [{"name", "kind", "required", "help"}], "effect"}], "checks": [{"name", "title"}], "reports": [{"name", "title", "keywords": ["…"]}], "exporters": [{"name", "title", "extension", "params"}], "importers": [{"name", "title", "extensions": ["…"], "params", "notes"}]}` (all lists optional, `params` of exporters and `keywords` of reports too; `notes` of an importer is `true` when the plugin answers `import_notes`) |
+| `{"method": "describe"}` | `{"commands": [{"name", "help", "params": [{"name", "kind", "required", "help"}], "effect"}], "checks": [{"name", "title"}], "reports": [{"name", "title", "keywords": ["…"]}], "exporters": [{"name", "title", "extension", "params"}], "importers": [{"name", "title", "extensions": ["…"], "params", "notes"}], "letter_schemes": [{"name", "title", "description", "codes": {"<class>": "QA\|FC"}, "classes": {"<class>": "<title>"}, "one_letter"}]}` (all lists optional, `params` of exporters and `keywords` of reports too; `notes` of an importer is `true` when the plugin answers `import_notes`; letter schemes are data only, no request follows) |
 | `{"method": "command", "name", "params": {…}, "project": {…}}` | `{"result": <any JSON>, "project": {…}}` – `project` only if the command changed it |
 | `{"method": "check", "name", "project"}` | `{"issues": [{"severity": "error" \| "warning" \| "info", "message", "page": <page index>, "item": <item id>}]}` – `page` / `item` optional; `page` alone points at the page, a page the project does not have at nothing |
 | `{"method": "report", "name", "project"}` | `{"headers": ["…"], "rows": [["…"]]}` |

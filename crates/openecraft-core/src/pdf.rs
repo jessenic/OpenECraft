@@ -149,6 +149,17 @@ fn pdf_string(text: &str) -> String {
     out
 }
 
+/// A PDF text string with its delimiters (bookmarks, document information, file
+/// names): a literal for printable ASCII, else UTF-16BE with byte order mark, since
+/// readers take literals there as PDFDocEncoding, which lacks most letters (`ł`, `ő`, `Ω`).
+fn text_string(text: &str) -> String {
+    if text.chars().all(|c| matches!(c, ' '..='~')) {
+        return format!("({})", pdf_string(text));
+    }
+    let hex: String = text.encode_utf16().map(|u| format!("{u:04X}")).collect();
+    format!("<FEFF{hex}>")
+}
+
 fn text_width(text: &str, size: f32) -> f32 {
     text.chars()
         .map(|c| match win_ansi(c) {
@@ -626,7 +637,7 @@ fn write_outline(w: &mut Writer, next: &mut usize, nodes: &[Outline], parent: us
                 (title.as_str(), format!(" /First {first} 0 R /Last {last} 0 R /Count {n}"))
             }
         };
-        let mut bookmark = format!("<< /Title ({}) /Parent {parent} 0 R /Dest [{} 0 R /Fit]{inner}", pdf_string(title), page_obj(first_page(o)));
+        let mut bookmark = format!("<< /Title {} /Parent {parent} 0 R /Dest [{} 0 R /Fit]{inner}", text_string(title), page_obj(first_page(o)));
         if j > 0 {
             let _ = write!(bookmark, " /Prev {} 0 R", ids[j - 1]);
         }
@@ -681,7 +692,7 @@ pub fn document_pages(prj: &Project, an: &Analysis, sel: &[usize]) -> String {
     } else {
         w.obj(4, "<< /Type /Outlines /Count 0 >>");
     }
-    w.obj(5, &format!("<< /Title ({}) /Producer (OpenECraft) >>", pdf_string(&prj.info.name)));
+    w.obj(5, &format!("<< /Title {} /Producer (OpenECraft) >>", text_string(&prj.info.name)));
     let mut attachments = Vec::new();
     for (k, d) in pages.iter().enumerate() {
         let i = sel[k];
@@ -704,12 +715,13 @@ pub fn document_pages(prj: &Project, an: &Analysis, sel: &[usize]) -> String {
                         bytes.len()
                     ),
                 );
-                let name = pdf_string(&doc.name);
-                w.obj(spec, &format!("<< /Type /Filespec /F ({name}) /UF ({name}) /EF << /F {file} 0 R >> >>"));
+                // /F stays a byte string for old readers, /UF and the rest carry the Unicode name.
+                let (file_name, name) = (pdf_string(&doc.name), text_string(&doc.name));
+                w.obj(spec, &format!("<< /Type /Filespec /F ({file_name}) /UF {name} /EF << /F {file} 0 R >> >>"));
                 w.obj(
                     annot,
                     &format!(
-                        "<< /Type /Annot /Subtype /FileAttachment /Rect [{:.2} {:.2} {:.2} {:.2}] /FS {spec} 0 R /Contents ({name}) /Name /Paperclip >>",
+                        "<< /Type /Annot /Subtype /FileAttachment /Rect [{:.2} {:.2} {:.2} {:.2}] /FS {spec} 0 R /Contents {name} /Name /Paperclip >>",
                         min.x * K,
                         (frame.height() - max.y) * K,
                         max.x * K,
@@ -717,7 +729,7 @@ pub fn document_pages(prj: &Project, an: &Analysis, sel: &[usize]) -> String {
                     ),
                 );
                 annots.push(format!("{annot} 0 R"));
-                attachments.push(format!("({name}) {spec} 0 R"));
+                attachments.push(format!("{name} {spec} 0 R"));
             }
         }
         for (rect, target) in &d.links {

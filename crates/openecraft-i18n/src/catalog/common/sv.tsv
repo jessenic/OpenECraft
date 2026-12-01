@@ -38,6 +38,7 @@ Bill of materials	Stycklista
 Bold	Fet
 Bottom	Botten
 Bottom with removable gland plate	Botten med avtagbar genomföringsplåt
+Brake	Broms
 Breaking capacity	Brytförmåga
 Breaking capacity of {} below the fault current at the origin	Brytförmåga för {} under felströmmen vid matningspunkten
 Bridge	Brygga
@@ -69,6 +70,7 @@ Characteristic	Karakteristik
 Check settings	Kontrollinställningar
 Checks	Kontroller
 Circuit	Krets
+Circuit breaker	Dvärgbrytare
 Circuits	Kretsar
 Class	Klass
 Classes	Klasser
@@ -100,6 +102,7 @@ Connections	Förbindelser
 Connector	Kontaktdon
 Contact voltage UB (V)	Beröringsspänning UB (V)
 Contactor	Kontaktor
+Content	Innehåll
 Control	Styrning
 Control voltage	Manöverspänning
 Controller	Styrenhet
@@ -110,6 +113,7 @@ Cores	Ledare
 Corner	Hörn
 Cost of running closer than the segregation distance	Kostnad för att gå närmare än separationsavståndet
 Count	Antal
+Cover sheet	Försättsblad
 Created by	Skapad av
 Cross references	Korsreferenser
 Cross-section	Tvärsnitt
@@ -145,10 +149,13 @@ Device {}	Apparat {}
 Devices	Apparater
 Diameter (mm)	Diameter (mm)
 Dimensions	Mått
+Diode	Diod
 Direction	Riktning
 Discard	Ignorera
 Discard changes	Släng ändringarna
+Disconnector, main switch	Frånskiljare, huvudbrytare
 Display	Visning
+Document	Dokument
 Document kind (&) of the page, e.g. EFS (codes: list_structure); empty: none	Sidans dokumentslag (&), t.ex. EFS (koder: list_structure); tomt: inget
 Documentation	Dokumentation
 Documents	Dokument
@@ -214,6 +221,7 @@ Function test	Funktionsprov
 Function text	Funktionstext
 Functional safety	Funktionssäkerhet
 Functions	Funktioner
+Fuse	Säkring
 General	Allmänt
 Generator junction box (device) the strings run to, from there a DC main cable to each inverter; empty: none	Generatoranslutningslåda (apparat) som strängarna går till, därifrån en DC-huvudkabel till varje växelriktare; tom: ingen
 Gives up a subproject: its pages are unlocked again	Överger ett delprojekt: dess sidor låses upp igen
@@ -279,12 +287,14 @@ Legal and privacy	Juridisk information och integritet
 Legal notice	Juridisk information
 Legal notice of the operator, disclaimer and privacy notice	Operatörens juridiska information, ansvarsfriskrivning och integritetsmeddelande
 Length	Längd
+Letter-code class	Bokstavskodsklass
 Level	Nivå
 Lifecycle	Livscykel
 Light	Ljust
 Limit (%)	Gräns (%)
 Limits	Gränsvärden
 Line	Linje
+Linear motor	Linjärmotor
 Link	Länk
 Linked	Länkad
 Load	Last
@@ -319,6 +329,7 @@ Module	Modul
 Modules	Moduler
 Modules in series	Moduler i serie
 Modules side by side in a row	Moduler bredvid varandra i en rad
+Motor	Motor
 Motor protection switch	Motorskyddsbrytare
 Mounted	Monterad
 Mounting	Montering
@@ -397,6 +408,7 @@ Operating pressure	Drifttryck
 Option {}: {} is not one of its choices	Alternativ {}: {} är inte ett av dess val
 Order number	Beställningsnummer
 Other	Övrigt
+Other aspect	Annan aspekt
 Outer diameter	Ytterdiameter
 Output	Utgång
 Output voltage (V)	Utspänning (V)
@@ -456,6 +468,7 @@ Polarity	Polaritet
 Poles	Poler
 Ports	Portar
 Position	Position
+Position switch, proximity sensor	Lägesbrytare, närhetsgivare
 Potential	Potential
 Potential name	Potentialnamn
 Potential overview	Potentialöversikt
@@ -472,6 +485,7 @@ Price unit	Prisenhet
 Privacy	Integritet
 Problems	Problem
 Process engineering	Processteknik
+Product	Produkt
 Product group	Produktgrupp
 Product subgroup	Produktundergrupp
 Product top group	Produkthuvudgrupp
@@ -492,6 +506,7 @@ Protective conductor (Ω)	Skyddsledare (Ω)
 Protective device	Skyddsdon
 Protective measure	Skyddsåtgärd
 Pump	Pump
+Push button, switch	Tryckknapp, brytare
 Quantity	Mängd
 Quantity (default 1)	Antal (standard 1)
 Quantity unit	Mängdenhet
@@ -516,6 +531,7 @@ Register entry	Registrering
 Reject	Avvisa
 Relative humidity	Relativ luftfuktighet
 Relay	Relä
+Relay, time relay, counter	Relä, tidrelä, räknare
 Released	Frisläppt
 Released pages cannot be moved	Frisläppta sidor kan inte flyttas
 Remark	Anmärkning
@@ -534,6 +550,7 @@ Reports	Rapporter
 Represented by	Företrädd av
 Required	Krävs
 Reserve	Reserv
+Resistor	Motstånd
 Resolution	Upplösning
 Responsible for the content	Ansvarig för innehållet
 Result	Resultat
@@ -587,6 +604,7 @@ Side	Sida
 Sign in	Logga in
 Sign out	Logga ut
 Sign the report	Signera protokollet
+Signal lamp	Signallampa
 Signed	Signerad
 Signed by {} on {}	Signerad av {} den {}
 Signed in as {}	Inloggad som {}
@@ -625,6 +643,7 @@ Symbolic address	Symbolisk adress
 Symbols	Symboler
 System	System
 T-junction	T-stycke
+Table of contents	Innehållsförteckning
 Tables	Tabeller
 Tag	Beteckning
 Technical characteristics	Tekniska egenskaper
@@ -652,6 +671,7 @@ The template has no parameter {}	Mallen har ingen parameter {}
 There is a connection symbol at this point already	Det finns redan en förbindelsesymbol i den här punkten
 Thermal	Termik
 This page sets no cookies, uses no tracking and loads nothing from other servers.	Den här sidan sätter inga kakor, använder ingen spårning och läser inte in något från andra servrar.
+Thyristor, triac, transistor	Tyristor, triac, transistor
 Time	Tid
 Title block	Namnruta
 To	Till

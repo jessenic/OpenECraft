@@ -7,6 +7,7 @@ use super::App;
 use crate::editor::{EguiDraw, Palette, Tool};
 use openecraft_core::geom::{p, P, GRID};
 use openecraft_core::grips::symbol as symbol_grips;
+use openecraft_core::letter_codes;
 use crate::io::Purpose;
 use openecraft_core::model::SymbolInst;
 use openecraft_core::model::Project;
@@ -139,7 +140,10 @@ impl App {
                                     ui.menu_button(cat.title(), |ui| {
                                         for def in symbols::library().iter().filter(|d| d.category == cat) {
                                             if ui.button(tr(def.name)).clicked() {
-                                                let u = symlib::from_def(def, &prj.symbols);
+                                                let mut u = symlib::from_def(def, &prj.symbols);
+                                                if u.class.is_empty() {
+                                                    u.class = letter_codes::class_of_symbol(def).unwrap_or_default().to_string();
+                                                }
                                                 se.sel = Some(u.key.clone());
                                                 prj.symbols.push(u);
                                                 ui.close();
@@ -291,6 +295,20 @@ fn symbol_properties(ui: &mut egui::Ui, prj: &Project, u: &mut UserSymbol) {
         ui.end_row();
         ui.label(tr("Identifying letter"));
         ui.add(egui::TextEdit::singleline(&mut u.letter).desired_width(60.0).hint_text(tr("K, Q, MM …")));
+        ui.end_row();
+        ui.label(tr("Letter-code class"));
+        let shown = if u.class.is_empty() { tr("None").to_string() } else { letter_codes::class_title_in(prj, &u.class) };
+        egui::ComboBox::from_id_salt("symclass")
+            .selected_text(shown)
+            .width(200.0)
+            .show_ui(ui, |ui| {
+                ui.selectable_value(&mut u.class, String::new(), tr("None"));
+                for (key, title) in letter_codes::classes(prj) {
+                    ui.selectable_value(&mut u.class, key, title);
+                }
+            })
+            .response
+            .on_hover_text(tr("What its devices are for (IEC 81346-2): gives them the letters of the project's scheme and lets the check compare their tags"));
         ui.end_row();
         ui.label(tr("Default label"));
         ui.add(egui::TextEdit::singleline(&mut u.default_label).desired_width(80.0)).on_hover_text(tr("Terminal number, PLC address, potential name …"));

@@ -78,6 +78,43 @@ from. Boxes are copied, pasted and saved in macros with their devices; the check
 devices inside a box whose tag has another value for an aspect the box sets.
 Commands `add_structure_box`, `update_structure_box`, `list_structure_boxes`.
 
+**Aspects and levels.** Besides function and location, pages and structure boxes can
+carry a functional assignment (`==`), an installation site (`++`), another aspect
+(`#`) and a higher-level product (`-`), in the order of a tag
+`==PRD=A1++HALL1+CAB1#S1-U1-K1`; *Structure management* chooses which of them the
+pages use. An identifier can have levels separated by a full stop (`=A1.P2`): the
+structure management lists the identifiers as a tree, and the device navigator groups the
+devices by the levels. Renaming a level renames the levels below it too. Projects that
+use these aspects or letter codes are written in the file format 3. Templates start the structure of a machine, a process plant,
+a manufacturing line, a power supply system or a building with example identifiers.
+
+**Letter codes.** *Structure management › Letter codes* chooses how the letters of
+the device tags are written: IEC 81346-2:2009 with one letter (`-K1` relay, `-Q1`
+contactor) or two letters (`-KF1`, `-QA1`), IEC 81346-2:2019 (`-SJ1` push button) or
+the older DIN 40719-2 (`-H1` signal lamp). New devices get the code of their class
+(relay, contactor, fuse, motor …): the one chosen in the device's property *Letter-code
+class*, else the one of the symbol of its main function (a relay with main contacts is
+a contactor; a user symbol has the class chosen in the symbol editor), else the one of
+the product group of its part. The check *Letter codes of the device tags* reports
+tags that do not fit and classes the project does not know, and *Rename devices*
+renames them with all their functions (a tag that is taken gets the next number).
+Without a choice the devices get the letters of their symbols and nothing is checked.
+Plugins add schemes of their own, also with classes of their own. Command line:
+`letter_schemes`, `list_letter_classes`.
+
+**Types.** The type aspect of IEC 81346-1:2022 (`%`) is the type set in the property
+*Type designation (%)* of a device, else the type number of its part: the device
+navigator groups the devices by it, and the device list shows it once a device has a
+type of its own. Command `list_type_designations`.
+
+**Further designations.** An object can have several reference designations, one in
+each structure it belongs to. A device keeps its tag and gets the further ones in its
+property *Further reference designations*, one per line (`=B2-K5`, or `=B2` where it
+keeps its name): the device navigator shows it in those structures too and finds it by
+them, the device list shows them, renaming an identifier renames them, and the check
+*Structure identifiers* reports undefined identifiers in them, designations that are
+malformed and designations that are the tag of another device.
+
 **Document kind (`&`, IEC 61355).** Pages can also carry a document kind, the fourth
 part of the page designation (`=F1+MC&EFS/3`): switch it on with *Document kind &* in
 the structure management and define its codes there, typed in or from a template

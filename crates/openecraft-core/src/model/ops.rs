@@ -13,10 +13,14 @@ pub struct Clip {
     #[serde(skip_serializing_if = "Option::is_none")]
     pub anchor: Option<P>,
     /// Structure of the page the clip was copied from.
+    #[serde(default, skip_serializing_if = "String::is_empty")]
+    pub assignment: String,
     pub function: String,
     #[serde(skip_serializing_if = "String::is_empty")]
     pub installation: String,
     pub location: String,
+    #[serde(default, skip_serializing_if = "String::is_empty")]
+    pub other: String,
     #[serde(skip_serializing_if = "String::is_empty")]
     pub product: String,
     pub symbols: Vec<SymbolInst>,

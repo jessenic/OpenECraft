@@ -9,6 +9,7 @@ Adds an image (e.g. the company logo) to a title block of the project; without a
 Adds the company's form library of the parts server (title blocks, report schemes, plot frames) to the project	Додає до проєкту бібліотеку форм компанії із сервера виробів (основні написи, схеми звітів, рамки креслень)
 Adds the definitions and schemes of a property library file to the project	Додає до проєкту визначення та схеми з файлу бібліотеки властивостей
 All project files of a folder	Усі файли проєктів із папки
+Also list the code of every object class	Також показати код кожного класу об’єктів
 Also return the facets: values of groups, manufacturers, catalogs, lifecycle and technical data with their counts	Також повертати фасети: значення груп, виробників, каталогів, життєвого циклу й технічних даних з їхньою кількістю
 Also save the project in this local file	Також зберегти проєкт у цьому локальному файлі
 Also take over values changed on both sides since the last export	Також переносити значення, змінені з обох сторін після останнього експорту
@@ -130,6 +131,7 @@ Lists the exports (built-in and of plugins): name for export, title, file extens
 Lists the folders and files of a Vault folder, or searches the file properties below it (or in the whole vault)	Перелічує папки й файли папки Vault або шукає у властивостях файлів під нею (або в усьому сховищі)
 Lists the project templates (the bundled ones and those of the templates folder: --templates / OPENECRAFT_TEMPLATES) with their parameters, formulas and the pages a condition leaves out	Виводить шаблони проєктів (вбудовані та з папки шаблонів: --templates / OPENECRAFT_TEMPLATES) з їхніми параметрами, формулами та сторінками, які виключає умова
 Lists the reports (built-in and of plugins): name for report and title	Перелічує звіти (вбудовані та з плагінів): назва для report і заголовок
+Lists the schemes of letter codes for device tags (IEC 81346-2 and those of plugins) and the one of the project; with scheme, chooses the one new devices get and the check compares the tags with	Виводить системи літерних кодів для позначень пристроїв (IEC 81346-2 і з плагінів) та систему проєкту; із scheme вибирає ту, яку отримують нові пристрої і з якою перевірка порівнює позначення
 Lists the users of the parts server (administrators only)	Перелічує користувачів сервера виробів (лише адміністратори)
 Loaded plugins (built-in and from the plugin folders of --plugins / OPENECRAFT_PLUGINS) with their commands, checks, reports and exports; enables or disables one for this session	Завантажені плагіни (вбудовані та з папок плагінів --plugins / OPENECRAFT_PLUGINS) з їхніми командами, перевірками, звітами та експортами; вмикає або вимикає один із них для цього сеансу
 Local file to put into the vault	Локальний файл для поміщення у сховище
@@ -144,6 +146,7 @@ Name of a built-in template (list_structure_templates)	Назва вбудова
 Name of a template (list_project_templates) or a template file	Назва шаблону (list_project_templates) або файл шаблону
 Name of the importer (default: chosen by the extension)	Назва імпортера (типово: вибирається за розширенням)
 Name of the knowledge vault (default Vault)	Назва сховища (за замовчуванням Vault)
+Name of the scheme to choose; none = the letters of the symbols, unchecked	Назва системи для вибору; none = літери символів, без перевірки
 Name of the template (default: its template name, otherwise the project name)	Назва шаблону (за замовчуванням: його назва шаблону, інакше назва проєкту)
 New accounts wait for the approval of an administrator (true) or sign in at once (false)	Нові облікові записи чекають схвалення адміністратора (true) або входять одразу (false)
 New file name (save as)	Нове ім’я файлу (зберегти як)
@@ -216,6 +219,7 @@ Redoes the last undone change	Повторює останню скасовану
 Remove the grants of the user or group (only of this role and scope, if given)	Вилучити призначення користувача або групи (лише для цієї ролі та області, якщо їх задано)
 Remove the parts assigned so far	Вилучити досі призначені вироби
 Removes a file from a part on the parts server	Вилучає файл виробу на сервері виробів
+Rename the devices whose letters do not fit the scheme	Перейменувати пристрої, літери яких не відповідають системі
 Replace a template of the same name	Замінити шаблон із тією самою назвою
 Replace the file at path if it exists	Замінити файл path, якщо він існує
 Replace the project parts by their newer server versions	Замінити вироби проєкту їхніми новішими версіями із сервера
@@ -283,6 +287,7 @@ Undoes the last change	Скасовує останню зміну
 Unknown command: {}. Run openecraft-cli help for a list.	Невідома команда: {}. Список показує openecraft-cli help.
 Unknown example {}: see list_examples	Невідомий приклад {}: див. list_examples
 Unknown format {}: give oec, oecp or oecz	Невідомий формат {}: вкажіть oec, oecp або oecz
+Unknown letter code scheme: {}	Невідома система літерних кодів: {}
 Unknown page type: {} (schematic, overview, graphic, cover, mounting, drilling, installation_plan or a report of list_reports)	Невідомий тип сторінки: {} (schematic, overview, graphic, cover, mounting, drilling, installation_plan або звіт із list_reports)
 Unknown part {} (parts server: {})	Невідомий виріб {} (сервер виробів: {})
 Unknown plugin: {}	Невідомий плагін: {}

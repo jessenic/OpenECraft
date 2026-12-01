@@ -59,6 +59,7 @@ Ambient temperature of the conductors in °C	Omgevingstemperatuur van de geleide
 An outline needs {} points at least	Een contour heeft minimaal {} punten nodig
 Anchor along the axis: free, start:<mm>, center:<mm>, end:<mm> or stretch:<mm>,<mm>	Verankering langs de as: free, start:<mm>, center:<mm>, end:<mm> of stretch:<mm>,<mm>
 Angle in degrees, counter-clockwise	Hoek in graden, tegen de klok in
+Aspects separated by commas, e.g. function,location	Aspecten gescheiden door komma's, bijv. function,location
 Aspects separated by commas, e.g. function,location,document (document: the document kind & of the page designation; leaving it out removes its codes)	Aspecten gescheiden door komma's, bijv. function,location,document (document: de documentsoort & van de pagina-aanduiding; weglaten verwijdert de codes ervan)
 Aspects separated by commas, e.g. function,location,document; empty: one level per page designation	Aspecten gescheiden door komma's, bijv. function,location,document; leeg: één niveau per pagina-aanduiding
 Assigns a function definition to a placed symbol (designations and scheme are taken over)	Wijst een functiedefinitie toe aan een geplaatst symbool (benamingen en schema worden overgenomen)
@@ -316,6 +317,9 @@ Function (= without the sign; empty: the parent's)	Functie (= zonder het teken; 
 Function aspect (=) of the page; the devices on the page move along	Functieaspect (=) van de pagina; de apparaten op de pagina gaan mee
 Function definition key	Sleutel van de functiedefinitie
 Function filter (= A1, A*; empty = any)	Functiefilter (= A1, A*; leeg = alles)
+Functional assignment (==) the box sets; empty = inherited	Functionele toewijzing (==) die het kader instelt; leeg = geërfd
+Functional assignment aspect (==) of the page; the devices on the page move along	Aspect functionele toewijzing (==) van de pagina; de apparaten op de pagina gaan mee
+Functional assignment filter (==)	Filter functionele toewijzing (==)
 Further device tags of the loop, separated by commas or blanks	Verdere apparaataanduidingen van de lus, gescheiden door komma's of spaties
 Fuse overview	Zekeringenoverzicht
 Gap between devices side by side	Afstand tussen apparaten naast elkaar
@@ -371,6 +375,7 @@ Inner height in mm (0 = no limit)	Binnenhoogte in mm (0 = onbeperkt)
 Inner radius as a multiple of the thickness	Binnenradius als veelvoud van de dikte
 Inner width in mm (0 = no limit)	Binnenbreedte in mm (0 = onbeperkt)
 Inserts a 3D macro as an assembly: anchored items at their place, the others relative to x / y on the face	Voegt een 3D-macro in als samenstel: verankerde elementen op hun plaats, de andere ten opzichte van x / y op het vlak
+Installation plan: the aspects of the device tags shown, comma separated (assignment, function, installation, location, other, product or ==, =, ++, +, #, -); all: the full tag	Installatieplan: de getoonde aspecten van de apparaataanduidingen, gescheiden door komma's (assignment, function, installation, location, other, product of ==, =, ++, +, #, -); all: de volledige aanduiding
 Installation site aspect (++) of the page; the devices on the page move along	Aspect installatieplaats (++) van de pagina; de apparaten op de pagina gaan mee
 Installation site filter (++)	Filter installatieplaats (++)
 Integration profiles and status	Integratieprofielen en -status
@@ -433,8 +438,10 @@ Lists the T-junctions, corners, crossings and bridges with their routing and the
 Lists the accessories that fit a part or the parts of a device, and the parts an accessory fits (project parts, built-in and bundled catalogs)	Toont het toebehoren dat past op een artikel of de artikelen van een apparaat, en de artikelen waarop een toebehoren past (projectartikelen, ingebouwde en meegeleverde catalogi)
 Lists the copper bars developed flat: length, bends in their order, holes, problems, and the cutting from stock lengths	Toont de uitgeslagen koperrails: lengte, buigingen in volgorde, boringen, problemen en het zagen uit voorraadlengten
 Lists the device descriptions of PLC hardware: imported ones, from the project parts and the built-in generic ones	Geeft een lijst van de apparaatbeschrijvingen van PLC-hardware: geïmporteerde, uit de projectartikelen en de ingebouwde generieke
+Lists the devices by their type (%, the type aspect of IEC 81346-1): the type set for them (property device.type_designation), else the type number of their part	Toont de apparaten per type (%, het typeaspect van IEC 81346-1): het type dat voor ze is ingesteld (eigenschap device.type_designation), anders het typenummer van hun artikel
 Lists the devices of the single-line diagram and the power devices of the schematic with their status: planned, engineered, not in the single-line diagram or not matching	Toont de apparaten van het eenlijnschema en de vermogensapparaten van het schema met hun status: gepland, uitgewerkt, niet in het eenlijnschema of niet overeenkomend
 Lists the devices with cross references and assigned parts	Geeft een lijst van de apparaten met kruisverwijzingen en toegewezen artikelen
+Lists the devices with their letter-code class (set for the device in device.letter_class, from its symbol or from the product group of its part) and whether their letters fit the project's scheme	Toont de apparaten met hun lettercodeklasse (ingesteld voor het apparaat in device.letter_class, van hun symbool of uit de productgroep van hun artikel) en of hun letters bij het schema van het project passen
 Lists the enclosures with their system, components (assembly), items per face and assemblies	Geeft een lijst van de behuizingen met hun systeem, componenten (samenstel), elementen per vlak en samenstellen
 Lists the fluid device groups (valve terminals, service units, manifolds) with their devices in slot order	Geeft een lijst van de vloeistoftechnische apparaatgroepen (ventieleilanden, verzorgingseenheden, verdeelblokken) met hun apparaten in plaatsvolgorde
 Lists the fluid devices with solenoids or links and the electrical devices linked to them	Geeft een lijst van de vloeistoftechnische apparaten met magneetspoelen of koppelingen en de daaraan gekoppelde elektrische apparaten
@@ -636,6 +643,9 @@ Operations	Bewerkingen
 Option name	Optienaam
 Option name, e.g. STARTER	Optienaam, bijv. STARTER
 Options and rules of the configurator	Opties en regels van de configurator
+Other aspect (#) of the page; the devices on the page move along	Ander aspect (#) van de pagina; de apparaten op de pagina gaan mee
+Other aspect (#) the box sets; empty = inherited	Ander aspect (#) dat het kader instelt; leeg = geërfd
+Other aspect filter (#)	Filter ander aspect (#)
 Other end of the wire, e.g. -X1:3: only this wire	Ander uiteinde van de draad, bijv. -X1:3: alleen deze draad
 Other end, e.g. -X1:3	Ander uiteinde, bijv. -X1:3
 Outer diameter in mm, 0 = estimated	Buitendiameter in mm, 0 = geschat
@@ -900,7 +910,7 @@ Stock bar	Voorraadstaaf
 Stock length of rails, ducts and busbars	Voorraadlengte van rails, goten en stroomrails
 Stock length of the bars	Voorraadlengte van de rails
 Stores the calibrated factors	Slaat de gekalibreerde factoren op
-Structure identifiers, aspects and work areas	Structuuraanduidingen, aspecten en werkgebieden
+Structure identifiers, aspects, work areas and letter codes	Structuuraanduidingen, aspecten, werkgebieden en lettercodes
 Structure of the target page: different (default), always or never	Structuur van de doelpagina: different (standaard), always of never
 Subprojects, model options and the project data check	Deelprojecten, modelopties en de controle van de projectgegevens
 Supply (voltage, earthing system, short-circuit currents) and installation conditions of the conductors; changes the given values	Voeding (spanning, aardingsstelsel, kortsluitstromen) en installatieomstandigheden van de geleiders; wijzigt de opgegeven waarden
@@ -1090,6 +1100,7 @@ Y position in mm (downwards)	Y-positie in mm (naar beneden)
 Z of the point in mm from the rear wall of the enclosure	Z van het punt in mm vanaf de achterwand van de behuizing
 along needs the side auto	along vereist de zijde auto
 any, wires, cables or tubes	any, wires, cables of tubes
+assignment (==), function (=), installation (++), location (+), other (#), product (-) or document (&)	assignment (==), function (=), installation (++), location (+), other (#), product (-) of document (&)
 auto, above, below, left or right; drops the texts placed by hand	auto, above, below, left of right; verwerpt handmatig geplaatste teksten
 auto, tapped, through, rivet_nut, rivet, stud, clip or adhesive (rails: screwed or riveted)	auto, tapped, through, rivet_nut, rivet, stud, clip of adhesive
 bare, ferrule, twin_ferrule, ring, fork, pin, blade, receptacle, or auto (as the layout sets ferrules)	bare, ferrule, twin_ferrule, ring, fork, pin, blade, receptacle of auto (zoals de layout adereindhulzen instelt)

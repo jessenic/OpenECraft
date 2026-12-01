@@ -1,8 +1,11 @@
 # English<TAB>Suomi – the website (website/): the page and its demos (texts without a line are shown in English). Sorted by the English text: cargo run -p openecraft-i18n --example tidy
 20 languages, switched while working: menus, generated reports and check messages follow at once.	20 kieltä, vaihdettavissa kesken työn: valikot, luodut raportit ja tarkistusten ilmoitukset vaihtuvat heti.
+2009, one letter	2009, yksi kirjain
+2009, two letters	2009, kaksi kirjainta
 3D	3D
 3D models	3D-mallit
 A click in a room puts them on the nearest wall at their mounting height or on the ceiling, drawn with the symbols of installation plans after IEC 60617-11.	Napsautus tilassa sijoittaa ne lähimmälle seinälle asennuskorkeuteensa tai kattoon, piirrettyinä IEC 60617-11:n mukaisilla asennuskaavioiden symboleilla.
+A code has up to three letters: the main class, a subclass and a class below it, as in B, BG and BGB for a position switch. A tag may use the level that is precise enough.	Kirjaintunnuksessa on enintään kolme kirjainta: pääluokka, alaluokka ja sen alla oleva luokka, kuten B, BG ja BGB asentokytkimelle. Tunnus voi käyttää tasoa, joka on riittävän tarkka.
 A command line, an MCP server for AI agents and plugins in any language add checks, reports, exports and commands.	Komentorivi, MCP-palvelin tekoälyagenteille ja millä tahansa kielellä tehdyt laajennukset lisäävät tarkistuksia, raportteja, vientejä ja komentoja.
 A community project for many years	Yhteisöprojekti jo vuosien ajan
 A free, open source alternative to AutoCAD Electrical	Ilmainen avoimen lähdekoodin vaihtoehto AutoCAD Electricalille
@@ -13,23 +16,31 @@ A link that opens this example at this place. Your changes are not part of it.	L
 A look inside	Kurkistus sisään
 A minute with OpenECraft: from the schematic to the panel in 3D	Minuutti OpenECraftin parissa: piirikaaviosta kaappiin 3D:nä
 A parts database with mounting data and 3D models, imports from EDZ, BMEcat and STEP, shared through the parts server.	Osatietokanta asennustietoineen ja 3D-malleineen, tuonti EDZ-, BMEcat- ja STEP-muodoista, jaettuna osapalvelimen kautta.
+A project chooses its letter codes: IEC 81346-2 of 2009 with one or two letters, of 2019, or the older DIN 40719-2. The check reports tags that do not fit, and the devices can be renamed at once.	Projekti valitsee kirjaintunnuksensa: IEC 81346-2 vuodelta 2009 yhdellä tai kahdella kirjaimella, vuodelta 2019 tai vanhempi DIN 40719-2. Tarkistus ilmoittaa tunnukset, jotka eivät sovi, ja laitteet voidaan nimetä uudelleen kerralla.
+A reference designation names one object of a plant so that everyone means the same: =A1+CAB1-K1 is the device K1 that serves the function A1 and sits in the cabinet CAB1.	Viitetunnus nimeää laitoksen yhden kohteen niin, että kaikki tarkoittavat samaa: =A1+CAB1-K1 on laite K1, joka palvelee toimintoa A1 ja sijaitsee kaapissa CAB1.
 A scan or PDF of the drawing goes under a level, to scale by measuring one dimension. Find rooms detects the walls, doors and windows, Make rooms turns them into rooms.	Piirustuksen skannaus tai PDF sijoitetaan kerroksen alle ja skaalataan mittaamalla yksi mitta. Etsi tilat tunnistaa seinät, ovet ja ikkunat, Luo tilat tekee niistä tiloja.
 A schematic page of the demo project, drawn by OpenECraft	Esimerkkiprojektin piirikaaviosivu OpenECraftin piirtämänä
 A tutorial from the first page	Opetusohjelma ensimmäisestä sivusta alkaen
+A view the project defines for itself	Projektin itse määrittelemä näkymä
 About 330 IEC 60617 symbols, NFPA, GB, GOST and JIS sets, fluid power, P&ID and installation plans, and an editor for your own symbols.	Noin 330 IEC 60617 -symbolia, NFPA-, GB-, GOST- ja JIS-sarjat, fluiditekniikka, P&ID ja asennuspiirustukset sekä editori omille symboleille.
 All documents in the repository	Kaikki dokumentit repositoriossa
 All of it is in the current release and described in the documentation.	Kaikki tämä sisältyy nykyiseen versioon ja on kuvattu dokumentaatiossa.
 Answers about OpenECraft: is it free, where does it run, can it read EPLAN and DWG data, does it work offline, and is it ready for real projects?	Vastauksia OpenECraftista: onko se ilmainen, missä se toimii, lukeeko se EPLAN- ja DWG-tietoja, toimiiko se ilman verkkoyhteyttä ja onko se valmis todellisiin projekteihin?
+Arrangement drawing of equipment	Laitteiden sijoituspiirustus
 Ask questions, show your projects and talk with other users and the developers on the Discord server of the project.	Kysy, esittele projektejasi ja keskustele muiden käyttäjien ja kehittäjien kanssa projektin Discord-palvelimella.
+Aspect	Aspekti
+Aspects and their signs	Aspektit ja niiden merkit
 At a glance	Yhdellä silmäyksellä
 AutoCAD Electrical adds electrical controls design to AutoCAD. OpenECraft is a program of its own for the same work: device-oriented schematics, reports and the panel in 3D, free and on any operating system. It is young, and this page says where.	AutoCAD Electrical lisää AutoCADiin sähköisten ohjausten suunnittelun. OpenECraft on oma ohjelmansa samaan työhön: laitelähtöiset piirikaaviot, raportit ja kaappi 3D:nä, ilmaiseksi ja kaikilla käyttöjärjestelmillä. Se on nuori, ja tämä sivu kertoo, missä kohdin.
 Autodesk, AutoCAD and DWG are trademarks of Autodesk, Inc. OpenECraft is not affiliated with Autodesk.	Autodesk, AutoCAD ja DWG ovat Autodesk, Inc:n tavaramerkkejä. OpenECraft ei ole sidoksissa Autodeskiin.
+Basic rules: aspects, levels, designation of relations	Perussäännöt: aspektit, tasot, suhteiden merkintä
 Before you switch	Ennen kuin vaihdat
 Bill of materials, terminal, cable and plug diagrams as live pages, own drawn forms and a project check that follows every change.	Osaluettelo sekä riviliitin-, kaapeli- ja pistoliitinkaaviot ajan tasalla pysyvinä sivuina, itse piirretyt lomakkeet ja projektin tarkistus, joka seuraa jokaista muutosta.
 Both are free and open source. QElectroTech is a long-standing program for drawing electrical schematics. OpenECraft is younger and device-oriented: the schematic is a model that writes the reports, checks itself and carries on into the panel layout.	Molemmat ovat ilmaisia ja avointa lähdekoodia. QElectroTech on pitkään käytössä ollut ohjelma sähköpiirikaavioiden piirtämiseen. OpenECraft on nuorempi ja laitelähtöinen: piirikaavio on malli, joka kirjoittaa raportit, tarkistaa itsensä ja jatkuu kaappiasennukseen.
 Browse the symbols	Selaa symboleja
 Building installation	Rakennusten sähköasennus
 Built for scripts and AI agents	Tehty skripteille ja tekoälyagenteille
+Cable diagrams	Kaapelikaaviot
 Cable length and voltage drop	Kaapelipituus ja jännitteenalenema
 Calculate	Laske
 Calculate the voltage drop	Laske jännitteenalenema
@@ -39,7 +50,9 @@ Categories	Luokat
 Chat on Discord	Keskustele Discordissa
 Choose Insert as report page to put the diagram into the project. The pages update when the schematic changes.	Valitse Lisää raporttisivuna, niin kaavio tulee projektiin. Sivut päivittyvät, kun piirikaavio muuttuu.
 Choose a file first	Valitse ensin tiedosto
+Circuit diagram	Piirikaavio
 Circuits as a single-line diagram	Piirit yksinapaisena kaaviona
+Classes of objects and their letter codes	Objektiluokat ja niiden kirjaintunnukset
 Click to explore the panel	Tutki kaappia napsauttamalla
 Click to work in the editor	Työskentele editorissa napsauttamalla
 Climate of the enclosure	Kotelon ilmasto
@@ -48,10 +61,13 @@ Coils and contacts form one device with live cross references and contact images
 Coming from EPLAN or AutoCAD Electrical	Siirtyminen EPLANista tai AutoCAD Electricalista
 Command line and MCP	Komentorivi ja MCP
 Commercial, proprietary	Kaupallinen, suljettu
+Common devices in the four ways of writing	Yleiset laitteet neljällä kirjoitustavalla
 Community	Yhteisö
 Comparison	Vertailu
 Concepts: devices with tags, structure identifiers after IEC 81346, cross references, macros and generated report pages, as in other device-oriented tools.	Käsitteet: laitteet tunnuksineen, rakennetunnukset IEC 81346:n mukaan, ristiviittaukset, makrot ja luodut raporttisivut, kuten muissakin laitekeskeisissä työkaluissa.
 Conductor sizing, short circuit and selectivity, load calculation, EMC and safety functions after ISO 13849-1.	Johtimien mitoitus, oikosulku ja selektiivisyys, kuormituslaskenta, EMC ja turvatoiminnot ISO 13849-1:n mukaan.
+Connection and terminal diagrams	Kytkentä- ja riviliitinkaaviot
+Construction works and building services (RDS-CW)	Rakennuskohteet ja talotekniikka (RDS-CW)
 Copy link	Kopioi linkki
 Copy this link:	Kopioi tämä linkki:
 Cost and license	Hinta ja lisenssi
@@ -72,6 +88,7 @@ Device-oriented electrical engineering; panel layout in 3D, fluid power and more
 Device-oriented schematics	Laitekeskeiset piirikaaviot
 Devices at real size on rails and plates, virtual wiring with duct fill levels, drilling data, enclosure climate, rooms and buildings.	Laitteet todellisessa koossa kiskoilla ja levyillä, virtuaalinen johdotus kourujen täyttöasteineen, poraustiedot, kotelon ilmasto, tilat ja rakennukset.
 Distribution boards	Jakokeskukset
+Document kinds of IEC 61355	IEC 61355:n dokumenttilajit
 Does OpenECraft work offline?	Toimiiko OpenECraft ilman verkkoyhteyttä?
 Download the PDF	Lataa PDF
 Download the latest release	Lataa uusin versio
@@ -89,7 +106,9 @@ EPLAN Electric P8 is the established tool of control panel engineering. OpenECra
 EPLAN and EPLAN Electric P8 are trademarks of EPLAN GmbH & Co. KG. Autodesk, AutoCAD and AutoCAD Electrical are trademarks of Autodesk, Inc. QElectroTech is the name of an independent open source project.	EPLAN ja EPLAN Electric P8 ovat EPLAN GmbH & Co. KG:n tavaramerkkejä. Autodesk, AutoCAD ja AutoCAD Electrical ovat Autodesk, Inc.:n tavaramerkkejä. QElectroTech on itsenäisen avoimen lähdekoodin projektin nimi.
 EPLAN is a trademark of EPLAN GmbH & Co. KG. OpenECraft is not affiliated with EPLAN.	EPLAN on EPLAN GmbH & Co. KG:n tavaramerkki. OpenECraft ei ole sidoksissa EPLANiin.
 EPLAN parts XML, BMEcat catalogs and the CSV and JSON parts files of OpenECraft.	EPLAN-osa-XML, BMEcat-luettelot sekä OpenECraftin CSV- ja JSON-osatiedostot.
+Each aspect is a tree: an identifier can have levels, as in =A1.P2 for the second pump of the plant A1.	Jokainen aspekti on puu: tunnuksella voi olla tasoja, kuten =A1.P2 laitoksen A1 toiselle pumpulle.
 Each example builds on the one before: from push buttons and lamps through a self-holding relay and a star-delta starter to PLC, panel layout and whole buildings.	Jokainen esimerkki rakentuu edellisen varaan: painikkeista ja merkkivaloista itsepitävän releen ja tähti-kolmiokäynnistimen kautta PLC:hen, kaappiasennukseen ja kokonaisiin rakennuksiin.
+Edition	Painos
 Electrical CAD for schematics, cabinet layouts and building installation	Sähkö-CAD piirikaavioihin, kaappiasennuksiin ja rakennusten sähköasennuksiin
 Electrical CAD with disciplines for control cabinets, building automation and electrical installation	Sähkö-CAD, jossa on osa-alueet ohjauskaapeille, rakennusautomaatiolle ja sähköasennuksille
 Electrical controls design as a toolset of AutoCAD	Ohjausjärjestelmien sähkösuunnittelu AutoCADin työkalusarjana
@@ -187,6 +206,8 @@ IEC 60617 for schematics, with NFPA, GB, GOST and JIS sets, ISO 1219 for fluid p
 IEC 60617 symbols, structure identifiers after IEC 81346 and reports as in industry, so what is learned carries over to other tools.	IEC 60617 -symbolit, rakennetunnukset IEC 81346:n mukaan ja raportit kuten teollisuudessa, joten opittu siirtyy muihin työkaluihin.
 Import parts into Devices › Parts management from CSV, BMEcat, EPLAN parts XML or EDZ files, or use the example catalog.	Tuo osia kohtaan Laitteet › Osien hallinta CSV-, BMEcat-, EPLAN-osa-XML- tai EDZ-tiedostoista tai käytä esimerkkiluetteloa.
 In Master data › Forms, switch the terminal diagram to its graphical form or choose its columns.	Vaihda kohdassa Perustiedot › Lomakkeet riviliitinkaavio graafiseen muotoonsa tai valitse sen sarakkeet.
+In OpenECraft	OpenECraftissa
+In OpenECraft a project chooses one of these schemes in the structure management: new devices get its letters, the check reports the tags that do not fit, and one click renames them. Plugins add the schemes of a company.	OpenECraftissa projekti valitsee yhden näistä skeemoista rakennetunnusten hallinnassa: uudet laitteet saavat sen kirjaimet, tarkistus ilmoittaa sopimattomat tunnukset ja yksi napsautus nimeää ne uudelleen. Laajennukset lisäävät yrityksen omia skeemoja.
 In OpenECraft an imported drawing becomes the graphics of a schematic page, and every page of a project is exported as DXF or DWG.	OpenECraftissa tuodusta piirustuksesta tulee piirikaaviosivun grafiikka, ja projektin jokainen sivu viedään DXF- tai DWG-muotoon.
 In OpenECraft the terminal diagram is a report: it is written from the terminals of the schematic and follows every change. You draw the circuit, not the list.	OpenECraftissa riviliitinkaavio on raportti: se kirjoitetaan piirikaavion riviliittimistä ja se seuraa jokaista muutosta. Piirrät piirin, et luetteloa.
 In a project file on your computer. Nothing is uploaded. A team can run the project server in its own network to work on shared projects.	Projektitiedostossa omalla tietokoneellasi. Mitään ei lähetetä verkkoon. Tiimi voi käyttää projektipalvelinta omassa verkossaan työskennelläkseen yhteisten projektien parissa.
@@ -224,6 +245,9 @@ Look at a DXF or DWG drawing and save it as SVG, PDF or the other of the two for
 Looking for a free alternative to EPLAN Electric P8 or AutoCAD Electrical, or for more than drawing schematics? Here is how OpenECraft compares: what it does, what the others are known for, and where OpenECraft is still young.	Etsitkö ilmaista vaihtoehtoa EPLAN Electric P8:lle tai AutoCAD Electricalille tai jotain enemmän kuin piirikaavioiden piirtämistä? Näin OpenECraft vertautuu: mitä se tekee, mistä muut tunnetaan ja missä OpenECraft on vielä nuori.
 Looking for an open source alternative to EPLAN or AutoCAD Electrical? How OpenECraft compares in license, platforms and features, and where it is still young.	Etsitkö avoimen lähdekoodin vaihtoehtoa EPLANille tai AutoCAD Electricalille? Miten OpenECraft vertautuu lisenssin, alustojen ja ominaisuuksien osalta ja missä se on vielä nuori.
 Made for your work	Tehty sinun työhösi
+Manufacturing and processing systems (RDS-MS)	Valmistus- ja prosessijärjestelmät (RDS-MS)
+Many CAE programs add two signs that build on the standard: == for a functional assignment above the functions and ++ for the installation site above the locations.	Monet CAE-ohjelmat lisäävät kaksi standardiin perustuvaa merkkiä: == toiminnalliselle kohdistukselle toimintojen yläpuolella ja ++ asennuspaikalle sijaintien yläpuolella.
+Many codes of two letters stay as they were. Some move: a push button is -SF in the edition of 2009 and -SJ in the edition of 2019, a brake -QL and -RL.	Monet kaksikirjaimiset tunnukset pysyvät ennallaan. Osa siirtyy: painike on -SF vuoden 2009 painoksessa ja -SJ vuoden 2019 painoksessa, jarru -QL ja -RL.
 Maturity	Kypsyys
 Menu	Valikko
 More examples	Lisää esimerkkejä
@@ -295,6 +319,8 @@ PDF, DXF, DWG and SVG; the panel as glTF, STEP, IGES, IFC and JT; connectors for
 PLC and automation	PLC ja automaatio
 Page not found	Sivua ei löytynyt
 Page not found – OpenECraft	Sivua ei löytynyt – OpenECraft
+Pages and structure boxes carry the aspects, devices take them, and tags show only what differs from their page.	Sivut ja rakennelaatikot kantavat aspekteja, laitteet ottavat ne käyttöön, ja tunnukset näyttävät vain sen, mikä poikkeaa niiden sivusta.
+Pages carry a document kind with codes of the project, and the navigator groups the devices by their type as well.	Sivuilla on dokumenttilaji projektin tunnuksin, ja navigaattori ryhmittelee laitteet myös tyypin mukaan.
 Paid license	Maksullinen lisenssi
 Panel builders	Keskusvalmistajat
 Panel layout in 3D	Kaappiasennus 3D:nä
@@ -302,6 +328,7 @@ Parts and data portal	Osat ja dataportaali
 Parts come in from CSV, BMEcat, EPLAN parts XML and EDZ files, with STEP models for the panel.	Osat tuodaan CSV-, BMEcat-, EPLAN-osa-XML- ja EDZ-tiedostoista, STEP-mallit kaappia varten mukana.
 Parts file (EDZ, XML, CSV, JSON)	Osatiedosto (EDZ, XML, CSV, JSON)
 Parts in the documentation	Osat dokumentaatiossa
+Parts list	Osaluettelo
 Parts server, project server and the web editor as Docker images for your own network.	Osapalvelin, projektipalvelin ja verkkoeditori Docker-levykuvina omaan verkkoosi.
 Parts: EDZ files of the EPLAN Data Portal and EPLAN XML part files are imported with their data; the 2D window macros of EDZ files become symbols and their 3D macros the 3D model of the part.	Osat: EPLAN Data Portalin EDZ-tiedostot ja EPLAN XML -osatiedostot tuodaan tietoineen; EDZ-tiedostojen 2D-ikkunamakroista tulee symboleja ja niiden 3D-makroista osan 3D-malli.
 Pick DXF or DWG. The drawing has the pages with their frames, symbols, wires and texts.	Valitse DXF tai DWG. Piirustuksessa ovat sivut kehyksineen, symboleineen, johtoineen ja teksteineen.
@@ -311,6 +338,7 @@ Platforms	Alustat
 Platforms and data	Alustat ja tiedot
 Pneumatic and hydraulic circuits linked to the electrics, wire harnesses with KBL export and nailboards.	Sähköihin linkitetyt pneumaattiset ja hydrauliset piirit, johtosarjat KBL-vienteineen ja kokoonpanolaudat.
 Potentials with colours and cross-sections, cables with cores, automatic wire, device and page numbering.	Potentiaalit väreineen ja poikkipintoineen, kaapelit johtimineen, johtojen, laitteiden ja sivujen automaattinen numerointi.
+Power supply systems (RDS-PS)	Sähkönsyöttöjärjestelmät (RDS-PS)
 Production data	Tuotantotiedot
 Project check	Projektin tarkistus
 Projects of other electrical CAD programs cannot be imported yet; a project is drawn anew in OpenECraft.	Muiden sähkö-CAD-ohjelmien projekteja ei voi vielä tuoda; projekti piirretään OpenECraftissa uudelleen.
@@ -319,10 +347,14 @@ Public	Julkinen
 Push button	Painike
 QElectroTech is the name of an independent open source project. OpenECraft is not affiliated with it.	QElectroTech on itsenäisen avoimen lähdekoodin projektin nimi. OpenECraft ei ole sidoksissa siihen.
 Questions and answers about OpenECraft	Kysymyksiä ja vastauksia OpenECraftista
+Read about the designations	Lue tunnuksista
 Read the answers	Lue vastaukset
 Read the documentation	Lue dokumentaatio
 Read the guides	Lue oppaat
 Read the news	Lue uutiset
+Reference designations	Viitetunnukset
+Reference designations after IEC 81346	Viitetunnukset IEC 81346:n mukaan
+Reference designations after IEC 81346 – OpenECraft	Viitetunnukset IEC 81346:n mukaan – OpenECraft
 Report a problem	Ilmoita ongelmasta
 Reports and checks	Raportit ja tarkistukset
 Reports that write themselves	Raportit, jotka kirjoittavat itsensä
@@ -355,6 +387,7 @@ Sheet {} of the example: {}	Esimerkin lehti {}: {}
 Short guides for common tasks in OpenECraft: terminal diagram, wire list, bill of materials and DXF or DWG export, each with a live demo to try.	Lyhyitä oppaita OpenECraftin yleisiin tehtäviin: riviliitinkaavio, johtoluettelo, osaluettelo ja DXF- tai DWG-vienti, jokaisessa kokeiltava live-demo.
 Short guides for the documents a control cabinet needs. Each opens the live demo at the step it describes, so you can try it before you install anything.	Lyhyitä oppaita dokumentteihin, joita ohjauskaappi tarvitsee. Jokainen avaa live-demon kuvaamansa vaiheen kohdalta, joten voit kokeilla ennen kuin asennat mitään.
 Short guides: terminal diagram, wire list, bill of materials, DXF and DWG export.	Lyhyitä oppaita: riviliitinkaavio, johtoluettelo, osaluettelo, DXF- ja DWG-vienti.
+Sign	Merkki
 Single functions of OpenECraft for a value or a file of your own. They run in your browser with the code of the editor: nothing is uploaded, and nothing needs an account.	OpenECraftin yksittäisiä toimintoja omalle arvollesi tai tiedostollesi. Ne toimivat selaimessasi editorin koodilla: mitään ei lähetetä verkkoon, eikä mikään vaadi käyttäjätiliä.
 Single-phase or DC	Yksivaiheinen tai DC
 Size of the drawing	Piirustuksen koko
@@ -372,6 +405,7 @@ Tap to explore the panel	Tutki kaappia napauttamalla
 Tap to work in the editor	Työskentele editorissa napauttamalla
 Teach electrical planning with free, open source CAE software that runs in the browser: a tutorial, example projects from the first circuit up and 20 languages.	Opeta sähkösuunnittelua ilmaisella avoimen lähdekoodin CAE-ohjelmistolla, joka toimii selaimessa: opetusohjelma, esimerkkiprojekteja ensimmäisestä piiristä alkaen ja 20 kieltä.
 Teams and revisions	Tiimit ja revisiot
+Templates start the structure of a machine, a manufacturing line, a power supply system or a building.	Mallit aloittavat koneen, tuotantolinjan, sähkönsyöttöjärjestelmän tai rakennuksen rakenteen.
 Terminals with the same tag form a strip; the terminal diagram lists every terminal with both of its sides.	Riviliittimet, joilla on sama tunnus, muodostavat riman; riviliitinkaavio luettelee jokaisen riviliittimen molempine puolineen.
 Terminals, plugs and PLC in the documentation	Riviliittimet, pistoliittimet ja PLC dokumentaatiossa
 Terminals, plugs, PLC	Riviliittimet, pistoliittimet, PLC
@@ -379,8 +413,11 @@ The Connection list shows the connections of a schematic that has no panel layou
 The Strips / plugs navigator shows each strip in rail order; a click shows a placed terminal in the schematic.	Rimat / pistoliittimet -navigaattori näyttää jokaisen riman kiskon järjestyksessä; napsautus näyttää sijoitetun riviliittimen piirikaaviossa.
 The bill of materials sums the parts of the devices, terminals, cables, harnesses, panel layout material, ferrules and marker material.	Osaluettelo laskee yhteen laitteiden, riviliittimien, kaapelien, johtosarjojen, kaappiasennusmateriaalin, pääteholkkien ja merkintämateriaalin osat.
 The calculations in the documentation	Laskelmat dokumentaatiossa
+The classes are named after the inherent function of the object, what it does by its nature, and not after the use it has in one plant.	Luokat on nimetty kohteen luontaisen toiminnon mukaan, eli sen mukaan, mitä se luonnostaan tekee, eikä sen käytön mukaan yhdessä laitoksessa.
 The demo could not start in this browser. It needs WebGL and WebAssembly.	Demoa ei voitu käynnistää tässä selaimessa. Se tarvitsee WebGL:n ja WebAssemblyn.
+The device itself is the last level of the product aspect: its letter code after IEC 81346-2 says what it is for, its number tells it apart.	Laite itse on tuoteaspektin viimeinen taso: sen IEC 81346-2:n mukainen kirjaintunnus kertoo, mihin se on tarkoitettu, ja numero erottaa sen muista.
 The drawing is put on a page as OpenECraft imports it into a project: a drawing larger than the sheet is scaled to fit.	Piirustus sijoitetaan sivulle samalla tavalla kuin OpenECraft tuo sen projektiin: arkkia suurempi piirustus skaalataan sopivaksi.
+The edition of 2019	Vuoden 2019 painos
 The example projects include a conveyor with PLC and control cabinet, a pump station with structure identifiers, two bayed floor-standing enclosures with busbars and climate, and the main low-voltage distribution of an industrial plant. Open them in the live demo or in the web editor.	Esimerkkiprojekteihin kuuluvat kuljetin PLC:llä ja ohjauskaapilla, pumppaamo rakennetunnuksin, kaksi rinnakkain asennettua lattiakaappia kokoojakiskoineen ja ilmastointeineen sekä teollisuuslaitoksen pienjännitepääkeskus. Avaa ne live-demossa tai verkkoeditorissa.
 The example projects with their sheets as pictures, their PDF and a link that opens them in the live demo.	Esimerkkiprojektit, niiden lehdet kuvina, PDF ja linkki, joka avaa ne live-demossa.
 The examples include building services with water supply and PV storage, transformer-rated metering with PV and grid protection, and an office building with roof, stair and installation.	Esimerkkeihin kuuluvat rakennuksen talotekniikka vesihuoltoineen ja aurinkosähkövarastoineen, virtamuuntajamittaus aurinkovoimalla ja verkkosuojalla sekä toimistorakennus katolla, portailla ja asennuksilla.
@@ -390,13 +427,17 @@ The first {} of {} parts	Ensimmäiset {} yhteensä {} osasta
 The first {} of {} rows	Ensimmäiset {} riviä {} rivistä
 The full editor as a web application. Nothing to install, your projects stay on your computer.	Koko editori verkkosovelluksena. Ei asennusta, projektisi pysyvät omalla tietokoneellasi.
 The items become devices with tags in their rooms, and a generated single-line page shows every circuit with its protective device and cable.	Kohteista tulee laitteita tunnuksineen tiloissaan, ja luotu yksinapainen sivu näyttää jokaisen piirin suojalaitteineen ja kaapeleineen.
+The letter N stands for covering objects, and spaces such as rooms have a classification of their own.	Kirjain N tarkoittaa peittäviä objekteja, ja tiloilla, kuten huoneilla, on oma luokituksensa.
 The limit is yours to set: 3 % is common for lighting and 5 % for other loads, and the regulations of your country decide.	Raja-arvon asetat itse: 3 % on tavallinen valaistukselle ja 5 % muille kuormille, ja maasi määräykset ratkaisevat.
 The links to the source code, the downloads and the documentation lead to other sites, which have privacy notices of their own.	Linkit lähdekoodiin, latauksiin ja dokumentaatioon vievät muille sivustoille, joilla on omat tietosuojailmoituksensa.
 The live demo runs the editor's own code in your browser; the web editor is the whole program, nothing to install.	Live-demo suorittaa editorin omaa koodia selaimessasi; verkkoeditori on koko ohjelma, eikä mitään tarvitse asentaa.
 The live demos, the console and the exports run in your browser. The project you edit here is not sent anywhere.	Live-demot, konsoli ja viennit toimivat selaimessasi. Täällä muokkaamaasi projektia ei lähetetä minnekään.
 The name is used only to compare, and what this page says about the other product is general public information as of November 2026.	Nimeä käytetään vain vertailuun, ja se, mitä tämä sivu kertoo toisesta tuotteesta, on yleistä julkista tietoa marraskuulta 2026.
+The page gives the general content of the standards in our own words. It does not replace the standards, which alone are binding.	Sivu kertoo standardien yleisen sisällön omin sanoin. Se ei korvaa standardeja, jotka yksin ovat sitovia.
+The pages of a project carry a document kind after the sign &: a technical area (E for electrical engineering) and the class of the document. The full name of a page, =A1+CAB1&EFS/3, says what the page is about and what kind of drawing it is.	Projektin sivuilla on merkin & jälkeen dokumenttilaji: tekninen alue (E sähkötekniikalle) ja dokumentin luokka. Sivun koko nimi, =A1+CAB1&EFS/3, kertoo, mitä sivu käsittelee ja millainen piirustus se on.
 The panel in 3D	Kaappi 3D:nä
 The parts of all devices, terminals, cables and the panel, summed into one list.	Kaikkien laitteiden, riviliittimien, kaapelien ja kaapin osat yhdeksi luetteloksi laskettuina.
+The parts of the series	Sarjan osat
 The project check follows every change and leads to the place of each message, so students see their mistakes at once.	Projektin tarkistus seuraa jokaista muutosta ja vie kunkin ilmoituksen kohtaan, joten opiskelijat näkevät virheensä heti.
 The reactance of the cable is taken as 0.08 mΩ per metre. It matters for large cross-sections and a low power factor.	Kaapelin reaktanssiksi oletetaan 0,08 mΩ metriä kohti. Sillä on merkitystä suurilla poikkipinta-aloilla ja pienellä tehokertoimella.
 The resistivity is the one of the conductor in operation, 1.25 times its value at 20 °C (IEC 60364-5-52): 0.0225 Ω·mm²/m for copper and 0.036 Ω·mm²/m for aluminium.	Resistiivisyys on käytössä olevan johtimen arvo, 1,25 kertaa sen arvo 20 °C:ssa (IEC 60364-5-52): 0,0225 Ω·mm²/m kuparille ja 0,036 Ω·mm²/m alumiinille.
@@ -405,6 +446,8 @@ The routed wires as a checklist for the workshop, with the current wire in 3D, i
 The same export is a command of the command line and the MCP server, so a script can write the drawings of every project.	Sama vienti on komentorivin ja MCP-palvelimen komento, joten skripti voi kirjoittaa jokaisen projektin piirustukset.
 The same project, seen in the workshop: enclosure, rails, ducts and devices at real size, with the wires routed through the ducts. Switch between the enclosures, the rooms and the site of an example.	Sama projekti verstaalla nähtynä: kotelo, kiskot, johtokourut ja laitteet todellisessa koossa, johdot reititettyinä kourujen kautta. Vaihda esimerkin koteloiden, tilojen ja tontin välillä.
 The schematic editor with ribbon and page navigator	Piirikaavioeditori valintanauhoineen ja sivunavigaattoreineen
+The series replaced IEC 61346 and, in Germany, DIN 40719-2. Older schematics still show its letters, such as -H1 for a signal lamp and -V1 for a diode.	Sarja korvasi IEC 61346:n ja Saksassa DIN 40719-2:n. Vanhemmissa piirikaavioissa näkyvät yhä sen kirjaimet, kuten -H1 merkkivalolle ja -V1 diodille.
+The structure management defines the identifiers with their descriptions and shows their levels as a tree, as the navigator does with pages and devices.	Rakennetunnusten hallinta määrittää tunnukset kuvauksineen ja näyttää niiden tasot puuna, kuten navigaattori tekee sivuille ja laitteille.
 The symbol library of OpenECraft, the free open source electrical CAE: IEC 60617, NFPA, GB, GOST, JIS, fluid power, P&ID and installation plan symbols.	OpenECraftin, ilmaisen avoimen lähdekoodin sähkö-CAE:n, symbolikirjasto: IEC 60617-, NFPA-, GB-, GOST- ja JIS-symbolit sekä fluiditekniikan, PI-kaavioiden ja asennuspiirustusten symbolit.
 The symbol library, the example projects, tools for your own files, guides, the documentation and the news.	Symbolikirjasto, esimerkkiprojektit, työkalut omille tiedostoillesi, oppaat, dokumentaatio ja uutiset.
 The table shows the main data of at most 500 parts; the CSV and JSON files have all parts with all their data.	Taulukko näyttää enintään 500 osan päätiedot; CSV- ja JSON-tiedostoissa ovat kaikki osat kaikkine tietoineen.
@@ -445,13 +488,18 @@ Voltage drop calculator, DXF and DWG viewer, EDZ and parts file viewer: in your 
 Voltage drop in percent	Jännitteenalenema prosentteina
 WSCAD is a trademark of WSCAD GmbH. OpenECraft is not affiliated with WSCAD.	WSCAD on WSCAD GmbH:n tavaramerkki. OpenECraft ei ole sidoksissa WSCADiin.
 WSCAD is an established electrical CAD for control cabinets, building automation and installation. OpenECraft covers schematics, the panel in 3D and installation plans in one free program for any operating system. It is young, and this page says where.	WSCAD on vakiintunut sähkö-CAD ohjauskaappeihin, rakennusautomaatioon ja asennuksiin. OpenECraft kattaa piirikaaviot, kaapin 3D:nä ja asennuspiirustukset yhdessä ilmaisessa ohjelmassa, joka toimii kaikilla käyttöjärjestelmillä. Se on nuori, ja tämä sivu kertoo, missä kohdin.
+What =A1+CAB1-K1 says: the aspects function, product, location and type, their levels and the parts of IEC 81346.	Mitä =A1+CAB1-K1 kertoo: aspektit toiminto, tuote, sijainti ja tyyppi, niiden tasot ja IEC 81346:n osat.
 What OpenECraft does today	Mitä OpenECraft tekee nyt
+What a reference designation such as =A1+CAB1-K1 says: its aspects and levels, the parts of IEC 81346 and the document kinds of IEC 61355.	Mitä viitetunnus kuten =A1+CAB1-K1 kertoo: sen näkökulmat ja tasot, IEC 81346:n osat ja IEC 61355:n dokumenttilajit.
 What comes across	Mitä voi tuoda mukana
 What comes across, and what does not yet.	Mitä voi siirtää ja mitä ei vielä.
 What is new in every release, with a feed for your feed reader.	Mitä uutta kussakin versiossa on, sekä syöte syötteenlukijaasi varten.
+What it answers	Mihin se vastaa
 What it does not read, such as hatches and pictures, is listed below the drawing.	Se, mitä se ei lue, kuten viivoitukset ja kuvat, luetellaan piirustuksen alla.
 What it reads	Mitä se lukee
 What people ask before they try it: the cost, the platforms, the data of other tools and how far the project is.	Mitä ihmiset kysyvät ennen kuin kokeilevat: hinta, alustat, muiden työkalujen tiedot ja kuinka pitkällä projekti on.
+What the object is for: =PUMP1, =A1	Mihin kohde on tarkoitettu: =PUMP1, =A1
+What the object is: -K1, or -U1-K1 inside the assembly U1	Mikä kohde on: -K1 tai -U1-K1 kokoonpanon U1 sisällä
 What your shop gets	Mitä yrityksesi saa
 When you want a free, long-standing open source program for drawing electrical schematics.	Kun haluat ilmaisen, pitkään olemassa olleen avoimen lähdekoodin ohjelman sähköpiirikaavioiden piirtämiseen.
 When you want schematics, reports, panel layout in 3D and the workshop in one free program, on any operating system or in the browser and open to scripts and AI agents, and a young project suits you.	Kun haluat piirikaaviot, raportit, kaappiasennuksen 3D:nä ja verstaan yhteen ilmaiseen ohjelmaan, millä tahansa käyttöjärjestelmällä tai selaimessa ja avoimena skripteille ja tekoälyagenteille, ja nuori projekti sopii sinulle.
@@ -460,11 +508,13 @@ When your customers ask for their project files, your company has standardised o
 Where OpenECraft is still young	Missä OpenECraft on vielä nuori
 Where are my projects stored?	Mihin projektini tallennetaan?
 Where do I get help?	Mistä saan apua?
+Where the object is: +CAB1, +L01.R101	Missä kohde on: +CAB1, +L01.R101
 Whether you build control cabinets, plan buildings or teach: see what OpenECraft does for you, and how it compares with the tools you know.	Olipa työsi ohjauskaappien rakentamista, rakennusten suunnittelua tai opettamista: katso, mitä OpenECraft tekee puolestasi ja miten se vertautuu tuntemiisi työkaluihin.
 Which formats can it export?	Mihin muotoihin se voi viedä?
 Which one fits?	Mikä sopii sinulle?
 Which operating systems does OpenECraft run on?	Missä käyttöjärjestelmissä OpenECraft toimii?
 Which standards do the symbols follow?	Mitä standardeja symbolit noudattavat?
+Which type the object is, new in the edition of 2022: %3RT2015	Minkä tyyppinen kohde on, uutta vuoden 2022 painoksessa: %3RT2015
 Why it suits a classroom	Miksi se sopii luokkahuoneeseen
 Why people look at OpenECraft	Miksi OpenECraftiin tutustutaan
 Width × height × depth (mm)	Leveys × korkeus × syvyys (mm)
@@ -482,6 +532,7 @@ Yes. The desktop program needs no internet connection. The web editor runs in yo
 commands for scripts and AI agents	komentoa skripteille ja tekoälyagenteille
 contributors	osallistujaa
 example projects	esimerkkiprojektia
+in preparation	valmisteilla
 k is 2 for a single-phase or DC circuit, where the current flows there and back, and 1.732, the square root of 3, for a three-phase circuit with the voltage between the lines.	k on 2 yksivaiheisessa tai tasavirtapiirissä, jossa virta kulkee sinne ja takaisin, ja 1,732 eli kolmen neliöjuuri kolmivaihepiirissä, jossa jännite on vaiheiden välinen.
 languages	kieltä
 none up to 240 mm²	ei mikään 240 mm²:iin asti

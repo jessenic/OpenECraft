@@ -748,7 +748,7 @@ fn build_library() -> Vec<SymbolDef> {
 
     b.l(0.0, -4.0, 0.0, -2.0).rect(-3.0, -2.0, 3.0, 2.0, false).l(-3.0, 2.0, 3.0, -2.0).l(0.0, 2.0, 0.0, 4.0);
     b.pin(0.0, -4.0, "A1").pin(0.0, 4.0, "A2");
-    v.push(def("valve", "Solenoid valve coil", C::Coils, "Y", MAIN).build(&mut b));
+    v.push(def("valve", "Solenoid valve coil", C::Coils, "QM", MAIN).build(&mut b));
 
     // ---------------------------------------------------------------- contacts
     b.no(0.0).pin(0.0, -4.0, "13").pin(0.0, 4.0, "14");
@@ -1034,7 +1034,7 @@ fn build_library() -> Vec<SymbolDef> {
     b.l(0.0, -4.0, 0.0, -2.0).rect(-3.0, -2.0, 3.0, 2.0, false).l(0.0, 2.0, 0.0, 4.0);
     b.l(-6.0, -2.0, -6.0, 2.0).l(-5.0, -2.0, -5.0, 2.0).l(-5.0, 0.0, -3.0, 0.0);
     b.pin(0.0, -4.0, "BD1").pin(0.0, 4.0, "BD2");
-    v.push(def("brake", "Brake (electromagnetic)", C::Loads, "Y", MAIN).build(&mut b));
+    v.push(def("brake", "Brake (electromagnetic)", C::Loads, "Q", MAIN).build(&mut b));
 
     b.l(0.0, -4.0, 0.0, -3.0).rect(-2.0, -3.0, 2.0, 3.0, false).l(0.0, 3.0, 0.0, 4.0);
     for y in [-1.5, 0.0, 1.5] {
@@ -1359,7 +1359,7 @@ fn build_library() -> Vec<SymbolDef> {
     b.l(0.0, -4.0, 0.0, -1.5).poly(&[(-1.8, -1.5), (1.8, -1.5), (0.0, 1.5)], true, false);
     b.l(-1.8, 1.5, 1.8, 1.5).l(0.0, 1.5, 0.0, 4.0);
     b.pin(0.0, -4.0, "A").pin(0.0, 4.0, "K");
-    v.push(def("diode", "Diode", C::Semiconductors, "V", MAIN).build(&mut b));
+    v.push(def("diode", "Diode", C::Semiconductors, "R", MAIN).build(&mut b));
 
     b.l(0.0, -4.0, 0.0, -1.5).poly(&[(-1.8, -1.5), (1.8, -1.5), (0.0, 1.5)], true, false);
     b.l(-1.8, 1.5, 1.8, 1.5).l(0.0, 1.5, 0.0, 4.0);
@@ -1375,7 +1375,7 @@ fn build_library() -> Vec<SymbolDef> {
         b.arc(0.0, y, 0.75, 270.0, 450.0);
     }
     b.pin(0.0, -4.0, "1").pin(0.0, 4.0, "2");
-    v.push(def("inductor", "Inductor", C::Passive, "L", MAIN).build(&mut b));
+    v.push(def("inductor", "Inductor", C::Passive, "R", MAIN).build(&mut b));
 
     b.l(0.0, -4.0, 0.0, -3.0).rect(-1.2, -3.0, 1.2, 3.0, false).l(0.0, 3.0, 0.0, 4.0);
     b.l(-3.2, 2.6, -2.2, 2.6).l(-2.2, 2.6, 2.2, -2.6).text(2.6, 2.4, "U", 1.6, Left);
@@ -1407,7 +1407,7 @@ fn build_library() -> Vec<SymbolDef> {
     diode_body(&mut b);
     b.l(-1.8, 2.2, -1.8, 1.5).l(-1.8, 1.5, 1.8, 1.5).l(1.8, 1.5, 1.8, 0.8).l(0.0, 1.5, 0.0, 4.0);
     b.pin(0.0, -4.0, "A").pin(0.0, 4.0, "K");
-    v.push(def("zener", "Zener diode", C::Semiconductors, "V", MAIN).build(&mut b));
+    v.push(def("zener", "Zener diode", C::Semiconductors, "R", MAIN).build(&mut b));
 
     diode_body(&mut b);
     b.l(-1.8, 1.5, 1.8, 1.5).l(0.0, 1.5, 0.0, 4.0);
@@ -1428,7 +1428,7 @@ fn build_library() -> Vec<SymbolDef> {
             arrow(&mut b, 0.0, 2.2, 0.68, 0.73);
         }
         b.pin(-4.0, 0.0, "B").pin(0.0, -4.0, "C").pin(0.0, 4.0, "E");
-        v.push(def(key, name, C::Semiconductors, "V", MAIN).build(&mut b));
+        v.push(def(key, name, C::Semiconductors, "K", MAIN).build(&mut b));
     }
 
     // N-channel MOSFET (enhancement): gate left, drain up, source down, body to source.
@@ -1439,20 +1439,20 @@ fn build_library() -> Vec<SymbolDef> {
     b.l(-1.0, -1.5, 0.0, -1.5).l(0.0, -1.5, 0.0, -4.0).l(-1.0, 1.5, 0.0, 1.5).l(0.0, 1.5, 0.0, 4.0).l(-0.6, 0.0, 0.0, 0.0).l(0.0, 0.0, 0.0, 1.5);
     arrow(&mut b, -1.0, 0.0, -1.0, 0.0);
     b.pin(-4.0, 0.0, "G").pin(0.0, -4.0, "D").pin(0.0, 4.0, "S");
-    v.push(def("nmos", "MOSFET N-channel", C::Semiconductors, "V", MAIN).build(&mut b));
+    v.push(def("nmos", "MOSFET N-channel", C::Semiconductors, "K", MAIN).build(&mut b));
 
     // Thyristor: diode with the gate at the cathode.
     diode_body(&mut b);
     b.l(-1.8, 1.5, 1.8, 1.5).l(0.0, 1.5, 0.0, 4.0).l(0.9, 1.5, 4.0, 4.0);
     b.pin(0.0, -4.0, "A").pin(0.0, 4.0, "K").pin(4.0, 4.0, "G");
-    v.push(def("thyristor", "Thyristor", C::Semiconductors, "V", MAIN).build(&mut b));
+    v.push(def("thyristor", "Thyristor", C::Semiconductors, "Q", MAIN).build(&mut b));
 
     // Triac: two triangles in antiparallel between two bars, gate at the bottom.
     b.l(0.0, -4.0, 0.0, -1.5).l(-2.6, -1.5, 2.6, -1.5).l(-2.6, 1.5, 2.6, 1.5).l(0.0, 1.5, 0.0, 4.0);
     b.poly(&[(-2.6, -1.5), (0.0, -1.5), (-1.3, 1.5)], true, false).poly(&[(0.0, 1.5), (2.6, 1.5), (1.3, -1.5)], true, false);
     b.l(1.3, 1.5, 4.0, 4.0);
     b.pin(0.0, -4.0, "A1").pin(0.0, 4.0, "A2").pin(4.0, 4.0, "G");
-    v.push(def("triac", "Triac", C::Semiconductors, "V", MAIN).build(&mut b));
+    v.push(def("triac", "Triac", C::Semiconductors, "Q", MAIN).build(&mut b));
 
     // NTC thermistor: resistor with the non-linear stroke and the sign of the coefficient.
     b.l(0.0, -4.0, 0.0, -3.0).rect(-1.2, -3.0, 1.2, 3.0, false).l(0.0, 3.0, 0.0, 4.0);
@@ -1479,7 +1479,7 @@ fn build_library() -> Vec<SymbolDef> {
     b.l(2.0, -2.0, 2.0, 2.0).l(2.0, -0.9, 4.0, -2.4).l(4.0, -2.4, 4.0, -8.0).l(2.0, 0.9, 4.0, 2.4).l(4.0, 2.4, 4.0, 8.0);
     arrow(&mut b, 4.0, 2.4, 0.8, 0.6);
     b.pin(-4.0, -8.0, "A").pin(-4.0, 8.0, "K").pin(4.0, -8.0, "C").pin(4.0, 8.0, "E");
-    v.push(def("optocoupler", "Optocoupler", C::Semiconductors, "U", MAIN).build(&mut b));
+    v.push(def("optocoupler", "Optocoupler", C::Semiconductors, "K", MAIN).build(&mut b));
 
     // Bridge rectifier: the four diodes as one block, AC on the sides, + up, - down.
     b.rect(-4.0, -4.0, 4.0, 4.0, false);
@@ -1971,7 +1971,7 @@ fn build_library() -> Vec<SymbolDef> {
 
     b.l(0.0, -4.0, 0.0, -3.0).arc(0.0, -2.0, 1.0, -90.0, 90.0).arc(0.0, 0.0, 1.0, -90.0, 90.0).arc(0.0, 2.0, 1.0, -90.0, 90.0).l(0.0, 3.0, 0.0, 4.0);
     b.pin(0.0, -4.0, "A1").pin(0.0, 4.0, "A2");
-    v.push(def("nfpa_sol", "Solenoid (NFPA)", C::Nfpa, "Y", MAIN).build(&mut b));
+    v.push(def("nfpa_sol", "Solenoid (NFPA)", C::Nfpa, "M", MAIN).build(&mut b));
 
     b.l(0.0, -4.0, 0.0, -3.0).circle(0.0, 0.0, 3.0, false).l(0.0, 3.0, 0.0, 4.0).text(0.0, 0.0, "TR", 1.6, Center);
     b.pin(0.0, -4.0, "A1").pin(0.0, 4.0, "A2");

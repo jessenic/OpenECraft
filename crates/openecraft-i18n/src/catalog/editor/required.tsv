@@ -9,6 +9,7 @@
 (fixed)	(fest)	(fixe)	(fijo)
 (included)	(enthalten)	(inclus)	(incluido)
 (no cable highlighted)	(kein Kabel hervorgehoben)	(aucun câble en surbrillance)	(ningún cable resaltado)
+(no part)	(kein Artikel)	(pas d'article)	(sin pieza)
 (none)	(keines)	(aucun)	(ninguno)
 (project default)	(Projektstandard)	(valeur par défaut du projet)	(valor predeterminado del proyecto)
 (repairable)	(reparierbar)	(réparable)	(reparable)
@@ -183,6 +184,7 @@ All changes are saved on the project server	Alle Änderungen sind auf dem Projek
 All connections take the values of their connection definition points	Alle Verbindungen übernehmen die Werte ihrer Verbindungsdefinitionspunkte	Toutes les liaisons prennent les valeurs de leurs points de définition	Todas las conexiones toman los valores de sus puntos de definición
 All devices are numbered already.	Alle Betriebsmittel sind bereits nummeriert.	Tous les appareils sont déjà numérotés.	Todos los dispositivos ya están numerados.
 All devices between these heights (11.2.1); 0 … 0 switches the check off	Alle Geräte zwischen diesen Höhen (11.2.1); 0 … 0 schaltet die Prüfung ab	Tous les appareils entre ces hauteurs (11.2.1) ; 0 … 0 désactive le contrôle	Todos los aparatos entre estas alturas (11.2.1); 0 … 0 desactiva la comprobación
+All devices fit	Alle Betriebsmittel passen	Tous les appareils conviennent	Todos los dispositivos encajan
 All devices with mounting data are placed.	Alle Geräte mit Montagedaten sind platziert.	Tous les appareils avec données de montage sont placés.	Todos los dispositivos con datos de montaje están colocados.
 All enclosures	Alle Gehäuse	Toutes les armoires	Todos los armarios
 All groups	Alle Gruppen	Tous les groupes	Todos los grupos
@@ -570,7 +572,6 @@ Connects free connection points of the selected symbols with facing ones	Verbind
 Connects to the project server and shows its projects, without the project of the last session	Verbindet mit dem Projektserver und zeigt seine Projekte, ohne das Projekt der letzten Sitzung	Se connecte au serveur de projets et affiche ses projets, sans le projet de la dernière session	Se conecta al servidor de proyectos y muestra sus proyectos, sin el proyecto de la última sesión
 Consecutive addresses from the start byte, in schematic order	Aufeinanderfolgende Adressen ab dem Startbyte, in Schaltplan-Reihenfolge	Adresses consécutives à partir de l'octet de départ, dans l'ordre du schéma	Direcciones consecutivas desde el byte inicial, en el orden del esquema
 Contact image below coils	Kontaktspiegel unter Spulen	Image de contacts sous les bobines	Imagen de contactos bajo las bobinas
-Content	Inhalt	Contenu	Contenido
 Content of an inactive option is hidden: it is not drawn, evaluated, reported or exported.	Inhalt einer inaktiven Option ist ausgeblendet: Er wird nicht gezeichnet, ausgewertet, berichtet oder exportiert.	Le contenu d'une option inactive est masqué : il n'est ni dessiné, ni évalué, ni listé dans les rapports, ni exporté.	El contenido de una opción inactiva está oculto: no se dibuja, evalúa, informa ni exporta.
 Control point {} added to {}: routing again…	Stützpunkt {} zu {} hinzugefügt: wird neu verlegt…	Point de passage {} ajouté à {} : nouveau routage…	Punto de paso {} añadido a {}: tendiendo de nuevo…
 Control point {} of {} moved: routing again…	Stützpunkt {} von {} verschoben: wird neu verlegt…	Point de passage {} de {} déplacé : nouveau routage…	Punto de paso {} de {} movido: tendiendo de nuevo…
@@ -1105,6 +1106,7 @@ Generic	Generisch	Générique	Genérico
 German zones (DIN 18015-3)	Deutsche Zonen (DIN 18015-3)	Zones allemandes (DIN 18015-3)	Zonas alemanas (DIN 18015-3)
 Getting started	Erste Schritte	Premiers pas	Primeros pasos
 Give the distance of the two points above	Den Abstand der beiden Punkte oben angeben	Indiquez la distance des deux points ci-dessus	Indique la distancia entre los dos puntos de arriba
+Gives the devices whose letters do not fit the code of their class (all their functions); a tag that is taken gets the next number	Gibt den Betriebsmitteln, deren Buchstaben nicht passen, den Code ihrer Klasse (alle ihre Funktionen); ein vergebenes Kennzeichen erhält die nächste Nummer	Donne aux appareils dont les lettres ne conviennent pas le code de leur classe (toutes leurs fonctions) ; un repère déjà pris reçoit le numéro suivant	Da a los dispositivos cuyas letras no encajan el código de su clase (todas sus funciones); un identificador ya ocupado recibe el número siguiente
 Global variable list with direct addresses for CODESYS, TwinCAT and others	Globale Variablenliste mit direkten Adressen für CODESYS, TwinCAT und andere	Liste de variables globales avec adresses directes pour CODESYS, TwinCAT et autres	Lista de variables globales con direcciones directas para CODESYS, TwinCAT y otros
 Go on working locally; Save saves to a local file	Lokal weiterarbeiten; Speichern speichert in eine lokale Datei	Continuer en local ; Enregistrer enregistre dans un fichier local	Seguir trabajando localmente; Guardar guarda en un archivo local
 Go to page	Zur Seite	Aller à la page	Ir a la página
@@ -1122,6 +1124,7 @@ Grid {} mm	Raster {} mm	Grille {} mm	Cuadrícula {} mm
 Group as assembly	Als Baugruppe gruppieren	Grouper en ensemble	Agrupar como conjunto
 Group column	Gruppierungsspalte	Colonne de regroupement	Columna de agrupación
 Group in the symbol list, e.g. your company	Gruppe in der Symbolliste, z. B. Ihre Firma	Groupe dans la liste des symboles, p. ex. votre société	Grupo en la lista de símbolos, p. ej. tu empresa
+Group the devices by their type (%, the type number of their part)	Betriebsmittel nach ihrem Typ gruppieren (%, die Typnummer ihres Artikels)	Grouper les appareils par type (%, la référence de type de leur article)	Agrupar los dispositivos por su tipo (%, el número de tipo de su pieza)
 Groups shown	Angezeigte Gruppen	Groupes affichés	Grupos mostrados
 HEATER=yes	HEIZUNG=ja	CHAUFFAGE=oui	CALEFACCION=si
 Halfway up the front or right slope; move it to its place	Auf halber Höhe der vorderen oder rechten Dachfläche; an seinen Platz verschieben	À mi-hauteur du versant avant ou droit ; déplacez-la à sa place	A media altura del faldón delantero o derecho; muévala a su lugar
@@ -1151,6 +1154,7 @@ Hide ceiling	Decke ausblenden	Masquer le plafond	Ocultar el techo
 Hide the Discord button (shown again in Settings › Appearance)	Discord-Schaltfläche ausblenden (wieder einblenden unter Einstellungen › Erscheinungsbild)	Masquer le bouton Discord (réaffiché dans Paramètres › Apparence)	Ocultar el botón de Discord (se vuelve a mostrar en Ajustes › Apariencia)
 Hide the details, the buttons and the note	Die Einzelheiten, die Schaltflächen und die Notiz ausblenden	Masquer les détails, les boutons et la note	Ocultar los detalles, los botones y la nota
 Hide the groups you do not need and put the commands you use most into own groups.	Nicht benötigte Gruppen ausblenden und die meistgenutzten Befehle in eigene Gruppen legen.	Masquez les groupes inutiles et placez les commandes les plus utilisées dans vos propres groupes.	Oculte los grupos que no necesita y ponga los comandos que más usa en grupos propios.
+Hide the levels below	Ebenen darunter ausblenden	Masquer les niveaux en dessous	Ocultar los niveles inferiores
 Hide walls in front	Wände davor ausblenden	Masquer les murs de devant	Ocultar las paredes delante
 Higher than its level ({} mm)	Höher als seine Ebene ({} mm)	Plus haute que son niveau ({} mm)	Más alta que su nivel ({} mm)
 Highest phase unbalance	Größte Phasenunsymmetrie	Déséquilibre des phases maximal	Desequilibrio de fases máximo
@@ -1352,6 +1356,8 @@ Length of the wall; its end moves, the next wall with it	Länge der Wand; ihr En
 Length of wires that are not routed in the panel layout	Länge der Leitungen, die im Schaltschrank-Layout nicht geroutet sind	Longueur des fils non routés dans l'implantation de l'armoire	Longitud de los hilos que no están tendidos en la distribución del armario
 Length {} mm	Länge {} mm	Longueur {} mm	Longitud {} mm
 Length; its end moves	Länge; ihr Ende verschiebt sich	Longueur ; son extrémité se déplace	Longitud; su extremo se mueve
+Letter codes	Kennbuchstaben	Codes lettres	Códigos de letras
+Letters of the symbols (not checked)	Buchstaben der Symbole (nicht geprüft)	Lettres des symboles (non vérifiées)	Letras de los símbolos (sin comprobar)
 Letters, digits, space, - _ . (up to 64 characters)	Buchstaben, Ziffern, Leerzeichen, - _ . (bis zu 64 Zeichen)	Lettres, chiffres, espace, - _ . (64 caractères au plus)	Letras, dígitos, espacio, - _ . (hasta 64 caracteres)
 Level of a multi-level terminal: upper levels sit on the block of the terminal before, or on the block of their designation where a terminal of it has its level on the symbol	Etage einer Etagenklemme: obere Etagen sitzen auf dem Block der Klemme davor, oder auf dem Block ihrer Bezeichnung, wenn eine Klemme davon ihre Etage am Symbol hat	Étage d'une borne à étages : les étages supérieurs sont sur le bloc de la borne précédente, ou sur le bloc de leur repère si une de ses bornes a son étage sur le symbole	Piso de un borne de varios pisos: los pisos superiores están en el bloque del borne anterior, o en el bloque de su designación si uno de sus bornes tiene su piso en el símbolo
 Level of this kind of message	Stufe dieser Meldungsart	Niveau de ce type de message	Nivel de este tipo de mensaje
@@ -1532,6 +1538,7 @@ New building	Neues Gebäude	Nouveau bâtiment	Nuevo edificio
 New cable	Neues Kabel	Nouveau câble	Nuevo cable
 New change request	Neuer Änderungsantrag	Nouvelle demande de modification	Nueva solicitud de cambio
 New cover sheet	Neues Deckblatt	Nouvelle page de garde	Nueva portada
+New devices get the letters of the scheme; the check compares the tags with it	Neue Betriebsmittel erhalten die Buchstaben des Schemas; die Prüfung vergleicht die Kennzeichen damit	Les nouveaux appareils reçoivent les lettres du schéma ; la vérification compare les repères avec lui	Los dispositivos nuevos reciben las letras del esquema; la comprobación compara los identificadores con él
 New document page…	Neue Dokumentseite…	Nouvelle page document…	Nueva página de documento…
 New drilling pattern page	Neue Bohrbild-Seite	Nouvelle page de plan de perçage	Nueva página de patrón de taladrado
 New empty	Neu, leer	Nouveau, vide	Nuevo, vacío
@@ -2130,11 +2137,13 @@ Rename	Umbenennen	Renommer	Renombrar
 Rename cable	Kabel umbenennen	Renommer le câble	Renombrar cable
 Rename cable…	Kabel umbenennen…	Renommer le câble…	Renombrar cable…
 Rename device	Betriebsmittel umbenennen	Renommer l'appareil	Renombrar dispositivo
+Rename devices	Betriebsmittel umbenennen	Renommer les appareils	Renombrar dispositivos
 Rename device…	Betriebsmittel umbenennen…	Renommer l'appareil…	Renombrar dispositivo…
 Rename in the whole project	Im ganzen Projekt umbenennen	Renommer dans tout le projet	Renombrar en todo el proyecto
 Rename property	Eigenschaft umbenennen	Renommer la propriété	Renombrar propiedad
 Renames the code on all pages	Benennt den Code auf allen Seiten um	Renomme le code sur toutes les pages	Renombra el código en todas las páginas
 Renames the devices (all their functions, also on other pages)	Benennt die Betriebsmittel um (alle ihre Funktionen, auch auf anderen Seiten)	Renomme les appareils (toutes leurs fonctions, y compris sur d'autres pages)	Renombra los dispositivos (todas sus funciones, también en otras páginas)
+Renames the identifier and the levels below it on all pages and in all device tags	Benennt das Kennzeichen und die Ebenen darunter auf allen Seiten und in allen Betriebsmittelkennzeichen um	Renomme l'identifiant et les niveaux en dessous sur toutes les pages et dans tous les repères d'appareil	Renombra el identificador y los niveles inferiores en todas las páginas y en todos los identificadores de dispositivo
 Renames the identifier on all pages and in all device tags	Benennt das Kennzeichen auf allen Seiten und in allen Betriebsmittelkennzeichen um	Renomme l'identificateur sur toutes les pages et dans tous les repères d'appareils	Renombra el identificador en todas las páginas y en todas las referencias de dispositivos
 Rename…	Umbenennen…	Renommer…	Renombrar…
 Renaming this cable requires permission to edit the project data and all affected pages.	Zum Umbenennen dieses Kabels benötigen Sie Bearbeitungsrechte für die Projektdaten und alle betroffenen Seiten.	Le renommage de ce câble nécessite le droit de modifier les données du projet et toutes les pages concernées.	Para renombrar este cable se necesita permiso para editar los datos del proyecto y todas las páginas afectadas.
@@ -2437,6 +2446,7 @@ Show the enclosures bayed to this one as well	Auch die an diesen angereihten Sch
 Show the floor plan on paper (scan or drawing) of the room's level under the floor plan of the room	Den Grundriss auf Papier (Scan oder Zeichnung) der Ebene des Raums unter dem Grundriss des Raums zeigen	Afficher le plan sur papier (scan ou dessin) du niveau de la pièce sous le plan de la pièce	Mostrar el plano en papel (escaneo o dibujo) del nivel de la sala bajo el plano de la sala
 Show the frame time and the frames per second	Bildzeit und Bilder pro Sekunde anzeigen	Afficher le temps par image et les images par seconde	Mostrar el tiempo por fotograma y los fotogramas por segundo
 Show the installation zones of the rooms see-through: on the walls in the 3D view and the views of the walls, in the floor in the floor plan	Die Installationszonen der Räume durchsichtig zeigen: an den Wänden in der 3D-Ansicht und den Wandansichten, im Fußboden im Grundriss	Afficher les zones d'installation des salles en transparence : sur les murs dans la vue 3D et les vues des murs, dans le sol dans le plan	Mostrar las zonas de instalación de las salas en transparencia: en las paredes en la vista 3D y las vistas de las paredes, en el suelo en la planta
+Show the levels below	Ebenen darunter einblenden	Afficher les niveaux en dessous	Mostrar los niveles inferiores
 Show the messages accepted as checked	Als geprüft akzeptierte Meldungen anzeigen	Afficher les messages acceptés comme vérifiés	Mostrar los mensajes aceptados como revisados
 Show the modules of the PV arrays see-through in the 3D view: the wiring of the modules to each other under them is seen	Module der PV-Anlagen in der 3D-Ansicht durchsichtig zeigen: die Verdrahtung der Module untereinander darunter wird sichtbar	Afficher les modules des champs photovoltaïques en transparence dans la vue 3D : le câblage des modules entre eux en dessous devient visible	Mostrar transparentes los módulos de los campos fotovoltaicos en la vista 3D: se ve el cableado de los módulos entre sí bajo ellos
 Show the other wires	Andere Drähte anzeigen	Afficher les autres fils	Mostrar los demás cables
@@ -2881,6 +2891,7 @@ Welcome to OpenECraft	Willkommen bei OpenECraft	Bienvenue dans OpenECraft	Bienve
 What is new	Neuigkeiten	Nouveautés	Novedades
 What is selected in the panel layout or the 3D view on its page of the schematic: the main function of a device, the wires of a connection, the cores of a cable	Das im Schaltschrankaufbau oder in der 3D-Ansicht Markierte auf seiner Seite des Schaltplans: die Hauptfunktion eines Betriebsmittels, die Leitungen einer Verbindung, die Adern eines Kabels	Ce qui est sélectionné dans l'implantation d'armoire ou la vue 3D, sur sa page du schéma : la fonction principale d'un appareil, les fils d'une connexion, les âmes d'un câble	Lo seleccionado en el diseño del armario o en la vista 3D, en su página del esquema: la función principal de un dispositivo, los hilos de una conexión, los núcleos de un cable
 What is selected in the schematic is selected in the panel layout and the 3D view too, and the other way round: devices, terminals, wires and cables	Was im Schaltplan markiert ist, wird auch im Schaltschrankaufbau und in der 3D-Ansicht markiert und umgekehrt: Betriebsmittel, Klemmen, Leitungen und Kabel	Ce qui est sélectionné dans le schéma l'est aussi dans l'implantation d'armoire et la vue 3D, et inversement : appareils, bornes, fils et câbles	Lo que se selecciona en el esquema también se selecciona en el diseño del armario y en la vista 3D, y viceversa: dispositivos, bornes, hilos y cables
+What its devices are for (IEC 81346-2): gives them the letters of the project's scheme and lets the check compare their tags	Wozu seine Betriebsmittel dienen (IEC 81346-2): gibt ihnen die Kennbuchstaben des Schemas des Projekts und lässt die Prüfung ihre Kennzeichen vergleichen	À quoi servent ses appareils (IEC 81346-2) : leur donne les lettres du schéma du projet et permet à la vérification de comparer leurs repères	Para qué sirven sus dispositivos (IEC 81346-2): les da las letras del esquema del proyecto y permite que la comprobación compare sus identificadores
 What should be checked or changed?	Was soll geprüft oder geändert werden?	Que faut-il vérifier ou modifier ?	¿Qué hay que comprobar o cambiar?
 What's new in OpenECraft {}	Neu in OpenECraft {}	Nouveautés d'OpenECraft {}	Novedades de OpenECraft {}
 Wheel and touch	Mausrad und Touch	Molette et tactile	Rueda y táctil
@@ -3006,6 +3017,8 @@ e.g. HALL1, PLANT2	z. B. HALL1, PLANT2	p. ex. HALL1, PLANT2	p. ej. HALL1, PLANT2
 e.g. IEC 61355-1 (DCC)	z. B. IEC 61355-1 (DCC)	p. ex. IEC 61355-1 (DCC)	p. ej. IEC 61355-1 (DCC)
 e.g. Motors	z. B. Motoren	p. ex. Moteurs	p. ej. Motores
 e.g. NAME=Pump; POWER={POWER}	z. B. NAME=Pumpe; POWER={POWER}	p. ex. NAME=Pompe; POWER={POWER}	p. ej. NAME=Bomba; POWER={POWER}
+e.g. PRD, UTIL	z. B. PRD, UTIL	p. ex. PRD, UTIL	p. ej. PRD, UTIL
+e.g. S1, OPT2	z. B. S1, OPT2	p. ex. S1, OPT2	p. ej. S1, OPT2
 e.g. STARTER=DOL	z. B. STARTER=DOL	p. ex. STARTER=DOL	p. ej. STARTER=DOL
 e.g. U1, U1-A2	z. B. U1, U1-A2	p. ex. U1, U1-A2	p. ej. U1, U1-A2
 e.g. W	z. B. W	p. ex. W	p. ej. W
@@ -3158,6 +3171,7 @@ x {} mm, z {} mm	x {} mm, z {} mm	x {} mm, z {} mm	x {} mm, z {} mm
 {} device descriptions imported	{} Gerätebeschreibungen importiert	{} descriptions d'appareils importées	{} descripciones de dispositivos importadas
 {} devices	{} Geräte	{} appareils	{} equipos
 {} devices added	{} Geräte hinzugefügt	{} appareils ajoutés	{} equipos añadidos
+{} devices do not fit	{} Betriebsmittel passen nicht	{} appareils ne conviennent pas	{} dispositivos no encajan
 {} devices get a new tag	{} Betriebsmittel erhalten ein neues Kennzeichen	{} appareils reçoivent un nouveau repère	{} dispositivos reciben una nueva identificación
 {} devices placed, {} wires routed ({} m)	{} Betriebsmittel platziert, {} Leitungen verlegt ({} m)	{} appareils placés, {} fils cheminés ({} m)	{} dispositivos colocados, {} hilos tendidos ({} m)
 {} devices renamed	{} Betriebsmittel umbenannt	{} appareils renommés	{} dispositivos renombrados

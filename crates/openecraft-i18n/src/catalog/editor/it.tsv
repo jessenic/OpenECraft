@@ -8,6 +8,7 @@
 (empty)	(vuoto)
 (included)	(incluso)
 (no cable highlighted)	(nessun cavo evidenziato)
+(no part)	(nessun articolo)
 (none)	(nessuno)
 (project default)	(predefinito del progetto)
 (repairable)	(riparabile)
@@ -135,6 +136,7 @@ All	Tutti
 All connections take the values of their connection definition points	Tutti i collegamenti assumono i valori dei loro punti di definizione collegamento
 All devices are numbered already.	Tutti i dispositivi sono già numerati.
 All devices between these heights (11.2.1); 0 … 0 switches the check off	Tutti i dispositivi tra queste altezze (11.2.1); 0 … 0 disattiva la verifica
+All devices fit	Tutti i dispositivi sono conformi
 All devices with mounting data are placed.	Tutti i dispositivi con dati di montaggio sono posizionati.
 All enclosures	Tutti gli armadi
 All groups	Tutti i gruppi
@@ -449,7 +451,6 @@ Connects free connection points of the selected symbols with facing ones	Collega
 Connects to the project server and shows its projects, without the project of the last session	Si collega al server dei progetti e mostra i suoi progetti, senza il progetto dell'ultima sessione
 Consecutive addresses from the start byte, in schematic order	Indirizzi consecutivi a partire dal byte iniziale, nell'ordine dello schema
 Contact image below coils	Immagine dei contatti sotto le bobine
-Content	Contenuto
 Content of an inactive option is hidden: it is not drawn, evaluated, reported or exported.	Il contenuto di un'opzione non attiva è nascosto: non viene disegnato, valutato, incluso nei report o esportato.
 Control point {} added to {}: routing again…	Punto di passaggio {} aggiunto a {}: nuovo instradamento…
 Control point {} of {} moved: routing again…	Punto di passaggio {} di {} spostato: nuovo instradamento…
@@ -906,6 +907,7 @@ Generator junction box	Quadro di campo
 Generic	Generico
 German zones (DIN 18015-3)	Zone tedesche (DIN 18015-3)
 Getting started	Primi passi
+Gives the devices whose letters do not fit the code of their class (all their functions); a tag that is taken gets the next number	Assegna ai dispositivi le cui lettere non sono conformi il codice della loro classe (tutte le loro funzioni); una sigla già occupata riceve il numero successivo
 Global variable list with direct addresses for CODESYS, TwinCAT and others	Lista di variabili globali con indirizzi diretti per CODESYS, TwinCAT e altri
 Go on working locally; Save saves to a local file	Continua a lavorare in locale; Salva salva in un file locale
 Go to page	Vai alla pagina
@@ -922,6 +924,7 @@ Grid {} mm	Griglia {} mm
 Group as assembly	Raggruppa come assieme
 Group column	Colonna di raggruppamento
 Group in the symbol list, e.g. your company	Gruppo nell'elenco dei simboli, ad es. la tua azienda
+Group the devices by their type (%, the type number of their part)	Raggruppa i dispositivi per tipo (%, il codice tipo del loro articolo)
 Groups shown	Gruppi mostrati
 HEATER=yes	RISCALDAMENTO=sì
 Hardware configuration and PLC tags for TIA Portal and other PLC tools	Configurazione hardware e variabili PLC per TIA Portal e altri strumenti PLC
@@ -946,6 +949,7 @@ Hide PV modules	Nascondi moduli FV
 Hide the Discord button (shown again in Settings › Appearance)	Nascondi il pulsante Discord (di nuovo visibile in Impostazioni › Aspetto)
 Hide the details, the buttons and the note	Nascondi i dettagli, i pulsanti e la nota
 Hide the groups you do not need and put the commands you use most into own groups.	Nascondi i gruppi che non ti servono e metti i comandi più usati in gruppi propri.
+Hide the levels below	Nascondi i livelli sottostanti
 Highest phase unbalance	Squilibrio delle fasi massimo
 Highest voltage (open circuit at the lowest temperature), mean and lowest voltage (at maximum power at the mean and the highest temperature), current at maximum power, peak power	Tensione più alta (a vuoto alla temperatura più bassa), tensione media e più bassa (alla potenza massima alla temperatura media e più alta), corrente alla potenza massima, potenza di picco
 Highest: the lowest voltage	Più alta: la tensione più bassa
@@ -1130,6 +1134,8 @@ Length of a shield pigtail where there is no shield clamp	Lunghezza di un pigtai
 Length of the rod	Lunghezza del picchetto
 Length of wires that are not routed in the panel layout	Lunghezza dei conduttori non instradati nel layout quadro
 Length {} mm	Lunghezza {} mm
+Letter codes	Codici letterali
+Letters of the symbols (not checked)	Lettere dei simboli (non verificate)
 Letters, digits, space, - _ . (up to 64 characters)	Lettere, cifre, spazio, - _ . (fino a 64 caratteri)
 Level of a multi-level terminal: upper levels sit on the block of the terminal before, or on the block of their designation where a terminal of it has its level on the symbol	Livello di un morsetto multilivello: i livelli superiori si trovano sul blocco del morsetto precedente, oppure sul blocco della loro sigla se un suo morsetto ha il livello sul simbolo
 Level of this kind of message	Livello di questo tipo di messaggio
@@ -1298,6 +1304,7 @@ New building	Nuovo edificio
 New cable	Nuovo cavo
 New change request	Nuova richiesta di modifica
 New cover sheet	Nuova copertina
+New devices get the letters of the scheme; the check compares the tags with it	I nuovi dispositivi ricevono le lettere dello schema; la verifica confronta le sigle con esso
 New document page…	Nuova pagina documento…
 New empty	Nuovo vuoto
 New enclosure	Nuovo armadio
@@ -1817,11 +1824,13 @@ Removes the definitions no page or device uses	Rimuove le definizioni che nessun
 Removes the option; its content stays in the project	Rimuove l'opzione; il suo contenuto resta nel progetto
 Rename	Rinomina
 Rename device	Rinomina dispositivo
+Rename devices	Rinomina dispositivi
 Rename device…	Rinomina dispositivo…
 Rename in the whole project	Rinomina in tutto il progetto
 Rename property	Rinomina proprietà
 Renames the code on all pages	Rinomina il codice su tutte le pagine
 Renames the devices (all their functions, also on other pages)	Rinomina i dispositivi (tutte le loro funzioni, anche su altre pagine)
+Renames the identifier and the levels below it on all pages and in all device tags	Rinomina l'identificatore e i livelli sottostanti in tutte le pagine e in tutte le sigle dispositivo
 Renames the identifier on all pages and in all device tags	Rinomina l'identificatore in tutte le pagine e in tutte le sigle dispositivo
 Rename…	Rinomina…
 Renumber 1 … n	Rinumera 1 … n
@@ -2093,6 +2102,7 @@ Show project manager	Mostra il gestore dei progetti
 Show the button of the Discord server	Mostra il pulsante del server Discord
 Show the details, the buttons and the note	Mostra i dettagli, i pulsanti e la nota
 Show the enclosures bayed to this one as well	Mostra anche gli armadi affiancati a questo
+Show the levels below	Mostra i livelli sottostanti
 Show the messages accepted as checked	Mostra i messaggi accettati come verificati
 Show the modules of the PV arrays see-through in the 3D view: the wiring of the modules to each other under them is seen	Mostrare trasparenti i moduli dei campi FV nella vista 3D: si vede il cablaggio dei moduli tra loro sotto di essi
 Show the other wires	Mostra gli altri conduttori
@@ -2460,6 +2470,7 @@ Welcome to OpenECraft	Benvenuto in OpenECraft
 What is new	Novità
 What is selected in the panel layout or the 3D view on its page of the schematic: the main function of a device, the wires of a connection, the cores of a cable	Ciò che è selezionato nel layout del quadro o nella vista 3D, sulla sua pagina dello schema: la funzione principale di un dispositivo, i conduttori di una connessione, le anime di un cavo
 What is selected in the schematic is selected in the panel layout and the 3D view too, and the other way round: devices, terminals, wires and cables	Ciò che è selezionato nello schema viene selezionato anche nel layout del quadro e nella vista 3D, e viceversa: dispositivi, morsetti, conduttori e cavi
+What its devices are for (IEC 81346-2): gives them the letters of the project's scheme and lets the check compare their tags	A cosa servono i suoi dispositivi (IEC 81346-2): assegna loro le lettere dello schema del progetto e consente alla verifica di confrontarne le sigle
 What should be checked or changed?	Cosa deve essere verificato o modificato?
 What's new in OpenECraft {}	Novità di OpenECraft {}
 Wheel and touch	Rotella e tocco
@@ -2572,6 +2583,8 @@ e.g. HALL1, PLANT2	ad es. HALL1, PLANT2
 e.g. IEC 61355-1 (DCC)	ad es. IEC 61355-1 (DCC)
 e.g. Motors	ad es. Motori
 e.g. NAME=Pump; POWER={POWER}	ad es. NAME=Pompa; POWER={POWER}
+e.g. PRD, UTIL	ad es. PRD, UTIL
+e.g. S1, OPT2	ad es. S1, OPT2
 e.g. STARTER=DOL	ad es. STARTER=DOL
 e.g. U1, U1-A2	ad es. U1, U1-A2
 e.g. W	ad es. W
@@ -2715,6 +2728,7 @@ x y	x y
 {} device descriptions imported	{} descrizioni dispositivo importate
 {} devices	{} dispositivi
 {} devices added	{} dispositivi aggiunti
+{} devices do not fit	{} dispositivi non conformi
 {} devices get a new tag	{} dispositivi ricevono una nuova sigla
 {} devices placed, {} wires routed ({} m)	{} dispositivi posizionati, {} conduttori instradati ({} m)
 {} devices renamed	{} dispositivi rinominati

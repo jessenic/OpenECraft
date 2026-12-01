@@ -9,6 +9,7 @@ Adds an image (e.g. the company logo) to a title block of the project; without a
 Adds the company's form library of the parts server (title blocks, report schemes, plot frames) to the project	Parça sunucusundaki şirket form kütüphanesini (antetler, rapor şemaları, çizim çerçeveleri) projeye ekler
 Adds the definitions and schemes of a property library file to the project	Bir özellik kütüphanesi dosyasının tanımlarını ve şemalarını projeye ekler
 All project files of a folder	Bir klasörün tüm proje dosyaları
+Also list the code of every object class	Her nesne sınıfının kodunu da listele
 Also return the facets: values of groups, manufacturers, catalogs, lifecycle and technical data with their counts	Fasetleri de döndür: grupların, üreticilerin, katalogların, yaşam döngüsünün ve teknik verilerin değerleri ile sayıları
 Also save the project in this local file	Projeyi ayrıca bu yerel dosyaya kaydet
 Also take over values changed on both sides since the last export	Son dışa aktarımdan bu yana her iki tarafta değiştirilen değerleri de devral
@@ -130,6 +131,7 @@ Lists the exports (built-in and of plugins): name for export, title, file extens
 Lists the folders and files of a Vault folder, or searches the file properties below it (or in the whole vault)	Bir Vault klasörünün klasörlerini ve dosyalarını listeler veya altındaki dosya özelliklerinde (ya da tüm kasada) arama yapar
 Lists the project templates (the bundled ones and those of the templates folder: --templates / OPENECRAFT_TEMPLATES) with their parameters, formulas and the pages a condition leaves out	Proje şablonlarını (birlikte gelenler ve şablon klasöründekiler: --templates / OPENECRAFT_TEMPLATES) parametreleri, formülleri ve bir koşulun dışarıda bıraktığı sayfalarla birlikte listeler
 Lists the reports (built-in and of plugins): name for report and title	Raporları listeler (yerleşik ve eklentilere ait): report için ad ve başlık
+Lists the schemes of letter codes for device tags (IEC 81346-2 and those of plugins) and the one of the project; with scheme, chooses the one new devices get and the check compares the tags with	Cihaz tanımlayıcıları için harf kodu düzenlerini (IEC 81346-2 ve eklentilerinkileri) ve projeninkini listeler; scheme ile yeni cihazların aldığı ve denetimin tanımlayıcıları karşılaştırdığı düzeni seçer
 Lists the users of the parts server (administrators only)	Parça sunucusunun kullanıcılarını listeler (yalnızca yöneticiler)
 Loaded plugins (built-in and from the plugin folders of --plugins / OPENECRAFT_PLUGINS) with their commands, checks, reports and exports; enables or disables one for this session	Yüklenen eklentiler (yerleşik olanlar ve --plugins / OPENECRAFT_PLUGINS eklenti klasörlerinden gelenler), komutları, kontrolleri, raporları ve dışa aktarımlarıyla; bu oturum için birini etkinleştirir veya devre dışı bırakır
 Local file to put into the vault	Kasaya konacak yerel dosya
@@ -144,6 +146,7 @@ Name of a built-in template (list_structure_templates)	Yerleşik bir şablonun a
 Name of a template (list_project_templates) or a template file	Bir şablonun adı (list_project_templates) veya bir şablon dosyası
 Name of the importer (default: chosen by the extension)	İçe aktarıcının adı (varsayılan: uzantıya göre seçilir)
 Name of the knowledge vault (default Vault)	Bilgi kasasının adı (varsayılan Vault)
+Name of the scheme to choose; none = the letters of the symbols, unchecked	Seçilecek düzenin adı; none = sembollerin harfleri, denetlenmez
 Name of the template (default: its template name, otherwise the project name)	Şablonun adı (varsayılan: şablon adı, yoksa proje adı)
 New accounts wait for the approval of an administrator (true) or sign in at once (false)	Yeni hesaplar bir yöneticinin onayını bekler (true) veya hemen oturum açar (false)
 New file name (save as)	Yeni dosya adı (farklı kaydet)
@@ -216,6 +219,7 @@ Redoes the last undone change	Son geri alınan değişikliği yineler
 Remove the grants of the user or group (only of this role and scope, if given)	Kullanıcının veya grubun yetki atamalarını kaldır (belirtilmişse yalnızca bu rol ve kapsama ait olanları)
 Remove the parts assigned so far	Şimdiye kadar atanan parçaları kaldır
 Removes a file from a part on the parts server	Parça sunucusundaki bir parçadan dosyayı kaldırır
+Rename the devices whose letters do not fit the scheme	Harfleri düzene uymayan cihazları yeniden adlandır
 Replace a template of the same name	Aynı adlı bir şablonun üzerine yaz
 Replace the file at path if it exists	path konumundaki dosya varsa değiştir
 Replace the project parts by their newer server versions	Proje parçalarını daha yeni sunucu sürümleriyle değiştir
@@ -283,6 +287,7 @@ Undoes the last change	Son değişikliği geri alır
 Unknown command: {}. Run openecraft-cli help for a list.	Bilinmeyen komut: {}. Liste için openecraft-cli help komutunu çalıştırın.
 Unknown example {}: see list_examples	Bilinmeyen örnek {}: bkz. list_examples
 Unknown format {}: give oec, oecp or oecz	Bilinmeyen biçim {}: oec, oecp veya oecz verin
+Unknown letter code scheme: {}	Bilinmeyen harf kodu düzeni: {}
 Unknown page type: {} (schematic, overview, graphic, cover, mounting, drilling, installation_plan or a report of list_reports)	Bilinmeyen sayfa türü: {} (schematic, overview, graphic, cover, mounting, drilling, installation_plan veya list_reports içinden bir rapor)
 Unknown part {} (parts server: {})	Bilinmeyen parça {} (parça sunucusu: {})
 Unknown plugin: {}	Bilinmeyen eklenti: {}

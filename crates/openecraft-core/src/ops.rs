@@ -232,6 +232,8 @@ pub fn symbol_preview(prj: &Project, def: &SymbolDef) -> SymbolInst {
 /// in effect at `pos`, numbering, ...).
 pub fn new_symbol(prj: &mut Project, page: usize, ctx: &PlaceCtx, def: &SymbolDef, pos: P, rot: u8, mirror: bool) -> SymbolInst {
     let structure = crate::structure::scope(&prj.pages[page], pos).structure();
+    let letter = crate::letter_codes::letter(prj, def);
+    let letter = letter.as_str();
     let mut s = SymbolInst {
         id: prj.new_id(),
         pos,
@@ -244,23 +246,23 @@ pub fn new_symbol(prj: &mut Project, page: usize, ctx: &PlaceCtx, def: &SymbolDe
         s.size = Some(def.bounds.max - def.bounds.min);
     }
     match def.func {
-        Func::Main { .. } => s.tag = prj.next_tag(&structure, def.letter),
-        Func::Overview | Func::Auxiliary => s.tag = ctx.last_main.get(def.letter).cloned().unwrap_or_else(|| prj.next_tag(&structure, def.letter)),
+        Func::Main { .. } => s.tag = prj.next_tag(&structure, letter),
+        Func::Overview | Func::Auxiliary => s.tag = ctx.last_main.get(def.letter).cloned().unwrap_or_else(|| prj.next_tag(&structure, letter)),
         Func::Aux(kind) => {
-            s.tag = ctx.last_main.get(def.letter).cloned().unwrap_or_else(|| prj.next_tag(&structure, def.letter));
+            s.tag = ctx.last_main.get(def.letter).cloned().unwrap_or_else(|| prj.next_tag(&structure, letter));
             if def.auto_number {
                 s.pins = next_contact_pins(prj, &s.tag, kind, None);
             }
         }
         Func::Terminal => {
-            let letter = if def.letter.is_empty() { "X" } else { def.letter };
+            let letter = if letter.is_empty() { "X" } else { letter };
             s.tag = ctx.last_strip.clone().unwrap_or_else(|| format!("{structure}-{letter}1"));
             if def.default_label.chars().all(|c| c.is_ascii_digit()) {
                 s.label = next_terminal(prj, &s.tag);
             }
         }
         Func::Plug(kind) => {
-            s.tag = ctx.last_plug.clone().unwrap_or_else(|| prj.next_tag(&structure, def.letter));
+            s.tag = ctx.last_plug.clone().unwrap_or_else(|| prj.next_tag(&structure, letter));
             s.label = next_plug_pin(prj, &s.tag, kind);
         }
         Func::Plc => {
@@ -268,15 +270,15 @@ pub fn new_symbol(prj: &mut Project, page: usize, ctx: &PlaceCtx, def: &SymbolDe
                 let previous = prj.latest_imported_card(&c.family, ctx.plc_article.as_deref())
                     .filter(|tag| !prj.channel_placed(tag, &c.family, c.input, c.index));
                 s.tag = ctx.last_plc.get(def.key).map(String::as_str).or(previous).map(str::to_owned)
-                    .unwrap_or_else(|| prj.next_tag(&structure, def.letter));
+                    .unwrap_or_else(|| prj.next_tag(&structure, letter));
                 crate::plc_hw::claim_start_bytes(prj, &s.tag, c.analog.is_some());
                 s.label = c.address_for(prj, &s.tag);
                 s.function_text = c.function_text.clone();
             } else if !def.plc_channels.is_empty() {
-                s.tag=prj.next_tag(&structure,def.letter);
+                s.tag=prj.next_tag(&structure,letter);
                 s.label.clear();
             } else {
-                s.tag = ctx.last_plc.get(def.key).cloned().unwrap_or_else(|| prj.next_tag(&structure, def.letter));
+                s.tag = ctx.last_plc.get(def.key).cloned().unwrap_or_else(|| prj.next_tag(&structure, letter));
                 let analog = def.analog_input();
                 crate::plc_hw::claim_start_bytes(prj, &s.tag, analog.is_some());
                 let input = analog.or_else(|| def.digital_input()).unwrap_or(!def.default_label.starts_with('Q'));
@@ -286,7 +288,7 @@ pub fn new_symbol(prj: &mut Project, page: usize, ctx: &PlaceCtx, def: &SymbolDe
         Func::Connection => {
             s.tag = crate::device_boxes::tag_at(prj, page, pos)
                 .or_else(|| ctx.last_main.get(def.letter).cloned())
-                .unwrap_or_else(|| prj.next_tag(&structure, def.letter));
+                .unwrap_or_else(|| prj.next_tag(&structure, letter));
             if s.pins.len() == 1 {
                 s.pins[0] = crate::device_boxes::designation_at(prj, page, pos, &s.tag);
             }
@@ -638,9 +640,11 @@ pub fn copy(page: &Page, sel: &BTreeSet<u64>) -> Clip {
     Clip {
         magic: CLIP_MAGIC.into(),
         anchor: None,
+        assignment: page.assignment.clone(),
         function: page.function.clone(),
         installation: page.installation.clone(),
         location: page.location.clone(),
+        other: page.other.clone(),
         product: page.product.clone(),
         symbols: page.symbols.iter().filter(|s| sel.contains(&s.id)).map(in_page_structure).collect(),
         symbol_defs: Default::default(),
@@ -721,9 +725,11 @@ impl Clip {
     /// Structure of the page the clip was copied from.
     pub fn structure(&self) -> crate::structure::Dt {
         crate::structure::Dt {
+            assignment: self.assignment.clone(),
             function: self.function.clone(),
             installation: self.installation.clone(),
             location: self.location.clone(),
+            other: self.other.clone(),
             product: self.product.clone(),
             name: String::new(),
         }
@@ -1221,9 +1227,11 @@ pub fn delete_page(prj: &mut Project, page: usize) -> Result<Page, &'static str>
     Ok(prj.pages.remove(page))
 }
 
-/// Adds a cable with the next free tag (`W`) in `structure`. Returns its tag.
+/// Adds a cable with the next free tag (`W`, or the code of cables in the project's
+/// letter codes) in `structure`. Returns its tag.
 pub fn add_cable(prj: &mut Project, structure: &str) -> String {
-    let tag = prj.next_tag(structure, "W");
+    let letter = crate::letter_codes::letter_for(prj, Some("cable"), "W");
+    let tag = prj.next_tag(structure, &letter);
     let id = prj.new_id();
     prj.cables.push(Cable { id, tag: tag.clone(), cores: "BN BK GY GNYE".into(), cross_section: "1.5 mm²".into(), ..Default::default() });
     tag

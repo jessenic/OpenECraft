@@ -102,6 +102,7 @@ Bare conductor	Goły przewód
 Basis	Podstawa
 Battery	Akumulator
 Battery capacity	Pojemność akumulatora
+Battery storage	Akumulatorowy magazyn energii
 Baud rate	Szybkość transmisji
 Baying kit	Łącznik szeregowania
 Beacon, rotating	Lampa obrotowa
@@ -118,7 +119,6 @@ Bonding conductor {} refers to the unknown bonding point {}	Przewód wyrównawcz
 Bonding conductor {} – {} has no cross-section	Przewód wyrównawczy {} – {} nie ma przekroju
 Bonding conductor {} – {} has {} mm², at least {} mm² are required	Przewód wyrównawczy {} – {} ma {} mm², wymagane jest co najmniej {} mm²
 Both ends	Oba końce
-Brake	Hamulec
 Brake (electromagnetic)	Hamulec (elektromagnetyczny)
 Brake torque	Moment hamowania
 Brake voltage	Napięcie hamulca
@@ -133,6 +133,8 @@ Bridge rectifier, form B	Prostownik mostkowy, forma B
 Bridge rectifier, form C	Prostownik mostkowy, forma C
 Bridge rectifier, form D	Prostownik mostkowy, forma D
 Build the floor plans of the sheets as a building with levels and rooms in the layout, with their doors and devices; such a sheet becomes the installation plan page of its level	Zbuduj rzuty z arkuszy jako budynek z poziomami i pomieszczeniami w przestrzeni montażowej, z ich drzwiami i urządzeniami; taki arkusz staje się stroną planu instalacji swojego poziomu
+Building (levels and rooms as locations)	Budynek (kondygnacje i pomieszczenia jako miejsca montażu)
+Building 1	Budynek 1
 Buildings, levels and shafts	Budynki, kondygnacje i szyby
 Bundle	Wiązka
 Bundle list	Lista wiązek
@@ -232,9 +234,11 @@ Circuit breaker 4-pole	Wyłącznik nadprądowy 4-biegunowy
 Circuit diagrams	Schematy obwodów
 Circuits, protective devices, switches and terminals labelled	Obwody, zabezpieczenia, łączniki i zaciski oznaczone
 Circular milling	Frezowanie po okręgu
+Classes of the edition of 2019 after the inherent function: -KF1 relay, -QA1 contactor, -SJ1 push button	Klasy wydania z 2019 roku według funkcji właściwej: -KF1 przekaźnik, -QA1 stycznik, -SJ1 przycisk
 Clip / snap-on	Zatrzask
 Clockwise	Obroty w prawo
 Cloud	Chmurka
+Clutch	Sprzęgło
 Clutch (electromagnetic)	Sprzęgło (elektromagnetyczne)
 Coil and timing	Cewka i charakterystyka czasowa
 Coil voltage type	Rodzaj napięcia cewki
@@ -244,6 +248,7 @@ Column Segment is missing	Brak kolumny Segment
 Column {} cannot be changed	Nie można zmienić kolumny {}
 Commissioning date	Data uruchomienia
 Communication	Komunikacja
+Communication and data	Komunikacja i dane
 Communication module	Moduł komunikacyjny
 Compact enclosure (wall-mounted)	Obudowa kompaktowa (naścienna)
 Completed	Zakończono
@@ -298,6 +303,7 @@ Control voltage type	Rodzaj napięcia sterowania
 Conventional touch voltage limit UL (V)	Umowne napięcie dotykowe dopuszczalne UL (V)
 Converted from file format {} to {}: {}	Przekonwertowano z formatu pliku {} na {}: {}
 Conveyor	Przenośnik
+Conveyors	Przenośniki
 Coolant	Chłodziwo
 Cooler	Chłodnica
 Cooling method	Sposób chłodzenia
@@ -322,7 +328,6 @@ Counter switch NO	Łącznik licznikowy, zwierny
 Country of origin	Kraj pochodzenia
 Cover	Strona tytułowa
 Cover and front matter	Strona tytułowa i część wstępna
-Cover sheet	Strona tytułowa
 Cover sheet, single-line overview, schematic pages, bill of materials, enclosure climate and short circuit reports	Strona tytułowa, przegląd jednokreskowy, strony schematu, zestawienie materiałów, raporty klimatyzacji obudowy i zwarć
 Cover sheet, table of contents, schematic pages with function and location, device list, bill of materials, terminal and cable diagrams	Strona tytułowa, spis treści, strony schematu z funkcją i miejscem montażu, lista urządzeń, zestawienie materiałów, schematy zacisków i kabli
 Create projects	Tworzenie projektów
@@ -357,7 +362,9 @@ DC -	DC -
 DC control circuits should be blue (IEC 60204-1, 13.2.4)	Obwody sterowania DC powinny być niebieskie (IEC 60204-1, 13.2.4)
 DC control circuits should be blue (NFPA 79, 13.2.4)	Obwody sterowania DC powinny być niebieskie (NFPA 79, 13.2.4)
 DC/DC converter	Przetwornica DC/DC
+DIN 40719-2 / IEC 61346-2 (older schematics)	DIN 40719-2 / IEC 61346-2 (starsze schematy)
 DWG export failed: {}	Eksport DWG nie powiódł się: {}
+Data or antenna outlet	Gniazdo danych lub antenowe
 Data outlet	Gniazdo danych
 Data sheet	Karta katalogowa
 Date of the approval of the last revision	Data zatwierdzenia ostatniej rewizji
@@ -404,7 +411,6 @@ Digital input / output module	Moduł wejść / wyjść cyfrowych
 Digital input module	Moduł wejść cyfrowych
 Digital output module	Moduł wyjść cyfrowych
 Dimmer (installation)	Ściemniacz (instalacyjny)
-Diode	Dioda
 Directional valve	Zawór rozdzielający
 Disconnect switch 3-pole (NFPA)	Rozłącznik 3-biegunowy (NFPA)
 Disconnect terminal	Zacisk rozłączalny
@@ -422,7 +428,6 @@ Displacement	Objętość robocza
 Distribution board	Rozdzielnica
 Distribution board (IEC 61439)	Rozdzielnica (IEC 61439)
 Division by zero in the formula	Dzielenie przez zero w formule
-Document	Dokument
 Document (embedded file)	Dokument (plik osadzony)
 Document A4 portrait	Dokument A4 pionowo
 Document kind	Rodzaj dokumentu
@@ -535,6 +540,8 @@ Fail-safe	Bezpieczny w razie awarii
 Fan 1-phase	Wentylator 1-fazowy
 Fan 3-phase	Wentylator 3-fazowy
 Fan 3-phase, 6 terminals	Wentylator 3-fazowy, 6 zacisków
+Feeder 1	Odpływ 1
+Feeder 2	Odpływ 2
 Ferrule	Tulejka kablowa
 Ferrule from	Tulejka kablowa od
 Ferrule to	Tulejka kablowa do
@@ -556,6 +563,7 @@ Filter rating	Dokładność filtracji
 Fire barriers and protection against thermal effects	Przegrody ogniowe i ochrona przed skutkami cieplnymi
 Firmware version	Wersja oprogramowania układowego
 First end only	Tylko pierwszy koniec
+First floor	Pierwsze piętro
 Fitting	Złączka
 Fittings	Złączki
 Flame retardant	Trudnopalny
@@ -570,6 +578,7 @@ Floor-standing baying system	System szaf szeregowych (stojących)
 Flow	Przepływ
 Flow control valve, adjustable	Zawór dławiący, regulowany
 Flow rate	Natężenie przepływu
+Flow sensor	Czujnik przepływu
 Flow switch NC	Czujnik przepływu, rozwierny
 Flow switch NO	Czujnik przepływu, zwierny
 Flow switch NO (NFPA)	Czujnik przepływu, zwierny (NFPA)
@@ -606,8 +615,10 @@ Function and location	Funkcja i miejsce montażu
 Function category	Kategoria funkcji
 Function of the page	Funkcja strony
 Function, installation site and location	Funkcja, miejsce instalacji i miejsce montażu
+Functional assignment	Przyporządkowanie funkcjonalne
+Functional assignment (==)	Przyporządkowanie funkcjonalne (==)
 Functional bonding	Połączenia wyrównawcze funkcjonalne
-Fuse	Bezpiecznik
+Further reference designations	Dalsze oznaczenia referencyjne
 Fuse (NFPA)	Bezpiecznik (NFPA)
 Fuse (single-line)	Bezpiecznik (jednokreskowy)
 Fuse 2-pole	Bezpiecznik 2-biegunowy
@@ -660,6 +671,7 @@ Generic function	Funkcja ogólna
 Graphics A4 portrait	Grafika A4 pionowo
 Greenline	Greenline
 Grid and system protection relay (voltage and frequency)	Przekaźnik zabezpieczenia sieci i instalacji (napięcie i częstotliwość)
+Ground floor	Parter
 Grounded conductors must be white or grey (NFPA 79, 13.2.3)	Przewody uziemione muszą być białe lub szare (NFPA 79, 13.2.3)
 HMI	HMI
 HTML document for printing	Dokument HTML do druku
@@ -672,9 +684,11 @@ Harness nailboard drawing to scale (SVG)	Rysunek deski montażowej wiązki w ska
 Harness {}: connection {} – {} does not exist in the schematic	Wiązka {}: połączenie {} – {} nie istnieje na schemacie
 Hazardous area zone	Strefa zagrożenia wybuchem
 Heat exchanger	Wymiennik ciepła
+Heater	Grzałka
 Heating (W)	Ogrzewanie (W)
 Heating element	Element grzejny
 Heating element three-phase	Element grzejny trójfazowy
+Heating, ventilation and air conditioning	Ogrzewanie, wentylacja i klimatyzacja
 Higher-level product (-)	Produkt nadrzędny (-)
 Higher-level product of the page	Produkt nadrzędny strony
 Highest (°C)	Najwyższa (°C)
@@ -691,6 +705,7 @@ Horn (NFPA)	Syrena (NFPA)
 Horn / buzzer	Syrena / brzęczyk
 Horn / buzzer HA (GB)	Syrena / brzęczyk HA (GB)
 Horn / buzzer HA (GOST)	Syrena / brzęczyk HA (GOST)
+Horn, buzzer, bell	Syrena, brzęczyk, dzwonek
 Hose	Wąż
 Hose configuration	Konfiguracja węży
 Hose defaults	Wartości domyślne węży
@@ -716,6 +731,8 @@ I sc max (A)	I sc maks. (A)
 IEC 60204-1 (machinery: phases BK, DC control BU)	IEC 60204-1 (maszyny: przewody fazowe BK, sterowanie DC BU)
 IEC 60445 (phases BN, BK, GY)	IEC 60445 (przewody fazowe BN, BK, GY)
 IEC 61131-3 (%IX0.0 / %QX0.0)	IEC 61131-3 (%IX0.0 / %QX0.0)
+IEC 81346-2:2009, one letter	IEC 81346-2:2009, jedna litera
+IEC 81346-2:2009, two letters	IEC 81346-2:2009, dwie litery
 IP address	Adres IP
 Id {} is used more than once	Identyfikator {} jest używany więcej niż raz
 Ik max (A)	Ik max (A)
@@ -739,6 +756,7 @@ Indicator lamp, flashing	Lampka sygnalizacyjna, migająca
 Inductive sensor, 2-wire	Czujnik indukcyjny, 2-przewodowy
 Inductive sensor, 3-wire	Czujnik indukcyjny, 3-przewodowy
 Inductor	Cewka (indukcyjność)
+Inductor, choke	Cewka, dławik
 Industrial control panels for North America: listed components, AWG cross-sections, conductor colours	Przemysłowe szafy sterownicze dla Ameryki Północnej: komponenty z listy UL, przekroje AWG, kolory przewodów
 Info	Informacja
 Initial value	Wartość początkowa
@@ -781,6 +799,7 @@ Invalid length {}	Nieprawidłowa długość {}
 Invalid property key: {}	Nieprawidłowy klucz właściwości: {}
 Inverter / charger	Falownik / ładowarka
 Inverter DC/AC	Falownik DC/AC
+Inverter, DC/DC converter, charge controller	Falownik, przetwornica DC/DC, regulator ładowania
 Isolating and switching devices in the right places	Urządzenia odłączające i łączeniowe we właściwych miejscach
 Item	Element
 Item ID	Identyfikator pozycji
@@ -816,11 +835,15 @@ Legend plate text	Tekst tabliczki opisowej
 Length (m)	Długość (m)
 Length (mm)	Długość (mm)
 Length known (not calculated)	Długość znana (nie obliczona)
+Letter codes of the device tags	Kody literowe oznaczeń urządzeń
 Letter landscape	Letter poziomo
 Letters (A, B, C)	Litery (A, B, C)
+Letters before IEC 81346: -K1 relay and contactor, -H1 signal lamp, -V1 diode, -Y1 solenoid valve	Litery sprzed IEC 81346: -K1 przekaźnik i stycznik, -H1 lampka sygnalizacyjna, -V1 dioda, -Y1 zawór elektromagnetyczny
+Level sensor	Czujnik poziomu
 Level switch	Łącznik poziomu
 Lifecycle state	Stan cyklu życia
 Light source	Źródło światła
+Lighting	Oświetlenie
 Lighting outlet	Wypust oświetleniowy
 Limit switch NC (NFPA)	Wyłącznik krańcowy NC (NFPA)
 Limit switch NO (NFPA)	Wyłącznik krańcowy NO (NFPA)
@@ -833,6 +856,7 @@ Loads behind it: {}	Odbiorniki za nim: {}
 Location of the page	Miejsce montażu strony
 Longest RCD trip time at 5 × IΔn (ms)	Najdłuższy czas zadziałania RCD przy 5 × IΔn (ms)
 Longest RCD trip time at IΔn (ms)	Najdłuższy czas zadziałania RCD przy IΔn (ms)
+Low voltage main distribution	Główna rozdzielnica niskiego napięcia
 Low-voltage switchgear assemblies: rated diversity, temperature rise, documentation	Rozdzielnice i sterownice niskonapięciowe: znamionowy współczynnik obciążenia, przyrost temperatury, dokumentacja
 Lowest insulation resistance of the mains (MΩ)	Najmniejsza rezystancja izolacji sieci (MΩ)
 Lubricant	Środek smarny
@@ -851,18 +875,21 @@ Macro	Makro
 Magnetic sensor	Czujnik magnetyczny
 Magnetic trip current	Prąd wyzwalania elektromagnetycznego
 Main bonding	Połączenia wyrównawcze ochronne główne
+Main classes of the edition of 2009, as most schematics use them: -K1 relay, -Q1 contactor, -S1 push button	Klasy główne wydania z 2009 roku, jak używa ich większość schematów: -K1 przekaźnik, -Q1 stycznik, -S1 przycisk
 Main contact 1-pole	Styk główny 1-biegunowy
 Main contacts 3-pole	Styki główne 3-biegunowe
 Main contacts 3-pole (NFPA)	Styki główne 3-biegunowe (NFPA)
 Main contacts 3-pole NC	Styki główne 3-biegunowe, rozwierne
 Main contacts 3-pole, automatic tripping	Styki główne 3-biegunowe, wyzwalanie samoczynne
 Main contacts 4-pole	Styki główne 4-biegunowe
+Main distribution board	Rozdzielnica główna
 Main function	Funkcja główna
 Main function with contact image	Funkcja główna z obrazem styków
 Main switch	Wyłącznik główny
 Main switch 1-pole	Wyłącznik główny 1-biegunowy
 Main switch 2-pole	Wyłącznik główny 2-biegunowy
 Main switch 3-pole	Wyłącznik główny 3-biegunowy
+Main switchboard	Główna tablica rozdzielcza
 Mains	Sieć
 Mains and delta contactor	Stycznik sieciowy i stycznik trójkąta
 Mains frequency	Częstotliwość sieci
@@ -878,6 +905,7 @@ Manual switch NO	Łącznik ręczny, zwierny
 Manual switch NO, latching	Łącznik ręczny, zwierny, z zatrzaskiem
 Manual work	Praca ręczna
 Manufacturer's table	Tabela producenta
+Manufacturing line (stations as levels)	Linia produkcyjna (stacje jako poziomy)
 Marking (CSV)	Oznaczenia (CSV)
 Marking (Excel)	Oznaczenia (Excel)
 Mating faces	Strony styku
@@ -899,8 +927,11 @@ Measuring transducer	Przetwornik pomiarowy
 Mechanical data	Dane mechaniczne
 Mechanical endurance (operating cycles)	Trwałość mechaniczna (cykle łączeniowe)
 Medium temperature range	Zakres temperatury medium
+Medium voltage	Średnie napięcie
+Medium voltage switchgear	Rozdzielnica średniego napięcia
 Message levels	Poziomy komunikatów
 Metal cable carrier	Metalowy nośnik kabli
+Meter	Miernik
 Minimum ambient temperature	Minimalna temperatura otoczenia
 Minimum bending radius	Minimalny promień gięcia
 Minimum clearance	Minimalny odstęp
@@ -911,8 +942,8 @@ Mirrored	Odbite lustrzanie
 Mission time	Czas misji
 Moisture	Wilgotność
 Moment of inertia	Moment bezwładności
+Monitoring and protection	Monitorowanie i zabezpieczenia
 Motion detector	Czujnik ruchu
-Motor	Silnik
 Motor (NFPA)	Silnik (NFPA)
 Motor (single-line)	Silnik (jednokreskowy)
 Motor 1-phase	Silnik 1-fazowy
@@ -1069,6 +1100,7 @@ OpenDocument file	Plik OpenDocument
 Operating hours	Godziny pracy
 Operating range of the coil	Zakres pracy cewki
 Operator desk	Pulpit operatorski
+Operator panel	Panel operatorski
 Option {} is inactive: its content is hidden	Opcja {} jest nieaktywna: jej zawartość jest ukryta
 Option {}: {}	Opcja {}: {}
 Option {}: {} assigned objects no longer exist	Opcja {}: przypisane obiekty, które już nie istnieją: {}
@@ -1076,6 +1108,7 @@ Optocoupler	Transoptor
 Order numbers	Numery zamówieniowe
 Order status	Status zamówienia
 Ordered	Zamówione
+Other aspect (#)	Inny aspekt (#)
 Other bus device	Inne urządzenie magistrali
 Other module	Inny moduł
 Other properties	Inne właściwości
@@ -1158,12 +1191,15 @@ Page property of the property database (by key)	Właściwość strony z bazy dan
 Page structure (=A1+CAB1)	Struktura strony (=A1+CAB1)
 Page {}	Strona {}
 Page {} has no single-line symbols	Strona {} nie zawiera symboli jednokreskowych
+Page {} is released: unlock it to rename its devices	Strona {} jest wydana: odblokuj ją, aby zmienić nazwy jej urządzeń
 Page {} shows an enclosure that no longer exists	Strona {} pokazuje obudowę, która już nie istnieje
 Page {}: its enclosure no longer exists	Strona {}: jej obudowa już nie istnieje
 Page {}: mounting layout pages stay in the main project	Strona {}: strony zabudowy szafy pozostają w projekcie głównym
 Page {}: unknown symbol {}	Strona {}: nieznany symbol {}
 Pages of subproject {} cannot be taken out again	Stron podprojektu {} nie można ponownie wydzielić
 Pages: names and ranges, e.g. 1-3, 5 (default: all pages)	Strony: nazwy i zakresy, np. 1-3, 5 (domyślnie: wszystkie strony)
+Panel 1	Szafa 1
+Panel 2	Szafa 2
 Panel layout in 3D (IFC)	Zabudowa szafy w 3D (IFC)
 Panel layout in 3D (IGES)	Zabudowa szafy w 3D (IGES)
 Panel layout in 3D (JT)	Zabudowa szafy w 3D (JT)
@@ -1199,6 +1235,7 @@ Photoelectric sensor, diffuse, 4-wire	Czujnik fotoelektryczny odbiciowy, 4-przew
 Photoelectric sensor, retro-reflective, 3-wire	Czujnik fotoelektryczny refleksyjny z odbłyśnikiem, 3-przewodowy
 Photoelectric sensor, retro-reflective, 4-wire	Czujnik fotoelektryczny refleksyjny z odbłyśnikiem, 4-przewodowy
 Photoresistor (LDR)	Fotorezystor (LDR)
+Photovoltaics	Fotowoltaika
 Pick-up power	Moc załączania
 Pick-up time	Czas zadziałania
 Pilot lamp PL (JIS)	Lampka sygnalizacyjna PL (JIS)
@@ -1223,6 +1260,7 @@ Plug female socket	Gniazdo żeńskie wtyku
 Plug male pin	Pin męski wtyku
 Plug pin and socket	Pin i gniazdo wtyku
 Plug tag, e.g. -X10 (default: all plugs)	Oznaczenie złącza, np. -X10 (domyślnie: wszystkie złącza)
+Plug, socket outlet	Wtyczka, gniazdo wtyczkowe
 Plug-in jumper	Mostek wtykowy
 Plug: female socket	Wtyk: gniazdo żeńskie
 Plug: male pin	Wtyk: pin męski
@@ -1270,6 +1308,7 @@ Power supply	Zasilanie
 Power supply AC/DC	Zasilacz AC/DC
 Power supply and transformers	Zasilanie i transformatory
 Power supply load budget	Bilans obciążenia zasilaczy
+Power supply system (feeders as levels)	System zasilania (odpływy jako poziomy)
 PowerPoint presentation	Prezentacja programu PowerPoint
 Pre-arcing energy	Energia przedłukowa
 Preset counter, 1 stage	Licznik nastawny, 1-stopniowy
@@ -1279,6 +1318,7 @@ Pressure gauge	Manometr
 Pressure line	Przewód ciśnieniowy
 Pressure regulator	Zawór redukcyjny
 Pressure relief valve	Zawór przelewowy
+Pressure sensor	Czujnik ciśnienia
 Pressure switch	Presostat
 Pressure switch NC	Presostat, rozwierny
 Pressure switch NO	Presostat NO
@@ -1296,7 +1336,7 @@ Process range end	Koniec zakresu procesowego
 Process range start	Początek zakresu procesowego
 Procurement	Zaopatrzenie
 Procurement order list (CSV)	Lista zamówień zaopatrzenia (CSV)
-Product	Produkt
+Production line 1	Linia produkcyjna 1
 Production of {}{} failed: {}	Produkcja {}{} nie powiodła się: {}
 Production wire list (CSV)	Produkcyjna lista przewodów (CSV)
 Project description	Opis projektu
@@ -1375,6 +1415,7 @@ Rated short-time withstand current	Znamionowy prąd krótkotrwały wytrzymywany
 Rated speed	Prędkość znamionowa
 Rated torque	Moment znamionowy
 Rectangular punch	Stempel prostokątny
+Rectifier	Prostownik
 Rectifier / inverter AC/DC, bidirectional	Prostownik / falownik AC/DC, dwukierunkowy
 Redline	Redline
 Redundancy	Redundancja
@@ -1408,7 +1449,6 @@ Residual current device 2-pole	Wyłącznik różnicowoprądowy 2-biegunowy
 Residual current device 3-pole	Wyłącznik różnicowoprądowy 3-biegunowy
 Residual current device 4-pole	Wyłącznik różnicowoprądowy 4-biegunowy
 Residual current type	Typ wyłącznika różnicowoprądowego
-Resistor	Rezystor
 Response time	Czas reakcji
 Return / exhaust line	Przewód powrotny / odpowietrzający
 Revision overview (changes)	Przegląd rewizji (zmiany)
@@ -1427,6 +1467,9 @@ Rockwell (Local:1:I.Data.0)	Rockwell (Local:1:I.Data.0)
 Roller switch NC	Łącznik rolkowy, rozwierny
 Roller switch NO	Łącznik rolkowy, zwierny
 Roof top	Dach
+Room 001	Pomieszczenie 001
+Room 002	Pomieszczenie 002
+Room 101	Pomieszczenie 101
 Room floor	Podłoga pomieszczenia
 Room {} stands outside the plot boundary	Pomieszczenie {} stoi poza granicą działki
 Round punch	Stempel okrągły
@@ -1445,6 +1488,7 @@ SVG image (one page)	Obraz SVG (jedna strona)
 Saddle jumper	Mostek wtykowy
 Safe torque off (STO)	Bezpieczne wyłączenie momentu (STO)
 Safety	Bezpieczeństwo
+Safety and security	Bezpieczeństwo i ochrona
 Safety category	Kategoria bezpieczeństwa
 Safety function {} has no subsystems	Funkcja bezpieczeństwa {} nie ma podsystemów
 Safety function {} reaches PL {}, PL {} is required	Funkcja bezpieczeństwa {} osiąga PL {}, wymagany jest PL {}
@@ -1502,6 +1546,7 @@ Semiconductor contactor 3-pole	Stycznik półprzewodnikowy 3-biegunowy
 Sensing distance	Zasięg działania
 Sensing principle	Zasada detekcji
 Sensor and measurement	Czujniki i pomiary
+Sensor, measuring transducer	Czujnik, przetwornik pomiarowy
 Sensors	Czujniki
 Sequential (1, 2, 3 …)	Kolejno (1, 2, 3 …)
 Serial number	Numer seryjny
@@ -1549,11 +1594,14 @@ Skipped	Pominięto
 Sliding to the left	Przesuwne w lewo
 Sliding to the right	Przesuwne w prawo
 Smoke alarm	Czujka dymu
+Smoke detector	Czujka dymu
 Socket outlet	Gniazdo wtyczkowe
 Socket outlet three-phase	Gniazdo wtyczkowe trójfazowe
+Socket outlets and power	Gniazda wtyczkowe i zasilanie
 Socket side (female)	Strona gniazd (żeńska)
 Soft starter	Układ łagodnego rozruchu
 Solar charge controller	Regulator ładowania solarnego
+Solenoid	Elektromagnes
 Solenoid (NFPA)	Elektromagnes (NFPA)
 Solenoid actuator	Elektromagnes
 Solenoid valve coil	Cewka zaworu elektromagnetycznego
@@ -1580,6 +1628,9 @@ Start date	Data rozpoczęcia
 Starting current ratio	Krotność prądu rozruchowego
 Starting torque	Moment rozruchowy
 State of the project: draft, in review, approved, released	Stan projektu: projekt, w przeglądzie, zatwierdzony, wydany
+Station 10: feeding	Stacja 10: podawanie
+Station 20: assembly	Stacja 20: montaż
+Station 30: testing	Stacja 30: testowanie
 Station name (PROFINET)	Nazwa urządzenia (PROFINET)
 Station name {} is used {} times	Nazwa stacji {} jest używana {} razy
 Station {} is not connected to bus {}	Stacja {} nie jest połączona z magistralą {}
@@ -1603,11 +1654,13 @@ Structure identifier {} contains the sign {} of a page aspect: page designations
 Structure identifier {} is not defined in the structure management	Identyfikator struktury {} nie jest zdefiniowany w zarządzaniu strukturą
 Structure identifier {} must not contain blanks or the signs = + - & # / :	Identyfikator struktury {} nie może zawierać spacji ani znaków = + - & # / :
 Structure identifiers	Identyfikatory struktury
+Subclasses of the edition of 2009: -KF1 relay, -QA1 contactor, -SF1 push button	Podklasy wydania z 2009 roku: -KF1 przekaźnik, -QA1 stycznik, -SF1 przycisk
 Subnet mask	Maska podsieci
 Subproject {} is already out	Podprojekt {} jest już wydzielony
 Subproject {} is being edited outside (since {})	Podprojekt {} jest edytowany zewnętrznie (od {})
 Subproject {} was not taken out of this project	Podprojekt {} nie został wydzielony z tego projektu
 Subproject {}: {} of its pages no longer exist	Podprojekt {}: strony, które już nie istnieją: {}
+Substation 1	Podstacja 1
 Substitute value	Wartość zastępcza
 Subsystem {} has no devices	Podsystem {} nie ma urządzeń
 Suction line	Przewód ssawny
@@ -1617,6 +1670,7 @@ Supplementary bonding	Połączenia wyrównawcze ochronne dodatkowe
 Supplementary field	Pole dodatkowe
 Supplementary fields	Pola dodatkowe
 Suppliers	Dostawcy
+Supply and metering	Zasilanie i pomiary
 Supply network	Układ sieci
 Supply voltage	Napięcie zasilania
 Supply {} V / 50 Hz, TN-S	Zasilanie {} V / 50 Hz, TN-S
@@ -1640,7 +1694,6 @@ Switching frequency	Częstość łączeń
 Switching output	Wyjście łączeniowe
 Syntax error in the formula at {}	Błąd składni w formule w miejscu {}
 T-junction on page {} does not fit its wires: it needs one wire in its direction, two across and no connection point there	Trójnik na stronie {} nie pasuje do swoich przewodów: potrzebuje jednego przewodu w swoim kierunku, dwóch poprzecznych i braku punktu przyłączenia w tym miejscu
-Table of contents	Spis treści
 Tabloid landscape	Tabloid poziomo
 Tachometer	Obrotomierz
 Tank	Zbiornik
@@ -1652,6 +1705,7 @@ Target	Cel
 Temperature	Temperatura
 Temperature controller	Regulator temperatury
 Temperature range	Zakres temperatury
+Temperature sensor	Czujnik temperatury
 Temperature switch	Termostat
 Temperature switch NC	Termostat NC
 Temperature switch NO (NFPA)	Termostat, zwierny (NFPA)
@@ -1708,6 +1762,7 @@ The index of the project names no file layout: it was not written by OpenECraft	
 The item is no frame in an opening of a side wall	Element nie jest ramką w otworze ściany bocznej
 The kind of the devices drawn as {} in floor plans: they stand in their rooms as device connection boxes	Rodzaj urządzeń narysowanych na rzutach jako {}: stoją w swoich pomieszczeniach jako puszki przyłączeniowe urządzeń
 The last page cannot be deleted	Nie można usunąć ostatniej strony
+The letter code scheme needs a name	System kodów literowych musi mieć nazwę
 The levels of multi-level terminals: terminals with the same number were put on levels in their order	Poziomy zacisków wielopoziomowych: zaciski o tym samym numerze umieszczono na poziomach w ich kolejności
 The macro box has no items left	Ramka makra nie zawiera już żadnych elementów
 The netlist has no component {} with connected pins	Lista połączeń nie zawiera komponentu {} z podłączonymi pinami
@@ -1789,6 +1844,7 @@ Touch sensor, 2-wire	Czujnik dotykowy, 2-przewodowy
 Touch sensor, 3-wire	Czujnik dotykowy, 3-przewodowy
 Transformation ratio	Przekładnia
 Transformer (single-line)	Transformator (jednokreskowy)
+Transformer 1	Transformator 1
 Transformer 1-phase with screen	Transformator 1-fazowy z ekranem
 Transformer 1-phase, centre tap	Transformator 1-fazowy, odczep środkowy
 Transformer 1-phase, multiple taps	Transformator 1-fazowy, wiele odczepów
@@ -1827,7 +1883,9 @@ Twin ferrule {} mm² {}	Tulejka podwójna {} mm² {}
 Twin ferrules	Tulejki podwójne
 Two connection symbols on page {} lie on the same point	Dwa symbole połączeń na stronie {} leżą w tym samym punkcie
 Two-way switch (installation)	Łącznik schodowy (instalacyjny)
+Type designation (%)	Oznaczenie typu (%)
 Type numbers	Numery typów
+Type of the part (%)	Typ artykułu (%)
 U max (V)	U maks. (V)
 U mean (V)	U śr. (V)
 U min (V)	U min. (V)
@@ -1858,6 +1916,7 @@ Utilization category	Kategoria użytkowania
 Vacuum	Próżnia
 Valve function	Funkcja zaworu
 Valve terminal	Wyspa zaworowa
+Valve, solenoid valve	Zawór, zawór elektromagnetyczny
 Var-hour meter	Licznik energii biernej
 Varistor	Warystor
 Varmeter	Waromierz
@@ -2217,11 +2276,14 @@ yellow	żółty
 {}: terminals {} are {} mm above the floor, at least {} mm required	{}: zaciski {} znajdują się {} mm nad podłogą, wymagane co najmniej {} mm
 {}: the busbar system with {} bars joins {} conductors ({}): short circuit	{}: system szyn zbiorczych z {} szynami łączy {} przewody ({}): zwarcie
 {}: the busbar {} of earth electrode {} does not exist	{}: szyna {} uziomu {} nie istnieje
+{}: the class {} has the letter code {} in {}	{}: klasa {} ma kod literowy {} w {}
 {}: the cutout for {} reaches over the joint between the door leaves and is cut by hand	{}: wycięcie dla {} wystaje poza szczelinę między skrzydłami drzwi i jest wykonywane ręcznie
 {}: the device {} of PV array {} does not exist	{}: urządzenie {} instalacji PV {} nie istnieje
 {}: the earthing busbar {} of PV array {} does not exist	{}: szyna uziemiająca {} pola PV {} nie istnieje
 {}: the freestanding PV array {} stands on {}	{}: naziemne pole PV {} stoi na {}
 {}: the freestanding PV arrays {} and {} stand on each other	{}: naziemne pola PV {} i {} nachodzą na siebie
+{}: the further designation {} is not a reference designation	{}: dalsze oznaczenie {} nie jest oznaczeniem referencyjnym
+{}: the further designation {} is the tag of another device	{}: dalsze oznaczenie {} jest oznaczeniem innego urządzenia
 {}: the generator junction box {} of PV array {} does not exist	{}: skrzynka przyłączeniowa generatora {} pola PV {} nie istnieje
 {}: the lightning protection has no earth electrode	{}: ochrona odgromowa nie ma uziomu
 {}: the lightning protection has no walls to run along: the building has no rooms or roofs	{}: ochrona odgromowa nie ma ścian, wzdłuż których biegnie: budynek nie ma pomieszczeń ani dachów
@@ -2230,6 +2292,7 @@ yellow	żółty
 {}: the strings of PV array {} connect {} modules, the array has {}	{}: łańcuchy instalacji PV {} łączą {} modułów, instalacja ma {}
 {}: the {} ({} x {} mm) is larger than the working area of {}	{}: {} ({} x {} mm) jest większa niż obszar roboczy {}
 {}: the {} is {} mm thick, {} takes at most {} mm	{}: {} ma grubość {} mm, {} przyjmuje maks. {} mm
+{}: there is no letter-code class {}	{}: nie ma klasy kodu literowego {}
 {}: voltage drop {} V ({} %) above {} %	{}: spadek napięcia {} V ({} %) powyżej {} %
 {}: wire colour {} differs from the potential definition ({})	{}: kolor przewodu {} różni się od definicji potencjału ({})
 {}: wire without core designation	{}: przewód bez oznaczenia żyły

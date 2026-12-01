@@ -1,14 +1,20 @@
-//! Structure identifiers (IEC 81346): a device tag such as `=A1++HALL1+CAB1-U1-K1`
-//! names the function (`=A1`), the installation site (`++HALL1`), the location
-//! (`+CAB1`), the higher-level product (`-U1`) and the device itself (`-K1`).
+//! Structure identifiers (IEC 81346): a device tag such as
+//! `==PRD=A1++HALL1+CAB1#S1-U1-K1` names the functional assignment (`==PRD`), the
+//! function (`=A1`), the installation site (`++HALL1`), the location (`+CAB1`), an
+//! other aspect (`#S1`), the higher-level product (`-U1`) and the device itself (`-K1`).
+//! An identifier may have levels separated by `.` (`=A1.P2`), shown as a tree.
 //!
 //! Tags are stored complete. Pages carry a structure; on a page a tag is shown
 //! without the aspects that equal the page's, and aspects missing in an entered tag
-//! are taken from the page.
+//! are taken from the page. Pages also carry a document kind (`&EFS`, IEC 61355) in
+//! their full name; the type aspect (`%`, IEC 81346-1:2022) of a device is set for it or
+//! is the type of its part ([`type_designation`]). A device can have further reference
+//! designations in other structures ([`further_designations`]).
 //!
 //! The structure management of the project ([`Structures`]) holds the defined
 //! identifiers with their descriptions, the aspects the pages use (set by a
-//! [`Template`]) and the work areas that limit the pages and devices shown.
+//! [`Template`]), the work areas that limit the pages and devices shown and the letter
+//! codes of the tags (`crate::letter_codes`).
 //!
 //! Page aspects ([`PAGE_ASPECTS`]) such as the document kind (`&EFS`, IEC 61082 /
 //! IEC 61355) belong to the page designation only: `=A1+CAB1&EFS/3` names the page,
@@ -21,22 +27,26 @@ use crate::model::{natural_cmp, Page, PageKind, Project};
 use std::collections::{BTreeMap, BTreeSet};
 
 impl Aspect {
-    pub const ALL: [Aspect; 4] = [Aspect::Function, Aspect::Installation, Aspect::Location, Aspect::Product];
+    pub const ALL: [Aspect; 6] = [Aspect::Assignment, Aspect::Function, Aspect::Installation, Aspect::Location, Aspect::Other, Aspect::Product];
 
     pub fn prefix(self) -> &'static str {
         match self {
+            Aspect::Assignment => "==",
             Aspect::Function => "=",
             Aspect::Installation => "++",
             Aspect::Location => "+",
+            Aspect::Other => "#",
             Aspect::Product => "-",
         }
     }
 
     pub fn title(self) -> &'static str {
         match self {
+            Aspect::Assignment => tr("Functional assignment"),
             Aspect::Function => tr("Function"),
             Aspect::Installation => tr("Installation site"),
             Aspect::Location => tr("Location"),
+            Aspect::Other => tr("Other aspect"),
             Aspect::Product => tr("Product"),
         }
     }
@@ -44,9 +54,11 @@ impl Aspect {
     /// Name in files and commands.
     pub fn key(self) -> &'static str {
         match self {
+            Aspect::Assignment => "assignment",
             Aspect::Function => "function",
             Aspect::Installation => "installation",
             Aspect::Location => "location",
+            Aspect::Other => "other",
             Aspect::Product => "product",
         }
     }
@@ -64,13 +76,13 @@ impl Aspect {
 }
 
 impl Dt {
-    /// Parses `=A1++HALL1+CAB1-U1-K1`, `+CAB1-K1`, `-K1` …; the product and device
-    /// name start at the first `-`, the last `-` level is the device name.
+    /// Parses `==PRD=A1++HALL1+CAB1#S1-U1-K1`, `+CAB1-K1`, `-K1` …; the product and
+    /// device name start at the first `-`, the last `-` level is the device name.
     pub fn parse(tag: &str) -> Dt {
         let tag = tag.trim();
         let (structure, product) = match tag.find('-') {
             Some(i) => (&tag[..i], &tag[i..]),
-            None if tag.starts_with(['=', '+']) => (tag, ""),
+            None if tag.starts_with(['=', '+', '#']) => (tag, ""),
             None => ("", tag),
         };
         let mut dt = Dt::default();
@@ -87,7 +99,12 @@ impl Dt {
         loop {
             let c = chars.next();
             let next = match c {
+                Some('=') if chars.peek() == Some(&'=') => {
+                    chars.next();
+                    Some(Aspect::Assignment)
+                }
                 Some('=') => Some(Aspect::Function),
+                Some('#') => Some(Aspect::Other),
                 Some('+') if chars.peek() == Some(&'+') => {
                     chars.next();
                     Some(Aspect::Installation)
@@ -124,9 +141,11 @@ impl Dt {
     /// Structure of a page (no device name).
     pub fn of_page(page: &Page) -> Dt {
         Dt {
+            assignment: page.assignment.clone(),
             function: page.function.clone(),
             installation: page.installation.clone(),
             location: page.location.clone(),
+            other: page.other.clone(),
             product: page.product.clone(),
             name: String::new(),
         }
@@ -134,31 +153,34 @@ impl Dt {
 
     /// Sets the structure of a page (cleaned, see [`clean_aspect`]).
     pub fn apply_to(&self, page: &mut Page) {
-        page.function = clean_aspect(&self.function);
-        page.installation = clean_aspect(&self.installation);
-        page.location = clean_aspect(&self.location);
-        page.product = clean_aspect(&self.product);
+        for a in Aspect::ALL {
+            *page_aspect_mut(page, a) = clean_aspect(self.get(a));
+        }
     }
 
     pub fn get(&self, a: Aspect) -> &str {
         match a {
+            Aspect::Assignment => &self.assignment,
             Aspect::Function => &self.function,
             Aspect::Installation => &self.installation,
             Aspect::Location => &self.location,
+            Aspect::Other => &self.other,
             Aspect::Product => &self.product,
         }
     }
 
     pub fn get_mut(&mut self, a: Aspect) -> &mut String {
         match a {
+            Aspect::Assignment => &mut self.assignment,
             Aspect::Function => &mut self.function,
             Aspect::Installation => &mut self.installation,
             Aspect::Location => &mut self.location,
+            Aspect::Other => &mut self.other,
             Aspect::Product => &mut self.product,
         }
     }
 
-    /// `=A1++HALL1+CAB1-U1` (empty without structure).
+    /// `==PRD=A1++HALL1+CAB1#S1-U1` (empty without structure).
     pub fn structure(&self) -> String {
         Aspect::ALL.into_iter().filter(|a| !self.get(*a).is_empty()).map(|a| a.format(self.get(a))).collect()
     }
@@ -198,7 +220,7 @@ impl Dt {
 
 /// Removes prefix signs and blanks from an entered aspect (`"=A1 "` → `"A1"`).
 pub fn clean_aspect(s: &str) -> String {
-    s.trim().trim_start_matches(['=', '+', '-']).replace(' ', "")
+    s.trim().trim_start_matches(['=', '+', '-', '#']).replace(' ', "")
 }
 
 /// Signs that separate the aspects of a tag or a page designation.
@@ -208,7 +230,7 @@ const SIGNS: [char; 6] = ['=', '+', '&', '#', '/', ':'];
 /// prefix. Blanks and the signs that separate the aspects of a tag are refused
 /// instead of dropped; a product may have levels (`U1-A2`).
 pub fn check_identifier(aspect: Aspect, s: &str) -> Result<String, String> {
-    let id = s.trim().trim_start_matches(['=', '+', '-']);
+    let id = s.trim().trim_start_matches(['=', '+', '-', '#']);
     let bad = |c: char| c.is_whitespace() || c.is_control() || SIGNS.contains(&c) || (c == '-' && aspect != Aspect::Product);
     if id.chars().any(bad) {
         return Err(tr_fmt!("Structure identifier {} must not contain blanks or the signs = + - & # / :", s.trim()));
@@ -216,9 +238,148 @@ pub fn check_identifier(aspect: Aspect, s: &str) -> Result<String, String> {
     Ok(id.to_string())
 }
 
+/// The field of a page that holds `aspect`.
+pub fn page_aspect_mut(page: &mut Page, aspect: Aspect) -> &mut String {
+    match aspect {
+        Aspect::Assignment => &mut page.assignment,
+        Aspect::Function => &mut page.function,
+        Aspect::Installation => &mut page.installation,
+        Aspect::Location => &mut page.location,
+        Aspect::Other => &mut page.other,
+        Aspect::Product => &mut page.product,
+    }
+}
+
 /// Structure of a page, e.g. `=A1+CAB1` (what the devices on it inherit).
 pub fn page_structure(page: &Page) -> String {
     Dt::of_page(page).structure()
+}
+
+/// The device property holding the type designation set for a device.
+pub const TYPE_DESIGNATION: &str = "device.type_designation";
+/// The device property holding the further reference designations of a device.
+pub const FURTHER_DESIGNATIONS: &str = "device.designations";
+
+/// The type aspect of a device (IEC 81346-1:2022, prefix `%`): the one set for the
+/// device, else the type of its part ([`part_type`]).
+pub fn type_designation(prj: &Project, tag: &str) -> Option<String> {
+    let own = prj.devices.get(tag).and_then(|d| d.values.get(TYPE_DESIGNATION)).map(|t| t.trim().trim_start_matches('%').trim()).filter(|t| !t.is_empty());
+    own.map(|t| format!("%{t}")).or_else(|| part_type(prj, tag))
+}
+
+/// The type of the part of a device as type designation: the type number of its first
+/// part, else its part number; None without a part.
+pub fn part_type(prj: &Project, tag: &str) -> Option<String> {
+    let number = &prj.devices.get(tag)?.parts.first()?.number;
+    let part = prj.parts.iter().find(|p| p.number == *number);
+    let ty = part.map(|p| p.type_number.trim()).filter(|t| !t.is_empty()).unwrap_or(number.as_str());
+    (!ty.trim().is_empty()).then(|| format!("%{}", ty.trim()))
+}
+
+/// The further reference designations of a device (IEC 81346-1: an object can have
+/// several, one in each structure it belongs to): `=B2-K5`, or `=B2` when it keeps its
+/// name there; one per line of [`FURTHER_DESIGNATIONS`].
+pub fn further_designations(prj: &Project, tag: &str) -> Vec<String> {
+    prj.devices.get(tag).and_then(|d| d.values.get(FURTHER_DESIGNATIONS)).map(|v| v.lines().map(str::trim).filter(|l| !l.is_empty()).map(str::to_string).collect()).unwrap_or_default()
+}
+
+/// A further designation is a reference designation: it starts with the sign of an
+/// aspect and has no blanks.
+pub fn is_designation(d: &str) -> bool {
+    d.starts_with(['=', '+', '#', '-']) && !d.trim_start_matches(['=', '+', '#', '-']).is_empty() && !d.contains(char::is_whitespace) && Dt::parse(d).tag() == d
+}
+
+/// The devices `tags` grouped by their type designation ([`type_designation`]), the
+/// types in natural order; devices without a part come last under an empty type.
+pub fn type_groups<'a>(prj: &Project, tags: impl IntoIterator<Item = &'a String>) -> Vec<(String, Vec<&'a String>)> {
+    let mut groups: BTreeMap<String, Vec<&String>> = BTreeMap::new();
+    for tag in tags {
+        groups.entry(type_designation(prj, tag).unwrap_or_default()).or_default().push(tag);
+    }
+    let mut v: Vec<(String, Vec<&String>)> = groups.into_iter().collect();
+    v.sort_by(|a, b| a.0.is_empty().cmp(&b.0.is_empty()).then_with(|| natural_cmp(&a.0, &b.0)));
+    v
+}
+
+/// The levels of an identifier, each with the ones above it: `A1.P2.M` →
+/// `A1`, `A1.P2`, `A1.P2.M`; a product also splits at `-` (`U1-A2`).
+pub fn levels(aspect: Aspect, id: &str) -> Vec<String> {
+    let mut v = Vec::new();
+    for (i, c) in id.char_indices() {
+        if i > 0 && (c == '.' || (c == '-' && aspect == Aspect::Product)) {
+            v.push(id[..i].to_string());
+        }
+    }
+    if !id.is_empty() {
+        v.push(id.to_string());
+    }
+    v
+}
+
+/// One step of a structure in a tree: the structure up to this level (`=A1.P2`), the
+/// aspect and identifier of the level and its text (`=A1`, `.P2`).
+#[derive(Clone, Debug, PartialEq)]
+pub struct Step {
+    pub structure: String,
+    pub aspect: Aspect,
+    pub id: String,
+    pub label: String,
+}
+
+/// The steps of a structure (`=A1.P2+CAB1` → `=A1`, `=A1.P2`, `=A1.P2+CAB1`), aspect
+/// by aspect and level by level.
+pub fn steps(structure: &str) -> Vec<Step> {
+    let dt = Dt::parse_structure(structure);
+    let mut above = String::new();
+    let mut v = Vec::new();
+    for a in Aspect::ALL.into_iter().filter(|a| !dt.get(*a).is_empty()) {
+        let mut prev = String::new();
+        for id in levels(a, dt.get(a)) {
+            let label = if prev.is_empty() { a.format(&id) } else { id[prev.len()..].to_string() };
+            v.push(Step { structure: format!("{above}{}", a.format(&id)), aspect: a, id: id.clone(), label });
+            prev = id;
+        }
+        above.push_str(&a.format(dt.get(a)));
+    }
+    v
+}
+
+/// Description of an identifier in the structure management; one without its own
+/// takes the one of the next level above that has one (`A1.P2` from `A1`).
+pub fn description(prj: &Project, aspect: Aspect, id: &str) -> String {
+    levels(aspect, id).iter().rev().filter_map(|l| prj.structures.entry(aspect, l)).map(|e| e.description.clone()).find(|d| !d.is_empty()).unwrap_or_default()
+}
+
+/// The rows of the structure management as a tree: every identifier after the levels
+/// above it, missing levels as rows of their own (`None`), with the depth of each.
+pub fn tree_rows(rows: &[Usage]) -> Vec<(usize, Aspect, String, Option<usize>)> {
+    let mut out: Vec<(usize, Aspect, String, Option<usize>)> = Vec::new();
+    let mut seen: BTreeSet<(Aspect, String)> = BTreeSet::new();
+    let mut order: Vec<usize> = (0..rows.len()).collect();
+    order.sort_by(|&a, &b| rows[a].aspect.cmp(&rows[b].aspect).then_with(|| tree_cmp(&rows[a].id, &rows[b].id)));
+    for i in order {
+        let r = &rows[i];
+        let all = levels(r.aspect, &r.id);
+        for (depth, l) in all.iter().enumerate() {
+            if seen.insert((r.aspect, l.clone())) {
+                let own = (*l == r.id).then_some(i).or_else(|| rows.iter().position(|o| o.aspect == r.aspect && o.id == *l));
+                out.push((depth, r.aspect, l.clone(), own));
+            }
+        }
+    }
+    out
+}
+
+/// Order of identifiers in a tree: level by level, naturally (`A1`, `A1.2`, `A1.10`, `A2`).
+fn tree_cmp(a: &str, b: &str) -> std::cmp::Ordering {
+    let (pa, pb): (Vec<&str>, Vec<&str>) = (a.split(['.', '-']).collect(), b.split(['.', '-']).collect());
+    for (x, y) in pa.iter().zip(&pb) {
+        match natural_cmp(x, y) {
+            std::cmp::Ordering::Equal => {}
+            o => return o,
+        }
+    }
+    pa.len().cmp(&pb.len())
 }
 
 /// An aspect of the page designation that devices do not inherit.
@@ -727,14 +888,14 @@ pub struct Template {
     pub codes: &'static [(&'static str, &'static str, &'static str)],
 }
 
-use Aspect::{Function as F, Installation as I, Location as L, Product as P};
+use Aspect::{Assignment as FA, Function as F, Installation as I, Location as L, Other as O, Product as P};
 pub use crate::model::structure::{Aspect, BoxCorner, BoxLine, Code, Dt, Entry, PageAspect, PageNumbers, StructureBox, Structures, WorkArea};
 
 pub static TEMPLATES: &[Template] = &[
     Template { name: tr_const!("Function and location"), aspects: &[F, L], entries: &[], scheme: "", codes: &[] },
     Template { name: tr_const!("Installation site and location"), aspects: &[I, L], entries: &[], scheme: "", codes: &[] },
     Template { name: tr_const!("Function, installation site and location"), aspects: &[F, I, L], entries: &[], scheme: "", codes: &[] },
-    Template { name: tr_const!("All aspects (with product)"), aspects: &[F, I, L, P], entries: &[], scheme: "", codes: &[] },
+    Template { name: tr_const!("All aspects (with product)"), aspects: &[FA, F, I, L, O, P], entries: &[], scheme: "", codes: &[] },
     Template {
         name: tr_const!("Machine (example identifiers)"),
         aspects: &[F, L],
@@ -777,6 +938,66 @@ pub static TEMPLATES: &[Template] = &[
             ("document", "EMA", tr_const!("Terminal diagrams")),
             ("document", "EPA", tr_const!("Bill of materials")),
         ],
+    },
+    Template {
+        name: tr_const!("Manufacturing line (stations as levels)"),
+        aspects: &[F, I, L],
+        entries: &[
+            (F, "L1", tr_const!("Production line 1")),
+            (F, "L1.ST10", tr_const!("Station 10: feeding")),
+            (F, "L1.ST20", tr_const!("Station 20: assembly")),
+            (F, "L1.ST30", tr_const!("Station 30: testing")),
+            (F, "L1.CV", tr_const!("Conveyors")),
+            (F, "L1.SAF", tr_const!("Safety")),
+            (I, "HALL1", tr_const!("Hall 1")),
+            (L, "CAB1", tr_const!("Control cabinet")),
+            (L, "OP1", tr_const!("Operator panel")),
+            (L, "FIELD", tr_const!("Field devices")),
+        ],
+        scheme: "",
+        codes: &[],
+    },
+    Template {
+        name: tr_const!("Power supply system (feeders as levels)"),
+        aspects: &[F, I, L],
+        entries: &[
+            (F, "MV", tr_const!("Medium voltage")),
+            (F, "MV.TR1", tr_const!("Transformer 1")),
+            (F, "LV", tr_const!("Low voltage main distribution")),
+            (F, "LV.F01", tr_const!("Feeder 1")),
+            (F, "LV.F02", tr_const!("Feeder 2")),
+            (F, "PV", tr_const!("Photovoltaics")),
+            (F, "ESS", tr_const!("Battery storage")),
+            (F, "MON", tr_const!("Monitoring and protection")),
+            (I, "SUB1", tr_const!("Substation 1")),
+            (L, "MVS", tr_const!("Medium voltage switchgear")),
+            (L, "MSB", tr_const!("Main switchboard")),
+            (L, "MSB.P1", tr_const!("Panel 1")),
+            (L, "MSB.P2", tr_const!("Panel 2")),
+        ],
+        scheme: "",
+        codes: &[],
+    },
+    Template {
+        name: tr_const!("Building (levels and rooms as locations)"),
+        aspects: &[F, I, L],
+        entries: &[
+            (F, "SUP", tr_const!("Supply and metering")),
+            (F, "LIGHT", tr_const!("Lighting")),
+            (F, "POWER", tr_const!("Socket outlets and power")),
+            (F, "HVAC", tr_const!("Heating, ventilation and air conditioning")),
+            (F, "COM", tr_const!("Communication and data")),
+            (F, "SEC", tr_const!("Safety and security")),
+            (I, "B1", tr_const!("Building 1")),
+            (L, "L00", tr_const!("Ground floor")),
+            (L, "L00.R001", tr_const!("Room 001")),
+            (L, "L00.R002", tr_const!("Room 002")),
+            (L, "L01", tr_const!("First floor")),
+            (L, "L01.R101", tr_const!("Room 101")),
+            (L, "DB1", tr_const!("Main distribution board")),
+        ],
+        scheme: "",
+        codes: &[],
     },
 ];
 
@@ -908,7 +1129,8 @@ pub fn overview(prj: &Project) -> Vec<Usage> {
             }
         }
     }
-    for tag in device_tags(prj) {
+    let further = prj.devices.keys().flat_map(|t| further_designations(prj, t)).filter(|d| is_designation(d));
+    for tag in device_tags(prj).into_iter().chain(further) {
         let dt = Dt::parse(&tag);
         for a in Aspect::ALL.into_iter().filter(|a| !dt.get(*a).is_empty()) {
             counts.push((row(a, dt.get(a)), false));
@@ -953,8 +1175,9 @@ pub fn remove_unused(prj: &mut Project) -> usize {
     unused.len() + codes.len()
 }
 
-/// Renames an identifier in the whole project: pages, structure boxes, device tags (with all their
-/// data, see [`crate::ops::rename_device`]), cables, harnesses, definition and work
+/// Renames an identifier and the levels below it (`A1` → `B1` also makes `A1.P2`
+/// `B1.P2`) in the whole project: pages, structure boxes, device tags (with all their
+/// data, see [`crate::ops::rename_device`]), cables, harnesses, definitions and work
 /// areas. Returns the number of renamed pages and devices; fails without changes
 /// when a renamed device tag exists already.
 pub fn rename(prj: &mut Project, aspect: Aspect, old: &str, new: &str) -> Result<usize, String> {
@@ -969,8 +1192,8 @@ pub fn rename(prj: &mut Project, aspect: Aspect, old: &str, new: &str) -> Result
     let mut renames = Vec::new();
     for tag in &existing {
         let mut dt = Dt::parse(tag);
-        if dt.get(aspect) == old {
-            *dt.get_mut(aspect) = new.clone();
+        if let Some(id) = renamed(aspect, dt.get(aspect), &old, &new) {
+            *dt.get_mut(aspect) = id;
             let to = dt.tag();
             if existing.contains(&to) {
                 return Err(tr_fmt!("{} exists already", to));
@@ -981,13 +1204,15 @@ pub fn rename(prj: &mut Project, aspect: Aspect, old: &str, new: &str) -> Result
     let mut n = renames.len();
     for pg in &mut prj.pages {
         let mut dt = Dt::of_page(pg);
-        if dt.get(aspect) == old {
-            *dt.get_mut(aspect) = new.clone();
+        if let Some(id) = renamed(aspect, dt.get(aspect), &old, &new) {
+            *dt.get_mut(aspect) = id;
             dt.apply_to(pg);
             n += 1;
         }
-        for b in pg.structure_boxes.iter_mut().filter(|b| b.structure.get(aspect) == old) {
-            *b.structure.get_mut(aspect) = new.clone();
+        for b in &mut pg.structure_boxes {
+            if let Some(id) = renamed(aspect, b.structure.get(aspect), &old, &new) {
+                *b.structure.get_mut(aspect) = id;
+            }
         }
     }
     for (from, to) in &renames {
@@ -1000,19 +1225,49 @@ pub fn rename(prj: &mut Project, aspect: Aspect, old: &str, new: &str) -> Result
             h.tag = to.clone();
         }
     }
+    for d in prj.devices.values_mut() {
+        let Some(v) = d.values.get_mut(FURTHER_DESIGNATIONS) else { continue };
+        let lines: Vec<String> = v
+            .lines()
+            .map(|l| {
+                let mut dt = Dt::parse(l.trim());
+                match renamed(aspect, dt.get(aspect), &old, &new) {
+                    Some(id) if is_designation(l.trim()) => {
+                        *dt.get_mut(aspect) = id;
+                        dt.tag()
+                    }
+                    _ => l.to_string(),
+                }
+            })
+            .collect();
+        *v = lines.join("\n");
+    }
     let s = &mut prj.structures;
-    if let Some(e) = s.entries.iter().position(|e| e.aspect == aspect && e.id == old) {
-        let e = s.entries.remove(e);
-        if s.entry(aspect, &new).is_none() {
-            s.define(aspect, &new, &e.description);
+    let moved: Vec<(String, String)> = s.entries.iter().filter(|e| e.aspect == aspect).filter_map(|e| renamed(aspect, &e.id, &old, &new).map(|to| (e.id.clone(), to))).collect();
+    for (from, to) in moved {
+        if let Some(e) = s.entries.iter().position(|e| e.aspect == aspect && e.id == from) {
+            let e = s.entries.remove(e);
+            if s.entry(aspect, &to).is_none() {
+                s.define(aspect, &to, &e.description);
+            }
         }
     }
     for w in &mut s.work_areas {
-        if w.filter.get(aspect) == old {
-            *w.filter.get_mut(aspect) = new.clone();
+        if let Some(id) = renamed(aspect, w.filter.get(aspect), &old, &new) {
+            *w.filter.get_mut(aspect) = id;
         }
     }
     Ok(n)
+}
+
+/// `id` with its level `old` and the levels below renamed to `new` (`A1.P2` with `A1`
+/// → `B1` is `B1.P2`); None if `id` is not `old` or below it.
+fn renamed(aspect: Aspect, id: &str, old: &str, new: &str) -> Option<String> {
+    if id == old {
+        return Some(new.to_string());
+    }
+    let rest = id.strip_prefix(old)?;
+    (rest.starts_with('.') || (aspect == Aspect::Product && rest.starts_with('-'))).then(|| format!("{new}{rest}"))
 }
 
 /// Identifiers and codes in use that the structure management does not define (only
@@ -1027,6 +1282,16 @@ pub fn problems(prj: &Project) -> Vec<String> {
     for u in code_overview(prj).into_iter().filter(|u| !u.defined) {
         if prj.structures.page_aspect(u.kind.key).is_some_and(|p| !p.entries.is_empty()) {
             out.push(tr_fmt!("Structure identifier {} is not defined in the structure management", u.kind.format(&u.id)));
+        }
+    }
+    let tags = device_tags(prj);
+    for tag in prj.devices.keys() {
+        for d in further_designations(prj, tag) {
+            if !is_designation(&d) {
+                out.push(tr_fmt!("{}: the further designation {} is not a reference designation", tag, d));
+            } else if d != *tag && tags.contains(&d) {
+                out.push(tr_fmt!("{}: the further designation {} is the tag of another device", tag, d));
+            }
         }
     }
     if prj.file_format() > crate::model::BASE_FORMAT {

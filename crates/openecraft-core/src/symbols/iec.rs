@@ -566,12 +566,12 @@ fn coils(lib: &mut Lib) {
     lib.b.l(0.0, -4.0, 0.0, -2.0).rect(-3.0, -2.0, 3.0, 2.0, false).l(0.0, 2.0, 0.0, 4.0);
     lib.b.l(-3.0, 0.0, -4.5, 0.0).l(-4.5, -1.5, -4.5, 1.5).l(-5.5, -1.5, -5.5, 1.5).l(-5.5, 0.0, -7.0, 0.0);
     lib.b.pins2("1", "2");
-    lib.push(def("clutch", "Clutch (electromagnetic)", C::Loads, "Y", MAIN), Some(K::Brake));
+    lib.push(def("clutch", "Clutch (electromagnetic)", C::Loads, "Q", MAIN), Some(K::Brake));
 
     lib.b.l(0.0, -4.0, 0.0, -2.0).rect(-3.0, -2.0, 3.0, 2.0, false).l(0.0, 2.0, 0.0, 4.0);
     lib.b.l(-3.0, 0.0, -5.0, 0.0).poly(&[(-5.0, -1.0), (-6.0, 0.0), (-5.0, 1.0)], true, false);
     lib.b.pins2("1", "2");
-    lib.push(def("solenoid", "Solenoid actuator", C::Loads, "Y", MAIN), Some(K::Valve));
+    lib.push(def("solenoid", "Solenoid actuator", C::Loads, "M", MAIN), Some(K::Valve));
 }
 
 fn contacts(lib: &mut Lib) {

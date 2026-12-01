@@ -38,6 +38,7 @@ Bill of materials	部品表
 Bold	太字
 Bottom	底板
 Bottom with removable gland plate	取り外し可能なグランドプレート付きの底板
+Brake	ブレーキ
 Breaking capacity	遮断容量
 Breaking capacity of {} below the fault current at the origin	{} の遮断容量が引込口の故障電流を下回る
 Bridge	ブリッジ
@@ -67,6 +68,7 @@ Characteristic	特性
 Check settings	チェックの設定
 Checks	チェック
 Circuit	回路
+Circuit breaker	遮断器
 Circuits	回路
 Class	クラス
 Classes	クラス
@@ -98,6 +100,7 @@ Connections	接続
 Connector	コネクター
 Contact voltage UB (V)	接触電圧 UB (V)
 Contactor	電磁接触器
+Content	内容
 Control	制御
 Control voltage	制御電圧
 Controller	コントローラー
@@ -108,6 +111,7 @@ Cores	心線
 Corner	コーナー
 Cost of running closer than the segregation distance	離隔距離より近くを通る場合のコスト
 Count	個数
+Cover sheet	表紙
 Created by	作成者
 Cross references	相互参照
 Cross-section	断面積
@@ -142,10 +146,13 @@ Device {}	デバイス {}
 Devices	デバイス
 Diameter (mm)	直径 (mm)
 Dimensions	寸法
+Diode	ダイオード
 Direction	方向
 Discard	破棄
 Discard changes	変更を破棄
+Disconnector, main switch	断路器、主開閉器
 Display	表示
+Document	ドキュメント
 Document kind (&) of the page, e.g. EFS (codes: list_structure); empty: none	ページの文書種別 (&)、例: EFS (コード: list_structure)。空欄: なし
 Documentation	ドキュメント
 Documents	ドキュメント
@@ -211,6 +218,7 @@ Function test	動作試験
 Function text	機能テキスト
 Functional safety	機能安全
 Functions	機能
+Fuse	ヒューズ
 General	全般
 Generator junction box (device) the strings run to, from there a DC main cable to each inverter; empty: none	ストリングの接続先の接続箱 (デバイス)。そこから各インバーターへ直流幹線が通ります。空欄: なし
 Gives up a subproject: its pages are unlocked again	サブプロジェクトを破棄します。そのページのロックが再び解除されます
@@ -276,12 +284,14 @@ Legal and privacy	法的情報とプライバシー
 Legal notice	法的表示
 Legal notice of the operator, disclaimer and privacy notice	運営者の法的表示、免責事項、およびプライバシーに関する通知
 Length	長さ
+Letter-code class	英字コードのクラス
 Level	レベル
 Lifecycle	ライフサイクル
 Light	ライト
 Limit (%)	上限 (%)
 Limits	制限値
 Line	線
+Linear motor	リニアモーター
 Link	リンク
 Linked	リンク済み
 Load	負荷
@@ -316,6 +326,7 @@ Module	モジュール
 Modules	モジュール
 Modules in series	直列のモジュール
 Modules side by side in a row	1列に並ぶモジュール
+Motor	モーター
 Motor protection switch	モーター保護スイッチ
 Mounted	取付済み
 Mounting	取付
@@ -394,6 +405,7 @@ Operating pressure	使用圧力
 Option {}: {} is not one of its choices	オプション {}: {} は選択肢にありません
 Order number	注文番号
 Other	その他
+Other aspect	その他のアスペクト
 Outer diameter	外径
 Output	出力
 Output voltage (V)	出力電圧 (V)
@@ -453,6 +465,7 @@ Polarity	極性
 Poles	極数
 Ports	ポート
 Position	位置
+Position switch, proximity sensor	位置スイッチ、近接センサー
 Potential	電位
 Potential name	電位名
 Potential overview	電位概要
@@ -469,6 +482,7 @@ Price unit	価格単位
 Privacy	プライバシー
 Problems	問題
 Process engineering	プロセス工学
+Product	製品
 Product group	製品グループ
 Product subgroup	製品サブグループ
 Product top group	製品トップグループ
@@ -489,6 +503,7 @@ Protective conductor (Ω)	保護導体 (Ω)
 Protective device	保護機器
 Protective measure	保護方式
 Pump	ポンプ
+Push button, switch	押しボタン、スイッチ
 Quantity	量
 Quantity (default 1)	数量 (既定値 1)
 Quantity unit	数量単位
@@ -512,6 +527,7 @@ Register entry	登記
 Reject	却下
 Relative humidity	相対湿度
 Relay	リレー
+Relay, time relay, counter	リレー、タイマーリレー、カウンター
 Released	リリース済み
 Released pages cannot be moved	リリース済みのページは移動できません
 Remark	備考
@@ -530,6 +546,7 @@ Reports	レポート
 Represented by	代表者
 Required	必要
 Reserve	予備
+Resistor	抵抗器
 Resolution	分解能
 Responsible for the content	コンテンツ担当者
 Result	結果
@@ -583,6 +600,7 @@ Side	側
 Sign in	サインイン
 Sign out	サインアウト
 Sign the report	報告書にサイン
+Signal lamp	表示灯
 Signed	サイン済み
 Signed by {} on {}	{} が {} にサイン
 Signed in as {}	{} としてサインイン中
@@ -621,6 +639,7 @@ Symbolic address	シンボリックアドレス
 Symbols	シンボル
 System	システム
 T-junction	T分岐
+Table of contents	目次
 Tables	テーブル
 Tag	タグ
 Technical characteristics	技術特性
@@ -648,6 +667,7 @@ The template has no parameter {}	テンプレートにパラメーター {} は�
 There is a connection symbol at this point already	この点にはすでに接続シンボルがあります
 Thermal	熱
 This page sets no cookies, uses no tracking and loads nothing from other servers.	このページは Cookie を設定せず、トラッキングを使わず、他のサーバーから何も読み込みません。
+Thyristor, triac, transistor	サイリスター、トライアック、トランジスター
 Time	時間
 Title block	表題欄
 To	接続先

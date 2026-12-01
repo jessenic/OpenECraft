@@ -98,6 +98,7 @@ Bare conductor	被覆除去した導体
 Basis	根拠
 Battery	バッテリー
 Battery capacity	バッテリー容量
+Battery storage	バッテリーストレージ
 Baud rate	ボーレート
 Baying kit	連結キット
 Beacon, rotating	回転灯
@@ -114,7 +115,6 @@ Bonding conductor {} refers to the unknown bonding point {}	ボンディング�
 Bonding conductor {} – {} has no cross-section	ボンディング導体 {} – {} に断面積がありません
 Bonding conductor {} – {} has {} mm², at least {} mm² are required	ボンディング導体 {} – {} は {} mm² ですが、{} mm² 以上が必要です
 Both ends	両端
-Brake	ブレーキ
 Brake (electromagnetic)	ブレーキ (電磁)
 Brake torque	ブレーキトルク
 Brake voltage	ブレーキ電圧
@@ -129,6 +129,8 @@ Bridge rectifier, form B	ブリッジ整流器 (形式 B)
 Bridge rectifier, form C	ブリッジ整流器 (形式 C)
 Bridge rectifier, form D	ブリッジ整流器 (形式 D)
 Build the floor plans of the sheets as a building with levels and rooms in the layout, with their doors and devices; such a sheet becomes the installation plan page of its level	シートの平面図を、レイアウト空間にレベルと部屋を持つ建物として、ドアと機器とともに作成します。そのシートはそのレベルの設置図ページになります
+Building (levels and rooms as locations)	建物 (階と部屋を取付場所として)
+Building 1	建物 1
 Bundle	束
 Bundle list	束リスト
 Bundle Ø {} mm	束径 Ø {} mm
@@ -223,9 +225,11 @@ Circuit breaker 4-pole	遮断器 4 極
 Circuit diagrams	回路図
 Circuits, protective devices, switches and terminals labelled	回路、保護装置、スイッチ、端子に表示あり
 Circular milling	円弧フライス加工
+Classes of the edition of 2019 after the inherent function: -KF1 relay, -QA1 contactor, -SJ1 push button	固有機能による 2019 年版のクラス: -KF1 リレー、-QA1 電磁接触器、-SJ1 押しボタン
 Clip / snap-on	クリップ / スナップオン
 Clockwise	時計回り
 Cloud	雲マーク
+Clutch	クラッチ
 Clutch (electromagnetic)	クラッチ (電磁)
 Coil and timing	コイルとタイミング
 Coil voltage type	コイル電圧の種類
@@ -235,6 +239,7 @@ Column Segment is missing	列 Segment がありません
 Column {} cannot be changed	列 {} は変更できません
 Commissioning date	試運転日
 Communication	通信
+Communication and data	通信とデータ
 Communication module	通信モジュール
 Compact enclosure (wall-mounted)	コンパクトエンクロージャー (壁掛け型)
 Completed	完了済み
@@ -289,6 +294,7 @@ Control voltage type	制御電圧の種類
 Conventional touch voltage limit UL (V)	規約接触電圧限度 UL (V)
 Converted from file format {} to {}: {}	ファイル形式 {} から {} に変換しました: {}
 Conveyor	コンベヤー
+Conveyors	コンベヤー
 Coolant	冷却液
 Cooler	冷却器
 Cooling method	冷却方式
@@ -313,7 +319,6 @@ Counter switch NO	カウンタースイッチ a接点
 Country of origin	原産国
 Cover	表紙
 Cover and front matter	表紙と前付け
-Cover sheet	表紙
 Cover sheet, single-line overview, schematic pages, bill of materials, enclosure climate and short circuit reports	表紙、単線概要、回路図ページ、部品表、盤内温度と短絡のレポート
 Cover sheet, table of contents, schematic pages with function and location, device list, bill of materials, terminal and cable diagrams	表紙、目次、機能と取付場所付きの回路図ページ、デバイスリスト、部品表、端子図、ケーブル図
 Create projects	プロジェクトの作成
@@ -348,7 +353,9 @@ DC -	DC -
 DC control circuits should be blue (IEC 60204-1, 13.2.4)	DC 制御回路は青にしてください (IEC 60204-1、13.2.4)
 DC control circuits should be blue (NFPA 79, 13.2.4)	DC 制御回路は青にしてください (NFPA 79、13.2.4)
 DC/DC converter	DC/DC コンバーター
+DIN 40719-2 / IEC 61346-2 (older schematics)	DIN 40719-2 / IEC 61346-2 (旧来の回路図)
 DWG export failed: {}	DWG のエクスポートに失敗しました: {}
+Data or antenna outlet	データまたはアンテナコンセント
 Data outlet	情報コンセント
 Data sheet	データシート
 Date of the approval of the last revision	最終リビジョンの承認日
@@ -395,7 +402,6 @@ Digital input / output module	デジタル入出力モジュール
 Digital input module	デジタル入力モジュール
 Digital output module	デジタル出力モジュール
 Dimmer (installation)	調光器 (屋内配線)
-Diode	ダイオード
 Directional valve	方向切換弁
 Disconnect switch 3-pole (NFPA)	断路器 3 極 (NFPA)
 Disconnect terminal	断路端子
@@ -413,7 +419,6 @@ Displacement	押しのけ容積
 Distribution board	分電盤
 Distribution board (IEC 61439)	分電盤 (IEC 61439)
 Division by zero in the formula	数式でゼロ除算が発生しました
-Document	ドキュメント
 Document (embedded file)	ドキュメント (埋め込みファイル)
 Document A4 portrait	ドキュメント A4 縦
 Document kind	文書種別
@@ -524,6 +529,8 @@ Fail-safe	フェールセーフ
 Fan 1-phase	単相ファン
 Fan 3-phase	三相ファン
 Fan 3-phase, 6 terminals	三相ファン (端子 6 個)
+Feeder 1	フィーダー 1
+Feeder 2	フィーダー 2
 Ferrule	フェルール
 Ferrule from	接続元側のフェルール
 Ferrule to	接続先側のフェルール
@@ -544,6 +551,7 @@ Filter fan with outlet filter	排気フィルター付きフィルターファ�
 Filter rating	ろ過精度
 Firmware version	ファームウェアバージョン
 First end only	第 1 端のみ
+First floor	2 階
 Fitting	継手
 Fittings	継手
 Flame retardant	難燃性
@@ -558,6 +566,7 @@ Floor-standing baying system	自立型連結盤システム
 Flow	流量
 Flow control valve, adjustable	流量制御弁 (可変)
 Flow rate	流量
+Flow sensor	流量センサー
 Flow switch NC	フロースイッチ b接点
 Flow switch NO	フロースイッチ a接点
 Flow switch NO (NFPA)	フロースイッチ a接点 (NFPA)
@@ -593,8 +602,10 @@ Function and location	機能と取付場所
 Function category	機能カテゴリ
 Function of the page	ページの機能
 Function, installation site and location	機能、設置場所、取付場所
+Functional assignment	機能割り当て
+Functional assignment (==)	機能割り当て (==)
 Functional bonding	機能等電位ボンディング
-Fuse	ヒューズ
+Further reference designations	その他の参照指定
 Fuse (NFPA)	ヒューズ (NFPA)
 Fuse (single-line)	ヒューズ (単線)
 Fuse 2-pole	ヒューズ 2 極
@@ -646,6 +657,7 @@ Generic digital output module 8 channels	汎用デジタル出力モジュール
 Generic function	汎用機能
 Graphics A4 portrait	図形 A4 縦
 Greenline	グリーンライン
+Ground floor	1 階
 Grounded conductors must be white or grey (NFPA 79, 13.2.3)	接地側導体は白または灰である必要があります (NFPA 79、13.2.3)
 HMI	HMI
 HTML document for printing	印刷用 HTML ドキュメント
@@ -658,9 +670,11 @@ Harness nailboard drawing to scale (SVG)	ハーネス布線板図 (縮尺どお�
 Harness {}: connection {} – {} does not exist in the schematic	ハーネス {}: 接続 {} – {} は回路図に存在しません
 Hazardous area zone	危険区域
 Heat exchanger	熱交換器
+Heater	ヒーター
 Heating (W)	ヒーター (W)
 Heating element	ヒーター素子
 Heating element three-phase	三相ヒーター素子
+Heating, ventilation and air conditioning	暖房、換気、空調
 Higher-level product (-)	上位製品 (-)
 Higher-level product of the page	ページの上位製品
 Highest (°C)	最高 (°C)
@@ -677,6 +691,7 @@ Horn (NFPA)	ホーン (NFPA)
 Horn / buzzer	ホーン / ブザー
 Horn / buzzer HA (GB)	ホーン / ブザー HA (GB)
 Horn / buzzer HA (GOST)	ホーン / ブザー HA (GOST)
+Horn, buzzer, bell	ホーン、ブザー、ベル
 Hose	ホース
 Hose configuration	ホース構成
 Hose defaults	ホースの既定値
@@ -702,6 +717,8 @@ I sc max (A)	I sc 最大 (A)
 IEC 60204-1 (machinery: phases BK, DC control BU)	IEC 60204-1 (機械: 相導体 BK、DC 制御 BU)
 IEC 60445 (phases BN, BK, GY)	IEC 60445 (相導体 BN、BK、GY)
 IEC 61131-3 (%IX0.0 / %QX0.0)	IEC 61131-3 (%IX0.0 / %QX0.0)
+IEC 81346-2:2009, one letter	IEC 81346-2:2009、1 文字
+IEC 81346-2:2009, two letters	IEC 81346-2:2009、2 文字
 IP address	IP アドレス
 Id {} is used more than once	ID {} が複数回使用されています
 Ik max (A)	Ik max (A)
@@ -725,6 +742,7 @@ Indicator lamp, flashing	表示灯 (点滅)
 Inductive sensor, 2-wire	誘導形センサー (2 線式)
 Inductive sensor, 3-wire	誘導形センサー (3 線式)
 Inductor	インダクター
+Inductor, choke	インダクター、チョーク
 Industrial control panels for North America: listed components, AWG cross-sections, conductor colours	北米向け産業用制御盤: リスト登録部品、AWG 断面積、導体の色
 Info	情報
 Initial value	初期値
@@ -766,6 +784,7 @@ Invalid length {}	無効な長さ {}
 Invalid property key: {}	無効なプロパティキー: {}
 Inverter / charger	インバータ / 充電器
 Inverter DC/AC	インバーター DC/AC
+Inverter, DC/DC converter, charge controller	インバーター、DC/DC コンバーター、充電コントローラー
 Isolating and switching devices in the right places	断路器と開閉器の位置が正しい
 Item	アイテム
 Item ID	アイテム ID
@@ -798,11 +817,15 @@ Legend plate text	銘板テキスト
 Length (m)	長さ (m)
 Length (mm)	長さ (mm)
 Length known (not calculated)	既知の長さ（計算しない）
+Letter codes of the device tags	デバイスタグの英字コード
 Letter landscape	Letter 横
 Letters (A, B, C)	文字 (A、B、C)
+Letters before IEC 81346: -K1 relay and contactor, -H1 signal lamp, -V1 diode, -Y1 solenoid valve	IEC 81346 以前の文字: -K1 リレーと電磁接触器、-H1 表示灯、-V1 ダイオード、-Y1 電磁弁
+Level sensor	レベルセンサー
 Level switch	レベルスイッチ
 Lifecycle state	ライフサイクル状態
 Light source	光源
+Lighting	照明
 Lighting outlet	照明用アウトレット
 Limit switch NC (NFPA)	リミットスイッチ b接点 (NFPA)
 Limit switch NO (NFPA)	リミットスイッチ a接点 (NFPA)
@@ -815,6 +838,7 @@ Loads behind it: {}	下位の負荷: {}
 Location of the page	ページの取付場所
 Longest RCD trip time at 5 × IΔn (ms)	5 × IΔn での RCD 最長動作時間 (ms)
 Longest RCD trip time at IΔn (ms)	IΔn での RCD 最長動作時間 (ms)
+Low voltage main distribution	低圧主配電
 Low-voltage switchgear assemblies: rated diversity, temperature rise, documentation	低電圧開閉装置アセンブリ: 定格分散率、温度上昇、ドキュメント
 Lowest insulation resistance of the mains (MΩ)	電源系統の最小絶縁抵抗 (MΩ)
 Lubricant	潤滑剤
@@ -833,18 +857,21 @@ Macro	マクロ
 Magnetic sensor	磁気センサー
 Magnetic trip current	瞬時引き外し電流
 Main bonding	主等電位ボンディング
+Main classes of the edition of 2009, as most schematics use them: -K1 relay, -Q1 contactor, -S1 push button	ほとんどの回路図が使用する 2009 年版の主クラス: -K1 リレー、-Q1 電磁接触器、-S1 押しボタン
 Main contact 1-pole	主接点 1 極
 Main contacts 3-pole	主接点 3 極
 Main contacts 3-pole (NFPA)	主接点 3 極 (NFPA)
 Main contacts 3-pole NC	主接点 3 極 b接点
 Main contacts 3-pole, automatic tripping	主接点 3 極 (自動引き外し)
 Main contacts 4-pole	主接点 4 極
+Main distribution board	主分電盤
 Main function	主機能
 Main function with contact image	接点イメージ付きの主機能
 Main switch	主開閉器
 Main switch 1-pole	主開閉器 1 極
 Main switch 2-pole	主開閉器 2 極
 Main switch 3-pole	主開閉器 3 極
+Main switchboard	主配電盤
 Mains	電源
 Mains and delta contactor	主電磁接触器とデルタ電磁接触器
 Mains frequency	電源周波数
@@ -860,6 +887,7 @@ Manual switch NO	手動スイッチ a接点
 Manual switch NO, latching	手動スイッチ a接点 (保持形)
 Manual work	手作業
 Manufacturer's table	メーカーの表
+Manufacturing line (stations as levels)	製造ライン (ステーションを階層として)
 Marking (CSV)	マーキング (CSV)
 Marking (Excel)	マーキング (Excel)
 Mating faces	嵌合面
@@ -881,8 +909,11 @@ Measuring transducer	変換器
 Mechanical data	機械データ
 Mechanical endurance (operating cycles)	機械的寿命 (開閉回数)
 Medium temperature range	媒体温度範囲
+Medium voltage	高圧
+Medium voltage switchgear	高圧開閉装置
 Message levels	メッセージレベル
 Metal cable carrier	金属製ケーブル支持材
+Meter	メーター
 Minimum ambient temperature	最低周囲温度
 Minimum bending radius	最小曲げ半径
 Minimum clearance	最小離隔距離
@@ -893,8 +924,8 @@ Mirrored	反転
 Mission time	ミッションタイム
 Moisture	湿度
 Moment of inertia	慣性モーメント
+Monitoring and protection	監視と保護
 Motion detector	人感センサー
-Motor	モーター
 Motor (NFPA)	モーター (NFPA)
 Motor (single-line)	モーター (単線)
 Motor 1-phase	モーター 単相
@@ -1045,6 +1076,7 @@ OpenDocument file	OpenDocument ファイル
 Operating hours	運転時間
 Operating range of the coil	コイルの動作範囲
 Operator desk	操作卓
+Operator panel	操作パネル
 Option {} is inactive: its content is hidden	オプション {} は無効です。その内容は非表示になっています
 Option {}: {}	オプション {}: {}
 Option {}: {} assigned objects no longer exist	オプション {}: 割り当てられたオブジェクト {} 件が存在しなくなりました
@@ -1052,6 +1084,7 @@ Optocoupler	フォトカプラー
 Order numbers	注文番号
 Order status	発注状況
 Ordered	発注済み
+Other aspect (#)	その他のアスペクト (#)
 Other bus device	その他のバス機器
 Other module	その他のモジュール
 Other properties	その他のプロパティ
@@ -1132,12 +1165,15 @@ Page property of the property database (by key)	プロパティデータベー�
 Page structure (=A1+CAB1)	ページ構造 (=A1+CAB1)
 Page {}	ページ {}
 Page {} has no single-line symbols	ページ {} には単線シンボルがありません
+Page {} is released: unlock it to rename its devices	ページ {} はリリース済みです。デバイスの名前を変更するにはロックを解除してください
 Page {} shows an enclosure that no longer exists	ページ {} に存在しないエンクロージャーが表示されています
 Page {}: its enclosure no longer exists	ページ {}: エンクロージャーが存在しなくなりました
 Page {}: mounting layout pages stay in the main project	ページ {}: 取付図のページはメインプロジェクトに残ります
 Page {}: unknown symbol {}	ページ {}: 不明なシンボル {}
 Pages of subproject {} cannot be taken out again	サブプロジェクト {} のページを再度切り出すことはできません
 Pages: names and ranges, e.g. 1-3, 5 (default: all pages)	ページ: 名前と範囲 (例: 1-3, 5) (既定: すべてのページ)
+Panel 1	盤 1
+Panel 2	盤 2
 Panel layout in 3D (IFC)	盤レイアウト 3D (IFC)
 Panel layout in 3D (IGES)	盤レイアウト 3D (IGES)
 Panel layout in 3D (JT)	盤レイアウト 3D (JT)
@@ -1172,6 +1208,7 @@ Photoelectric sensor, diffuse, 4-wire	拡散反射形光電センサー (4 線�
 Photoelectric sensor, retro-reflective, 3-wire	回帰反射形光電センサー (3 線式)
 Photoelectric sensor, retro-reflective, 4-wire	回帰反射形光電センサー (4 線式)
 Photoresistor (LDR)	フォトレジスター (LDR)
+Photovoltaics	太陽光発電
 Pick-up power	吸引電力
 Pick-up time	動作時間
 Pilot lamp PL (JIS)	表示灯 PL (JIS)
@@ -1196,6 +1233,7 @@ Plug female socket	プラグ メスソケット
 Plug male pin	プラグ オスピン
 Plug pin and socket	プラグピンとソケット
 Plug tag, e.g. -X10 (default: all plugs)	プラグのタグ、例: -X10 (既定: すべてのプラグ)
+Plug, socket outlet	プラグ、コンセント
 Plug-in jumper	プラグインジャンパー
 Plug: female socket	プラグ: メスソケット
 Plug: male pin	プラグ: オスピン
@@ -1243,6 +1281,7 @@ Power supply	電源供給
 Power supply AC/DC	電源 AC/DC
 Power supply and transformers	電源と変圧器
 Power supply load budget	電源装置の負荷バジェット
+Power supply system (feeders as levels)	電源系統 (フィーダーを階層として)
 PowerPoint presentation	PowerPoint プレゼンテーション
 Pre-arcing energy	溶断前ジュール積分
 Preset counter, 1 stage	プリセットカウンター (1 段)
@@ -1252,6 +1291,7 @@ Pressure gauge	圧力計
 Pressure line	圧力ライン
 Pressure regulator	減圧弁
 Pressure relief valve	リリーフ弁
+Pressure sensor	圧力センサー
 Pressure switch	圧力スイッチ
 Pressure switch NC	圧力スイッチ b接点
 Pressure switch NO	圧力スイッチ a接点
@@ -1268,7 +1308,7 @@ Process range end	プロセス範囲の上限
 Process range start	プロセス範囲の下限
 Procurement	調達
 Procurement order list (CSV)	調達用発注リスト (CSV)
-Product	製品
+Production line 1	生産ライン 1
 Production of {}{} failed: {}	{}{} の製造に失敗しました: {}
 Production wire list (CSV)	製造用電線リスト (CSV)
 Project description	プロジェクトの説明
@@ -1347,6 +1387,7 @@ Rated short-time withstand current	定格短時間耐電流
 Rated speed	定格回転速度
 Rated torque	定格トルク
 Rectangular punch	角パンチ
+Rectifier	整流器
 Rectifier / inverter AC/DC, bidirectional	整流器 / インバーター AC/DC (双方向)
 Redline	レッドライン
 Redundancy	冗長性
@@ -1380,7 +1421,6 @@ Residual current device 2-pole	漏電遮断器 2 極
 Residual current device 3-pole	漏電遮断器 3 極
 Residual current device 4-pole	漏電遮断器 4 極
 Residual current type	漏電電流タイプ
-Resistor	抵抗器
 Response time	応答時間
 Return / exhaust line	戻り / 排気ライン
 Revision overview (changes)	リビジョン概要 (変更)
@@ -1398,6 +1438,9 @@ RoHS compliant	RoHS 準拠
 Rockwell (Local:1:I.Data.0)	Rockwell (Local:1:I.Data.0)
 Roller switch NC	ローラースイッチ b接点
 Roller switch NO	ローラースイッチ a接点
+Room 001	部屋 001
+Room 002	部屋 002
+Room 101	部屋 101
 Room floor	部屋の床
 Room {} stands outside the plot boundary	部屋 {} が敷地境界の外にあります
 Round punch	丸パンチ
@@ -1416,6 +1459,7 @@ SVG image (one page)	SVG 画像 (1 ページ)
 Saddle jumper	サドルジャンパー
 Safe torque off (STO)	安全トルクオフ (STO)
 Safety	安全
+Safety and security	安全とセキュリティ
 Safety category	安全カテゴリ
 Safety function {} has no subsystems	安全機能 {} にサブシステムがありません
 Safety function {} reaches PL {}, PL {} is required	安全機能 {} は PL {} に達していますが、PL {} が必要です
@@ -1473,6 +1517,7 @@ Semiconductor contactor 3-pole	半導体接触器 3 極
 Sensing distance	検出距離
 Sensing principle	検出方式
 Sensor and measurement	センサーと計測
+Sensor, measuring transducer	センサー、変換器
 Sensors	センサー
 Sequential (1, 2, 3 …)	連番 (1、2、3 …)
 Serial number	シリアル番号
@@ -1518,11 +1563,14 @@ Skipped	スキップ
 Sliding to the left	左引き（引き戸）
 Sliding to the right	右引き（引き戸）
 Smoke alarm	煙感知器
+Smoke detector	煙感知器
 Socket outlet	コンセント
 Socket outlet three-phase	三相コンセント
+Socket outlets and power	コンセントと動力
 Socket side (female)	ソケット側 (メス)
 Soft starter	ソフトスターター
 Solar charge controller	ソーラー充電コントローラ
+Solenoid	ソレノイド
 Solenoid (NFPA)	ソレノイド (NFPA)
 Solenoid actuator	ソレノイド
 Solenoid valve coil	電磁弁コイル
@@ -1549,6 +1597,9 @@ Start date	開始日
 Starting current ratio	始動電流比
 Starting torque	始動トルク
 State of the project: draft, in review, approved, released	プロジェクトの状態: ドラフト、レビュー中、承認済み、リリース済み
+Station 10: feeding	ステーション 10: 供給
+Station 20: assembly	ステーション 20: 組立
+Station 30: testing	ステーション 30: テスト
 Station name (PROFINET)	ステーション名 (PROFINET)
 Station name {} is used {} times	ステーション名 {} が {} 回使用されています
 Station {} is not connected to bus {}	ステーション {} がバス {} に接続されていません
@@ -1572,11 +1623,13 @@ Structure identifier {} contains the sign {} of a page aspect: page designations
 Structure identifier {} is not defined in the structure management	構造識別子 {} が構造管理で定義されていません
 Structure identifier {} must not contain blanks or the signs = + - & # / :	構造識別子 {} に空白や記号 = + - & # / : を含めることはできません
 Structure identifiers	構造識別子
+Subclasses of the edition of 2009: -KF1 relay, -QA1 contactor, -SF1 push button	2009 年版のサブクラス: -KF1 リレー、-QA1 電磁接触器、-SF1 押しボタン
 Subnet mask	サブネットマスク
 Subproject {} is already out	サブプロジェクト {} はすでに切り出されています
 Subproject {} is being edited outside (since {})	サブプロジェクト {} は外部で編集中です ({} 以降)
 Subproject {} was not taken out of this project	サブプロジェクト {} はこのプロジェクトから切り出されたものではありません
 Subproject {}: {} of its pages no longer exist	サブプロジェクト {}: そのページのうち {} ページが存在しなくなりました
+Substation 1	変電所 1
 Substitute value	代替値
 Subsystem {} has no devices	サブシステム {} にデバイスがありません
 Suction line	吸込ライン
@@ -1586,6 +1639,7 @@ Supplementary bonding	補助等電位ボンディング
 Supplementary field	補足フィールド
 Supplementary fields	補足フィールド
 Suppliers	仕入先
+Supply and metering	受電と計量
 Supply network	系統接地方式
 Supply voltage	供給電圧
 Supply {} V / 50 Hz, TN-S	電源 {} V / 50 Hz、TN-S
@@ -1609,7 +1663,6 @@ Switching frequency	開閉頻度
 Switching output	スイッチング出力
 Syntax error in the formula at {}	数式の {} に構文エラーがあります
 T-junction on page {} does not fit its wires: it needs one wire in its direction, two across and no connection point there	ページ {} のT分岐がその接続線と合いません：その方向に1本、横方向に2本の接続線が必要で、その位置に接続点があってはなりません
-Table of contents	目次
 Tabloid landscape	Tabloid 横
 Tachometer	回転計
 Tank	タンク
@@ -1621,6 +1674,7 @@ Target	接続先
 Temperature	温度
 Temperature controller	温度調節器
 Temperature range	温度範囲
+Temperature sensor	温度センサー
 Temperature switch	温度スイッチ
 Temperature switch NC	温度スイッチ b接点
 Temperature switch NO (NFPA)	温度スイッチ a接点 (NFPA)
@@ -1672,6 +1726,7 @@ The function definition needs a key and a name	機能定義にはキーと名前
 The item is no frame in an opening of a side wall	この要素は側壁の開口部にあるフレームではありません
 The kind of the devices drawn as {} in floor plans: they stand in their rooms as device connection boxes	平面図で {} として描かれた機器の種類: 部屋では機器接続ボックスとして配置されます
 The last page cannot be deleted	最後のページは削除できません
+The letter code scheme needs a name	英字コードのスキームには名前が必要です
 The levels of multi-level terminals: terminals with the same number were put on levels in their order	多段端子の段: 同じ番号の端子は順番に段に配置されました
 The macro box has no items left	マクロボックスにアイテムが残っていません
 The next free id is already in use	次の空き ID はすでに使用されています
@@ -1748,6 +1803,7 @@ Touch sensor, 2-wire	タッチセンサー (2 線式)
 Touch sensor, 3-wire	タッチセンサー (3 線式)
 Transformation ratio	変成比
 Transformer (single-line)	変圧器 (単線)
+Transformer 1	変圧器 1
 Transformer 1-phase with screen	シールド付き単相変圧器
 Transformer 1-phase, centre tap	単相変圧器 (センタータップ)
 Transformer 1-phase, multiple taps	単相変圧器 (複数タップ)
@@ -1786,7 +1842,9 @@ Twin ferrule {} mm² {}	ツインフェルール {} mm² {}
 Twin ferrules	ツインフェルール
 Two connection symbols on page {} lie on the same point	ページ {} の2つの接続シンボルが同じ点にあります
 Two-way switch (installation)	3 路スイッチ (屋内配線)
+Type designation (%)	タイプ指定 (%)
 Type numbers	型番
+Type of the part (%)	部品のタイプ (%)
 U max (V)	U 最大 (V)
 U mean (V)	U 平均 (V)
 U min (V)	U 最小 (V)
@@ -1817,6 +1875,7 @@ Utilization category	使用カテゴリ
 Vacuum	真空
 Valve function	バルブ機能
 Valve terminal	バルブターミナル
+Valve, solenoid valve	バルブ、電磁弁
 Var-hour meter	無効電力量計
 Varistor	バリスター
 Varmeter	無効電力計
@@ -2172,11 +2231,14 @@ yellow	黄
 {}: terminal {} uses {} levels, its part {} has {}	{}: 端子 {} は {} 段を使用していますが、その部品 {} は {} 段です
 {}: terminals {} are {} mm above the floor, at least {} mm required	{}: 端子 {} は床面から {} mm です。{} mm 以上必要です
 {}: the busbar {} of earth electrode {} does not exist	{0}：接地極 {2} のブスバー {1} は存在しません
+{}: the class {} has the letter code {} in {}	{}: クラス {} の英字コードは {} です ({})
 {}: the cutout for {} reaches over the joint between the door leaves and is cut by hand	{}: {} の切り欠きが扉の左右の合わせ目にまたがっているため、手作業で加工します
 {}: the device {} of PV array {} does not exist	{0}：PVアレイ {2} の機器 {1} は存在しません
 {}: the earthing busbar {} of PV array {} does not exist	{0}：PVアレイ {2} の接地ブスバー {1} は存在しません
 {}: the freestanding PV array {} stands on {}	{}: 野立てPVアレイ {} が {} の上にあります
 {}: the freestanding PV arrays {} and {} stand on each other	{}: 野立てPVアレイ {} と {} が重なっています
+{}: the further designation {} is not a reference designation	{}: 追加の指定 {} は参照指定ではありません
+{}: the further designation {} is the tag of another device	{}: 追加の指定 {} は別のデバイスのタグです
 {}: the generator junction box {} of PV array {} does not exist	{0}：PVアレイ {2} の接続箱 {1} は存在しません
 {}: the lightning protection has no earth electrode	{}：雷保護に接地極がありません
 {}: the lightning protection has no walls to run along: the building has no rooms or roofs	{}：雷保護には沿うべき壁がありません。建物に部屋も屋根もありません
@@ -2185,6 +2247,7 @@ yellow	黄
 {}: the strings of PV array {} connect {} modules, the array has {}	{}：PVアレイ {} のストリングは {} 枚のモジュールを接続していますが、アレイには {} 枚です
 {}: the {} ({} x {} mm) is larger than the working area of {}	{}: {} ({} x {} mm) は {} の加工範囲より大きいです
 {}: the {} is {} mm thick, {} takes at most {} mm	{}: {} の厚さは {} mm ですが、{} は最大 {} mm までです
+{}: there is no letter-code class {}	{}: 英字コードのクラス {} はありません
 {}: voltage drop {} V ({} %) above {} %	{}: 電圧降下 {} V ({} %) が {} % を超えています
 {}: wire colour {} differs from the potential definition ({})	{}: 電線色 {} が電位定義 ({}) と異なります
 {}: wire without core designation	{}: 心線名称のない電線

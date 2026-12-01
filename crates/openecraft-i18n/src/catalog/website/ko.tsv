@@ -1,6 +1,9 @@
 # English<TAB>한국어 – the website (website/): the page and its demos (texts without a line are shown in English). Sorted by the English text: cargo run -p openecraft-i18n --example tidy
+2009, one letter	2009, 한 글자
+2009, two letters	2009, 두 글자
 3D	3D
 3D models	3D 모델
+A code has up to three letters: the main class, a subclass and a class below it, as in B, BG and BGB for a position switch. A tag may use the level that is precise enough.	코드는 최대 세 글자입니다. 주 클래스, 하위 클래스, 그 아래 클래스로, 위치 스위치는 B, BG, BGB입니다. 태그는 충분히 정확한 레벨을 사용할 수 있습니다.
 A command line, an MCP server for AI agents and plugins in any language add checks, reports, exports and commands.	명령줄, AI 에이전트용 MCP 서버, 어떤 언어로든 작성할 수 있는 플러그인으로 검사, 보고서, 내보내기, 명령을 추가합니다.
 A free, open source alternative to AutoCAD Electrical	AutoCAD Electrical의 무료 오픈 소스 대안
 A free, open source alternative to EPLAN Electric P8	EPLAN Electric P8의 무료 오픈 소스 대안
@@ -10,16 +13,24 @@ A link that opens this example at this place. Your changes are not part of it.	�
 A look inside	내부 살펴보기
 A minute with OpenECraft: from the schematic to the panel in 3D	OpenECraft와 함께하는 1분: 회로도에서 3D 제어반까지
 A parts database with mounting data and 3D models, imports from EDZ, BMEcat and STEP, shared through the parts server.	장착 데이터와 3D 모델을 갖춘 부품 데이터베이스. EDZ, BMEcat, STEP에서 가져오고 부품 서버로 공유합니다.
+A project chooses its letter codes: IEC 81346-2 of 2009 with one or two letters, of 2019, or the older DIN 40719-2. The check reports tags that do not fit, and the devices can be renamed at once.	프로젝트는 문자 코드를 선택합니다. 한 글자 또는 두 글자의 2009년판 IEC 81346-2, 2019년판 또는 이전의 DIN 40719-2입니다. 검사는 맞지 않는 태그를 보고하며 장치 이름을 한 번에 바꿀 수 있습니다.
+A reference designation names one object of a plant so that everyone means the same: =A1+CAB1-K1 is the device K1 that serves the function A1 and sits in the cabinet CAB1.	참조 지정은 플랜트의 한 객체에 이름을 붙여 모두가 같은 것을 가리키도록 합니다. =A1+CAB1-K1은 기능 A1을 수행하고 제어반 CAB1에 있는 장치 K1입니다.
 A schematic page of the demo project, drawn by OpenECraft	OpenECraft가 그린 데모 프로젝트의 회로도 페이지
+A view the project defines for itself	프로젝트가 직접 정의하는 보기
 About 330 IEC 60617 symbols, NFPA, GB, GOST and JIS sets, fluid power, P&ID and installation plans, and an editor for your own symbols.	약 330개의 IEC 60617 심볼, NFPA, GB, GOST, JIS 세트, 유체 동력, P&ID, 설비 도면, 그리고 사용자 심볼용 편집기.
 All documents in the repository	저장소의 모든 문서
 Answers about OpenECraft: is it free, where does it run, can it read EPLAN and DWG data, does it work offline, and is it ready for real projects?	OpenECraft에 대한 답변: 무료인지, 어디에서 실행되는지, EPLAN 및 DWG 데이터를 읽을 수 있는지, 오프라인에서 작동하는지, 실제 프로젝트에 쓸 수 있는지.
+Arrangement drawing of equipment	기기 배치도
+Aspect	측면
+Aspects and their signs	측면과 그 기호
 AutoCAD Electrical adds electrical controls design to AutoCAD. OpenECraft is a program of its own for the same work: device-oriented schematics, reports and the panel in 3D, free and on any operating system. It is young, and this page says where.	AutoCAD Electrical은 AutoCAD에 전기 제어 설계를 추가합니다. OpenECraft는 같은 작업을 위한 독립된 프로그램입니다: 장치 중심의 회로도, 보고서, 3D 제어반을 무료로, 어떤 운영 체제에서나 사용할 수 있습니다. 아직 신생 소프트웨어이며, 어떤 부분이 아직 부족한지 이 페이지에서 설명합니다.
 Autodesk, AutoCAD and DWG are trademarks of Autodesk, Inc. OpenECraft is not affiliated with Autodesk.	Autodesk, AutoCAD 및 DWG는 Autodesk, Inc.의 상표입니다. OpenECraft는 Autodesk와 관련이 없습니다.
+Basic rules: aspects, levels, designation of relations	기본 규칙: 측면, 레벨, 관계의 지정
 Bill of materials, terminal, cable and plug diagrams as live pages, own drawn forms and a project check that follows every change.	자재 명세서, 단자, 케이블, 플러그 다이어그램을 항상 최신인 페이지로 제공하고, 직접 그린 양식과 모든 변경을 따라가는 프로젝트 검사를 갖추었습니다.
 Both are free and open source. QElectroTech is a long-standing program for drawing electrical schematics. OpenECraft is younger and device-oriented: the schematic is a model that writes the reports, checks itself and carries on into the panel layout.	둘 다 무료 오픈 소스입니다. QElectroTech는 전기 회로도를 그리는 오랜 역사의 프로그램입니다. OpenECraft는 더 새롭고 장치 중심입니다: 회로도는 보고서를 작성하고 스스로 검사하며 패널 레이아웃으로 이어지는 모델입니다.
 Browse the symbols	심볼 둘러보기
 Built for scripts and AI agents	스크립트와 AI 에이전트를 위해 설계
+Cable diagrams	케이블 다이어그램
 Calculate	계산
 Calculate the voltage drop	전압 강하 계산
 Can OpenECraft open EPLAN projects?	OpenECraft에서 EPLAN 프로젝트를 열 수 있습니까?
@@ -27,12 +38,17 @@ Can scripts and AI agents work with OpenECraft?	스크립트와 AI 에이전트�
 Categories	범주
 Choose Insert as report page to put the diagram into the project. The pages update when the schematic changes.	'보고서 페이지로 삽입'을 선택하면 다이어그램이 프로젝트에 추가됩니다. 회로도가 변경되면 페이지가 업데이트됩니다.
 Choose a file first	먼저 파일을 선택하세요
+Circuit diagram	회로도
+Classes of objects and their letter codes	객체 클래스와 그 문자 코드
 Click to explore the panel	클릭하여 패널 살펴보기
 Click to work in the editor	클릭하여 편집기에서 작업
 Coil	코일
 Coils and contacts form one device with live cross references and contact images, structure identifiers after IEC 81346, macros with variants.	코일과 접점이 하나의 장치를 이루며 항상 최신인 상호 참조와 접점 이미지를 가집니다. IEC 81346에 따른 구조 식별자, 변형이 있는 매크로.
 Command line and MCP	명령줄 및 MCP
+Common devices in the four ways of writing	네 가지 표기법의 일반 장치
 Conductor sizing, short circuit and selectivity, load calculation, EMC and safety functions after ISO 13849-1.	도체 선정, 단락과 선택성, 부하 계산, EMC, ISO 13849-1에 따른 안전 기능.
+Connection and terminal diagrams	연결 및 단자 다이어그램
+Construction works and building services (RDS-CW)	건설 공사 및 건물 설비(RDS-CW)
 Copy link	링크 복사
 Copy this link:	이 링크를 복사하세요:
 Cost and license	비용 및 라이선스
@@ -50,6 +66,7 @@ Data exchange	데이터 교환
 Data exchange in the documentation	데이터 교환에 관한 문서
 Device-oriented schematics	장치 중심 회로도
 Devices at real size on rails and plates, virtual wiring with duct fill levels, drilling data, enclosure climate, rooms and buildings.	레일과 플레이트 위의 실제 크기 장치, 덕트 충전율을 포함한 가상 배선, 드릴 데이터, 외함 기후, 방과 건물.
+Document kinds of IEC 61355	IEC 61355의 문서 종류
 Does OpenECraft work offline?	OpenECraft는 오프라인에서 작동합니까?
 Download the PDF	PDF 다운로드
 Download the latest release	최신 릴리스 다운로드
@@ -64,6 +81,8 @@ EDZ viewer: open EDZ and parts files online – OpenECraft	EDZ 뷰어: EDZ 및 �
 EPLAN Electric P8 is the established tool of control panel engineering. OpenECraft works in the same device-oriented way, costs nothing and runs on any operating system and in the browser. It is young, and this page says where.	EPLAN Electric P8은 제어반 엔지니어링의 대표적인 도구입니다. OpenECraft는 같은 장치 중심 방식으로 작동하고, 비용이 들지 않으며, 어떤 운영 체제에서나 그리고 브라우저에서 실행됩니다. 아직 신생 소프트웨어이며, 어떤 부분이 아직 부족한지 이 페이지에서 설명합니다.
 EPLAN is a trademark of EPLAN GmbH & Co. KG. OpenECraft is not affiliated with EPLAN.	EPLAN은 EPLAN GmbH & Co. KG의 상표입니다. OpenECraft는 EPLAN과 관련이 없습니다.
 EPLAN parts XML, BMEcat catalogs and the CSV and JSON parts files of OpenECraft.	EPLAN 부품 XML, BMEcat 카탈로그, OpenECraft의 CSV 및 JSON 부품 파일.
+Each aspect is a tree: an identifier can have levels, as in =A1.P2 for the second pump of the plant A1.	각 측면은 트리입니다. 식별자는 레벨을 가질 수 있으며, =A1.P2는 플랜트 A1의 두 번째 펌프를 나타냅니다.
+Edition	판
 Electrical CAD for schematics, cabinet layouts and building installation	회로도, 패널 레이아웃, 건물 전기 설비를 위한 전기 CAD
 Electrical CAD with disciplines for control cabinets, building automation and electrical installation	제어반, 건물 자동화, 전기 설비 분야를 갖춘 전기 CAD
 Electrical symbols for schematics	회로도용 전기 심볼
@@ -130,6 +149,8 @@ How-to	사용 방법
 IEC 60617 for schematics, with NFPA, GB, GOST and JIS sets, ISO 1219 for fluid power, ISO 10628 for P&ID and IEC 60617-11 for installation plans. Structure identifiers follow IEC 81346.	회로도에는 IEC 60617과 NFPA, GB, GOST, JIS 세트, 유체 동력에는 ISO 1219, P&ID에는 ISO 10628, 옥내 배선도에는 IEC 60617-11을 사용합니다. 구조 식별자는 IEC 81346을 따릅니다.
 Import parts into Devices › Parts management from CSV, BMEcat, EPLAN parts XML or EDZ files, or use the example catalog.	CSV, BMEcat, EPLAN 부품 XML 또는 EDZ 파일에서 장치 › 부품 관리로 부품을 가져오거나, 예제 카탈로그를 사용합니다.
 In Master data › Forms, switch the terminal diagram to its graphical form or choose its columns.	마스터 데이터 › 양식에서 단자 다이어그램을 그래픽 형식으로 전환하거나 열을 선택합니다.
+In OpenECraft	OpenECraft에서
+In OpenECraft a project chooses one of these schemes in the structure management: new devices get its letters, the check reports the tags that do not fit, and one click renames them. Plugins add the schemes of a company.	OpenECraft에서는 프로젝트가 구조 관리에서 이 스키마 중 하나를 선택합니다. 새 장치는 그 문자를 받고, 검사는 맞지 않는 태그를 보고하며, 한 번의 클릭으로 이름을 바꿉니다. 플러그인은 회사의 스키마를 추가합니다.
 In OpenECraft an imported drawing becomes the graphics of a schematic page, and every page of a project is exported as DXF or DWG.	OpenECraft에서 가져온 도면은 회로도 페이지의 그래픽이 되며, 프로젝트의 모든 페이지는 DXF 또는 DWG로 내보낼 수 있습니다.
 In OpenECraft the terminal diagram is a report: it is written from the terminals of the schematic and follows every change. You draw the circuit, not the list.	OpenECraft에서 단자 다이어그램은 보고서입니다: 회로도의 단자에서 작성되며 모든 변경을 따라갑니다. 목록이 아니라 회로를 그리면 됩니다.
 In a project file on your computer. Nothing is uploaded. A team can run the project server in its own network to work on shared projects.	사용자 컴퓨터의 프로젝트 파일에 저장됩니다. 아무것도 업로드되지 않습니다. 팀은 자체 네트워크에서 프로젝트 서버를 실행하여 공유 프로젝트에서 작업할 수 있습니다.
@@ -155,6 +176,9 @@ Link copied	링크를 복사했습니다
 Live demo	라이브 데모
 Loading the tool. It is the code of the editor, about 10 MB, loaded once.	도구를 로드하는 중입니다. 편집기의 코드이며 약 10 MB이고 한 번만 로드됩니다.
 Look at a DXF or DWG drawing and save it as SVG, PDF or the other of the two formats.	DXF 또는 DWG 도면을 보고 SVG, PDF 또는 두 형식 중 다른 형식으로 저장합니다.
+Manufacturing and processing systems (RDS-MS)	제조 및 가공 시스템(RDS-MS)
+Many CAE programs add two signs that build on the standard: == for a functional assignment above the functions and ++ for the installation site above the locations.	많은 CAE 프로그램은 표준을 기반으로 두 가지 기호를 추가합니다. ==는 기능 위의 기능 할당, ++는 위치 위의 설치 장소입니다.
+Many codes of two letters stay as they were. Some move: a push button is -SF in the edition of 2009 and -SJ in the edition of 2019, a brake -QL and -RL.	두 글자 코드의 대부분은 그대로입니다. 일부는 바뀝니다. 푸시 버튼은 2009년판에서 -SF, 2019년판에서 -SJ이며, 브레이크는 -QL과 -RL입니다.
 Menu	메뉴
 More examples	더 많은 예제
 More guides	더 많은 가이드
@@ -204,11 +228,14 @@ PDF, DXF, DWG and SVG; the panel as glTF, STEP, IGES, IFC and JT; connectors for
 PLC and automation	PLC 및 자동화
 Page not found	페이지를 찾을 수 없습니다
 Page not found – OpenECraft	페이지를 찾을 수 없습니다 – OpenECraft
+Pages and structure boxes carry the aspects, devices take them, and tags show only what differs from their page.	페이지와 구조 박스가 측면을 가지고 장치는 이를 이어받으며, 태그는 페이지와 다른 부분만 표시합니다.
+Pages carry a document kind with codes of the project, and the navigator groups the devices by their type as well.	페이지는 프로젝트 코드의 문서 종류를 가지며, 내비게이터는 장치를 종류별로도 그룹화합니다.
 Panel layout in 3D	3D 패널 레이아웃
 Parts and data portal	부품과 데이터 포털
 Parts come in from CSV, BMEcat, EPLAN parts XML and EDZ files, with STEP models for the panel.	부품은 CSV, BMEcat, EPLAN 부품 XML, EDZ 파일에서 가져오며, 패널용 STEP 모델도 함께 가져옵니다.
 Parts file (EDZ, XML, CSV, JSON)	부품 파일(EDZ, XML, CSV, JSON)
 Parts in the documentation	부품에 관한 문서
+Parts list	부품 목록
 Parts server, project server and the web editor as Docker images for your own network.	부품 서버, 프로젝트 서버, 웹 편집기를 자체 네트워크용 Docker 이미지로.
 Pick DXF or DWG. The drawing has the pages with their frames, symbols, wires and texts.	DXF 또는 DWG를 선택합니다. 도면에는 프레임, 심볼, 전선, 텍스트가 있는 페이지가 들어 있습니다.
 Place terminals from the Terminals library of the Insert center and wire them. Terminals with the same tag, for example -X1, form one strip.	삽입 센터의 단자 라이브러리에서 단자를 배치하고 배선합니다. 태그가 같은 단자(예: -X1)는 하나의 단자대를 이룹니다.
@@ -216,15 +243,20 @@ Planning	계획
 Platforms and data	운영 환경 및 데이터
 Pneumatic and hydraulic circuits linked to the electrics, wire harnesses with KBL export and nailboards.	전기와 연결된 공압 및 유압 회로, KBL 내보내기가 있는 하네스와 조립 보드.
 Potentials with colours and cross-sections, cables with cores, automatic wire, device and page numbering.	색상과 단면적이 있는 전위, 코어가 있는 케이블, 전선, 장치, 페이지의 자동 번호 매기기.
+Power supply systems (RDS-PS)	전원 계통(RDS-PS)
 Project check	프로젝트 검사
 Projects of other electrical CAD programs cannot be imported yet; a project is drawn anew in OpenECraft.	다른 전기 CAD 프로그램의 프로젝트는 아직 가져올 수 없습니다. 프로젝트는 OpenECraft에서 새로 그립니다.
 Push button	푸시 버튼
 QElectroTech is the name of an independent open source project. OpenECraft is not affiliated with it.	QElectroTech는 독립적인 오픈 소스 프로젝트의 이름입니다. OpenECraft는 이 프로젝트와 관련이 없습니다.
 Questions and answers about OpenECraft	OpenECraft에 대한 질문과 답변
+Read about the designations	참조 지정에 대해 읽기
 Read the answers	답변 읽기
 Read the documentation	문서 읽기
 Read the guides	가이드 읽기
 Read the news	소식 읽기
+Reference designations	참조 지정
+Reference designations after IEC 81346	IEC 81346에 따른 참조 지정
+Reference designations after IEC 81346 – OpenECraft	IEC 81346에 따른 참조 지정 – OpenECraft
 Report a problem	문제 신고
 Reports and checks	보고서와 검사
 Reports that write themselves	스스로 작성되는 보고서
@@ -252,6 +284,7 @@ Sheet {} of the example: {}	예제의 시트 {}: {}
 Short guides for common tasks in OpenECraft: terminal diagram, wire list, bill of materials and DXF or DWG export, each with a live demo to try.	OpenECraft의 일반적인 작업을 위한 짧은 가이드: 단자 다이어그램, 전선 목록, 자재 명세서, DXF 또는 DWG 내보내기. 각각 라이브 데모에서 사용해 볼 수 있습니다.
 Short guides for the documents a control cabinet needs. Each opens the live demo at the step it describes, so you can try it before you install anything.	제어반에 필요한 문서를 위한 짧은 가이드입니다. 각 가이드는 설명하는 단계에서 라이브 데모를 열어 주므로, 설치하기 전에 사용해 볼 수 있습니다.
 Short guides: terminal diagram, wire list, bill of materials, DXF and DWG export.	짧은 가이드: 단자 다이어그램, 전선 목록, 자재 명세서, DXF 및 DWG 내보내기.
+Sign	기호
 Single functions of OpenECraft for a value or a file of your own. They run in your browser with the code of the editor: nothing is uploaded, and nothing needs an account.	자신의 값이나 파일에 사용할 수 있는 OpenECraft의 개별 기능입니다. 편집기의 코드로 사용자의 브라우저에서 실행됩니다: 아무것도 업로드되지 않으며 계정도 필요 없습니다.
 Single-phase or DC	단상 또는 DC
 Size of the drawing	도면 크기
@@ -266,6 +299,7 @@ Symbol: {}	심볼: {}
 Tap to explore the panel	탭하여 패널 살펴보기
 Tap to work in the editor	탭하여 편집기에서 작업
 Teams and revisions	팀과 리비전
+Templates start the structure of a machine, a manufacturing line, a power supply system or a building.	템플릿으로 기계, 제조 라인, 전원 계통 또는 건물의 구조를 시작합니다.
 Terminals with the same tag form a strip; the terminal diagram lists every terminal with both of its sides.	태그가 같은 단자는 단자대를 이룹니다. 단자 다이어그램은 모든 단자를 양쪽 측면과 함께 나열합니다.
 Terminals, plugs and PLC in the documentation	단자, 플러그, PLC에 관한 문서
 Terminals, plugs, PLC	단자, 플러그, PLC
@@ -273,25 +307,34 @@ The Connection list shows the connections of a schematic that has no panel layou
 The Strips / plugs navigator shows each strip in rail order; a click shows a placed terminal in the schematic.	단자대 / 플러그 탐색기는 각 단자대를 레일 순서로 보여 줍니다. 클릭하면 배치된 단자가 회로도에 표시됩니다.
 The bill of materials sums the parts of the devices, terminals, cables, harnesses, panel layout material, ferrules and marker material.	자재 명세서는 장치, 단자, 케이블, 하네스, 패널 레이아웃 자재, 페룰, 마커 자재의 부품을 합산합니다.
 The calculations in the documentation	계산에 관한 문서
+The classes are named after the inherent function of the object, what it does by its nature, and not after the use it has in one plant.	클래스는 한 플랜트에서의 용도가 아니라 객체의 고유 기능, 즉 본래 하는 일에 따라 이름이 붙습니다.
 The demo could not start in this browser. It needs WebGL and WebAssembly.	이 브라우저에서 데모를 시작할 수 없습니다. WebGL과 WebAssembly가 필요합니다.
+The device itself is the last level of the product aspect: its letter code after IEC 81346-2 says what it is for, its number tells it apart.	장치 자체는 제품 측면의 마지막 레벨입니다. IEC 81346-2에 따른 문자 코드는 용도를 나타내고 번호는 장치를 서로 구별합니다.
 The drawing is put on a page as OpenECraft imports it into a project: a drawing larger than the sheet is scaled to fit.	도면은 OpenECraft가 프로젝트로 가져올 때와 같은 방식으로 페이지에 배치됩니다: 시트보다 큰 도면은 맞게 축소됩니다.
+The edition of 2019	2019년판
 The example projects with their sheets as pictures, their PDF and a link that opens them in the live demo.	예제 프로젝트와 그 시트 그림, PDF, 라이브 데모에서 여는 링크.
 The exports run in your browser as well. Nothing is uploaded.	내보내기도 사용자의 브라우저에서 실행됩니다. 아무것도 업로드되지 않습니다.
 The first {} of {} parts	처음 {}개(전체 부품 {}개 중)
 The first {} of {} rows	처음 {}개 행 (전체 {}개)
 The full editor as a web application. Nothing to install, your projects stay on your computer.	웹 애플리케이션으로 제공되는 완전한 편집기. 설치할 것이 없고, 프로젝트는 사용자의 컴퓨터에 남습니다.
+The letter N stands for covering objects, and spaces such as rooms have a classification of their own.	문자 N은 덮개 객체를 나타내며, 방과 같은 공간에는 자체 분류가 있습니다.
 The limit is yours to set: 3 % is common for lighting and 5 % for other loads, and the regulations of your country decide.	한계는 직접 설정합니다: 조명에는 3 %, 그 밖의 부하에는 5 %가 일반적이며, 해당 나라의 규정이 기준이 됩니다.
 The links to the source code, the downloads and the documentation lead to other sites, which have privacy notices of their own.	소스 코드, 다운로드, 문서로 가는 링크는 자체 개인정보 보호 고지가 있는 다른 사이트로 연결됩니다.
 The live demos, the console and the exports run in your browser. The project you edit here is not sent anywhere.	라이브 데모, 콘솔, 내보내기는 사용자의 브라우저에서 실행됩니다. 여기서 편집하는 프로젝트는 어디로도 전송되지 않습니다.
 The name is used only to compare, and what this page says about the other product is general public information as of November 2026.	이름은 비교를 위해서만 사용하며, 이 페이지에서 다른 제품에 대해 말하는 내용은 2026-11 기준의 일반적인 공개 정보입니다.
+The page gives the general content of the standards in our own words. It does not replace the standards, which alone are binding.	이 페이지는 표준의 일반적인 내용을 자체 표현으로 설명합니다. 표준을 대신하지 않으며 구속력은 표준에만 있습니다.
+The pages of a project carry a document kind after the sign &: a technical area (E for electrical engineering) and the class of the document. The full name of a page, =A1+CAB1&EFS/3, says what the page is about and what kind of drawing it is.	프로젝트의 페이지는 기호 & 뒤에 문서 종류를 가집니다. 기술 분야(전기 공학은 E)와 문서의 클래스입니다. 페이지의 전체 이름 =A1+CAB1&EFS/3은 페이지의 내용과 도면의 종류를 알려 줍니다.
 The panel in 3D	3D 패널
 The parts of all devices, terminals, cables and the panel, summed into one list.	모든 장치, 단자, 케이블 및 패널의 부품을 하나의 목록으로 합산.
+The parts of the series	시리즈의 각 부
 The reactance of the cable is taken as 0.08 mΩ per metre. It matters for large cross-sections and a low power factor.	케이블의 리액턴스는 미터당 0.08 mΩ으로 계산합니다. 단면적이 크고 역률이 낮을 때 중요합니다.
 The resistivity is the one of the conductor in operation, 1.25 times its value at 20 °C (IEC 60364-5-52): 0.0225 Ω·mm²/m for copper and 0.036 Ω·mm²/m for aluminium.	저항률은 운전 중인 도체의 값으로, 20 °C에서의 값의 1.25배입니다(IEC 60364-5-52): 구리는 0.0225 Ω·mm²/m, 알루미늄은 0.036 Ω·mm²/m.
 The result supports the planning. A qualified person has to verify it against the standards and regulations that apply.	결과는 설계를 지원합니다. 자격을 갖춘 사람이 적용되는 표준과 규정에 따라 확인해야 합니다.
 The same export is a command of the command line and the MCP server, so a script can write the drawings of every project.	같은 내보내기가 명령줄과 MCP 서버의 명령이므로, 스크립트로 모든 프로젝트의 도면을 쓸 수 있습니다.
 The same project, seen in the workshop: enclosure, rails, ducts and devices at real size, with the wires routed through the ducts. Switch between the enclosures, the rooms and the site of an example.	같은 프로젝트를 작업장에서 본 모습입니다. 외함, 레일, 덕트, 실제 크기의 장치가 있고 전선은 덕트를 따라 배선됩니다. 예제의 외함, 방, 부지 사이를 전환하세요.
 The schematic editor with ribbon and page navigator	리본과 페이지 탐색기가 있는 회로도 편집기
+The series replaced IEC 61346 and, in Germany, DIN 40719-2. Older schematics still show its letters, such as -H1 for a signal lamp and -V1 for a diode.	이 시리즈는 IEC 61346과, 독일에서는 DIN 40719-2를 대체했습니다. 이전 회로도에는 표시등의 -H1, 다이오드의 -V1처럼 예전 문자가 아직 남아 있습니다.
+The structure management defines the identifiers with their descriptions and shows their levels as a tree, as the navigator does with pages and devices.	구조 관리는 식별자와 그 설명을 정의하고, 탐색기가 페이지와 장치를 보여 주는 것처럼 그 레벨을 트리로 표시합니다.
 The symbol library of OpenECraft, the free open source electrical CAE: IEC 60617, NFPA, GB, GOST, JIS, fluid power, P&ID and installation plan symbols.	무료 오픈 소스 전기 CAE인 OpenECraft의 심볼 라이브러리: IEC 60617, NFPA, GB, GOST, JIS, 유체 동력, P&ID, 옥내 배선도 심볼.
 The symbol library, the example projects, tools for your own files, guides, the documentation and the news.	심볼 라이브러리, 예제 프로젝트, 자신의 파일을 위한 도구, 가이드, 문서, 소식.
 The table shows the main data of at most 500 parts; the CSV and JSON files have all parts with all their data.	표에는 최대 500개 부품의 주요 데이터가 표시됩니다. CSV 및 JSON 파일에는 모든 부품의 모든 데이터가 들어 있습니다.
@@ -328,17 +371,24 @@ Voltage drop calculator, DXF and DWG viewer, EDZ and parts file viewer: in your 
 Voltage drop in percent	전압 강하(%)
 WSCAD is a trademark of WSCAD GmbH. OpenECraft is not affiliated with WSCAD.	WSCAD는 WSCAD GmbH의 상표입니다. OpenECraft는 WSCAD와 관련이 없습니다.
 WSCAD is an established electrical CAD for control cabinets, building automation and installation. OpenECraft covers schematics, the panel in 3D and installation plans in one free program for any operating system. It is young, and this page says where.	WSCAD는 제어반, 건물 자동화, 전기 설비를 위한 검증된 전기 CAD입니다. OpenECraft는 회로도, 3D 제어반, 옥내 배선도를 어떤 운영 체제에서나 쓸 수 있는 하나의 무료 프로그램으로 다룹니다. 아직 신생 소프트웨어이며, 어떤 부분이 아직 부족한지 이 페이지에서 설명합니다.
+What =A1+CAB1-K1 says: the aspects function, product, location and type, their levels and the parts of IEC 81346.	=A1+CAB1-K1의 의미: 기능, 제품, 위치, 유형 측면, 그 레벨 및 IEC 81346의 각 부.
+What a reference designation such as =A1+CAB1-K1 says: its aspects and levels, the parts of IEC 81346 and the document kinds of IEC 61355.	=A1+CAB1-K1 같은 참조 지정이 말하는 것: 그 측면과 수준, IEC 81346의 각 부분, IEC 61355의 문서 종류.
 What comes across	가져올 수 있는 것
 What is new in every release, with a feed for your feed reader.	각 릴리스의 새로운 내용과 피드 리더용 피드.
+What it answers	답하는 질문
 What it does not read, such as hatches and pictures, is listed below the drawing.	해칭이나 그림처럼 읽지 않는 것은 도면 아래에 나열됩니다.
 What it reads	읽을 수 있는 것
 What people ask before they try it: the cost, the platforms, the data of other tools and how far the project is.	사용해 보기 전에 묻는 것들: 비용, 운영 환경, 다른 도구의 데이터, 프로젝트의 진행 정도.
+What the object is for: =PUMP1, =A1	객체의 용도: =PUMP1, =A1
+What the object is: -K1, or -U1-K1 inside the assembly U1	객체가 무엇인지: -K1 또는 어셈블리 U1 안의 -U1-K1
 When your customers ask for its project files, your company has standardised on it, or you need the support and the part data of its vendor.	고객이 그 제품의 프로젝트 파일을 요구하거나, 회사가 그 제품을 표준으로 정했거나, 공급업체의 지원과 부품 데이터가 필요한 경우.
 Where are my projects stored?	내 프로젝트는 어디에 저장됩니까?
 Where do I get help?	도움은 어디에서 받습니까?
+Where the object is: +CAB1, +L01.R101	객체의 위치: +CAB1, +L01.R101
 Which formats can it export?	어떤 형식으로 내보낼 수 있습니까?
 Which operating systems does OpenECraft run on?	OpenECraft는 어떤 운영 체제에서 실행됩니까?
 Which standards do the symbols follow?	심볼은 어떤 표준을 따릅니까?
+Which type the object is, new in the edition of 2022: %3RT2015	객체의 유형, 2022년판에서 새로 추가: %3RT2015
 Why people look at OpenECraft	사람들이 OpenECraft를 살펴보는 이유
 Width × height × depth (mm)	너비 × 높이 × 깊이(mm)
 Wire list	전선 목록
@@ -351,6 +401,7 @@ Yes. The desktop program needs no internet connection. The web editor runs in yo
 commands for scripts and AI agents	개의 스크립트 및 AI 에이전트용 명령
 contributors	명의 기여자
 example projects	개의 예제 프로젝트
+in preparation	준비 중
 k is 2 for a single-phase or DC circuit, where the current flows there and back, and 1.732, the square root of 3, for a three-phase circuit with the voltage between the lines.	k는 전류가 갔다가 돌아오는 단상 또는 DC 회로에서는 2이고, 선간 전압을 쓰는 3상 회로에서는 3의 루트 값인 1.732입니다.
 languages	개 언어
 none up to 240 mm²	240 mm²까지 없음

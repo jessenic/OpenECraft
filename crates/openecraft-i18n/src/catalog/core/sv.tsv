@@ -102,6 +102,7 @@ Bare conductor	Avskalad ledare
 Basis	Grund
 Battery	Batteri
 Battery capacity	Batterikapacitet
+Battery storage	Batterilager
 Baud rate	Baudhastighet
 Baying kit	Sammanbyggnadssats
 Beacon, rotating	Roterande varningsljus
@@ -118,7 +119,6 @@ Bonding conductor {} refers to the unknown bonding point {}	Potentialutjämnings
 Bonding conductor {} – {} has no cross-section	Potentialutjämningsledare {} – {} har ingen area
 Bonding conductor {} – {} has {} mm², at least {} mm² are required	Potentialutjämningsledare {} – {} har {} mm², minst {} mm² krävs
 Both ends	Båda ändar
-Brake	Broms
 Brake (electromagnetic)	Broms (elektromagnetisk)
 Brake torque	Bromsmoment
 Brake voltage	Bromsspänning
@@ -133,6 +133,8 @@ Bridge rectifier, form B	Bryggriktare, form B
 Bridge rectifier, form C	Bryggriktare, form C
 Bridge rectifier, form D	Bryggriktare, form D
 Build the floor plans of the sheets as a building with levels and rooms in the layout, with their doors and devices; such a sheet becomes the installation plan page of its level	Bygg bladens planritningar som en byggnad med våningar och rum i monteringsutrymmet, med deras dörrar och apparater; ett sådant blad blir installationsplansidan för sin våning
+Building (levels and rooms as locations)	Byggnad (våningar och rum som placeringar)
+Building 1	Byggnad 1
 Buildings, levels and shafts	Byggnader, våningar och schakt
 Bundle	Knippe
 Bundle list	Knippelista
@@ -232,9 +234,11 @@ Circuit breaker 4-pole	Effektbrytare 4-polig
 Circuit diagrams	Kretsscheman
 Circuits, protective devices, switches and terminals labelled	Kretsar, skyddsanordningar, brytare och plintar märkta
 Circular milling	Cirkelfräsning
+Classes of the edition of 2019 after the inherent function: -KF1 relay, -QA1 contactor, -SJ1 push button	Klasser i utgåvan från 2019 efter den inneboende funktionen: -KF1 relä, -QA1 kontaktor, -SJ1 tryckknapp
 Clip / snap-on	Clips / snäppfäste
 Clockwise	Medurs
 Cloud	Moln
+Clutch	Koppling
 Clutch (electromagnetic)	Koppling (elektromagnetisk)
 Coil and timing	Spole och tidsförlopp
 Coil voltage type	Typ av spolspänning
@@ -244,6 +248,7 @@ Column Segment is missing	Kolumnen Segment saknas
 Column {} cannot be changed	Kolumnen {} kan inte ändras
 Commissioning date	Driftsättningsdatum
 Communication	Kommunikation
+Communication and data	Kommunikation och data
 Communication module	Kommunikationsmodul
 Compact enclosure (wall-mounted)	Kompaktskåp (väggmonterat)
 Completed	Slutförd
@@ -298,6 +303,7 @@ Control voltage type	Typ av manöverspänning
 Conventional touch voltage limit UL (V)	Konventionell gräns för beröringsspänning UL (V)
 Converted from file format {} to {}: {}	Konverterad från filformat {} till {}: {}
 Conveyor	Transportör
+Conveyors	Transportörer
 Coolant	Kylmedel
 Cooler	Kylare
 Cooling method	Kylmetod
@@ -322,7 +328,6 @@ Counter switch NO	Räknarbrytare, slutande
 Country of origin	Ursprungsland
 Cover	Försättsblad
 Cover and front matter	Försättsblad och inledande sidor
-Cover sheet	Försättsblad
 Cover sheet, single-line overview, schematic pages, bill of materials, enclosure climate and short circuit reports	Försättsblad, enlinjeöversikt, schemasidor, stycklista, rapporter för kapslingsklimat och kortslutning
 Cover sheet, table of contents, schematic pages with function and location, device list, bill of materials, terminal and cable diagrams	Försättsblad, innehållsförteckning, schemasidor med funktion och placering, apparatlista, stycklista, plint- och kabelscheman
 Create projects	Skapa projekt
@@ -357,7 +362,9 @@ DC -	DC -
 DC control circuits should be blue (IEC 60204-1, 13.2.4)	DC-styrkretsar bör vara blå (IEC 60204-1, 13.2.4)
 DC control circuits should be blue (NFPA 79, 13.2.4)	DC-styrkretsar bör vara blå (NFPA 79, 13.2.4)
 DC/DC converter	DC/DC-omvandlare
+DIN 40719-2 / IEC 61346-2 (older schematics)	DIN 40719-2 / IEC 61346-2 (äldre scheman)
 DWG export failed: {}	DWG-exporten misslyckades: {}
+Data or antenna outlet	Data- eller antennuttag
 Data outlet	Datauttag
 Data sheet	Datablad
 Date of the approval of the last revision	Datum för godkännandet av den senaste revisionen
@@ -404,7 +411,6 @@ Digital input / output module	Digital in-/utgångsmodul
 Digital input module	Digital ingångsmodul
 Digital output module	Digital utgångsmodul
 Dimmer (installation)	Dimmer (installation)
-Diode	Diod
 Directional valve	Riktningsventil
 Disconnect switch 3-pole (NFPA)	Frånskiljare 3-polig (NFPA)
 Disconnect terminal	Frånskiljbar plint
@@ -422,7 +428,6 @@ Displacement	Deplacement
 Distribution board	Fördelningscentral
 Distribution board (IEC 61439)	Fördelningscentral (IEC 61439)
 Division by zero in the formula	Division med noll i formeln
-Document	Dokument
 Document (embedded file)	Dokument (inbäddad fil)
 Document A4 portrait	Dokument A4 stående
 Document kind	Dokumentslag
@@ -535,6 +540,8 @@ Fail-safe	Felsäker
 Fan 1-phase	Fläkt 1-fas
 Fan 3-phase	Fläkt 3-fas
 Fan 3-phase, 6 terminals	Fläkt 3-fas, 6 anslutningar
+Feeder 1	Avgång 1
+Feeder 2	Avgång 2
 Ferrule	Ändhylsa
 Ferrule from	Ändhylsa från
 Ferrule to	Ändhylsa till
@@ -556,6 +563,7 @@ Filter rating	Filterfinhet
 Fire barriers and protection against thermal effects	Brandavskiljningar och skydd mot termisk påverkan
 Firmware version	Firmwareversion
 First end only	Endast första änden
+First floor	Våning 1
 Fitting	Koppling
 Fittings	Kopplingar
 Flame retardant	Flamskyddad
@@ -570,6 +578,7 @@ Floor-standing baying system	Golvstående sammanbyggnadssystem
 Flow	Flöde
 Flow control valve, adjustable	Strypventil, inställbar
 Flow rate	Flöde
+Flow sensor	Flödesgivare
 Flow switch NC	Flödesvakt, brytande
 Flow switch NO	Flödesvakt, slutande
 Flow switch NO (NFPA)	Flödesvakt, slutande (NFPA)
@@ -606,8 +615,10 @@ Function and location	Funktion och placering
 Function category	Funktionskategori
 Function of the page	Sidans funktion
 Function, installation site and location	Funktion, uppställningsplats och placering
+Functional assignment	Funktionell tillordning
+Functional assignment (==)	Funktionell tillordning (==)
 Functional bonding	Funktionspotentialutjämning
-Fuse	Säkring
+Further reference designations	Ytterligare referensbeteckningar
 Fuse (NFPA)	Säkring (NFPA)
 Fuse (single-line)	Säkring (enlinje)
 Fuse 2-pole	Säkring 2-polig
@@ -660,6 +671,7 @@ Generic function	Allmän funktion
 Graphics A4 portrait	Grafik A4 stående
 Greenline	Greenline
 Grid and system protection relay (voltage and frequency)	Nät- och anläggningsskyddsrelä (spänning och frekvens)
+Ground floor	Bottenvåning
 Grounded conductors must be white or grey (NFPA 79, 13.2.3)	Jordade ledare måste vara vita eller grå (NFPA 79, 13.2.3)
 HMI	HMI
 HTML document for printing	HTML-dokument för utskrift
@@ -672,9 +684,11 @@ Harness nailboard drawing to scale (SVG)	Spikbräderitning för kabelstam i skal
 Harness {}: connection {} – {} does not exist in the schematic	Kabelstam {}: förbindelse {} – {} finns inte i schemat
 Hazardous area zone	Ex-zon
 Heat exchanger	Värmeväxlare
+Heater	Värmare
 Heating (W)	Värme (W)
 Heating element	Värmeelement
 Heating element three-phase	Värmeelement trefas
+Heating, ventilation and air conditioning	Värme, ventilation och luftkonditionering
 Higher-level product (-)	Överordnad produkt (-)
 Higher-level product of the page	Sidans överordnade produkt
 Highest (°C)	Högst (°C)
@@ -691,6 +705,7 @@ Horn (NFPA)	Signalhorn (NFPA)
 Horn / buzzer	Signalhorn / summer
 Horn / buzzer HA (GB)	Signalhorn / summer HA (GB)
 Horn / buzzer HA (GOST)	Signalhorn / summer HA (GOST)
+Horn, buzzer, bell	Signalhorn, summer, klocka
 Hose	Slang
 Hose configuration	Slangkonfiguration
 Hose defaults	Standardvärden för slangar
@@ -716,6 +731,8 @@ I sc max (A)	I sc max (A)
 IEC 60204-1 (machinery: phases BK, DC control BU)	IEC 60204-1 (maskiner: fasledare BK, DC-styrning BU)
 IEC 60445 (phases BN, BK, GY)	IEC 60445 (fasledare BN, BK, GY)
 IEC 61131-3 (%IX0.0 / %QX0.0)	IEC 61131-3 (%IX0.0 / %QX0.0)
+IEC 81346-2:2009, one letter	IEC 81346-2:2009, en bokstav
+IEC 81346-2:2009, two letters	IEC 81346-2:2009, två bokstäver
 IP address	IP-adress
 Id {} is used more than once	ID {} används mer än en gång
 Ik max (A)	Ik max (A)
@@ -739,6 +756,7 @@ Indicator lamp, flashing	Signallampa, blinkande
 Inductive sensor, 2-wire	Induktiv givare, 2-tråds
 Inductive sensor, 3-wire	Induktiv givare, 3-tråds
 Inductor	Induktor
+Inductor, choke	Induktor, drossel
 Industrial control panels for North America: listed components, AWG cross-sections, conductor colours	Industriella styrskåp för Nordamerika: listade komponenter, AWG-tvärsnitt, ledarfärger
 Info	Information
 Initial value	Startvärde
@@ -781,6 +799,7 @@ Invalid length {}	Ogiltig längd {}
 Invalid property key: {}	Ogiltig egenskapsnyckel: {}
 Inverter / charger	Växelriktare / laddare
 Inverter DC/AC	Växelriktare DC/AC
+Inverter, DC/DC converter, charge controller	Växelriktare, DC/DC-omvandlare, laddregulator
 Isolating and switching devices in the right places	Frånskiljande och manöverdon på rätt platser
 Item	Objekt
 Item ID	Artikel-ID
@@ -816,11 +835,15 @@ Legend plate text	Skylttext
 Length (m)	Längd (m)
 Length (mm)	Längd (mm)
 Length known (not calculated)	Längd känd (inte beräknad)
+Letter codes of the device tags	Apparatbeteckningarnas bokstavskoder
 Letter landscape	Letter liggande
 Letters (A, B, C)	Bokstäver (A, B, C)
+Letters before IEC 81346: -K1 relay and contactor, -H1 signal lamp, -V1 diode, -Y1 solenoid valve	Bokstäver före IEC 81346: -K1 relä och kontaktor, -H1 signallampa, -V1 diod, -Y1 magnetventil
+Level sensor	Nivågivare
 Level switch	Nivåvakt
 Lifecycle state	Livscykelstatus
 Light source	Ljuskälla
+Lighting	Belysning
 Lighting outlet	Belysningsuttag
 Limit switch NC (NFPA)	Gränslägesbrytare brytande (NFPA)
 Limit switch NO (NFPA)	Gränslägesbrytare slutande (NFPA)
@@ -833,6 +856,7 @@ Loads behind it: {}	Laster efter den: {}
 Location of the page	Sidans placering
 Longest RCD trip time at 5 × IΔn (ms)	Längsta utlösningstid för jordfelsbrytare vid 5 × IΔn (ms)
 Longest RCD trip time at IΔn (ms)	Längsta utlösningstid för jordfelsbrytare vid IΔn (ms)
+Low voltage main distribution	Lågspänningshuvudcentral
 Low-voltage switchgear assemblies: rated diversity, temperature rise, documentation	Kopplingsutrustningar för lågspänning: märklastfaktor, temperaturstegring, dokumentation
 Lowest insulation resistance of the mains (MΩ)	Lägsta isolationsresistans för nätet (MΩ)
 Lubricant	Smörjmedel
@@ -851,18 +875,21 @@ Macro	Makro
 Magnetic sensor	Magnetisk givare
 Magnetic trip current	Magnetisk utlösningsström
 Main bonding	Skyddspotentialutjämning
+Main classes of the edition of 2009, as most schematics use them: -K1 relay, -Q1 contactor, -S1 push button	Huvudklasser i utgåvan från 2009, som de flesta scheman använder dem: -K1 relä, -Q1 kontaktor, -S1 tryckknapp
 Main contact 1-pole	Huvudkontakt 1-polig
 Main contacts 3-pole	Huvudkontakter 3-poliga
 Main contacts 3-pole (NFPA)	Huvudkontakter 3-poliga (NFPA)
 Main contacts 3-pole NC	Huvudkontakter 3-poliga, brytande
 Main contacts 3-pole, automatic tripping	Huvudkontakter 3-poliga, automatisk utlösning
 Main contacts 4-pole	Huvudkontakter 4-poliga
+Main distribution board	Huvudcentral
 Main function	Huvudfunktion
 Main function with contact image	Huvudfunktion med kontaktbild
 Main switch	Huvudbrytare
 Main switch 1-pole	Huvudbrytare 1-polig
 Main switch 2-pole	Huvudbrytare 2-polig
 Main switch 3-pole	Huvudbrytare 3-polig
+Main switchboard	Huvudställverk
 Mains	Nät
 Mains and delta contactor	Nät- och triangelkontaktor
 Mains frequency	Nätfrekvens
@@ -878,6 +905,7 @@ Manual switch NO	Manuell brytare, slutande
 Manual switch NO, latching	Manuell brytare, slutande, låsande
 Manual work	Manuellt arbete
 Manufacturer's table	Tillverkarens tabell
+Manufacturing line (stations as levels)	Tillverkningslinje (stationer som nivåer)
 Marking (CSV)	Märkning (CSV)
 Marking (Excel)	Märkning (Excel)
 Mating faces	Anslutningssidor
@@ -899,8 +927,11 @@ Measuring transducer	Mätomvandlare
 Mechanical data	Mekaniska data
 Mechanical endurance (operating cycles)	Mekanisk livslängd (kopplingscykler)
 Medium temperature range	Medietemperaturområde
+Medium voltage	Mellanspänning
+Medium voltage switchgear	Mellanspänningsställverk
 Message levels	Meddelandenivåer
 Metal cable carrier	Metallisk kabelbärare
+Meter	Mätare
 Minimum ambient temperature	Lägsta omgivningstemperatur
 Minimum bending radius	Minsta böjradie
 Minimum clearance	Minsta avstånd
@@ -911,8 +942,8 @@ Mirrored	Speglad
 Mission time	Uppdragstid
 Moisture	Fukt
 Moment of inertia	Tröghetsmoment
+Monitoring and protection	Övervakning och skydd
 Motion detector	Rörelsedetektor
-Motor	Motor
 Motor (NFPA)	Motor (NFPA)
 Motor (single-line)	Motor (enlinje)
 Motor 1-phase	Motor 1-fas
@@ -1069,6 +1100,7 @@ OpenDocument file	OpenDocument-fil
 Operating hours	Drifttimmar
 Operating range of the coil	Spolens arbetsområde
 Operator desk	Manöverpulpet
+Operator panel	Manöverpanel
 Option {} is inactive: its content is hidden	Alternativ {} är inaktivt: dess innehåll är dolt
 Option {}: {}	Alternativ {}: {}
 Option {}: {} assigned objects no longer exist	Alternativ {}: {} tilldelade objekt finns inte längre
@@ -1076,6 +1108,7 @@ Optocoupler	Optokopplare
 Order numbers	Beställningsnummer
 Order status	Beställningsstatus
 Ordered	Beställd
+Other aspect (#)	Annan aspekt (#)
 Other bus device	Annan bussenhet
 Other module	Annan modul
 Other properties	Övriga egenskaper
@@ -1158,12 +1191,15 @@ Page property of the property database (by key)	Sidegenskap i egenskapsdatabasen
 Page structure (=A1+CAB1)	Sidstruktur (=A1+CAB1)
 Page {}	Sida {}
 Page {} has no single-line symbols	Sidan {} har inga enlinjesymboler
+Page {} is released: unlock it to rename its devices	Sidan {} är frisläppt: lås upp den för att döpa om dess apparater
 Page {} shows an enclosure that no longer exists	Sida {} visar en kapsling som inte längre finns
 Page {}: its enclosure no longer exists	Sida {}: dess kapsling finns inte längre
 Page {}: mounting layout pages stay in the main project	Sida {}: monteringslayoutsidor stannar i huvudprojektet
 Page {}: unknown symbol {}	Sida {}: okänd symbol {}
 Pages of subproject {} cannot be taken out again	Sidorna i delprojekt {} kan inte lyftas ut igen
 Pages: names and ranges, e.g. 1-3, 5 (default: all pages)	Sidor: namn och intervall, t.ex. 1-3, 5 (standard: alla sidor)
+Panel 1	Skåp 1
+Panel 2	Skåp 2
 Panel layout in 3D (IFC)	Skåplayout i 3D (IFC)
 Panel layout in 3D (IGES)	Skåplayout i 3D (IGES)
 Panel layout in 3D (JT)	Skåplayout i 3D (JT)
@@ -1199,6 +1235,7 @@ Photoelectric sensor, diffuse, 4-wire	Fotocell, diffus, 4-tråds
 Photoelectric sensor, retro-reflective, 3-wire	Fotocell, reflex, 3-tråds
 Photoelectric sensor, retro-reflective, 4-wire	Fotocell, reflex, 4-tråds
 Photoresistor (LDR)	Fotoresistor (LDR)
+Photovoltaics	Solceller
 Pick-up power	Tillslagseffekt
 Pick-up time	Tillslagstid
 Pilot lamp PL (JIS)	Signallampa PL (JIS)
@@ -1223,6 +1260,7 @@ Plug female socket	Kontaktdon honhylsa
 Plug male pin	Kontaktdon hanstift
 Plug pin and socket	Kontaktdonsstift och hylsa
 Plug tag, e.g. -X10 (default: all plugs)	Kontaktbeteckning, t.ex. -X10 (standard: alla kontakter)
+Plug, socket outlet	Kontaktdon, vägguttag
 Plug-in jumper	Insticksbygel
 Plug: female socket	Kontaktdon: honhylsa
 Plug: male pin	Kontaktdon: hanstift
@@ -1270,6 +1308,7 @@ Power supply	Matning
 Power supply AC/DC	Nätaggregat AC/DC
 Power supply and transformers	Strömförsörjning och transformatorer
 Power supply load budget	Lastbudget för nätaggregat
+Power supply system (feeders as levels)	Kraftförsörjningssystem (avgångar som nivåer)
 PowerPoint presentation	PowerPoint-presentation
 Pre-arcing energy	Smältenergi
 Preset counter, 1 stage	Förvalsräknare, 1 steg
@@ -1279,6 +1318,7 @@ Pressure gauge	Manometer
 Pressure line	Tryckledning
 Pressure regulator	Tryckregulator
 Pressure relief valve	Tryckbegränsningsventil
+Pressure sensor	Tryckgivare
 Pressure switch	Tryckvakt
 Pressure switch NC	Tryckvakt, brytande
 Pressure switch NO	Tryckvakt slutande
@@ -1296,7 +1336,7 @@ Process range end	Processområdets slut
 Process range start	Processområdets början
 Procurement	Inköp
 Procurement order list (CSV)	Beställningslista för inköp (CSV)
-Product	Produkt
+Production line 1	Produktionslinje 1
 Production of {}{} failed: {}	Tillverkningen av {}{} misslyckades: {}
 Production wire list (CSV)	Tillverkningsledningslista (CSV)
 Project description	Projektbeskrivning
@@ -1375,6 +1415,7 @@ Rated short-time withstand current	Märkkorttidsström
 Rated speed	Märkvarvtal
 Rated torque	Märkmoment
 Rectangular punch	Rektangulär stans
+Rectifier	Likriktare
 Rectifier / inverter AC/DC, bidirectional	Likriktare / växelriktare AC/DC, dubbelriktad
 Redline	Redline
 Redundancy	Redundans
@@ -1408,7 +1449,6 @@ Residual current device 2-pole	Jordfelsbrytare 2-polig
 Residual current device 3-pole	Jordfelsbrytare 3-polig
 Residual current device 4-pole	Jordfelsbrytare 4-polig
 Residual current type	Jordfelsbrytartyp
-Resistor	Motstånd
 Response time	Reaktionstid
 Return / exhaust line	Retur- / avluftsledning
 Revision overview (changes)	Revisionsöversikt (ändringar)
@@ -1427,6 +1467,9 @@ Rockwell (Local:1:I.Data.0)	Rockwell (Local:1:I.Data.0)
 Roller switch NC	Rullbrytare, brytande
 Roller switch NO	Rullbrytare, slutande
 Roof top	Tak
+Room 001	Rum 001
+Room 002	Rum 002
+Room 101	Rum 101
 Room floor	Rummets golv
 Room {} stands outside the plot boundary	Rum {} står utanför tomtgränsen
 Round punch	Rund stans
@@ -1445,6 +1488,7 @@ SVG image (one page)	SVG-bild (en sida)
 Saddle jumper	Insticksbygel
 Safe torque off (STO)	Säker momentfrånkoppling (STO)
 Safety	Säkerhet
+Safety and security	Säkerhet och skydd
 Safety category	Säkerhetskategori
 Safety function {} has no subsystems	Säkerhetsfunktion {} har inga delsystem
 Safety function {} reaches PL {}, PL {} is required	Säkerhetsfunktion {} når PL {}, PL {} krävs
@@ -1502,6 +1546,7 @@ Semiconductor contactor 3-pole	Halvledarkontaktor 3-polig
 Sensing distance	Avkänningsavstånd
 Sensing principle	Avkänningsprincip
 Sensor and measurement	Givare och mätning
+Sensor, measuring transducer	Givare, mätomvandlare
 Sensors	Givare
 Sequential (1, 2, 3 …)	Löpande (1, 2, 3 …)
 Serial number	Serienummer
@@ -1547,11 +1592,14 @@ Skipped	Överhoppad
 Sliding to the left	Skjutbar åt vänster
 Sliding to the right	Skjutbar åt höger
 Smoke alarm	Brandvarnare
+Smoke detector	Rökdetektor
 Socket outlet	Vägguttag
 Socket outlet three-phase	Vägguttag trefas
+Socket outlets and power	Uttag och kraft
 Socket side (female)	Hylssida (hona)
 Soft starter	Mjukstartare
 Solar charge controller	Solladdningsregulator
+Solenoid	Magnetspole
 Solenoid (NFPA)	Magnetspole (NFPA)
 Solenoid actuator	Lyftmagnet
 Solenoid valve coil	Magnetventilspole
@@ -1578,6 +1626,9 @@ Start date	Startdatum
 Starting current ratio	Startströmsförhållande
 Starting torque	Startmoment
 State of the project: draft, in review, approved, released	Projektets status: utkast, under granskning, godkänd, släppt
+Station 10: feeding	Station 10: inmatning
+Station 20: assembly	Station 20: montering
+Station 30: testing	Station 30: provning
 Station name (PROFINET)	Enhetsnamn (PROFINET)
 Station name {} is used {} times	Stationsnamnet {} används {} gånger
 Station {} is not connected to bus {}	Station {} är inte ansluten till buss {}
@@ -1601,11 +1652,13 @@ Structure identifier {} contains the sign {} of a page aspect: page designations
 Structure identifier {} is not defined in the structure management	Strukturbeteckningen {} är inte definierad i strukturhanteringen
 Structure identifier {} must not contain blanks or the signs = + - & # / :	Strukturbeteckningen {} får inte innehålla blanksteg eller tecknen = + - & # / :
 Structure identifiers	Strukturbeteckningar
+Subclasses of the edition of 2009: -KF1 relay, -QA1 contactor, -SF1 push button	Underklasser i utgåvan från 2009: -KF1 relä, -QA1 kontaktor, -SF1 tryckknapp
 Subnet mask	Nätmask
 Subproject {} is already out	Delprojekt {} är redan utlyft
 Subproject {} is being edited outside (since {})	Delprojekt {} redigeras externt (sedan {})
 Subproject {} was not taken out of this project	Delprojekt {} har inte lyfts ut från det här projektet
 Subproject {}: {} of its pages no longer exist	Delprojekt {}: {} av dess sidor finns inte längre
+Substation 1	Transformatorstation 1
 Substitute value	Ersättningsvärde
 Subsystem {} has no devices	Delsystem {} har inga apparater
 Suction line	Sugledning
@@ -1615,6 +1668,7 @@ Supplementary bonding	Kompletterande skyddspotentialutjämning
 Supplementary field	Tilläggsfält
 Supplementary fields	Tilläggsfält
 Suppliers	Leverantörer
+Supply and metering	Matning och mätning
 Supply network	Nätsystem
 Supply voltage	Matningsspänning
 Supply {} V / 50 Hz, TN-S	Matning {} V / 50 Hz, TN-S
@@ -1638,7 +1692,6 @@ Switching frequency	Kopplingsfrekvens
 Switching output	Kopplingsutgång
 Syntax error in the formula at {}	Syntaxfel i formeln vid {}
 T-junction on page {} does not fit its wires: it needs one wire in its direction, two across and no connection point there	T-stycket på sida {} passar inte sina ledare: det behöver en ledare i sin riktning, två tvärs över och ingen anslutningspunkt där
-Table of contents	Innehållsförteckning
 Tabloid landscape	Tabloid liggande
 Tachometer	Varvtalsmätare
 Tank	Tank
@@ -1650,6 +1703,7 @@ Target	Mål
 Temperature	Temperatur
 Temperature controller	Temperaturregulator
 Temperature range	Temperaturområde
+Temperature sensor	Temperaturgivare
 Temperature switch	Temperaturvakt
 Temperature switch NC	Temperaturvakt brytande
 Temperature switch NO (NFPA)	Temperaturvakt, slutande (NFPA)
@@ -1706,6 +1760,7 @@ The index of the project names no file layout: it was not written by OpenECraft	
 The item is no frame in an opening of a side wall	Elementet är ingen ram i en öppning i en sidovägg
 The kind of the devices drawn as {} in floor plans: they stand in their rooms as device connection boxes	Typen av de apparater som ritats som {} i planritningar: de står i sina rum som apparatanslutningsdosor
 The last page cannot be deleted	Den sista sidan kan inte tas bort
+The letter code scheme needs a name	Schemat för bokstavskoder behöver ett namn
 The levels of multi-level terminals: terminals with the same number were put on levels in their order	Våningarna hos våningsplintar: plintar med samma nummer har lagts på våningar i sin ordning
 The macro box has no items left	Makrorutan har inga objekt kvar
 The netlist has no component {} with connected pins	Nätlistan har ingen komponent {} med anslutna stift
@@ -1787,6 +1842,7 @@ Touch sensor, 2-wire	Beröringsgivare, 2-tråds
 Touch sensor, 3-wire	Beröringsgivare, 3-tråds
 Transformation ratio	Omsättning
 Transformer (single-line)	Transformator (enlinje)
+Transformer 1	Transformator 1
 Transformer 1-phase with screen	Transformator 1-fas med skärm
 Transformer 1-phase, centre tap	Transformator 1-fas, mittuttag
 Transformer 1-phase, multiple taps	Transformator 1-fas, flera uttag
@@ -1825,7 +1881,9 @@ Twin ferrule {} mm² {}	Dubbel ändhylsa {} mm² {}
 Twin ferrules	Dubbla ändhylsor
 Two connection symbols on page {} lie on the same point	Två förbindelsesymboler på sida {} ligger i samma punkt
 Two-way switch (installation)	Trappströmställare (installation)
+Type designation (%)	Typbeteckning (%)
 Type numbers	Typnummer
+Type of the part (%)	Artikelns typ (%)
 U max (V)	U max (V)
 U mean (V)	U medel (V)
 U min (V)	U min (V)
@@ -1856,6 +1914,7 @@ Utilization category	Brukskategori
 Vacuum	Vakuum
 Valve function	Ventilfunktion
 Valve terminal	Ventilterminal
+Valve, solenoid valve	Ventil, magnetventil
 Var-hour meter	Reaktiv energimätare
 Varistor	Varistor
 Varmeter	Varmeter
@@ -2215,11 +2274,14 @@ yellow	gul
 {}: terminals {} are {} mm above the floor, at least {} mm required	{}: plintarna {} ligger {} mm över golvet, minst {} mm krävs
 {}: the busbar system with {} bars joins {} conductors ({}): short circuit	{}: skensystemet med {} skenor förbinder {} ledare ({}): kortslutning
 {}: the busbar {} of earth electrode {} does not exist	{}: skenan {} för jordtag {} finns inte
+{}: the class {} has the letter code {} in {}	{}: klassen {} har bokstavskoden {} i {}
 {}: the cutout for {} reaches over the joint between the door leaves and is cut by hand	{}: urtaget för {} sträcker sig över fogen mellan dörrbladen och görs för hand
 {}: the device {} of PV array {} does not exist	{}: enheten {} för solcellsfält {} finns inte
 {}: the earthing busbar {} of PV array {} does not exist	{}: jordningsskenan {} för solcellsfält {} finns inte
 {}: the freestanding PV array {} stands on {}	{}: det markmonterade solcellsfältet {} står på {}
 {}: the freestanding PV arrays {} and {} stand on each other	{}: de markmonterade solcellsfälten {} och {} överlappar varandra
+{}: the further designation {} is not a reference designation	{}: den ytterligare beteckningen {} är ingen referensbeteckning
+{}: the further designation {} is the tag of another device	{}: den ytterligare beteckningen {} är en annan apparats beteckning
 {}: the generator junction box {} of PV array {} does not exist	{}: generatoranslutningslådan {} för solcellsfält {} finns inte
 {}: the lightning protection has no earth electrode	{}: åskskyddet har inget jordtag
 {}: the lightning protection has no walls to run along: the building has no rooms or roofs	{}: åskskyddet har inga väggar att löpa längs: byggnaden har inga rum eller tak
@@ -2228,6 +2290,7 @@ yellow	gul
 {}: the strings of PV array {} connect {} modules, the array has {}	{}: strängarna i solcellsfält {} kopplar {} moduler, fältet har {}
 {}: the {} ({} x {} mm) is larger than the working area of {}	{}: {} ({} x {} mm) är större än arbetsområdet för {}
 {}: the {} is {} mm thick, {} takes at most {} mm	{}: {} är {} mm tjock, {} klarar högst {} mm
+{}: there is no letter-code class {}	{}: det finns ingen bokstavskodsklass {}
 {}: voltage drop {} V ({} %) above {} %	{}: spänningsfall {} V ({} %) över {} %
 {}: wire colour {} differs from the potential definition ({})	{}: ledarfärg {} avviker från potentialdefinitionen ({})
 {}: wire without core designation	{}: ledning utan ledarbeteckning

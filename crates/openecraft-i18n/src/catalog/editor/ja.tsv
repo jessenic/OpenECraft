@@ -8,6 +8,7 @@
 (empty)	(空)
 (included)	(付属)
 (no cable highlighted)	(強調表示されたケーブルなし)
+(no part)	(部品なし)
 (none)	(なし)
 (project default)	(プロジェクトの既定値)
 (repairable)	(修復可能)
@@ -134,6 +135,7 @@ All	すべて
 All connections take the values of their connection definition points	すべての接続が接続定義ポイントの値を引き継ぎます
 All devices are numbered already.	すべてのデバイスにはすでに番号が付いています。
 All devices between these heights (11.2.1); 0 … 0 switches the check off	すべてのデバイスをこの高さの範囲内に配置 (11.2.1)。0 … 0 でチェックをオフ
+All devices fit	すべてのデバイスが適合しています
 All devices with mounting data are placed.	取付データを持つすべてのデバイスが配置されました。
 All enclosures	すべてのエンクロージャー
 All groups	すべてのグループ
@@ -444,7 +446,6 @@ Connects free connection points of the selected symbols with facing ones	選択�
 Connects to the project server and shows its projects, without the project of the last session	プロジェクトサーバーに接続してプロジェクトを表示します。前回のセッションのプロジェクトは開きません
 Consecutive addresses from the start byte, in schematic order	開始バイトからの連続アドレス (回路図の順序)
 Contact image below coils	コイルの下に接点イメージ
-Content	内容
 Content of an inactive option is hidden: it is not drawn, evaluated, reported or exported.	無効なオプションの内容は非表示になり、描画、評価、レポート、エクスポートの対象外になります。
 Control point {} added to {}: routing again…	経由点 {}（{}）を追加しました: 再配線中…
 Control point {} of {} moved: routing again…	経由点 {}（{}）を移動しました: 再配線中…
@@ -894,6 +895,7 @@ Generator junction box	接続箱
 Generic	汎用
 German zones (DIN 18015-3)	ドイツのゾーン (DIN 18015-3)
 Getting started	はじめに使う
+Gives the devices whose letters do not fit the code of their class (all their functions); a tag that is taken gets the next number	英字が適合しないデバイスにそのクラスのコードを付けます (すべての機能)。使用済みのタグには次の番号を付けます
 Global variable list with direct addresses for CODESYS, TwinCAT and others	CODESYS、TwinCAT などのための直接アドレス付きグローバル変数リスト
 Go on working locally; Save saves to a local file	ローカルで作業を続ける。「保存」はローカルファイルに保存します
 Go to page	ページへ移動
@@ -910,6 +912,7 @@ Grid {} mm	グリッド {} mm
 Group as assembly	アセンブリとしてグループ化
 Group column	グループ列
 Group in the symbol list, e.g. your company	シンボルリストのグループ (例: 自社名)
+Group the devices by their type (%, the type number of their part)	デバイスをタイプでグループ化 (%、部品の型番)
 Groups shown	表示するグループ
 HEATER=yes	HEATER=yes
 Hardware configuration and PLC tags for TIA Portal and other PLC tools	TIA Portal やその他の PLC ツール用のハードウェア構成と PLC タグ
@@ -934,6 +937,7 @@ Hide PV modules	PVモジュールを非表示
 Hide the Discord button (shown again in Settings › Appearance)	Discord ボタンを隠す (設定 › 外観 で再表示)
 Hide the details, the buttons and the note	詳細、ボタン、メモを隠す
 Hide the groups you do not need and put the commands you use most into own groups.	不要なグループを非表示にし、よく使うコマンドを独自のグループにまとめます。
+Hide the levels below	下位の階層を隠す
 Highest phase unbalance	最大相不平衡
 Highest voltage (open circuit at the lowest temperature), mean and lowest voltage (at maximum power at the mean and the highest temperature), current at maximum power, peak power	最高電圧（最低温度での開放電圧）、平均・最低電圧（平均・最高温度での最大出力時）、最大出力時の電流、ピーク出力
 Highest: the lowest voltage	最高：最低電圧
@@ -1112,6 +1116,8 @@ Length of a shield pigtail where there is no shield clamp	シールドクラン�
 Length of the rod	接地棒の長さ
 Length of wires that are not routed in the panel layout	盤レイアウトで配線ルートが設定されていない電線の長さ
 Length {} mm	長さ {} mm
+Letter codes	英字コード
+Letters of the symbols (not checked)	シンボルの文字 (チェックなし)
 Letters, digits, space, - _ . (up to 64 characters)	英字、数字、スペース、- _ . (最大 64 文字)
 Level of a multi-level terminal: upper levels sit on the block of the terminal before, or on the block of their designation where a terminal of it has its level on the symbol	多段端子の段: 上の段は前の端子のブロックに載ります。記号に段がある端子の名前では、その名前のブロックに載ります
 Level of this kind of message	この種類のメッセージのレベル
@@ -1276,6 +1282,7 @@ New block	新しいブロック
 New cable	新しいケーブル
 New change request	新しい変更依頼
 New cover sheet	新しい表紙
+New devices get the letters of the scheme; the check compares the tags with it	新しいデバイスはスキームの英字を取得し、チェックはタグをスキームと比較します
 New document page…	新しいドキュメントページ…
 New empty	新規 (空)
 New enclosure	新しいエンクロージャー
@@ -1786,11 +1793,13 @@ Removes the definitions no page or device uses	どのページやデバイスで
 Removes the option; its content stays in the project	オプションを削除します。その内容はプロジェクトに残ります
 Rename	名前の変更
 Rename device	デバイス名を変更
+Rename devices	デバイス名を変更
 Rename device…	デバイス名を変更…
 Rename in the whole project	プロジェクト全体で名前を変更
 Rename property	プロパティの名前を変更
 Renames the code on all pages	すべてのページでコードの名前を変更します
 Renames the devices (all their functions, also on other pages)	デバイス名を変更します (すべての機能、他のページも含む)
+Renames the identifier and the levels below it on all pages and in all device tags	すべてのページとすべてのデバイスタグで、識別子とその下位の階層の名前を変更します
 Renames the identifier on all pages and in all device tags	すべてのページとすべてのデバイスタグで識別子の名前を変更します
 Rename…	名前の変更…
 Renumber 1 … n	番号を振り直す 1 … n
@@ -2058,6 +2067,7 @@ Show project manager	プロジェクトマネージャーを表示
 Show the button of the Discord server	Discord サーバーのボタンを表示
 Show the details, the buttons and the note	詳細、ボタン、メモを表示
 Show the enclosures bayed to this one as well	このエンクロージャーに連結されたエンクロージャーも表示
+Show the levels below	下位の階層を表示
 Show the messages accepted as checked	確認済みとして承認したメッセージを表示
 Show the modules of the PV arrays see-through in the 3D view: the wiring of the modules to each other under them is seen	3D ビューで PVアレイのモジュールを透過表示します。下にあるモジュール間の配線が見えます
 Show the other wires	他の電線を表示
@@ -2422,6 +2432,7 @@ Welcome to OpenECraft	OpenECraft へようこそ
 What is new	新機能
 What is selected in the panel layout or the 3D view on its page of the schematic: the main function of a device, the wires of a connection, the cores of a cable	盤レイアウトまたは3Dビューで選択したものを回路図のそのページで表示：デバイスの主機能、接続の電線、ケーブルの心線
 What is selected in the schematic is selected in the panel layout and the 3D view too, and the other way round: devices, terminals, wires and cables	回路図で選択したものは盤レイアウトと3Dビューでも選択され、その逆も同様です：デバイス、端子、電線、ケーブル
+What its devices are for (IEC 81346-2): gives them the letters of the project's scheme and lets the check compare their tags	そのデバイスの目的（IEC 81346-2）：プロジェクトの方式の英字を割り当て、チェックでタグを比較できるようにします
 What should be checked or changed?	何をチェックまたは変更しますか?
 What's new in OpenECraft {}	OpenECraft {} の新機能
 Wheel and touch	ホイールとタッチ
@@ -2534,6 +2545,8 @@ e.g. HALL1, PLANT2	例: HALL1、PLANT2
 e.g. IEC 61355-1 (DCC)	例: IEC 61355-1 (DCC)
 e.g. Motors	例: モーター
 e.g. NAME=Pump; POWER={POWER}	例: NAME=Pump; POWER={POWER}
+e.g. PRD, UTIL	例: PRD、UTIL
+e.g. S1, OPT2	例: S1、OPT2
 e.g. STARTER=DOL	例: STARTER=DOL
 e.g. U1, U1-A2	例: U1、U1-A2
 e.g. W	例: W
@@ -2672,6 +2685,7 @@ x y	x y
 {} device descriptions imported	{} 件のデバイス記述をインポートしました
 {} devices	デバイス {}
 {} devices added	{} 個のデバイスを追加しました
+{} devices do not fit	{} 個のデバイスが適合しません
 {} devices get a new tag	{} 個のデバイスに新しいタグが付きます
 {} devices placed, {} wires routed ({} m)	デバイス {} 個を配置、電線 {} 本を配線 ({} m)
 {} devices renamed	{} 個のデバイスの名前を変更しました

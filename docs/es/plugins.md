@@ -93,6 +93,41 @@ entrada del catálogo con sus argumentos
 que `Issue::message()` representa en el idioma actual; la herramienta `check` informa de la
 plantilla como `key` junto al mensaje.
 
+Un **esquema de códigos de letras** dice cómo se escriben las letras de los
+identificadores de dispositivo: el código de cada clase de objetos de
+`openecraft_core::letter_codes::CLASSES` (`relay`, `contactor`, `fuse`, `motor`,
+`cable`, …), otros códigos aceptados tras `|`:
+
+```rust
+use openecraft_api::LetterScheme;
+
+reg.letter_scheme(LetterScheme {
+    name: "company_x".into(),
+    title: "Company X".into(),
+    description: "Two letters, contactors as KM".into(),
+    codes: [("contactor".to_string(), "KM|QA".to_string()), ("relay".to_string(), "KA".to_string()), ("winch".to_string(), "MW".to_string())].into(),
+    classes: [("winch".to_string(), "Winch".to_string())].into(),
+    one_letter: false,
+});
+```
+
+Un proyecto que elige el esquema (*Gestión de identificadores de estructura ›
+Códigos de letras*, `letter_schemes`) lo guarda con sus códigos, de modo que sigue
+siendo legible sin el plugin: los dispositivos nuevos reciben el primer código de su
+clase, la comprobación *Códigos de letras de los identificadores de dispositivo*
+notifica los identificadores cuyas letras no encajan con ninguno de los códigos (cuenta
+un nivel más grueso o más fino, `Q` y `QAA` encajan con `QA`), y la conversión los
+renombra. Una clase sin código conserva las letras del símbolo (con `one_letter` solo
+la primera). Los esquemas integrados (IEC 81346-2:2009 con una o dos letras, IEC
+81346-2:2019, DIN 40719-2) son entradas del plugin `structure`; `letter_schemes`
+con `codes` lista las clases.
+
+Un esquema puede aportar clases propias (`classes`, clave → título) con sus códigos:
+los dispositivos las reciben como las integradas, por la clase asignada a ellos
+(propiedad `device.letter_class`), por un símbolo de usuario o por el grupo de
+productos de su pieza; la comprobación notifica un dispositivo de una clase que el
+proyecto no conoce.
+
 ## Plugins externos
 
 Un plugin externo es un programa en cualquier lenguaje en una carpeta propia:
@@ -142,7 +177,7 @@ editor más antiguo.
 
 | Petición | Respuesta |
 | --- | --- |
-| `{"method": "describe"}` | `{"commands": [{"name", "help", "params": [{"name", "kind", "required", "help"}], "effect"}], "checks": [{"name", "title"}], "reports": [{"name", "title", "keywords": ["…"]}], "exporters": [{"name", "title", "extension", "params"}], "importers": [{"name", "title", "extensions": ["…"], "params", "notes"}]}` (todas las listas son opcionales, también `params` de los exportadores y `keywords` de los informes; `notes` de un importador es `true` cuando el plugin responde a `import_notes`) |
+| `{"method": "describe"}` | `{"commands": [{"name", "help", "params": [{"name", "kind", "required", "help"}], "effect"}], "checks": [{"name", "title"}], "reports": [{"name", "title", "keywords": ["…"]}], "exporters": [{"name", "title", "extension", "params"}], "importers": [{"name", "title", "extensions": ["…"], "params", "notes"}], "letter_schemes": [{"name", "title", "description", "codes": {"<class>": "QA\|FC"}, "classes": {"<class>": "<title>"}, "one_letter"}]}` (todas las listas son opcionales, también `params` de los exportadores y `keywords` de los informes; `notes` de un importador es `true` cuando el plugin responde a `import_notes`; los esquemas de códigos de letras son solo datos, no sigue ninguna petición) |
 | `{"method": "command", "name", "params": {…}, "project": {…}}` | `{"result": <any JSON>, "project": {…}}` – `project` solo si el comando lo modificó |
 | `{"method": "check", "name", "project"}` | `{"issues": [{"severity": "error" \| "warning" \| "info", "message", "page": <page index>, "item": <item id>}]}` – `page` / `item` opcionales; `page` sola señala la página, una página que el proyecto no tiene no señala nada |
 | `{"method": "report", "name", "project"}` | `{"headers": ["…"], "rows": [["…"]]}` |

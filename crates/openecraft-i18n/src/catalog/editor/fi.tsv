@@ -8,6 +8,7 @@
 (empty)	(tyhjä)
 (included)	(sisältyy)
 (no cable highlighted)	(ei korostettua kaapelia)
+(no part)	(ei osaa)
 (none)	(ei mitään)
 (project default)	(projektin oletus)
 (repairable)	(korjattavissa)
@@ -135,6 +136,7 @@ All	Kaikki
 All connections take the values of their connection definition points	Kaikki yhteydet saavat yhteyden määrityspisteidensä arvot
 All devices are numbered already.	Kaikki laitteet on jo numeroitu.
 All devices between these heights (11.2.1); 0 … 0 switches the check off	Kaikki laitteet näiden korkeuksien välillä (11.2.1); 0 … 0 poistaa tarkistuksen käytöstä
+All devices fit	Kaikki laitteet sopivat
 All devices with mounting data are placed.	Kaikki laitteet, joilla on asennustiedot, on sijoitettu.
 All enclosures	Kaikki kotelot
 All groups	Kaikki ryhmät
@@ -449,7 +451,6 @@ Connects free connection points of the selected symbols with facing ones	Yhdist�
 Connects to the project server and shows its projects, without the project of the last session	Yhdistää projektipalvelimeen ja näyttää sen projektit ilman viime istunnon projektia
 Consecutive addresses from the start byte, in schematic order	Peräkkäiset osoitteet aloitustavusta alkaen piirikaavion järjestyksessä
 Contact image below coils	Kosketinkuvio kelojen alla
-Content	Sisältö
 Content of an inactive option is hidden: it is not drawn, evaluated, reported or exported.	Ei-aktiivisen vaihtoehdon sisältö on piilotettu: sitä ei piirretä, arvioida, raportoida eikä viedä.
 Control point {} added to {}: routing again…	Ohjauspiste {} lisätty kohteeseen {}: reititetään uudelleen…
 Control point {} of {} moved: routing again…	Ohjauspiste {} kohteelle {} siirretty: reititetään uudelleen…
@@ -906,6 +907,7 @@ Generator junction box	Generaattorin liitäntäkotelo
 Generic	Yleinen
 German zones (DIN 18015-3)	Saksalaiset vyöhykkeet (DIN 18015-3)
 Getting started	Aloitus
+Gives the devices whose letters do not fit the code of their class (all their functions); a tag that is taken gets the next number	Antaa laitteille, joiden kirjaimet eivät sovi, niiden luokan tunnuksen (kaikki niiden toiminnot); varattu tunnus saa seuraavan numeron
 Global variable list with direct addresses for CODESYS, TwinCAT and others	Globaalien muuttujien luettelo suorilla osoitteilla CODESYSille, TwinCATille ja muille
 Go on working locally; Save saves to a local file	Jatka työtä paikallisesti; Tallenna tallentaa paikalliseen tiedostoon
 Go to page	Siirry sivulle
@@ -922,6 +924,7 @@ Grid {} mm	Ruudukko {} mm
 Group as assembly	Ryhmitä kokoonpanoksi
 Group column	Ryhmittelysarake
 Group in the symbol list, e.g. your company	Ryhmä symboliluettelossa, esim. yrityksesi
+Group the devices by their type (%, the type number of their part)	Ryhmittele laitteet tyypin mukaan (%, niiden osan tyyppinumero)
 Groups shown	Näytettävät ryhmät
 HEATER=yes	LÄMMITIN=kyllä
 Hardware configuration and PLC tags for TIA Portal and other PLC tools	Laitteistokokoonpano ja PLC-muuttujat TIA Portalia ja muita PLC-työkaluja varten
@@ -946,6 +949,7 @@ Hide PV modules	Piilota aurinkopaneelit
 Hide the Discord button (shown again in Settings › Appearance)	Piilota Discord-painike (näytetään uudelleen kohdassa Asetukset › Ulkoasu)
 Hide the details, the buttons and the note	Piilota tiedot, painikkeet ja huomautus
 Hide the groups you do not need and put the commands you use most into own groups.	Piilota ryhmät, joita et tarvitse, ja kokoa useimmin käyttämäsi komennot omiin ryhmiin.
+Hide the levels below	Piilota alemmat tasot
 Highest phase unbalance	Suurin vaiheiden epäsymmetria
 Highest voltage (open circuit at the lowest temperature), mean and lowest voltage (at maximum power at the mean and the highest temperature), current at maximum power, peak power	Suurin jännite (tyhjäkäynti alimmassa lämpötilassa), keskimääräinen ja pienin jännite (maksimiteholla keski- ja korkeimmassa lämpötilassa), virta maksimiteholla, huipputeho
 Highest: the lowest voltage	Korkein: pienin jännite
@@ -1130,6 +1134,8 @@ Length of a shield pigtail where there is no shield clamp	Suojavaipan punoksen p
 Length of the rod	Sauvan pituus
 Length of wires that are not routed in the panel layout	Niiden johtojen pituus, joita ei ole reititetty kaappiasennuksessa
 Length {} mm	Pituus {} mm
+Letter codes	Kirjaintunnukset
+Letters of the symbols (not checked)	Symbolien kirjaimet (ei tarkisteta)
 Letters, digits, space, - _ . (up to 64 characters)	Kirjaimet, numerot, välilyönti, - _ . (enintään 64 merkkiä)
 Level of a multi-level terminal: upper levels sit on the block of the terminal before, or on the block of their designation where a terminal of it has its level on the symbol	Kerrosriviliittimen kerros: ylemmät kerrokset ovat edellisen riviliittimen lohkon päällä, tai tunnuksensa lohkon päällä, jos jollakin sen riviliittimellä on kerros symbolissa
 Level of this kind of message	Tämän ilmoituslajin taso
@@ -1298,6 +1304,7 @@ New building	Uusi rakennus
 New cable	Uusi kaapeli
 New change request	Uusi muutospyyntö
 New cover sheet	Uusi kansilehti
+New devices get the letters of the scheme; the check compares the tags with it	Uudet laitteet saavat skeeman kirjaimet; tarkistus vertaa tunnuksia siihen
 New document page…	Uusi dokumenttisivu…
 New empty	Uusi tyhjä
 New enclosure	Uusi kotelo
@@ -1817,11 +1824,13 @@ Removes the definitions no page or device uses	Poistaa määritykset, joita mik�
 Removes the option; its content stays in the project	Poistaa vaihtoehdon; sen sisältö jää projektiin
 Rename	Nimeä uudelleen
 Rename device	Nimeä laite uudelleen
+Rename devices	Nimeä laitteet uudelleen
 Rename device…	Nimeä laite uudelleen…
 Rename in the whole project	Nimeä uudelleen koko projektissa
 Rename property	Nimeä ominaisuus uudelleen
 Renames the code on all pages	Nimeää koodin uudelleen kaikilla sivuilla
 Renames the devices (all their functions, also on other pages)	Nimeää laitteet uudelleen (kaikki niiden toiminnot, myös muilla sivuilla)
+Renames the identifier and the levels below it on all pages and in all device tags	Nimeää tunnuksen ja sen alemmat tasot uudelleen kaikilla sivuilla ja kaikissa laitetunnuksissa
 Renames the identifier on all pages and in all device tags	Nimeää tunnuksen uudelleen kaikilla sivuilla ja kaikissa laitetunnuksissa
 Rename…	Nimeä uudelleen…
 Renumber 1 … n	Numeroi uudelleen 1 … n
@@ -2093,6 +2102,7 @@ Show project manager	Näytä projektienhallinta
 Show the button of the Discord server	Näytä Discord-palvelimen painike
 Show the details, the buttons and the note	Näytä tiedot, painikkeet ja huomautus
 Show the enclosures bayed to this one as well	Näytä myös tähän rivitetyt kotelot
+Show the levels below	Näytä alemmat tasot
 Show the messages accepted as checked	Näytä tarkistetuiksi hyväksytyt ilmoitukset
 Show the modules of the PV arrays see-through in the 3D view: the wiring of the modules to each other under them is seen	Näytä aurinkopaneelikenttien moduulit läpinäkyvinä 3D-näkymässä: moduulien väliset johdotukset niiden alla näkyvät
 Show the other wires	Näytä muut johdot
@@ -2460,6 +2470,7 @@ Welcome to OpenECraft	Tervetuloa OpenECraftiin
 What is new	Uutta
 What is selected in the panel layout or the 3D view on its page of the schematic: the main function of a device, the wires of a connection, the cores of a cable	Kaappiasennuksessa tai 3D-näkymässä valittu kaavion sivullaan: laitteen päätoiminto, liitännän johdot, kaapelin johtimet
 What is selected in the schematic is selected in the panel layout and the 3D view too, and the other way round: devices, terminals, wires and cables	Kaaviossa valittu valitaan myös kaappiasennuksessa ja 3D-näkymässä, ja päinvastoin: laitteet, riviliittimet, johdot ja kaapelit
+What its devices are for (IEC 81346-2): gives them the letters of the project's scheme and lets the check compare their tags	Mihin sen laitteet ovat (IEC 81346-2): antaa niille projektin skeeman kirjaimet ja antaa tarkistuksen verrata niiden tunnuksia
 What should be checked or changed?	Mitä pitäisi tarkistaa tai muuttaa?
 What's new in OpenECraft {}	Uutta OpenECraftissa {}
 Wheel and touch	Rulla ja kosketus
@@ -2572,6 +2583,8 @@ e.g. HALL1, PLANT2	esim. HALL1, PLANT2
 e.g. IEC 61355-1 (DCC)	esim. IEC 61355-1 (DCC)
 e.g. Motors	esim. Moottorit
 e.g. NAME=Pump; POWER={POWER}	esim. NAME=Pumppu; POWER={POWER}
+e.g. PRD, UTIL	esim. PRD, UTIL
+e.g. S1, OPT2	esim. S1, OPT2
 e.g. STARTER=DOL	esim. STARTER=DOL
 e.g. U1, U1-A2	esim. U1, U1-A2
 e.g. W	esim. W
@@ -2715,6 +2728,7 @@ x y	x y
 {} device descriptions imported	{} laitekuvausta tuotu
 {} devices	{} laitetta
 {} devices added	{} laitetta lisättiin
+{} devices do not fit	{} laitetta ei sovi
 {} devices get a new tag	{} laitetta saa uuden tunnuksen
 {} devices placed, {} wires routed ({} m)	{} laitetta sijoitettu, {} johtoa reititetty ({} m)
 {} devices renamed	{} laitetta nimettiin uudelleen

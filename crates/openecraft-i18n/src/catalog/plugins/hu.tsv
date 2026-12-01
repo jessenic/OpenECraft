@@ -59,6 +59,7 @@ Ambient temperature of the conductors in °C	A vezetők környezeti hőmérsékl
 An outline needs {} points at least	A körvonalhoz legalább {} pont szükséges
 Anchor along the axis: free, start:<mm>, center:<mm>, end:<mm> or stretch:<mm>,<mm>	Horgony a tengely mentén: free, start:<mm>, center:<mm>, end:<mm> vagy stretch:<mm>,<mm>
 Angle in degrees, counter-clockwise	Szög fokban, az óramutatóval ellentétesen
+Aspects separated by commas, e.g. function,location	Aspektusok vesszővel elválasztva, pl. function,location
 Aspects separated by commas, e.g. function,location,document (document: the document kind & of the page designation; leaving it out removes its codes)	Aspektusok vesszővel elválasztva, pl. function,location,document (document: az oldaljelölés & dokumentumfajtája; elhagyása eltávolítja a kódjait)
 Aspects separated by commas, e.g. function,location,document; empty: one level per page designation	Aspektusok vesszővel elválasztva, pl. function,location,document; üres: oldaljelölésenként egy szint
 Assigns a function definition to a placed symbol (designations and scheme are taken over)	Funkciódefiníciót rendel egy elhelyezett szimbólumhoz (a megnevezések és a séma átvételre kerülnek)
@@ -316,6 +317,9 @@ Function (= without the sign; empty: the parent's)	Funkció (= jel nélkül; ür
 Function aspect (=) of the page; the devices on the page move along	Az oldal funkcióaspektusa (=); az oldalon lévő készülékek vele mozognak
 Function definition key	Funkciódefiníció kulcsa
 Function filter (= A1, A*; empty = any)	Funkciószűrő (= A1, A*; üres = bármi)
+Functional assignment (==) the box sets; empty = inherited	A keret által beállított funkcionális hozzárendelés (==); üres = öröklött
+Functional assignment aspect (==) of the page; the devices on the page move along	Az oldal funkcionális hozzárendelési aspektusa (==); az oldalon lévő készülékek vele mozognak
+Functional assignment filter (==)	Funkcionálishozzárendelés-szűrő (==)
 Further device tags of the loop, separated by commas or blanks	A kör további készülékazonosítói vesszővel vagy szóközzel elválasztva
 Fuse overview	Biztosítékáttekintés
 Gap between devices side by side	Egymás melletti készülékek közötti távolság
@@ -371,6 +375,7 @@ Inner height in mm (0 = no limit)	Belső magasság mm-ben (0 = korlátlan)
 Inner radius as a multiple of the thickness	Belső sugár a vastagság többszöröseként
 Inner width in mm (0 = no limit)	Belső szélesség mm-ben (0 = korlátlan)
 Inserts a 3D macro as an assembly: anchored items at their place, the others relative to x / y on the face	3D-makrót szúr be szerelvényként: a horgonyzott elemeket a helyükre, a többit a felületen lévő x / y ponthoz képest
+Installation plan: the aspects of the device tags shown, comma separated (assignment, function, installation, location, other, product or ==, =, ++, +, #, -); all: the full tag	Installációs terv: a megjelenített készülékazonosító-aspektusok vesszővel elválasztva (assignment, function, installation, location, other, product vagy ==, =, ++, +, #, -); all: a teljes azonosító
 Installation site aspect (++) of the page; the devices on the page move along	Az oldal telepítésihely-aspektusa (++); az oldalon lévő készülékek vele mozognak
 Installation site filter (++)	Telepítésihely-szűrő (++)
 Integration profiles and status	Integrációs profilok és állapot
@@ -433,8 +438,10 @@ Lists the T-junctions, corners, crossings and bridges with their routing and the
 Lists the accessories that fit a part or the parts of a device, and the parts an accessory fits (project parts, built-in and bundled catalogs)	Felsorolja a cikkhez vagy egy készülék cikkeihez illeszkedő tartozékokat, és azokat a cikkeket, amelyekhez egy tartozék illeszkedik (projektcikkek, beépített és mellékelt katalógusok)
 Lists the copper bars developed flat: length, bends in their order, holes, problems, and the cutting from stock lengths	Felsorolja a kiterített rézsíneket: hossz, hajlítások sorrendben, furatok, problémák és a szabás szálhosszakból
 Lists the device descriptions of PLC hardware: imported ones, from the project parts and the built-in generic ones	Felsorolja a PLC-hardver eszközleírásait: az importáltakat, a projektalkatrészekből származókat és a beépített általánosakat
+Lists the devices by their type (%, the type aspect of IEC 81346-1): the type set for them (property device.type_designation), else the type number of their part	Típus szerint listázza a készülékeket (%, az IEC 81346-1 típusaspektusa): a számukra beállított típus (device.type_designation tulajdonság), különben az alkatrészük típusszáma
 Lists the devices of the single-line diagram and the power devices of the schematic with their status: planned, engineered, not in the single-line diagram or not matching	Felsorolja az egyvonalas rajz készülékeit és a kapcsolási rajz erősáramú készülékeit az állapotukkal: tervezett, kidolgozott, nincs az egyvonalas rajzon vagy nem egyezik
 Lists the devices with cross references and assigned parts	Felsorolja a készülékeket kereszthivatkozásokkal és hozzárendelt alkatrészekkel
+Lists the devices with their letter-code class (set for the device in device.letter_class, from its symbol or from the product group of its part) and whether their letters fit the project's scheme	Listázza a készülékeket a betűkód-osztályukkal (a készülékhez a device.letter_class tulajdonságban beállítva, a szimbólumából vagy az alkatrésze termékcsoportjából), és hogy a betűik illeszkednek-e a projekt sémájához
 Lists the enclosures with their system, components (assembly), items per face and assemblies	Felsorolja a szekrényeket a rendszerükkel, alkotóelemeikkel (szerelvény), felületenkénti elemeikkel és szerelvényeikkel
 Lists the fluid device groups (valve terminals, service units, manifolds) with their devices in slot order	Felsorolja a fluid-készülékcsoportokat (szelepszigetek, levegő-előkészítő egységek, elosztóblokkok) a készülékeikkel helysorrendben
 Lists the fluid devices with solenoids or links and the electrical devices linked to them	Felsorolja a mágnestekercses vagy kapcsolt fluidkészülékeket és a hozzájuk kapcsolt villamos készülékeket
@@ -636,6 +643,9 @@ Operations	Műveletek
 Option name	Opció neve
 Option name, e.g. STARTER	Opció neve, pl. STARTER
 Options and rules of the configurator	A konfigurátor opciói és szabályai
+Other aspect (#) of the page; the devices on the page move along	Az oldal egyéb aspektusa (#); az oldalon lévő készülékek vele mozognak
+Other aspect (#) the box sets; empty = inherited	A keret által beállított egyéb aspektus (#); üres = öröklött
+Other aspect filter (#)	Egyébaspektus-szűrő (#)
 Other end of the wire, e.g. -X1:3: only this wire	A vezeték másik vége, pl. -X1:3: csak ez a vezeték
 Other end, e.g. -X1:3	A másik vég, pl. -X1:3
 Outer diameter in mm, 0 = estimated	Külső átmérő mm-ben, 0 = becsült
@@ -900,7 +910,7 @@ Stock bar	Készletrúd
 Stock length of rails, ducts and busbars	Sínek, csatornák és gyűjtősínek szálhossza
 Stock length of the bars	A sínek szálhossza
 Stores the calibrated factors	Tárolja a kalibrált tényezőket
-Structure identifiers, aspects and work areas	Struktúraazonosítók, aspektusok és munkaterületek
+Structure identifiers, aspects, work areas and letter codes	Struktúraazonosítók, aspektusok, munkaterületek és betűkódok
 Structure of the target page: different (default), always or never	A céloldal struktúrája: different (alapértelmezett), always vagy never
 Subprojects, model options and the project data check	Alprojektek, modellopciók és a projektadatok ellenőrzése
 Supply (voltage, earthing system, short-circuit currents) and installation conditions of the conductors; changes the given values	Betáplálás (feszültség, földelési rendszer, zárlati áramok) és a vezetők fektetési feltételei; módosítja a megadott értékeket
@@ -1090,6 +1100,7 @@ Y position in mm (downwards)	Y pozíció mm-ben (lefelé)
 Z of the point in mm from the rear wall of the enclosure	A pont Z koordinátája mm-ben a szekrény hátfalától
 along needs the side auto	az along az auto oldalt igényli
 any, wires, cables or tubes	any, wires, cables vagy tubes
+assignment (==), function (=), installation (++), location (+), other (#), product (-) or document (&)	assignment (==), function (=), installation (++), location (+), other (#), product (-) vagy document (&)
 auto, above, below, left or right; drops the texts placed by hand	auto, above, below, left vagy right; elveti a kézzel elhelyezett szövegeket
 auto, tapped, through, rivet_nut, rivet, stud, clip or adhesive (rails: screwed or riveted)	auto, tapped, through, rivet_nut, rivet, stud, clip vagy adhesive
 bare, ferrule, twin_ferrule, ring, fork, pin, blade, receptacle, or auto (as the layout sets ferrules)	bare, ferrule, twin_ferrule, ring, fork, pin, blade, receptacle vagy auto (az elrendezés érvéghüvely-beállítása szerint)

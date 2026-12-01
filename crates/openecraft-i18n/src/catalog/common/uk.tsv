@@ -38,6 +38,7 @@ Bill of materials	Специфікація
 Bold	Жирний
 Bottom	Дно
 Bottom with removable gland plate	Дно зі знімною фланцевою панеллю
+Brake	Гальмо
 Breaking capacity	Відключальна здатність
 Breaking capacity of {} below the fault current at the origin	Комутаційна здатність {} нижча за струм КЗ на вводі
 Bridge	Міст
@@ -69,6 +70,7 @@ Characteristic	Характеристика
 Check settings	Параметри перевірки
 Checks	Перевірки
 Circuit	Коло
+Circuit breaker	Автоматичний вимикач
 Circuits	Кола
 Class	Клас
 Classes	Класи
@@ -100,6 +102,7 @@ Connections	З’єднання
 Connector	Роз’єм
 Contact voltage UB (V)	Напруга дотику UB (В)
 Contactor	Контактор
+Content	Вміст
 Control	Керування
 Control voltage	Напруга керування
 Controller	Контролер
@@ -110,6 +113,7 @@ Cores	Жили
 Corner	Кут
 Cost of running closer than the segregation distance	Вартість проходження ближче за відстань розділення
 Count	Кількість
+Cover sheet	Титульний аркуш
 Created by	Створено
 Cross references	Перехресні посилання
 Cross-section	Переріз
@@ -145,10 +149,13 @@ Device {}	Пристрій {}
 Devices	Пристрої
 Diameter (mm)	Діаметр (мм)
 Dimensions	Розміри
+Diode	Діод
 Direction	Напрямок
 Discard	Скасувати
 Discard changes	Скасувати зміни
+Disconnector, main switch	Роз’єднувач, головний вимикач
 Display	Відображення
+Document	Документ
 Document kind (&) of the page, e.g. EFS (codes: list_structure); empty: none	Вид документа (&) сторінки, напр. EFS (коди: list_structure); порожньо: немає
 Documentation	Документація
 Documents	Документи
@@ -214,6 +221,7 @@ Function test	Перевірка функціонування
 Function text	Текст функції
 Functional safety	Функціональна безпека
 Functions	Функції
+Fuse	Запобіжник
 General	Загальні
 Generator junction box (device) the strings run to, from there a DC main cable to each inverter; empty: none	Генераторна з'єднувальна коробка (пристрій), до якої йдуть стринги, звідти головний кабель DC до кожного інвертора; порожньо: немає
 Gives up a subproject: its pages are unlocked again	Скасовує підпроєкт: його сторінки знову розблоковуються
@@ -279,12 +287,14 @@ Legal and privacy	Правова інформація та конфіденці�
 Legal notice	Вихідні дані
 Legal notice of the operator, disclaimer and privacy notice	Вихідні дані оператора, відмова від відповідальності та повідомлення про конфіденційність
 Length	Довжина
+Letter-code class	Клас літерного коду
 Level	Рівень
 Lifecycle	Життєвий цикл
 Light	Світла
 Limit (%)	Межа (%)
 Limits	Граничні значення
 Line	Лінія
+Linear motor	Лінійний двигун
 Link	Зв’язок
 Linked	Пов’язано
 Load	Навантаження
@@ -319,6 +329,7 @@ Module	Модуль
 Modules	Модулі
 Modules in series	Модулі послідовно
 Modules side by side in a row	Модулі поруч у ряду
+Motor	Двигун
 Motor protection switch	Автоматичний вимикач захисту двигуна
 Mounted	Встановлено
 Mounting	Монтаж
@@ -397,6 +408,7 @@ Operating pressure	Робочий тиск
 Option {}: {} is not one of its choices	Параметр {}: {} не є одним із його варіантів вибору
 Order number	Номер для замовлення
 Other	Інше
+Other aspect	Інший аспект
 Outer diameter	Зовнішній діаметр
 Output	Вихід
 Output voltage (V)	Вихідна напруга (В)
@@ -456,6 +468,7 @@ Polarity	Полярність
 Poles	Полюси
 Ports	Порти
 Position	Положення
+Position switch, proximity sensor	Кінцевий вимикач, безконтактний датчик
 Potential	Потенціал
 Potential name	Назва потенціалу
 Potential overview	Огляд потенціалів
@@ -472,6 +485,7 @@ Price unit	Одиниця ціни
 Privacy	Конфіденційність
 Problems	Проблеми
 Process engineering	Технологія процесів
+Product	Виріб
 Product group	Група продуктів
 Product subgroup	Підгрупа продуктів
 Product top group	Основна група продуктів
@@ -492,6 +506,7 @@ Protective conductor (Ω)	Захисний провідник (Ом)
 Protective device	Захисний пристрій
 Protective measure	Захід захисту
 Pump	Насос
+Push button, switch	Кнопка, вимикач
 Quantity	Кількість
 Quantity (default 1)	Кількість (за замовчуванням 1)
 Quantity unit	Одиниця кількості
@@ -516,6 +531,7 @@ Register entry	Запис у реєстрі
 Reject	Відхилити
 Relative humidity	Відносна вологість
 Relay	Реле
+Relay, time relay, counter	Реле, реле часу, лічильник
 Released	Затверджено
 Released pages cannot be moved	Затверджені сторінки не можна переміщувати
 Remark	Примітка
@@ -534,6 +550,7 @@ Reports	Звіти
 Represented by	Представник
 Required	Потрібно
 Reserve	Резерв
+Resistor	Резистор
 Resolution	Роздільна здатність
 Responsible for the content	Відповідальний за зміст
 Result	Результат
@@ -587,6 +604,7 @@ Side	Сторона
 Sign in	Увійти
 Sign out	Вийти
 Sign the report	Підписати протокол
+Signal lamp	Сигнальна лампа
 Signed	Підписано
 Signed by {} on {}	Підписав {} {}
 Signed in as {}	Ви ввійшли як {}
@@ -625,6 +643,7 @@ Symbolic address	Символьна адреса
 Symbols	Символи
 System	Система
 T-junction	Т-подібний вузол
+Table of contents	Зміст
 Tables	Таблиці
 Tag	Позначення
 Technical characteristics	Технічні характеристики
@@ -652,6 +671,7 @@ The template has no parameter {}	Шаблон не має параметра {}
 There is a connection symbol at this point already	У цій точці вже є символ з'єднання
 Thermal	Тепловий режим
 This page sets no cookies, uses no tracking and loads nothing from other servers.	Ця сторінка не встановлює файли cookie, не використовує відстеження й нічого не завантажує з інших серверів.
+Thyristor, triac, transistor	Тиристор, симістор, транзистор
 Time	Час
 Title block	Основний напис
 To	До

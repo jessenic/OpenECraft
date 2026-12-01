@@ -102,6 +102,7 @@ Bare conductor	Kuorittu johdin
 Basis	Peruste
 Battery	Akku
 Battery capacity	Akun kapasiteetti
+Battery storage	Akkuvarasto
 Baud rate	Siirtonopeus
 Baying kit	Rivitysliitin
 Beacon, rotating	Pyörivä majakkavalo
@@ -118,7 +119,6 @@ Bonding conductor {} refers to the unknown bonding point {}	Potentiaalintasausjo
 Bonding conductor {} – {} has no cross-section	Potentiaalintasausjohtimella {} – {} ei ole poikkipinta-alaa
 Bonding conductor {} – {} has {} mm², at least {} mm² are required	Potentiaalintasausjohtimen {} – {} poikkipinta-ala on {} mm², vähintään {} mm² vaaditaan
 Both ends	Molemmat päät
-Brake	Jarru
 Brake (electromagnetic)	Jarru (sähkömagneettinen)
 Brake torque	Jarrutusmomentti
 Brake voltage	Jarrun jännite
@@ -133,6 +133,8 @@ Bridge rectifier, form B	Siltatasasuuntaaja, muoto B
 Bridge rectifier, form C	Siltatasasuuntaaja, muoto C
 Bridge rectifier, form D	Siltatasasuuntaaja, muoto D
 Build the floor plans of the sheets as a building with levels and rooms in the layout, with their doors and devices; such a sheet becomes the installation plan page of its level	Rakenna lehtien pohjapiirrokset rakennukseksi, jossa on kerrokset ja tilat asennustilassa, ovineen ja laitteineen; tällaisesta lehdestä tulee kerroksensa asennussuunnitelmasivu
+Building (levels and rooms as locations)	Rakennus (kerrokset ja tilat sijainteina)
+Building 1	Rakennus 1
 Buildings, levels and shafts	Rakennukset, kerrokset ja kuilut
 Bundle	Nippu
 Bundle list	Nippuluettelo
@@ -232,9 +234,11 @@ Circuit breaker 4-pole	Katkaisija 4-napainen
 Circuit diagrams	Piirikaaviot
 Circuits, protective devices, switches and terminals labelled	Virtapiirit, suojalaitteet, kytkimet ja liittimet merkitty
 Circular milling	Ympyräjyrsintä
+Classes of the edition of 2019 after the inherent function: -KF1 relay, -QA1 contactor, -SJ1 push button	Vuoden 2019 painoksen luokat luontaisen toiminnon mukaan: -KF1 rele, -QA1 kontaktori, -SJ1 painike
 Clip / snap-on	Pidike / napsautuskiinnitys
 Clockwise	Myötäpäivään
 Cloud	Pilvi
+Clutch	Kytkin
 Clutch (electromagnetic)	Kytkin (sähkömagneettinen)
 Coil and timing	Kela ja ajoitus
 Coil voltage type	Kelan jännitelaji
@@ -244,6 +248,7 @@ Column Segment is missing	Sarake Segment puuttuu
 Column {} cannot be changed	Saraketta {} ei voi muuttaa
 Commissioning date	Käyttöönottopäivä
 Communication	Tiedonsiirto
+Communication and data	Tiedonsiirto ja data
 Communication module	Tiedonsiirtomoduuli
 Compact enclosure (wall-mounted)	Kompakti kotelo (seinäasennus)
 Completed	Valmistunut
@@ -298,6 +303,7 @@ Control voltage type	Ohjausjännitteen laji
 Conventional touch voltage limit UL (V)	Sovittu kosketusjänniteraja UL (V)
 Converted from file format {} to {}: {}	Muunnettu tiedostomuodosta {} muotoon {}: {}
 Conveyor	Kuljetin
+Conveyors	Kuljettimet
 Coolant	Jäähdytysneste
 Cooler	Jäähdytin
 Cooling method	Jäähdytystapa
@@ -322,7 +328,6 @@ Counter switch NO	Laskurikytkin, sulkeutuva
 Country of origin	Alkuperämaa
 Cover	Kansilehti
 Cover and front matter	Kansilehti ja alkusivut
-Cover sheet	Kansilehti
 Cover sheet, single-line overview, schematic pages, bill of materials, enclosure climate and short circuit reports	Kansilehti, yksinapainen yleiskuva, piirikaaviosivut, osaluettelo, kaapin ilmasto- ja oikosulkuraportit
 Cover sheet, table of contents, schematic pages with function and location, device list, bill of materials, terminal and cable diagrams	Kansilehti, sisällysluettelo, piirikaaviosivut toiminnolla ja sijainnilla, laiteluettelo, osaluettelo, riviliitin- ja kaapelikaaviot
 Create projects	Luo projekteja
@@ -357,7 +362,9 @@ DC -	DC -
 DC control circuits should be blue (IEC 60204-1, 13.2.4)	DC-ohjauspiirien tulisi olla sinisiä (IEC 60204-1, 13.2.4)
 DC control circuits should be blue (NFPA 79, 13.2.4)	DC-ohjauspiirien tulisi olla sinisiä (NFPA 79, 13.2.4)
 DC/DC converter	DC/DC-muuttaja
+DIN 40719-2 / IEC 61346-2 (older schematics)	DIN 40719-2 / IEC 61346-2 (vanhemmat piirikaaviot)
 DWG export failed: {}	DWG-vienti epäonnistui: {}
+Data or antenna outlet	Data- tai antennirasia
 Data outlet	Datarasia
 Data sheet	Tietolehti
 Date of the approval of the last revision	Viimeisimmän revision hyväksymispäivä
@@ -404,7 +411,6 @@ Digital input / output module	Digitaalitulo- / -lähtömoduuli
 Digital input module	Digitaalitulomoduuli
 Digital output module	Digitaalilähtömoduuli
 Dimmer (installation)	Himmennin (asennus)
-Diode	Diodi
 Directional valve	Suuntaventtiili
 Disconnect switch 3-pole (NFPA)	Erotinkytkin 3-napainen (NFPA)
 Disconnect terminal	Erotusriviliitin
@@ -422,7 +428,6 @@ Displacement	Kierrostilavuus
 Distribution board	Jakokeskus
 Distribution board (IEC 61439)	Jakokeskus (IEC 61439)
 Division by zero in the formula	Jako nollalla kaavassa
-Document	Dokumentti
 Document (embedded file)	Dokumentti (upotettu tiedosto)
 Document A4 portrait	Dokumentti A4 pysty
 Document kind	Dokumenttilaji
@@ -535,6 +540,8 @@ Fail-safe	Vikaturvallinen
 Fan 1-phase	Puhallin, 1-vaiheinen
 Fan 3-phase	Puhallin, 3-vaiheinen
 Fan 3-phase, 6 terminals	Puhallin, 3-vaiheinen, 6 liitintä
+Feeder 1	Lähtö 1
+Feeder 2	Lähtö 2
 Ferrule	Pääteholkki
 Ferrule from	Pääteholkki alkaen
 Ferrule to	Pääteholkki päättyen
@@ -556,6 +563,7 @@ Filter rating	Suodatustarkkuus
 Fire barriers and protection against thermal effects	Palokatkot ja suojaus lämpövaikutuksilta
 Firmware version	Laiteohjelmistoversio
 First end only	Vain ensimmäinen pää
+First floor	2. kerros
 Fitting	Putkiliitin
 Fittings	Putkiliittimet
 Flame retardant	Paloa hidastava
@@ -570,6 +578,7 @@ Floor-standing baying system	Lattialle asennettava rivitettävä järjestelmä
 Flow	Virtaus
 Flow control valve, adjustable	Kuristusventtiili, säädettävä
 Flow rate	Tilavuusvirta
+Flow sensor	Virtausanturi
 Flow switch NC	Virtauskytkin, avautuva
 Flow switch NO	Virtauskytkin, sulkeutuva
 Flow switch NO (NFPA)	Virtauskytkin, sulkeutuva (NFPA)
@@ -606,8 +615,10 @@ Function and location	Toiminto ja sijainti
 Function category	Toimintoluokka
 Function of the page	Sivun toiminto
 Function, installation site and location	Toiminto, asennuspaikka ja sijainti
+Functional assignment	Toiminnallinen kohdistus
+Functional assignment (==)	Toiminnallinen kohdistus (==)
 Functional bonding	Toiminnallinen potentiaalintasaus
-Fuse	Sulake
+Further reference designations	Muut viitetunnukset
 Fuse (NFPA)	Sulake (NFPA)
 Fuse (single-line)	Sulake (yksinapainen esitys)
 Fuse 2-pole	Sulake, 2-napainen
@@ -660,6 +671,7 @@ Generic function	Yleinen toiminto
 Graphics A4 portrait	Grafiikka A4 pysty
 Greenline	Greenline
 Grid and system protection relay (voltage and frequency)	Verkko- ja laitossuojarele (jännite ja taajuus)
+Ground floor	1. kerros
 Grounded conductors must be white or grey (NFPA 79, 13.2.3)	Maadoitettujen johtimien on oltava valkoisia tai harmaita (NFPA 79, 13.2.3)
 HMI	HMI
 HTML document for printing	HTML-asiakirja tulostusta varten
@@ -672,9 +684,11 @@ Harness nailboard drawing to scale (SVG)	Johtosarjan naulalautapiirustus mittaka
 Harness {}: connection {} – {} does not exist in the schematic	Johtosarja {}: yhteyttä {} – {} ei ole piirikaaviossa
 Hazardous area zone	Ex-tilaluokka
 Heat exchanger	Lämmönvaihdin
+Heater	Lämmitin
 Heating (W)	Lämmitys (W)
 Heating element	Lämmitysvastus
 Heating element three-phase	Lämmitysvastus kolmivaiheinen
+Heating, ventilation and air conditioning	Lämmitys, ilmanvaihto ja ilmastointi
 Higher-level product (-)	Ylemmän tason tuote (-)
 Higher-level product of the page	Sivun ylemmän tason tuote
 Highest (°C)	Enintään (°C)
@@ -691,6 +705,7 @@ Horn (NFPA)	Torvi (NFPA)
 Horn / buzzer	Äänimerkinantolaite / summeri
 Horn / buzzer HA (GB)	Torvi / summeri HA (GB)
 Horn / buzzer HA (GOST)	Torvi / summeri HA (GOST)
+Horn, buzzer, bell	Torvi, summeri, kello
 Hose	Letku
 Hose configuration	Letkukokoonpano
 Hose defaults	Letkujen oletukset
@@ -716,6 +731,8 @@ I sc max (A)	I sc maks. (A)
 IEC 60204-1 (machinery: phases BK, DC control BU)	IEC 60204-1 (koneet: vaiheet BK, DC-ohjaus BU)
 IEC 60445 (phases BN, BK, GY)	IEC 60445 (vaiheet BN, BK, GY)
 IEC 61131-3 (%IX0.0 / %QX0.0)	IEC 61131-3 (%IX0.0 / %QX0.0)
+IEC 81346-2:2009, one letter	IEC 81346-2:2009, yksi kirjain
+IEC 81346-2:2009, two letters	IEC 81346-2:2009, kaksi kirjainta
 IP address	IP-osoite
 Id {} is used more than once	Tunnusta {} käytetään useammin kuin kerran
 Ik max (A)	Ik max (A)
@@ -739,6 +756,7 @@ Indicator lamp, flashing	Merkkivalo, vilkkuva
 Inductive sensor, 2-wire	Induktiivinen anturi, 2-johtiminen
 Inductive sensor, 3-wire	Induktiivinen anturi, 3-johtiminen
 Inductor	Induktori
+Inductor, choke	Induktori, kuristin
 Industrial control panels for North America: listed components, AWG cross-sections, conductor colours	Teollisuuden ohjauskeskukset Pohjois-Amerikkaan: listatut komponentit, AWG-poikkipinta-alat, johdinvärit
 Info	Tieto
 Initial value	Alkuarvo
@@ -781,6 +799,7 @@ Invalid length {}	Virheellinen pituus {}
 Invalid property key: {}	Virheellinen ominaisuusavain: {}
 Inverter / charger	Invertteri / laturi
 Inverter DC/AC	Vaihtosuuntaaja DC/AC
+Inverter, DC/DC converter, charge controller	Vaihtosuuntaaja, DC/DC-muunnin, lataussäädin
 Isolating and switching devices in the right places	Erotus- ja kytkinlaitteet oikeissa paikoissa
 Item	Kohde
 Item ID	Nimikkeen ID
@@ -816,11 +835,15 @@ Legend plate text	Kilven teksti
 Length (m)	Pituus (m)
 Length (mm)	Pituus (mm)
 Length known (not calculated)	Pituus tunnettu (ei laskettu)
+Letter codes of the device tags	Laitetunnusten kirjaintunnukset
 Letter landscape	Letter vaaka
 Letters (A, B, C)	Kirjaimet (A, B, C)
+Letters before IEC 81346: -K1 relay and contactor, -H1 signal lamp, -V1 diode, -Y1 solenoid valve	Kirjaimet ennen IEC 81346:ta: -K1 rele ja kontaktori, -H1 merkkivalo, -V1 diodi, -Y1 magneettiventtiili
+Level sensor	Pinnankorkeusanturi
 Level switch	Pintakytkin
 Lifecycle state	Elinkaaren tila
 Light source	Valonlähde
+Lighting	Valaistus
 Lighting outlet	Valaisinpiste
 Limit switch NC (NFPA)	Rajakytkin avautuva (NFPA)
 Limit switch NO (NFPA)	Rajakytkin sulkeutuva (NFPA)
@@ -833,6 +856,7 @@ Loads behind it: {}	Sen jälkeiset kuormat: {}
 Location of the page	Sivun sijainti
 Longest RCD trip time at 5 × IΔn (ms)	Vikavirtasuojan pisin laukaisuaika 5 × IΔn:llä (ms)
 Longest RCD trip time at IΔn (ms)	Vikavirtasuojan pisin laukaisuaika IΔn:llä (ms)
+Low voltage main distribution	Pienjännitepääkeskus
 Low-voltage switchgear assemblies: rated diversity, temperature rise, documentation	Pienjännitekojeistot: mitoituskuormituskerroin, lämpeneminen, dokumentaatio
 Lowest insulation resistance of the mains (MΩ)	Verkon pienin eristysresistanssi (MΩ)
 Lubricant	Voiteluaine
@@ -851,18 +875,21 @@ Macro	Makro
 Magnetic sensor	Magneettianturi
 Magnetic trip current	Magneettinen laukaisuvirta
 Main bonding	Suojapotentiaalintasaus
+Main classes of the edition of 2009, as most schematics use them: -K1 relay, -Q1 contactor, -S1 push button	Vuoden 2009 painoksen pääluokat, kuten useimmat piirikaaviot niitä käyttävät: -K1 rele, -Q1 kontaktori, -S1 painike
 Main contact 1-pole	Pääkosketin 1-napainen
 Main contacts 3-pole	Pääkoskettimet 3-napaiset
 Main contacts 3-pole (NFPA)	Pääkoskettimet, 3-napainen (NFPA)
 Main contacts 3-pole NC	Pääkoskettimet, 3-napainen, avautuva
 Main contacts 3-pole, automatic tripping	Pääkoskettimet, 3-napainen, automaattinen laukaisu
 Main contacts 4-pole	Pääkoskettimet 4-napaiset
+Main distribution board	Pääkeskus
 Main function	Päätoiminto
 Main function with contact image	Päätoiminto kosketinkuvalla
 Main switch	Pääkytkin
 Main switch 1-pole	Pääkytkin, 1-napainen
 Main switch 2-pole	Pääkytkin, 2-napainen
 Main switch 3-pole	Pääkytkin 3-napainen
+Main switchboard	Pääjakokeskus
 Mains	Verkko
 Mains and delta contactor	Verkko- ja kolmiokontaktori
 Mains frequency	Verkkotaajuus
@@ -878,6 +905,7 @@ Manual switch NO	Käsikytkin, sulkeutuva
 Manual switch NO, latching	Käsikytkin, sulkeutuva, lukittuva
 Manual work	Käsityö
 Manufacturer's table	Valmistajan taulukko
+Manufacturing line (stations as levels)	Tuotantolinja (asemat tasoina)
 Marking (CSV)	Merkinnät (CSV)
 Marking (Excel)	Merkinnät (Excel)
 Mating faces	Liitinpinnat
@@ -899,8 +927,11 @@ Measuring transducer	Mittamuunnin
 Mechanical data	Mekaaniset tiedot
 Mechanical endurance (operating cycles)	Mekaaninen kestoikä (kytkentäjaksot)
 Medium temperature range	Väliaineen lämpötila-alue
+Medium voltage	Keskijännite
+Medium voltage switchgear	Keskijännitekojeisto
 Message levels	Ilmoitustasot
 Metal cable carrier	Metallinen kaapelinkannatin
+Meter	Mittari
 Minimum ambient temperature	Pienin ympäristön lämpötila
 Minimum bending radius	Pienin taivutussäde
 Minimum clearance	Vähimmäisetäisyys
@@ -911,8 +942,8 @@ Mirrored	Peilattu
 Mission time	Käyttöaika
 Moisture	Kosteus
 Moment of inertia	Hitausmomentti
+Monitoring and protection	Valvonta ja suojaus
 Motion detector	Liiketunnistin
-Motor	Moottori
 Motor (NFPA)	Moottori (NFPA)
 Motor (single-line)	Moottori (yksinapainen esitys)
 Motor 1-phase	Moottori 1-vaiheinen
@@ -1069,6 +1100,7 @@ OpenDocument file	OpenDocument-tiedosto
 Operating hours	Käyttötunnit
 Operating range of the coil	Kelan toiminta-alue
 Operator desk	Ohjauspöytä
+Operator panel	Ohjauspaneeli
 Option {} is inactive: its content is hidden	Vaihtoehto {} ei ole aktiivinen: sen sisältö on piilotettu
 Option {}: {}	Vaihtoehto {}: {}
 Option {}: {} assigned objects no longer exist	Vaihtoehto {}: {} määritettyä objektia ei enää ole
@@ -1076,6 +1108,7 @@ Optocoupler	Optoerotin
 Order numbers	Tilausnumerot
 Order status	Tilauksen tila
 Ordered	Tilattu
+Other aspect (#)	Muu aspekti (#)
 Other bus device	Muu väylälaite
 Other module	Muu moduuli
 Other properties	Muut ominaisuudet
@@ -1158,12 +1191,15 @@ Page property of the property database (by key)	Ominaisuustietokannan sivuominai
 Page structure (=A1+CAB1)	Sivun rakenne (=A1+CAB1)
 Page {}	Sivu {}
 Page {} has no single-line symbols	Sivulla {} ei ole yksinapaisia symboleita
+Page {} is released: unlock it to rename its devices	Sivu {} on vapautettu: avaa sen lukitus nimetäksesi sen laitteet uudelleen
 Page {} shows an enclosure that no longer exists	Sivu {} näyttää kotelon, jota ei enää ole
 Page {}: its enclosure no longer exists	Sivu {}: sen koteloa ei ole enää olemassa
 Page {}: mounting layout pages stay in the main project	Sivu {}: asennuskuvan sivut jäävät pääprojektiin
 Page {}: unknown symbol {}	Sivu {}: tuntematon symboli {}
 Pages of subproject {} cannot be taken out again	Aliprojektin {} sivuja ei voi irrottaa uudelleen
 Pages: names and ranges, e.g. 1-3, 5 (default: all pages)	Sivut: nimet ja alueet, esim. 1-3, 5 (oletus: kaikki sivut)
+Panel 1	Keskus 1
+Panel 2	Keskus 2
 Panel layout in 3D (IFC)	Kaappiasennus 3D-muodossa (IFC)
 Panel layout in 3D (IGES)	Kaappiasennus 3D-muodossa (IGES)
 Panel layout in 3D (JT)	Kaappiasennus 3D-muodossa (JT)
@@ -1199,6 +1235,7 @@ Photoelectric sensor, diffuse, 4-wire	Valokenno, kohteesta heijastava, 4-johtimi
 Photoelectric sensor, retro-reflective, 3-wire	Valokenno, heijastava, 3-johtiminen
 Photoelectric sensor, retro-reflective, 4-wire	Valokenno, heijastava, 4-johtiminen
 Photoresistor (LDR)	Valovastus (LDR)
+Photovoltaics	Aurinkosähkö
 Pick-up power	Vetoteho
 Pick-up time	Vetoaika
 Pilot lamp PL (JIS)	Merkkivalo PL (JIS)
@@ -1223,6 +1260,7 @@ Plug female socket	Pistoliittimen naarasholkki
 Plug male pin	Pistoliittimen urosnasta
 Plug pin and socket	Pistoliittimen nasta ja holkki
 Plug tag, e.g. -X10 (default: all plugs)	Liittimen tunnus, esim. -X10 (oletus: kaikki liittimet)
+Plug, socket outlet	Pistoliitin, pistorasia
 Plug-in jumper	Pistosilta
 Plug: female socket	Pistoliitin: naarasholkki
 Plug: male pin	Pistoliitin: urosnasta
@@ -1270,6 +1308,7 @@ Power supply	Sähkönsyöttö
 Power supply AC/DC	Virtalähde AC/DC
 Power supply and transformers	Virransyöttö ja muuntajat
 Power supply load budget	Virtalähteiden kuormitustase
+Power supply system (feeders as levels)	Sähkönsyöttöjärjestelmä (lähdöt tasoina)
 PowerPoint presentation	PowerPoint-esitys
 Pre-arcing energy	Sulamisenergia
 Preset counter, 1 stage	Esivalintalaskuri, 1-portainen
@@ -1279,6 +1318,7 @@ Pressure gauge	Painemittari
 Pressure line	Painelinja
 Pressure regulator	Paineensäädin
 Pressure relief valve	Paineenrajoitusventtiili
+Pressure sensor	Paineanturi
 Pressure switch	Painekytkin
 Pressure switch NC	Painekytkin, avautuva
 Pressure switch NO	Painekytkin sulkeutuva
@@ -1296,7 +1336,7 @@ Process range end	Prosessialueen loppu
 Process range start	Prosessialueen alku
 Procurement	Hankinta
 Procurement order list (CSV)	Hankinnan tilausluettelo (CSV)
-Product	Tuote
+Production line 1	Tuotantolinja 1
 Production of {}{} failed: {}	Kohteen {}{} valmistus epäonnistui: {}
 Production wire list (CSV)	Tuotannon johtoluettelo (CSV)
 Project description	Projektin kuvaus
@@ -1375,6 +1415,7 @@ Rated short-time withstand current	Mitoituslyhytaikaiskestovirta
 Rated speed	Mitoituspyörimisnopeus
 Rated torque	Mitoitusvääntömomentti
 Rectangular punch	Suorakulmainen lävistin
+Rectifier	Tasasuuntaaja
 Rectifier / inverter AC/DC, bidirectional	Tasa- / vaihtosuuntaaja AC/DC, kaksisuuntainen
 Redline	Redline
 Redundancy	Redundanssi
@@ -1408,7 +1449,6 @@ Residual current device 2-pole	Vikavirtasuoja, 2-napainen
 Residual current device 3-pole	Vikavirtasuoja, 3-napainen
 Residual current device 4-pole	Vikavirtasuojakytkin 4-napainen
 Residual current type	Vikavirtatyyppi
-Resistor	Vastus
 Response time	Vasteaika
 Return / exhaust line	Paluu- / poistolinja
 Revision overview (changes)	Revisioiden yleiskatsaus (muutokset)
@@ -1427,6 +1467,9 @@ Rockwell (Local:1:I.Data.0)	Rockwell (Local:1:I.Data.0)
 Roller switch NC	Rullakytkin, avautuva
 Roller switch NO	Rullakytkin, sulkeutuva
 Roof top	Katto
+Room 001	Tila 001
+Room 002	Tila 002
+Room 101	Tila 101
 Room floor	Huoneen lattia
 Room {} stands outside the plot boundary	Tila {} on tontin rajan ulkopuolella
 Round punch	Pyöreä lävistin
@@ -1445,6 +1488,7 @@ SVG image (one page)	SVG-kuva (yksi sivu)
 Saddle jumper	Satulasilta
 Safe torque off (STO)	Turvallinen vääntömomentin poisto (STO)
 Safety	Turvallisuus
+Safety and security	Turvallisuus ja turvajärjestelmät
 Safety category	Turvallisuusluokka
 Safety function {} has no subsystems	Turvatoiminnolla {} ei ole osajärjestelmiä
 Safety function {} reaches PL {}, PL {} is required	Turvatoiminto {} saavuttaa PL {}, vaaditaan PL {}
@@ -1502,6 +1546,7 @@ Semiconductor contactor 3-pole	Puolijohdekontaktori, 3-napainen
 Sensing distance	Tunnistusetäisyys
 Sensing principle	Tunnistusperiaate
 Sensor and measurement	Anturit ja mittaus
+Sensor, measuring transducer	Anturi, mittausmuunnin
 Sensors	Anturit
 Sequential (1, 2, 3 …)	Juokseva (1, 2, 3 …)
 Serial number	Sarjanumero
@@ -1547,11 +1592,14 @@ Skipped	Ohitettu
 Sliding to the left	Liukuva vasemmalle
 Sliding to the right	Liukuva oikealle
 Smoke alarm	Palovaroitin
+Smoke detector	Savuilmaisin
 Socket outlet	Pistorasia
 Socket outlet three-phase	Pistorasia kolmivaiheinen
+Socket outlets and power	Pistorasiat ja voima
 Socket side (female)	Holkkipuoli (naaras)
 Soft starter	Pehmokäynnistin
 Solar charge controller	Aurinkolatausohjain
+Solenoid	Solenoidi
 Solenoid (NFPA)	Solenoidi (NFPA)
 Solenoid actuator	Nostomagneetti
 Solenoid valve coil	Magneettiventtiilin kela
@@ -1578,6 +1626,9 @@ Start date	Aloituspäivä
 Starting current ratio	Käynnistysvirtasuhde
 Starting torque	Käynnistysmomentti
 State of the project: draft, in review, approved, released	Projektin tila: luonnos, tarkastettavana, hyväksytty, julkaistu
+Station 10: feeding	Asema 10: syöttö
+Station 20: assembly	Asema 20: kokoonpano
+Station 30: testing	Asema 30: testaus
 Station name (PROFINET)	Aseman nimi (PROFINET)
 Station name {} is used {} times	Aseman nimeä {} käytetään {} kertaa
 Station {} is not connected to bus {}	Asemaa {} ei ole yhdistetty väylään {}
@@ -1601,11 +1652,13 @@ Structure identifier {} contains the sign {} of a page aspect: page designations
 Structure identifier {} is not defined in the structure management	Rakennetunnusta {} ei ole määritetty rakennetunnusten hallinnassa
 Structure identifier {} must not contain blanks or the signs = + - & # / :	Rakennetunnus {} ei saa sisältää välilyöntejä eikä merkkejä = + - & # / :
 Structure identifiers	Rakennetunnukset
+Subclasses of the edition of 2009: -KF1 relay, -QA1 contactor, -SF1 push button	Vuoden 2009 painoksen alaluokat: -KF1 rele, -QA1 kontaktori, -SF1 painike
 Subnet mask	Aliverkon peite
 Subproject {} is already out	Aliprojekti {} on jo irrotettu
 Subproject {} is being edited outside (since {})	Aliprojektia {} muokataan ulkoisesti ({} alkaen)
 Subproject {} was not taken out of this project	Aliprojektia {} ei ole irrotettu tästä projektista
 Subproject {}: {} of its pages no longer exist	Aliprojekti {}: {} sen sivuista ei enää ole
+Substation 1	Sähköasema 1
 Substitute value	Korvausarvo
 Subsystem {} has no devices	Osajärjestelmässä {} ei ole laitteita
 Suction line	Imulinja
@@ -1615,6 +1668,7 @@ Supplementary bonding	Lisäsuojapotentiaalintasaus
 Supplementary field	Lisäkenttä
 Supplementary fields	Lisäkentät
 Suppliers	Toimittajat
+Supply and metering	Syöttö ja mittaus
 Supply network	Jakelujärjestelmä
 Supply voltage	Syöttöjännite
 Supply {} V / 50 Hz, TN-S	Syöttö {} V / 50 Hz, TN-S
@@ -1638,7 +1692,6 @@ Switching frequency	Kytkentätaajuus
 Switching output	Kytkentälähtö
 Syntax error in the formula at {}	Syntaksivirhe kaavassa kohdassa {}
 T-junction on page {} does not fit its wires: it needs one wire in its direction, two across and no connection point there	Sivun {} T-haara ei sovi johtimiinsa: se tarvitsee yhden johtimen suunnassaan, kaksi poikittain eikä liitäntäpistettä siinä
-Table of contents	Sisällysluettelo
 Tabloid landscape	Tabloid vaaka
 Tachometer	Kierroslukumittari
 Tank	Säiliö
@@ -1650,6 +1703,7 @@ Target	Kohde
 Temperature	Lämpötila
 Temperature controller	Lämpötilansäädin
 Temperature range	Lämpötila-alue
+Temperature sensor	Lämpötila-anturi
 Temperature switch	Lämpötilakytkin
 Temperature switch NC	Lämpötilakytkin avautuva
 Temperature switch NO (NFPA)	Lämpötilakytkin, sulkeutuva (NFPA)
@@ -1706,6 +1760,7 @@ The index of the project names no file layout: it was not written by OpenECraft	
 The item is no frame in an opening of a side wall	Kohde ei ole kehys sivuseinän aukossa
 The kind of the devices drawn as {} in floor plans: they stand in their rooms as device connection boxes	Pohjapiirroksissa merkinnällä {} piirrettyjen laitteiden laji: ne ovat tiloissaan laiteliitäntärasioina
 The last page cannot be deleted	Viimeistä sivua ei voi poistaa
+The letter code scheme needs a name	Kirjaintunnusskeema tarvitsee nimen
 The levels of multi-level terminals: terminals with the same number were put on levels in their order	Kerrosliittimien kerrokset: samannumeroiset liittimet sijoitettiin kerroksiin järjestyksessään
 The macro box has no items left	Makrolaatikossa ei ole enää kohteita
 The netlist has no component {} with connected pins	Netlistassa ei ole komponenttia {}, jolla on kytkettyjä nastoja
@@ -1787,6 +1842,7 @@ Touch sensor, 2-wire	Kosketusanturi, 2-johtiminen
 Touch sensor, 3-wire	Kosketusanturi, 3-johtiminen
 Transformation ratio	Muuntosuhde
 Transformer (single-line)	Muuntaja (yksinapainen esitys)
+Transformer 1	Muuntaja 1
 Transformer 1-phase with screen	Muuntaja, 1-vaiheinen, suojavarjostimella
 Transformer 1-phase, centre tap	Muuntaja, 1-vaiheinen, keskiulosotto
 Transformer 1-phase, multiple taps	Muuntaja, 1-vaiheinen, useita väliulosottoja
@@ -1825,7 +1881,9 @@ Twin ferrule {} mm² {}	Kaksoispääteholkki {} mm² {}
 Twin ferrules	Kaksoispääteholkit
 Two connection symbols on page {} lie on the same point	Sivun {} kaksi liitossymbolia ovat samassa pisteessä
 Two-way switch (installation)	Vaihtokytkin (asennus)
+Type designation (%)	Tyyppimerkintä (%)
 Type numbers	Tyyppinumerot
+Type of the part (%)	Nimikkeen tyyppi (%)
 U max (V)	U maks. (V)
 U mean (V)	U keski (V)
 U min (V)	U min. (V)
@@ -1856,6 +1914,7 @@ Utilization category	Käyttöluokka
 Vacuum	Alipaine
 Valve function	Venttiilitoiminto
 Valve terminal	Venttiiliterminaali
+Valve, solenoid valve	Venttiili, magneettiventtiili
 Var-hour meter	Loisenergiamittari
 Varistor	Varistori
 Varmeter	Loistehomittari
@@ -2215,11 +2274,14 @@ yellow	keltainen
 {}: terminals {} are {} mm above the floor, at least {} mm required	{}: riviliittimet {} ovat {} mm lattian yläpuolella, vähintään {} mm vaaditaan
 {}: the busbar system with {} bars joins {} conductors ({}): short circuit	{}: kiskojärjestelmä, jossa on {} kiskoa, yhdistää {} johdinta ({}): oikosulku
 {}: the busbar {} of earth electrode {} does not exist	{0}: maadoituselektrodin {2} kiskoa {1} ei ole
+{}: the class {} has the letter code {} in {}	{}: luokan {} kirjaintunnus on {} skeemassa {}
 {}: the cutout for {} reaches over the joint between the door leaves and is cut by hand	{}: kohteen {} aukko ulottuu ovilehtien välisen raon yli ja leikataan käsin
 {}: the device {} of PV array {} does not exist	{0}: aurinkopaneelikentän {2} laitetta {1} ei ole
 {}: the earthing busbar {} of PV array {} does not exist	{0}: aurinkopaneelikentän {2} maadoituskiskoa {1} ei ole
 {}: the freestanding PV array {} stands on {}	{}: maa-asennettu aurinkopaneelikenttä {} on kohteen {} päällä
 {}: the freestanding PV arrays {} and {} stand on each other	{}: maa-asennetut aurinkopaneelikentät {} ja {} ovat päällekkäin
+{}: the further designation {} is not a reference designation	{}: lisätunnus {} ei ole viitetunnus
+{}: the further designation {} is the tag of another device	{}: lisätunnus {} on toisen laitteen tunnus
 {}: the generator junction box {} of PV array {} does not exist	{0}: aurinkopaneelikentän {2} generaattorin liitäntäkoteloa {1} ei ole
 {}: the lightning protection has no earth electrode	{}: ukkossuojauksella ei ole maadoituselektrodia
 {}: the lightning protection has no walls to run along: the building has no rooms or roofs	{}: ukkossuojauksella ei ole seiniä, joita seurata: rakennuksessa ei ole huoneita eikä kattoja
@@ -2228,6 +2290,7 @@ yellow	keltainen
 {}: the strings of PV array {} connect {} modules, the array has {}	{}: aurinkopaneelikentän {} merkkijonot kytkevät {} moduulia, kentässä on {}
 {}: the {} ({} x {} mm) is larger than the working area of {}	{}: {} ({} x {} mm) on suurempi kuin koneen {} työalue
 {}: the {} is {} mm thick, {} takes at most {} mm	{}: {} on {} mm paksu, {} ottaa enintään {} mm
+{}: there is no letter-code class {}	{}: kirjaintunnuksen luokkaa {} ei ole
 {}: voltage drop {} V ({} %) above {} %	{}: jännitteenalenema {} V ({} %) yli {} %
 {}: wire colour {} differs from the potential definition ({})	{}: johtoväri {} poikkeaa potentiaalin määrityksestä ({})
 {}: wire without core designation	{}: johto ilman johdinmerkintää

@@ -129,6 +129,7 @@ Basis	Grundlage	Base	Base
 Battery	Batterie	Batterie	Batería
 Battery (single-line)	Batterie (einpolig)	Batterie (unifilaire)	Batería (unifilar)
 Battery capacity	Batteriekapazität	Capacité de la batterie	Capacidad de la batería
+Battery storage	Batteriespeicher	Stockage par batterie	Almacenamiento en baterías
 Baud rate	Baudrate	Débit en bauds	Velocidad en baudios
 Baying kit	Anreihverbinder	Kit de juxtaposition	Kit de ensamblaje
 Beacon, rotating	Rundumleuchte	Gyrophare	Baliza giratoria
@@ -151,7 +152,6 @@ Bonding conductor {} – {} has {} mm², at least {} mm² are required	Potential
 Both ends	Beide Enden	Les deux extrémités	Ambos extremos
 Bracket	Halter	Support	Soporte
 Braided sleeve	Geflechtschlauch	Gaine tressée	Funda trenzada
-Brake	Bremse	Frein	Freno
 Brake (electromagnetic)	Bremse (elektromagnetisch)	Frein (électromagnétique)	Freno (electromagnético)
 Brake torque	Bremsmoment	Couple de freinage	Par de frenado
 Brake voltage	Bremsspannung	Tension du frein	Tensión del freno
@@ -167,6 +167,8 @@ Bridge rectifier, form C	Brückengleichrichter, Form C	Pont redresseur, forme C	
 Bridge rectifier, form D	Brückengleichrichter, Form D	Pont redresseur, forme D	Puente rectificador, forma D
 Buffer tank with four nozzles	Pufferspeicher mit vier Anschlüssen	Ballon tampon à quatre piquages	Depósito de inercia con cuatro conexiones
 Build the floor plans of the sheets as a building with levels and rooms in the layout, with their doors and devices; such a sheet becomes the installation plan page of its level	Die Grundrisse der Blätter als Gebäude mit Ebenen und Räumen im Layout aufbauen, mit ihren Türen und Geräten; ein solches Blatt wird die Installationsplanseite seiner Ebene	Construire les plans des feuilles comme un bâtiment avec niveaux et salles dans l'espace de montage, avec leurs portes et appareils ; une telle feuille devient la page de plan d'installation de son niveau	Construir los planos de las hojas como un edificio con niveles y salas en el espacio de montaje, con sus puertas y aparatos; una hoja así pasa a ser la página de plano de instalación de su nivel
+Building (levels and rooms as locations)	Gebäude (Geschosse und Räume als Orte)	Bâtiment (niveaux et pièces comme emplacements)	Edificio (plantas y salas como ubicaciones)
+Building 1	Gebäude 1	Bâtiment 1	Edificio 1
 Building entries go into the outer walls of a room	Hauseinführungen kommen in die Außenwände eines Raums	Les entrées de bâtiment se placent dans les murs extérieurs d'une salle	Las entradas al edificio van en las paredes exteriores de una sala
 Building the netlists	Netzlisten werden erstellt	Construction des listes de réseaux	Creando las listas de redes
 Building {} is defined more than once	Gebäude {} ist mehrfach definiert	Le bâtiment {} est défini plusieurs fois	El edificio {} está definido más de una vez
@@ -279,10 +281,12 @@ Circuit {}: {} mm² carry {} A, less than the {} A of its protective device	Stro
 Circuit {}: {} of its devices are placed in no room	Stromkreis {}: {} seiner Betriebsmittel sind in keinem Raum platziert	Circuit {} : {} de ses appareils ne sont placés dans aucune pièce	Circuito {}: {} de sus dispositivos no están colocados en ninguna sala
 Circuits, protective devices, switches and terminals labelled	Stromkreise, Schutzeinrichtungen, Schalter und Klemmen gekennzeichnet	Circuits, appareils de protection, interrupteurs et bornes repérés	Circuitos, dispositivos de protección, interruptores y bornes identificados
 Circular milling	Zirkularfräsen	Fraisage circulaire	Fresado circular
+Classes of the edition of 2019 after the inherent function: -KF1 relay, -QA1 contactor, -SJ1 push button	Klassen der Ausgabe von 2019 nach der inhärenten Funktion: -KF1 Relais, -QA1 Schütz, -SJ1 Taster	Classes de l'édition de 2019 selon la fonction inhérente : -KF1 relais, -QA1 contacteur, -SJ1 bouton-poussoir	Clases de la edición de 2019 según la función inherente: -KF1 relé, -QA1 contactor, -SJ1 pulsador
 Clip	Clip	Clip	Clip
 Clip / snap-on	Klemmen / Aufschnappen	Clipsé / encliqueté	Clip / encaje a presión
 Clockwise	Rechtslauf	Sens horaire	Giro a la derecha
 Cloud	Wolke	Nuage	Nube
+Clutch	Kupplung	Embrayage	Embrague
 Clutch (electromagnetic)	Kupplung (elektromagnetisch)	Embrayage (électromagnétique)	Embrague (electromagnético)
 Coil and timing	Spule und Zeitverhalten	Bobine et temporisation	Bobina y temporización
 Coil voltage type	Spulenspannungsart	Type de tension de bobine	Tipo de tensión de bobina
@@ -293,6 +297,7 @@ Column Segment is missing	Spalte Segment fehlt	La colonne Segment manque	Falta l
 Column {} cannot be changed	Spalte {} kann nicht geändert werden	La colonne {} ne peut pas être modifiée	La columna {} no se puede cambiar
 Commissioning date	Inbetriebnahmedatum	Date de mise en service	Fecha de puesta en marcha
 Communication	Kommunikation	Communication	Comunicación
+Communication and data	Kommunikation und Daten	Communication et données	Comunicación y datos
 Communication module	Kommunikationsbaugruppe	Module de communication	Módulo de comunicación
 Compact enclosure (wall-mounted)	Kompaktgehäuse (Wandmontage)	Coffret compact (montage mural)	Armario compacto (montaje mural)
 Completed	Abgeschlossen	Achevé	Completado
@@ -348,6 +353,7 @@ Control voltage type	Steuerspannungsart	Type de tension de commande	Tipo de tens
 Conventional touch voltage limit UL (V)	Vereinbarte Grenze der Berührungsspannung UL (V)	Tension limite conventionnelle de contact UL (V)	Tensión límite convencional de contacto UL (V)
 Converted from file format {} to {}: {}	Von Dateiformat {} nach {} konvertiert: {}	Converti du format de fichier {} au format {} : {}	Convertido del formato de archivo {} al {}: {}
 Conveyor	Förderer	Convoyeur	Transportador
+Conveyors	Förderer	Convoyeurs	Transportadores
 Coolant	Kühlmittel	Liquide de refroidissement	Refrigerante
 Cooler	Kühler	Refroidisseur	Refrigerador
 Cooling method	Kühlart	Mode de refroidissement	Método de refrigeración
@@ -373,7 +379,6 @@ Counter switch NO	Zählschalter Schließer	Commutateur de comptage NO	Interrupto
 Country of origin	Ursprungsland	Pays d'origine	País de origen
 Cover	Deckblatt	Page de garde	Portada
 Cover and front matter	Deckblatt und Vorspann	Page de garde et pages liminaires	Portada y páginas preliminares
-Cover sheet	Deckblatt	Page de garde	Portada
 Cover sheet, single-line overview, schematic pages, bill of materials, enclosure climate and short circuit reports	Deckblatt, Übersicht einpolig, Schaltplanseiten, Stückliste, Auswertungen Gehäuseklima und Kurzschluss	Page de garde, vue unifilaire, pages de schéma, nomenclature, rapports climat d'armoire et court-circuit	Portada, vista unifilar, páginas de esquema, lista de materiales, informes de clima del armario y cortocircuito
 Cover sheet, table of contents, schematic pages with function and location, device list, bill of materials, terminal and cable diagrams	Deckblatt, Inhaltsverzeichnis, Schaltplanseiten mit Funktion und Ort, Betriebsmittelliste, Stückliste, Klemmen- und Kabelpläne	Page de garde, sommaire, pages de schéma avec fonction et emplacement, liste des appareils, nomenclature, plans de bornes et de câbles	Portada, índice, páginas de esquema con función y ubicación, lista de dispositivos, lista de materiales, diagramas de bornes y cables
 Create projects	Projekte anlegen	Créer des projets	Crear proyectos
@@ -409,8 +414,10 @@ DC -	DC -	CC -	CC -
 DC control circuits should be blue (IEC 60204-1, 13.2.4)	DC-Steuerstromkreise sollten blau sein (IEC 60204-1, 13.2.4)	Les circuits de commande en courant continu devraient être bleus (IEC 60204-1, 13.2.4)	Los circuitos de mando de CC deberían ser azules (IEC 60204-1, 13.2.4)
 DC control circuits should be blue (NFPA 79, 13.2.4)	DC-Steuerstromkreise sollten blau sein (NFPA 79, 13.2.4)	Les circuits de commande en courant continu devraient être bleus (NFPA 79, 13.2.4)	Los circuitos de mando de CC deberían ser azules (NFPA 79, 13.2.4)
 DC/DC converter	Gleichspannungswandler DC/DC	Convertisseur DC/DC	Convertidor DC/DC
+DIN 40719-2 / IEC 61346-2 (older schematics)	DIN 40719-2 / IEC 61346-2 (ältere Schaltpläne)	DIN 40719-2 / IEC 61346-2 (schémas plus anciens)	DIN 40719-2 / IEC 61346-2 (esquemas antiguos)
 DIN 46228-4 / UL 486F	DIN 46228-4 / UL 486F	DIN 46228-4 / UL 486F	DIN 46228-4 / UL 486F
 DWG export failed: {}	DWG-Export fehlgeschlagen: {}	Échec de l'export DWG : {}	Error al exportar el DWG: {}
+Data or antenna outlet	Daten- oder Antennendose	Prise de données ou d'antenne	Toma de datos o de antena
 Data outlet	Datendose	Prise de données	Toma de datos
 Data sheet	Datenblatt	Fiche technique	Hoja de datos
 Date of the approval of the last revision	Datum der Freigabe der letzten Revision	Date de l'approbation de la dernière révision	Fecha de la aprobación de la última revisión
@@ -460,7 +467,6 @@ Digital input / output module	Digitalein-/-ausgabebaugruppe	Module d'entrées / 
 Digital input module	Digitaleingabebaugruppe	Module d'entrées TOR	Módulo de entradas digitales
 Digital output module	Digitalausgabebaugruppe	Module de sorties TOR	Módulo de salidas digitales
 Dimmer (installation)	Dimmer (Installation)	Variateur (installation)	Regulador (instalación)
-Diode	Diode	Diode	Diodo
 Directional valve	Wegeventil	Distributeur	Válvula distribuidora
 Disconnect switch 3-pole (NFPA)	Trennschalter 3-polig (NFPA)	Sectionneur 3 pôles (NFPA)	Seccionador 3 polos (NFPA)
 Disconnect terminal	Trennklemme	Borne sectionnable	Borne seccionable
@@ -478,7 +484,6 @@ Displacement	Verdrängungsvolumen	Cylindrée	Cilindrada
 Distribution board	Verteiler	Tableau de distribution	Cuadro de distribución
 Distribution board (IEC 61439)	Verteiler (IEC 61439)	Tableau de distribution (IEC 61439)	Cuadro de distribución (IEC 61439)
 Division by zero in the formula	Division durch null in der Formel	Division par zéro dans la formule	División por cero en la fórmula
-Document	Dokument	Document	Documento
 Document (embedded file)	Dokument (eingebettete Datei)	Document (fichier intégré)	Documento (archivo incrustado)
 Document A4 portrait	Dokument A4 hoch	Document A4 portrait	Documento A4 vertical
 Document kind	Dokumentart	Type de document	Tipo de documento
@@ -600,6 +605,8 @@ Fail-safe	Fehlersicher	Sécurité positive	A prueba de fallos
 Fan 1-phase	Lüfter 1-phasig	Ventilateur monophasé	Ventilador monofásico
 Fan 3-phase	Lüfter 3-phasig	Ventilateur triphasé	Ventilador trifásico
 Fan 3-phase, 6 terminals	Lüfter 3-phasig, 6 Anschlüsse	Ventilateur triphasé, 6 bornes	Ventilador trifásico, 6 bornes
+Feeder 1	Abgang 1	Départ 1	Salida 1
+Feeder 2	Abgang 2	Départ 2	Salida 2
 Ferrule	Aderendhülse	Embout	Punta
 Ferrule from	Aderendhülse von	Embout début	Puntera origen
 Ferrule sizes	Aderendhülsengrößen	Tailles d'embouts	Tamaños de punteras
@@ -623,6 +630,7 @@ Filter rating	Filterfeinheit	Finesse de filtration	Finura de filtración
 Fire barriers and protection against thermal effects	Brandabschottungen und Schutz gegen thermische Auswirkungen	Barrières coupe-feu et protection contre les effets thermiques	Barreras cortafuegos y protección contra los efectos térmicos
 Firmware version	Firmwareversion	Version du firmware	Versión de firmware
 First end only	Nur erstes Ende	Première extrémité seulement	Solo el primer extremo
+First floor	Erstes Obergeschoss	Premier étage	Primera planta
 Fitting	Verschraubung	Raccord	Racor
 Fittings	Verschraubungen	Raccords	Racores
 Flame retardant	Flammwidrig	Ignifuge	Retardante de llama
@@ -638,6 +646,7 @@ Flow	Durchfluss	Débit	Caudal
 Flow control valve, adjustable	Drosselventil, einstellbar	Réducteur de débit réglable	Válvula de estrangulación regulable
 Flow meter	Durchflussmesser	Débitmètre	Caudalímetro
 Flow rate	Volumenstrom	Débit	Caudal
+Flow sensor	Durchflusssensor	Capteur de débit	Sensor de caudal
 Flow switch NC	Strömungsschalter Öffner	Contrôleur de débit NF	Interruptor de caudal NC
 Flow switch NO	Strömungsschalter Schließer	Contrôleur de débit NO	Interruptor de caudal NA
 Flow switch NO (NFPA)	Strömungsschalter Schließer (NFPA)	Contrôleur de débit NO (NFPA)	Interruptor de caudal NA (NFPA)
@@ -678,8 +687,10 @@ Function category	Funktionskategorie	Catégorie de fonction	Categoría de funci�
 Function designation	Funktionskennzeichen	Désignation de fonction	Designación de función
 Function of the page	Funktion der Seite	Fonction de la page	Función de la página
 Function, installation site and location	Funktion, Aufstellungsort und Ort	Fonction, lieu d'installation et emplacement	Función, lugar de instalación y ubicación
+Functional assignment	Funktionale Zuordnung	Affectation fonctionnelle	Asignación funcional
+Functional assignment (==)	Funktionale Zuordnung (==)	Affectation fonctionnelle (==)	Asignación funcional (==)
 Functional bonding	Funktionspotentialausgleich	Liaison équipotentielle fonctionnelle	Conexión equipotencial funcional
-Fuse	Sicherung	Fusible	Fusible
+Further reference designations	Weitere Referenzkennzeichen	Autres désignations de référence	Otras designaciones de referencia
 Fuse (NFPA)	Sicherung (NFPA)	Fusible (NFPA)	Fusible (NFPA)
 Fuse (single-line)	Sicherung (einpolig dargestellt)	Fusible (unifilaire)	Fusible (unifilar)
 Fuse 2-pole	Sicherung 2-polig	Fusible 2 pôles	Fusible 2 polos
@@ -736,6 +747,7 @@ Graphics A4 portrait	Grafik A4 hoch	Graphique A4 portrait	Gráfico A4 vertical
 Greenline	Greenline	Greenline	Greenline
 Grid and system protection relay (voltage and frequency)	NA-Schutzrelais (Spannung und Frequenz)	Relais de découplage (tension et fréquence)	Relé de protección de red e instalación (tensión y frecuencia)
 Grommet	Tülle	Passe-fil	Pasacables
+Ground floor	Erdgeschoss	Rez-de-chaussée	Planta baja
 Grounded conductors must be white or grey (NFPA 79, 13.2.3)	Geerdete Leiter müssen weiß oder grau sein (NFPA 79, 13.2.3)	Les conducteurs mis à la terre doivent être blancs ou gris (NFPA 79, 13.2.3)	Los conductores puestos a tierra deben ser blancos o grises (NFPA 79, 13.2.3)
 HMI	HMI	IHM	HMI
 HTML document for printing	HTML-Dokument zum Drucken	Document HTML pour l'impression	Documento HTML para imprimir
@@ -762,11 +774,13 @@ Hazardous area zone	Ex-Zone	Zone à risque d'explosion	Zona de atmósfera explos
 Heat exchanger	Wärmeübertrager	Échangeur de chaleur	Intercambiador de calor
 Heat pump	Wärmepumpe	Pompe à chaleur	Bomba de calor
 Heat shrink tube	Schrumpfschlauch	Gaine thermorétractable	Tubo termorretráctil
+Heater	Heizung	Chauffage	Calefactor
 Heating (W)	Heizung (W)	Chauffage (W)	Calefacción (W)
 Heating element	Heizelement	Élément chauffant	Elemento calefactor
 Heating element (installation)	Heizelement (Installation)	Élément chauffant (installation)	Elemento calefactor (instalación)
 Heating element three-phase	Heizelement dreiphasig	Élément chauffant triphasé	Elemento calefactor trifásico
 Heating water	Heizungswasser	Eau de chauffage	Agua de calefacción
+Heating, ventilation and air conditioning	Heizung, Lüftung und Klima	Chauffage, ventilation et climatisation	Calefacción, ventilación y aire acondicionado
 Higher-level product (-)	Übergeordnetes Produkt (-)	Produit de niveau supérieur (-)	Producto de nivel superior (-)
 Higher-level product of the page	Übergeordnetes Produkt der Seite	Produit de niveau supérieur de la page	Producto de nivel superior de la página
 Highest (°C)	Höchstens (°C)	Maximum (°C)	Máximo (°C)
@@ -786,6 +800,7 @@ Horn (NFPA)	Hupe (NFPA)	Avertisseur (NFPA)	Bocina (NFPA)
 Horn / buzzer	Hupe / Summer	Klaxon / avertisseur	Bocina / zumbador
 Horn / buzzer HA (GB)	Hupe / Summer HA (GB)	Klaxon / avertisseur HA (GB)	Bocina / zumbador HA (GB)
 Horn / buzzer HA (GOST)	Hupe / Summer HA (GOST)	Klaxon / avertisseur HA (GOST)	Bocina / zumbador HA (GOST)
+Horn, buzzer, bell	Hupe, Summer, Klingel	Avertisseur, buzzer, sonnerie	Bocina, zumbador, timbre
 Hose	Schlauch	Flexible	Manguera
 Hose configuration	Schlauchkonfiguration	Configuration des flexibles	Configuración de mangueras
 Hose defaults	Schlauchvorgaben	Valeurs par défaut des flexibles	Valores predeterminados de mangueras
@@ -813,6 +828,9 @@ I sc max (A)	I sc max (A)	I cc max (A)	I sc máx. (A)
 IEC 60204-1 (machinery: phases BK, DC control BU)	IEC 60204-1 (Maschinen: Außenleiter BK, DC-Steuerung BU)	IEC 60204-1 (machines : phases BK, commande CC BU)	IEC 60204-1 (máquinas: fases BK, mando CC BU)
 IEC 60445 (phases BN, BK, GY)	IEC 60445 (Außenleiter BN, BK, GY)	IEC 60445 (phases BN, BK, GY)	IEC 60445 (fases BN, BK, GY)
 IEC 61131-3 (%IX0.0 / %QX0.0)	IEC 61131-3 (%IX0.0 / %QX0.0)	CEI 61131-3 (%IX0.0 / %QX0.0)	IEC 61131-3 (%IX0.0 / %QX0.0)
+IEC 81346-2:2009, one letter	IEC 81346-2:2009, ein Buchstabe	IEC 81346-2:2009, une lettre	IEC 81346-2:2009, una letra
+IEC 81346-2:2009, two letters	IEC 81346-2:2009, zwei Buchstaben	IEC 81346-2:2009, deux lettres	IEC 81346-2:2009, dos letras
+IEC 81346-2:2019	IEC 81346-2:2019	IEC 81346-2:2019	IEC 81346-2:2019
 IP address	IP-Adresse	Adresse IP	Dirección IP
 Id {} is used more than once	Die ID {} wird mehrfach verwendet	L'ID {} est utilisé plusieurs fois	El ID {} se usa más de una vez
 Ik max (A)	Ik max (A)	Ik max (A)	Ik máx (A)
@@ -836,6 +854,7 @@ Indicator lamp, flashing	Meldeleuchte, blinkend	Voyant lumineux, clignotant	Pilo
 Inductive sensor, 2-wire	Induktiver Sensor, 2-Leiter	Capteur inductif, 2 fils	Sensor inductivo, 2 hilos
 Inductive sensor, 3-wire	Induktiver Sensor, 3-Leiter	Capteur inductif, 3 fils	Sensor inductivo, 3 hilos
 Inductor	Spule (Induktivität)	Inductance	Inductancia
+Inductor, choke	Induktivität, Drossel	Inductance, self	Inductancia, bobina de choque
 Industrial control panels for North America: listed components, AWG cross-sections, conductor colours	Industriesteuerungen für Nordamerika: gelistete Komponenten, AWG-Querschnitte, Leiterfarben	Tableaux de commande industriels pour l'Amérique du Nord : composants listés, sections AWG, couleurs des conducteurs	Cuadros de control industriales para Norteamérica: componentes listados, secciones AWG, colores de los conductores
 Info	Hinweis	Info	Información
 Initial value	Startwert	Valeur initiale	Valor inicial
@@ -887,6 +906,7 @@ Invalid property key: {}	Ungültiger Eigenschaftsschlüssel: {}	Clé de proprié
 Inverter (single-line)	Wechselrichter (einpolig)	Onduleur (unifilaire)	Inversor (unifilar)
 Inverter / charger	Wechselrichter / Ladegerät	Onduleur / chargeur	Inversor / cargador
 Inverter DC/AC	Wechselrichter DC/AC	Onduleur DC/AC	Inversor DC/AC
+Inverter, DC/DC converter, charge controller	Wechselrichter, DC/DC-Wandler, Laderegler	Onduleur, convertisseur DC/DC, régulateur de charge	Inversor, convertidor CC/CC, regulador de carga
 Isolating and switching devices in the right places	Trenn- und Schaltgeräte an den richtigen Stellen	Dispositifs de sectionnement et de commande aux bons endroits	Dispositivos de seccionamiento y maniobra en los lugares correctos
 Item	Element	Élément	Elemento
 Item ID	Teile-ID	ID d'article	ID de artículo
@@ -925,12 +945,16 @@ Legend plate text	Schildtext	Texte de l'étiquette	Texto de la placa
 Length (m)	Länge (m)	Longueur (m)	Longitud (m)
 Length (mm)	Länge (mm)	Longueur (mm)	Longitud (mm)
 Length known (not calculated)	Länge bekannt (nicht berechnet)	Longueur connue (non calculée)	Longitud conocida (no calculada)
+Letter codes of the device tags	Kennbuchstaben der Betriebsmittelkennzeichen	Codes lettres des repères d'appareil	Códigos de letras de los identificadores de dispositivo
 Letter landscape	Letter quer	Letter paysage	Letter horizontal
 Letters (A, B, C)	Buchstaben (A, B, C)	Lettres (A, B, C)	Letras (A, B, C)
+Letters before IEC 81346: -K1 relay and contactor, -H1 signal lamp, -V1 diode, -Y1 solenoid valve	Buchstaben vor IEC 81346: -K1 Relais und Schütz, -H1 Meldeleuchte, -V1 Diode, -Y1 Magnetventil	Lettres d'avant l'IEC 81346 : -K1 relais et contacteur, -H1 témoin d'avertissement, -V1 diode, -Y1 électrovanne	Letras anteriores a la IEC 81346: -K1 relé y contactor, -H1 luz de aviso, -V1 diodo, -Y1 electroválvula
 Level not found - choose another one in the page properties	Ebene nicht gefunden – in den Seiteneigenschaften eine andere wählen	Niveau introuvable - choisissez-en un autre dans les propriétés de la page	Nivel no encontrado: elija otro en las propiedades de la página
+Level sensor	Füllstandssensor	Capteur de niveau	Sensor de nivel
 Level switch	Füllstandsschalter	Détecteur de niveau	Interruptor de nivel
 Lifecycle state	Lebenszyklusstatus	État du cycle de vie	Estado del ciclo de vida
 Light source	Leuchtmittel	Source lumineuse	Fuente de luz
+Lighting	Beleuchtung	Éclairage	Iluminación
 Lighting outlet	Leuchtenauslass	Point d'éclairage	Punto de luz
 Limit switch NC (NFPA)	Endschalter Öffner (NFPA)	Fin de course NF (NFPA)	Final de carrera NC (NFPA)
 Limit switch NO (NFPA)	Endschalter Schließer (NFPA)	Fin de course NO (NFPA)	Final de carrera NA (NFPA)
@@ -950,6 +974,7 @@ Longest RCD trip time at 5 × IΔn (ms)	Längste RCD-Auslösezeit bei 5 × IΔn 
 Longest RCD trip time at IΔn (ms)	Längste RCD-Auslösezeit bei IΔn (ms)	Temps de déclenchement DDR maximal à IΔn (ms)	Tiempo máximo de disparo del diferencial a IΔn (ms)
 Longest trip time of selective RCDs at 5 × IΔn (ms)	Längste Auslösezeit selektiver RCDs bei 5 × IΔn (ms)	Temps de déclenchement maximal des DDR sélectifs à 5 × IΔn (ms)	Tiempo máximo de disparo de diferenciales selectivos a 5 × IΔn (ms)
 Longest trip time of selective RCDs at IΔn (ms)	Längste Auslösezeit selektiver RCDs bei IΔn (ms)	Temps de déclenchement maximal des DDR sélectifs à IΔn (ms)	Tiempo máximo de disparo de diferenciales selectivos a IΔn (ms)
+Low voltage main distribution	Niederspannungshauptverteilung	Distribution principale basse tension	Distribución principal de baja tensión
 Low-voltage switchgear assemblies: rated diversity, temperature rise, documentation	Niederspannungs-Schaltgerätekombinationen: Bemessungsbelastungsfaktor, Erwärmung, Dokumentation	Ensembles d'appareillage à basse tension : facteur de diversité assigné, échauffement, documentation	Conjuntos de aparamenta de baja tensión: factor de diversidad asignado, calentamiento, documentación
 Lowest insulation resistance of SELV and PELV (MΩ)	Kleinster Isolationswiderstand SELV und PELV (MΩ)	Résistance d'isolement minimale TBTS et TBTP (MΩ)	Resistencia de aislamiento mínima MBTS y MBTP (MΩ)
 Lowest insulation resistance of the mains (MΩ)	Kleinster Isolationswiderstand des Netzes (MΩ)	Résistance d'isolement minimale du réseau (MΩ)	Resistencia de aislamiento mínima de la red (MΩ)
@@ -972,18 +997,21 @@ Macro	Makro	Macro	Macro
 Magnetic sensor	Magnetsensor	Capteur magnétique	Sensor magnético
 Magnetic trip current	Magnetischer Auslösestrom	Courant de déclenchement magnétique	Corriente de disparo magnético
 Main bonding	Schutzpotentialausgleich	Liaison équipotentielle principale	Conexión equipotencial principal
+Main classes of the edition of 2009, as most schematics use them: -K1 relay, -Q1 contactor, -S1 push button	Hauptklassen der Ausgabe von 2009, wie die meisten Schaltpläne sie verwenden: -K1 Relais, -Q1 Schütz, -S1 Taster	Classes principales de l'édition de 2009, comme la plupart des schémas les utilisent : -K1 relais, -Q1 contacteur, -S1 bouton-poussoir	Clases principales de la edición de 2009, como las usan la mayoría de los esquemas: -K1 relé, -Q1 contactor, -S1 pulsador
 Main contact 1-pole	Hauptkontakt 1-polig	Contact principal 1 pôle	Contacto principal 1 polo
 Main contacts 3-pole	Hauptkontakte 3-polig	Contacts principaux 3 pôles	Contactos principales 3 polos
 Main contacts 3-pole (NFPA)	Hauptkontakte 3-polig (NFPA)	Contacts principaux tripolaires (NFPA)	Contactos principales tripolares (NFPA)
 Main contacts 3-pole NC	Hauptkontakte 3-polig Öffner	Contacts principaux 3 pôles NF	Contactos principales 3 polos NC
 Main contacts 3-pole, automatic tripping	Hauptkontakte 3-polig, selbsttätige Auslösung	Contacts principaux 3 pôles, à déclenchement automatique	Contactos principales 3 polos, con disparo automático
 Main contacts 4-pole	Hauptkontakte 4-polig	Contacts principaux 4 pôles	Contactos principales 4 polos
+Main distribution board	Hauptverteilung	Tableau de distribution principal	Cuadro de distribución principal
 Main function	Hauptfunktion	Fonction principale	Función principal
 Main function with contact image	Hauptfunktion mit Kontaktbild	Fonction principale avec image des contacts	Función principal con imagen de contactos
 Main switch	Hauptschalter	Interrupteur principal	Interruptor principal
 Main switch 1-pole	Hauptschalter 1-polig	Interrupteur principal 1 pôle	Interruptor principal 1 polo
 Main switch 2-pole	Hauptschalter 2-polig	Interrupteur principal 2 pôles	Interruptor principal 2 polos
 Main switch 3-pole	Hauptschalter 3-polig	Interrupteur principal 3 pôles	Interruptor principal 3 polos
+Main switchboard	Hauptschaltanlage	Tableau général	Cuadro general
 Mains	Netz	Ligne	Red
 Mains and delta contactor	Netz- und Dreieckschütz	Contacteur de ligne et contacteur triangle	Contactor de red y de triángulo
 Mains frequency	Netzfrequenz	Fréquence du réseau	Frecuencia de red
@@ -999,6 +1027,7 @@ Manual switch NO	Handschalter Schließer	Commutateur manuel NO	Interruptor manua
 Manual switch NO, latching	Handschalter Schließer, rastend	Commutateur manuel NO, à accrochage	Interruptor manual NA, con enclavamiento
 Manual work	Handarbeit	Travail manuel	Trabajo manual
 Manufacturer's table	Herstellertabelle	Tableau du fabricant	Tabla del fabricante
+Manufacturing line (stations as levels)	Fertigungslinie (Stationen als Ebenen)	Ligne de fabrication (postes comme niveaux)	Línea de fabricación (estaciones como niveles)
 Marking (CSV)	Beschriftung (CSV)	Repérage (CSV)	Marcado (CSV)
 Marking (Excel)	Beschriftung (Excel)	Repérage (Excel)	Marcado (Excel)
 Mating faces	Steckseiten	Faces d'accouplement	Caras de acoplamiento
@@ -1020,8 +1049,11 @@ Measuring transducer	Messumformer	Transmetteur de mesure	Transmisor de medida
 Mechanical data	Mechanische Daten	Données mécaniques	Datos mecánicos
 Mechanical endurance (operating cycles)	Mechanische Lebensdauer (Schaltspiele)	Endurance mécanique (manœuvres)	Vida mecánica (maniobras)
 Medium temperature range	Mediumstemperaturbereich	Plage de température du fluide	Rango de temperatura del medio
+Medium voltage	Mittelspannung	Moyenne tension	Media tensión
+Medium voltage switchgear	Mittelspannungsschaltanlage	Appareillage moyenne tension	Aparamenta de media tensión
 Message levels	Meldungsstufen	Niveaux des messages	Niveles de mensajes
 Metal cable carrier	Metallischer Kabelträger	Support de câbles métallique	Soporte de cables metálico
+Meter	Messgerät	Appareil de mesure	Instrumento de medida
 Minimum ambient temperature	Minimale Umgebungstemperatur	Température ambiante minimale	Temperatura ambiente mínima
 Minimum bending radius	Minimaler Biegeradius	Rayon de courbure minimal	Radio de curvatura mínimo
 Minimum clearance	Mindestabstand	Distance minimale	Distancia mínima
@@ -1032,8 +1064,8 @@ Mirrored	Gespiegelt	En miroir	Reflejado
 Mission time	Gebrauchsdauer	Durée de mission	Tiempo de misión
 Moisture	Feuchte	Humidité	Humedad
 Moment of inertia	Trägheitsmoment	Moment d'inertie	Momento de inercia
+Monitoring and protection	Überwachung und Schutz	Surveillance et protection	Supervisión y protección
 Motion detector	Bewegungsmelder	Détecteur de mouvement	Detector de movimiento
-Motor	Motor	Moteur	Motor
 Motor (NFPA)	Motor (NFPA)	Moteur (NFPA)	Motor (NFPA)
 Motor (single-line)	Motor (einpolig dargestellt)	Moteur (unifilaire)	Motor (unifilar)
 Motor 1-phase	Motor 1-phasig	Moteur monophasé	Motor monofásico
@@ -1216,6 +1248,7 @@ Operating hours	Betriebsstunden	Heures de fonctionnement	Horas de funcionamiento
 Operating range of the coil	Arbeitsbereich der Spule	Plage de fonctionnement de la bobine	Rango de funcionamiento de la bobina
 Operation	Bearbeitung	Opération	Operación
 Operator desk	Bedienpult	Pupitre de commande	Pupitre de mando
+Operator panel	Bedienpult	Pupitre de commande	Panel de mando
 Option {} is inactive: its content is hidden	Option {} ist inaktiv: Ihr Inhalt ist ausgeblendet	L'option {} est inactive : son contenu est masqué	La opción {} está inactiva: su contenido está oculto
 Option {}: {}	Option {}: {}	Option {} : {}	Opción {}: {}
 Option {}: {} assigned objects no longer exist	Option {}: {} zugeordnete Objekte existieren nicht mehr	Option {} : {} objets affectés n'existent plus	Opción {}: {} objetos asignados ya no existen
@@ -1223,6 +1256,7 @@ Optocoupler	Optokoppler	Optocoupleur	Optoacoplador
 Order numbers	Bestellnummern	Références de commande	Números de pedido
 Order status	Bestellstatus	État de commande	Estado del pedido
 Ordered	Bestellt	Commandé	Pedido
+Other aspect (#)	Sonstiger Aspekt (#)	Autre aspect (#)	Otro aspecto (#)
 Other bus device	Sonstiger Busteilnehmer	Autre appareil de bus	Otro dispositivo de bus
 Other module	Sonstige Baugruppe	Autre module	Otro módulo
 Other properties	Weitere Eigenschaften	Autres propriétés	Otras propiedades
@@ -1311,6 +1345,7 @@ Page property of the property database (by key)	Seiteneigenschaft der Eigenschaf
 Page structure (=A1+CAB1)	Seitenstruktur (=A1+CAB1)	Structure de la page (=A1+CAB1)	Estructura de la página (=A1+CAB1)
 Page {}	Seite {}	Page {}	Página {}
 Page {} has no single-line symbols	Seite {} hat keine einpoligen Symbole	La page {} n'a pas de symboles unifilaires	La página {} no tiene símbolos unifilares
+Page {} is released: unlock it to rename its devices	Seite {} ist freigegeben: Entsperren Sie sie, um ihre Betriebsmittel umzubenennen	La page {} est validée : déverrouillez-la pour renommer ses appareils	La página {} está liberada: desbloquéela para renombrar sus dispositivos
 Page {} shows an enclosure that no longer exists	Seite {} zeigt ein Gehäuse, das nicht mehr existiert	La page {} montre une armoire qui n'existe plus	La página {} muestra un armario que ya no existe
 Page {}: its enclosure no longer exists	Seite {}: ihr Gehäuse existiert nicht mehr	Page {} : son armoire n'existe plus	Página {}: su envolvente ya no existe
 Page {}: mounting layout pages stay in the main project	Seite {}: Aufbauplan-Seiten bleiben im Hauptprojekt	Page {} : les pages d'implantation restent dans le projet principal	Página {}: las páginas de montaje permanecen en el proyecto principal
@@ -1318,6 +1353,8 @@ Page {}: unknown symbol {}	Seite {}: unbekanntes Symbol {}	Page {} : symbole inc
 Pages in section	Seiten im Abschnitt	Pages de la section	Páginas de la sección
 Pages of subproject {} cannot be taken out again	Seiten des Teilprojekts {} können nicht erneut ausgelagert werden	Les pages du sous-projet {} ne peuvent pas être extraites à nouveau	Las páginas del subproyecto {} no se pueden extraer de nuevo
 Pages: names and ranges, e.g. 1-3, 5 (default: all pages)	Seiten: Namen und Bereiche, z. B. 1-3, 5 (Standard: alle Seiten)	Pages : noms et plages, p. ex. 1-3, 5 (par défaut : toutes les pages)	Páginas: nombres y rangos, p. ej. 1-3, 5 (por defecto: todas las páginas)
+Panel 1	Feld 1	Panneau 1	Panel 1
+Panel 2	Feld 2	Panneau 2	Panel 2
 Panel layout in 3D (IFC)	Schaltschrankaufbau in 3D (IFC)	Implantation d'armoire en 3D (IFC)	Diseño de armario en 3D (IFC)
 Panel layout in 3D (IGES)	Schaltschrankaufbau in 3D (IGES)	Implantation d'armoire en 3D (IGES)	Diseño de armario en 3D (IGES)
 Panel layout in 3D (JT)	Schaltschrankaufbau in 3D (JT)	Implantation d'armoire en 3D (JT)	Diseño de armario en 3D (JT)
@@ -1353,6 +1390,7 @@ Photoelectric sensor, diffuse, 4-wire	Reflexions-Lichttaster, 4-Leiter	Détecteu
 Photoelectric sensor, retro-reflective, 3-wire	Reflexions-Lichtschranke, 3-Leiter	Barrière photoélectrique reflex, 3 fils	Fotocélula réflex, 3 hilos
 Photoelectric sensor, retro-reflective, 4-wire	Reflexions-Lichtschranke, 4-Leiter	Barrière photoélectrique reflex, 4 fils	Fotocélula réflex, 4 hilos
 Photoresistor (LDR)	Fotowiderstand (LDR)	Photorésistance (LDR)	Fotorresistencia (LDR)
+Photovoltaics	Photovoltaik	Photovoltaïque	Fotovoltaica
 Pick two points apart and give their distance	Zwei getrennte Punkte wählen und ihren Abstand angeben	Choisissez deux points distincts et indiquez leur distance	Elija dos puntos separados e indique su distancia
 Pick-up power	Anzugsleistung	Puissance d'appel	Potencia de atracción
 Pick-up time	Anzugszeit	Temps de fermeture	Tiempo de conexión
@@ -1380,6 +1418,7 @@ Plug female socket	Steckerbuchse	Douille femelle de connecteur	Hembra de conecto
 Plug male pin	Steckerstift	Broche mâle de connecteur	Pin macho de conector
 Plug pin and socket	Steckerstift und Buchse	Broche et douille de connecteur	Pin y hembra de conector
 Plug tag, e.g. -X10 (default: all plugs)	Steckerkennzeichen, z. B. -X10 (Standard: alle Stecker)	Repère du connecteur, p. ex. -X10 (par défaut : tous les connecteurs)	Identificador del conector, p. ej. -X10 (por defecto: todos los conectores)
+Plug, socket outlet	Stecker, Steckdose	Fiche, prise de courant	Clavija, toma de corriente
 Plug-in jumper	Steckbrücke	Pont enfichable	Puente enchufable
 Plug: female socket	Stecker: Buchse	Connecteur : douille femelle	Conector: hembra
 Plug: male pin	Stecker: Stift	Connecteur : broche mâle	Conector: pin macho
@@ -1428,6 +1467,7 @@ Power supply	Einspeisung	Alimentation	Alimentación
 Power supply AC/DC	Netzteil AC/DC	Alimentation AC/DC	Fuente de alimentación AC/DC
 Power supply and transformers	Stromversorgung und Transformatoren	Alimentation et transformateurs	Alimentación y transformadores
 Power supply load budget	Lastbilanz der Netzgeräte	Bilan de charge des alimentations	Balance de carga de las fuentes de alimentación
+Power supply system (feeders as levels)	Energieversorgungssystem (Abgänge als Ebenen)	Réseau d'alimentation électrique (départs comme niveaux)	Sistema de suministro eléctrico (salidas como niveles)
 PowerPoint presentation	PowerPoint-Präsentation	Présentation PowerPoint	Presentación de PowerPoint
 Pre-arcing energy	Schmelzenergie	Énergie de préarc	Energía de prearco
 Preset counter, 1 stage	Vorwahlzähler, 1-stufig	Compteur à présélection, 1 seuil	Contador preseleccionable, 1 etapa
@@ -1437,6 +1477,7 @@ Pressure gauge	Manometer	Manomètre	Manómetro
 Pressure line	Druckleitung	Conduite de pression	Línea de presión
 Pressure regulator	Druckregelventil	Régulateur de pression	Regulador de presión
 Pressure relief valve	Druckbegrenzungsventil	Limiteur de pression	Válvula limitadora de presión
+Pressure sensor	Drucksensor	Capteur de pression	Sensor de presión
 Pressure switch	Druckschalter	Pressostat	Presostato
 Pressure switch NC	Druckschalter Öffner	Pressostat NF	Presostato NC
 Pressure switch NO	Druckschalter Schließer	Pressostat NO	Presostato NA
@@ -1455,7 +1496,7 @@ Process range end	Prozessbereichsende	Fin de la plage de procédé	Fin del rango
 Process range start	Prozessbereichsanfang	Début de la plage de procédé	Inicio del rango de proceso
 Procurement	Einkauf	Achats	Compras
 Procurement order list (CSV)	Einkaufs-Bestellliste (CSV)	Liste de commande achats (CSV)	Lista de pedidos de compras (CSV)
-Product	Produkt	Produit	Producto
+Production line 1	Produktionslinie 1	Ligne de production 1	Línea de producción 1
 Production of {}{} failed: {}	Fertigung von {}{} fehlgeschlagen: {}	La production de {}{} a échoué : {}	La producción de {}{} ha fallado: {}
 Production wire list (CSV)	Produktions-Leitungsliste (CSV)	Liste de fils pour la production (CSV)	Lista de hilos para producción (CSV)
 Project description	Projektbeschreibung	Description du projet	Descripción del proyecto
@@ -1537,6 +1578,7 @@ Rated speed	Bemessungsdrehzahl	Vitesse assignée	Velocidad nominal
 Rated torque	Bemessungsmoment	Couple assigné	Par nominal
 Recessed light	Einbauleuchte	Encastré lumineux	Luminaria empotrada
 Rectangular punch	Rechteckstempel	Poinçon rectangulaire	Punzón rectangular
+Rectifier	Gleichrichter	Redresseur	Rectificador
 Rectifier / inverter AC/DC, bidirectional	Gleich- / Wechselrichter AC/DC, bidirektional	Redresseur / onduleur AC/DC, bidirectionnel	Rectificador / inversor AC/DC, bidireccional
 Redline	Redline	Redline	Redline
 Redundancy	Redundanz	Redondance	Redundancia
@@ -1571,7 +1613,6 @@ Residual current device 2-pole	Fehlerstromschutzschalter 2-polig	Interrupteur di
 Residual current device 3-pole	Fehlerstromschutzschalter 3-polig	Interrupteur différentiel 3 pôles	Interruptor diferencial 3 polos
 Residual current device 4-pole	Fehlerstromschutzschalter 4-polig	Interrupteur différentiel 4 pôles	Interruptor diferencial 4 polos
 Residual current type	Fehlerstromtyp	Type de courant différentiel	Tipo de corriente diferencial
-Resistor	Widerstand	Résistance	Resistencia
 Response time	Ansprechzeit	Temps de réponse	Tiempo de respuesta
 Return / exhaust line	Rücklauf- / Abluftleitung	Conduite de retour / d'échappement	Línea de retorno / escape
 Revision overview (changes)	Revisionsübersicht (Änderungen)	Vue d'ensemble des révisions (modifications)	Resumen de revisiones (cambios)
@@ -1590,6 +1631,9 @@ Rockwell (Local:1:I.Data.0)	Rockwell (Local:1:I.Data.0)	Rockwell (Local:1:I.Data
 Roller switch NC	Rollenschalter Öffner	Interrupteur à galet NF	Interruptor de rodillo NC
 Roller switch NO	Rollenschalter Schließer	Interrupteur à galet NO	Interruptor de rodillo NA
 Roof top	Dach	Toiture	Cubierta
+Room 001	Raum 001	Pièce 001	Sala 001
+Room 002	Raum 002	Pièce 002	Sala 002
+Room 101	Raum 101	Pièce 101	Sala 101
 Room floor	Raumboden	Sol de la salle	Suelo de la sala
 Room {} stands outside the plot boundary	Raum {} steht außerhalb der Grundstücksgrenze	La pièce {} se trouve hors de la limite du terrain	La sala {} está fuera del límite de la parcela
 Room {}: the roof comes down to its floor; part of the room lies outside the building	Raum {}: das Dach reicht bis auf seinen Boden; ein Teil des Raums liegt außerhalb des Gebäudes	Salle {} : le toit descend jusqu'à son sol ; une partie de la salle est hors du bâtiment	Sala {}: la cubierta llega hasta su suelo; parte de la sala queda fuera del edificio
@@ -1610,6 +1654,7 @@ SVG image (one page)	SVG-Bild (eine Seite)	Image SVG (une page)	Imagen SVG (una 
 Saddle jumper	Steckbrücke	Pont enfichable	Puente enchufable
 Safe torque off (STO)	Sicher abgeschaltetes Moment (STO)	Suppression sûre du couple (STO)	Desconexión segura del par (STO)
 Safety	Sicherheit	Sécurité	Seguridad
+Safety and security	Sicherheit und Schutz	Sécurité et sûreté	Seguridad y protección
 Safety category	Sicherheitskategorie	Catégorie de sécurité	Categoría de seguridad
 Safety function {} has no subsystems	Sicherheitsfunktion {} hat keine Teilsysteme	La fonction de sécurité {} n'a pas de sous-systèmes	La función de seguridad {} no tiene subsistemas
 Safety function {} reaches PL {}, PL {} is required	Sicherheitsfunktion {} erreicht PL {}, gefordert ist PL {}	La fonction de sécurité {} atteint PL {}, PL {} est requis	La función de seguridad {} alcanza PL {}, se requiere PL {}
@@ -1671,6 +1716,7 @@ Semiconductor contactor 3-pole	Halbleiterschütz 3-polig	Contacteur statique 3 p
 Sensing distance	Schaltabstand	Distance de détection	Distancia de detección
 Sensing principle	Erfassungsprinzip	Principe de détection	Principio de detección
 Sensor and measurement	Sensorik und Messung	Capteurs et mesure	Sensores y medición
+Sensor, measuring transducer	Sensor, Messumformer	Capteur, transmetteur de mesure	Sensor, transductor de medida
 Sensors	Sensoren	Capteurs	Sensores
 Sequential (1, 2, 3 …)	Fortlaufend (1, 2, 3 …)	Séquentiel (1, 2, 3 …)	Secuencial (1, 2, 3 …)
 Serial number	Seriennummer	Numéro de série	Número de serie
@@ -1722,15 +1768,18 @@ Skipped	Übersprungen	Ignoré	Omitido
 Sliding to the left	Schiebend nach links	Coulissant vers la gauche	Corredera hacia la izquierda
 Sliding to the right	Schiebend nach rechts	Coulissant vers la droite	Corredera hacia la derecha
 Smoke alarm	Rauchwarnmelder	Détecteur de fumée	Detector de humo
+Smoke detector	Rauchmelder	Détecteur de fumée	Detector de humo
 Socket outlet	Steckdose	Prise de courant	Toma de corriente
 Socket outlet three-phase	Steckdose dreiphasig	Prise de courant triphasée	Toma de corriente trifásica
 Socket outlet with PE	Steckdose mit Schutzkontakt	Prise avec terre	Toma con tierra
 Socket outlet with switch	Steckdose mit Schalter	Prise avec interrupteur	Toma con interruptor
 Socket outlet, splash-proof	Steckdose, spritzwassergeschützt	Prise étanche aux projections	Toma protegida contra salpicaduras
+Socket outlets and power	Steckdosen und Kraft	Prises de courant et force	Tomas de corriente y fuerza
 Socket side (female)	Buchsenseite (weiblich)	Côté douilles (femelle)	Lado de casquillos (hembra)
 Soft starter	Sanftanlasser	Démarreur progressif	Arrancador suave
 Solar charge controller	Solarladeregler	Régulateur de charge solaire	Regulador de carga solar
 Solar charge controller (MPPT)	Solarladeregler (MPPT)	Régulateur de charge solaire (MPPT)	Regulador de carga solar (MPPT)
+Solenoid	Hubmagnet	Électroaimant	Electroimán
 Solenoid (NFPA)	Magnetspule (NFPA)	Électroaimant (NFPA)	Solenoide (NFPA)
 Solenoid actuator	Hubmagnet	Électroaimant de commande	Electroimán de accionamiento
 Solenoid valve coil	Magnetventilspule	Bobine d'électrovanne	Bobina de electroválvula
@@ -1762,6 +1811,9 @@ Start date	Startdatum	Date de début	Fecha de inicio
 Starting current ratio	Anlaufstromverhältnis	Rapport du courant de démarrage	Relación de corriente de arranque
 Starting torque	Anlaufmoment	Couple de démarrage	Par de arranque
 State of the project: draft, in review, approved, released	Stand des Projekts: Entwurf, in Prüfung, freigegeben, veröffentlicht	État du projet : brouillon, en revue, approuvé, publié	Estado del proyecto: borrador, en revisión, aprobado, publicado
+Station 10: feeding	Station 10: Zuführung	Poste 10 : alimentation	Estación 10: alimentación
+Station 20: assembly	Station 20: Montage	Poste 20 : assemblage	Estación 20: montaje
+Station 30: testing	Station 30: Prüfung	Poste 30 : contrôle	Estación 30: prueba
 Station name (PROFINET)	Gerätename (PROFINET)	Nom de station (PROFINET)	Nombre de estación (PROFINET)
 Station name {} is used {} times	Stationsname {} wird {}-mal verwendet	Le nom de station {} est utilisé {} fois	El nombre de estación {} se usa {} veces
 Station {} is not connected to bus {}	Station {} ist nicht mit Bus {} verbunden	La station {} n'est pas reliée au bus {}	La estación {} no está conectada al bus {}
@@ -1785,12 +1837,14 @@ Structure identifier {} contains the sign {} of a page aspect: page designations
 Structure identifier {} is not defined in the structure management	Strukturkennzeichen {} ist in der Strukturkennzeichenverwaltung nicht definiert	L'identificateur de structure {} n'est pas défini dans la gestion de structure	El identificador de estructura {} no está definido en la gestión de estructura
 Structure identifier {} must not contain blanks or the signs = + - & # / :	Strukturkennzeichen {} darf keine Leerzeichen und keines der Zeichen = + - & # / : enthalten	L'identificateur de structure {} ne doit contenir ni espaces ni les signes = + - & # / :	El identificador de estructura {} no debe contener espacios ni los signos = + - & # / :
 Structure identifiers	Strukturkennzeichen	Identifiants de structure	Identificadores de estructura
+Subclasses of the edition of 2009: -KF1 relay, -QA1 contactor, -SF1 push button	Unterklassen der Ausgabe von 2009: -KF1 Relais, -QA1 Schütz, -SF1 Taster	Sous-classes de l'édition de 2009 : -KF1 relais, -QA1 contacteur, -SF1 bouton-poussoir	Subclases de la edición de 2009: -KF1 relé, -QA1 contactor, -SF1 pulsador
 Subnet mask	Subnetzmaske	Masque de sous-réseau	Máscara de subred
 Subproject {} is already out	Teilprojekt {} ist bereits ausgelagert	Le sous-projet {} est déjà extrait	El subproyecto {} ya está extraído
 Subproject {} is being edited outside (since {})	Teilprojekt {} wird extern bearbeitet (seit {})	Le sous-projet {} est modifié à l'extérieur (depuis {})	El subproyecto {} se está editando fuera (desde {})
 Subproject {} was inserted already	Teilprojekt {} wurde bereits eingefügt	Le sous-projet {} a déjà été réinséré	El subproyecto {} ya se ha insertado
 Subproject {} was not taken out of this project	Teilprojekt {} wurde nicht aus diesem Projekt ausgelagert	Le sous-projet {} n'a pas été extrait de ce projet	El subproyecto {} no se extrajo de este proyecto
 Subproject {}: {} of its pages no longer exist	Teilprojekt {}: {} seiner Seiten existieren nicht mehr	Sous-projet {} : {} de ses pages n'existent plus	Subproyecto {}: {} de sus páginas ya no existen
+Substation 1	Umspannstation 1	Poste de transformation 1	Subestación 1
 Substitute value	Ersatzwert	Valeur de substitution	Valor sustitutivo
 Subsystem {} has no devices	Teilsystem {} hat keine Betriebsmittel	Le sous-système {} n'a pas d'appareils	El subsistema {} no tiene equipos
 Suction line	Saugleitung	Conduite d'aspiration	Línea de aspiración
@@ -1800,6 +1854,7 @@ Supplementary bonding	Zusätzlicher Schutzpotentialausgleich	Liaison équipotent
 Supplementary field	Zusatzfeld	Champ supplémentaire	Campo adicional
 Supplementary fields	Zusatzfelder	Champs supplémentaires	Campos adicionales
 Suppliers	Lieferanten	Fournisseurs	Proveedores
+Supply and metering	Einspeisung und Messung	Alimentation et comptage	Alimentación y medida
 Supply network	Netzform	Schéma de liaison à la terre	Esquema de conexión a tierra
 Supply voltage	Versorgungsspannung	Tension d'alimentation	Tensión de alimentación
 Supply {} V / 50 Hz, TN-S	Einspeisung {} V / 50 Hz, TN-S	Alimentation {} V / 50 Hz, TN-S	Alimentación {} V / 50 Hz, TN-S
@@ -1824,7 +1879,6 @@ Switching frequency	Schalthäufigkeit	Fréquence de manœuvre	Frecuencia de mani
 Switching output	Schaltausgang	Sortie de commutation	Salida de conmutación
 Syntax error in the formula at {}	Syntaxfehler in der Formel bei {}	Erreur de syntaxe dans la formule à {}	Error de sintaxis en la fórmula en {}
 T-junction on page {} does not fit its wires: it needs one wire in its direction, two across and no connection point there	T-Stück auf Seite {} passt nicht zu seinen Verbindungslinien: es braucht eine Linie in seiner Richtung, zwei quer dazu und keinen Anschlusspunkt dort	La pièce en T en page {} ne correspond pas à ses fils : il lui faut un fil dans sa direction, deux en travers et aucun point de connexion à cet endroit	La pieza en T en la página {} no se ajusta a sus cables: necesita un cable en su dirección, dos transversales y ningún punto de conexión allí
-Table of contents	Inhaltsverzeichnis	Table des matières	Índice de contenido
 Tabloid landscape	Tabloid quer	Tabloid paysage	Tabloid horizontal
 Tachometer	Drehzahlmesser	Tachymètre	Tacómetro
 Tank	Tank	Réservoir	Depósito
@@ -1837,6 +1891,7 @@ Target	Ziel	Cible	Destino
 Temperature	Temperatur	Température	Temperatura
 Temperature controller	Temperaturregler	Régulateur de température	Regulador de temperatura
 Temperature range	Temperaturbereich	Plage de température	Rango de temperatura
+Temperature sensor	Temperatursensor	Capteur de température	Sensor de temperatura
 Temperature switch	Temperaturschalter	Thermostat	Termostato
 Temperature switch NC	Temperaturschalter Öffner	Thermostat NF	Termostato NC
 Temperature switch NO (NFPA)	Temperaturschalter Schließer (NFPA)	Thermostat NO (NFPA)	Termostato NA (NFPA)
@@ -1904,6 +1959,7 @@ The installation page of {} is full	Die Installationsseite von {} ist voll	La pa
 The item is no frame in an opening of a side wall	Das Element ist kein Rahmen in einer Öffnung einer Seitenwand	L'élément n'est pas un cadre dans une ouverture d'une paroi latérale	El elemento no es un marco en una abertura de una pared lateral
 The kind of the devices drawn as {} in floor plans: they stand in their rooms as device connection boxes	Die Art der in Grundrissen als {} gezeichneten Geräte: sie stehen in ihren Räumen als Geräteanschlussdosen	Le type des appareils dessinés comme {} dans les plans : ils figurent dans leurs salles comme boîtes de raccordement d'appareil	El tipo de los aparatos dibujados como {} en los planos: figuran en sus salas como cajas de conexión de aparato
 The last page cannot be deleted	Die letzte Seite kann nicht gelöscht werden	La dernière page ne peut pas être supprimée	La última página no se puede eliminar
+The letter code scheme needs a name	Das Schema der Kennbuchstaben braucht einen Namen	Le schéma de codes lettres a besoin d'un nom	El esquema de códigos de letras necesita un nombre
 The level has no floor plan	Die Ebene hat keinen Grundriss	Le niveau n'a pas de plan	El nivel no tiene plano
 The level would overlap level {}	Die Ebene würde Ebene {} überlappen	Le niveau chevaucherait le niveau {}	El nivel se solaparía con el nivel {}
 The levels of multi-level terminals: terminals with the same number were put on levels in their order	Die Etagen von Etagenklemmen: Klemmen mit derselben Nummer wurden in ihrer Reihenfolge auf Etagen gelegt	Les étages des bornes à étages : les bornes de même numéro ont été placées sur des étages dans leur ordre	Los niveles de los bornes de varios niveles: los bornes con el mismo número se pusieron en niveles en su orden
@@ -1997,6 +2053,7 @@ Touch sensor, 2-wire	Berührungssensor, 2-Leiter	Capteur tactile, 2 fils	Sensor 
 Touch sensor, 3-wire	Berührungssensor, 3-Leiter	Capteur tactile, 3 fils	Sensor táctil, 3 hilos
 Transformation ratio	Übersetzungsverhältnis	Rapport de transformation	Relación de transformación
 Transformer (single-line)	Transformator (einpolig dargestellt)	Transformateur (unifilaire)	Transformador (unifilar)
+Transformer 1	Transformator 1	Transformateur 1	Transformador 1
 Transformer 1-phase with screen	Transformator 1-phasig mit Schirm	Transformateur monophasé avec écran	Transformador monofásico con pantalla
 Transformer 1-phase, centre tap	Transformator 1-phasig, Mittelanzapfung	Transformateur monophasé, prise médiane	Transformador monofásico, toma central
 Transformer 1-phase, multiple taps	Transformator 1-phasig, mehrere Anzapfungen	Transformateur monophasé, prises multiples	Transformador monofásico, varias tomas
@@ -2037,7 +2094,9 @@ Twin ferrules	Zwillingsaderendhülsen	Embouts doubles	Punteras dobles
 Two bayed Hager univers cabinets: two aluminium supplies on busbar terminals for Al, transformer metering isolated by NH strips with solid links, a power analyser for the zero export of the battery storage, feeders on NH fuse switch disconnector strips of a 185 mm busbar system with current transformers clipped in behind them and energy meters on the Tree bus (DC charging station, sub-distributions, air conditioning), heat pumps behind residual current devices of type B, PV inverters and battery storage behind two coupling switches with motor operators, undervoltage releases and auxiliary switches, cable entry flanges for the large cables.	Zwei angereihte Hager-univers-Schränke: zwei Aluminium-Zuleitungen auf Sammelschienenklemmen für Al, Wandlermessung mit Freischaltung durch NH-Leisten mit Trennmessern, ein Netzanalysator für die Nulleinspeisung des Batteriespeichers, Abgänge auf NH-Sicherungslastschaltleisten eines 185-mm-Sammelschienensystems mit dahinter eingeklipsten Stromwandlern und Energiezählern am Tree-Bus (DC-Ladestation, Unterverteilungen, Klimaanlage), Wärmepumpen hinter Fehlerstromschutzschaltern Typ B, PV-Wechselrichter und Batteriespeicher hinter zwei Kuppelschaltern mit Motorantrieben, Unterspannungsauslösern und Hilfsschaltern, Kabeleinführungen für die großen Kabel.	Deux armoires Hager univers juxtaposées : deux arrivées en aluminium sur des bornes de jeu de barres pour Al, comptage sur transformateurs sectionné par des réglettes NH à barrettes de sectionnement, un analyseur de réseau pour l'injection zéro du stockage par batteries, départs sur réglettes interrupteurs-sectionneurs à fusibles NH d'un jeu de barres de 185 mm avec transformateurs de courant clipsés derrière et compteurs d'énergie sur le bus Tree (borne de recharge DC, tableaux divisionnaires, climatisation), pompes à chaleur derrière des interrupteurs différentiels de type B, onduleurs PV et stockage par batteries derrière deux disjoncteurs de couplage avec commandes motorisées, déclencheurs à minimum de tension et contacts auxiliaires, entrées de câbles pour les gros câbles.	Dos armarios Hager univers acoplados: dos acometidas de aluminio en bornes de embarrado para Al, medida indirecta seccionada por regletas NH con cuchillas seccionadoras, un analizador de red para la inyección cero del almacenamiento en baterías, salidas en regletas seccionadoras con fusibles NH de un embarrado de 185 mm con transformadores de corriente encajados detrás y contadores de energía en el bus Tree (punto de recarga DC, cuadros secundarios, climatización), bombas de calor tras interruptores diferenciales tipo B, inversores FV y baterías tras dos interruptores de acoplamiento con accionamientos motorizados, bobinas de mínima tensión y contactos auxiliares, entradas de cables para los cables grandes.
 Two connection symbols on page {} lie on the same point	Zwei Verbindungssymbole auf Seite {} liegen auf demselben Punkt	Deux symboles de liaison en page {} se trouvent au même point	Dos símbolos de conexión en la página {} están en el mismo punto
 Two-way switch (installation)	Wechselschalter (Installation)	Va-et-vient (installation)	Conmutador (instalación)
+Type designation (%)	Typkennzeichen (%)	Désignation de type (%)	Designación de tipo (%)
 Type numbers	Typnummern	Références de type	Números de tipo
+Type of the part (%)	Typ des Artikels (%)	Type de l'article (%)	Tipo de la pieza (%)
 U max (V)	U max (V)	U max (V)	U máx. (V)
 U mean (V)	U mittel (V)	U moy. (V)	U media (V)
 U min (V)	U min (V)	U min (V)	U mín. (V)
@@ -2076,6 +2135,7 @@ Valve actuator	Ventilantrieb	Servomoteur de vanne	Actuador de válvula
 Valve actuator (open / close)	Ventilantrieb (Auf / Zu)	Servomoteur de vanne (ouvert / fermé)	Actuador de válvula (abrir / cerrar)
 Valve function	Ventilfunktion	Fonction du distributeur	Función de la válvula
 Valve terminal	Ventilinsel	Terminal de distributeurs	Terminal de válvulas
+Valve, solenoid valve	Ventil, Magnetventil	Vanne, électrovanne	Válvula, electroválvula
 Var-hour meter	Blindenergiezähler	Compteur d'énergie réactive	Contador de energía reactiva
 Varistor	Varistor	Varistance	Varistor
 Varmeter	Blindleistungsmesser	Varmètre	Varímetro
@@ -2480,11 +2540,14 @@ yellow	gelb	jaune	amarillo
 {}: terminals {} are {} mm above the floor, at least {} mm required	{}: Klemmen {} liegen {} mm über dem Boden, mindestens {} mm erforderlich	{} : les bornes {} sont à {} mm au-dessus du sol, au moins {} mm requis	{}: los bornes {} están a {} mm sobre el suelo, se requieren al menos {} mm
 {}: the busbar system with {} bars joins {} conductors ({}): short circuit	{}: Das Sammelschienensystem mit {} Schienen verbindet {} Leiter ({}): Kurzschluss	{} : le système de jeu de barres à {} barres relie {} conducteurs ({}) : court-circuit	{}: el sistema de embarrado con {} barras une {} conductores ({}): cortocircuito
 {}: the busbar {} of earth electrode {} does not exist	{}: die Schiene {} des Erders {} existiert nicht	{} : la barrette {} de la prise de terre {} n'existe pas	{}: la barra {} del electrodo de tierra {} no existe
+{}: the class {} has the letter code {} in {}	{}: Die Klasse {} hat den Kennbuchstaben {} in {}	{} : la classe {} a le code lettre {} dans {}	{}: la clase {} tiene el código de letras {} en {}
 {}: the cutout for {} reaches over the joint between the door leaves and is cut by hand	{}: Der Ausschnitt für {} reicht über die Fuge zwischen den Türflügeln und wird von Hand geschnitten	{} : la découpe pour {} passe par-dessus le joint entre les vantaux de la porte et est faite à la main	{}: el recorte para {} sobrepasa la junta entre las hojas de la puerta y se hace a mano
 {}: the device {} of PV array {} does not exist	{}: das Betriebsmittel {} der PV-Anlage {} gibt es nicht	{} : l'appareil {} du champ photovoltaïque {} n'existe pas	{}: el dispositivo {} del campo fotovoltaico {} no existe
 {}: the earthing busbar {} of PV array {} does not exist	{}: die Erdungsschiene {} der PV-Anlage {} existiert nicht	{} : la barre de terre {} du champ photovoltaïque {} n'existe pas	{}: la barra de tierra {} del campo fotovoltaico {} no existe
 {}: the freestanding PV array {} stands on {}	{}: die Freiflächenanlage {} steht auf {}	{} : le champ au sol {} se trouve sur {}	{}: el campo sobre suelo {} está sobre {}
 {}: the freestanding PV arrays {} and {} stand on each other	{}: die Freiflächenanlagen {} und {} stehen übereinander	{} : les champs au sol {} et {} se superposent	{}: los campos sobre suelo {} y {} se superponen
+{}: the further designation {} is not a reference designation	{}: Das weitere Kennzeichen {} ist kein Referenzkennzeichen	{} : la désignation supplémentaire {} n'est pas une désignation de référence	{}: la designación adicional {} no es una designación de referencia
+{}: the further designation {} is the tag of another device	{}: Das weitere Kennzeichen {} ist das Kennzeichen eines anderen Betriebsmittels	{} : la désignation supplémentaire {} est le repère d'un autre appareil	{}: la designación adicional {} es el identificador de otro dispositivo
 {}: the generator junction box {} of PV array {} does not exist	{}: der Generatoranschlusskasten {} der PV-Anlage {} existiert nicht	{} : la boîte de jonction générateur {} du champ photovoltaïque {} n'existe pas	{}: la caja de conexión del generador {} del campo fotovoltaico {} no existe
 {}: the level of the room no longer exists	{}: die Ebene des Raums existiert nicht mehr	{} : le niveau de la pièce n'existe plus	{}: el nivel de la sala ya no existe
 {}: the lightning protection has no earth electrode	{}: der Blitzschutz hat keinen Erder	{} : la protection contre la foudre n'a pas de prise de terre	{}: la protección contra el rayo no tiene electrodo de tierra
@@ -2494,6 +2557,7 @@ yellow	gelb	jaune	amarillo
 {}: the strings of PV array {} connect {} modules, the array has {}	{}: die Strings der PV-Anlage {} verschalten {} Module, die Anlage hat {}	{} : les chaînes du champ photovoltaïque {} raccordent {} modules, le champ en a {}	{}: los strings del campo fotovoltaico {} conectan {} módulos, el campo tiene {}
 {}: the {} ({} x {} mm) is larger than the working area of {}	{}: {} ({} x {} mm) ist größer als der Arbeitsbereich von {}	{} : {} ({} x {} mm) est plus grand que la zone de travail de {}	{}: {} ({} x {} mm) es mayor que el área de trabajo de {}
 {}: the {} is {} mm thick, {} takes at most {} mm	{}: {} ist {} mm dick, {} nimmt höchstens {} mm	{} : {} a {} mm d'épaisseur, {} accepte au plus {} mm	{}: {} tiene {} mm de espesor, {} admite como máximo {} mm
+{}: there is no letter-code class {}	{}: Es gibt keine Kennbuchstabenklasse {}	{} : il n'existe pas de classe de codes lettres {}	{}: no existe la clase de código de letras {}
 {}: voltage drop {} V ({} %) above {} %	{}: Spannungsfall {} V ({} %) über {} %	{} : chute de tension {} V ({} %) au-dessus de {} %	{}: caída de tensión {} V ({} %) por encima del {} %
 {}: wire colour {} differs from the potential definition ({})	{}: Aderfarbe {} weicht von der Potenzialdefinition ab ({})	{} : la couleur {} diffère de la définition du potentiel ({})	{}: el color {} difiere de la definición del potencial ({})
 {}: wire without core designation	{}: Leitung ohne Aderbezeichnung	{} : fil sans désignation d'âme	{}: hilo sin designación de núcleo

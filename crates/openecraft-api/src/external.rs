@@ -10,7 +10,7 @@
 //! `{"error": "…"}` is an error. Not available in the browser (no processes).
 
 use crate::params::{Param, Text};
-use crate::{Effect, Export, Imported, Registry, Table};
+use crate::{Effect, Export, Imported, LetterScheme, Registry, Table};
 use crate::{Info, Plugin, API_VERSION};
 use openecraft_core::model::Project;
 use openecraft_core::issue::{Issue, Severity};
@@ -52,6 +52,8 @@ struct Description {
     reports: Vec<ReportDesc>,
     exporters: Vec<ExporterDesc>,
     importers: Vec<ImporterDesc>,
+    /// Data only: the codes of the object classes, no requests.
+    letter_schemes: Vec<LetterScheme>,
 }
 
 #[derive(Deserialize)]
@@ -365,6 +367,9 @@ impl Plugin for External {
                     Ok(a.notes)
                 });
             }
+        }
+        for s in desc.letter_schemes {
+            reg.letter_scheme(s);
         }
         Ok(())
     }

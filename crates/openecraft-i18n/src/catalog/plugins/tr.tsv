@@ -59,6 +59,7 @@ Ambient temperature of the conductors in °C	°C cinsinden iletkenlerin ortam s�
 An outline needs {} points at least	Bir dış hat için en az {} nokta gerekli
 Anchor along the axis: free, start:<mm>, center:<mm>, end:<mm> or stretch:<mm>,<mm>	Eksen boyunca ankraj: free, start:<mm>, center:<mm>, end:<mm> veya stretch:<mm>,<mm>
 Angle in degrees, counter-clockwise	Derece cinsinden açı, saat yönünün tersine
+Aspects separated by commas, e.g. function,location	Virgülle ayrılmış yönler, ör. function,location
 Aspects separated by commas, e.g. function,location,document (document: the document kind & of the page designation; leaving it out removes its codes)	Virgülle ayrılmış yönler, ör. function,location,document (document: sayfa tanımındaki & belge türü; çıkarılırsa kodları kaldırılır)
 Aspects separated by commas, e.g. function,location,document; empty: one level per page designation	Virgülle ayrılmış yönler, ör. function,location,document; boş: sayfa tanımı başına bir seviye
 Assigns a function definition to a placed symbol (designations and scheme are taken over)	Yerleştirilmiş bir sembole fonksiyon tanımı atar (tanımlar ve şema alınır)
@@ -316,6 +317,9 @@ Function (= without the sign; empty: the parent's)	Fonksiyon (= işareti olmadan
 Function aspect (=) of the page; the devices on the page move along	Sayfanın fonksiyon yönü (=); sayfadaki cihazlar da birlikte taşınır
 Function definition key	Fonksiyon tanımı anahtarı
 Function filter (= A1, A*; empty = any)	Fonksiyon filtresi (= A1, A*; boş = herhangi)
+Functional assignment (==) the box sets; empty = inherited	Kutunun belirlediği fonksiyonel atama (==); boş = devralınır
+Functional assignment aspect (==) of the page; the devices on the page move along	Sayfanın fonksiyonel atama yönü (==); sayfadaki cihazlar da birlikte taşınır
+Functional assignment filter (==)	Fonksiyonel atama filtresi (==)
 Further device tags of the loop, separated by commas or blanks	Döngünün diğer cihaz etiketleri, virgül veya boşlukla ayrılmış
 Fuse overview	Sigorta özeti
 Gap between devices side by side	Yan yana cihazlar arası mesafe
@@ -371,6 +375,7 @@ Inner height in mm (0 = no limit)	mm cinsinden iç yükseklik (0 = sınırsız)
 Inner radius as a multiple of the thickness	Kalınlığın katı olarak iç yarıçap
 Inner width in mm (0 = no limit)	mm cinsinden iç genişlik (0 = sınırsız)
 Inserts a 3D macro as an assembly: anchored items at their place, the others relative to x / y on the face	Bir 3D makroyu montaj grubu olarak ekler: ankrajlı öğeler yerlerine, diğerleri yüzeydeki x / y konumuna göre
+Installation plan: the aspects of the device tags shown, comma separated (assignment, function, installation, location, other, product or ==, =, ++, +, #, -); all: the full tag	Tesisat planı: gösterilen cihaz etiketi yönleri, virgülle ayrılmış (assignment, function, installation, location, other, product veya ==, =, ++, +, #, -); all: etiketin tamamı
 Installation site aspect (++) of the page; the devices on the page move along	Sayfanın kurulum yeri yönü (++); sayfadaki cihazlar da birlikte taşınır
 Installation site filter (++)	Kurulum yeri filtresi (++)
 Integration profiles and status	Entegrasyon profilleri ve durumu
@@ -433,8 +438,10 @@ Lists the T-junctions, corners, crossings and bridges with their routing and the
 Lists the accessories that fit a part or the parts of a device, and the parts an accessory fits (project parts, built-in and bundled catalogs)	Bir parçaya veya bir cihazın parçalarına uyan aksesuarları ve bir aksesuarın uyduğu parçaları listeler (proje parçaları, yerleşik ve birlikte gelen kataloglar)
 Lists the copper bars developed flat: length, bends in their order, holes, problems, and the cutting from stock lengths	Açınımı yapılmış bakır baraları listeler: uzunluk, sırasıyla bükümler, delikler, sorunlar ve stok uzunluklarından kesim
 Lists the device descriptions of PLC hardware: imported ones, from the project parts and the built-in generic ones	PLC donanımının cihaz tanımlarını listeler: içe aktarılanlar, proje parçalarından gelenler ve yerleşik genel tanımlar
+Lists the devices by their type (%, the type aspect of IEC 81346-1): the type set for them (property device.type_designation), else the type number of their part	Cihazları tiplerine göre listeler (%, IEC 81346-1'in tip yönü): onlar için ayarlanan tip (device.type_designation özelliği), yoksa parçalarının tip numarası
 Lists the devices of the single-line diagram and the power devices of the schematic with their status: planned, engineered, not in the single-line diagram or not matching	Tek hat şemasının cihazlarını ve şemanın güç cihazlarını durumlarıyla birlikte listeler: planlandı, projelendirildi, tek hat şemasında yok veya eşleşmiyor
 Lists the devices with cross references and assigned parts	Cihazları çapraz referansları ve atanmış parçalarıyla listeler
+Lists the devices with their letter-code class (set for the device in device.letter_class, from its symbol or from the product group of its part) and whether their letters fit the project's scheme	Cihazları harf kodu sınıflarıyla (device.letter_class içinde cihaz için ayarlanan, sembolünden ya da parçasının ürün grubundan) ve harflerinin projenin şemasına uyup uymadığıyla listeler
 Lists the enclosures with their system, components (assembly), items per face and assemblies	Panoları sistemi, bileşenleri (montaj grubu), yüzey başına öğeleri ve montaj gruplarıyla listeler
 Lists the fluid device groups (valve terminals, service units, manifolds) with their devices in slot order	Akışkan cihaz gruplarını (valf adaları, şartlandırıcılar, manifoldlar) yer sırasına göre cihazlarıyla listeler
 Lists the fluid devices with solenoids or links and the electrical devices linked to them	Solenoidli veya ilişkili akışkan cihazlarını ve bunlarla ilişkilendirilmiş elektrik cihazlarını listeler
@@ -636,6 +643,9 @@ Operations	İşlemler
 Option name	Seçenek adı
 Option name, e.g. STARTER	Seçenek adı, ör. STARTER
 Options and rules of the configurator	Yapılandırıcının seçenekleri ve kuralları
+Other aspect (#) of the page; the devices on the page move along	Sayfanın diğer yönü (#); sayfadaki cihazlar da birlikte taşınır
+Other aspect (#) the box sets; empty = inherited	Kutunun belirlediği diğer yön (#); boş = devralınır
+Other aspect filter (#)	Diğer yön filtresi (#)
 Other end of the wire, e.g. -X1:3: only this wire	Telin diğer ucu, ör. -X1:3: yalnızca bu tel
 Other end, e.g. -X1:3	Diğer uç, ör. -X1:3
 Outer diameter in mm, 0 = estimated	mm cinsinden dış çap, 0 = tahmin edilir
@@ -900,7 +910,7 @@ Stock bar	Stok bara
 Stock length of rails, ducts and busbars	Rayların, kanalların ve baraların stok uzunluğu
 Stock length of the bars	Baraların stok uzunluğu
 Stores the calibrated factors	Kalibre edilmiş faktörleri saklar
-Structure identifiers, aspects and work areas	Yapı tanımlayıcıları, görünüşler ve çalışma alanları
+Structure identifiers, aspects, work areas and letter codes	Yapı tanımlayıcıları, yönler, çalışma alanları ve harf kodları
 Structure of the target page: different (default), always or never	Hedef sayfanın yapısı: different (varsayılan), always veya never
 Subprojects, model options and the project data check	Alt projeler, model seçenekleri ve proje verisi kontrolü
 Supply (voltage, earthing system, short-circuit currents) and installation conditions of the conductors; changes the given values	Besleme (gerilim, topraklama sistemi, kısa devre akımları) ve iletkenlerin kurulum koşulları; verilen değerleri değiştirir
@@ -1090,6 +1100,7 @@ Y position in mm (downwards)	mm cinsinden Y konumu (aşağı doğru)
 Z of the point in mm from the rear wall of the enclosure	Noktanın panonun arka duvarından mm cinsinden Z değeri
 along needs the side auto	along, auto tarafını gerektirir
 any, wires, cables or tubes	any, wires, cables veya tubes
+assignment (==), function (=), installation (++), location (+), other (#), product (-) or document (&)	assignment (==), function (=), installation (++), location (+), other (#), product (-) veya document (&)
 auto, above, below, left or right; drops the texts placed by hand	auto, above, below, left veya right; elle yerleştirilen metinleri bırakır
 auto, tapped, through, rivet_nut, rivet, stud, clip or adhesive (rails: screwed or riveted)	auto, tapped, through, rivet_nut, rivet, stud, clip veya adhesive
 bare, ferrule, twin_ferrule, ring, fork, pin, blade, receptacle, or auto (as the layout sets ferrules)	bare, ferrule, twin_ferrule, ring, fork, pin, blade, receptacle veya auto (yerleşimin yüksük ayarına göre)

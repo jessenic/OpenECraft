@@ -1,8 +1,11 @@
 # English<TAB>Dansk – the website (website/): the page and its demos (texts without a line are shown in English). Sorted by the English text: cargo run -p openecraft-i18n --example tidy
 20 languages, switched while working: menus, generated reports and check messages follow at once.	20 sprog, der skiftes under arbejdet: menuer, genererede rapporter og kontrolmeddelelser følger med det samme.
+2009, one letter	2009, ét bogstav
+2009, two letters	2009, to bogstaver
 3D	3D
 3D models	3D-modeller
 A click in a room puts them on the nearest wall at their mounting height or on the ceiling, drawn with the symbols of installation plans after IEC 60617-11.	Et klik i et rum placerer dem på den nærmeste væg i deres monteringshøjde eller i loftet, tegnet med symbolerne for installationsplaner efter IEC 60617-11.
+A code has up to three letters: the main class, a subclass and a class below it, as in B, BG and BGB for a position switch. A tag may use the level that is precise enough.	En kode har op til tre bogstaver: hovedklassen, en underklasse og en klasse under den, som B, BG og BGB for en positionsafbryder. En mærkning kan bruge det niveau, der er præcist nok.
 A command line, an MCP server for AI agents and plugins in any language add checks, reports, exports and commands.	En kommandolinje, en MCP-server til AI-agenter og plugins i et hvilket som helst sprog tilføjer kontroller, rapporter, eksporter og kommandoer.
 A community project for many years	Et fællesskabsprojekt gennem mange år
 A free, open source alternative to AutoCAD Electrical	Et gratis open source-alternativ til AutoCAD Electrical
@@ -13,23 +16,31 @@ A link that opens this example at this place. Your changes are not part of it.	E
 A look inside	Et kig indenfor
 A minute with OpenECraft: from the schematic to the panel in 3D	Et minut med OpenECraft: fra diagrammet til tavlen i 3D
 A parts database with mounting data and 3D models, imports from EDZ, BMEcat and STEP, shared through the parts server.	En artikeldatabase med monteringsdata og 3D-modeller, import fra EDZ, BMEcat og STEP, delt via artikelserveren.
+A project chooses its letter codes: IEC 81346-2 of 2009 with one or two letters, of 2019, or the older DIN 40719-2. The check reports tags that do not fit, and the devices can be renamed at once.	Et projekt vælger sine bogstavkoder: IEC 81346-2 fra 2009 med ét eller to bogstaver, fra 2019 eller den ældre DIN 40719-2. Kontrollen rapporterer mærkninger, der ikke passer, og enhederne kan omdøbes på én gang.
+A reference designation names one object of a plant so that everyone means the same: =A1+CAB1-K1 is the device K1 that serves the function A1 and sits in the cabinet CAB1.	En referencebetegnelse navngiver ét objekt i et anlæg, så alle mener det samme: =A1+CAB1-K1 er enheden K1, der tjener funktionen A1 og sidder i skabet CAB1.
 A scan or PDF of the drawing goes under a level, to scale by measuring one dimension. Find rooms detects the walls, doors and windows, Make rooms turns them into rooms.	En scanning eller PDF af tegningen lægges under en etage, i målestok ved at måle ét mål. Find rum genkender væggene, dørene og vinduerne, Opret rum gør dem til rum.
 A schematic page of the demo project, drawn by OpenECraft	En diagramside fra demoprojektet, tegnet af OpenECraft
 A tutorial from the first page	Et selvstudium fra første side
+A view the project defines for itself	En visning, som projektet selv definerer
 About 330 IEC 60617 symbols, NFPA, GB, GOST and JIS sets, fluid power, P&ID and installation plans, and an editor for your own symbols.	Omkring 330 IEC 60617-symboler, sæt efter NFPA, GB, GOST og JIS, fluidteknik, P&ID og installationsplaner samt en editor til egne symboler.
 All documents in the repository	Alle dokumenter i repositoriet
 All of it is in the current release and described in the documentation.	Alt dette er med i den aktuelle version og beskrevet i dokumentationen.
 Answers about OpenECraft: is it free, where does it run, can it read EPLAN and DWG data, does it work offline, and is it ready for real projects?	Svar om OpenECraft: er det gratis, hvor kører det, læser det EPLAN- og DWG-data, virker det offline, og er det klar til rigtige projekter?
+Arrangement drawing of equipment	Opstillingstegning af udstyr
 Ask questions, show your projects and talk with other users and the developers on the Discord server of the project.	Stil spørgsmål, vis dine projekter og tal med andre brugere og udviklerne på projektets Discord-server.
+Aspect	Aspekt
+Aspects and their signs	Aspekter og deres tegn
 At a glance	Overblik
 AutoCAD Electrical adds electrical controls design to AutoCAD. OpenECraft is a program of its own for the same work: device-oriented schematics, reports and the panel in 3D, free and on any operating system. It is young, and this page says where.	AutoCAD Electrical føjer elkonstruktion til AutoCAD. OpenECraft er et selvstændigt program til det samme arbejde: enhedsorienterede diagrammer, rapporter og tavlen i 3D, gratis og på ethvert operativsystem. Det er ungt, og denne side siger hvor.
 Autodesk, AutoCAD and DWG are trademarks of Autodesk, Inc. OpenECraft is not affiliated with Autodesk.	Autodesk, AutoCAD og DWG er varemærker tilhørende Autodesk, Inc. OpenECraft er ikke tilknyttet Autodesk.
+Basic rules: aspects, levels, designation of relations	Grundregler: aspekter, niveauer, betegnelse af relationer
 Before you switch	Før du skifter
 Bill of materials, terminal, cable and plug diagrams as live pages, own drawn forms and a project check that follows every change.	Stykliste, klem-, kabel- og stikdiagrammer som sider, der holdes ajour, egne tegnede formularer og en projektkontrol, der følger hver ændring.
 Both are free and open source. QElectroTech is a long-standing program for drawing electrical schematics. OpenECraft is younger and device-oriented: the schematic is a model that writes the reports, checks itself and carries on into the panel layout.	Begge er gratis og open source. QElectroTech er et veletableret program til at tegne eldiagrammer. OpenECraft er yngre og enhedsorienteret: diagrammet er en model, der skriver rapporterne, kontrollerer sig selv og fortsætter ind i tavlelayoutet.
 Browse the symbols	Gennemse symbolerne
 Building installation	Elinstallation i bygninger
 Built for scripts and AI agents	Bygget til scripts og AI-agenter
+Cable diagrams	Kabeldiagrammer
 Cable length and voltage drop	Kabellængde og spændingsfald
 Calculate	Beregn
 Calculate the voltage drop	Beregn spændingsfaldet
@@ -39,7 +50,9 @@ Categories	Kategorier
 Chat on Discord	Chat på Discord
 Choose Insert as report page to put the diagram into the project. The pages update when the schematic changes.	Vælg Indsæt som rapportside for at sætte klemdiagrammet ind i projektet. Siderne opdateres, når diagrammet ændres.
 Choose a file first	Vælg først en fil
+Circuit diagram	Kredsløbsdiagram
 Circuits as a single-line diagram	Kredse som enstregsdiagram
+Classes of objects and their letter codes	Objektklasser og deres bogstavkoder
 Click to explore the panel	Klik for at udforske tavlen
 Click to work in the editor	Klik for at arbejde i editoren
 Climate of the enclosure	Tavleklima
@@ -48,10 +61,13 @@ Coils and contacts form one device with live cross references and contact images
 Coming from EPLAN or AutoCAD Electrical	Skift fra EPLAN eller AutoCAD Electrical
 Command line and MCP	Kommandolinje og MCP
 Commercial, proprietary	Kommerciel, proprietær
+Common devices in the four ways of writing	Almindelige enheder i de fire skrivemåder
 Community	Fællesskab
 Comparison	Sammenligning
 Concepts: devices with tags, structure identifiers after IEC 81346, cross references, macros and generated report pages, as in other device-oriented tools.	Begreber: enheder med mærkninger, strukturbetegnelser efter IEC 81346, krydsreferencer, makroer og genererede rapportsider, som i andre enhedsorienterede værktøjer.
 Conductor sizing, short circuit and selectivity, load calculation, EMC and safety functions after ISO 13849-1.	Lederdimensionering, kortslutning og selektivitet, belastningsberegning, EMC og sikkerhedsfunktioner efter ISO 13849-1.
+Connection and terminal diagrams	Forbindelses- og klemdiagrammer
+Construction works and building services (RDS-CW)	Bygværker og bygningsinstallationer (RDS-CW)
 Copy link	Kopiér link
 Copy this link:	Kopiér dette link:
 Cost and license	Pris og licens
@@ -72,6 +88,7 @@ Device-oriented electrical engineering; panel layout in 3D, fluid power and more
 Device-oriented schematics	Enhedsorienterede diagrammer
 Devices at real size on rails and plates, virtual wiring with duct fill levels, drilling data, enclosure climate, rooms and buildings.	Enheder i virkelig størrelse på skinner og plader, virtuel ledningsføring med kanalernes fyldningsgrad, boredata, tavleklima, rum og bygninger.
 Distribution boards	Fordelingstavler
+Document kinds of IEC 61355	Dokumentarter efter IEC 61355
 Does OpenECraft work offline?	Virker OpenECraft offline?
 Download the PDF	Download PDF-filen
 Download the latest release	Hent den nyeste version
@@ -89,7 +106,9 @@ EPLAN Electric P8 is the established tool of control panel engineering. OpenECra
 EPLAN and EPLAN Electric P8 are trademarks of EPLAN GmbH & Co. KG. Autodesk, AutoCAD and AutoCAD Electrical are trademarks of Autodesk, Inc. QElectroTech is the name of an independent open source project.	EPLAN og EPLAN Electric P8 er varemærker tilhørende EPLAN GmbH & Co. KG. Autodesk, AutoCAD og AutoCAD Electrical er varemærker tilhørende Autodesk, Inc. QElectroTech er navnet på et uafhængigt open source-projekt.
 EPLAN is a trademark of EPLAN GmbH & Co. KG. OpenECraft is not affiliated with EPLAN.	EPLAN er et varemærke tilhørende EPLAN GmbH & Co. KG. OpenECraft er ikke tilknyttet EPLAN.
 EPLAN parts XML, BMEcat catalogs and the CSV and JSON parts files of OpenECraft.	EPLAN-artikel-XML, BMEcat-kataloger og OpenECrafts artikelfiler i CSV og JSON.
+Each aspect is a tree: an identifier can have levels, as in =A1.P2 for the second pump of the plant A1.	Hvert aspekt er et træ: en betegnelse kan have niveauer, som i =A1.P2 for den anden pumpe i anlægget A1.
 Each example builds on the one before: from push buttons and lamps through a self-holding relay and a star-delta starter to PLC, panel layout and whole buildings.	Hvert eksempel bygger videre på det forrige: fra trykknapper og lamper via et relæ med selvhold og en stjerne-trekant-start til PLC, tavlelayout og hele bygninger.
+Edition	Udgave
 Electrical CAD for schematics, cabinet layouts and building installation	El-CAD til diagrammer, tavlelayout og bygningsinstallation
 Electrical CAD with disciplines for control cabinets, building automation and electrical installation	El-CAD med discipliner til styretavler, bygningsautomation og elinstallation
 Electrical controls design as a toolset of AutoCAD	Elkonstruktion af styringer som værktøjssæt i AutoCAD
@@ -187,6 +206,8 @@ IEC 60617 for schematics, with NFPA, GB, GOST and JIS sets, ISO 1219 for fluid p
 IEC 60617 symbols, structure identifiers after IEC 81346 and reports as in industry, so what is learned carries over to other tools.	IEC 60617-symboler, strukturbetegnelser efter IEC 81346 og rapporter som i industrien, så det lærte kan bruges i andre værktøjer.
 Import parts into Devices › Parts management from CSV, BMEcat, EPLAN parts XML or EDZ files, or use the example catalog.	Importér artikler i Enheder › Artikelstyring fra CSV-, BMEcat-, EPLAN-artikel-XML- eller EDZ-filer, eller brug eksempelkataloget.
 In Master data › Forms, switch the terminal diagram to its graphical form or choose its columns.	I Stamdata › Formularer skifter du klemdiagrammet til dets grafiske form eller vælger dets kolonner.
+In OpenECraft	I OpenECraft
+In OpenECraft a project chooses one of these schemes in the structure management: new devices get its letters, the check reports the tags that do not fit, and one click renames them. Plugins add the schemes of a company.	I OpenECraft vælger et projekt et af disse skemaer i strukturstyringen: nye enheder får dets bogstaver, kontrollen rapporterer de mærkninger, der ikke passer, og ét klik omdøber dem. Plugins tilføjer en virksomheds skemaer.
 In OpenECraft an imported drawing becomes the graphics of a schematic page, and every page of a project is exported as DXF or DWG.	I OpenECraft bliver en importeret tegning til grafikken på en diagramside, og hver side i et projekt eksporteres som DXF eller DWG.
 In OpenECraft the terminal diagram is a report: it is written from the terminals of the schematic and follows every change. You draw the circuit, not the list.	I OpenECraft er klemdiagrammet en rapport: det skrives ud fra klemmerne i diagrammet og følger enhver ændring. Du tegner kredsen, ikke listen.
 In a project file on your computer. Nothing is uploaded. A team can run the project server in its own network to work on shared projects.	I en projektfil på din computer. Intet uploades. Et team kan køre projektserveren i sit eget netværk for at arbejde på delte projekter.
@@ -224,6 +245,9 @@ Look at a DXF or DWG drawing and save it as SVG, PDF or the other of the two for
 Looking for a free alternative to EPLAN Electric P8 or AutoCAD Electrical, or for more than drawing schematics? Here is how OpenECraft compares: what it does, what the others are known for, and where OpenECraft is still young.	Leder du efter et gratis alternativ til EPLAN Electric P8 eller AutoCAD Electrical, eller efter mere end at tegne diagrammer? Sådan klarer OpenECraft sig i sammenligningen: hvad det kan, hvad de andre er kendt for, og hvor OpenECraft stadig er ungt.
 Looking for an open source alternative to EPLAN or AutoCAD Electrical? How OpenECraft compares in license, platforms and features, and where it is still young.	Leder du efter et open source-alternativ til EPLAN eller AutoCAD Electrical? Hvordan OpenECraft klarer sig med hensyn til licens, platforme og funktioner, og hvor det stadig er ungt.
 Made for your work	Lavet til dit arbejde
+Manufacturing and processing systems (RDS-MS)	Produktions- og procesanlæg (RDS-MS)
+Many CAE programs add two signs that build on the standard: == for a functional assignment above the functions and ++ for the installation site above the locations.	Mange CAE-programmer tilføjer to tegn, der bygger på standarden: == for en funktionel tilordning over funktionerne og ++ for opstillingsstedet over placeringerne.
+Many codes of two letters stay as they were. Some move: a push button is -SF in the edition of 2009 and -SJ in the edition of 2019, a brake -QL and -RL.	Mange koder med to bogstaver forbliver, som de var. Nogle flytter: en trykknap er -SF i udgaven fra 2009 og -SJ i udgaven fra 2019, en bremse -QL og -RL.
 Maturity	Modenhed
 Menu	Menu
 More examples	Flere eksempler
@@ -295,6 +319,8 @@ PDF, DXF, DWG and SVG; the panel as glTF, STEP, IGES, IFC and JT; connectors for
 PLC and automation	PLC og automatisering
 Page not found	Siden blev ikke fundet
 Page not found – OpenECraft	Siden blev ikke fundet – OpenECraft
+Pages and structure boxes carry the aspects, devices take them, and tags show only what differs from their page.	Sider og strukturbokse bærer aspekterne, enhederne overtager dem, og mærkningerne viser kun det, der afviger fra deres side.
+Pages carry a document kind with codes of the project, and the navigator groups the devices by their type as well.	Sider har en dokumentart med projektets koder, og navigatoren grupperer også enhederne efter type.
 Paid license	Betalt licens
 Panel builders	Tavlebyggere
 Panel layout in 3D	Tavlelayout i 3D
@@ -302,6 +328,7 @@ Parts and data portal	Artikler og dataportal
 Parts come in from CSV, BMEcat, EPLAN parts XML and EDZ files, with STEP models for the panel.	Artikler kommer ind fra CSV-, BMEcat-, EPLAN-artikel-XML- og EDZ-filer, med STEP-modeller til tavlen.
 Parts file (EDZ, XML, CSV, JSON)	Artikelfil (EDZ, XML, CSV, JSON)
 Parts in the documentation	Artikler i dokumentationen
+Parts list	Stykliste
 Parts server, project server and the web editor as Docker images for your own network.	Artikelserver, projektserver og webeditoren som Docker-images til dit eget netværk.
 Parts: EDZ files of the EPLAN Data Portal and EPLAN XML part files are imported with their data; the 2D window macros of EDZ files become symbols and their 3D macros the 3D model of the part.	Artikler: EDZ-filer fra EPLAN Data Portal og EPLAN-XML-artikelfiler importeres med deres data; 2D-vinduesmakroerne i EDZ-filer bliver til symboler og deres 3D-makroer til artiklens 3D-model.
 Pick DXF or DWG. The drawing has the pages with their frames, symbols, wires and texts.	Vælg DXF eller DWG. Tegningen indeholder siderne med deres rammer, symboler, ledninger og tekster.
@@ -311,6 +338,7 @@ Platforms	Platforme
 Platforms and data	Platforme og data
 Pneumatic and hydraulic circuits linked to the electrics, wire harnesses with KBL export and nailboards.	Pneumatiske og hydrauliske kredsløb koblet til elektrikken, ledningsnet med KBL-eksport og formbrætter.
 Potentials with colours and cross-sections, cables with cores, automatic wire, device and page numbering.	Potentialer med farver og tværsnit, kabler med ledere, automatisk nummerering af ledninger, enheder og sider.
+Power supply systems (RDS-PS)	Energiforsyningsanlæg (RDS-PS)
 Production data	Produktionsdata
 Project check	Projektkontrol
 Projects of other electrical CAD programs cannot be imported yet; a project is drawn anew in OpenECraft.	Projekter fra andre el-CAD-programmer kan endnu ikke importeres; et projekt tegnes på ny i OpenECraft.
@@ -319,10 +347,14 @@ Public	Offentlig
 Push button	Trykknap
 QElectroTech is the name of an independent open source project. OpenECraft is not affiliated with it.	QElectroTech er navnet på et uafhængigt open source-projekt. OpenECraft er ikke tilknyttet det.
 Questions and answers about OpenECraft	Spørgsmål og svar om OpenECraft
+Read about the designations	Læs om betegnelserne
 Read the answers	Læs svarene
 Read the documentation	Læs dokumentationen
 Read the guides	Læs vejledningerne
 Read the news	Læs nyhederne
+Reference designations	Referencebetegnelser
+Reference designations after IEC 81346	Referencebetegnelser efter IEC 81346
+Reference designations after IEC 81346 – OpenECraft	Referencebetegnelser efter IEC 81346 – OpenECraft
 Report a problem	Rapportér et problem
 Reports and checks	Rapporter og kontroller
 Reports that write themselves	Rapporter, der skriver sig selv
@@ -355,6 +387,7 @@ Sheet {} of the example: {}	Ark {} i eksemplet: {}
 Short guides for common tasks in OpenECraft: terminal diagram, wire list, bill of materials and DXF or DWG export, each with a live demo to try.	Korte vejledninger til almindelige opgaver i OpenECraft: klemdiagram, ledningsliste, stykliste og DXF- eller DWG-eksport, hver med en livedemo til at prøve.
 Short guides for the documents a control cabinet needs. Each opens the live demo at the step it describes, so you can try it before you install anything.	Korte vejledninger til de dokumenter, en styretavle har brug for. Hver af dem åbner livedemoen ved det trin, den beskriver, så du kan prøve det, før du installerer noget.
 Short guides: terminal diagram, wire list, bill of materials, DXF and DWG export.	Korte vejledninger: klemdiagram, ledningsliste, stykliste, DXF- og DWG-eksport.
+Sign	Tegn
 Single functions of OpenECraft for a value or a file of your own. They run in your browser with the code of the editor: nothing is uploaded, and nothing needs an account.	Enkelte funktioner i OpenECraft til en værdi eller en fil, du selv har. De kører i din browser med editorens kode: intet uploades, og intet kræver en konto.
 Single-phase or DC	Enfaset eller DC
 Size of the drawing	Tegningens størrelse
@@ -372,6 +405,7 @@ Tap to explore the panel	Tryk for at udforske tavlen
 Tap to work in the editor	Tryk for at arbejde i editoren
 Teach electrical planning with free, open source CAE software that runs in the browser: a tutorial, example projects from the first circuit up and 20 languages.	Undervis i elprojektering med gratis open source-CAE-software, der kører i browseren: et selvstudium, eksempelprojekter fra det første kredsløb og op samt 20 sprog.
 Teams and revisions	Teams og revisioner
+Templates start the structure of a machine, a manufacturing line, a power supply system or a building.	Skabeloner starter strukturen for en maskine, en produktionslinje, et energiforsyningsanlæg eller en bygning.
 Terminals with the same tag form a strip; the terminal diagram lists every terminal with both of its sides.	Klemmer med samme betegnelse danner en klemrække; klemdiagrammet viser hver klemme med begge dens sider.
 Terminals, plugs and PLC in the documentation	Klemmer, stik og PLC i dokumentationen
 Terminals, plugs, PLC	Klemmer, stik, PLC
@@ -379,8 +413,11 @@ The Connection list shows the connections of a schematic that has no panel layou
 The Strips / plugs navigator shows each strip in rail order; a click shows a placed terminal in the schematic.	Navigatoren Klemrækker / stik viser hver klemrække i skinnens rækkefølge; et klik viser en placeret klemme i diagrammet.
 The bill of materials sums the parts of the devices, terminals, cables, harnesses, panel layout material, ferrules and marker material.	Styklisten summerer artiklerne for enheder, klemmer, kabler, ledningsnet, tavlelayoutmateriale, terminalrør og mærkatmateriale.
 The calculations in the documentation	Beregningerne i dokumentationen
+The classes are named after the inherent function of the object, what it does by its nature, and not after the use it has in one plant.	Klasserne er navngivet efter objektets iboende funktion, det, det gør af natur, og ikke efter den anvendelse, det har i ét anlæg.
 The demo could not start in this browser. It needs WebGL and WebAssembly.	Demoen kunne ikke starte i denne browser. Den kræver WebGL og WebAssembly.
+The device itself is the last level of the product aspect: its letter code after IEC 81346-2 says what it is for, its number tells it apart.	Enheden selv er det sidste niveau i produktaspektet: dens bogstavkode efter IEC 81346-2 siger, hvad den er til, og dens nummer skelner den fra andre.
 The drawing is put on a page as OpenECraft imports it into a project: a drawing larger than the sheet is scaled to fit.	Tegningen lægges på en side, sådan som OpenECraft importerer den i et projekt: en tegning, der er større end arket, skaleres, så den passer.
+The edition of 2019	Udgaven fra 2019
 The example projects include a conveyor with PLC and control cabinet, a pump station with structure identifiers, two bayed floor-standing enclosures with busbars and climate, and the main low-voltage distribution of an industrial plant. Open them in the live demo or in the web editor.	Eksempelprojekterne omfatter et transportbånd med PLC og tavle, en pumpestation med strukturbetegnelser, to sammenbyggede gulvstående skabe med samleskinner og klima samt hovedfordelingen for lavspænding i et industrianlæg. Åbn dem i livedemoen eller i webeditoren.
 The example projects with their sheets as pictures, their PDF and a link that opens them in the live demo.	Eksempelprojekterne med deres ark som billeder, deres PDF og et link, der åbner dem i livedemoen.
 The examples include building services with water supply and PV storage, transformer-rated metering with PV and grid protection, and an office building with roof, stair and installation.	Eksemplerne omfatter bygningsinstallationer med vandforsyning og solcellelager, transformermåling med solceller og netbeskyttelse samt en kontorbygning med tag, trappe og installation.
@@ -390,13 +427,17 @@ The first {} of {} parts	De første {} af {} artikler
 The first {} of {} rows	De første {} af {} rækker
 The full editor as a web application. Nothing to install, your projects stay on your computer.	Hele editoren som webapplikation. Intet at installere, dine projekter bliver på din computer.
 The items become devices with tags in their rooms, and a generated single-line page shows every circuit with its protective device and cable.	Elementerne bliver til enheder med mærkninger i deres rum, og en genereret enstreget side viser hver kreds med dens beskyttelsesenhed og kabel.
+The letter N stands for covering objects, and spaces such as rooms have a classification of their own.	Bogstavet N står for afdækkende objekter, og rum såsom lokaler har deres egen klassifikation.
 The limit is yours to set: 3 % is common for lighting and 5 % for other loads, and the regulations of your country decide.	Grænsen fastsætter du selv: 3 % er almindeligt for belysning og 5 % for andre belastninger, og reglerne i dit land er afgørende.
 The links to the source code, the downloads and the documentation lead to other sites, which have privacy notices of their own.	Linkene til kildekoden, downloads og dokumentationen fører til andre websteder, som har deres egne privatlivsmeddelelser.
 The live demo runs the editor's own code in your browser; the web editor is the whole program, nothing to install.	Livedemoen kører editorens egen kode i din browser; webeditoren er hele programmet, intet at installere.
 The live demos, the console and the exports run in your browser. The project you edit here is not sent anywhere.	Livedemoerne, konsollen og eksporterne kører i din browser. Det projekt, du redigerer her, sendes ingen steder hen.
 The name is used only to compare, and what this page says about the other product is general public information as of November 2026.	Navnet bruges kun til sammenligning, og det, denne side siger om det andet produkt, er generelle offentlige oplysninger pr. november 2026.
+The page gives the general content of the standards in our own words. It does not replace the standards, which alone are binding.	Siden gengiver standardernes generelle indhold med vores egne ord. Den erstatter ikke standarderne, som alene er bindende.
+The pages of a project carry a document kind after the sign &: a technical area (E for electrical engineering) and the class of the document. The full name of a page, =A1+CAB1&EFS/3, says what the page is about and what kind of drawing it is.	Et projekts sider har en dokumentart efter tegnet &: et teknisk område (E for elektroteknik) og dokumentets klasse. En sides fulde navn, =A1+CAB1&EFS/3, siger, hvad siden handler om, og hvilken slags tegning den er.
 The panel in 3D	Tavlen i 3D
 The parts of all devices, terminals, cables and the panel, summed into one list.	Artiklerne for alle enheder, klemmer, kabler og tavlen, summeret i én liste.
+The parts of the series	Seriens dele
 The project check follows every change and leads to the place of each message, so students see their mistakes at once.	Projektkontrollen følger hver ændring og fører til stedet for hver meddelelse, så eleverne straks ser deres fejl.
 The reactance of the cable is taken as 0.08 mΩ per metre. It matters for large cross-sections and a low power factor.	Kablets reaktans sættes til 0,08 mΩ pr. meter. Den har betydning ved store tværsnit og en lav effektfaktor.
 The resistivity is the one of the conductor in operation, 1.25 times its value at 20 °C (IEC 60364-5-52): 0.0225 Ω·mm²/m for copper and 0.036 Ω·mm²/m for aluminium.	Resistiviteten er lederens i drift, 1,25 gange dens værdi ved 20 °C (IEC 60364-5-52): 0,0225 Ω·mm²/m for kobber og 0,036 Ω·mm²/m for aluminium.
@@ -405,6 +446,8 @@ The routed wires as a checklist for the workshop, with the current wire in 3D, i
 The same export is a command of the command line and the MCP server, so a script can write the drawings of every project.	Den samme eksport er en kommando i kommandolinjen og MCP-serveren, så et script kan skrive tegningerne for hvert projekt.
 The same project, seen in the workshop: enclosure, rails, ducts and devices at real size, with the wires routed through the ducts. Switch between the enclosures, the rooms and the site of an example.	Det samme projekt, set i værkstedet: kapsling, skinner, kanaler og enheder i virkelig størrelse, med ledningerne ført gennem kanalerne. Skift mellem kapslingerne, rummene og grunden i et eksempel.
 The schematic editor with ribbon and page navigator	Diagrameditoren med bånd og sidenavigator
+The series replaced IEC 61346 and, in Germany, DIN 40719-2. Older schematics still show its letters, such as -H1 for a signal lamp and -V1 for a diode.	Serien erstattede IEC 61346 og, i Tyskland, DIN 40719-2. Ældre diagrammer viser stadig dens bogstaver, såsom -H1 for en signallampe og -V1 for en diode.
+The structure management defines the identifiers with their descriptions and shows their levels as a tree, as the navigator does with pages and devices.	Strukturstyringen definerer betegnelserne med deres beskrivelser og viser deres niveauer som et træ, ligesom navigatoren gør med sider og enheder.
 The symbol library of OpenECraft, the free open source electrical CAE: IEC 60617, NFPA, GB, GOST, JIS, fluid power, P&ID and installation plan symbols.	Symbolbiblioteket i OpenECraft, det gratis open source-el-CAE-program: symboler efter IEC 60617, NFPA, GB, GOST, JIS samt til fluidteknik, P&ID og installationstegninger.
 The symbol library, the example projects, tools for your own files, guides, the documentation and the news.	Symbolbiblioteket, eksempelprojekterne, værktøjer til dine egne filer, vejledninger, dokumentationen og nyhederne.
 The table shows the main data of at most 500 parts; the CSV and JSON files have all parts with all their data.	Tabellen viser hoveddata for højst 500 artikler; CSV- og JSON-filerne indeholder alle artikler med alle deres data.
@@ -445,13 +488,18 @@ Voltage drop calculator, DXF and DWG viewer, EDZ and parts file viewer: in your 
 Voltage drop in percent	Spændingsfald i procent
 WSCAD is a trademark of WSCAD GmbH. OpenECraft is not affiliated with WSCAD.	WSCAD er et varemærke tilhørende WSCAD GmbH. OpenECraft er ikke tilknyttet WSCAD.
 WSCAD is an established electrical CAD for control cabinets, building automation and installation. OpenECraft covers schematics, the panel in 3D and installation plans in one free program for any operating system. It is young, and this page says where.	WSCAD er et etableret el-CAD til styretavler, bygningsautomation og installation. OpenECraft dækker diagrammer, tavlen i 3D og installationstegninger i ét gratis program til ethvert operativsystem. Det er ungt, og denne side siger hvor.
+What =A1+CAB1-K1 says: the aspects function, product, location and type, their levels and the parts of IEC 81346.	Hvad =A1+CAB1-K1 siger: aspekterne funktion, produkt, placering og type, deres niveauer og delene af IEC 81346.
 What OpenECraft does today	Hvad OpenECraft kan i dag
+What a reference designation such as =A1+CAB1-K1 says: its aspects and levels, the parts of IEC 81346 and the document kinds of IEC 61355.	Hvad en referencebetegnelse som =A1+CAB1-K1 siger: dens aspekter og niveauer, delene af IEC 81346 og dokumentarterne i IEC 61355.
 What comes across	Hvad der kan tages med
 What comes across, and what does not yet.	Hvad der kan tages med, og hvad der ikke kan endnu.
 What is new in every release, with a feed for your feed reader.	Hvad der er nyt i hver version, med et feed til din feedlæser.
+What it answers	Hvad det besvarer
 What it does not read, such as hatches and pictures, is listed below the drawing.	Det, den ikke læser, såsom skraveringer og billeder, står under tegningen.
 What it reads	Hvad den læser
 What people ask before they try it: the cost, the platforms, the data of other tools and how far the project is.	Hvad folk spørger om, før de prøver det: prisen, platformene, data fra andre værktøjer og hvor langt projektet er.
+What the object is for: =PUMP1, =A1	Hvad objektet er til: =PUMP1, =A1
+What the object is: -K1, or -U1-K1 inside the assembly U1	Hvad objektet er: -K1, eller -U1-K1 inde i samlingen U1
 What your shop gets	Hvad din virksomhed får
 When you want a free, long-standing open source program for drawing electrical schematics.	Når du vil have et gratis, mangeårigt open source-program til at tegne eldiagrammer.
 When you want schematics, reports, panel layout in 3D and the workshop in one free program, on any operating system or in the browser and open to scripts and AI agents, and a young project suits you.	Når du vil have diagrammer, rapporter, tavlelayout i 3D og værkstedet i ét gratis program, på ethvert styresystem eller i browseren og åbent for scripts og AI-agenter, og et ungt projekt passer dig.
@@ -460,11 +508,13 @@ When your customers ask for their project files, your company has standardised o
 Where OpenECraft is still young	Hvor OpenECraft stadig er ungt
 Where are my projects stored?	Hvor gemmes mine projekter?
 Where do I get help?	Hvor får jeg hjælp?
+Where the object is: +CAB1, +L01.R101	Hvor objektet er: +CAB1, +L01.R101
 Whether you build control cabinets, plan buildings or teach: see what OpenECraft does for you, and how it compares with the tools you know.	Uanset om du bygger tavler, projekterer bygninger eller underviser: se, hvad OpenECraft gør for dig, og hvordan det klarer sig over for de værktøjer, du kender.
 Which formats can it export?	Hvilke formater kan det eksportere?
 Which one fits?	Hvilket passer til dig?
 Which operating systems does OpenECraft run on?	Hvilke operativsystemer kører OpenECraft på?
 Which standards do the symbols follow?	Hvilke standarder følger symbolerne?
+Which type the object is, new in the edition of 2022: %3RT2015	Hvilken type objektet er, nyt i udgaven fra 2022: %3RT2015
 Why it suits a classroom	Hvorfor det passer til undervisningen
 Why people look at OpenECraft	Hvorfor folk ser på OpenECraft
 Width × height × depth (mm)	Bredde × højde × dybde (mm)
@@ -482,6 +532,7 @@ Yes. The desktop program needs no internet connection. The web editor runs in yo
 commands for scripts and AI agents	kommandoer til scripts og AI-agenter
 contributors	bidragydere
 example projects	eksempelprojekter
+in preparation	under forberedelse
 k is 2 for a single-phase or DC circuit, where the current flows there and back, and 1.732, the square root of 3, for a three-phase circuit with the voltage between the lines.	k er 2 for en enfaset kreds eller en jævnstrømskreds, hvor strømmen løber frem og tilbage, og 1,732, kvadratroden af 3, for en trefaset kreds med spændingen mellem faserne.
 languages	sprog
 none up to 240 mm²	intet op til 240 mm²

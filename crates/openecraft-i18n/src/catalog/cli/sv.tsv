@@ -9,6 +9,7 @@ Adds an image (e.g. the company logo) to a title block of the project; without a
 Adds the company's form library of the parts server (title blocks, report schemes, plot frames) to the project	Lägger till företagets formulärbibliotek från artikelservern (namnrutor, rapportscheman, ritningsramar) i projektet
 Adds the definitions and schemes of a property library file to the project	Lägger till definitionerna och schemana från en egenskapsbiblioteksfil i projektet
 All project files of a folder	Alla projektfiler i en mapp
+Also list the code of every object class	Lista även koden för varje objektklass
 Also return the facets: values of groups, manufacturers, catalogs, lifecycle and technical data with their counts	Returnera även fasetterna: värden för grupper, tillverkare, kataloger, livscykel och tekniska data med deras antal
 Also save the project in this local file	Spara även projektet i den här lokala filen
 Also take over values changed on both sides since the last export	Överför även värden som ändrats på båda sidor sedan den senaste exporten
@@ -130,6 +131,7 @@ Lists the exports (built-in and of plugins): name for export, title, file extens
 Lists the folders and files of a Vault folder, or searches the file properties below it (or in the whole vault)	Listar mapparna och filerna i en Vault-mapp, eller söker i filegenskaperna under den (eller i hela valvet)
 Lists the project templates (the bundled ones and those of the templates folder: --templates / OPENECRAFT_TEMPLATES) with their parameters, formulas and the pages a condition leaves out	Listar projektmallarna (de medföljande och de i mallmappen: --templates / OPENECRAFT_TEMPLATES) med deras parametrar, formler och de sidor som ett villkor utelämnar
 Lists the reports (built-in and of plugins): name for report and title	Listar rapporterna (inbyggda och från plugins): namn för report och titel
+Lists the schemes of letter codes for device tags (IEC 81346-2 and those of plugins) and the one of the project; with scheme, chooses the one new devices get and the check compares the tags with	Listar scheman för bokstavskoder i apparatbeteckningar (IEC 81346-2 och insticksprogrammens) och projektets; med scheme väljs det som nya apparater får och som kontrollen jämför beteckningarna med
 Lists the users of the parts server (administrators only)	Listar användarna på artikelservern (endast administratörer)
 Loaded plugins (built-in and from the plugin folders of --plugins / OPENECRAFT_PLUGINS) with their commands, checks, reports and exports; enables or disables one for this session	Inlästa plugins (inbyggda och från plugin-mapparna i --plugins / OPENECRAFT_PLUGINS) med deras kommandon, kontroller, rapporter och exporter; aktiverar eller inaktiverar en för den här sessionen
 Local file to put into the vault	Lokal fil som ska läggas i valvet
@@ -144,6 +146,7 @@ Name of a built-in template (list_structure_templates)	Namn på en inbyggd mall 
 Name of a template (list_project_templates) or a template file	Namn på en mall (list_project_templates) eller en mallfil
 Name of the importer (default: chosen by the extension)	Importörens namn (standard: väljs efter filändelsen)
 Name of the knowledge vault (default Vault)	Namn på kunskapsvalvet (standard Vault)
+Name of the scheme to choose; none = the letters of the symbols, unchecked	Namn på schemat som väljs; none = symbolernas bokstäver, okontrollerat
 Name of the template (default: its template name, otherwise the project name)	Mallens namn (standard: dess mallnamn, annars projektnamnet)
 New accounts wait for the approval of an administrator (true) or sign in at once (false)	Nya konton väntar på godkännande av en administratör (true) eller loggar in direkt (false)
 New file name (save as)	Nytt filnamn (spara som)
@@ -216,6 +219,7 @@ Redoes the last undone change	Gör om den senast ångrade ändringen
 Remove the grants of the user or group (only of this role and scope, if given)	Ta bort användarens eller gruppens tilldelningar (endast för den här rollen och det här omfånget, om de anges)
 Remove the parts assigned so far	Ta bort de artiklar som tilldelats hittills
 Removes a file from a part on the parts server	Tar bort en fil från en artikel på artikelservern
+Rename the devices whose letters do not fit the scheme	Döp om apparaterna vars bokstäver inte passar schemat
 Replace a template of the same name	Ersätt en mall med samma namn
 Replace the file at path if it exists	Ersätt filen på path om den finns
 Replace the project parts by their newer server versions	Ersätt projektartiklarna med deras nyare serverversioner
@@ -283,6 +287,7 @@ Undoes the last change	Ångrar den senaste ändringen
 Unknown command: {}. Run openecraft-cli help for a list.	Okänt kommando: {}. Kör openecraft-cli help för att få en lista.
 Unknown example {}: see list_examples	Okänt exempel {}: se list_examples
 Unknown format {}: give oec, oecp or oecz	Okänt format {}: ange oec, oecp eller oecz
+Unknown letter code scheme: {}	Okänt schema för bokstavskoder: {}
 Unknown page type: {} (schematic, overview, graphic, cover, mounting, drilling, installation_plan or a report of list_reports)	Okänd sidtyp: {} (schematic, overview, graphic, cover, mounting, drilling, installation_plan eller en rapport från list_reports)
 Unknown part {} (parts server: {})	Okänd artikel {} (artikelserver: {})
 Unknown plugin: {}	Okänt plugin: {}

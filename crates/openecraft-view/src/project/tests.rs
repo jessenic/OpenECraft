@@ -44,6 +44,15 @@ fn devices_are_grouped_by_structure() {
 }
 
 #[test]
+fn devices_are_also_in_the_groups_of_their_further_designations() {
+    let mut prj = Project::default();
+    let tags = ["=A1-K1", "-K2"].map(String::from);
+    prj.devices.entry("=A1-K1".into()).or_default().values.insert(structure::FURTHER_DESIGNATIONS.into(), "=B2-K5\n=A1\nbad".into());
+    let groups = device_groups_in(&prj, &tags);
+    assert_eq!(groups, vec![(String::new(), vec![&tags[1]]), ("=A1".to_string(), vec![&tags[0]]), ("=B2".to_string(), vec![&tags[0]])]);
+}
+
+#[test]
 fn places_name_the_symbol_and_its_reference() {
     let prj = sample::demo_project();
     let idx = Index::build(&prj);
@@ -75,4 +84,24 @@ fn the_view_has_every_page_section_and_device() {
     assert!(view.devices.iter().flat_map(|g| &g.devices).flat_map(|d| &d.places).all(|p| ids.contains(&p.page)));
     let json = serde_json::to_string(&view).unwrap();
     assert_eq!(serde_json::from_str::<ProjectView>(&json).unwrap(), view);
+}
+
+#[test]
+fn structures_form_a_tree_of_their_levels() {
+    let mut prj = Project::default();
+    prj.structures.define(openecraft_core::structure::Aspect::Function, "A1", "Plant");
+    let tags = ["=A1.P2+CAB1-K1", "=A1.P2+CAB1-K2", "=A1+CAB1-F1", "-X1", "=A1.P3-M1"].map(String::from);
+    let tree = structure_tree(&prj, device_groups(&tags));
+    let outline = |n: &Node<&String>| (n.label.clone(), n.items.iter().map(|t| t.to_string()).collect::<Vec<String>>(), n.children.len());
+    assert_eq!(tree.len(), 2);
+    assert_eq!(outline(&tree[0]), (String::new(), vec!["-X1".to_string()], 0), "no structure");
+    let a1 = &tree[1];
+    assert_eq!((a1.title.as_str(), a1.children.len()), ("=A1  Plant", 3));
+    let labels: Vec<&str> = a1.children.iter().map(|n| n.label.as_str()).collect();
+    assert_eq!(labels, ["+CAB1", ".P2", ".P3"]);
+    assert_eq!(outline(&a1.children[0]), ("+CAB1".into(), vec!["=A1+CAB1-F1".to_string()], 0));
+    let p2 = &a1.children[1];
+    assert_eq!((p2.structure.as_str(), p2.items.len()), ("=A1.P2", 0));
+    assert_eq!(outline(&p2.children[0]), ("+CAB1".into(), vec!["=A1.P2+CAB1-K1".to_string(), "=A1.P2+CAB1-K2".to_string()], 0));
+    assert_eq!(outline(&a1.children[2]), (".P3".into(), vec!["=A1.P3-M1".to_string()], 0));
 }

@@ -9,6 +9,7 @@ Adds an image (e.g. the company logo) to a title block of the project; without a
 Adds the company's form library of the parts server (title blocks, report schemes, plot frames) to the project	A cég űrlapkönyvtárát (szövegmezők, jelentéssémák, rajzkeretek) az alkatrészkiszolgálóról a projekthez adja
 Adds the definitions and schemes of a property library file to the project	Egy tulajdonságkönyvtár-fájl definícióit és sémáit hozzáadja a projekthez
 All project files of a folder	Egy mappa összes projektfájlja
+Also list the code of every object class	Minden objektumosztály kódjának listázása is
 Also return the facets: values of groups, manufacturers, catalogs, lifecycle and technical data with their counts	A facetták visszaadása is: csoportok, gyártók, katalógusok, életciklus és műszaki adatok értékei a darabszámukkal
 Also save the project in this local file	A projekt mentése ebbe a helyi fájlba is
 Also take over values changed on both sides since the last export	A legutóbbi export óta mindkét oldalon módosított értékek átvétele is
@@ -130,6 +131,7 @@ Lists the exports (built-in and of plugins): name for export, title, file extens
 Lists the folders and files of a Vault folder, or searches the file properties below it (or in the whole vault)	Felsorolja egy Vault-mappa mappáit és fájljait, vagy keres az alatta lévő (vagy a teljes vaultban lévő) fájltulajdonságokban
 Lists the project templates (the bundled ones and those of the templates folder: --templates / OPENECRAFT_TEMPLATES) with their parameters, formulas and the pages a condition leaves out	Felsorolja a projektsablonokat (a mellékelteket és a sablonmappában lévőket: --templates / OPENECRAFT_TEMPLATES) a paramétereikkel, képleteikkel és azokkal az oldalakkal, amelyeket egy feltétel kihagy
 Lists the reports (built-in and of plugins): name for report and title	Felsorolja a kimutatásokat (beépítetteket és a bővítményekét): név a report számára és cím
+Lists the schemes of letter codes for device tags (IEC 81346-2 and those of plugins) and the one of the project; with scheme, chooses the one new devices get and the check compares the tags with	Kilistázza a készülékazonosítók betűkód-sémáit (IEC 81346-2 és a bővítményekéi) és a projekt sémáját; scheme megadásával kiválasztja azt, amelyet az új készülékek kapnak, és amellyel az ellenőrzés összeveti az azonosítókat
 Lists the users of the parts server (administrators only)	Felsorolja az alkatrészszerver felhasználóit (csak rendszergazdák)
 Loaded plugins (built-in and from the plugin folders of --plugins / OPENECRAFT_PLUGINS) with their commands, checks, reports and exports; enables or disables one for this session	Betöltött bővítmények (beépítettek és a --plugins / OPENECRAFT_PLUGINS bővítménymappáiból származók) a parancsaikkal, ellenőrzéseikkel, kimutatásaikkal és exportjaikkal; egyet engedélyez vagy letilt ebben a munkamenetben
 Local file to put into the vault	A vaultba helyezendő helyi fájl
@@ -144,6 +146,7 @@ Name of a built-in template (list_structure_templates)	Egy beépített sablon ne
 Name of a template (list_project_templates) or a template file	Egy sablon neve (list_project_templates) vagy egy sablonfájl
 Name of the importer (default: chosen by the extension)	Az importáló neve (alapértelmezés: a kiterjesztés alapján)
 Name of the knowledge vault (default Vault)	A vault neve (alapértelmezés: Vault)
+Name of the scheme to choose; none = the letters of the symbols, unchecked	A választandó séma neve; none = a szimbólumok betűi, ellenőrzés nélkül
 Name of the template (default: its template name, otherwise the project name)	A sablon neve (alapértelmezett: a sablonneve, különben a projekt neve)
 New accounts wait for the approval of an administrator (true) or sign in at once (false)	Az új fiókok rendszergazdai jóváhagyásra várnak (true), vagy azonnal bejelentkeznek (false)
 New file name (save as)	Új fájlnév (mentés másként)
@@ -216,6 +219,7 @@ Redoes the last undone change	Újra végrehajtja az utoljára visszavont módos�
 Remove the grants of the user or group (only of this role and scope, if given)	A felhasználó vagy csoport hozzárendeléseinek eltávolítása (ha meg van adva, csak ennek a szerepkörnek és hatókörnek a hozzárendeléseié)
 Remove the parts assigned so far	Az eddig hozzárendelt alkatrészek eltávolítása
 Removes a file from a part on the parts server	Eltávolít egy fájlt egy alkatrészből az alkatrészszerveren
+Rename the devices whose letters do not fit the scheme	A sémához nem illeszkedő betűjelű készülékek átnevezése
 Replace a template of the same name	Azonos nevű sablon cseréje
 Replace the file at path if it exists	A path helyén lévő fájl cseréje, ha létezik
 Replace the project parts by their newer server versions	A projektalkatrészek lecserélése újabb szerververzióikra
@@ -283,6 +287,7 @@ Undoes the last change	Visszavonja az utolsó módosítást
 Unknown command: {}. Run openecraft-cli help for a list.	Ismeretlen parancs: {}. A listát az openecraft-cli help parancs jeleníti meg.
 Unknown example {}: see list_examples	Ismeretlen példa: {}; lásd list_examples
 Unknown format {}: give oec, oecp or oecz	Ismeretlen formátum: {}; adjon meg oec, oecp vagy oecz értéket
+Unknown letter code scheme: {}	Ismeretlen betűkódséma: {}
 Unknown page type: {} (schematic, overview, graphic, cover, mounting, drilling, installation_plan or a report of list_reports)	Ismeretlen oldaltípus: {} (schematic, overview, graphic, cover, mounting, drilling, installation_plan vagy egy list_reports szerinti kimutatás)
 Unknown part {} (parts server: {})	Ismeretlen alkatrész: {} (alkatrészszerver: {})
 Unknown plugin: {}	Ismeretlen bővítmény: {}

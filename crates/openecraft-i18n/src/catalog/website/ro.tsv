@@ -1,8 +1,11 @@
 # English<TAB>Română – the website (website/): the page and its demos (texts without a line are shown in English). Sorted by the English text: cargo run -p openecraft-i18n --example tidy
 20 languages, switched while working: menus, generated reports and check messages follow at once.	20 de limbi, schimbate în timpul lucrului: meniurile, rapoartele generate și mesajele verificărilor se schimbă imediat.
+2009, one letter	2009, o literă
+2009, two letters	2009, două litere
 3D	3D
 3D models	Modele 3D
 A click in a room puts them on the nearest wall at their mounting height or on the ceiling, drawn with the symbols of installation plans after IEC 60617-11.	Un clic într-o încăpere le plasează pe cel mai apropiat perete, la înălțimea lor de montaj, sau pe tavan, desenate cu simbolurile planurilor de instalații conform IEC 60617-11.
+A code has up to three letters: the main class, a subclass and a class below it, as in B, BG and BGB for a position switch. A tag may use the level that is precise enough.	Un cod are până la trei litere: clasa principală, o subclasă și o clasă de sub aceasta, ca B, BG și BGB pentru un limitator de cursă. Un identificator poate folosi nivelul suficient de precis.
 A command line, an MCP server for AI agents and plugins in any language add checks, reports, exports and commands.	O linie de comandă, un server MCP pentru agenți IA și pluginuri în orice limbaj adaugă verificări, rapoarte, exporturi și comenzi.
 A community project for many years	Un proiect comunitar de mulți ani
 A free, open source alternative to AutoCAD Electrical	O alternativă gratuită și open source la AutoCAD Electrical
@@ -13,23 +16,30 @@ A link that opens this example at this place. Your changes are not part of it.	U
 A look inside	O privire în interior
 A minute with OpenECraft: from the schematic to the panel in 3D	Un minut cu OpenECraft: de la schemă la tabloul în 3D
 A parts database with mounting data and 3D models, imports from EDZ, BMEcat and STEP, shared through the parts server.	O bază de date de articole cu date de montaj și modele 3D, importuri din EDZ, BMEcat și STEP, partajată prin serverul de articole.
+A project chooses its letter codes: IEC 81346-2 of 2009 with one or two letters, of 2019, or the older DIN 40719-2. The check reports tags that do not fit, and the devices can be renamed at once.	Un proiect își alege codurile de litere: IEC 81346-2 din 2009 cu una sau două litere, din 2019 sau mai vechiul DIN 40719-2. Verificarea raportează identificatorii care nu corespund, iar dispozitivele pot fi redenumite dintr-odată.
+A reference designation names one object of a plant so that everyone means the same: =A1+CAB1-K1 is the device K1 that serves the function A1 and sits in the cabinet CAB1.	O desemnare de referință denumește un obiect al unei instalații astfel încât toată lumea să înțeleagă același lucru: =A1+CAB1-K1 este dispozitivul K1 care îndeplinește funcția A1 și se află în dulapul CAB1.
 A scan or PDF of the drawing goes under a level, to scale by measuring one dimension. Find rooms detects the walls, doors and windows, Make rooms turns them into rooms.	O scanare sau un PDF al desenului se pune sub un nivel, la scară prin măsurarea unei cote. Detectare încăperi găsește pereții, ușile și ferestrele, Creare încăperi le transformă în încăperi.
 A schematic page of the demo project, drawn by OpenECraft	O pagină de schemă a proiectului demonstrativ, desenată de OpenECraft
 A tutorial from the first page	Un tutorial de la prima pagină
+A view the project defines for itself	O vedere pe care proiectul o definește pentru sine
 About 330 IEC 60617 symbols, NFPA, GB, GOST and JIS sets, fluid power, P&ID and installation plans, and an editor for your own symbols.	Aproximativ 330 de simboluri IEC 60617, seturi NFPA, GB, GOST și JIS, tehnică fluidică, P&ID și planuri de instalații, plus un editor pentru propriile simboluri.
 All documents in the repository	Toate documentele din depozit
 All of it is in the current release and described in the documentation.	Toate acestea sunt în versiunea actuală și descrise în documentație.
 Answers about OpenECraft: is it free, where does it run, can it read EPLAN and DWG data, does it work offline, and is it ready for real projects?	Răspunsuri despre OpenECraft: este gratuit, unde rulează, poate citi date EPLAN și DWG, funcționează offline și este pregătit pentru proiecte reale?
+Arrangement drawing of equipment	Desen de amplasare a echipamentelor
 Ask questions, show your projects and talk with other users and the developers on the Discord server of the project.	Pune întrebări, arată-ți proiectele și vorbește cu alți utilizatori și cu dezvoltatorii pe serverul Discord al proiectului.
+Aspects and their signs	Aspectele și semnele lor
 At a glance	Pe scurt
 AutoCAD Electrical adds electrical controls design to AutoCAD. OpenECraft is a program of its own for the same work: device-oriented schematics, reports and the panel in 3D, free and on any operating system. It is young, and this page says where.	AutoCAD Electrical adaugă la AutoCAD proiectarea comenzilor electrice. OpenECraft este un program de sine stătător pentru aceeași muncă: scheme orientate pe dispozitive, rapoarte și tabloul în 3D, gratuit și pe orice sistem de operare. Este tânăr, iar această pagină spune unde.
 Autodesk, AutoCAD and DWG are trademarks of Autodesk, Inc. OpenECraft is not affiliated with Autodesk.	Autodesk, AutoCAD și DWG sunt mărci ale Autodesk, Inc. OpenECraft nu este afiliat cu Autodesk.
+Basic rules: aspects, levels, designation of relations	Reguli de bază: aspecte, niveluri, desemnarea relațiilor
 Before you switch	Înainte de a trece
 Bill of materials, terminal, cable and plug diagrams as live pages, own drawn forms and a project check that follows every change.	Listă de materiale, scheme de borne, de cabluri și de conectori ca pagini mereu actualizate, formulare desenate de dvs. și o verificare a proiectului care urmărește fiecare modificare.
 Both are free and open source. QElectroTech is a long-standing program for drawing electrical schematics. OpenECraft is younger and device-oriented: the schematic is a model that writes the reports, checks itself and carries on into the panel layout.	Ambele sunt gratuite și open source. QElectroTech este un program consacrat de mult timp pentru desenarea schemelor electrice. OpenECraft este mai tânăr și orientat pe dispozitive: schema este un model care scrie rapoartele, se verifică singur și continuă în amplasarea în tablou.
 Browse the symbols	Răsfoiți simbolurile
 Building installation	Instalații în clădiri
 Built for scripts and AI agents	Creat pentru scripturi și agenți IA
+Cable diagrams	Scheme de cabluri
 Cable length and voltage drop	Lungimea cablului și căderea de tensiune
 Calculate	Calculați
 Calculate the voltage drop	Calculați căderea de tensiune
@@ -39,7 +49,9 @@ Categories	Categorii
 Chat on Discord	Chat pe Discord
 Choose Insert as report page to put the diagram into the project. The pages update when the schematic changes.	Alegeți Inserare ca pagină de raport pentru a pune schema de borne în proiect. Paginile se actualizează când se modifică schema.
 Choose a file first	Alegeți mai întâi un fișier
+Circuit diagram	Schemă de circuit
 Circuits as a single-line diagram	Circuitele ca schemă monofilară
+Classes of objects and their letter codes	Clasele de obiecte și codurile lor de litere
 Click to explore the panel	Faceți clic pentru a explora tabloul
 Click to work in the editor	Faceți clic pentru a lucra în editor
 Climate of the enclosure	Climatul carcasei
@@ -48,10 +60,13 @@ Coils and contacts form one device with live cross references and contact images
 Coming from EPLAN or AutoCAD Electrical	Dacă veniți de la EPLAN sau AutoCAD Electrical
 Command line and MCP	Linie de comandă și MCP
 Commercial, proprietary	Comercial, proprietar
+Common devices in the four ways of writing	Dispozitive uzuale în cele patru moduri de scriere
 Community	Comunitate
 Comparison	Comparație
 Concepts: devices with tags, structure identifiers after IEC 81346, cross references, macros and generated report pages, as in other device-oriented tools.	Concepte: dispozitive cu identificatori, identificatori de structură conform IEC 81346, referințe încrucișate, macro-uri și pagini de rapoarte generate, ca în alte instrumente orientate pe dispozitive.
 Conductor sizing, short circuit and selectivity, load calculation, EMC and safety functions after ISO 13849-1.	Dimensionarea conductoarelor, scurtcircuit și selectivitate, calculul sarcinii, EMC și funcții de siguranță conform ISO 13849-1.
+Connection and terminal diagrams	Scheme de conexiuni și de borne
+Construction works and building services (RDS-CW)	Construcții și instalații în clădiri (RDS-CW)
 Copy link	Copiați linkul
 Copy this link:	Copiați acest link:
 Cost and license	Cost și licență
@@ -72,6 +87,7 @@ Device-oriented electrical engineering; panel layout in 3D, fluid power and more
 Device-oriented schematics	Scheme orientate pe dispozitive
 Devices at real size on rails and plates, virtual wiring with duct fill levels, drilling data, enclosure climate, rooms and buildings.	Dispozitive la dimensiune reală pe șine și plăci, cablare virtuală cu gradul de umplere al canalelor, date de găurire, climatul carcasei, încăperi și clădiri.
 Distribution boards	Tablouri de distribuție
+Document kinds of IEC 61355	Tipurile de documente din IEC 61355
 Does OpenECraft work offline?	Funcționează OpenECraft offline?
 Download the PDF	Descărcați PDF-ul
 Download the latest release	Descărcați cea mai recentă versiune
@@ -89,7 +105,9 @@ EPLAN Electric P8 is the established tool of control panel engineering. OpenECra
 EPLAN and EPLAN Electric P8 are trademarks of EPLAN GmbH & Co. KG. Autodesk, AutoCAD and AutoCAD Electrical are trademarks of Autodesk, Inc. QElectroTech is the name of an independent open source project.	EPLAN și EPLAN Electric P8 sunt mărci ale EPLAN GmbH & Co. KG. Autodesk, AutoCAD și AutoCAD Electrical sunt mărci ale Autodesk, Inc. QElectroTech este numele unui proiect open source independent.
 EPLAN is a trademark of EPLAN GmbH & Co. KG. OpenECraft is not affiliated with EPLAN.	EPLAN este o marcă a EPLAN GmbH & Co. KG. OpenECraft nu este afiliat cu EPLAN.
 EPLAN parts XML, BMEcat catalogs and the CSV and JSON parts files of OpenECraft.	XML de articole EPLAN, cataloage BMEcat și fișierele de articole CSV și JSON ale OpenECraft.
+Each aspect is a tree: an identifier can have levels, as in =A1.P2 for the second pump of the plant A1.	Fiecare aspect este un arbore: un identificator poate avea niveluri, ca =A1.P2 pentru a doua pompă a instalației A1.
 Each example builds on the one before: from push buttons and lamps through a self-holding relay and a star-delta starter to PLC, panel layout and whole buildings.	Fiecare exemplu se bazează pe cel dinainte: de la butoane și lămpi, trecând printr-un releu cu automenținere și o pornire stea-triunghi, până la PLC, amplasare în tablou și clădiri întregi.
+Edition	Ediție
 Electrical CAD for schematics, cabinet layouts and building installation	CAD electric pentru scheme, amplasări în tablou și instalații în clădiri
 Electrical CAD with disciplines for control cabinets, building automation and electrical installation	CAD electric cu discipline pentru tablouri de comandă, automatizarea clădirilor și instalații electrice
 Electrical controls design as a toolset of AutoCAD	Proiectarea comenzilor electrice ca set de instrumente al AutoCAD
@@ -187,6 +205,8 @@ IEC 60617 for schematics, with NFPA, GB, GOST and JIS sets, ISO 1219 for fluid p
 IEC 60617 symbols, structure identifiers after IEC 81346 and reports as in industry, so what is learned carries over to other tools.	Simboluri IEC 60617, identificatori de structură conform IEC 81346 și rapoarte ca în industrie, astfel încât ce se învață se poate folosi și în alte instrumente.
 Import parts into Devices › Parts management from CSV, BMEcat, EPLAN parts XML or EDZ files, or use the example catalog.	Importați articole în Dispozitive › Gestionare articole din fișiere CSV, BMEcat, XML de articole EPLAN sau EDZ ori folosiți catalogul exemplu.
 In Master data › Forms, switch the terminal diagram to its graphical form or choose its columns.	În Date de bază › Formulare, comutați schema de borne la forma sa grafică sau alegeți-i coloanele.
+In OpenECraft	În OpenECraft
+In OpenECraft a project chooses one of these schemes in the structure management: new devices get its letters, the check reports the tags that do not fit, and one click renames them. Plugins add the schemes of a company.	În OpenECraft, un proiect alege una dintre aceste scheme în gestionarea structurii: dispozitivele noi primesc literele ei, verificarea raportează identificatorii care nu corespund, iar un clic îi redenumește. Pluginurile adaugă schemele unei firme.
 In OpenECraft an imported drawing becomes the graphics of a schematic page, and every page of a project is exported as DXF or DWG.	În OpenECraft, un desen importat devine grafica unei pagini de schemă, iar fiecare pagină a unui proiect se exportă ca DXF sau DWG.
 In OpenECraft the terminal diagram is a report: it is written from the terminals of the schematic and follows every change. You draw the circuit, not the list.	În OpenECraft, schema de borne este un raport: este scrisă pe baza bornelor din schemă și urmează fiecare modificare. Dumneavoastră desenați circuitul, nu lista.
 In a project file on your computer. Nothing is uploaded. A team can run the project server in its own network to work on shared projects.	Într-un fișier de proiect pe computerul dumneavoastră. Nimic nu este încărcat. O echipă poate rula serverul de proiecte în propria rețea pentru a lucra la proiecte partajate.
@@ -224,6 +244,9 @@ Look at a DXF or DWG drawing and save it as SVG, PDF or the other of the two for
 Looking for a free alternative to EPLAN Electric P8 or AutoCAD Electrical, or for more than drawing schematics? Here is how OpenECraft compares: what it does, what the others are known for, and where OpenECraft is still young.	Căutați o alternativă gratuită la EPLAN Electric P8 sau AutoCAD Electrical, ori mai mult decât desenarea de scheme? Iată cum se compară OpenECraft: ce face, pentru ce sunt cunoscute celelalte și unde OpenECraft este încă tânăr.
 Looking for an open source alternative to EPLAN or AutoCAD Electrical? How OpenECraft compares in license, platforms and features, and where it is still young.	Căutați o alternativă open source la EPLAN sau AutoCAD Electrical? Cum se compară OpenECraft ca licență, platforme și funcții, și unde este încă tânăr.
 Made for your work	Creat pentru munca dumneavoastră
+Manufacturing and processing systems (RDS-MS)	Sisteme de fabricație și prelucrare (RDS-MS)
+Many CAE programs add two signs that build on the standard: == for a functional assignment above the functions and ++ for the installation site above the locations.	Multe programe CAE adaugă două semne care se bazează pe standard: == pentru o alocare funcțională deasupra funcțiilor și ++ pentru amplasamentul deasupra locurilor de montare.
+Many codes of two letters stay as they were. Some move: a push button is -SF in the edition of 2009 and -SJ in the edition of 2019, a brake -QL and -RL.	Multe coduri de două litere rămân la fel. Unele se schimbă: un buton este -SF în ediția din 2009 și -SJ în ediția din 2019, o frână -QL și -RL.
 Maturity	Maturitate
 Menu	Meniu
 More examples	Mai multe exemple
@@ -295,6 +318,8 @@ PDF, DXF, DWG and SVG; the panel as glTF, STEP, IGES, IFC and JT; connectors for
 PLC and automation	PLC și automatizare
 Page not found	Pagina nu a fost găsită
 Page not found – OpenECraft	Pagina nu a fost găsită – OpenECraft
+Pages and structure boxes carry the aspects, devices take them, and tags show only what differs from their page.	Paginile și casetele de structură poartă aspectele, dispozitivele le preiau, iar identificatorii arată doar ce diferă de pagina lor.
+Pages carry a document kind with codes of the project, and the navigator groups the devices by their type as well.	Paginile poartă un tip de document cu codurile proiectului, iar navigatorul grupează dispozitivele și după tip.
 Paid license	Licență plătită
 Panel builders	Constructori de tablouri
 Panel layout in 3D	Amplasare în tablou în 3D
@@ -302,6 +327,7 @@ Parts and data portal	Articole și portal de date
 Parts come in from CSV, BMEcat, EPLAN parts XML and EDZ files, with STEP models for the panel.	Articolele vin din fișiere CSV, BMEcat, XML de articole EPLAN și EDZ, cu modele STEP pentru tablou.
 Parts file (EDZ, XML, CSV, JSON)	Fișier de articole (EDZ, XML, CSV, JSON)
 Parts in the documentation	Articolele în documentație
+Parts list	Listă de piese
 Parts server, project server and the web editor as Docker images for your own network.	Server de articole, server de proiecte și editorul web ca imagini Docker pentru propria rețea.
 Parts: EDZ files of the EPLAN Data Portal and EPLAN XML part files are imported with their data; the 2D window macros of EDZ files become symbols and their 3D macros the 3D model of the part.	Articole: fișierele EDZ din EPLAN Data Portal și fișierele de articole EPLAN XML sunt importate cu datele lor; macro-urile de fereastră 2D ale fișierelor EDZ devin simboluri, iar macro-urile lor 3D modelul 3D al articolului.
 Pick DXF or DWG. The drawing has the pages with their frames, symbols, wires and texts.	Alegeți DXF sau DWG. Desenul conține paginile cu chenarele, simbolurile, conductoarele și textele lor.
@@ -311,6 +337,7 @@ Platforms	Platforme
 Platforms and data	Platforme și date
 Pneumatic and hydraulic circuits linked to the electrics, wire harnesses with KBL export and nailboards.	Circuite pneumatice și hidraulice legate de partea electrică, cablaje cu export KBL și planșe de asamblare.
 Potentials with colours and cross-sections, cables with cores, automatic wire, device and page numbering.	Potențiale cu culori și secțiuni, cabluri cu fire, numerotare automată a conductoarelor, dispozitivelor și paginilor.
+Power supply systems (RDS-PS)	Sisteme de alimentare cu energie (RDS-PS)
 Production data	Date de producție
 Project check	Verificarea proiectului
 Projects of other electrical CAD programs cannot be imported yet; a project is drawn anew in OpenECraft.	Proiectele altor programe de CAD electric nu pot fi încă importate; un proiect se desenează din nou în OpenECraft.
@@ -319,10 +346,14 @@ Public	Public
 Push button	Buton
 QElectroTech is the name of an independent open source project. OpenECraft is not affiliated with it.	QElectroTech este numele unui proiect open source independent. OpenECraft nu este afiliat cu acesta.
 Questions and answers about OpenECraft	Întrebări și răspunsuri despre OpenECraft
+Read about the designations	Citiți despre desemnări
 Read the answers	Citiți răspunsurile
 Read the documentation	Citiți documentația
 Read the guides	Citiți ghidurile
 Read the news	Citiți noutățile
+Reference designations	Desemnări de referință
+Reference designations after IEC 81346	Desemnări de referință conform IEC 81346
+Reference designations after IEC 81346 – OpenECraft	Desemnări de referință conform IEC 81346 – OpenECraft
 Report a problem	Raportați o problemă
 Reports and checks	Rapoarte și verificări
 Reports that write themselves	Rapoarte care se scriu singure
@@ -355,6 +386,7 @@ Sheet {} of the example: {}	Foaia {} a exemplului: {}
 Short guides for common tasks in OpenECraft: terminal diagram, wire list, bill of materials and DXF or DWG export, each with a live demo to try.	Ghiduri scurte pentru sarcini uzuale în OpenECraft: schemă de borne, listă de conductoare, listă de materiale și export DXF sau DWG, fiecare cu o demonstrație live de încercat.
 Short guides for the documents a control cabinet needs. Each opens the live demo at the step it describes, so you can try it before you install anything.	Ghiduri scurte pentru documentele de care are nevoie un tablou de comandă. Fiecare deschide demonstrația live la pasul pe care îl descrie, astfel încât puteți încerca înainte de a instala ceva.
 Short guides: terminal diagram, wire list, bill of materials, DXF and DWG export.	Ghiduri scurte: schemă de borne, listă de conductoare, listă de materiale, export DXF și DWG.
+Sign	Semn
 Single functions of OpenECraft for a value or a file of your own. They run in your browser with the code of the editor: nothing is uploaded, and nothing needs an account.	Funcții individuale ale OpenECraft pentru o valoare sau un fișier al dumneavoastră. Rulează în browserul dumneavoastră cu codul editorului: nimic nu este încărcat și nimic nu necesită un cont.
 Single-phase or DC	Monofazat sau c.c.
 Size of the drawing	Dimensiunea desenului
@@ -372,6 +404,7 @@ Tap to explore the panel	Atingeți pentru a explora tabloul
 Tap to work in the editor	Atingeți pentru a lucra în editor
 Teach electrical planning with free, open source CAE software that runs in the browser: a tutorial, example projects from the first circuit up and 20 languages.	Predați proiectarea electrică cu un software CAE gratuit și open source care rulează în browser: un tutorial, proiecte exemplu de la primul circuit și 20 de limbi.
 Teams and revisions	Echipe și revizii
+Templates start the structure of a machine, a manufacturing line, a power supply system or a building.	Șabloanele pornesc structura unei mașini, a unei linii de fabricație, a unui sistem de alimentare cu energie sau a unei clădiri.
 Terminals with the same tag form a strip; the terminal diagram lists every terminal with both of its sides.	Bornele cu același identificator formează un șir; schema de borne listează fiecare bornă cu ambele sale părți.
 Terminals, plugs and PLC in the documentation	Borne, conectori și PLC în documentație
 Terminals, plugs, PLC	Borne, conectori, PLC
@@ -379,8 +412,11 @@ The Connection list shows the connections of a schematic that has no panel layou
 The Strips / plugs navigator shows each strip in rail order; a click shows a placed terminal in the schematic.	Navigatorul Șiruri de borne / conectori arată fiecare șir în ordinea de pe șină; un clic arată în schemă o bornă plasată.
 The bill of materials sums the parts of the devices, terminals, cables, harnesses, panel layout material, ferrules and marker material.	Lista de materiale însumează articolele dispozitivelor, bornelor, cablurilor, cablajelor, materialele de amplasare în tablou, manșoanele de capăt și materialele de marcare.
 The calculations in the documentation	Calculele în documentație
+The classes are named after the inherent function of the object, what it does by its nature, and not after the use it has in one plant.	Clasele sunt denumite după funcția inerentă a obiectului, ceea ce face prin natura sa, și nu după utilizarea pe care o are într-o anumită instalație.
 The demo could not start in this browser. It needs WebGL and WebAssembly.	Demonstrația nu a putut porni în acest browser. Are nevoie de WebGL și WebAssembly.
+The device itself is the last level of the product aspect: its letter code after IEC 81346-2 says what it is for, its number tells it apart.	Dispozitivul însuși este ultimul nivel al aspectului de produs: codul său de litere conform IEC 81346-2 spune la ce servește, iar numărul îl deosebește de celelalte.
 The drawing is put on a page as OpenECraft imports it into a project: a drawing larger than the sheet is scaled to fit.	Desenul este pus pe o pagină așa cum îl importă OpenECraft într-un proiect: un desen mai mare decât foaia este scalat pentru a încăpea.
+The edition of 2019	Ediția din 2019
 The example projects include a conveyor with PLC and control cabinet, a pump station with structure identifiers, two bayed floor-standing enclosures with busbars and climate, and the main low-voltage distribution of an industrial plant. Open them in the live demo or in the web editor.	Proiectele exemplu includ o bandă transportoare cu PLC și tablou electric, o stație de pompare cu identificatori de structură, două carcase de podea alăturate cu bare colectoare și climatizare, și tabloul general de joasă tensiune al unei fabrici. Deschideți-le în demonstrația live sau în editorul web.
 The example projects with their sheets as pictures, their PDF and a link that opens them in the live demo.	Proiectele exemplu cu foile lor ca imagini, PDF-ul lor și un link care le deschide în demonstrația live.
 The examples include building services with water supply and PV storage, transformer-rated metering with PV and grid protection, and an office building with roof, stair and installation.	Exemplele includ instalațiile tehnice ale unei clădiri cu alimentare cu apă și stocare PV, o măsurare indirectă cu PV și protecție de rețea, și o clădire de birouri cu acoperiș, scară și instalație.
@@ -390,13 +426,17 @@ The first {} of {} parts	Primele {} din {} articole
 The first {} of {} rows	Primele {} din {} rânduri
 The full editor as a web application. Nothing to install, your projects stay on your computer.	Editorul complet ca aplicație web. Nimic de instalat, proiectele rămân pe computerul dvs.
 The items become devices with tags in their rooms, and a generated single-line page shows every circuit with its protective device and cable.	Elementele devin dispozitive cu identificatori în încăperile lor, iar o pagină monofilară generată arată fiecare circuit cu dispozitivul său de protecție și cablul său.
+The letter N stands for covering objects, and spaces such as rooms have a classification of their own.	Litera N desemnează obiectele de acoperire, iar spațiile, cum ar fi încăperile, au o clasificare proprie.
 The limit is yours to set: 3 % is common for lighting and 5 % for other loads, and the regulations of your country decide.	Limita o stabiliți dumneavoastră: 3 % este uzual pentru iluminat și 5 % pentru alți consumatori, iar reglementările din țara dumneavoastră sunt cele care decid.
 The links to the source code, the downloads and the documentation lead to other sites, which have privacy notices of their own.	Linkurile către codul sursă, descărcări și documentație duc la alte site-uri, care au propriile notificări de confidențialitate.
 The live demo runs the editor's own code in your browser; the web editor is the whole program, nothing to install.	Demonstrația live rulează chiar codul editorului în browserul dvs.; editorul web este programul complet, nimic de instalat.
 The live demos, the console and the exports run in your browser. The project you edit here is not sent anywhere.	Demonstrațiile live, consola și exporturile rulează în browserul dvs. Proiectul pe care îl editați aici nu este trimis nicăieri.
 The name is used only to compare, and what this page says about the other product is general public information as of November 2026.	Numele este folosit doar pentru comparație, iar ceea ce spune această pagină despre celălalt produs sunt informații publice generale, valabile în noiembrie 2026.
+The page gives the general content of the standards in our own words. It does not replace the standards, which alone are binding.	Pagina prezintă conținutul general al standardelor cu propriile noastre cuvinte. Ea nu înlocuiește standardele, care singure sunt obligatorii.
+The pages of a project carry a document kind after the sign &: a technical area (E for electrical engineering) and the class of the document. The full name of a page, =A1+CAB1&EFS/3, says what the page is about and what kind of drawing it is.	Paginile unui proiect poartă un tip de document după semnul &: un domeniu tehnic (E pentru electrotehnică) și clasa documentului. Numele complet al unei pagini, =A1+CAB1&EFS/3, spune despre ce este pagina și ce fel de desen este.
 The panel in 3D	Tabloul în 3D
 The parts of all devices, terminals, cables and the panel, summed into one list.	Articolele tuturor dispozitivelor, bornelor, cablurilor și ale tabloului, însumate într-o singură listă.
+The parts of the series	Părțile seriei
 The project check follows every change and leads to the place of each message, so students see their mistakes at once.	Verificarea proiectului urmărește fiecare modificare și duce la locul fiecărui mesaj, astfel încât elevii își văd imediat greșelile.
 The reactance of the cable is taken as 0.08 mΩ per metre. It matters for large cross-sections and a low power factor.	Reactanța cablului este considerată 0,08 mΩ pe metru. Contează la secțiuni mari și la un factor de putere scăzut.
 The resistivity is the one of the conductor in operation, 1.25 times its value at 20 °C (IEC 60364-5-52): 0.0225 Ω·mm²/m for copper and 0.036 Ω·mm²/m for aluminium.	Rezistivitatea este cea a conductorului în funcționare, de 1,25 ori valoarea sa la 20 °C (IEC 60364-5-52): 0,0225 Ω·mm²/m pentru cupru și 0,036 Ω·mm²/m pentru aluminiu.
@@ -405,6 +445,8 @@ The routed wires as a checklist for the workshop, with the current wire in 3D, i
 The same export is a command of the command line and the MCP server, so a script can write the drawings of every project.	Același export este o comandă a liniei de comandă și a serverului MCP, astfel încât un script poate scrie desenele fiecărui proiect.
 The same project, seen in the workshop: enclosure, rails, ducts and devices at real size, with the wires routed through the ducts. Switch between the enclosures, the rooms and the site of an example.	Același proiect, văzut în atelier: carcasă, șine, canale și dispozitive la dimensiune reală, cu conductoarele rutate prin canale. Comutați între carcasele, încăperile și terenul unui exemplu.
 The schematic editor with ribbon and page navigator	Editorul de scheme cu panglică și navigator de pagini
+The series replaced IEC 61346 and, in Germany, DIN 40719-2. Older schematics still show its letters, such as -H1 for a signal lamp and -V1 for a diode.	Seria a înlocuit IEC 61346 și, în Germania, DIN 40719-2. Schemele mai vechi încă arată literele acestora, precum -H1 pentru o lampă de semnalizare și -V1 pentru o diodă.
+The structure management defines the identifiers with their descriptions and shows their levels as a tree, as the navigator does with pages and devices.	Gestionarea structurii definește identificatorii cu descrierile lor și le afișează nivelurile ca arbore, așa cum face navigatorul cu paginile și dispozitivele.
 The symbol library of OpenECraft, the free open source electrical CAE: IEC 60617, NFPA, GB, GOST, JIS, fluid power, P&ID and installation plan symbols.	Biblioteca de simboluri a OpenECraft, CAE-ul electric gratuit și open source: simboluri IEC 60617, NFPA, GB, GOST, JIS, de tehnică fluidică, P&ID și pentru planuri de instalații.
 The symbol library, the example projects, tools for your own files, guides, the documentation and the news.	Biblioteca de simboluri, proiectele exemplu, instrumente pentru propriile fișiere, ghiduri, documentația și noutățile.
 The table shows the main data of at most 500 parts; the CSV and JSON files have all parts with all their data.	Tabelul arată datele principale pentru cel mult 500 de articole; fișierele CSV și JSON conțin toate articolele cu toate datele lor.
@@ -445,13 +487,18 @@ Voltage drop calculator, DXF and DWG viewer, EDZ and parts file viewer: in your 
 Voltage drop in percent	Căderea de tensiune în procente
 WSCAD is a trademark of WSCAD GmbH. OpenECraft is not affiliated with WSCAD.	WSCAD este o marcă a WSCAD GmbH. OpenECraft nu este afiliat cu WSCAD.
 WSCAD is an established electrical CAD for control cabinets, building automation and installation. OpenECraft covers schematics, the panel in 3D and installation plans in one free program for any operating system. It is young, and this page says where.	WSCAD este un CAD electric consacrat pentru tablouri de comandă, automatizarea clădirilor și instalații. OpenECraft acoperă schemele, tabloul în 3D și planurile de instalații într-un singur program gratuit pentru orice sistem de operare. Este tânăr, iar această pagină spune unde.
+What =A1+CAB1-K1 says: the aspects function, product, location and type, their levels and the parts of IEC 81346.	Ce spune =A1+CAB1-K1: aspectele funcție, produs, loc de montare și tip, nivelurile lor și părțile IEC 81346.
 What OpenECraft does today	Ce face OpenECraft astăzi
+What a reference designation such as =A1+CAB1-K1 says: its aspects and levels, the parts of IEC 81346 and the document kinds of IEC 61355.	Ce spune o desemnare de referință precum =A1+CAB1-K1: aspectele și nivelurile ei, părțile IEC 81346 și tipurile de documente ale IEC 61355.
 What comes across	Ce se poate prelua
 What comes across, and what does not yet.	Ce se poate prelua și ce nu încă.
 What is new in every release, with a feed for your feed reader.	Ce este nou în fiecare versiune, cu un flux pentru cititorul dumneavoastră de fluxuri.
+What it answers	La ce răspunde
 What it does not read, such as hatches and pictures, is listed below the drawing.	Ceea ce nu citește, cum ar fi hașurile și imaginile, este listat sub desen.
 What it reads	Ce citește
 What people ask before they try it: the cost, the platforms, the data of other tools and how far the project is.	Ce se întreabă înainte de a-l încerca: costul, platformele, datele altor instrumente și cât de departe a ajuns proiectul.
+What the object is for: =PUMP1, =A1	La ce servește obiectul: =PUMP1, =A1
+What the object is: -K1, or -U1-K1 inside the assembly U1	Ce este obiectul: -K1 sau -U1-K1 în interiorul ansamblului U1
 What your shop gets	Ce primește firma dumneavoastră
 When you want a free, long-standing open source program for drawing electrical schematics.	Când doriți un program open source gratuit, consacrat de mult timp, pentru desenarea schemelor electrice.
 When you want schematics, reports, panel layout in 3D and the workshop in one free program, on any operating system or in the browser and open to scripts and AI agents, and a young project suits you.	Când doriți scheme, rapoarte, amplasare în tablou în 3D și atelierul într-un singur program gratuit, pe orice sistem de operare sau în browser și deschis pentru scripturi și agenți IA, iar un proiect tânăr vi se potrivește.
@@ -460,11 +507,13 @@ When your customers ask for their project files, your company has standardised o
 Where OpenECraft is still young	Unde OpenECraft este încă tânăr
 Where are my projects stored?	Unde sunt stocate proiectele mele?
 Where do I get help?	Unde găsesc ajutor?
+Where the object is: +CAB1, +L01.R101	Unde se află obiectul: +CAB1, +L01.R101
 Whether you build control cabinets, plan buildings or teach: see what OpenECraft does for you, and how it compares with the tools you know.	Fie că construiți tablouri electrice, proiectați clădiri sau predați: vedeți ce face OpenECraft pentru dvs. și cum se compară cu instrumentele pe care le cunoașteți.
 Which formats can it export?	Ce formate poate exporta?
 Which one fits?	Care vi se potrivește?
 Which operating systems does OpenECraft run on?	Pe ce sisteme de operare rulează OpenECraft?
 Which standards do the symbols follow?	Ce standarde respectă simbolurile?
+Which type the object is, new in the edition of 2022: %3RT2015	De ce tip este obiectul, nou în ediția din 2022: %3RT2015
 Why it suits a classroom	De ce se potrivește unei clase
 Why people look at OpenECraft	De ce se uită lumea la OpenECraft
 Width × height × depth (mm)	Lățime × înălțime × adâncime (mm)
@@ -482,6 +531,7 @@ Yes. The desktop program needs no internet connection. The web editor runs in yo
 commands for scripts and AI agents	comenzi pentru scripturi și agenți IA
 contributors	contribuitori
 example projects	proiecte exemplu
+in preparation	în pregătire
 k is 2 for a single-phase or DC circuit, where the current flows there and back, and 1.732, the square root of 3, for a three-phase circuit with the voltage between the lines.	k este 2 pentru un circuit monofazat sau de c.c., unde curentul circulă dus și întors, și 1,732, rădăcina pătrată din 3, pentru un circuit trifazat cu tensiunea între faze.
 languages	limbi
 none up to 240 mm²	niciuna până la 240 mm²

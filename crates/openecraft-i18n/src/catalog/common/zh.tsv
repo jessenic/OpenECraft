@@ -38,6 +38,7 @@ Bill of materials	物料清单
 Bold	粗体
 Bottom	底板
 Bottom with removable gland plate	带可拆卸法兰板的底板
+Brake	制动器
 Breaking capacity	分断能力
 Breaking capacity of {} below the fault current at the origin	{} 的分断能力低于电源进线处的故障电流
 Bridge	桥接
@@ -67,6 +68,7 @@ Characteristic	特性
 Check settings	检查设置
 Checks	检查
 Circuit	回路
+Circuit breaker	断路器
 Circuits	回路
 Class	类别
 Classes	类别
@@ -98,6 +100,7 @@ Connections	连接
 Connector	连接器
 Contact voltage UB (V)	接触电压 UB (V)
 Contactor	接触器
+Content	内容
 Control	控制
 Control voltage	控制电压
 Controller	控制器
@@ -108,6 +111,7 @@ Cores	芯线
 Corner	角
 Cost of running closer than the segregation distance	布线距离小于隔离距离时的成本
 Count	数量
+Cover sheet	封面
 Created by	创建者
 Cross references	交叉引用
 Cross-section	截面积
@@ -142,10 +146,13 @@ Device {}	设备 {}
 Devices	设备
 Diameter (mm)	直径 (mm)
 Dimensions	尺寸
+Diode	二极管
 Direction	方向
 Discard	放弃
 Discard changes	放弃更改
+Disconnector, main switch	隔离开关、主开关
 Display	显示
+Document	文档
 Document kind (&) of the page, e.g. EFS (codes: list_structure); empty: none	页的文档类型 (&)，例如 EFS（代码：list_structure）；留空：无
 Documentation	文档
 Documents	文档
@@ -211,6 +218,7 @@ Function test	功能测试
 Function text	功能文本
 Functional safety	功能安全
 Functions	功能
+Fuse	熔断器
 General	常规
 Generator junction box (device) the strings run to, from there a DC main cable to each inverter; empty: none	组串所连接的光伏汇流箱（设备），从那里有一根直流主电缆通往每台逆变器；空：无
 Gives up a subproject: its pages are unlocked again	放弃子项目：其页重新解锁
@@ -276,12 +284,14 @@ Legal and privacy	法定信息与隐私
 Legal notice	法定信息
 Legal notice of the operator, disclaimer and privacy notice	运营者的法定信息、免责声明和隐私声明
 Length	长度
+Letter-code class	字母代码类别
 Level	液位
 Lifecycle	生命周期
 Light	浅色
 Limit (%)	限值 (%)
 Limits	限值
 Line	线
+Linear motor	直线电机
 Link	链接
 Linked	已关联
 Load	负载
@@ -316,6 +326,7 @@ Module	组件
 Modules	组件
 Modules in series	串联组件
 Modules side by side in a row	一行中并排的组件
+Motor	电机
 Motor protection switch	电机保护开关
 Mounted	已安装
 Mounting	安装
@@ -394,6 +405,7 @@ Operating pressure	工作压力
 Option {}: {} is not one of its choices	选项 {}：{} 不是其选项值之一
 Order number	订货号
 Other	其他
+Other aspect	其他方面
 Outer diameter	外径
 Output	输出
 Output voltage (V)	输出电压 (V)
@@ -453,6 +465,7 @@ Polarity	极性
 Poles	极数
 Ports	端口
 Position	位置
+Position switch, proximity sensor	位置开关、接近开关
 Potential	电位
 Potential name	电位名称
 Potential overview	电位概览
@@ -469,6 +482,7 @@ Price unit	价格单位
 Privacy	隐私
 Problems	问题
 Process engineering	过程工程
+Product	产品
 Product group	产品组
 Product subgroup	产品子组
 Product top group	产品主组
@@ -489,6 +503,7 @@ Protective conductor (Ω)	保护导体 (Ω)
 Protective device	保护设备
 Protective measure	保护措施
 Pump	泵
+Push button, switch	按钮、开关
 Quantity	数量
 Quantity (default 1)	数量（默认 1）
 Quantity unit	数量单位
@@ -512,6 +527,7 @@ Register entry	注册登记
 Reject	拒绝
 Relative humidity	相对湿度
 Relay	继电器
+Relay, time relay, counter	继电器、时间继电器、计数器
 Released	已发布
 Released pages cannot be moved	无法移动已发布页
 Remark	备注
@@ -530,6 +546,7 @@ Reports	报表
 Represented by	代表人
 Required	要求
 Reserve	备用
+Resistor	电阻器
 Resolution	分辨率
 Responsible for the content	内容管理人
 Result	结果
@@ -583,6 +600,7 @@ Side	侧
 Sign in	登录
 Sign out	注销
 Sign the report	在报告上签名
+Signal lamp	信号灯
 Signed	已签名
 Signed by {} on {}	由 {} 于 {} 签名
 Signed in as {}	已作为 {} 登录
@@ -621,6 +639,7 @@ Symbolic address	符号地址
 Symbols	符号
 System	系统
 T-junction	T型节点
+Table of contents	目录
 Tables	表格
 Tag	标识符
 Technical characteristics	技术特性
@@ -648,6 +667,7 @@ The template has no parameter {}	模板没有参数 {}
 There is a connection symbol at this point already	此处已有连接符号
 Thermal	热
 This page sets no cookies, uses no tracking and loads nothing from other servers.	本页面不设置 Cookie，不使用跟踪，也不从其他服务器加载任何内容。
+Thyristor, triac, transistor	晶闸管、双向晶闸管、晶体管
 Time	时间
 Title block	标题栏
 To	到

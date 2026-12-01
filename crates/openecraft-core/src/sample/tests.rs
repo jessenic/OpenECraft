@@ -120,7 +120,7 @@ fn press_links_fluid_and_electrical_devices() {
 fn pump_station_is_structured() {
     let (prj, an) = checked("pump_station");
     let idx = Index::build(&prj);
-    for tag in ["=SUP+CAB1-T1", "=P1+CAB1-K1", "=P1+FLD-M1", "=P2+CAB1-T1", "=PLC+CAB1-A3", "=SUP+FLD-X10"] {
+    for tag in ["=SUP+CAB1-T1", "=P1+CAB1-Q2", "=P1+FLD-M1", "=P2+CAB1-T1", "=PLC+CAB1-A3", "=SUP+FLD-X10"] {
         assert!(idx.devices.contains_key(tag), "{tag}");
     }
     assert_eq!(prj.sections.len(), 6);

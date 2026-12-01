@@ -666,9 +666,11 @@ fn page_structure_ui(ui: &mut egui::Ui, pg: &Page, pi: usize, page_aspects: &[As
         for a in Aspect::ALL.into_iter().filter(|a| page_aspects.contains(a) || !current.get(*a).is_empty()) {
             ui.label(format!("{}  {}", a.title(), a.prefix()));
             let hint = match a {
+                Aspect::Assignment => tr("e.g. PRD, UTIL"),
                 Aspect::Function => tr("e.g. A1, PUMP.2"),
                 Aspect::Installation => tr("e.g. HALL1, PLANT2"),
                 Aspect::Location => tr("e.g. CAB1, FIELD"),
+                Aspect::Other => tr("e.g. S1, OPT2"),
                 Aspect::Product => tr("e.g. U1, U1-A2"),
             };
             ui.add(egui::TextEdit::singleline(dt.get_mut(a)).hint_text(hint).desired_width(140.0));

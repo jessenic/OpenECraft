@@ -19,6 +19,10 @@ its GitHub release ([docs/releasing.md](docs/releasing.md)).
   (arrow right or down) refers to the incoming points of the next page with the name,
   an incoming point to the outgoing points of the previous page, instead of every
   other page in a long list. Command: `set_cross_references --interruptions chain`.
+- **Letters in PDF bookmarks:** the bookmarks of a PDF export, its document title and
+  the names of embedded files keep letters outside Western European scripts (`ł`, `ő`,
+  `ч`, `Ω`, CJK) and dashes, which readers showed as `?` or other letters; the text
+  on the pages was right already.
 - **Document kind of a page (`&`, IEC 61355):** a page can carry a document kind as
   the fourth part of its designation (`=F1+MC&EFS/3`). Its codes are project data in
   the structure management, in the order of the pages: DCC of IEC 61355-1 (a template
@@ -34,6 +38,33 @@ its GitHub release ([docs/releasing.md](docs/releasing.md)).
   `set_page --document`, `add_page --document`, `define_structure` with aspect
   `document`, `set_page_tree`, `sort_pages`
   ([schematic](docs/features/schematic.md#structure-identifiers-iec-81346)).
+- **Letter codes of the device tags (IEC 81346-2):** *Structure management › Letter
+  codes* chooses how the letters of the tags are written: IEC 81346-2:2009 with one
+  letter (`-Q1` contactor) or two (`-QA1`), IEC 81346-2:2019 (`-SJ1` push button) or the
+  older DIN 40719-2 (`-H1` signal lamp). New devices and cables get the code of their
+  class, the check *Letter codes of the device tags* reports tags that do not fit, and
+  *Rename devices* renames them with all their functions. A device has its class from
+  its property *Letter-code class*, else from its symbol (user symbols get a class in
+  the symbol editor), else from the product group of its part, so black boxes and
+  devices of the panel layout are checked too. Plugins add schemes of their own, also
+  with classes of their own (`Registry::letter_scheme`, `letter_schemes` of external
+  plugins). Commands `letter_schemes`, `list_letter_classes`. The symbols give the letters of the edition of 2009 instead of the
+  older ones (diode `-R`, solenoid `-M`, valve coil `-QM`, brake and thyristor `-Q`,
+  inductor `-R`, optocoupler and transistor `-K`); the contactor of the pump station
+  example is `-Q2`
+  ([schematic](docs/features/schematic.md#structure-identifiers-iec-81346)).
+- **More aspects, levels and types:** pages, structure boxes and tags carry a
+  functional assignment (`==`) and another aspect (`#`) too. Identifiers with levels
+  (`=A1.P2`) are a tree in the structure management and in the device navigator, and
+  renaming a level renames the levels below. The device navigator groups the devices
+  by their type (`%`, the type aspect of IEC 81346-1:2022; `list_type_designations`):
+  the type set in the device's property *Type designation (%)*, else the type number
+  of its part. A device can carry further reference designations, one in each other
+  structure it belongs to (*Further reference designations*, `=B2-K5`): the device
+  navigator shows it there too, and the device list shows them and the own types.
+  Projects that use the new aspects or letter codes are written in file format 3. New
+  structure templates for a manufacturing line, a power supply system and a building.
+  The website explains reference designations and the letters of the edition of 2019.
 - **Auto-connect wires every pole** (#338): placing or moving a multi-pole symbol
   such as a 3- or 4-pole main contact under another one drew a wire for the middle pole
   only, because the outer poles of the wide symbol were taken to face sideways. The

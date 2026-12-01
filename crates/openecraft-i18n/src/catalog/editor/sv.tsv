@@ -8,6 +8,7 @@
 (empty)	(tom)
 (included)	(ingår)
 (no cable highlighted)	(ingen kabel markerad)
+(no part)	(ingen artikel)
 (none)	(ingen)
 (project default)	(projektstandard)
 (repairable)	(reparerbar)
@@ -135,6 +136,7 @@ All	Alla
 All connections take the values of their connection definition points	Alla förbindelser får värdena från sina förbindelsedefinitionspunkter
 All devices are numbered already.	Alla apparater är redan numrerade.
 All devices between these heights (11.2.1); 0 … 0 switches the check off	Alla apparater mellan de här höjderna (11.2.1); 0 … 0 stänger av kontrollen
+All devices fit	Alla apparater passar
 All devices with mounting data are placed.	Alla apparater med monteringsdata är placerade.
 All enclosures	Alla kapslingar
 All groups	Alla grupper
@@ -449,7 +451,6 @@ Connects free connection points of the selected symbols with facing ones	Anslute
 Connects to the project server and shows its projects, without the project of the last session	Ansluter till projektservern och visar dess projekt, utan projektet från senaste sessionen
 Consecutive addresses from the start byte, in schematic order	Löpande adresser från startbyten, i schemaordning
 Contact image below coils	Kontaktavbildning under spolar
-Content	Innehåll
 Content of an inactive option is hidden: it is not drawn, evaluated, reported or exported.	Innehåll i ett inaktivt alternativ är dolt: det ritas inte, utvärderas inte, rapporteras inte och exporteras inte.
 Control point {} added to {}: routing again…	Stödpunkt {} tillagd för {}: dras om…
 Control point {} of {} moved: routing again…	Stödpunkt {} för {} flyttad: dras om…
@@ -906,6 +907,7 @@ Generator junction box	Generatoranslutningslåda
 Generic	Generisk
 German zones (DIN 18015-3)	Tyska zoner (DIN 18015-3)
 Getting started	Kom igång
+Gives the devices whose letters do not fit the code of their class (all their functions); a tag that is taken gets the next number	Ger apparaterna vars bokstäver inte passar koden för sin klass (alla deras funktioner); en beteckning som är upptagen får nästa nummer
 Global variable list with direct addresses for CODESYS, TwinCAT and others	Global variabellista med direkta adresser för CODESYS, TwinCAT och andra
 Go on working locally; Save saves to a local file	Fortsätt arbeta lokalt; Spara sparar till en lokal fil
 Go to page	Gå till sidan
@@ -922,6 +924,7 @@ Grid {} mm	Rutnät {} mm
 Group as assembly	Gruppera som byggrupp
 Group column	Grupperingskolumn
 Group in the symbol list, e.g. your company	Grupp i symbollistan, t.ex. ditt företag
+Group the devices by their type (%, the type number of their part)	Gruppera apparaterna efter typ (%, typnumret för deras artikel)
 Groups shown	Visade grupper
 HEATER=yes	VÄRMARE=ja
 Hardware configuration and PLC tags for TIA Portal and other PLC tools	Hårdvarukonfiguration och PLC-variabler för TIA Portal och andra PLC-verktyg
@@ -946,6 +949,7 @@ Hide PV modules	Dölj solcellsmoduler
 Hide the Discord button (shown again in Settings › Appearance)	Dölj Discord-knappen (visas igen under Inställningar › Utseende)
 Hide the details, the buttons and the note	Dölj detaljerna, knapparna och anteckningen
 Hide the groups you do not need and put the commands you use most into own groups.	Dölj de grupper du inte behöver och lägg de mest använda kommandona i egna grupper.
+Hide the levels below	Dölj nivåerna under
 Highest phase unbalance	Högsta fasobalans
 Highest voltage (open circuit at the lowest temperature), mean and lowest voltage (at maximum power at the mean and the highest temperature), current at maximum power, peak power	Högsta spänning (tomgång vid lägsta temperatur), medel- och lägsta spänning (vid maximal effekt vid medel- och högsta temperatur), ström vid maximal effekt, toppeffekt
 Highest: the lowest voltage	Högsta: den lägsta spänningen
@@ -1130,6 +1134,8 @@ Length of a shield pigtail where there is no shield clamp	Längd på en skärm-p
 Length of the rod	Spettets längd
 Length of wires that are not routed in the panel layout	Längd på ledningar som inte är dragna i skåplayouten
 Length {} mm	Längd {} mm
+Letter codes	Bokstavskoder
+Letters of the symbols (not checked)	Symbolernas bokstäver (kontrolleras inte)
 Letters, digits, space, - _ . (up to 64 characters)	Bokstäver, siffror, blanksteg, - _ . (upp till 64 tecken)
 Level of a multi-level terminal: upper levels sit on the block of the terminal before, or on the block of their designation where a terminal of it has its level on the symbol	Våning för en våningsplint: övre våningar sitter på blocket för föregående plint, eller på blocket för sin beteckning om en plint av den har sin våning på symbolen
 Level of this kind of message	Nivå för den här meddelandetypen
@@ -1298,6 +1304,7 @@ New building	Ny byggnad
 New cable	Ny kabel
 New change request	Ny ändringsbegäran
 New cover sheet	Nytt försättsblad
+New devices get the letters of the scheme; the check compares the tags with it	Nya apparater får schemats bokstäver; kontrollen jämför beteckningarna med det
 New document page…	Ny dokumentsida…
 New empty	Ny, tom
 New enclosure	Ny kapsling
@@ -1817,11 +1824,13 @@ Removes the definitions no page or device uses	Tar bort de definitioner som inge
 Removes the option; its content stays in the project	Tar bort alternativet; dess innehåll stannar i projektet
 Rename	Byt namn
 Rename device	Byt namn på apparat
+Rename devices	Döp om apparater
 Rename device…	Byt namn på apparat…
 Rename in the whole project	Byt namn i hela projektet
 Rename property	Byt namn på egenskap
 Renames the code on all pages	Byter namn på koden på alla sidor
 Renames the devices (all their functions, also on other pages)	Byter namn på apparaterna (alla deras funktioner, även på andra sidor)
+Renames the identifier and the levels below it on all pages and in all device tags	Byter namn på beteckningen och nivåerna under den på alla sidor och i alla apparatbeteckningar
 Renames the identifier on all pages and in all device tags	Byter namn på beteckningen på alla sidor och i alla apparatbeteckningar
 Rename…	Byt namn…
 Renumber 1 … n	Numrera om 1 … n
@@ -2093,6 +2102,7 @@ Show project manager	Visa projekthanteraren
 Show the button of the Discord server	Visa knappen för Discord-servern
 Show the details, the buttons and the note	Visa detaljerna, knapparna och anteckningen
 Show the enclosures bayed to this one as well	Visa även de kapslingar som är sammanbyggda med den här
+Show the levels below	Visa nivåerna under
 Show the messages accepted as checked	Visa de meddelanden som godkänts som kontrollerade
 Show the modules of the PV arrays see-through in the 3D view: the wiring of the modules to each other under them is seen	Visa solcellsfältens moduler genomskinliga i 3D-vyn: modulernas inbördes ledningar under dem syns
 Show the other wires	Visa de andra ledningarna
@@ -2460,6 +2470,7 @@ Welcome to OpenECraft	Välkommen till OpenECraft
 What is new	Nyheter
 What is selected in the panel layout or the 3D view on its page of the schematic: the main function of a device, the wires of a connection, the cores of a cable	Det som är markerat i skåplayouten eller 3D-vyn, på dess sida i schemat: en apparats huvudfunktion, en förbindelses ledningar, en kabels ledare
 What is selected in the schematic is selected in the panel layout and the 3D view too, and the other way round: devices, terminals, wires and cables	Det som är markerat i schemat markeras också i skåplayouten och 3D-vyn, och tvärtom: apparater, plintar, ledningar och kablar
+What its devices are for (IEC 81346-2): gives them the letters of the project's scheme and lets the check compare their tags	Vad dess apparater är till för (IEC 81346-2): ger dem bokstäverna i projektets schema och låter kontrollen jämföra deras beteckningar
 What should be checked or changed?	Vad ska kontrolleras eller ändras?
 What's new in OpenECraft {}	Nyheter i OpenECraft {}
 Wheel and touch	Hjul och pekskärm
@@ -2572,6 +2583,8 @@ e.g. HALL1, PLANT2	t.ex. HALL1, PLANT2
 e.g. IEC 61355-1 (DCC)	t.ex. IEC 61355-1 (DCC)
 e.g. Motors	t.ex. Motorer
 e.g. NAME=Pump; POWER={POWER}	t.ex. NAME=Pump; POWER={POWER}
+e.g. PRD, UTIL	t.ex. PRD, UTIL
+e.g. S1, OPT2	t.ex. S1, OPT2
 e.g. STARTER=DOL	t.ex. STARTER=DOL
 e.g. U1, U1-A2	t.ex. U1, U1-A2
 e.g. W	t.ex. W
@@ -2715,6 +2728,7 @@ x y	x y
 {} device descriptions imported	{} enhetsbeskrivningar importerade
 {} devices	{} enheter
 {} devices added	{} apparater tillagda
+{} devices do not fit	{} apparater passar inte
 {} devices get a new tag	{} apparater får en ny beteckning
 {} devices placed, {} wires routed ({} m)	{} apparater placerade, {} ledningar dragna ({} m)
 {} devices renamed	{} apparater har bytt namn

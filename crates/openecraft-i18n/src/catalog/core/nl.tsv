@@ -102,6 +102,7 @@ Bare conductor	Blanke geleider
 Basis	Grondslag
 Battery	Batterij
 Battery capacity	Batterijcapaciteit
+Battery storage	Batterijopslag
 Baud rate	Baudrate
 Baying kit	Koppelset
 Beacon, rotating	Zwaailamp
@@ -118,7 +119,6 @@ Bonding conductor {} refers to the unknown bonding point {}	Vereffeningsleider {
 Bonding conductor {} – {} has no cross-section	Vereffeningsleider {} – {} heeft geen doorsnede
 Bonding conductor {} – {} has {} mm², at least {} mm² are required	Vereffeningsleider {} – {} heeft {} mm², minimaal {} mm² is vereist
 Both ends	Beide uiteinden
-Brake	Rem
 Brake (electromagnetic)	Rem (elektromagnetisch)
 Brake torque	Remkoppel
 Brake voltage	Remspanning
@@ -133,6 +133,8 @@ Bridge rectifier, form B	Bruggelijkrichter, vorm B
 Bridge rectifier, form C	Bruggelijkrichter, vorm C
 Bridge rectifier, form D	Bruggelijkrichter, vorm D
 Build the floor plans of the sheets as a building with levels and rooms in the layout, with their doors and devices; such a sheet becomes the installation plan page of its level	De plattegronden van de bladen opbouwen als gebouw met niveaus en ruimtes in de montageruimte, met hun deuren en apparaten; zo'n blad wordt de installatieplanpagina van zijn niveau
+Building (levels and rooms as locations)	Gebouw (verdiepingen en ruimten als locaties)
+Building 1	Gebouw 1
 Buildings, levels and shafts	Gebouwen, verdiepingen en schachten
 Bundle	Bundel
 Bundle list	Bundellijst
@@ -232,9 +234,11 @@ Circuit breaker 4-pole	Vermogensschakelaar 4-polig
 Circuit diagrams	Stroomschema's
 Circuits, protective devices, switches and terminals labelled	Stroomkringen, beveiligingen, schakelaars en klemmen gemarkeerd
 Circular milling	Circulair frezen
+Classes of the edition of 2019 after the inherent function: -KF1 relay, -QA1 contactor, -SJ1 push button	Klassen van de uitgave van 2019 naar de inherente functie: -KF1 relais, -QA1 magneetschakelaar, -SJ1 drukknop
 Clip / snap-on	Klem / klik
 Clockwise	Rechtsom
 Cloud	Wolk
+Clutch	Koppeling
 Clutch (electromagnetic)	Koppeling (elektromagnetisch)
 Coil and timing	Spoel en tijdgedrag
 Coil voltage type	Type spoelspanning
@@ -244,6 +248,7 @@ Column Segment is missing	Kolom Segment ontbreekt
 Column {} cannot be changed	Kolom {} kan niet worden gewijzigd
 Commissioning date	Inbedrijfstellingsdatum
 Communication	Communicatie
+Communication and data	Communicatie en data
 Communication module	Communicatiemodule
 Compact enclosure (wall-mounted)	Compacte behuizing (wandmontage)
 Completed	Voltooid
@@ -298,6 +303,7 @@ Control voltage type	Type stuurspanning
 Conventional touch voltage limit UL (V)	Conventionele aanraakspanningsgrens UL (V)
 Converted from file format {} to {}: {}	Geconverteerd van bestandsindeling {} naar {}: {}
 Conveyor	Transporteur
+Conveyors	Transporteurs
 Coolant	Koelmiddel
 Cooler	Koeler
 Cooling method	Koelmethode
@@ -322,7 +328,6 @@ Counter switch NO	Telschakelaar maakcontact
 Country of origin	Land van herkomst
 Cover	Voorblad
 Cover and front matter	Voorblad en voorwerk
-Cover sheet	Voorblad
 Cover sheet, single-line overview, schematic pages, bill of materials, enclosure climate and short circuit reports	Voorblad, eenlijnig overzicht, schemapagina's, stuklijst, rapporten over klimaatbeheersing van de behuizing en kortsluiting
 Cover sheet, table of contents, schematic pages with function and location, device list, bill of materials, terminal and cable diagrams	Voorblad, inhoudsopgave, schemapagina's met functie en plaats, apparatenlijst, stuklijst, klem- en kabelschema's
 Create projects	Projecten maken
@@ -357,7 +362,9 @@ DC -	DC -
 DC control circuits should be blue (IEC 60204-1, 13.2.4)	DC-stuurstroomkringen moeten bij voorkeur blauw zijn (IEC 60204-1, 13.2.4)
 DC control circuits should be blue (NFPA 79, 13.2.4)	DC-stuurstroomkringen moeten bij voorkeur blauw zijn (NFPA 79, 13.2.4)
 DC/DC converter	DC/DC-omvormer
+DIN 40719-2 / IEC 61346-2 (older schematics)	DIN 40719-2 / IEC 61346-2 (oudere schema's)
 DWG export failed: {}	DWG-export mislukt: {}
+Data or antenna outlet	Data- of antennecontactdoos
 Data outlet	Datacontactdoos
 Data sheet	Gegevensblad
 Date of the approval of the last revision	Datum van de goedkeuring van de laatste revisie
@@ -404,7 +411,6 @@ Digital input / output module	Digitale in-/uitgangsmodule
 Digital input module	Digitale ingangsmodule
 Digital output module	Digitale uitgangsmodule
 Dimmer (installation)	Dimmer (installatie)
-Diode	Diode
 Directional valve	Stuurventiel
 Disconnect switch 3-pole (NFPA)	Scheidingsschakelaar 3-polig (NFPA)
 Disconnect terminal	Scheidingsklem
@@ -422,7 +428,6 @@ Displacement	Slagvolume
 Distribution board	Verdeelinrichting
 Distribution board (IEC 61439)	Verdeelinrichting (IEC 61439)
 Division by zero in the formula	Deling door nul in de formule
-Document	Document
 Document (embedded file)	Document (ingesloten bestand)
 Document A4 portrait	Document A4 staand
 Document kind	Documentsoort
@@ -535,6 +540,8 @@ Fail-safe	Fail-safe
 Fan 1-phase	Ventilator 1-fasig
 Fan 3-phase	Ventilator 3-fasig
 Fan 3-phase, 6 terminals	Ventilator 3-fasig, 6 aansluitingen
+Feeder 1	Uitgaand veld 1
+Feeder 2	Uitgaand veld 2
 Ferrule	Adereindhuls
 Ferrule from	Adereindhuls van
 Ferrule to	Adereindhuls naar
@@ -556,6 +563,7 @@ Filter rating	Filterfijnheid
 Fire barriers and protection against thermal effects	Brandscheidingen en bescherming tegen thermische effecten
 Firmware version	Firmwareversie
 First end only	Alleen eerste uiteinde
+First floor	Eerste verdieping
 Fitting	Fitting
 Fittings	Fittingen
 Flame retardant	Vlamvertragend
@@ -570,6 +578,7 @@ Floor-standing baying system	Staand koppelkastsysteem
 Flow	Debiet
 Flow control valve, adjustable	Smoorventiel, instelbaar
 Flow rate	Volumestroom
+Flow sensor	Debietsensor
 Flow switch NC	Stromingsschakelaar verbreekcontact
 Flow switch NO	Stromingsschakelaar maakcontact
 Flow switch NO (NFPA)	Stromingsschakelaar maakcontact (NFPA)
@@ -606,8 +615,10 @@ Function and location	Functie en locatie
 Function category	Functiecategorie
 Function of the page	Functie van de pagina
 Function, installation site and location	Functie, installatieplaats en locatie
+Functional assignment	Functionele toewijzing
+Functional assignment (==)	Functionele toewijzing (==)
 Functional bonding	Functionele potentiaalvereffening
-Fuse	Zekering
+Further reference designations	Verdere referentieaanduidingen
 Fuse (NFPA)	Zekering (NFPA)
 Fuse (single-line)	Zekering (eenlijnig)
 Fuse 2-pole	Zekering 2-polig
@@ -660,6 +671,7 @@ Generic function	Generieke functie
 Graphics A4 portrait	Grafiek A4 staand
 Greenline	Greenline
 Grid and system protection relay (voltage and frequency)	Net- en installatiebeveiligingsrelais (spanning en frequentie)
+Ground floor	Begane grond
 Grounded conductors must be white or grey (NFPA 79, 13.2.3)	Geaarde geleiders moeten wit of grijs zijn (NFPA 79, 13.2.3)
 HMI	HMI
 HTML document for printing	HTML-document om af te drukken
@@ -672,9 +684,11 @@ Harness nailboard drawing to scale (SVG)	Spijkerbordtekening van de kabelboom op
 Harness {}: connection {} – {} does not exist in the schematic	Kabelboom {}: verbinding {} – {} bestaat niet in het schema
 Hazardous area zone	Ex-zone
 Heat exchanger	Warmtewisselaar
+Heater	Verwarmingselement
 Heating (W)	Verwarming (W)
 Heating element	Verwarmingselement
 Heating element three-phase	Verwarmingselement driefasig
+Heating, ventilation and air conditioning	Verwarming, ventilatie en airconditioning
 Higher-level product (-)	Bovenliggend product (-)
 Higher-level product of the page	Bovenliggend product van de pagina
 Highest (°C)	Maximaal (°C)
@@ -691,6 +705,7 @@ Horn (NFPA)	Claxon (NFPA)
 Horn / buzzer	Hoorn / zoemer
 Horn / buzzer HA (GB)	Claxon / zoemer HA (GB)
 Horn / buzzer HA (GOST)	Claxon / zoemer HA (GOST)
+Horn, buzzer, bell	Hoorn, zoemer, bel
 Hose	Slang
 Hose configuration	Slangconfiguratie
 Hose defaults	Standaardwaarden voor slangen
@@ -716,6 +731,8 @@ I sc max (A)	I sc max (A)
 IEC 60204-1 (machinery: phases BK, DC control BU)	IEC 60204-1 (machines: fasegeleiders BK, DC-besturing BU)
 IEC 60445 (phases BN, BK, GY)	IEC 60445 (fasegeleiders BN, BK, GY)
 IEC 61131-3 (%IX0.0 / %QX0.0)	IEC 61131-3 (%IX0.0 / %QX0.0)
+IEC 81346-2:2009, one letter	IEC 81346-2:2009, één letter
+IEC 81346-2:2009, two letters	IEC 81346-2:2009, twee letters
 IP address	IP-adres
 Id {} is used more than once	ID {} wordt meer dan eens gebruikt
 Ik max (A)	Ik max (A)
@@ -739,6 +756,7 @@ Indicator lamp, flashing	Signaallamp, knipperend
 Inductive sensor, 2-wire	Inductieve sensor, 2-draads
 Inductive sensor, 3-wire	Inductieve sensor, 3-draads
 Inductor	Spoel (inductor)
+Inductor, choke	Spoel, smoorspoel
 Industrial control panels for North America: listed components, AWG cross-sections, conductor colours	Industriële besturingskasten voor Noord-Amerika: componenten met listing, AWG-doorsneden, geleiderkleuren
 Info	Info
 Initial value	Beginwaarde
@@ -781,6 +799,7 @@ Invalid length {}	Ongeldige lengte {}
 Invalid property key: {}	Ongeldige eigenschapssleutel: {}
 Inverter / charger	Omvormer / lader
 Inverter DC/AC	Omvormer DC/AC
+Inverter, DC/DC converter, charge controller	Omvormer, DC/DC-omvormer, laadregelaar
 Isolating and switching devices in the right places	Scheidings- en schakelapparaten op de juiste plaatsen
 Item	Element
 Item ID	Item-ID
@@ -816,11 +835,15 @@ Legend plate text	Tekst naamplaatje
 Length (m)	Lengte (m)
 Length (mm)	Lengte (mm)
 Length known (not calculated)	Lengte bekend (niet berekend)
+Letter codes of the device tags	Lettercodes van de apparaataanduidingen
 Letter landscape	Letter liggend
 Letters (A, B, C)	Letters (A, B, C)
+Letters before IEC 81346: -K1 relay and contactor, -H1 signal lamp, -V1 diode, -Y1 solenoid valve	Letters van vóór IEC 81346: -K1 relais en magneetschakelaar, -H1 signaallamp, -V1 diode, -Y1 magneetventiel
+Level sensor	Niveausensor
 Level switch	Niveauschakelaar
 Lifecycle state	Levenscyclusstatus
 Light source	Lichtbron
+Lighting	Verlichting
 Lighting outlet	Lichtpunt
 Limit switch NC (NFPA)	Eindschakelaar verbreekcontact (NFPA)
 Limit switch NO (NFPA)	Eindschakelaar maakcontact (NFPA)
@@ -833,6 +856,7 @@ Loads behind it: {}	Belastingen erachter: {}
 Location of the page	Locatie van de pagina
 Longest RCD trip time at 5 × IΔn (ms)	Langste aanspreektijd aardlekschakelaar bij 5 × IΔn (ms)
 Longest RCD trip time at IΔn (ms)	Langste aanspreektijd aardlekschakelaar bij IΔn (ms)
+Low voltage main distribution	Laagspanningshoofdverdeling
 Low-voltage switchgear assemblies: rated diversity, temperature rise, documentation	Laagspanningsschakel- en verdeelinrichtingen: nominale gelijktijdigheidsfactor, temperatuurstijging, documentatie
 Lowest insulation resistance of the mains (MΩ)	Laagste isolatieweerstand van het net (MΩ)
 Lubricant	Smeermiddel
@@ -851,18 +875,21 @@ Macro	Macro
 Magnetic sensor	Magnetische sensor
 Magnetic trip current	Magnetische uitschakelstroom
 Main bonding	Hoofdpotentiaalvereffening
+Main classes of the edition of 2009, as most schematics use them: -K1 relay, -Q1 contactor, -S1 push button	Hoofdklassen van de uitgave van 2009, zoals de meeste schema's ze gebruiken: -K1 relais, -Q1 magneetschakelaar, -S1 drukknop
 Main contact 1-pole	Hoofdcontact 1-polig
 Main contacts 3-pole	Hoofdcontacten 3-polig
 Main contacts 3-pole (NFPA)	Hoofdcontacten 3-polig (NFPA)
 Main contacts 3-pole NC	Hoofdcontacten 3-polig verbreekcontact
 Main contacts 3-pole, automatic tripping	Hoofdcontacten 3-polig, automatische uitschakeling
 Main contacts 4-pole	Hoofdcontacten 4-polig
+Main distribution board	Hoofdverdeelinrichting
 Main function	Hoofdfunctie
 Main function with contact image	Hoofdfunctie met contactbeeld
 Main switch	Hoofdschakelaar
 Main switch 1-pole	Hoofdschakelaar 1-polig
 Main switch 2-pole	Hoofdschakelaar 2-polig
 Main switch 3-pole	Hoofdschakelaar 3-polig
+Main switchboard	Hoofdschakelbord
 Mains	Net
 Mains and delta contactor	Net- en driehoekmagneetschakelaar
 Mains frequency	Netfrequentie
@@ -878,6 +905,7 @@ Manual switch NO	Handschakelaar maakcontact
 Manual switch NO, latching	Handschakelaar maakcontact, vergrendelend
 Manual work	Handwerk
 Manufacturer's table	Fabrikanttabel
+Manufacturing line (stations as levels)	Productielijn (stations als niveaus)
 Marking (CSV)	Markering (CSV)
 Marking (Excel)	Markering (Excel)
 Mating faces	Steekzijden
@@ -899,6 +927,8 @@ Measuring transducer	Meetomvormer
 Mechanical data	Mechanische gegevens
 Mechanical endurance (operating cycles)	Mechanische levensduur (schakelcycli)
 Medium temperature range	Temperatuurbereik medium
+Medium voltage	Middenspanning
+Medium voltage switchgear	Middenspanningsinstallatie
 Message levels	Meldingsniveaus
 Metal cable carrier	Metalen kabeldrager
 Minimum ambient temperature	Minimale omgevingstemperatuur
@@ -911,8 +941,8 @@ Mirrored	Gespiegeld
 Mission time	Gebruiksduur
 Moisture	Vochtigheid
 Moment of inertia	Traagheidsmoment
+Monitoring and protection	Bewaking en beveiliging
 Motion detector	Bewegingsmelder
-Motor	Motor
 Motor (NFPA)	Motor (NFPA)
 Motor (single-line)	Motor (eenlijnig)
 Motor 1-phase	Motor 1-fase
@@ -1071,6 +1101,7 @@ OpenDocument file	OpenDocument-bestand
 Operating hours	Bedrijfsuren
 Operating range of the coil	Werkbereik van de spoel
 Operator desk	Bedieningspaneel
+Operator panel	Bedieningspaneel
 Option {} is inactive: its content is hidden	Optie {} is inactief: de inhoud ervan is verborgen
 Option {}: {}	Optie {}: {}
 Option {}: {} assigned objects no longer exist	Optie {}: {} toegewezen objecten bestaan niet meer
@@ -1078,6 +1109,7 @@ Optocoupler	Optocoupler
 Order numbers	Bestelnummers
 Order status	Bestelstatus
 Ordered	Besteld
+Other aspect (#)	Ander aspect (#)
 Other bus device	Overig busapparaat
 Other module	Overige module
 Other properties	Overige eigenschappen
@@ -1160,12 +1192,15 @@ Page property of the property database (by key)	Pagina-eigenschap van de eigensc
 Page structure (=A1+CAB1)	Paginastructuur (=A1+CAB1)
 Page {}	Pagina {}
 Page {} has no single-line symbols	Pagina {} heeft geen eenlijnige symbolen
+Page {} is released: unlock it to rename its devices	Pagina {} is vrijgegeven: ontgrendel deze om de apparaten ervan te hernoemen
 Page {} shows an enclosure that no longer exists	Pagina {} toont een behuizing die niet meer bestaat
 Page {}: its enclosure no longer exists	Pagina {}: de behuizing ervan bestaat niet meer
 Page {}: mounting layout pages stay in the main project	Pagina {}: pagina's van de montagelay-out blijven in het hoofdproject
 Page {}: unknown symbol {}	Pagina {}: onbekend symbool {}
 Pages of subproject {} cannot be taken out again	Pagina's van deelproject {} kunnen niet opnieuw worden afgesplitst
 Pages: names and ranges, e.g. 1-3, 5 (default: all pages)	Pagina's: namen en bereiken, bijv. 1-3, 5 (standaard: alle pagina's)
+Panel 1	Kast 1
+Panel 2	Kast 2
 Panel layout in 3D (IFC)	Kastlay-out in 3D (IFC)
 Panel layout in 3D (IGES)	Kastlay-out in 3D (IGES)
 Panel layout in 3D (JT)	Kastlay-out in 3D (JT)
@@ -1201,6 +1236,7 @@ Photoelectric sensor, diffuse, 4-wire	Foto-elektrische sensor, diffuus, 4-draads
 Photoelectric sensor, retro-reflective, 3-wire	Foto-elektrische sensor, reflectie, 3-draads
 Photoelectric sensor, retro-reflective, 4-wire	Foto-elektrische sensor, reflectie, 4-draads
 Photoresistor (LDR)	Fotoweerstand (LDR)
+Photovoltaics	Fotovoltaïsche systemen
 Pick-up power	Aantrekvermogen
 Pick-up time	Aantrektijd
 Pilot lamp PL (JIS)	Signaallamp PL (JIS)
@@ -1225,6 +1261,7 @@ Plug female socket	Stekkerbus
 Plug male pin	Stekkerpen
 Plug pin and socket	Stekkerpen en -bus
 Plug tag, e.g. -X10 (default: all plugs)	Connectorcode, bijv. -X10 (standaard: alle connectoren)
+Plug, socket outlet	Stekker, wandcontactdoos
 Plug-in jumper	Insteekbrug
 Plug: female socket	Stekker: bus
 Plug: male pin	Stekker: pen
@@ -1272,6 +1309,7 @@ Power supply	Voeding
 Power supply AC/DC	Voeding AC/DC
 Power supply and transformers	Voeding en transformatoren
 Power supply load budget	Belastingsbudget van de voedingen
+Power supply system (feeders as levels)	Energievoorziening (uitgaande velden als niveaus)
 PowerPoint presentation	PowerPoint-presentatie
 Pre-arcing energy	Smeltenergie
 Preset counter, 1 stage	Voorkeuzeteller, 1 trap
@@ -1281,6 +1319,7 @@ Pressure gauge	Manometer
 Pressure line	Drukleiding
 Pressure regulator	Drukregelventiel
 Pressure relief valve	Overdrukventiel
+Pressure sensor	Druksensor
 Pressure switch	Drukschakelaar
 Pressure switch NC	Drukschakelaar verbreekcontact
 Pressure switch NO	Drukschakelaar maakcontact
@@ -1298,7 +1337,7 @@ Process range end	Einde procesbereik
 Process range start	Begin procesbereik
 Procurement	Inkoop
 Procurement order list (CSV)	Bestellijst voor inkoop (CSV)
-Product	Product
+Production line 1	Productielijn 1
 Production of {}{} failed: {}	Productie van {}{} mislukt: {}
 Production wire list (CSV)	Productiedraadlijst (CSV)
 Project description	Projectbeschrijving
@@ -1377,6 +1416,7 @@ Rated short-time withstand current	Nominale kortstondig toelaatbare stroom
 Rated speed	Nominaal toerental
 Rated torque	Nominaal koppel
 Rectangular punch	Rechthoekige stempel
+Rectifier	Gelijkrichter
 Rectifier / inverter AC/DC, bidirectional	Gelijkrichter / omvormer AC/DC, bidirectioneel
 Redline	Redline
 Redundancy	Redundantie
@@ -1410,7 +1450,6 @@ Residual current device 2-pole	Aardlekschakelaar 2-polig
 Residual current device 3-pole	Aardlekschakelaar 3-polig
 Residual current device 4-pole	Aardlekschakelaar 4-polig
 Residual current type	Type aardlekbeveiliging
-Resistor	Weerstand
 Response time	Reactietijd
 Return / exhaust line	Retour- / ontluchtingsleiding
 Revision overview (changes)	Revisieoverzicht (wijzigingen)
@@ -1429,6 +1468,9 @@ Rockwell (Local:1:I.Data.0)	Rockwell (Local:1:I.Data.0)
 Roller switch NC	Rolschakelaar verbreekcontact
 Roller switch NO	Rolschakelaar maakcontact
 Roof top	Dak
+Room 001	Ruimte 001
+Room 002	Ruimte 002
+Room 101	Ruimte 101
 Room floor	Vloer van de ruimte
 Room {} stands outside the plot boundary	Ruimte {} staat buiten de perceelgrens
 Round punch	Ronde stempel
@@ -1447,6 +1489,7 @@ SVG image (one page)	SVG-afbeelding (één pagina)
 Saddle jumper	Zadelbrug
 Safe torque off (STO)	Safe torque off (STO)
 Safety	Veiligheid
+Safety and security	Veiligheid en beveiliging
 Safety category	Veiligheidscategorie
 Safety function {} has no subsystems	Veiligheidsfunctie {} heeft geen subsystemen
 Safety function {} reaches PL {}, PL {} is required	Veiligheidsfunctie {} bereikt PL {}, PL {} is vereist
@@ -1504,6 +1547,7 @@ Semiconductor contactor 3-pole	Halfgeleidermagneetschakelaar 3-polig
 Sensing distance	Schakelafstand
 Sensing principle	Detectieprincipe
 Sensor and measurement	Sensoren en meting
+Sensor, measuring transducer	Sensor, meetomvormer
 Sensors	Sensoren
 Sequential (1, 2, 3 …)	Doorlopend (1, 2, 3 …)
 Serial number	Serienummer
@@ -1549,11 +1593,14 @@ Skipped	Overgeslagen
 Sliding to the left	Schuivend naar links
 Sliding to the right	Schuivend naar rechts
 Smoke alarm	Rookmelder
+Smoke detector	Rookmelder
 Socket outlet	Wandcontactdoos
 Socket outlet three-phase	Wandcontactdoos driefasig
+Socket outlets and power	Wandcontactdozen en krachtstroom
 Socket side (female)	Buszijde (vrouwelijk)
 Soft starter	Softstarter
 Solar charge controller	Zonnelaadregelaar
+Solenoid	Magneetspoel
 Solenoid (NFPA)	Magneetspoel (NFPA)
 Solenoid actuator	Heftmagneet
 Solenoid valve coil	Magneetventielspoel
@@ -1580,6 +1627,9 @@ Start date	Begindatum
 Starting current ratio	Verhouding aanloopstroom
 Starting torque	Aanloopkoppel
 State of the project: draft, in review, approved, released	Status van het project: concept, in beoordeling, goedgekeurd, vrijgegeven
+Station 10: feeding	Station 10: toevoer
+Station 20: assembly	Station 20: assemblage
+Station 30: testing	Station 30: testen
 Station name (PROFINET)	Apparaatnaam (PROFINET)
 Station name {} is used {} times	Stationsnaam {} wordt {} keer gebruikt
 Station {} is not connected to bus {}	Station {} is niet verbonden met bus {}
@@ -1603,11 +1653,13 @@ Structure identifier {} contains the sign {} of a page aspect: page designations
 Structure identifier {} is not defined in the structure management	Structuuraanduiding {} is niet gedefinieerd in het structuurbeheer
 Structure identifier {} must not contain blanks or the signs = + - & # / :	Structuuraanduiding {} mag geen spaties en geen van de tekens = + - & # / : bevatten
 Structure identifiers	Structuuraanduidingen
+Subclasses of the edition of 2009: -KF1 relay, -QA1 contactor, -SF1 push button	Subklassen van de uitgave van 2009: -KF1 relais, -QA1 magneetschakelaar, -SF1 drukknop
 Subnet mask	Subnetmasker
 Subproject {} is already out	Deelproject {} is al afgesplitst
 Subproject {} is being edited outside (since {})	Deelproject {} wordt extern bewerkt (sinds {})
 Subproject {} was not taken out of this project	Deelproject {} is niet uit dit project afgesplitst
 Subproject {}: {} of its pages no longer exist	Deelproject {}: {} van de pagina's bestaan niet meer
+Substation 1	Onderstation 1
 Substitute value	Vervangende waarde
 Subsystem {} has no devices	Subsysteem {} heeft geen apparaten
 Suction line	Zuigleiding
@@ -1617,6 +1669,7 @@ Supplementary bonding	Aanvullende potentiaalvereffening
 Supplementary field	Aanvullend veld
 Supplementary fields	Aanvullende velden
 Suppliers	Leveranciers
+Supply and metering	Voeding en meting
 Supply network	Netvorm
 Supply voltage	Voedingsspanning
 Supply {} V / 50 Hz, TN-S	Voeding {} V / 50 Hz, TN-S
@@ -1640,7 +1693,6 @@ Switching frequency	Schakelfrequentie
 Switching output	Schakeluitgang
 Syntax error in the formula at {}	Syntaxisfout in de formule bij {}
 T-junction on page {} does not fit its wires: it needs one wire in its direction, two across and no connection point there	Het T-stuk op pagina {} past niet bij zijn draden: het heeft één draad in zijn richting, twee dwars en geen aansluitpunt daar nodig
-Table of contents	Inhoudsopgave
 Tabloid landscape	Tabloid liggend
 Tachometer	Toerenteller
 Tank	Tank
@@ -1652,6 +1704,7 @@ Target	Doel
 Temperature	Temperatuur
 Temperature controller	Temperatuurregelaar
 Temperature range	Temperatuurbereik
+Temperature sensor	Temperatuursensor
 Temperature switch	Temperatuurschakelaar
 Temperature switch NC	Temperatuurschakelaar verbreekcontact
 Temperature switch NO (NFPA)	Temperatuurschakelaar maakcontact (NFPA)
@@ -1708,6 +1761,7 @@ The index of the project names no file layout: it was not written by OpenECraft	
 The item is no frame in an opening of a side wall	Het element is geen frame in een opening van een zijwand
 The kind of the devices drawn as {} in floor plans: they stand in their rooms as device connection boxes	Het soort van de apparaten die in plattegronden als {} zijn getekend: ze staan in hun ruimtes als apparaataansluitdozen
 The last page cannot be deleted	De laatste pagina kan niet worden verwijderd
+The letter code scheme needs a name	Het lettercodeschema heeft een naam nodig
 The levels of multi-level terminals: terminals with the same number were put on levels in their order	De niveaus van etageklemmen: klemmen met hetzelfde nummer zijn in hun volgorde op niveaus gezet
 The macro box has no items left	Het macrokader heeft geen elementen meer
 The netlist has no component {} with connected pins	De netlijst heeft geen component {} met aangesloten pennen
@@ -1789,6 +1843,7 @@ Touch sensor, 2-wire	Aanraaksensor, 2-draads
 Touch sensor, 3-wire	Aanraaksensor, 3-draads
 Transformation ratio	Overzetverhouding
 Transformer (single-line)	Transformator (eenlijnig)
+Transformer 1	Transformator 1
 Transformer 1-phase with screen	Transformator 1-fasig met afscherming
 Transformer 1-phase, centre tap	Transformator 1-fasig, middenaftakking
 Transformer 1-phase, multiple taps	Transformator 1-fasig, meerdere aftakkingen
@@ -1827,7 +1882,9 @@ Twin ferrule {} mm² {}	Dubbele adereindhuls {} mm² {}
 Twin ferrules	Dubbele adereindhulzen
 Two connection symbols on page {} lie on the same point	Twee verbindingssymbolen op pagina {} liggen op hetzelfde punt
 Two-way switch (installation)	Wisselschakelaar (installatie)
+Type designation (%)	Typeaanduiding (%)
 Type numbers	Typenummers
+Type of the part (%)	Type van het artikel (%)
 U max (V)	U max (V)
 U mean (V)	U gem. (V)
 U min (V)	U min (V)
@@ -1858,6 +1915,7 @@ Utilization category	Gebruikscategorie
 Vacuum	Vacuüm
 Valve function	Ventielfunctie
 Valve terminal	Ventieleiland
+Valve, solenoid valve	Ventiel, magneetventiel
 Var-hour meter	kvarh-meter
 Varistor	Varistor
 Varmeter	Blindvermogensmeter
@@ -2217,11 +2275,14 @@ yellow	geel
 {}: terminals {} are {} mm above the floor, at least {} mm required	{}: klemmen {} liggen {} mm boven de vloer, minimaal {} mm vereist
 {}: the busbar system with {} bars joins {} conductors ({}): short circuit	{}: het railsysteem met {} rails verbindt {} geleiders ({}): kortsluiting
 {}: the busbar {} of earth electrode {} does not exist	{}: de rail {} van aardelektrode {} bestaat niet
+{}: the class {} has the letter code {} in {}	{}: de klasse {} heeft de lettercode {} in {}
 {}: the cutout for {} reaches over the joint between the door leaves and is cut by hand	{}: de uitsparing voor {} reikt over de naad tussen de deurvleugels en wordt met de hand gemaakt
 {}: the device {} of PV array {} does not exist	{}: het apparaat {} van PV-veld {} bestaat niet
 {}: the earthing busbar {} of PV array {} does not exist	{}: de aardrail {} van PV-veld {} bestaat niet
 {}: the freestanding PV array {} stands on {}	{}: het vrijstaande PV-veld {} staat op {}
 {}: the freestanding PV arrays {} and {} stand on each other	{}: de vrijstaande PV-velden {} en {} overlappen elkaar
+{}: the further designation {} is not a reference designation	{}: de verdere aanduiding {} is geen referentieaanduiding
+{}: the further designation {} is the tag of another device	{}: de verdere aanduiding {} is de aanduiding van een ander apparaat
 {}: the generator junction box {} of PV array {} does not exist	{}: de generatoraansluitkast {} van PV-veld {} bestaat niet
 {}: the lightning protection has no earth electrode	{}: de bliksembeveiliging heeft geen aardelektrode
 {}: the lightning protection has no walls to run along: the building has no rooms or roofs	{}: de bliksembeveiliging heeft geen muren om langs te lopen: het gebouw heeft geen ruimten of daken
@@ -2230,6 +2291,7 @@ yellow	geel
 {}: the strings of PV array {} connect {} modules, the array has {}	{}: de strings van PV-veld {} verbinden {} modules, het veld heeft er {}
 {}: the {} ({} x {} mm) is larger than the working area of {}	{}: {} ({} x {} mm) is groter dan het werkbereik van {}
 {}: the {} is {} mm thick, {} takes at most {} mm	{}: {} is {} mm dik, {} verwerkt maximaal {} mm
+{}: there is no letter-code class {}	{}: er is geen lettercodeklasse {}
 {}: voltage drop {} V ({} %) above {} %	{}: spanningsval {} V ({} %) boven {} %
 {}: wire colour {} differs from the potential definition ({})	{}: draadkleur {} wijkt af van de potentiaaldefinitie ({})
 {}: wire without core designation	{}: draad zonder aderbenaming

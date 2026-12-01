@@ -9,6 +9,7 @@ Adds an image (e.g. the company logo) to a title block of the project; without a
 Adds the company's form library of the parts server (title blocks, report schemes, plot frames) to the project	部品サーバーの会社のフォームライブラリ（表題欄、レポートスキーム、図枠）をプロジェクトに追加します
 Adds the definitions and schemes of a property library file to the project	プロパティライブラリファイルの定義とスキームをプロジェクトに追加します
 All project files of a folder	フォルダー内のすべてのプロジェクトファイル
+Also list the code of every object class	各オブジェクトクラスのコードも一覧表示
 Also return the facets: values of groups, manufacturers, catalogs, lifecycle and technical data with their counts	ファセット (グループ、メーカー、カタログ、ライフサイクル、技術データの値とその件数) も返す
 Also save the project in this local file	プロジェクトをこのローカルファイルにも保存
 Also take over values changed on both sides since the last export	前回のエクスポート以降に両側で変更された値も反映
@@ -126,6 +127,7 @@ Lists the exports (built-in and of plugins): name for export, title, file extens
 Lists the folders and files of a Vault folder, or searches the file properties below it (or in the whole vault)	Vault フォルダーのフォルダーとファイルを一覧表示するか、その下 (または Vault 全体) のファイルプロパティを検索します
 Lists the project templates (the bundled ones and those of the templates folder: --templates / OPENECRAFT_TEMPLATES) with their parameters, formulas and the pages a condition leaves out	プロジェクトテンプレート (組み込みのものとテンプレートフォルダーのもの: --templates / OPENECRAFT_TEMPLATES) を、パラメーター、数式、条件によって除外されるページとともに一覧表示します
 Lists the reports (built-in and of plugins): name for report and title	レポート (組み込みおよびプラグイン) を一覧表示します: report 用の名前とタイトル
+Lists the schemes of letter codes for device tags (IEC 81346-2 and those of plugins) and the one of the project; with scheme, chooses the one new devices get and the check compares the tags with	デバイスタグの英字コード方式（IEC 81346-2 とプラグインのもの）とプロジェクトの方式を一覧表示します。scheme を指定すると、新しいデバイスが使い、チェックがタグと比較する方式を選択します
 Lists the users of the parts server (administrators only)	部品サーバーのユーザーを一覧表示します (管理者のみ)
 Loaded plugins (built-in and from the plugin folders of --plugins / OPENECRAFT_PLUGINS) with their commands, checks, reports and exports; enables or disables one for this session	読み込まれたプラグイン (組み込み、および --plugins / OPENECRAFT_PLUGINS のプラグインフォルダーから) とそのコマンド、チェック、レポート、エクスポート。このセッションでプラグインを有効化または無効化します
 Local file to put into the vault	Vault に格納するローカルファイル
@@ -139,6 +141,7 @@ Name of a built-in template (list_structure_templates)	組み込みテンプレ�
 Name of a template (list_project_templates) or a template file	テンプレートの名前 (list_project_templates) またはテンプレートファイル
 Name of the importer (default: chosen by the extension)	インポーターの名前 (既定: 拡張子で選択)
 Name of the knowledge vault (default Vault)	ナレッジ Vault の名前 (既定 Vault)
+Name of the scheme to choose; none = the letters of the symbols, unchecked	選択する方式の名前。none = シンボルの英字（チェックなし）
 Name of the template (default: its template name, otherwise the project name)	テンプレートの名前 (既定: テンプレート名、なければプロジェクト名)
 New accounts wait for the approval of an administrator (true) or sign in at once (false)	新しいアカウントは管理者の承認を待つ (true) か、そのままサインインする (false)
 New file name (save as)	新しいファイル名 (名前を付けて保存)
@@ -209,6 +212,7 @@ Redoes the last undone change	最後に元に戻した変更をやり直しま�
 Remove the grants of the user or group (only of this role and scope, if given)	ユーザーまたはグループの付与を削除 (指定した場合はこのロールとスコープのみ)
 Remove the parts assigned so far	これまでに割り当てた部品を削除
 Removes a file from a part on the parts server	部品サーバー上の部品からファイルを削除します
+Rename the devices whose letters do not fit the scheme	英字がスキームに適合しないデバイスの名前を変更
 Replace a template of the same name	同じ名前のテンプレートを置き換える
 Replace the file at path if it exists	path のファイルが存在する場合は置き換える
 Replace the project parts by their newer server versions	プロジェクト部品をサーバーの新しいバージョンに置き換える
@@ -276,6 +280,7 @@ Undoes the last change	最後の変更を元に戻します
 Unknown command: {}. Run openecraft-cli help for a list.	不明なコマンド: {}。一覧は openecraft-cli help で表示できます。
 Unknown example {}: see list_examples	不明なサンプル {}：list_examples を参照
 Unknown format {}: give oec, oecp or oecz	不明な形式 {}: oec、oecp、oecz のいずれかを指定してください
+Unknown letter code scheme: {}	不明な英字コードスキーム: {}
 Unknown page type: {} (schematic, overview, graphic, cover, mounting, drilling, installation_plan or a report of list_reports)	不明なページの種類: {} (schematic、overview、graphic、cover、installation_plan、または list_reports のレポート)
 Unknown part {} (parts server: {})	不明な部品 {} (部品サーバー: {})
 Unknown plugin: {}	不明なプラグイン: {}

@@ -1,8 +1,11 @@
 # English<TAB>Italiano – the website (website/): the page and its demos (texts without a line are shown in English). Sorted by the English text: cargo run -p openecraft-i18n --example tidy
 20 languages, switched while working: menus, generated reports and check messages follow at once.	20 lingue, da cambiare mentre lavorate: menu, report generati e messaggi di verifica seguono subito.
+2009, one letter	2009, una lettera
+2009, two letters	2009, due lettere
 3D	3D
 3D models	Modelli 3D
 A click in a room puts them on the nearest wall at their mounting height or on the ceiling, drawn with the symbols of installation plans after IEC 60617-11.	Un clic in un locale li posiziona sulla parete più vicina alla loro altezza di montaggio o sul soffitto, disegnati con i simboli dei piani di installazione secondo IEC 60617-11.
+A code has up to three letters: the main class, a subclass and a class below it, as in B, BG and BGB for a position switch. A tag may use the level that is precise enough.	Un codice ha fino a tre lettere: la classe principale, una sottoclasse e una classe al di sotto di essa, come B, BG e BGB per un interruttore di posizione. Una sigla può usare il livello sufficientemente preciso.
 A command line, an MCP server for AI agents and plugins in any language add checks, reports, exports and commands.	Una riga di comando, un server MCP per agenti IA e plugin in qualsiasi linguaggio aggiungono verifiche, report, esportazioni e comandi.
 A community project for many years	Un progetto comunitario da molti anni
 A free, open source alternative to AutoCAD Electrical	Un'alternativa libera e open source ad AutoCAD Electrical
@@ -13,23 +16,31 @@ A link that opens this example at this place. Your changes are not part of it.	U
 A look inside	Uno sguardo all'interno
 A minute with OpenECraft: from the schematic to the panel in 3D	Un minuto con OpenECraft: dallo schema al quadro in 3D
 A parts database with mounting data and 3D models, imports from EDZ, BMEcat and STEP, shared through the parts server.	Un database di articoli con dati di montaggio e modelli 3D, importazioni da EDZ, BMEcat e STEP, condiviso tramite il server degli articoli.
+A project chooses its letter codes: IEC 81346-2 of 2009 with one or two letters, of 2019, or the older DIN 40719-2. The check reports tags that do not fit, and the devices can be renamed at once.	Un progetto sceglie i propri codici letterali: IEC 81346-2 del 2009 con una o due lettere, del 2019 oppure la precedente DIN 40719-2. La verifica segnala le sigle non conformi e i dispositivi possono essere rinominati in un colpo solo.
+A reference designation names one object of a plant so that everyone means the same: =A1+CAB1-K1 is the device K1 that serves the function A1 and sits in the cabinet CAB1.	Una designazione di riferimento identifica un oggetto di un impianto in modo che tutti intendano la stessa cosa: =A1+CAB1-K1 è il dispositivo K1 che svolge la funzione A1 e si trova nel quadro CAB1.
 A scan or PDF of the drawing goes under a level, to scale by measuring one dimension. Find rooms detects the walls, doors and windows, Make rooms turns them into rooms.	Una scansione o un PDF del disegno va sotto un piano, in scala misurando una quota. Rileva locali trova le pareti, le porte e le finestre, Crea locali le trasforma in locali.
 A schematic page of the demo project, drawn by OpenECraft	Una pagina di schema del progetto demo, disegnata da OpenECraft
 A tutorial from the first page	Un tutorial dalla prima pagina
+A view the project defines for itself	Una vista che il progetto definisce per sé
 About 330 IEC 60617 symbols, NFPA, GB, GOST and JIS sets, fluid power, P&ID and installation plans, and an editor for your own symbols.	Circa 330 simboli IEC 60617, set NFPA, GB, GOST e JIS, fluidica, P&ID e piani di installazione, e un editor per i propri simboli.
 All documents in the repository	Tutti i documenti nel repository
 All of it is in the current release and described in the documentation.	Tutto questo è nella versione attuale ed è descritto nella documentazione.
 Answers about OpenECraft: is it free, where does it run, can it read EPLAN and DWG data, does it work offline, and is it ready for real projects?	Risposte su OpenECraft: è gratuito, dove funziona, legge dati EPLAN e DWG, funziona offline ed è pronto per progetti reali?
+Arrangement drawing of equipment	Disegno di disposizione delle apparecchiature
 Ask questions, show your projects and talk with other users and the developers on the Discord server of the project.	Fai domande, mostra i tuoi progetti e parla con altri utenti e con gli sviluppatori sul server Discord del progetto.
+Aspect	Aspetto
+Aspects and their signs	Aspetti e relativi segni
 At a glance	In sintesi
 AutoCAD Electrical adds electrical controls design to AutoCAD. OpenECraft is a program of its own for the same work: device-oriented schematics, reports and the panel in 3D, free and on any operating system. It is young, and this page says where.	AutoCAD Electrical aggiunge ad AutoCAD la progettazione dei comandi elettrici. OpenECraft è un programma a sé per lo stesso lavoro: schemi orientati ai dispositivi, report e il quadro in 3D, gratuito e su qualsiasi sistema operativo. È giovane, e questa pagina dice in che cosa.
 Autodesk, AutoCAD and DWG are trademarks of Autodesk, Inc. OpenECraft is not affiliated with Autodesk.	Autodesk, AutoCAD e DWG sono marchi di Autodesk, Inc. OpenECraft non è affiliato ad Autodesk.
+Basic rules: aspects, levels, designation of relations	Regole di base: aspetti, livelli, designazione delle relazioni
 Before you switch	Prima di passare
 Bill of materials, terminal, cable and plug diagrams as live pages, own drawn forms and a project check that follows every change.	Distinta base, schemi di morsetti, cavi e connettori come pagine sempre aggiornate, moduli disegnati in proprio e una verifica del progetto che segue ogni modifica.
 Both are free and open source. QElectroTech is a long-standing program for drawing electrical schematics. OpenECraft is younger and device-oriented: the schematic is a model that writes the reports, checks itself and carries on into the panel layout.	Entrambi sono gratuiti e open source. QElectroTech è un programma affermato da tempo per disegnare schemi elettrici. OpenECraft è più giovane e orientato ai dispositivi: lo schema è un modello che scrive i report, si verifica da solo e prosegue nel layout del quadro.
 Browse the symbols	Sfoglia i simboli
 Building installation	Impianti negli edifici
 Built for scripts and AI agents	Fatto per script e agenti IA
+Cable diagrams	Schemi cavi
 Cable length and voltage drop	Lunghezza dei cavi e caduta di tensione
 Calculate	Calcola
 Calculate the voltage drop	Calcola la caduta di tensione
@@ -39,7 +50,9 @@ Categories	Categorie
 Chat on Discord	Chat su Discord
 Choose Insert as report page to put the diagram into the project. The pages update when the schematic changes.	Scegliete Inserisci come pagina di report per mettere lo schema nel progetto. Le pagine si aggiornano quando lo schema cambia.
 Choose a file first	Scegliete prima un file
+Circuit diagram	Schema elettrico
 Circuits as a single-line diagram	Circuiti come schema unifilare
+Classes of objects and their letter codes	Classi di oggetti e relativi codici letterali
 Click to explore the panel	Fare clic per esplorare il quadro
 Click to work in the editor	Fare clic per lavorare nell'editor
 Climate of the enclosure	Clima dell'armadio
@@ -48,10 +61,13 @@ Coils and contacts form one device with live cross references and contact images
 Coming from EPLAN or AutoCAD Electrical	Se venite da EPLAN o AutoCAD Electrical
 Command line and MCP	Riga di comando e MCP
 Commercial, proprietary	Commerciale, proprietario
+Common devices in the four ways of writing	Dispositivi comuni nelle quattro notazioni
 Community	Comunità
 Comparison	Confronto
 Concepts: devices with tags, structure identifiers after IEC 81346, cross references, macros and generated report pages, as in other device-oriented tools.	Concetti: dispositivi con sigle, identificatori di struttura secondo IEC 81346, riferimenti incrociati, macro e pagine di report generate, come in altri strumenti orientati ai dispositivi.
 Conductor sizing, short circuit and selectivity, load calculation, EMC and safety functions after ISO 13849-1.	Dimensionamento dei conduttori, cortocircuito e selettività, calcolo dei carichi, EMC e funzioni di sicurezza secondo ISO 13849-1.
+Connection and terminal diagrams	Schemi di collegamento e schemi morsetti
+Construction works and building services (RDS-CW)	Opere di costruzione e impianti tecnici degli edifici (RDS-CW)
 Copy link	Copia link
 Copy this link:	Copiate questo link:
 Cost and license	Costo e licenza
@@ -72,6 +88,7 @@ Device-oriented electrical engineering; panel layout in 3D, fluid power and more
 Device-oriented schematics	Schemi orientati ai dispositivi
 Devices at real size on rails and plates, virtual wiring with duct fill levels, drilling data, enclosure climate, rooms and buildings.	Dispositivi in dimensioni reali su guide e piastre, cablatura virtuale con grado di riempimento delle canaline, dati di foratura, clima dell'armadio, locali ed edifici.
 Distribution boards	Quadri di distribuzione
+Document kinds of IEC 61355	Tipi di documento della IEC 61355
 Does OpenECraft work offline?	OpenECraft funziona offline?
 Download the PDF	Scarica il PDF
 Download the latest release	Scarica l'ultima versione
@@ -89,7 +106,9 @@ EPLAN Electric P8 is the established tool of control panel engineering. OpenECra
 EPLAN and EPLAN Electric P8 are trademarks of EPLAN GmbH & Co. KG. Autodesk, AutoCAD and AutoCAD Electrical are trademarks of Autodesk, Inc. QElectroTech is the name of an independent open source project.	EPLAN ed EPLAN Electric P8 sono marchi di EPLAN GmbH & Co. KG. Autodesk, AutoCAD e AutoCAD Electrical sono marchi di Autodesk, Inc. QElectroTech è il nome di un progetto open source indipendente.
 EPLAN is a trademark of EPLAN GmbH & Co. KG. OpenECraft is not affiliated with EPLAN.	EPLAN è un marchio di EPLAN GmbH & Co. KG. OpenECraft non è affiliato a EPLAN.
 EPLAN parts XML, BMEcat catalogs and the CSV and JSON parts files of OpenECraft.	XML degli articoli EPLAN, cataloghi BMEcat e i file di articoli CSV e JSON di OpenECraft.
+Each aspect is a tree: an identifier can have levels, as in =A1.P2 for the second pump of the plant A1.	Ogni aspetto è un albero: un identificatore può avere livelli, come =A1.P2 per la seconda pompa dell'impianto A1.
 Each example builds on the one before: from push buttons and lamps through a self-holding relay and a star-delta starter to PLC, panel layout and whole buildings.	Ogni esempio si basa sul precedente: da pulsanti e lampade, passando per un relè con autoritenuta e un avviamento stella-triangolo, fino a PLC, layout del quadro e interi edifici.
+Edition	Edizione
 Electrical CAD for schematics, cabinet layouts and building installation	CAD elettrico per schemi, layout dei quadri e impianti negli edifici
 Electrical CAD with disciplines for control cabinets, building automation and electrical installation	CAD elettrico con discipline per quadri di comando, automazione degli edifici e impianti elettrici
 Electrical controls design as a toolset of AutoCAD	Progettazione elettrica di comandi come set di strumenti di AutoCAD
@@ -187,6 +206,7 @@ IEC 60617 for schematics, with NFPA, GB, GOST and JIS sets, ISO 1219 for fluid p
 IEC 60617 symbols, structure identifiers after IEC 81346 and reports as in industry, so what is learned carries over to other tools.	Simboli IEC 60617, identificatori di struttura secondo IEC 81346 e report come nell'industria, così ciò che si impara vale anche per altri strumenti.
 Import parts into Devices › Parts management from CSV, BMEcat, EPLAN parts XML or EDZ files, or use the example catalog.	Importate gli articoli in Dispositivi › Gestione articoli da file CSV, BMEcat, XML degli articoli EPLAN o EDZ, oppure usate il catalogo di esempio.
 In Master data › Forms, switch the terminal diagram to its graphical form or choose its columns.	In Dati di base › Moduli, passate lo schema morsetti alla forma grafica o scegliete le sue colonne.
+In OpenECraft a project chooses one of these schemes in the structure management: new devices get its letters, the check reports the tags that do not fit, and one click renames them. Plugins add the schemes of a company.	In OpenECraft un progetto sceglie uno di questi schemi nella gestione strutture: i nuovi dispositivi ricevono le sue lettere, la verifica segnala le sigle non conformi e un clic le rinomina. I plugin aggiungono gli schemi di un'azienda.
 In OpenECraft an imported drawing becomes the graphics of a schematic page, and every page of a project is exported as DXF or DWG.	In OpenECraft un disegno importato diventa la grafica di una pagina di schema, e ogni pagina di un progetto viene esportata come DXF o DWG.
 In OpenECraft the terminal diagram is a report: it is written from the terminals of the schematic and follows every change. You draw the circuit, not the list.	In OpenECraft lo schema morsetti è un report: viene scritto a partire dai morsetti dello schema e segue ogni modifica. Voi disegnate il circuito, non la lista.
 In a project file on your computer. Nothing is uploaded. A team can run the project server in its own network to work on shared projects.	In un file di progetto sul vostro computer. Nulla viene caricato. Un team può eseguire il server di progetto nella propria rete per lavorare su progetti condivisi.
@@ -224,6 +244,9 @@ Look at a DXF or DWG drawing and save it as SVG, PDF or the other of the two for
 Looking for a free alternative to EPLAN Electric P8 or AutoCAD Electrical, or for more than drawing schematics? Here is how OpenECraft compares: what it does, what the others are known for, and where OpenECraft is still young.	Cercate un'alternativa gratuita a EPLAN Electric P8 o AutoCAD Electrical, o qualcosa di più del semplice disegno di schemi? Ecco come si confronta OpenECraft: cosa fa, per cosa sono noti gli altri e dove OpenECraft è ancora giovane.
 Looking for an open source alternative to EPLAN or AutoCAD Electrical? How OpenECraft compares in license, platforms and features, and where it is still young.	Cercate un'alternativa open source a EPLAN o AutoCAD Electrical? Come si confronta OpenECraft per licenza, piattaforme e funzioni, e dove è ancora giovane.
 Made for your work	Fatto per il vostro lavoro
+Manufacturing and processing systems (RDS-MS)	Sistemi di produzione e lavorazione (RDS-MS)
+Many CAE programs add two signs that build on the standard: == for a functional assignment above the functions and ++ for the installation site above the locations.	Molti programmi CAE aggiungono due segni basati sulla norma: == per un'assegnazione funzionale al di sopra delle funzioni e ++ per il sito di installazione al di sopra dei luoghi.
+Many codes of two letters stay as they were. Some move: a push button is -SF in the edition of 2009 and -SJ in the edition of 2019, a brake -QL and -RL.	Molti codici di due lettere restano invariati. Alcuni cambiano: un pulsante è -SF nell'edizione 2009 e -SJ nell'edizione 2019, un freno -QL e -RL.
 Maturity	Maturità
 Menu	Menu
 More examples	Altri esempi
@@ -295,6 +318,8 @@ PDF, DXF, DWG and SVG; the panel as glTF, STEP, IGES, IFC and JT; connectors for
 PLC and automation	PLC e automazione
 Page not found	Pagina non trovata
 Page not found – OpenECraft	Pagina non trovata – OpenECraft
+Pages and structure boxes carry the aspects, devices take them, and tags show only what differs from their page.	Le pagine e i riquadri di struttura portano gli aspetti, i dispositivi li ereditano e le sigle mostrano solo ciò che differisce dalla loro pagina.
+Pages carry a document kind with codes of the project, and the navigator groups the devices by their type as well.	Le pagine hanno un tipo di documento con codici del progetto, e il navigatore raggruppa anche i dispositivi per tipo.
 Paid license	Licenza a pagamento
 Panel builders	Quadristi
 Panel layout in 3D	Layout del quadro in 3D
@@ -302,6 +327,7 @@ Parts and data portal	Articoli e portale dati
 Parts come in from CSV, BMEcat, EPLAN parts XML and EDZ files, with STEP models for the panel.	Gli articoli arrivano da file CSV, BMEcat, XML degli articoli EPLAN ed EDZ, con modelli STEP per il quadro.
 Parts file (EDZ, XML, CSV, JSON)	File di articoli (EDZ, XML, CSV, JSON)
 Parts in the documentation	Gli articoli nella documentazione
+Parts list	Elenco componenti
 Parts server, project server and the web editor as Docker images for your own network.	Server degli articoli, server di progetto e l'editor web come immagini Docker per la vostra rete.
 Parts: EDZ files of the EPLAN Data Portal and EPLAN XML part files are imported with their data; the 2D window macros of EDZ files become symbols and their 3D macros the 3D model of the part.	Articoli: i file EDZ dell'EPLAN Data Portal e i file di articoli EPLAN XML vengono importati con i loro dati; le macro finestra 2D dei file EDZ diventano simboli e le loro macro 3D il modello 3D dell'articolo.
 Pick DXF or DWG. The drawing has the pages with their frames, symbols, wires and texts.	Scegliete DXF o DWG. Il disegno contiene le pagine con le loro cornici, i simboli, i conduttori e i testi.
@@ -311,6 +337,7 @@ Platforms	Piattaforme
 Platforms and data	Piattaforme e dati
 Pneumatic and hydraulic circuits linked to the electrics, wire harnesses with KBL export and nailboards.	Circuiti pneumatici e idraulici collegati alla parte elettrica, cablaggi con esportazione KBL e tavole di cablaggio.
 Potentials with colours and cross-sections, cables with cores, automatic wire, device and page numbering.	Potenziali con colori e sezioni, cavi con anime, numerazione automatica di conduttori, dispositivi e pagine.
+Power supply systems (RDS-PS)	Sistemi di alimentazione elettrica (RDS-PS)
 Production data	Dati di produzione
 Project check	Verifica del progetto
 Projects of other electrical CAD programs cannot be imported yet; a project is drawn anew in OpenECraft.	I progetti di altri programmi di CAD elettrico non possono ancora essere importati; un progetto viene ridisegnato in OpenECraft.
@@ -319,10 +346,14 @@ Public	Pubblico
 Push button	Pulsante
 QElectroTech is the name of an independent open source project. OpenECraft is not affiliated with it.	QElectroTech è il nome di un progetto open source indipendente. OpenECraft non vi è affiliato.
 Questions and answers about OpenECraft	Domande e risposte su OpenECraft
+Read about the designations	Scopri le designazioni
 Read the answers	Leggi le risposte
 Read the documentation	Leggi la documentazione
 Read the guides	Leggi le guide
 Read the news	Leggi le novità
+Reference designations	Designazioni di riferimento
+Reference designations after IEC 81346	Designazioni di riferimento secondo IEC 81346
+Reference designations after IEC 81346 – OpenECraft	Designazioni di riferimento secondo IEC 81346 – OpenECraft
 Report a problem	Segnala un problema
 Reports and checks	Report e verifiche
 Reports that write themselves	Report che si scrivono da soli
@@ -355,6 +386,7 @@ Sheet {} of the example: {}	Foglio {} dell'esempio: {}
 Short guides for common tasks in OpenECraft: terminal diagram, wire list, bill of materials and DXF or DWG export, each with a live demo to try.	Guide brevi per le attività comuni in OpenECraft: schema morsetti, lista conduttori, distinta base ed esportazione DXF o DWG, ciascuna con una demo dal vivo da provare.
 Short guides for the documents a control cabinet needs. Each opens the live demo at the step it describes, so you can try it before you install anything.	Guide brevi per i documenti di cui un quadro di comando ha bisogno. Ognuna apre la demo dal vivo al passo che descrive, così potete provare prima di installare qualsiasi cosa.
 Short guides: terminal diagram, wire list, bill of materials, DXF and DWG export.	Guide brevi: schema morsetti, lista conduttori, distinta base, esportazione DXF e DWG.
+Sign	Segno
 Single functions of OpenECraft for a value or a file of your own. They run in your browser with the code of the editor: nothing is uploaded, and nothing needs an account.	Singole funzioni di OpenECraft per un vostro valore o un vostro file. Vengono eseguite nel vostro browser con il codice dell'editor: nulla viene caricato e nulla richiede un account.
 Single-phase or DC	Monofase o CC
 Size of the drawing	Dimensioni del disegno
@@ -372,6 +404,7 @@ Tap to explore the panel	Toccare per esplorare il quadro
 Tap to work in the editor	Toccare per lavorare nell'editor
 Teach electrical planning with free, open source CAE software that runs in the browser: a tutorial, example projects from the first circuit up and 20 languages.	Insegnate la progettazione elettrica con un software CAE gratuito e open source che funziona nel browser: un tutorial, progetti di esempio dal primo circuito e 20 lingue.
 Teams and revisions	Team e revisioni
+Templates start the structure of a machine, a manufacturing line, a power supply system or a building.	I modelli avviano la struttura di una macchina, di una linea di produzione, di un sistema di alimentazione o di un edificio.
 Terminals with the same tag form a strip; the terminal diagram lists every terminal with both of its sides.	I morsetti con la stessa sigla formano una morsettiera; lo schema morsetti elenca ogni morsetto con entrambi i lati.
 Terminals, plugs and PLC in the documentation	Morsetti, connettori e PLC nella documentazione
 Terminals, plugs, PLC	Morsetti, connettori, PLC
@@ -379,8 +412,11 @@ The Connection list shows the connections of a schematic that has no panel layou
 The Strips / plugs navigator shows each strip in rail order; a click shows a placed terminal in the schematic.	Il navigatore Morsettiere / connettori mostra ogni morsettiera nell'ordine della guida; un clic mostra un morsetto posizionato nello schema.
 The bill of materials sums the parts of the devices, terminals, cables, harnesses, panel layout material, ferrules and marker material.	La distinta base somma gli articoli dei dispositivi, dei morsetti, dei cavi, dei cablaggi, del materiale del layout del quadro, dei puntalini e del materiale di marcatura.
 The calculations in the documentation	I calcoli nella documentazione
+The classes are named after the inherent function of the object, what it does by its nature, and not after the use it has in one plant.	Le classi prendono il nome dalla funzione intrinseca dell'oggetto, ciò che fa per sua natura, e non dall'uso che ha in un impianto.
 The demo could not start in this browser. It needs WebGL and WebAssembly.	Impossibile avviare la demo in questo browser. Richiede WebGL e WebAssembly.
+The device itself is the last level of the product aspect: its letter code after IEC 81346-2 says what it is for, its number tells it apart.	Il dispositivo stesso è l'ultimo livello dell'aspetto prodotto: il suo codice letterale secondo IEC 81346-2 dice a cosa serve, il suo numero lo distingue.
 The drawing is put on a page as OpenECraft imports it into a project: a drawing larger than the sheet is scaled to fit.	Il disegno viene messo su una pagina così come OpenECraft lo importa in un progetto: un disegno più grande del foglio viene ridotto per adattarlo.
+The edition of 2019	L'edizione 2019
 The example projects include a conveyor with PLC and control cabinet, a pump station with structure identifiers, two bayed floor-standing enclosures with busbars and climate, and the main low-voltage distribution of an industrial plant. Open them in the live demo or in the web editor.	I progetti di esempio comprendono un nastro trasportatore con PLC e quadro elettrico, una stazione di pompaggio con identificatori di struttura, due armadi a pavimento affiancati con sbarre e clima, e il quadro generale di bassa tensione di uno stabilimento industriale. Apriteli nella demo dal vivo o nell'editor web.
 The example projects with their sheets as pictures, their PDF and a link that opens them in the live demo.	I progetti di esempio con i loro fogli come immagini, il loro PDF e un link che li apre nella demo dal vivo.
 The examples include building services with water supply and PV storage, transformer-rated metering with PV and grid protection, and an office building with roof, stair and installation.	Gli esempi comprendono gli impianti tecnici di un edificio con approvvigionamento idrico e accumulo FV, una misura indiretta con FV e protezione di interfaccia, e un edificio per uffici con tetto, scala e impianto.
@@ -390,13 +426,17 @@ The first {} of {} parts	I primi {} di {} articoli
 The first {} of {} rows	Le prime {} di {} righe
 The full editor as a web application. Nothing to install, your projects stay on your computer.	L'editor completo come applicazione web. Niente da installare, i vostri progetti restano sul vostro computer.
 The items become devices with tags in their rooms, and a generated single-line page shows every circuit with its protective device and cable.	Gli elementi diventano dispositivi con sigle nei loro locali, e una pagina unifilare generata mostra ogni circuito con il suo dispositivo di protezione e il suo cavo.
+The letter N stands for covering objects, and spaces such as rooms have a classification of their own.	La lettera N indica gli oggetti di copertura, e gli spazi come i locali hanno una classificazione propria.
 The limit is yours to set: 3 % is common for lighting and 5 % for other loads, and the regulations of your country decide.	Il limite lo stabilite voi: il 3 % è comune per l'illuminazione e il 5 % per gli altri carichi, e decidono le norme del vostro paese.
 The links to the source code, the downloads and the documentation lead to other sites, which have privacy notices of their own.	I collegamenti al codice sorgente, ai download e alla documentazione portano ad altri siti, che hanno proprie informative sulla privacy.
 The live demo runs the editor's own code in your browser; the web editor is the whole program, nothing to install.	La demo dal vivo esegue il codice stesso dell'editor nel vostro browser; l'editor web è il programma completo, niente da installare.
 The live demos, the console and the exports run in your browser. The project you edit here is not sent anywhere.	Le demo dal vivo, la console e le esportazioni vengono eseguite nel vostro browser. Il progetto che modificate qui non viene inviato da nessuna parte.
 The name is used only to compare, and what this page says about the other product is general public information as of November 2026.	Il nome è usato solo a scopo di confronto, e ciò che questa pagina dice dell'altro prodotto sono informazioni pubbliche generali aggiornate a novembre 2026.
+The page gives the general content of the standards in our own words. It does not replace the standards, which alone are binding.	La pagina riporta il contenuto generale delle norme con parole nostre. Non sostituisce le norme, che sono le sole vincolanti.
+The pages of a project carry a document kind after the sign &: a technical area (E for electrical engineering) and the class of the document. The full name of a page, =A1+CAB1&EFS/3, says what the page is about and what kind of drawing it is.	Le pagine di un progetto riportano un tipo di documento dopo il segno &: un'area tecnica (E per l'elettrotecnica) e la classe del documento. Il nome completo di una pagina, =A1+CAB1&EFS/3, dice di cosa tratta la pagina e che tipo di disegno è.
 The panel in 3D	Il quadro in 3D
 The parts of all devices, terminals, cables and the panel, summed into one list.	Gli articoli di tutti i dispositivi, dei morsetti, dei cavi e del quadro, sommati in un'unica lista.
+The parts of the series	Le parti della serie
 The project check follows every change and leads to the place of each message, so students see their mistakes at once.	La verifica del progetto segue ogni modifica e porta al punto di ogni messaggio, così gli studenti vedono subito i loro errori.
 The reactance of the cable is taken as 0.08 mΩ per metre. It matters for large cross-sections and a low power factor.	La reattanza del cavo è assunta pari a 0,08 mΩ al metro. Conta per le sezioni grandi e con un fattore di potenza basso.
 The resistivity is the one of the conductor in operation, 1.25 times its value at 20 °C (IEC 60364-5-52): 0.0225 Ω·mm²/m for copper and 0.036 Ω·mm²/m for aluminium.	La resistività è quella del conduttore in esercizio, 1,25 volte il suo valore a 20 °C (IEC 60364-5-52): 0,0225 Ω·mm²/m per il rame e 0,036 Ω·mm²/m per l'alluminio.
@@ -405,6 +445,8 @@ The routed wires as a checklist for the workshop, with the current wire in 3D, i
 The same export is a command of the command line and the MCP server, so a script can write the drawings of every project.	La stessa esportazione è un comando della riga di comando e del server MCP, così uno script può scrivere i disegni di ogni progetto.
 The same project, seen in the workshop: enclosure, rails, ducts and devices at real size, with the wires routed through the ducts. Switch between the enclosures, the rooms and the site of an example.	Lo stesso progetto, visto in officina: armadio, guide, canaline e dispositivi in dimensioni reali, con i conduttori instradati nelle canaline. Passate dagli armadi ai locali e al lotto di un esempio.
 The schematic editor with ribbon and page navigator	L'editor di schemi con barra multifunzione e navigatore delle pagine
+The series replaced IEC 61346 and, in Germany, DIN 40719-2. Older schematics still show its letters, such as -H1 for a signal lamp and -V1 for a diode.	La serie ha sostituito la IEC 61346 e, in Germania, la DIN 40719-2. Gli schemi più vecchi ne mostrano ancora le lettere, come -H1 per una lampada di segnalazione e -V1 per un diodo.
+The structure management defines the identifiers with their descriptions and shows their levels as a tree, as the navigator does with pages and devices.	La gestione strutture definisce gli identificatori con le loro descrizioni e ne mostra i livelli ad albero, come fa il navigatore con pagine e dispositivi.
 The symbol library of OpenECraft, the free open source electrical CAE: IEC 60617, NFPA, GB, GOST, JIS, fluid power, P&ID and installation plan symbols.	La libreria di simboli di OpenECraft, il CAE elettrico libero e open source: simboli IEC 60617, NFPA, GB, GOST, JIS, di fluidica, P&ID e piani di installazione.
 The symbol library, the example projects, tools for your own files, guides, the documentation and the news.	La libreria di simboli, i progetti di esempio, strumenti per i vostri file, guide, la documentazione e le novità.
 The table shows the main data of at most 500 parts; the CSV and JSON files have all parts with all their data.	La tabella mostra i dati principali di al massimo 500 articoli; i file CSV e JSON contengono tutti gli articoli con tutti i loro dati.
@@ -445,13 +487,18 @@ Voltage drop calculator, DXF and DWG viewer, EDZ and parts file viewer: in your 
 Voltage drop in percent	Caduta di tensione in percentuale
 WSCAD is a trademark of WSCAD GmbH. OpenECraft is not affiliated with WSCAD.	WSCAD è un marchio di WSCAD GmbH. OpenECraft non è affiliato a WSCAD.
 WSCAD is an established electrical CAD for control cabinets, building automation and installation. OpenECraft covers schematics, the panel in 3D and installation plans in one free program for any operating system. It is young, and this page says where.	WSCAD è un CAD elettrico affermato per quadri di comando, automazione degli edifici e impianti. OpenECraft copre schemi, il quadro in 3D e piani di installazione in un solo programma gratuito per qualsiasi sistema operativo. È giovane, e questa pagina dice in che cosa.
+What =A1+CAB1-K1 says: the aspects function, product, location and type, their levels and the parts of IEC 81346.	Cosa dice =A1+CAB1-K1: gli aspetti funzione, prodotto, luogo e tipo, i loro livelli e le parti della IEC 81346.
 What OpenECraft does today	Cosa fa OpenECraft oggi
+What a reference designation such as =A1+CAB1-K1 says: its aspects and levels, the parts of IEC 81346 and the document kinds of IEC 61355.	Che cosa dice una designazione di riferimento come =A1+CAB1-K1: i suoi aspetti e livelli, le parti della IEC 81346 e i tipi di documento della IEC 61355.
 What comes across	Che cosa si può riutilizzare
 What comes across, and what does not yet.	Cosa si può trasferire e cosa non ancora.
 What is new in every release, with a feed for your feed reader.	Le novità di ogni versione, con un feed per il vostro lettore di feed.
+What it answers	A cosa risponde
 What it does not read, such as hatches and pictures, is listed below the drawing.	Ciò che non legge, come tratteggi e immagini, è elencato sotto il disegno.
 What it reads	Che cosa legge
 What people ask before they try it: the cost, the platforms, the data of other tools and how far the project is.	Ciò che ci si chiede prima di provarlo: il costo, le piattaforme, i dati di altri strumenti e a che punto è il progetto.
+What the object is for: =PUMP1, =A1	A cosa serve l'oggetto: =PUMP1, =A1
+What the object is: -K1, or -U1-K1 inside the assembly U1	Che cos'è l'oggetto: -K1, oppure -U1-K1 all'interno dell'assieme U1
 What your shop gets	Cosa ottiene la vostra azienda
 When you want a free, long-standing open source program for drawing electrical schematics.	Quando volete un programma open source gratuito e collaudato da tempo per disegnare schemi elettrici.
 When you want schematics, reports, panel layout in 3D and the workshop in one free program, on any operating system or in the browser and open to scripts and AI agents, and a young project suits you.	Quando volete schemi, report, layout del quadro in 3D e l'officina in un unico programma gratuito, su qualsiasi sistema operativo o nel browser e aperto a script e agenti IA, e un progetto giovane vi va bene.
@@ -460,11 +507,13 @@ When your customers ask for their project files, your company has standardised o
 Where OpenECraft is still young	Dove OpenECraft è ancora giovane
 Where are my projects stored?	Dove vengono salvati i miei progetti?
 Where do I get help?	Dove trovo aiuto?
+Where the object is: +CAB1, +L01.R101	Dove si trova l'oggetto: +CAB1, +L01.R101
 Whether you build control cabinets, plan buildings or teach: see what OpenECraft does for you, and how it compares with the tools you know.	Che costruiate quadri elettrici, progettiate edifici o insegniate: scoprite cosa fa OpenECraft per voi e come si confronta con gli strumenti che conoscete.
 Which formats can it export?	Quali formati può esportare?
 Which one fits?	Quale fa per voi?
 Which operating systems does OpenECraft run on?	Su quali sistemi operativi funziona OpenECraft?
 Which standards do the symbols follow?	Quali norme seguono i simboli?
+Which type the object is, new in the edition of 2022: %3RT2015	Di che tipo è l'oggetto, novità dell'edizione 2022: %3RT2015
 Why it suits a classroom	Perché è adatto a una classe
 Why people look at OpenECraft	Perché si guarda a OpenECraft
 Width × height × depth (mm)	Larghezza × altezza × profondità (mm)
@@ -482,6 +531,7 @@ Yes. The desktop program needs no internet connection. The web editor runs in yo
 commands for scripts and AI agents	comandi per script e agenti IA
 contributors	collaboratori
 example projects	progetti di esempio
+in preparation	in preparazione
 k is 2 for a single-phase or DC circuit, where the current flows there and back, and 1.732, the square root of 3, for a three-phase circuit with the voltage between the lines.	k vale 2 per un circuito monofase o in CC, in cui la corrente va e torna, e 1,732, la radice quadrata di 3, per un circuito trifase con la tensione tra le fasi.
 languages	lingue
 none up to 240 mm²	nessuna fino a 240 mm²

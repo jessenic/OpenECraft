@@ -724,6 +724,7 @@ fn list_symbols(prj: &mut Project, a: &Args) -> Result<Value, String> {
                 "category": snake(d.category),
                 "function": func_name(d.func),
                 "letter": d.letter,
+                "letter_class": openecraft_core::letter_codes::symbol_class(prj, &d),
                 "default_label": d.default_label,
                 "default_function_text": function_texts.get(d.key).copied().unwrap_or_default(),
                 "default_values": defaults.get(d.key),

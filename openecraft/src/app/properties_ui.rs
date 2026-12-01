@@ -5,6 +5,7 @@ use openecraft_ui::icons::{self, Icon};
 use openecraft_i18n::{tr, tr_fmt};
 use super::App;
 use openecraft_core::functions::{self, FnCategory, FunctionDef};
+use openecraft_core::letter_codes;
 use crate::io::Purpose;
 use openecraft_core::model::*;
 use openecraft_core::parts::FnKind;
@@ -661,16 +662,25 @@ fn property_row(ui: &mut egui::Ui, prj: &mut Project, obj: &Object, st: &mut Gri
     let mut commit = None;
     ui.horizontal(|ui| {
         ui.set_min_width(VALUE_WIDTH);
+        // The letter-code class is text (plugins add classes) chosen from the project's classes.
+        let classes = k == letter_codes::DEVICE_CLASS;
         match d.ty {
-            DataType::Bool | DataType::Choice => {
+            _ if classes || matches!(d.ty, DataType::Bool | DataType::Choice) => {
                 let mut v = own.clone();
-                let shown = if v.is_empty() { inherited.clone() } else { d.format(&v) };
-                let shown = if v.is_empty() && !shown.is_empty() { RichText::new(shown).weak() } else { RichText::new(shown) };
                 let options: Vec<(String, String)> = if d.ty == DataType::Bool {
                     vec![("true".into(), tr("Yes").into()), ("false".into(), tr("No").into())]
+                } else if classes {
+                    letter_codes::classes(prj)
                 } else {
                     d.choices.iter().map(|c| (c.clone(), c.clone())).collect()
                 };
+                // The class of a device without its own: the one of its symbol or part.
+                let inherited = match obj {
+                    Object::Device(tag) if classes => letter_codes::class_of_device(prj, tag).map(|c| letter_codes::class_title_in(prj, &c.class)).unwrap_or_default(),
+                    _ => inherited.clone(),
+                };
+                let shown = if v.is_empty() { inherited } else { options.iter().find(|o| o.0 == v).map_or_else(|| d.format(&v), |o| o.1.clone()) };
+                let shown = if v.is_empty() && !shown.is_empty() { RichText::new(shown).weak() } else { RichText::new(shown) };
                 egui::ComboBox::from_id_salt(("pval", k)).selected_text(shown).width(150.0).show_ui(ui, |ui| {
                     ui.selectable_value(&mut v, String::new(), "–");
                     for (value, title) in &options {

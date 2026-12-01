@@ -93,6 +93,40 @@ mit seinen Argumenten
 den `Issue::message()` in der aktuellen Sprache ausgibt; das Werkzeug `check` meldet die
 Vorlage als `key` neben der Meldung.
 
+Ein **Schema von Kennbuchstaben** legt fest, wie die Buchstaben der
+Betriebsmittelkennzeichen geschrieben werden: den Code jeder Objektklasse von
+`openecraft_core::letter_codes::CLASSES` (`relay`, `contactor`, `fuse`, `motor`,
+`cable`, …), weitere zulässige Codes nach `|`:
+
+```rust
+use openecraft_api::LetterScheme;
+
+reg.letter_scheme(LetterScheme {
+    name: "company_x".into(),
+    title: "Company X".into(),
+    description: "Two letters, contactors as KM".into(),
+    codes: [("contactor".to_string(), "KM|QA".to_string()), ("relay".to_string(), "KA".to_string()), ("winch".to_string(), "MW".to_string())].into(),
+    classes: [("winch".to_string(), "Winch".to_string())].into(),
+    one_letter: false,
+});
+```
+
+Ein Projekt, das das Schema wählt (*Strukturkennzeichenverwaltung › Kennbuchstaben*,
+`letter_schemes`), speichert es mit seinen Codes, sodass es ohne das Plugin lesbar
+bleibt: Neue Betriebsmittel erhalten den ersten Code ihrer Klasse, die Prüfung
+*Kennbuchstaben der Betriebsmittelkennzeichen* meldet Kennzeichen, deren Buchstaben zu
+keinem der Codes passen (eine gröbere oder feinere Ebene zählt, `Q` und `QAA` passen zu
+`QA`), und die Umstellung benennt sie um. Eine Klasse ohne Code behält die Buchstaben
+des Symbols (mit `one_letter` nur den ersten). Die eingebauten Schemata (IEC
+81346-2:2009 mit einem oder zwei Buchstaben, IEC 81346-2:2019, DIN 40719-2) sind
+Einträge des Plugins `structure`; `letter_schemes` mit `codes` listet die Klassen.
+
+Ein Schema kann eigene Klassen mitbringen (`classes`, Schlüssel → Titel) samt ihren
+Codes: Betriebsmittel erhalten sie wie die eingebauten über die für sie gesetzte
+Klasse (Eigenschaft `device.letter_class`), ein Benutzersymbol oder die Produktgruppe
+ihres Artikels; die Prüfung meldet ein Betriebsmittel einer Klasse, die das Projekt
+nicht kennt.
+
 ## Externe Plugins
 
 Ein externes Plugin ist ein Programm in beliebiger Sprache in einem eigenen Ordner:
@@ -141,7 +175,7 @@ CLI gibt einem älteren Editor diese Merkmale nicht.
 
 | Anfrage | Antwort |
 | --- | --- |
-| `{"method": "describe"}` | `{"commands": [{"name", "help", "params": [{"name", "kind", "required", "help"}], "effect"}], "checks": [{"name", "title"}], "reports": [{"name", "title", "keywords": ["…"]}], "exporters": [{"name", "title", "extension", "params"}], "importers": [{"name", "title", "extensions": ["…"], "params", "notes"}]}` (alle Listen optional, `params` von Exportern und `keywords` von Berichten ebenfalls; `notes` eines Importers ist `true`, wenn das Plugin `import_notes` beantwortet) |
+| `{"method": "describe"}` | `{"commands": [{"name", "help", "params": [{"name", "kind", "required", "help"}], "effect"}], "checks": [{"name", "title"}], "reports": [{"name", "title", "keywords": ["…"]}], "exporters": [{"name", "title", "extension", "params"}], "importers": [{"name", "title", "extensions": ["…"], "params", "notes"}], "letter_schemes": [{"name", "title", "description", "codes": {"<class>": "QA\|FC"}, "classes": {"<class>": "<title>"}, "one_letter"}]}` (alle Listen optional, `params` von Exportern und `keywords` von Berichten ebenfalls; `notes` eines Importers ist `true`, wenn das Plugin `import_notes` beantwortet; Schemata von Kennbuchstaben sind nur Daten, es folgt keine Anfrage) |
 | `{"method": "command", "name", "params": {…}, "project": {…}}` | `{"result": <any JSON>, "project": {…}}` – `project` nur, wenn der Befehl es geändert hat |
 | `{"method": "check", "name", "project"}` | `{"issues": [{"severity": "error" \| "warning" \| "info", "message", "page": <page index>, "item": <item id>}]}` – `page` / `item` optional; `page` allein zeigt auf die Seite, eine Seite, die das Projekt nicht hat, auf nichts |
 | `{"method": "report", "name", "project"}` | `{"headers": ["…"], "rows": [["…"]]}` |

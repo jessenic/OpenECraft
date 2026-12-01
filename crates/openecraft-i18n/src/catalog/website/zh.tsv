@@ -1,6 +1,9 @@
 # English<TAB>简体中文 – the website (website/): the page and its demos (texts without a line are shown in English). Sorted by the English text: cargo run -p openecraft-i18n --example tidy
+2009, one letter	2009，一个字母
+2009, two letters	2009，两个字母
 3D	3D
 3D models	3D 模型
+A code has up to three letters: the main class, a subclass and a class below it, as in B, BG and BGB for a position switch. A tag may use the level that is precise enough.	代码最多有三个字母：主类、子类及其下一级的类，例如位置开关为 B、BG 和 BGB。标识符可以只用到所需精度的层级。
 A command line, an MCP server for AI agents and plugins in any language add checks, reports, exports and commands.	命令行、面向 AI 智能体的 MCP 服务器以及任意语言编写的插件，可添加检查、报表、导出和命令。
 A free, open source alternative to AutoCAD Electrical	AutoCAD Electrical 的免费开源替代方案
 A free, open source alternative to EPLAN Electric P8	EPLAN Electric P8 的免费开源替代方案
@@ -10,16 +13,24 @@ A link that opens this example at this place. Your changes are not part of it.	�
 A look inside	一探究竟
 A minute with OpenECraft: from the schematic to the panel in 3D	60 秒了解 OpenECraft：从原理图到 3D 机柜
 A parts database with mounting data and 3D models, imports from EDZ, BMEcat and STEP, shared through the parts server.	带安装数据和 3D 模型的部件数据库，可从 EDZ、BMEcat 和 STEP 导入，并通过部件服务器共享。
+A project chooses its letter codes: IEC 81346-2 of 2009 with one or two letters, of 2019, or the older DIN 40719-2. The check reports tags that do not fit, and the devices can be renamed at once.	项目选择其字母代码：2009 版 IEC 81346-2 的一个或两个字母、2019 版，或以前的 DIN 40719-2。检查会报告不符合的标识符，并可一次性重命名设备。
+A reference designation names one object of a plant so that everyone means the same: =A1+CAB1-K1 is the device K1 that serves the function A1 and sits in the cabinet CAB1.	参照代号为工厂中的一个对象命名，使所有人所指相同：=A1+CAB1-K1 是用于功能 A1、位于机柜 CAB1 中的设备 K1。
 A schematic page of the demo project, drawn by OpenECraft	由 OpenECraft 绘制的演示项目原理图页面
+A view the project defines for itself	项目自行定义的视图
 About 330 IEC 60617 symbols, NFPA, GB, GOST and JIS sets, fluid power, P&ID and installation plans, and an editor for your own symbols.	约 330 个 IEC 60617 符号，NFPA、GB、GOST 和 JIS 符号集，流体动力、P&ID 和安装图，以及用于自定义符号的编辑器。
 All documents in the repository	仓库中的所有文档
 Answers about OpenECraft: is it free, where does it run, can it read EPLAN and DWG data, does it work offline, and is it ready for real projects?	关于 OpenECraft 的解答：是否免费、在哪里运行、能否读取 EPLAN 和 DWG 数据、能否离线工作、是否可用于实际项目？
+Arrangement drawing of equipment	设备布置图
+Aspect	方面
+Aspects and their signs	方面及其符号
 AutoCAD Electrical adds electrical controls design to AutoCAD. OpenECraft is a program of its own for the same work: device-oriented schematics, reports and the panel in 3D, free and on any operating system. It is young, and this page says where.	AutoCAD Electrical 为 AutoCAD 增加了电气控制设计功能。OpenECraft 是完成同样工作的独立程序：面向设备的原理图、报表和 3D 机柜，免费且可在任何操作系统上运行。它还是个新项目，本页说明它在哪些方面仍有不足。
 Autodesk, AutoCAD and DWG are trademarks of Autodesk, Inc. OpenECraft is not affiliated with Autodesk.	Autodesk、AutoCAD 和 DWG 是 Autodesk, Inc. 的商标。OpenECraft 与 Autodesk 没有关联。
+Basic rules: aspects, levels, designation of relations	基本规则：方面、层级、关系的标识
 Bill of materials, terminal, cable and plug diagrams as live pages, own drawn forms and a project check that follows every change.	物料清单、端子图、电缆图和插头图作为实时页面，自绘表格，以及跟随每次更改的项目检查。
 Both are free and open source. QElectroTech is a long-standing program for drawing electrical schematics. OpenECraft is younger and device-oriented: the schematic is a model that writes the reports, checks itself and carries on into the panel layout.	两者都免费且开源。QElectroTech 是一款已有多年历史的电气原理图绘制程序。OpenECraft 是较新的项目，并且面向设备：原理图是一个模型，它生成报表、自行检查，并延续到安装板布局。
 Browse the symbols	浏览符号
 Built for scripts and AI agents	为脚本和 AI 智能体而生
+Cable diagrams	电缆图
 Calculate	计算
 Calculate the voltage drop	计算电压降
 Can OpenECraft open EPLAN projects?	OpenECraft 能打开 EPLAN 项目吗？
@@ -27,12 +38,17 @@ Can scripts and AI agents work with OpenECraft?	脚本和 AI 智能体能使用 
 Categories	类别
 Choose Insert as report page to put the diagram into the project. The pages update when the schematic changes.	选择“作为报表页插入”，将端子图放入项目。原理图更改时，这些页会随之更新。
 Choose a file first	请先选择文件
+Circuit diagram	电路图
+Classes of objects and their letter codes	对象类别及其字母代码
 Click to explore the panel	单击以浏览机柜
 Click to work in the editor	单击以在编辑器中工作
 Coil	线圈
 Coils and contacts form one device with live cross references and contact images, structure identifiers after IEC 81346, macros with variants.	线圈和触点构成一个设备，带实时交叉引用和触点映像，符合 IEC 81346 的结构标识符，带变量的宏。
 Command line and MCP	命令行和 MCP
+Common devices in the four ways of writing	四种写法中的常用设备
 Conductor sizing, short circuit and selectivity, load calculation, EMC and safety functions after ISO 13849-1.	导线选型、短路和选择性、负载计算、EMC 以及符合 ISO 13849-1 的安全功能。
+Connection and terminal diagrams	连接图和端子图
+Construction works and building services (RDS-CW)	建筑工程与建筑设备 (RDS-CW)
 Copy link	复制链接
 Copy this link:	复制此链接：
 Cost and license	费用和许可证
@@ -50,6 +66,7 @@ Data exchange	数据交换
 Data exchange in the documentation	文档中的数据交换
 Device-oriented schematics	面向设备的原理图
 Devices at real size on rails and plates, virtual wiring with duct fill levels, drilling data, enclosure climate, rooms and buildings.	设备以实际尺寸安装在导轨和安装板上，虚拟接线带线槽填充率，钻孔数据、机柜气候、房间和建筑。
+Document kinds of IEC 61355	IEC 61355 的文档类型
 Does OpenECraft work offline?	OpenECraft 能离线工作吗？
 Download the PDF	下载 PDF
 Download the latest release	下载最新版本
@@ -64,6 +81,8 @@ EDZ viewer: open EDZ and parts files online – OpenECraft	EDZ 查看器：在�
 EPLAN Electric P8 is the established tool of control panel engineering. OpenECraft works in the same device-oriented way, costs nothing and runs on any operating system and in the browser. It is young, and this page says where.	EPLAN Electric P8 是控制柜工程中业界公认的工具。OpenECraft 以同样面向设备的方式工作，不收取任何费用，可在任何操作系统和浏览器中运行。它还是个新项目，本页说明它在哪些方面仍有不足。
 EPLAN is a trademark of EPLAN GmbH & Co. KG. OpenECraft is not affiliated with EPLAN.	EPLAN 是 EPLAN GmbH & Co. KG 的商标。OpenECraft 与 EPLAN 没有关联。
 EPLAN parts XML, BMEcat catalogs and the CSV and JSON parts files of OpenECraft.	EPLAN 部件 XML、BMEcat 目录以及 OpenECraft 的 CSV 和 JSON 部件文件。
+Each aspect is a tree: an identifier can have levels, as in =A1.P2 for the second pump of the plant A1.	每个方面都是树状结构：标识符可以有层级，例如 =A1.P2 表示工厂 A1 的第二台泵。
+Edition	版本
 Electrical CAD for schematics, cabinet layouts and building installation	用于原理图、机柜布局和建筑安装的电气 CAD
 Electrical CAD with disciplines for control cabinets, building automation and electrical installation	电气 CAD，涵盖控制柜、建筑自动化和电气安装等专业
 Electrical symbols for schematics	原理图用电气符号
@@ -130,6 +149,8 @@ How-to	操作指南
 IEC 60617 for schematics, with NFPA, GB, GOST and JIS sets, ISO 1219 for fluid power, ISO 10628 for P&ID and IEC 60617-11 for installation plans. Structure identifiers follow IEC 81346.	原理图采用 IEC 60617，另有 NFPA、GB、GOST 和 JIS 符号集；流体动力采用 ISO 1219，P&ID 采用 ISO 10628，安装平面图采用 IEC 60617-11。结构标识符遵循 IEC 81346。
 Import parts into Devices › Parts management from CSV, BMEcat, EPLAN parts XML or EDZ files, or use the example catalog.	在“设备 › 部件管理”中从 CSV、BMEcat、EPLAN 部件 XML 或 EDZ 文件导入部件，或使用示例目录。
 In Master data › Forms, switch the terminal diagram to its graphical form or choose its columns.	在“主数据 › 表单”中，将端子图切换为图形形式，或选择其列。
+In OpenECraft	在 OpenECraft 中
+In OpenECraft a project chooses one of these schemes in the structure management: new devices get its letters, the check reports the tags that do not fit, and one click renames them. Plugins add the schemes of a company.	在 OpenECraft 中，项目在结构标识符管理中选择其中一种方案：新设备采用其字母，检查报告不符合的标识符，单击一次即可重命名。插件可添加公司自己的方案。
 In OpenECraft an imported drawing becomes the graphics of a schematic page, and every page of a project is exported as DXF or DWG.	在 OpenECraft 中，导入的图纸会成为原理图页的图形，项目的每一页都可导出为 DXF 或 DWG。
 In OpenECraft the terminal diagram is a report: it is written from the terminals of the schematic and follows every change. You draw the circuit, not the list.	在 OpenECraft 中，端子图是一份报表：它根据原理图中的端子生成，并随每次更改而更新。您绘制的是电路，而不是列表。
 In a project file on your computer. Nothing is uploaded. A team can run the project server in its own network to work on shared projects.	保存在您计算机上的项目文件中。不会上传任何内容。团队可以在自己的网络中运行项目服务器，以便协作处理共享项目。
@@ -155,6 +176,9 @@ Link copied	链接已复制
 Live demo	在线演示
 Loading the tool. It is the code of the editor, about 10 MB, loaded once.	正在加载工具。它是编辑器的代码，约 10 MB，只需加载一次。
 Look at a DXF or DWG drawing and save it as SVG, PDF or the other of the two formats.	查看 DXF 或 DWG 图纸，并另存为 SVG、PDF 或两种格式中的另一种。
+Manufacturing and processing systems (RDS-MS)	制造与加工系统 (RDS-MS)
+Many CAE programs add two signs that build on the standard: == for a functional assignment above the functions and ++ for the installation site above the locations.	许多 CAE 程序在标准基础上增加了两个符号：== 表示功能之上的功能分配，++ 表示位置之上的安装地点。
+Many codes of two letters stay as they were. Some move: a push button is -SF in the edition of 2009 and -SJ in the edition of 2019, a brake -QL and -RL.	许多两字母代码保持不变。部分代码有变化：按钮在 2009 版中为 -SF，在 2019 版中为 -SJ；制动器为 -QL 和 -RL。
 Menu	菜单
 More examples	更多示例
 More guides	更多指南
@@ -204,11 +228,14 @@ PDF, DXF, DWG and SVG; the panel as glTF, STEP, IGES, IFC and JT; connectors for
 PLC and automation	PLC 与自动化
 Page not found	未找到页面
 Page not found – OpenECraft	未找到页面 – OpenECraft
+Pages and structure boxes carry the aspects, devices take them, and tags show only what differs from their page.	页和结构框带有方面，设备采用这些方面，标识符只显示与其页不同的部分。
+Pages carry a document kind with codes of the project, and the navigator groups the devices by their type as well.	页面带有使用项目代码的文档类型，导航器还按类型对设备分组。
 Panel layout in 3D	3D 机柜布局
 Parts and data portal	部件和数据门户
 Parts come in from CSV, BMEcat, EPLAN parts XML and EDZ files, with STEP models for the panel.	部件来自 CSV、BMEcat、EPLAN 部件 XML 和 EDZ 文件，并带有用于机柜的 STEP 模型。
 Parts file (EDZ, XML, CSV, JSON)	部件文件 (EDZ、XML、CSV、JSON)
 Parts in the documentation	文档中的部件
+Parts list	部件清单
 Parts server, project server and the web editor as Docker images for your own network.	部件服务器、项目服务器和网页版编辑器以 Docker 镜像提供，可用于您自己的网络。
 Pick DXF or DWG. The drawing has the pages with their frames, symbols, wires and texts.	选择 DXF 或 DWG。图纸包含各页及其图框、符号、导线和文本。
 Place terminals from the Terminals library of the Insert center and wire them. Terminals with the same tag, for example -X1, form one strip.	从插入中心的“端子”库中放置端子并为其接线。标识符相同的端子（例如 -X1）组成一个端子排。
@@ -216,15 +243,20 @@ Planning	规划
 Platforms and data	平台和数据
 Pneumatic and hydraulic circuits linked to the electrics, wire harnesses with KBL export and nailboards.	与电气部分关联的气动和液压回路，带 KBL 导出的线束和线束装配板。
 Potentials with colours and cross-sections, cables with cores, automatic wire, device and page numbering.	带颜色和截面积的电位，带线芯的电缆，导线、设备和页面的自动编号。
+Power supply systems (RDS-PS)	供电系统 (RDS-PS)
 Project check	项目检查
 Projects of other electrical CAD programs cannot be imported yet; a project is drawn anew in OpenECraft.	其他电气 CAD 程序的项目尚无法导入；项目需要在 OpenECraft 中重新绘制。
 Push button	按钮
 QElectroTech is the name of an independent open source project. OpenECraft is not affiliated with it.	QElectroTech 是一个独立开源项目的名称。OpenECraft 与其没有关联。
 Questions and answers about OpenECraft	关于 OpenECraft 的问题与解答
+Read about the designations	阅读代号说明
 Read the answers	阅读解答
 Read the documentation	阅读文档
 Read the guides	阅读指南
 Read the news	阅读最新动态
+Reference designations	参照代号
+Reference designations after IEC 81346	符合 IEC 81346 的参照代号
+Reference designations after IEC 81346 – OpenECraft	符合 IEC 81346 的参照代号 – OpenECraft
 Report a problem	报告问题
 Reports and checks	报表和检查
 Reports that write themselves	自动生成的报表
@@ -252,6 +284,7 @@ Sheet {} of the example: {}	示例的第 {} 张图纸：{}
 Short guides for common tasks in OpenECraft: terminal diagram, wire list, bill of materials and DXF or DWG export, each with a live demo to try.	OpenECraft 常见任务的简短指南：端子图、导线列表、物料清单以及 DXF 或 DWG 导出，每个指南都附有可试用的在线演示。
 Short guides for the documents a control cabinet needs. Each opens the live demo at the step it describes, so you can try it before you install anything.	针对控制柜所需文档的简短指南。每个指南都会在其所述步骤处打开在线演示，您可以在安装任何东西之前先行试用。
 Short guides: terminal diagram, wire list, bill of materials, DXF and DWG export.	简短指南：端子图、导线列表、物料清单、DXF 和 DWG 导出。
+Sign	符号
 Single functions of OpenECraft for a value or a file of your own. They run in your browser with the code of the editor: nothing is uploaded, and nothing needs an account.	OpenECraft 的单项功能，用于处理您自己的数值或文件。它们使用编辑器的代码在您的浏览器中运行：不会上传任何内容，也无需帐户。
 Single-phase or DC	单相或直流
 Size of the drawing	图纸尺寸
@@ -266,6 +299,7 @@ Symbol: {}	符号：{}
 Tap to explore the panel	点按以浏览机柜
 Tap to work in the editor	点按以在编辑器中工作
 Teams and revisions	团队和修订
+Templates start the structure of a machine, a manufacturing line, a power supply system or a building.	模板可用于创建机器、生产线、供电系统或建筑的结构。
 Terminals with the same tag form a strip; the terminal diagram lists every terminal with both of its sides.	标识符相同的端子组成一个端子排；端子图列出每个端子及其两侧。
 Terminals, plugs and PLC in the documentation	文档中的端子、插头和 PLC
 Terminals, plugs, PLC	端子、插头、PLC
@@ -273,25 +307,34 @@ The Connection list shows the connections of a schematic that has no panel layou
 The Strips / plugs navigator shows each strip in rail order; a click shows a placed terminal in the schematic.	“端子排 / 插头”导航器按导轨上的顺序显示每个端子排；单击可在原理图中显示已放置的端子。
 The bill of materials sums the parts of the devices, terminals, cables, harnesses, panel layout material, ferrules and marker material.	物料清单汇总设备、端子、电缆、线束、安装板布局材料、冷压端子和标记材料的部件。
 The calculations in the documentation	文档中的计算
+The classes are named after the inherent function of the object, what it does by its nature, and not after the use it has in one plant.	类别按对象的固有功能命名，即对象本身的作用，而不是它在某个工厂中的使用方式。
 The demo could not start in this browser. It needs WebGL and WebAssembly.	演示无法在此浏览器中启动。它需要 WebGL 和 WebAssembly。
+The device itself is the last level of the product aspect: its letter code after IEC 81346-2 says what it is for, its number tells it apart.	设备本身是产品方面的最后一级：其符合 IEC 81346-2 的字母代码说明其作用，编号用于区分。
 The drawing is put on a page as OpenECraft imports it into a project: a drawing larger than the sheet is scaled to fit.	图纸按 OpenECraft 将其导入项目的方式放到页面上：大于页面的图纸会缩放以适应页面。
+The edition of 2019	2019 版
 The example projects with their sheets as pictures, their PDF and a link that opens them in the live demo.	示例项目及其图纸图片、PDF 和在在线演示中打开它们的链接。
 The exports run in your browser as well. Nothing is uploaded.	导出同样在您的浏览器中运行。不会上传任何内容。
 The first {} of {} parts	前 {} 个部件（共 {} 个）
 The first {} of {} rows	前 {} 行，共 {} 行
 The full editor as a web application. Nothing to install, your projects stay on your computer.	完整的编辑器作为网页应用。无需安装，您的项目保留在您的电脑上。
+The letter N stands for covering objects, and spaces such as rooms have a classification of their own.	字母 N 表示覆盖对象，房间等空间有其自己的分类。
 The limit is yours to set: 3 % is common for lighting and 5 % for other loads, and the regulations of your country decide.	限值由您设定：照明通常为 3 %，其他负载通常为 5 %，具体以您所在国的法规为准。
 The links to the source code, the downloads and the documentation lead to other sites, which have privacy notices of their own.	指向源代码、下载和文档的链接会转到其他网站，这些网站有各自的隐私声明。
 The live demos, the console and the exports run in your browser. The project you edit here is not sent anywhere.	在线演示、控制台和导出都在您的浏览器中运行。您在此编辑的项目不会发送到任何地方。
 The name is used only to compare, and what this page says about the other product is general public information as of November 2026.	该名称仅用于比较，本页关于另一产品的内容是截至 2026-11 的公开的通用信息。
+The page gives the general content of the standards in our own words. It does not replace the standards, which alone are binding.	本页用我们自己的话说明标准的基本内容。它不能替代标准，只有标准具有约束力。
+The pages of a project carry a document kind after the sign &: a technical area (E for electrical engineering) and the class of the document. The full name of a page, =A1+CAB1&EFS/3, says what the page is about and what kind of drawing it is.	项目的页在符号 & 之后带有文档类型：技术专业（E 表示电气工程）和文档类别。页的完整名称 =A1+CAB1&EFS/3 说明该页的内容以及图纸的类型。
 The panel in 3D	3D 机柜
 The parts of all devices, terminals, cables and the panel, summed into one list.	所有设备、端子、电缆和机柜的部件，汇总为一份清单。
+The parts of the series	该系列的各部分
 The reactance of the cable is taken as 0.08 mΩ per metre. It matters for large cross-sections and a low power factor.	电缆的电抗按每米 0.08 mΩ 计。它在大截面积和低功率因数时影响较大。
 The resistivity is the one of the conductor in operation, 1.25 times its value at 20 °C (IEC 60364-5-52): 0.0225 Ω·mm²/m for copper and 0.036 Ω·mm²/m for aluminium.	电阻率取导体运行时的值，为其 20 °C 时数值的 1.25 倍 (IEC 60364-5-52)：铜为 0.0225 Ω·mm²/m，铝为 0.036 Ω·mm²/m。
 The result supports the planning. A qualified person has to verify it against the standards and regulations that apply.	结果仅为规划提供支持。必须由有资质的人员对照适用的标准和法规进行核实。
 The same export is a command of the command line and the MCP server, so a script can write the drawings of every project.	同一导出也是命令行和 MCP 服务器的命令，因此脚本可以生成每个项目的图纸。
 The same project, seen in the workshop: enclosure, rails, ducts and devices at real size, with the wires routed through the ducts. Switch between the enclosures, the rooms and the site of an example.	同一个项目，在车间里的样子：机柜、导轨、线槽和实际尺寸的设备，导线沿线槽布线。可在示例的机柜、房间和场地之间切换。
 The schematic editor with ribbon and page navigator	带功能区和页面导航器的原理图编辑器
+The series replaced IEC 61346 and, in Germany, DIN 40719-2. Older schematics still show its letters, such as -H1 for a signal lamp and -V1 for a diode.	该系列取代了 IEC 61346，在德国还取代了 DIN 40719-2。以前的原理图仍显示其字母，例如 -H1 表示信号灯，-V1 表示二极管。
+The structure management defines the identifiers with their descriptions and shows their levels as a tree, as the navigator does with pages and devices.	结构标识符管理定义标识符及其描述，并以树形显示其层级，就像导航器显示页和设备一样。
 The symbol library of OpenECraft, the free open source electrical CAE: IEC 60617, NFPA, GB, GOST, JIS, fluid power, P&ID and installation plan symbols.	免费开源电气 CAE OpenECraft 的符号库：IEC 60617、NFPA、GB、GOST、JIS、流体动力、P&ID 和安装平面图符号。
 The symbol library, the example projects, tools for your own files, guides, the documentation and the news.	符号库、示例项目、处理您自己文件的工具、指南、文档和最新动态。
 The table shows the main data of at most 500 parts; the CSV and JSON files have all parts with all their data.	表格最多显示 500 个部件的主要数据；CSV 和 JSON 文件包含所有部件及其全部数据。
@@ -328,17 +371,24 @@ Voltage drop calculator, DXF and DWG viewer, EDZ and parts file viewer: in your 
 Voltage drop in percent	电压降百分比
 WSCAD is a trademark of WSCAD GmbH. OpenECraft is not affiliated with WSCAD.	WSCAD 是 WSCAD GmbH 的商标。OpenECraft 与 WSCAD 没有关联。
 WSCAD is an established electrical CAD for control cabinets, building automation and installation. OpenECraft covers schematics, the panel in 3D and installation plans in one free program for any operating system. It is young, and this page says where.	WSCAD 是一款久经考验的电气 CAD，用于控制柜、建筑自动化和安装工程。OpenECraft 用一个适用于任何操作系统的免费程序涵盖原理图、3D 机柜和安装平面图。它还是个新项目，本页说明它在哪些方面仍有不足。
+What =A1+CAB1-K1 says: the aspects function, product, location and type, their levels and the parts of IEC 81346.	=A1+CAB1-K1 的含义：功能、产品、位置和类型方面，它们的层级以及 IEC 81346 的各部分。
+What a reference designation such as =A1+CAB1-K1 says: its aspects and levels, the parts of IEC 81346 and the document kinds of IEC 61355.	=A1+CAB1-K1 这样的参照代号说明什么：它的方面和层级、IEC 81346 的各部分以及 IEC 61355 的文档类型。
 What comes across	可以带过来的内容
 What is new in every release, with a feed for your feed reader.	每个版本的新内容，并提供订阅源，可用于您的阅读器。
+What it answers	回答的问题
 What it does not read, such as hatches and pictures, is listed below the drawing.	它无法读取的内容（例如填充图案和图片）列在图纸下方。
 What it reads	可读取的内容
 What people ask before they try it: the cost, the platforms, the data of other tools and how far the project is.	人们在试用之前会问的问题：费用、平台、其他工具的数据以及项目的进展程度。
+What the object is for: =PUMP1, =A1	对象的目的：=PUMP1、=A1
+What the object is: -K1, or -U1-K1 inside the assembly U1	对象是什么：-K1，或组件 U1 中的 -U1-K1
 When your customers ask for its project files, your company has standardised on it, or you need the support and the part data of its vendor.	当您的客户要求提供其项目文件、您的公司已将其定为标准，或者您需要其供应商的支持和部件数据时。
 Where are my projects stored?	我的项目保存在哪里？
 Where do I get help?	在哪里可以获得帮助？
+Where the object is: +CAB1, +L01.R101	对象的位置：+CAB1、+L01.R101
 Which formats can it export?	它能导出哪些格式？
 Which operating systems does OpenECraft run on?	OpenECraft 可在哪些操作系统上运行？
 Which standards do the symbols follow?	符号遵循哪些标准？
+Which type the object is, new in the edition of 2022: %3RT2015	对象的类型，2022 版新增：%3RT2015
 Why people look at OpenECraft	人们为何关注 OpenECraft
 Width × height × depth (mm)	宽 × 高 × 深 (mm)
 Wire list	导线列表
@@ -351,6 +401,7 @@ Yes. The desktop program needs no internet connection. The web editor runs in yo
 commands for scripts and AI agents	条面向脚本和 AI 智能体的命令
 contributors	参与者
 example projects	个示例项目
+in preparation	准备中
 k is 2 for a single-phase or DC circuit, where the current flows there and back, and 1.732, the square root of 3, for a three-phase circuit with the voltage between the lines.	对于电流往返流动的单相或直流电路，k 为 2；对于采用线电压的三相电路，k 为 1.732，即 3 的平方根。
 languages	种语言
 none up to 240 mm²	240 mm² 以内没有

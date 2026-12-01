@@ -92,6 +92,48 @@ liegt, und Betriebsmittel in einem Kasten, deren Kennzeichen für einen Aspekt, 
 Kasten setzt, einen anderen Wert hat.
 Befehle `add_structure_box`, `update_structure_box`, `list_structure_boxes`.
 
+**Aspekte und Ebenen.** Neben Funktion und Ort können Seiten und Strukturkästen eine
+funktionale Zuordnung (`==`), einen Aufstellungsort (`++`), einen sonstigen Aspekt
+(`#`) und ein übergeordnetes Produkt (`-`) tragen, in der Reihenfolge eines
+Kennzeichens `==PRD=A1++HALL1+CAB1#S1-U1-K1`; die *Strukturkennzeichenverwaltung*
+legt fest, welche davon die Seiten verwenden. Ein Kennzeichen kann Ebenen haben, durch
+einen Punkt getrennt (`=A1.P2`): Die Strukturkennzeichenverwaltung zeigt die
+Kennzeichen als Baum, und der Betriebsmittelnavigator gruppiert die Betriebsmittel nach
+den Ebenen. Das Umbenennen einer Ebene benennt auch die Ebenen darunter um. Projekte,
+die diese Aspekte oder Kennbuchstaben verwenden, werden im Dateiformat 3 geschrieben. Vorlagen beginnen die Struktur einer Maschine, einer
+verfahrenstechnischen Anlage, einer Fertigungslinie, eines Energieversorgungssystems
+oder eines Gebäudes mit Beispielkennzeichen.
+
+**Kennbuchstaben.** *Strukturkennzeichenverwaltung › Kennbuchstaben* legt fest, wie die
+Buchstaben der Betriebsmittelkennzeichen geschrieben werden: IEC 81346-2:2009 mit einem
+Buchstaben (`-K1` Relais, `-Q1` Schütz) oder zwei Buchstaben (`-KF1`, `-QA1`), IEC
+81346-2:2019 (`-SJ1` Taster) oder die ältere DIN 40719-2 (`-H1` Meldeleuchte). Neue
+Betriebsmittel erhalten den Code ihrer Klasse (Relais, Schütz, Sicherung, Motor …): der
+in der Eigenschaft *Kennbuchstabenklasse* des Betriebsmittels gewählten, sonst der des
+Symbols seiner Hauptfunktion (ein Relais mit Hauptkontakten ist ein Schütz; ein
+Benutzersymbol hat die im Symboleditor gewählte Klasse), sonst der der Produktgruppe
+seines Artikels. Die Prüfung *Kennbuchstaben der Betriebsmittelkennzeichen* meldet
+Kennzeichen, die nicht passen, und Klassen, die das Projekt nicht kennt, und
+*Betriebsmittel umbenennen* benennt sie mit allen ihren Funktionen um (ein Kennzeichen,
+das vergeben ist, erhält die nächste Nummer). Ohne Auswahl erhalten die Betriebsmittel
+die Buchstaben ihrer Symbole, und nichts wird geprüft. Plugins fügen eigene Schemata
+hinzu, auch mit eigenen Klassen. Kommandozeile: `letter_schemes`, `list_letter_classes`.
+
+**Typen.** Der Typaspekt der IEC 81346-1:2022 (`%`) ist der in der Eigenschaft
+*Typkennzeichen (%)* eines Betriebsmittels gesetzte Typ, sonst die Typnummer seines
+Artikels: Der Betriebsmittelnavigator gruppiert die Betriebsmittel danach, und die
+Betriebsmittelliste zeigt ihn, sobald ein Betriebsmittel einen eigenen Typ hat. Befehl
+`list_type_designations`.
+
+**Weitere Kennzeichen.** Ein Objekt kann mehrere Referenzkennzeichen haben, eines in
+jeder Struktur, zu der es gehört. Ein Betriebsmittel behält sein Kennzeichen und erhält
+die weiteren in seiner Eigenschaft *Weitere Referenzkennzeichen*, eines pro Zeile
+(`=B2-K5`, oder `=B2`, wo es seinen Namen behält): Der Betriebsmittelnavigator zeigt es
+auch in diesen Strukturen und findet es über sie, die Betriebsmittelliste zeigt sie,
+das Umbenennen eines Kennzeichens benennt sie mit um, und die Prüfung meldet nicht
+definierte Kennzeichen in ihnen, fehlerhafte Kennzeichen und solche, die das
+Kennzeichen eines anderen Betriebsmittels sind.
+
 **Dokumentart (`&`, IEC 61355).** Seiten können zusätzlich eine Dokumentart tragen, den
 vierten Teil der Seitenkennzeichnung (`=F1+MC&EFS/3`): eingeschaltet mit *Dokumentart &*
 in der Strukturkennzeichenverwaltung, wo auch ihre Codes festgelegt werden, eingegeben

@@ -1,6 +1,9 @@
 # English<TAB>日本語 – the website (website/): the page and its demos (texts without a line are shown in English). Sorted by the English text: cargo run -p openecraft-i18n --example tidy
+2009, one letter	2009、1 文字
+2009, two letters	2009、2 文字
 3D	3D
 3D models	3D モデル
+A code has up to three letters: the main class, a subclass and a class below it, as in B, BG and BGB for a position switch. A tag may use the level that is precise enough.	コードは最大 3 文字です。主クラス、サブクラス、その下のクラスで、位置スイッチなら B、BG、BGB です。タグには十分に正確なレベルを使用できます。
 A command line, an MCP server for AI agents and plugins in any language add checks, reports, exports and commands.	コマンドライン、AI エージェント向けの MCP サーバー、任意の言語で書けるプラグインにより、チェック、レポート、エクスポート、コマンドを追加できます。
 A free, open source alternative to AutoCAD Electrical	AutoCAD Electrical に代わる無料のオープンソースソフトウェア
 A free, open source alternative to EPLAN Electric P8	EPLAN Electric P8 に代わる無料のオープンソースソフトウェア
@@ -10,16 +13,24 @@ A link that opens this example at this place. Your changes are not part of it.	�
 A look inside	中をのぞく
 A minute with OpenECraft: from the schematic to the panel in 3D	OpenECraft の 1 分間: 回路図から 3D の制御盤まで
 A parts database with mounting data and 3D models, imports from EDZ, BMEcat and STEP, shared through the parts server.	取付データと 3D モデルを備えた部品データベース。EDZ、BMEcat、STEP からインポートでき、部品サーバーで共有できます。
+A project chooses its letter codes: IEC 81346-2 of 2009 with one or two letters, of 2019, or the older DIN 40719-2. The check reports tags that do not fit, and the devices can be renamed at once.	プロジェクトは英字コードを選択します。1 文字または 2 文字の 2009 年版 IEC 81346-2、2019 年版、または旧来の DIN 40719-2 です。チェックは適合しないタグを報告し、デバイスの名前は一括で変更できます。
+A reference designation names one object of a plant so that everyone means the same: =A1+CAB1-K1 is the device K1 that serves the function A1 and sits in the cabinet CAB1.	参照指定は、誰もが同じものを指すようにプラントの 1 つのオブジェクトに名前を付けます。=A1+CAB1-K1 は、機能 A1 を担い、盤 CAB1 内にあるデバイス K1 です。
 A schematic page of the demo project, drawn by OpenECraft	OpenECraft が描画したデモプロジェクトの回路図ページ
+A view the project defines for itself	プロジェクトが独自に定義するビュー
 About 330 IEC 60617 symbols, NFPA, GB, GOST and JIS sets, fluid power, P&ID and installation plans, and an editor for your own symbols.	約 330 個の IEC 60617 シンボル、NFPA、GB、GOST、JIS のセット、流体技術、P&ID、設備図、独自シンボル用のエディター。
 All documents in the repository	リポジトリ内のすべてのドキュメント
 Answers about OpenECraft: is it free, where does it run, can it read EPLAN and DWG data, does it work offline, and is it ready for real projects?	OpenECraft についての回答: 無料か、どこで動作するか、EPLAN や DWG のデータを読めるか、オフラインで使えるか、現実のプロジェクトに使えるか。
+Arrangement drawing of equipment	機器配置図
+Aspect	アスペクト
+Aspects and their signs	アスペクトとその記号
 AutoCAD Electrical adds electrical controls design to AutoCAD. OpenECraft is a program of its own for the same work: device-oriented schematics, reports and the panel in 3D, free and on any operating system. It is young, and this page says where.	AutoCAD Electrical は AutoCAD に電気制御設計を追加するものです。OpenECraft は同じ作業のための独立したプログラムです: デバイス指向の回路図、レポート、3D の制御盤を、無料で、どのオペレーティングシステムでも使えます。まだ新しいソフトウェアで、どこが未完成かはこのページで説明します。
 Autodesk, AutoCAD and DWG are trademarks of Autodesk, Inc. OpenECraft is not affiliated with Autodesk.	Autodesk、AutoCAD、DWG は Autodesk, Inc. の商標です。OpenECraft は Autodesk とは関係ありません。
+Basic rules: aspects, levels, designation of relations	基本ルール: アスペクト、階層、関係の指定
 Bill of materials, terminal, cable and plug diagrams as live pages, own drawn forms and a project check that follows every change.	部品表、端子図、ケーブル図、プラグ図を常に最新のページとして作成。独自に描いた帳票と、すべての変更に追従するプロジェクトチェック。
 Both are free and open source. QElectroTech is a long-standing program for drawing electrical schematics. OpenECraft is younger and device-oriented: the schematic is a model that writes the reports, checks itself and carries on into the panel layout.	どちらも無料のオープンソースです。QElectroTech は電気回路図を描くための長い実績のあるプログラムです。OpenECraft はより新しく、デバイス指向です: 回路図はモデルであり、そこからレポートが作成され、自らをチェックし、盤レイアウトへとつながります。
 Browse the symbols	シンボルを見る
 Built for scripts and AI agents	スクリプトと AI エージェントのために
+Cable diagrams	ケーブル図
 Calculate	計算
 Calculate the voltage drop	電圧降下を計算
 Can OpenECraft open EPLAN projects?	OpenECraft は EPLAN のプロジェクトを開けますか？
@@ -27,12 +38,17 @@ Can scripts and AI agents work with OpenECraft?	スクリプトや AI エージ�
 Categories	カテゴリ
 Choose Insert as report page to put the diagram into the project. The pages update when the schematic changes.	「レポートページとして挿入」を選ぶと、図がプロジェクトに追加されます。回路図が変わるとページも更新されます。
 Choose a file first	先にファイルを選択してください
+Circuit diagram	回路図
+Classes of objects and their letter codes	オブジェクトのクラスとその英字コード
 Click to explore the panel	クリックして盤を見る
 Click to work in the editor	クリックしてエディターで作業
 Coil	コイル
 Coils and contacts form one device with live cross references and contact images, structure identifiers after IEC 81346, macros with variants.	コイルと接点は 1 つのデバイスとなり、常に最新の相互参照と接点イメージを持ちます。IEC 81346 に基づく構造識別子、バリアント付きマクロ。
 Command line and MCP	コマンドラインと MCP
+Common devices in the four ways of writing	4 つの表記法による一般的なデバイス
 Conductor sizing, short circuit and selectivity, load calculation, EMC and safety functions after ISO 13849-1.	導体サイズの選定、短絡と選択性、負荷計算、EMC、ISO 13849-1 に基づく安全機能。
+Connection and terminal diagrams	接続図と端子図
+Construction works and building services (RDS-CW)	建設工事と建物設備 (RDS-CW)
 Copy link	リンクをコピー
 Copy this link:	このリンクをコピーしてください:
 Cost and license	費用とライセンス
@@ -50,6 +66,7 @@ Data exchange	データ交換
 Data exchange in the documentation	データ交換についてのドキュメント
 Device-oriented schematics	デバイス指向の回路図
 Devices at real size on rails and plates, virtual wiring with duct fill levels, drilling data, enclosure climate, rooms and buildings.	レールや取付板上の実寸のデバイス、ダクト占有率付きの仮想配線、穴あけデータ、盤内気候、部屋と建物。
+Document kinds of IEC 61355	IEC 61355 の文書種別
 Does OpenECraft work offline?	OpenECraft はオフラインで使えますか？
 Download the PDF	PDF をダウンロード
 Download the latest release	最新リリースをダウンロード
@@ -64,6 +81,8 @@ EDZ viewer: open EDZ and parts files online – OpenECraft	EDZ ビューアー: 
 EPLAN Electric P8 is the established tool of control panel engineering. OpenECraft works in the same device-oriented way, costs nothing and runs on any operating system and in the browser. It is young, and this page says where.	EPLAN Electric P8 は制御盤エンジニアリングの定番ツールです。OpenECraft は同じデバイス指向の方法で動作し、費用はかからず、どのオペレーティングシステムでもブラウザーでも動きます。まだ新しいソフトウェアで、どこが未完成かはこのページで説明します。
 EPLAN is a trademark of EPLAN GmbH & Co. KG. OpenECraft is not affiliated with EPLAN.	EPLAN は EPLAN GmbH & Co. KG の商標です。OpenECraft は EPLAN とは関係ありません。
 EPLAN parts XML, BMEcat catalogs and the CSV and JSON parts files of OpenECraft.	EPLAN の部品 XML、BMEcat カタログ、OpenECraft の CSV と JSON の部品ファイル。
+Each aspect is a tree: an identifier can have levels, as in =A1.P2 for the second pump of the plant A1.	各アスペクトはツリーです。識別子は階層を持つことができ、=A1.P2 はプラント A1 の 2 台目のポンプを表します。
+Edition	版
 Electrical CAD for schematics, cabinet layouts and building installation	回路図、盤レイアウト、建物の電気設備のための電気 CAD
 Electrical CAD with disciplines for control cabinets, building automation and electrical installation	制御盤、ビルオートメーション、電気設備の各分野に対応した電気 CAD
 Electrical symbols for schematics	回路図用の電気シンボル
@@ -130,6 +149,8 @@ How-to	使い方
 IEC 60617 for schematics, with NFPA, GB, GOST and JIS sets, ISO 1219 for fluid power, ISO 10628 for P&ID and IEC 60617-11 for installation plans. Structure identifiers follow IEC 81346.	回路図には IEC 60617、さらに NFPA、GB、GOST、JIS のセット、流体技術には ISO 1219、P&ID には ISO 10628、屋内配線図には IEC 60617-11 を使用します。構造識別子は IEC 81346 に従います。
 Import parts into Devices › Parts management from CSV, BMEcat, EPLAN parts XML or EDZ files, or use the example catalog.	「デバイス › 部品管理」に CSV、BMEcat、EPLAN 部品 XML、EDZ ファイルから部品をインポートするか、サンプルカタログを使用します。
 In Master data › Forms, switch the terminal diagram to its graphical form or choose its columns.	「マスターデータ › フォーム」で、端子図をグラフィカルな形式に切り替えるか、列を選択します。
+In OpenECraft	OpenECraft では
+In OpenECraft a project chooses one of these schemes in the structure management: new devices get its letters, the check reports the tags that do not fit, and one click renames them. Plugins add the schemes of a company.	OpenECraft では、プロジェクトは構造管理でこれらのスキームの 1 つを選択します。新しいデバイスはその英字を取得し、チェックは適合しないタグを報告し、1 回のクリックで名前を変更できます。プラグインは会社独自のスキームを追加します。
 In OpenECraft an imported drawing becomes the graphics of a schematic page, and every page of a project is exported as DXF or DWG.	OpenECraft では、インポートした図面は回路図ページの図形になり、プロジェクトのすべてのページを DXF または DWG としてエクスポートできます。
 In OpenECraft the terminal diagram is a report: it is written from the terminals of the schematic and follows every change. You draw the circuit, not the list.	OpenECraft では端子図はレポートです: 回路図の端子から作成され、すべての変更に追従します。描くのは回路であり、リストではありません。
 In a project file on your computer. Nothing is uploaded. A team can run the project server in its own network to work on shared projects.	お使いのコンピューター上のプロジェクトファイルに保存されます。何もアップロードされません。チームは自分たちのネットワーク内でプロジェクトサーバーを動かし、共有プロジェクトで作業できます。
@@ -155,6 +176,9 @@ Link copied	リンクをコピーしました
 Live demo	ライブデモ
 Loading the tool. It is the code of the editor, about 10 MB, loaded once.	ツールを読み込んでいます。エディターのコードで、約 10 MB、読み込みは 1 回だけです。
 Look at a DXF or DWG drawing and save it as SVG, PDF or the other of the two formats.	DXF または DWG の図面を表示し、SVG、PDF、またはもう一方の形式で保存します。
+Manufacturing and processing systems (RDS-MS)	製造・加工システム (RDS-MS)
+Many CAE programs add two signs that build on the standard: == for a functional assignment above the functions and ++ for the installation site above the locations.	多くの CAE プログラムは、規格を基に 2 つの記号を追加しています。機能の上位にある機能割り当てを表す == と、取付場所の上位にある設置場所を表す ++ です。
+Many codes of two letters stay as they were. Some move: a push button is -SF in the edition of 2009 and -SJ in the edition of 2019, a brake -QL and -RL.	2 文字のコードの多くは変わりません。一部は変わります。押しボタンは 2009 年版では -SF、2019 年版では -SJ、ブレーキは -QL と -RL です。
 Menu	メニュー
 More examples	その他のサンプル
 More guides	その他のガイド
@@ -204,11 +228,14 @@ PDF, DXF, DWG and SVG; the panel as glTF, STEP, IGES, IFC and JT; connectors for
 PLC and automation	PLC と自動化
 Page not found	ページが見つかりません
 Page not found – OpenECraft	ページが見つかりません – OpenECraft
+Pages and structure boxes carry the aspects, devices take them, and tags show only what differs from their page.	ページと構造ボックスがアスペクトを持ち、デバイスはそれを引き継ぎます。タグにはページと異なる部分だけが表示されます。
+Pages carry a document kind with codes of the project, and the navigator groups the devices by their type as well.	ページはプロジェクトのコードによる文書種別を持ち、ナビゲーターはデバイスを種類でもグループ化します。
 Panel layout in 3D	3D の盤レイアウト
 Parts and data portal	部品とデータポータル
 Parts come in from CSV, BMEcat, EPLAN parts XML and EDZ files, with STEP models for the panel.	部品は CSV、BMEcat、EPLAN 部品 XML、EDZ ファイルから、制御盤用の STEP モデルとともに取り込めます。
 Parts file (EDZ, XML, CSV, JSON)	部品ファイル (EDZ、XML、CSV、JSON)
 Parts in the documentation	部品についてのドキュメント
+Parts list	部品リスト
 Parts server, project server and the web editor as Docker images for your own network.	部品サーバー、プロジェクトサーバー、ウェブエディターを、自社ネットワーク用の Docker イメージとして。
 Pick DXF or DWG. The drawing has the pages with their frames, symbols, wires and texts.	DXF または DWG を選びます。図面には、枠、シンボル、電線、テキストを含むページが入ります。
 Place terminals from the Terminals library of the Insert center and wire them. Terminals with the same tag, for example -X1, form one strip.	挿入センターの「端子」ライブラリから端子を配置し、配線します。同じタグ (例: -X1) の端子が 1 つの端子台になります。
@@ -216,15 +243,20 @@ Planning	計画
 Platforms and data	プラットフォームとデータ
 Pneumatic and hydraulic circuits linked to the electrics, wire harnesses with KBL export and nailboards.	電気とリンクした空気圧回路と油圧回路、KBL エクスポート付きのハーネスと布線板。
 Potentials with colours and cross-sections, cables with cores, automatic wire, device and page numbering.	色と断面積を持つ電位、芯線を持つケーブル、電線、デバイス、ページの自動番号付け。
+Power supply systems (RDS-PS)	電源系統 (RDS-PS)
 Project check	プロジェクトチェック
 Projects of other electrical CAD programs cannot be imported yet; a project is drawn anew in OpenECraft.	他の電気 CAD プログラムのプロジェクトはまだインポートできません。プロジェクトは OpenECraft で新たに描き直します。
 Push button	押しボタン
 QElectroTech is the name of an independent open source project. OpenECraft is not affiliated with it.	QElectroTech は独立したオープンソースプロジェクトの名称です。OpenECraft はそれとは関係ありません。
 Questions and answers about OpenECraft	OpenECraft についての質問と回答
+Read about the designations	参照指定について読む
 Read the answers	回答を読む
 Read the documentation	ドキュメントを読む
 Read the guides	ガイドを読む
 Read the news	ニュースを読む
+Reference designations	参照指定
+Reference designations after IEC 81346	IEC 81346 による参照指定
+Reference designations after IEC 81346 – OpenECraft	IEC 81346 による参照指定 – OpenECraft
 Report a problem	問題を報告
 Reports and checks	レポートとチェック
 Reports that write themselves	自動で書かれるレポート
@@ -252,6 +284,7 @@ Sheet {} of the example: {}	サンプルのシート {}: {}
 Short guides for common tasks in OpenECraft: terminal diagram, wire list, bill of materials and DXF or DWG export, each with a live demo to try.	OpenECraft でよくある作業の短いガイド: 端子図、電線リスト、部品表、DXF または DWG のエクスポート。それぞれライブデモで試せます。
 Short guides for the documents a control cabinet needs. Each opens the live demo at the step it describes, so you can try it before you install anything.	制御盤に必要なドキュメントのための短いガイドです。それぞれ、説明している手順の場所でライブデモが開くので、何もインストールせずに試せます。
 Short guides: terminal diagram, wire list, bill of materials, DXF and DWG export.	短いガイド: 端子図、電線リスト、部品表、DXF と DWG のエクスポート。
+Sign	記号
 Single functions of OpenECraft for a value or a file of your own. They run in your browser with the code of the editor: nothing is uploaded, and nothing needs an account.	自分の値やファイルに使える OpenECraft の個別機能です。エディターのコードを使ってお使いのブラウザーで動作します: 何もアップロードされず、アカウントも不要です。
 Single-phase or DC	単相または DC
 Size of the drawing	図面のサイズ
@@ -266,6 +299,7 @@ Symbol: {}	シンボル: {}
 Tap to explore the panel	タップして盤を見る
 Tap to work in the editor	タップしてエディターで作業
 Teams and revisions	チームとリビジョン
+Templates start the structure of a machine, a manufacturing line, a power supply system or a building.	テンプレートは、機械、製造ライン、電源系統、建物の構造の出発点になります。
 Terminals with the same tag form a strip; the terminal diagram lists every terminal with both of its sides.	同じタグの端子が端子台になります。端子図には、すべての端子がその両側とともに一覧表示されます。
 Terminals, plugs and PLC in the documentation	端子、プラグ、PLC についてのドキュメント
 Terminals, plugs, PLC	端子、プラグ、PLC
@@ -273,25 +307,34 @@ The Connection list shows the connections of a schematic that has no panel layou
 The Strips / plugs navigator shows each strip in rail order; a click shows a placed terminal in the schematic.	「端子台 / プラグ」ナビゲーターは、各端子台をレール上の順序で表示します。クリックすると、配置済みの端子が回路図に表示されます。
 The bill of materials sums the parts of the devices, terminals, cables, harnesses, panel layout material, ferrules and marker material.	部品表は、デバイス、端子、ケーブル、ハーネス、盤レイアウトの資材、フェルール、マーカー資材の部品を集計します。
 The calculations in the documentation	計算についてのドキュメント
+The classes are named after the inherent function of the object, what it does by its nature, and not after the use it has in one plant.	クラスは、あるプラントでの使われ方ではなく、オブジェクトの固有機能、つまり本来の働きにちなんで名付けられます。
 The demo could not start in this browser. It needs WebGL and WebAssembly.	このブラウザーではデモを開始できませんでした。WebGL と WebAssembly が必要です。
+The device itself is the last level of the product aspect: its letter code after IEC 81346-2 says what it is for, its number tells it apart.	デバイス自体は製品アスペクトの最後の階層です。IEC 81346-2 による英字コードは何のためのものかを示し、番号は個々を区別します。
 The drawing is put on a page as OpenECraft imports it into a project: a drawing larger than the sheet is scaled to fit.	図面は、OpenECraft がプロジェクトにインポートするときと同じようにページに配置されます: シートより大きい図面は収まるように縮小されます。
+The edition of 2019	2019 年版
 The example projects with their sheets as pictures, their PDF and a link that opens them in the live demo.	サンプルプロジェクトを、シートの画像、PDF、ライブデモで開くリンクとともに。
 The exports run in your browser as well. Nothing is uploaded.	エクスポートもお使いのブラウザーで動作します。何もアップロードされません。
 The first {} of {} parts	最初の {} 個 (全 {} 個の部品)
 The first {} of {} rows	最初の {} 行（全 {} 行）
 The full editor as a web application. Nothing to install, your projects stay on your computer.	完全なエディターをウェブアプリケーションとして。インストール不要で、プロジェクトはお使いのコンピューターに残ります。
+The letter N stands for covering objects, and spaces such as rooms have a classification of their own.	文字 N は覆うオブジェクトを表し、部屋などの空間には独自の分類があります。
 The limit is yours to set: 3 % is common for lighting and 5 % for other loads, and the regulations of your country decide.	上限はご自身で設定します: 照明には 3 %、その他の負荷には 5 % が一般的ですが、お使いの国の規制に従ってください。
 The links to the source code, the downloads and the documentation lead to other sites, which have privacy notices of their own.	ソースコード、ダウンロード、ドキュメントへのリンクは他のサイトに移動します。それらのサイトには独自のプライバシー通知があります。
 The live demos, the console and the exports run in your browser. The project you edit here is not sent anywhere.	ライブデモ、コンソール、エクスポートはお使いのブラウザーで動作します。ここで編集するプロジェクトはどこにも送信されません。
 The name is used only to compare, and what this page says about the other product is general public information as of November 2026.	名称は比較のためにのみ使用しており、このページの他製品に関する記述は 2026-11 時点の一般的な公開情報です。
+The page gives the general content of the standards in our own words. It does not replace the standards, which alone are binding.	このページは規格の一般的な内容を独自の表現で説明しています。規格の代わりにはならず、効力を持つのは規格だけです。
+The pages of a project carry a document kind after the sign &: a technical area (E for electrical engineering) and the class of the document. The full name of a page, =A1+CAB1&EFS/3, says what the page is about and what kind of drawing it is.	プロジェクトのページは、記号 & の後に文書種別を持ちます。技術分野 (電気工学は E) と文書のクラスです。ページの完全な名前 =A1+CAB1&EFS/3 は、ページの内容と図面の種類を示します。
 The panel in 3D	3D の盤
 The parts of all devices, terminals, cables and the panel, summed into one list.	すべてのデバイス、端子、ケーブル、制御盤の部品を 1 つのリストに集計。
+The parts of the series	シリーズの各部
 The reactance of the cable is taken as 0.08 mΩ per metre. It matters for large cross-sections and a low power factor.	ケーブルのリアクタンスは 1 メートルあたり 0.08 mΩ とします。断面積が大きく力率が低い場合に影響します。
 The resistivity is the one of the conductor in operation, 1.25 times its value at 20 °C (IEC 60364-5-52): 0.0225 Ω·mm²/m for copper and 0.036 Ω·mm²/m for aluminium.	抵抗率は使用中の導体の値で、20 °C での値の 1.25 倍です (IEC 60364-5-52): 銅は 0.0225 Ω·mm²/m、アルミニウムは 0.036 Ω·mm²/m。
 The result supports the planning. A qualified person has to verify it against the standards and regulations that apply.	結果は設計を支援するものです。有資格者が、適用される規格や規制に照らして確認する必要があります。
 The same export is a command of the command line and the MCP server, so a script can write the drawings of every project.	同じエクスポートはコマンドラインと MCP サーバーのコマンドでもあるため、スクリプトですべてのプロジェクトの図面を書き出せます。
 The same project, seen in the workshop: enclosure, rails, ducts and devices at real size, with the wires routed through the ducts. Switch between the enclosures, the rooms and the site of an example.	同じプロジェクトを工場で見た姿です。エンクロージャー、レール、ダクト、実寸のデバイスがあり、電線はダクトを通して配線されています。例のエンクロージャー、部屋、敷地を切り替えられます。
 The schematic editor with ribbon and page navigator	リボンとページナビゲーターを備えた回路図エディター
+The series replaced IEC 61346 and, in Germany, DIN 40719-2. Older schematics still show its letters, such as -H1 for a signal lamp and -V1 for a diode.	このシリーズは IEC 61346 と、ドイツでは DIN 40719-2 に代わるものです。古い回路図には、-H1 (表示灯) や -V1 (ダイオード) などの当時の文字が今も見られます。
+The structure management defines the identifiers with their descriptions and shows their levels as a tree, as the navigator does with pages and devices.	構造管理は識別子とその説明を定義し、ナビゲーターがページとデバイスを表示するのと同じように、その階層をツリーで表示します。
 The symbol library of OpenECraft, the free open source electrical CAE: IEC 60617, NFPA, GB, GOST, JIS, fluid power, P&ID and installation plan symbols.	無料のオープンソース電気 CAE、OpenECraft のシンボルライブラリ: IEC 60617、NFPA、GB、GOST、JIS、流体技術、P&ID、屋内配線図のシンボル。
 The symbol library, the example projects, tools for your own files, guides, the documentation and the news.	シンボルライブラリ、サンプルプロジェクト、自分のファイルに使えるツール、ガイド、ドキュメント、ニュース。
 The table shows the main data of at most 500 parts; the CSV and JSON files have all parts with all their data.	表には最大 500 個の部品の主なデータが表示されます。CSV と JSON のファイルには、すべての部品のすべてのデータが含まれます。
@@ -328,17 +371,24 @@ Voltage drop calculator, DXF and DWG viewer, EDZ and parts file viewer: in your 
 Voltage drop in percent	電圧降下 (%)
 WSCAD is a trademark of WSCAD GmbH. OpenECraft is not affiliated with WSCAD.	WSCAD は WSCAD GmbH の商標です。OpenECraft は WSCAD とは関係ありません。
 WSCAD is an established electrical CAD for control cabinets, building automation and installation. OpenECraft covers schematics, the panel in 3D and installation plans in one free program for any operating system. It is young, and this page says where.	WSCAD は制御盤、ビルオートメーション、電気設備のための実績ある電気 CAD です。OpenECraft は回路図、3D の制御盤、屋内配線図を、どのオペレーティングシステムでも使える 1 つの無料プログラムでカバーします。まだ新しいソフトウェアで、どこが未完成かはこのページで説明します。
+What =A1+CAB1-K1 says: the aspects function, product, location and type, their levels and the parts of IEC 81346.	=A1+CAB1-K1 が表すもの: 機能、製品、取付場所、タイプの各アスペクト、その階層、IEC 81346 の各部。
+What a reference designation such as =A1+CAB1-K1 says: its aspects and levels, the parts of IEC 81346 and the document kinds of IEC 61355.	=A1+CAB1-K1 のような参照指定が表すもの：そのアスペクトと階層、IEC 81346 の各部、IEC 61355 の文書種別。
 What comes across	引き継げるもの
 What is new in every release, with a feed for your feed reader.	各リリースの新機能。フィードリーダー用のフィードもあります。
+What it answers	答える問い
 What it does not read, such as hatches and pictures, is listed below the drawing.	ハッチングや画像など、読み込まれないものは図面の下に一覧表示されます。
 What it reads	読み込めるもの
 What people ask before they try it: the cost, the platforms, the data of other tools and how far the project is.	試す前によくある質問: 費用、プラットフォーム、他のツールのデータ、プロジェクトの進み具合。
+What the object is for: =PUMP1, =A1	オブジェクトの目的: =PUMP1、=A1
+What the object is: -K1, or -U1-K1 inside the assembly U1	オブジェクトが何か: -K1、またはアセンブリ U1 内の -U1-K1
 When your customers ask for its project files, your company has standardised on it, or you need the support and the part data of its vendor.	顧客がその製品のプロジェクトファイルを求める場合、会社がそれを標準としている場合、またはそのベンダーのサポートや部品データが必要な場合。
 Where are my projects stored?	プロジェクトはどこに保存されますか？
 Where do I get help?	ヘルプはどこで得られますか？
+Where the object is: +CAB1, +L01.R101	オブジェクトの場所: +CAB1、+L01.R101
 Which formats can it export?	どの形式にエクスポートできますか？
 Which operating systems does OpenECraft run on?	OpenECraft はどのオペレーティングシステムで動作しますか？
 Which standards do the symbols follow?	シンボルはどの規格に従っていますか？
+Which type the object is, new in the edition of 2022: %3RT2015	オブジェクトのタイプ (2022 年版で新規): %3RT2015
 Why people look at OpenECraft	OpenECraft が注目される理由
 Width × height × depth (mm)	幅 × 高さ × 奥行き (mm)
 Wire list	電線リスト
@@ -351,6 +401,7 @@ Yes. The desktop program needs no internet connection. The web editor runs in yo
 commands for scripts and AI agents	個のスクリプトと AI エージェント向けコマンド
 contributors	人のコントリビューター
 example projects	個のサンプルプロジェクト
+in preparation	準備中
 k is 2 for a single-phase or DC circuit, where the current flows there and back, and 1.732, the square root of 3, for a three-phase circuit with the voltage between the lines.	k は、電流が行って戻る単相または DC 回路では 2、線間電圧を用いる三相回路では 1.732 (3 の平方根) です。
 languages	言語
 none up to 240 mm²	240 mm² までに該当なし

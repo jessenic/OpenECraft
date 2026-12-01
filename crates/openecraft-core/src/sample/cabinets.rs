@@ -174,7 +174,7 @@ fn cab1(prj: &mut Project) {
     ducts_and_rails(prj, e, 750.0, &[380.0, 720.0, 1050.0, 1400.0], &[230.0, 560.0, 900.0, 1230.0, 1580.0]);
     // Busbar system above the first duct (bars and holders in the bill of materials).
     profile(prj, e, ItemKind::Busbar, panel::BUSBAR_PART, (60.0, 120.0), (690.0, 120.0));
-    on_rail(prj, e, 380.0, 60.0, &["=SUP+CAB1-F1", "=SUP+CAB1-F3", "=SUP+CAB1-T1", "=P1+CAB1-Q1", "=P1+CAB1-K1"]);
+    on_rail(prj, e, 380.0, 60.0, &["=SUP+CAB1-F1", "=SUP+CAB1-F3", "=SUP+CAB1-T1", "=P1+CAB1-Q1", "=P1+CAB1-Q2"]);
     on_rail(prj, e, 720.0, 60.0, &["=PLC+CAB1-A1", "=PLC+CAB1-A2", "=PLC+CAB1-A3"]);
     on_rail(prj, e, 1050.0, 60.0, &["=P1+CAB1-X1"]);
     // PE bar and strain relief above the gland plate.

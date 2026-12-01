@@ -38,6 +38,7 @@ Bill of materials	Kusovník
 Bold	Tučné
 Bottom	Dno
 Bottom with removable gland plate	Dno s odnímatelnou přírubovou deskou
+Brake	Brzda
 Breaking capacity	Vypínací schopnost
 Breaking capacity of {} below the fault current at the origin	Vypínací schopnost {} pod poruchovým proudem v předávacím místě
 Bridge	Most
@@ -69,6 +70,7 @@ Characteristic	Charakteristika
 Check settings	Nastavení kontroly
 Checks	Kontroly
 Circuit	Obvod
+Circuit breaker	Jistič
 Circuits	Obvody
 Class	Třída
 Classes	Třídy
@@ -100,6 +102,7 @@ Connections	Spojení
 Connector	Konektor
 Contact voltage UB (V)	Dotykové napětí UB (V)
 Contactor	Stykač
+Content	Obsah
 Control	Řízení
 Control voltage	Řídicí napětí
 Controller	Řídicí systém
@@ -110,6 +113,7 @@ Cores	Žíly
 Corner	Roh
 Cost of running closer than the segregation distance	Cena za vedení blíže, než je vzdálenost oddělení
 Count	Počet
+Cover sheet	Titulní list
 Created by	Vytvořil
 Cross references	Křížové odkazy
 Cross-section	Průřez
@@ -145,10 +149,13 @@ Device {}	Přístroj {}
 Devices	Přístroje
 Diameter (mm)	Průměr (mm)
 Dimensions	Rozměry
+Diode	Dioda
 Direction	Směr
 Discard	Zahodit
 Discard changes	Zahodit změny
+Disconnector, main switch	Odpojovač, hlavní vypínač
 Display	Zobrazení
+Document	Dokument
 Document kind (&) of the page, e.g. EFS (codes: list_structure); empty: none	Druh dokumentu (&) stránky, např. EFS (kódy: list_structure); prázdné: žádný
 Documentation	Dokumentace
 Documents	Dokumenty
@@ -214,6 +221,7 @@ Function test	Zkouška funkce
 Function text	Text funkce
 Functional safety	Funkční bezpečnost
 Functions	Funkce
+Fuse	Pojistka
 General	Obecné
 Generator junction box (device) the strings run to, from there a DC main cable to each inverter; empty: none	Generátorová přípojková skříň (zařízení), ke které vedou stringy, odtud hlavní kabel DC ke každému střídači; prázdné: žádná
 Gives up a subproject: its pages are unlocked again	Zruší podprojekt: jeho stránky se opět odemknou
@@ -279,12 +287,14 @@ Legal and privacy	Právní informace a ochrana osobních údajů
 Legal notice	Právní informace
 Legal notice of the operator, disclaimer and privacy notice	Právní informace provozovatele, vyloučení odpovědnosti a zásady ochrany osobních údajů
 Length	Délka
+Letter-code class	Třída písmenného kódu
 Level	Hladina
 Lifecycle	Životní cyklus
 Light	Světlý
 Limit (%)	Mezní hodnota (%)
 Limits	Mezní hodnoty
 Line	Čára
+Linear motor	Lineární motor
 Link	Odkaz
 Linked	Propojeno
 Load	Spotřebič
@@ -319,6 +329,7 @@ Module	Modul
 Modules	Moduly
 Modules in series	Moduly v sérii
 Modules side by side in a row	Moduly vedle sebe v řadě
+Motor	Motor
 Motor protection switch	Motorový spouštěč
 Mounted	Namontováno
 Mounting	Montáž
@@ -397,6 +408,7 @@ Operating pressure	Provozní tlak
 Option {}: {} is not one of its choices	Volba {}: {} není jednou z jejích možností
 Order number	Objednací číslo
 Other	Ostatní
+Other aspect	Jiný aspekt
 Outer diameter	Vnější průměr
 Output	Výstup
 Output voltage (V)	Výstupní napětí (V)
@@ -456,6 +468,7 @@ Polarity	Polarita
 Poles	Póly
 Ports	Porty
 Position	Poloha
+Position switch, proximity sensor	Polohový spínač, přibližovací snímač
 Potential	Potenciál
 Potential name	Název potenciálu
 Potential overview	Přehled potenciálů
@@ -472,6 +485,7 @@ Price unit	Cenová jednotka
 Privacy	Ochrana soukromí
 Problems	Problémy
 Process engineering	Procesní technika
+Product	Produkt
 Product group	Skupina produktů
 Product subgroup	Podskupina produktů
 Product top group	Hlavní skupina produktů
@@ -492,6 +506,7 @@ Protective conductor (Ω)	Ochranný vodič (Ω)
 Protective device	Ochranný přístroj
 Protective measure	Ochranné opatření
 Pump	Čerpadlo
+Push button, switch	Tlačítko, spínač
 Quantity	Množství
 Quantity (default 1)	Množství (výchozí 1)
 Quantity unit	Jednotka množství
@@ -516,6 +531,7 @@ Register entry	Zápis v rejstříku
 Reject	Zamítnout
 Relative humidity	Relativní vlhkost vzduchu
 Relay	Relé
+Relay, time relay, counter	Relé, časové relé, čítač
 Released	Uvolněno
 Released pages cannot be moved	Uvolněné stránky nelze přesouvat
 Remark	Poznámka
@@ -534,6 +550,7 @@ Reports	Výkazy
 Represented by	Zastoupen
 Required	Požadováno
 Reserve	Rezerva
+Resistor	Rezistor
 Resolution	Rozlišení
 Responsible for the content	Odpovědný za obsah
 Result	Výsledek
@@ -587,6 +604,7 @@ Side	Strana
 Sign in	Přihlásit se
 Sign out	Odhlásit se
 Sign the report	Podepsat zprávu
+Signal lamp	Signálka
 Signed	Podepsáno
 Signed by {} on {}	Podepsal {} dne {}
 Signed in as {}	Přihlášen jako {}
@@ -625,6 +643,7 @@ Symbolic address	Symbolická adresa
 Symbols	Symboly
 System	Systém
 T-junction	T-kus
+Table of contents	Obsah
 Tables	Tabulky
 Tag	Označení
 Technical characteristics	Technické charakteristiky
@@ -652,6 +671,7 @@ The template has no parameter {}	Šablona nemá parametr {}
 There is a connection symbol at this point already	V tomto bodě už symbol spojení je
 Thermal	Tepelné poměry
 This page sets no cookies, uses no tracking and loads nothing from other servers.	Tato stránka neukládá žádné soubory cookie, nepoužívá sledování a nenačítá nic z jiných serverů.
+Thyristor, triac, transistor	Tyristor, triak, tranzistor
 Time	Čas
 Title block	Rohové razítko
 To	Do

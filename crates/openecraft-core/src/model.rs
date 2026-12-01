@@ -707,13 +707,17 @@ pub struct Page {
     /// section's number.
     #[serde(skip_serializing_if = "is_zero")]
     pub section: u64,
-    /// Structure of the page (IEC 81346) without prefix signs: function (`=`),
-    /// installation site (`++`), location (`+`) and higher-level product (`-`).
-    /// Devices placed on the page inherit it.
+    /// Structure of the page (IEC 81346) without prefix signs: functional assignment
+    /// (`==`), function (`=`), installation site (`++`), location (`+`), other aspect
+    /// (`#`) and higher-level product (`-`). Devices placed on the page inherit it.
+    #[serde(skip_serializing_if = "String::is_empty")]
+    pub assignment: String,
     pub function: String,
     #[serde(skip_serializing_if = "String::is_empty")]
     pub installation: String,
     pub location: String,
+    #[serde(skip_serializing_if = "String::is_empty")]
+    pub other: String,
     #[serde(skip_serializing_if = "String::is_empty")]
     pub product: String,
     /// Page aspects of the page designation (key → code, e.g. `document` → `EFS`),
@@ -881,21 +885,26 @@ impl LegendAt {
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(default)]
 pub struct TagParts {
+    pub assignment: bool,
     pub function: bool,
     pub installation: bool,
     pub location: bool,
+    pub other: bool,
     pub product: bool,
 }
 
 impl Default for TagParts {
     fn default() -> Self {
-        TagParts { function: true, installation: true, location: true, product: true }
+        TagParts { assignment: true, function: true, installation: true, location: true, other: true, product: true }
     }
 }
 
 impl TagParts {
+    /// Only the device name (no aspect shown).
+    pub const NONE: TagParts = TagParts { assignment: false, function: false, installation: false, location: false, other: false, product: false };
+
     const fn of(function: bool, installation: bool, location: bool, product: bool) -> TagParts {
-        TagParts { function, installation, location, product }
+        TagParts { assignment: function, function, installation, location, other: installation, product }
     }
 
     /// The usual choices: the full tag, location and device, function and device, the
@@ -922,9 +931,11 @@ impl TagParts {
 
     pub fn get_mut(&mut self, a: structure::Aspect) -> &mut bool {
         match a {
+            structure::Aspect::Assignment => &mut self.assignment,
             structure::Aspect::Function => &mut self.function,
             structure::Aspect::Installation => &mut self.installation,
             structure::Aspect::Location => &mut self.location,
+            structure::Aspect::Other => &mut self.other,
             structure::Aspect::Product => &mut self.product,
         }
     }
@@ -960,9 +971,11 @@ impl Page {
             name: name.into(),
             description: description.into(),
             section: 0,
+            assignment: String::new(),
             function: String::new(),
             installation: String::new(),
             location: String::new(),
+            other: String::new(),
             product: String::new(),
             designation: BTreeMap::new(),
             locked: false,
@@ -2597,10 +2610,14 @@ impl Project {
     }
 
     /// File format the project is written in: [`FORMAT`] once a page has page aspects
-    /// (older versions then warn that they lose data on saving), otherwise
-    /// [`BASE_FORMAT`].
+    /// or the project uses the functional assignment, the other aspect, letter codes or
+    /// letter-code classes of user symbols (older versions then warn that they lose data
+    /// on saving), otherwise [`BASE_FORMAT`].
     pub fn file_format(&self) -> u32 {
-        if self.pages.iter().any(|p| !p.designation.is_empty()) || !self.structures.page_aspects.is_empty() { FORMAT } else { BASE_FORMAT }
+        let newer = |dt: &structure::Dt| !dt.assignment.is_empty() || !dt.other.is_empty();
+        let pages = self.pages.iter().any(|p| !p.designation.is_empty() || !p.assignment.is_empty() || !p.other.is_empty() || p.structure_boxes.iter().any(|b| newer(&b.structure)));
+        let classes = self.symbols.iter().any(|u| !u.class.is_empty());
+        if pages || classes || !self.structures.page_aspects.is_empty() || self.structures.uses_newer_data() { FORMAT } else { BASE_FORMAT }
     }
 
     pub fn normalize(&mut self) {

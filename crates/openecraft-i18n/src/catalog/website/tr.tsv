@@ -1,8 +1,11 @@
 # English<TAB>Türkçe – the website (website/): the page and its demos (texts without a line are shown in English). Sorted by the English text: cargo run -p openecraft-i18n --example tidy
 20 languages, switched while working: menus, generated reports and check messages follow at once.	Çalışırken değiştirilebilen 20 dil: menüler, üretilen raporlar ve kontrol mesajları hemen değişir.
+2009, one letter	2009, tek harf
+2009, two letters	2009, iki harf
 3D	3D
 3D models	3B modeller
 A click in a room puts them on the nearest wall at their mounting height or on the ceiling, drawn with the symbols of installation plans after IEC 60617-11.	Bir odaya tıklamak onları en yakın duvara montaj yüksekliklerinde veya tavana yerleştirir; IEC 60617-11'e göre tesisat planı sembolleriyle çizilirler.
+A code has up to three letters: the main class, a subclass and a class below it, as in B, BG and BGB for a position switch. A tag may use the level that is precise enough.	Bir kod en fazla üç harften oluşur: ana sınıf, alt sınıf ve onun altındaki sınıf; örneğin bir konum şalteri için B, BG ve BGB. Bir etiket yeterince kesin olan seviyeyi kullanabilir.
 A command line, an MCP server for AI agents and plugins in any language add checks, reports, exports and commands.	Bir komut satırı, yapay zeka ajanları için bir MCP sunucusu ve her dilde yazılabilen eklentiler; kontroller, raporlar, dışa aktarımlar ve komutlar ekler.
 A community project for many years	Uzun yıllardır bir topluluk projesi
 A free, open source alternative to AutoCAD Electrical	AutoCAD Electrical'a ücretsiz, açık kaynaklı bir alternatif
@@ -13,23 +16,31 @@ A link that opens this example at this place. Your changes are not part of it.	B
 A look inside	İçeriden bir bakış
 A minute with OpenECraft: from the schematic to the panel in 3D	OpenECraft ile bir dakika: şemadan 3D panoya
 A parts database with mounting data and 3D models, imports from EDZ, BMEcat and STEP, shared through the parts server.	Montaj verileri ve 3D modeller içeren bir parça veritabanı, EDZ, BMEcat ve STEP içe aktarımları, parça sunucusu üzerinden paylaşım.
+A project chooses its letter codes: IEC 81346-2 of 2009 with one or two letters, of 2019, or the older DIN 40719-2. The check reports tags that do not fit, and the devices can be renamed at once.	Bir proje harf kodlarını seçer: bir veya iki harfli 2009 tarihli IEC 81346-2, 2019 tarihli IEC 81346-2 ya da daha eski DIN 40719-2. Kontrol uymayan etiketleri bildirir ve cihazlar tek seferde yeniden adlandırılabilir.
+A reference designation names one object of a plant so that everyone means the same: =A1+CAB1-K1 is the device K1 that serves the function A1 and sits in the cabinet CAB1.	Bir referans tanımlaması, tesisin bir nesnesini herkesin aynı şeyi anlayacağı şekilde adlandırır: =A1+CAB1-K1, A1 fonksiyonuna hizmet eden ve CAB1 panosunda bulunan K1 cihazıdır.
 A scan or PDF of the drawing goes under a level, to scale by measuring one dimension. Find rooms detects the walls, doors and windows, Make rooms turns them into rooms.	Çizimin taraması veya PDF'i bir katın altına konur ve bir ölçü ölçülerek ölçeklendirilir. Odaları bul duvarları, kapıları ve pencereleri algılar, Odaları oluştur bunlardan odalar yapar.
 A schematic page of the demo project, drawn by OpenECraft	Demo projesinin OpenECraft tarafından çizilmiş bir şema sayfası
 A tutorial from the first page	İlk sayfadan itibaren bir eğitim
+A view the project defines for itself	Projenin kendisi için tanımladığı bir görünüm
 About 330 IEC 60617 symbols, NFPA, GB, GOST and JIS sets, fluid power, P&ID and installation plans, and an editor for your own symbols.	Yaklaşık 330 IEC 60617 sembolü, NFPA, GB, GOST ve JIS setleri, akışkan gücü, P&ID ve tesisat planları ile kendi sembolleriniz için bir düzenleyici.
 All documents in the repository	Depodaki tüm belgeler
 All of it is in the current release and described in the documentation.	Bunların hepsi güncel sürümde var ve belgelerde açıklanıyor.
 Answers about OpenECraft: is it free, where does it run, can it read EPLAN and DWG data, does it work offline, and is it ready for real projects?	OpenECraft hakkında yanıtlar: ücretsiz mi, nerede çalışır, EPLAN ve DWG verilerini okur mu, çevrimdışı çalışır mı ve gerçek projeler için hazır mı?
+Arrangement drawing of equipment	Ekipman yerleşim çizimi
 Ask questions, show your projects and talk with other users and the developers on the Discord server of the project.	Sorular sorun, projelerinizi gösterin ve projenin Discord sunucusunda diğer kullanıcılarla ve geliştiricilerle konuşun.
+Aspect	Yön
+Aspects and their signs	Yönler ve işaretleri
 At a glance	Bir bakışta
 AutoCAD Electrical adds electrical controls design to AutoCAD. OpenECraft is a program of its own for the same work: device-oriented schematics, reports and the panel in 3D, free and on any operating system. It is young, and this page says where.	AutoCAD Electrical, AutoCAD'e elektrik kumanda tasarımını ekler. OpenECraft aynı iş için başlı başına bir programdır: cihaz odaklı şemalar, raporlar ve 3D pano, ücretsiz ve her işletim sisteminde. Genç bir programdır ve bu sayfa hangi konularda olduğunu söyler.
 Autodesk, AutoCAD and DWG are trademarks of Autodesk, Inc. OpenECraft is not affiliated with Autodesk.	Autodesk, AutoCAD ve DWG, Autodesk, Inc. şirketinin ticari markalarıdır. OpenECraft'ın Autodesk ile bir bağlantısı yoktur.
+Basic rules: aspects, levels, designation of relations	Temel kurallar: yönler, seviyeler, ilişkilerin tanımlanması
 Before you switch	Geçiş yapmadan önce
 Bill of materials, terminal, cable and plug diagrams as live pages, own drawn forms and a project check that follows every change.	Malzeme listesi, klemens, kablo ve fiş şemaları güncel kalan sayfalar olarak, kendi çizdiğiniz formlar ve her değişikliği izleyen bir proje kontrolü.
 Both are free and open source. QElectroTech is a long-standing program for drawing electrical schematics. OpenECraft is younger and device-oriented: the schematic is a model that writes the reports, checks itself and carries on into the panel layout.	Her ikisi de ücretsiz ve açık kaynaklıdır. QElectroTech, elektrik şemaları çizmek için uzun süredir kullanılan bir programdır. OpenECraft daha genç ve cihaz odaklıdır: şema, raporları yazan, kendini denetleyen ve pano yerleşiminde devam eden bir modeldir.
 Browse the symbols	Sembollere göz atın
 Building installation	Bina tesisatı
 Built for scripts and AI agents	Betikler ve yapay zeka ajanları için tasarlandı
+Cable diagrams	Kablo şemaları
 Cable length and voltage drop	Kablo uzunluğu ve gerilim düşümü
 Calculate	Hesapla
 Calculate the voltage drop	Gerilim düşümünü hesapla
@@ -39,7 +50,9 @@ Categories	Kategoriler
 Chat on Discord	Discord'da sohbet
 Choose Insert as report page to put the diagram into the project. The pages update when the schematic changes.	Klemens şemasını projeye eklemek için Rapor sayfası olarak ekle komutunu seçin. Şema değiştiğinde sayfalar güncellenir.
 Choose a file first	Önce bir dosya seçin
+Circuit diagram	Devre şeması
 Circuits as a single-line diagram	Tek hat şeması olarak devreler
+Classes of objects and their letter codes	Nesne sınıfları ve harf kodları
 Click to explore the panel	Panoyu keşfetmek için tıklayın
 Click to work in the editor	Düzenleyicide çalışmak için tıklayın
 Climate of the enclosure	Pano iklimi
@@ -48,10 +61,13 @@ Coils and contacts form one device with live cross references and contact images
 Coming from EPLAN or AutoCAD Electrical	EPLAN veya AutoCAD Electrical'dan geçiş
 Command line and MCP	Komut satırı ve MCP
 Commercial, proprietary	Ticari, tescilli
+Common devices in the four ways of writing	Dört yazım biçiminde yaygın cihazlar
 Community	Topluluk
 Comparison	Karşılaştırma
 Concepts: devices with tags, structure identifiers after IEC 81346, cross references, macros and generated report pages, as in other device-oriented tools.	Kavramlar: etiketli cihazlar, IEC 81346'ya göre yapı tanımlayıcıları, çapraz referanslar, makrolar ve üretilen rapor sayfaları, diğer cihaz odaklı araçlardaki gibi.
 Conductor sizing, short circuit and selectivity, load calculation, EMC and safety functions after ISO 13849-1.	İletken boyutlandırma, kısa devre ve seçicilik, yük hesabı, EMC ve ISO 13849-1'e göre güvenlik fonksiyonları.
+Connection and terminal diagrams	Bağlantı ve klemens şemaları
+Construction works and building services (RDS-CW)	Yapı işleri ve bina tesisatı (RDS-CW)
 Copy link	Bağlantıyı kopyala
 Copy this link:	Bu bağlantıyı kopyalayın:
 Cost and license	Maliyet ve lisans
@@ -72,6 +88,7 @@ Device-oriented electrical engineering; panel layout in 3D, fluid power and more
 Device-oriented schematics	Cihaz odaklı şemalar
 Devices at real size on rails and plates, virtual wiring with duct fill levels, drilling data, enclosure climate, rooms and buildings.	Raylar ve plakalar üzerinde gerçek boyutlu cihazlar, kanal doluluk oranlarıyla sanal kablolama, delme verileri, pano iklimi, odalar ve binalar.
 Distribution boards	Dağıtım panoları
+Document kinds of IEC 61355	IEC 61355 belge türleri
 Does OpenECraft work offline?	OpenECraft çevrimdışı çalışır mı?
 Download the PDF	PDF'i indir
 Download the latest release	Son sürümü indir
@@ -89,7 +106,9 @@ EPLAN Electric P8 is the established tool of control panel engineering. OpenECra
 EPLAN and EPLAN Electric P8 are trademarks of EPLAN GmbH & Co. KG. Autodesk, AutoCAD and AutoCAD Electrical are trademarks of Autodesk, Inc. QElectroTech is the name of an independent open source project.	EPLAN ve EPLAN Electric P8, EPLAN GmbH & Co. KG'nin ticari markalarıdır. Autodesk, AutoCAD ve AutoCAD Electrical, Autodesk, Inc.'in ticari markalarıdır. QElectroTech, bağımsız bir açık kaynak projesinin adıdır.
 EPLAN is a trademark of EPLAN GmbH & Co. KG. OpenECraft is not affiliated with EPLAN.	EPLAN, EPLAN GmbH & Co. KG şirketinin ticari markasıdır. OpenECraft'ın EPLAN ile bir bağlantısı yoktur.
 EPLAN parts XML, BMEcat catalogs and the CSV and JSON parts files of OpenECraft.	EPLAN parça XML'i, BMEcat katalogları ve OpenECraft'ın CSV ve JSON parça dosyaları.
+Each aspect is a tree: an identifier can have levels, as in =A1.P2 for the second pump of the plant A1.	Her yön bir ağaçtır: bir tanımlayıcının seviyeleri olabilir; örneğin A1 tesisinin ikinci pompası için =A1.P2.
 Each example builds on the one before: from push buttons and lamps through a self-holding relay and a star-delta starter to PLC, panel layout and whole buildings.	Her örnek bir öncekinin üzerine kurulur: butonlar ve lambalardan mühürleme kontaklı röle ve yıldız-üçgen yol vericiye, oradan PLC'ye, pano yerleşimine ve bütün binalara.
+Edition	Baskı
 Electrical CAD for schematics, cabinet layouts and building installation	Şemalar, pano yerleşimleri ve bina tesisatı için elektrik CAD'i
 Electrical CAD with disciplines for control cabinets, building automation and electrical installation	Kumanda panoları, bina otomasyonu ve elektrik tesisatı disiplinlerini içeren elektrik CAD'i
 Electrical controls design as a toolset of AutoCAD	AutoCAD'in bir araç seti olarak kumanda devrelerinin elektrik tasarımı
@@ -187,6 +206,8 @@ IEC 60617 for schematics, with NFPA, GB, GOST and JIS sets, ISO 1219 for fluid p
 IEC 60617 symbols, structure identifiers after IEC 81346 and reports as in industry, so what is learned carries over to other tools.	IEC 60617 sembolleri, IEC 81346'ya göre yapı tanımlayıcıları ve sanayideki gibi raporlar; böylece öğrenilenler diğer araçlara aktarılabilir.
 Import parts into Devices › Parts management from CSV, BMEcat, EPLAN parts XML or EDZ files, or use the example catalog.	Parçaları CSV, BMEcat, EPLAN parça XML'i veya EDZ dosyalarından Cihazlar › Parça yönetimi içine aktarın ya da örnek kataloğu kullanın.
 In Master data › Forms, switch the terminal diagram to its graphical form or choose its columns.	Ana veriler › Formlar içinde klemens şemasını grafik biçimine geçirin veya sütunlarını seçin.
+In OpenECraft	OpenECraft'ta
+In OpenECraft a project chooses one of these schemes in the structure management: new devices get its letters, the check reports the tags that do not fit, and one click renames them. Plugins add the schemes of a company.	OpenECraft'ta bir proje yapı yönetiminde bu düzenlerden birini seçer: yeni cihazlar onun harflerini alır, kontrol uymayan etiketleri bildirir ve tek tıklama onları yeniden adlandırır. Eklentiler bir şirketin düzenlerini ekler.
 In OpenECraft an imported drawing becomes the graphics of a schematic page, and every page of a project is exported as DXF or DWG.	OpenECraft'ta içe aktarılan bir çizim, bir şema sayfasının grafiği olur ve bir projenin her sayfası DXF veya DWG olarak dışa aktarılır.
 In OpenECraft the terminal diagram is a report: it is written from the terminals of the schematic and follows every change. You draw the circuit, not the list.	OpenECraft'ta klemens şeması bir rapordur: şemadaki klemenslerden yazılır ve her değişikliği izler. Siz listeyi değil, devreyi çizersiniz.
 In a project file on your computer. Nothing is uploaded. A team can run the project server in its own network to work on shared projects.	Bilgisayarınızdaki bir proje dosyasında. Hiçbir şey yüklenmez. Bir ekip, paylaşılan projeler üzerinde çalışmak için proje sunucusunu kendi ağında çalıştırabilir.
@@ -224,6 +245,9 @@ Look at a DXF or DWG drawing and save it as SVG, PDF or the other of the two for
 Looking for a free alternative to EPLAN Electric P8 or AutoCAD Electrical, or for more than drawing schematics? Here is how OpenECraft compares: what it does, what the others are known for, and where OpenECraft is still young.	EPLAN Electric P8 veya AutoCAD Electrical'a ücretsiz bir alternatif mi, yoksa şema çizmekten fazlasını mı arıyorsunuz? OpenECraft'ın karşılaştırması şöyle: neler yaptığı, diğerlerinin neyle tanındığı ve OpenECraft'ın nerede henüz genç olduğu.
 Looking for an open source alternative to EPLAN or AutoCAD Electrical? How OpenECraft compares in license, platforms and features, and where it is still young.	EPLAN veya AutoCAD Electrical'a açık kaynaklı bir alternatif mi arıyorsunuz? OpenECraft'ın lisans, platformlar ve özellikler açısından nasıl karşılaştırıldığı ve nerede henüz genç olduğu.
 Made for your work	İşiniz için yapıldı
+Manufacturing and processing systems (RDS-MS)	İmalat ve işleme sistemleri (RDS-MS)
+Many CAE programs add two signs that build on the standard: == for a functional assignment above the functions and ++ for the installation site above the locations.	Birçok CAE programı standarda dayanan iki işaret ekler: fonksiyonların üstünde fonksiyonel atama için == ve konumların üstünde kurulum yeri için ++.
+Many codes of two letters stay as they were. Some move: a push button is -SF in the edition of 2009 and -SJ in the edition of 2019, a brake -QL and -RL.	İki harfli kodların çoğu aynı kalır. Bazıları değişir: bir buton 2009 baskısında -SF, 2019 baskısında -SJ'dir; bir fren -QL ve -RL.
 Maturity	Olgunluk
 Menu	Menü
 More examples	Daha fazla örnek
@@ -295,6 +319,8 @@ PDF, DXF, DWG and SVG; the panel as glTF, STEP, IGES, IFC and JT; connectors for
 PLC and automation	PLC ve otomasyon
 Page not found	Sayfa bulunamadı
 Page not found – OpenECraft	Sayfa bulunamadı – OpenECraft
+Pages and structure boxes carry the aspects, devices take them, and tags show only what differs from their page.	Yönleri sayfalar ve yapı kutuları taşır, cihazlar bunları alır ve etiketler yalnızca sayfalarından farklı olanı gösterir.
+Pages carry a document kind with codes of the project, and the navigator groups the devices by their type as well.	Sayfalar projenin kodlarıyla bir doküman türü taşır ve gezgin cihazları türlerine göre de gruplar.
 Paid license	Ücretli lisans
 Panel builders	Pano imalatçıları
 Panel layout in 3D	3D pano yerleşimi
@@ -302,6 +328,7 @@ Parts and data portal	Parçalar ve veri portalı
 Parts come in from CSV, BMEcat, EPLAN parts XML and EDZ files, with STEP models for the panel.	Parçalar CSV, BMEcat, EPLAN parça XML'i ve EDZ dosyalarından, pano için STEP modelleriyle birlikte gelir.
 Parts file (EDZ, XML, CSV, JSON)	Parça dosyası (EDZ, XML, CSV, JSON)
 Parts in the documentation	Dokümantasyonda parçalar
+Parts list	Parça listesi
 Parts server, project server and the web editor as Docker images for your own network.	Kendi ağınız için Docker imajları olarak parça sunucusu, proje sunucusu ve web düzenleyici.
 Parts: EDZ files of the EPLAN Data Portal and EPLAN XML part files are imported with their data; the 2D window macros of EDZ files become symbols and their 3D macros the 3D model of the part.	Parçalar: EPLAN Data Portal'ın EDZ dosyaları ve EPLAN XML parça dosyaları verileriyle birlikte içe aktarılır; EDZ dosyalarının 2D pencere makroları sembollere, 3D makroları ise parçanın 3D modeline dönüşür.
 Pick DXF or DWG. The drawing has the pages with their frames, symbols, wires and texts.	DXF veya DWG'yi seçin. Çizim, sayfaları çerçeveleri, sembolleri, telleri ve metinleriyle içerir.
@@ -311,6 +338,7 @@ Platforms	Platformlar
 Platforms and data	Platformlar ve veriler
 Pneumatic and hydraulic circuits linked to the electrics, wire harnesses with KBL export and nailboards.	Elektrik tarafına bağlı pnömatik ve hidrolik devreler, KBL dışa aktarımlı kablo demetleri ve montaj tahtaları.
 Potentials with colours and cross-sections, cables with cores, automatic wire, device and page numbering.	Renkleri ve kesitleriyle potansiyeller, damarlı kablolar, tellerin, cihazların ve sayfaların otomatik numaralandırılması.
+Power supply systems (RDS-PS)	Enerji besleme sistemleri (RDS-PS)
 Production data	Üretim verileri
 Project check	Proje kontrolü
 Projects of other electrical CAD programs cannot be imported yet; a project is drawn anew in OpenECraft.	Diğer elektrik CAD programlarının projeleri henüz içe aktarılamaz; proje OpenECraft'ta yeniden çizilir.
@@ -319,10 +347,14 @@ Public	Herkese açık
 Push button	Buton
 QElectroTech is the name of an independent open source project. OpenECraft is not affiliated with it.	QElectroTech, bağımsız bir açık kaynak projesinin adıdır. OpenECraft'ın onunla bir bağlantısı yoktur.
 Questions and answers about OpenECraft	OpenECraft hakkında sorular ve yanıtlar
+Read about the designations	Tanımlamalar hakkında okuyun
 Read the answers	Yanıtları okuyun
 Read the documentation	Dokümantasyonu okuyun
 Read the guides	Kılavuzları okuyun
 Read the news	Haberleri okuyun
+Reference designations	Referans tanımlamaları
+Reference designations after IEC 81346	IEC 81346 uyarınca referans tanımlamaları
+Reference designations after IEC 81346 – OpenECraft	IEC 81346 uyarınca referans tanımlamaları – OpenECraft
 Report a problem	Sorun bildir
 Reports and checks	Raporlar ve kontroller
 Reports that write themselves	Kendi kendini yazan raporlar
@@ -355,6 +387,7 @@ Sheet {} of the example: {}	Örneğin {}. paftası: {}
 Short guides for common tasks in OpenECraft: terminal diagram, wire list, bill of materials and DXF or DWG export, each with a live demo to try.	OpenECraft'ta yaygın görevler için kısa kılavuzlar: klemens şeması, tel listesi, malzeme listesi ve DXF veya DWG dışa aktarımı; her biri deneyebileceğiniz bir canlı demoyla.
 Short guides for the documents a control cabinet needs. Each opens the live demo at the step it describes, so you can try it before you install anything.	Bir kumanda panosunun ihtiyaç duyduğu belgeler için kısa kılavuzlar. Her biri canlı demoyu anlattığı adımda açar; böylece herhangi bir şey kurmadan önce deneyebilirsiniz.
 Short guides: terminal diagram, wire list, bill of materials, DXF and DWG export.	Kısa kılavuzlar: klemens şeması, tel listesi, malzeme listesi, DXF ve DWG dışa aktarımı.
+Sign	İşaret
 Single functions of OpenECraft for a value or a file of your own. They run in your browser with the code of the editor: nothing is uploaded, and nothing needs an account.	Kendi değeriniz veya dosyanız için OpenECraft'ın tekil işlevleri. Düzenleyicinin koduyla tarayıcınızda çalışırlar: hiçbir şey yüklenmez ve hiçbiri hesap gerektirmez.
 Single-phase or DC	Tek fazlı veya DC
 Size of the drawing	Çizimin boyutu
@@ -372,6 +405,7 @@ Tap to explore the panel	Panoyu keşfetmek için dokunun
 Tap to work in the editor	Düzenleyicide çalışmak için dokunun
 Teach electrical planning with free, open source CAE software that runs in the browser: a tutorial, example projects from the first circuit up and 20 languages.	Tarayıcıda çalışan ücretsiz, açık kaynaklı CAE yazılımıyla elektrik planlama öğretin: bir eğitim, ilk devreden başlayan örnek projeler ve 20 dil.
 Teams and revisions	Ekipler ve revizyonlar
+Templates start the structure of a machine, a manufacturing line, a power supply system or a building.	Şablonlar bir makinenin, üretim hattının, enerji besleme sisteminin veya binanın yapısını başlatır.
 Terminals with the same tag form a strip; the terminal diagram lists every terminal with both of its sides.	Aynı etikete sahip klemensler bir şerit oluşturur; klemens şeması her klemensi iki tarafıyla birlikte listeler.
 Terminals, plugs and PLC in the documentation	Dokümantasyonda klemensler, fişler ve PLC
 Terminals, plugs, PLC	Klemensler, fişler, PLC
@@ -379,8 +413,11 @@ The Connection list shows the connections of a schematic that has no panel layou
 The Strips / plugs navigator shows each strip in rail order; a click shows a placed terminal in the schematic.	Şeritler / fişler gezgini her şeridi ray sırasıyla gösterir; bir tıklama, yerleştirilmiş bir klemensi şemada gösterir.
 The bill of materials sums the parts of the devices, terminals, cables, harnesses, panel layout material, ferrules and marker material.	Malzeme listesi cihazların, klemenslerin, kabloların, kablo demetlerinin parçalarını, pano yerleşimi malzemesini, kablo yüksüklerini ve işaret malzemesini toplar.
 The calculations in the documentation	Dokümantasyonda hesaplamalar
+The classes are named after the inherent function of the object, what it does by its nature, and not after the use it has in one plant.	Sınıflar, nesnenin belirli bir tesisteki kullanımına göre değil, doğal fonksiyonuna, yani doğası gereği ne yaptığına göre adlandırılır.
 The demo could not start in this browser. It needs WebGL and WebAssembly.	Demo bu tarayıcıda başlatılamadı. WebGL ve WebAssembly gerekir.
+The device itself is the last level of the product aspect: its letter code after IEC 81346-2 says what it is for, its number tells it apart.	Cihazın kendisi ürün yönünün son seviyesidir: IEC 81346-2'ye göre harf kodu ne işe yaradığını söyler, numarası onu diğerlerinden ayırır.
 The drawing is put on a page as OpenECraft imports it into a project: a drawing larger than the sheet is scaled to fit.	Çizim, OpenECraft'ın onu bir projeye aktardığı gibi bir sayfaya yerleştirilir: paftadan büyük bir çizim sığacak şekilde ölçeklenir.
+The edition of 2019	2019 baskısı
 The example projects include a conveyor with PLC and control cabinet, a pump station with structure identifiers, two bayed floor-standing enclosures with busbars and climate, and the main low-voltage distribution of an industrial plant. Open them in the live demo or in the web editor.	Örnek projeler arasında PLC ve kumanda panolu bir konveyör, yapı tanımlayıcılı bir pompa istasyonu, baralar ve iklimlendirmeyle yan yana iki zemin panosu ve bir sanayi tesisinin alçak gerilim ana dağıtım panosu bulunur. Bunları canlı demoda veya web düzenleyicide açın.
 The example projects with their sheets as pictures, their PDF and a link that opens them in the live demo.	Paftaları resim olarak, PDF'leri ve onları canlı demoda açan bir bağlantıyla örnek projeler.
 The examples include building services with water supply and PV storage, transformer-rated metering with PV and grid protection, and an office building with roof, stair and installation.	Örnekler arasında su beslemesi ve PV depolamalı bina tesisatı, PV ve şebeke korumalı akım trafolu ölçüm ve çatısı, merdiveni ve tesisatıyla bir ofis binası bulunur.
@@ -390,13 +427,17 @@ The first {} of {} parts	İlk {} parça (toplam {})
 The first {} of {} rows	İlk {} satır (toplam {})
 The full editor as a web application. Nothing to install, your projects stay on your computer.	Web uygulaması olarak eksiksiz düzenleyici. Kurulum gerekmez, projeleriniz bilgisayarınızda kalır.
 The items become devices with tags in their rooms, and a generated single-line page shows every circuit with its protective device and cable.	Öğeler odalarında etiketli cihazlara dönüşür ve üretilen bir tek hat sayfası her devreyi koruma cihazı ve kablosuyla gösterir.
+The letter N stands for covering objects, and spaces such as rooms have a classification of their own.	N harfi örtme nesnelerini belirtir; odalar gibi mekanların kendi sınıflandırması vardır.
 The limit is yours to set: 3 % is common for lighting and 5 % for other loads, and the regulations of your country decide.	Sınırı siz belirlersiniz: aydınlatma için %3, diğer yükler için %5 yaygındır; belirleyici olan ülkenizin yönetmelikleridir.
 The links to the source code, the downloads and the documentation lead to other sites, which have privacy notices of their own.	Kaynak koda, indirmelere ve belgelere giden bağlantılar, kendi gizlilik bildirimleri olan başka sitelere götürür.
 The live demo runs the editor's own code in your browser; the web editor is the whole program, nothing to install.	Canlı demo, düzenleyicinin kendi kodunu tarayıcınızda çalıştırır; web düzenleyici programın tamamıdır, kurulacak bir şey yoktur.
 The live demos, the console and the exports run in your browser. The project you edit here is not sent anywhere.	Canlı demolar, konsol ve dışa aktarımlar tarayıcınızda çalışır. Burada düzenlediğiniz proje hiçbir yere gönderilmez.
 The name is used only to compare, and what this page says about the other product is general public information as of November 2026.	Ad yalnızca karşılaştırma amacıyla kullanılır ve bu sayfanın diğer ürün hakkında söyledikleri, Kasım 2026 itibarıyla genel kamuya açık bilgilerdir.
+The page gives the general content of the standards in our own words. It does not replace the standards, which alone are binding.	Bu sayfa standartların genel içeriğini kendi sözcüklerimizle aktarır. Standartların yerini tutmaz; yalnızca standartlar bağlayıcıdır.
+The pages of a project carry a document kind after the sign &: a technical area (E for electrical engineering) and the class of the document. The full name of a page, =A1+CAB1&EFS/3, says what the page is about and what kind of drawing it is.	Bir projenin sayfaları & işaretinden sonra bir belge türü taşır: teknik alan (elektrik mühendisliği için E) ve belgenin sınıfı. Bir sayfanın tam adı, =A1+CAB1&EFS/3, sayfanın neyle ilgili olduğunu ve ne tür bir çizim olduğunu söyler.
 The panel in 3D	3D pano
 The parts of all devices, terminals, cables and the panel, summed into one list.	Tüm cihazların, klemenslerin, kabloların ve panonun parçaları tek bir listede toplanır.
+The parts of the series	Serinin bölümleri
 The project check follows every change and leads to the place of each message, so students see their mistakes at once.	Proje kontrolü her değişikliği izler ve her mesajın yerine götürür; böylece öğrenciler hatalarını hemen görür.
 The reactance of the cable is taken as 0.08 mΩ per metre. It matters for large cross-sections and a low power factor.	Kablonun reaktansı metre başına 0,08 mΩ olarak alınır. Büyük kesitlerde ve düşük güç faktöründe önem kazanır.
 The resistivity is the one of the conductor in operation, 1.25 times its value at 20 °C (IEC 60364-5-52): 0.0225 Ω·mm²/m for copper and 0.036 Ω·mm²/m for aluminium.	Özdirenç, iletkenin işletmedeki değeridir; 20 °C'deki değerinin 1,25 katı (IEC 60364-5-52): bakır için 0,0225 Ω·mm²/m, alüminyum için 0,036 Ω·mm²/m.
@@ -405,6 +446,8 @@ The routed wires as a checklist for the workshop, with the current wire in 3D, i
 The same export is a command of the command line and the MCP server, so a script can write the drawings of every project.	Aynı dışa aktarım, komut satırının ve MCP sunucusunun bir komutudur; böylece bir betik her projenin çizimlerini yazabilir.
 The same project, seen in the workshop: enclosure, rails, ducts and devices at real size, with the wires routed through the ducts. Switch between the enclosures, the rooms and the site of an example.	Aynı proje, atölyeden bakışla: pano, raylar, kanallar ve gerçek boyutlu cihazlar, teller kanallardan geçirilmiş halde. Bir örneğin panoları, odaları ve arsası arasında geçiş yapın.
 The schematic editor with ribbon and page navigator	Şerit ve sayfa gezginiyle şema düzenleyici
+The series replaced IEC 61346 and, in Germany, DIN 40719-2. Older schematics still show its letters, such as -H1 for a signal lamp and -V1 for a diode.	Seri, IEC 61346'nın ve Almanya'da DIN 40719-2'nin yerini aldı. Eski şemalar hâlâ bu standartların harflerini gösterir; örneğin sinyal lambası için -H1 ve diyot için -V1.
+The structure management defines the identifiers with their descriptions and shows their levels as a tree, as the navigator does with pages and devices.	Yapı yönetimi tanımlayıcıları açıklamalarıyla tanımlar ve seviyelerini, gezginin sayfalar ve cihazlarla yaptığı gibi bir ağaç olarak gösterir.
 The symbol library of OpenECraft, the free open source electrical CAE: IEC 60617, NFPA, GB, GOST, JIS, fluid power, P&ID and installation plan symbols.	Ücretsiz, açık kaynaklı elektrik CAE'si OpenECraft'ın sembol kütüphanesi: IEC 60617, NFPA, GB, GOST, JIS, akışkan gücü, P&ID ve tesisat planı sembolleri.
 The symbol library, the example projects, tools for your own files, guides, the documentation and the news.	Sembol kütüphanesi, örnek projeler, kendi dosyalarınız için araçlar, kılavuzlar, dokümantasyon ve haberler.
 The table shows the main data of at most 500 parts; the CSV and JSON files have all parts with all their data.	Tablo en fazla 500 parçanın ana verilerini gösterir; CSV ve JSON dosyaları tüm parçaları tüm verileriyle içerir.
@@ -445,13 +488,18 @@ Voltage drop calculator, DXF and DWG viewer, EDZ and parts file viewer: in your 
 Voltage drop in percent	Yüzde olarak gerilim düşümü
 WSCAD is a trademark of WSCAD GmbH. OpenECraft is not affiliated with WSCAD.	WSCAD, WSCAD GmbH şirketinin ticari markasıdır. OpenECraft'ın WSCAD ile bir bağlantısı yoktur.
 WSCAD is an established electrical CAD for control cabinets, building automation and installation. OpenECraft covers schematics, the panel in 3D and installation plans in one free program for any operating system. It is young, and this page says where.	WSCAD; kumanda panoları, bina otomasyonu ve tesisat için yerleşik bir elektrik CAD'idir. OpenECraft şemaları, 3D panoyu ve tesisat planlarını her işletim sistemi için tek bir ücretsiz programda kapsar. Genç bir programdır ve bu sayfa hangi konularda olduğunu söyler.
+What =A1+CAB1-K1 says: the aspects function, product, location and type, their levels and the parts of IEC 81346.	=A1+CAB1-K1 ne söyler: fonksiyon, ürün, konum ve tip yönleri, seviyeleri ve IEC 81346'nın bölümleri.
 What OpenECraft does today	OpenECraft'ın bugün yaptıkları
+What a reference designation such as =A1+CAB1-K1 says: its aspects and levels, the parts of IEC 81346 and the document kinds of IEC 61355.	=A1+CAB1-K1 gibi bir referans tanımlamasının söyledikleri: yönleri ve seviyeleri, IEC 81346'nın bölümleri ve IEC 61355'in doküman türleri.
 What comes across	Neler aktarılabilir
 What comes across, and what does not yet.	Nelerin aktarılabildiği ve nelerin henüz aktarılamadığı.
 What is new in every release, with a feed for your feed reader.	Her sürümde nelerin yeni olduğu, besleme okuyucunuz için bir beslemeyle birlikte.
+What it answers	Yanıtladığı soru
 What it does not read, such as hatches and pictures, is listed below the drawing.	Okumadıkları, örneğin taramalar ve resimler, çizimin altında listelenir.
 What it reads	Neleri okur
 What people ask before they try it: the cost, the platforms, the data of other tools and how far the project is.	İnsanların denemeden önce sordukları: maliyet, platformlar, diğer araçların verileri ve projenin ne kadar ilerlediği.
+What the object is for: =PUMP1, =A1	Nesne ne işe yarar: =PUMP1, =A1
+What the object is: -K1, or -U1-K1 inside the assembly U1	Nesne nedir: -K1 veya U1 montaj grubu içinde -U1-K1
 What your shop gets	İşletmenizin kazandıkları
 When you want a free, long-standing open source program for drawing electrical schematics.	Elektrik şemaları çizmek için ücretsiz, uzun süredir var olan açık kaynaklı bir program istediğinizde.
 When you want schematics, reports, panel layout in 3D and the workshop in one free program, on any operating system or in the browser and open to scripts and AI agents, and a young project suits you.	Şemaları, raporları, 3D pano yerleşimini ve atölyeyi tek bir ücretsiz programda, her işletim sisteminde veya tarayıcıda, betiklere ve yapay zeka ajanlarına açık olarak istediğinizde ve genç bir proje size uygunsa.
@@ -460,11 +508,13 @@ When your customers ask for their project files, your company has standardised o
 Where OpenECraft is still young	OpenECraft'ın henüz genç olduğu yerler
 Where are my projects stored?	Projelerim nerede saklanır?
 Where do I get help?	Nereden yardım alabilirim?
+Where the object is: +CAB1, +L01.R101	Nesne nerededir: +CAB1, +L01.R101
 Whether you build control cabinets, plan buildings or teach: see what OpenECraft does for you, and how it compares with the tools you know.	İster kumanda panosu kurun, ister bina planlayın ya da ders verin: OpenECraft'ın sizin için neler yaptığını ve bildiğiniz araçlarla nasıl karşılaştırıldığını görün.
 Which formats can it export?	Hangi biçimlerde dışa aktarabilir?
 Which one fits?	Hangisi size uygun?
 Which operating systems does OpenECraft run on?	OpenECraft hangi işletim sistemlerinde çalışır?
 Which standards do the symbols follow?	Semboller hangi standartlara uyar?
+Which type the object is, new in the edition of 2022: %3RT2015	Nesnenin tipi nedir, 2022 baskısında yeni: %3RT2015
 Why it suits a classroom	Neden bir sınıfa uygun
 Why people look at OpenECraft	İnsanlar neden OpenECraft'a bakıyor
 Width × height × depth (mm)	Genişlik × yükseklik × derinlik (mm)
@@ -482,6 +532,7 @@ Yes. The desktop program needs no internet connection. The web editor runs in yo
 commands for scripts and AI agents	betikler ve yapay zeka ajanları için komut
 contributors	katkıda bulunan
 example projects	örnek proje
+in preparation	hazırlanıyor
 k is 2 for a single-phase or DC circuit, where the current flows there and back, and 1.732, the square root of 3, for a three-phase circuit with the voltage between the lines.	k, akımın gidip döndüğü tek fazlı veya DC devre için 2, hatlar arası gerilimli üç fazlı devre için 3'ün karekökü olan 1,732'dir.
 languages	dil
 none up to 240 mm²	240 mm²'ye kadar yok

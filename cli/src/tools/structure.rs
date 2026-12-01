@@ -1,13 +1,26 @@
 //! Structure tools (IEC 81346): structure management with the defined identifiers,
-//! project-wide renaming, templates and work areas.
+//! project-wide renaming, templates and work areas; the letter codes of the device
+//! tags, whose schemes come from the plugins.
 
 use super::{optional, Args, Kind, Tool};
 use crate::session::Session;
+use openecraft_core::letter_codes;
 use openecraft_core::structure::{self, Structures};
 use openecraft_i18n::{tr, tr_const, tr_fmt};
 use serde_json::{json, Value};
 
 pub static TOOLS: &[Tool] = &[
+    Tool {
+        name: "letter_schemes",
+        help: tr_const!("Lists the schemes of letter codes for device tags (IEC 81346-2 and those of plugins) and the one of the project; with scheme, chooses the one new devices get and the check compares the tags with"),
+        params: &[
+            optional("scheme", Kind::Str, tr_const!("Name of the scheme to choose; none = the letters of the symbols, unchecked")),
+            optional("convert", Kind::Bool, tr_const!("Rename the devices whose letters do not fit the scheme")),
+            optional("codes", Kind::Bool, tr_const!("Also list the code of every object class")),
+        ],
+        needs_project: false,
+        run: letter_schemes,
+    },
     Tool {
         name: "list_structure_templates",
         help: tr_const!("Lists the built-in structure templates"),
@@ -33,6 +46,57 @@ pub static TOOLS: &[Tool] = &[
         run: export_template,
     },
 ];
+
+fn letter_schemes(s: &mut Session, a: &Args) -> Result<Value, String> {
+    match a.str("scheme") {
+        Some(_) => set_letter_scheme(s, a),
+        None => list_letter_schemes(s, a),
+    }
+}
+
+fn list_letter_schemes(s: &mut Session, a: &Args) -> Result<Value, String> {
+    let codes = a.flag("codes");
+    let list: Vec<Value> = s
+        .plugins
+        .letter_schemes()
+        .map(|l| {
+            let mut v = json!({ "name": l.name, "title": letter_codes::title(l), "description": letter_codes::description(l), "one_letter": l.one_letter });
+            if codes {
+                v["codes"] = json!(l.codes);
+                if !l.classes.is_empty() {
+                    v["classes"] = json!(l.classes);
+                }
+            }
+            v
+        })
+        .collect();
+    let current = s.project().ok().and_then(|p| p.structures.letters.as_ref().map(|l| l.name.clone()));
+    let classes: Vec<(String, String)> = match s.project() {
+        Ok(prj) => letter_codes::classes(prj),
+        Err(_) => letter_codes::CLASSES.iter().map(|c| (c.0.to_string(), letter_codes::class_title(c.0))).collect(),
+    };
+    let classes: Vec<Value> = classes.into_iter().map(|(class, title)| json!({ "class": class, "title": title })).collect();
+    Ok(json!({ "schemes": list, "project": current, "classes": if codes { json!(classes) } else { Value::Null } }))
+}
+
+fn set_letter_scheme(s: &mut Session, a: &Args) -> Result<Value, String> {
+    let name = a.str("scheme").map(str::trim).unwrap_or_default().to_string();
+    if name.is_empty() || name == "none" {
+        s.project_mut()?.structures.letters = None;
+        return Ok(json!({ "scheme": Value::Null }));
+    }
+    let scheme = s.plugins.letter_scheme(&name).cloned().ok_or_else(|| tr_fmt!("Unknown letter code scheme: {}", name))?;
+    let prj = s.project_mut()?;
+    let renamed = if a.flag("convert") {
+        letter_codes::convert(prj, &scheme)?
+    } else {
+        prj.structures.letters = Some(letter_codes::stored(&scheme));
+        Vec::new()
+    };
+    let issues = letter_codes::problems(s.project()?).len();
+    let renamed: Vec<Value> = renamed.into_iter().map(|(from, to)| json!({ "from": from, "to": to })).collect();
+    Ok(json!({ "scheme": name, "title": letter_codes::title(&scheme), "renamed": renamed, "not_fitting": issues }))
+}
 
 fn list_templates(_: &mut Session, _: &Args) -> Result<Value, String> {
     let list = structure::TEMPLATES.iter().map(|t| {

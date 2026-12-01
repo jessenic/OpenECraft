@@ -340,3 +340,157 @@ fn a_page_name_several_pages_share_is_refused_unless_it_is_a_full_name() {
     let err = find_page(&prj, "1").unwrap_err();
     assert!(err.contains("rename"), "{err}");
 }
+
+#[test]
+fn functional_assignment_and_other_aspects_are_parsed_in_tag_order() {
+    let dt = Dt::parse("==PRD=A1++HALL1+CAB1#S1-U1-K1");
+    assert_eq!(
+        (dt.assignment.as_str(), dt.function.as_str(), dt.installation.as_str(), dt.location.as_str(), dt.other.as_str(), dt.product.as_str(), dt.name.as_str()),
+        ("PRD", "A1", "HALL1", "CAB1", "S1", "U1", "-K1")
+    );
+    assert_eq!(dt.tag(), "==PRD=A1++HALL1+CAB1#S1-U1-K1");
+    assert_eq!(Dt::parse("#S1+CAB1==PRD-K1").tag(), "==PRD+CAB1#S1-K1");
+    assert_eq!(Dt::parse("==PRD").structure(), "==PRD");
+    assert_eq!(Dt::parse("#S1").structure(), "#S1");
+    let mut pg = page("A1", "CAB1");
+    pg.assignment = "PRD".into();
+    assert_eq!(complete(&pg, "-K1"), "==PRD=A1+CAB1-K1");
+    assert_eq!(relative(&pg, "==PRD=A1+CAB1#S1-K1"), "#S1-K1");
+    assert_eq!(Aspect::from_key("=="), Some(Aspect::Assignment));
+    assert_eq!(Aspect::from_key("other"), Some(Aspect::Other));
+    assert_eq!(clean_aspect("#S1"), "S1");
+    for bad in ["A#B", "A&B"] {
+        assert!(check_identifier(Aspect::Function, bad).is_err(), "{bad}");
+    }
+    let parts = crate::model::TagParts { other: false, ..Default::default() };
+    assert_eq!(parts.apply("==PRD=A1#S1-K1"), "==PRD=A1-K1");
+}
+
+#[test]
+fn devices_are_grouped_by_the_type_of_their_part() {
+    use crate::parts::Part;
+    let mut prj = Project::default();
+    prj.parts.push(Part { number: "SIE.3RT2015".into(), type_number: "3RT2015-1BB41".into(), ..Default::default() });
+    prj.parts.push(Part { number: "GEN.LAMP".into(), ..Default::default() });
+    for (tag, part) in [("-Q1", "SIE.3RT2015"), ("-Q2", "SIE.3RT2015"), ("-P1", "GEN.LAMP")] {
+        prj.devices.entry(tag.into()).or_default().parts.push(crate::model::PartRef { number: part.into(), ..Default::default() });
+    }
+    assert_eq!(type_designation(&prj, "-Q1").as_deref(), Some("%3RT2015-1BB41"));
+    assert_eq!(type_designation(&prj, "-P1").as_deref(), Some("%GEN.LAMP"), "a part without type number: its number");
+    assert_eq!(type_designation(&prj, "-K9"), None);
+    let tags: Vec<String> = ["-K9", "-P1", "-Q1", "-Q2"].map(String::from).to_vec();
+    let groups: Vec<(String, usize)> = type_groups(&prj, &tags).into_iter().map(|(t, v)| (t, v.len())).collect();
+    assert_eq!(groups, [("%3RT2015-1BB41".to_string(), 2), ("%GEN.LAMP".to_string(), 1), (String::new(), 1)]);
+}
+
+#[test]
+fn a_device_can_have_a_type_of_its_own() {
+    use crate::properties::{get, set, Object};
+    let mut prj = Project::default();
+    prj.parts.push(crate::parts::Part { number: "SIE.3RT2015".into(), type_number: "3RT2015".into(), ..Default::default() });
+    prj.devices.entry("-Q1".into()).or_default().parts.push(crate::model::PartRef { number: "SIE.3RT2015".into(), ..Default::default() });
+    let dev = Object::Device("-Q1".into());
+    assert_eq!(get(&prj, &dev, TYPE_DESIGNATION), "%3RT2015", "from the part");
+    set(&mut prj, &dev, TYPE_DESIGNATION, "%CON-400V").unwrap();
+    assert_eq!(type_designation(&prj, "-Q1").as_deref(), Some("%CON-400V"));
+    set(&mut prj, &dev, TYPE_DESIGNATION, "CON-230V").unwrap();
+    assert_eq!(type_designation(&prj, "-Q1").as_deref(), Some("%CON-230V"), "the sign is added");
+    assert_eq!(get(&prj, &dev, "device.part_type"), "%3RT2015");
+    set(&mut prj, &dev, TYPE_DESIGNATION, "").unwrap();
+    assert_eq!(type_designation(&prj, "-Q1").as_deref(), Some("%3RT2015"));
+}
+
+#[test]
+fn a_device_can_have_further_designations() {
+    use crate::properties::{set, Object};
+    assert!(is_designation("=B2-K5") && is_designation("=B2") && is_designation("+CAB2"));
+    for bad in ["B2", "=B2 -K5", "-", "+CAB1=A1"] {
+        assert!(!is_designation(bad), "{bad}");
+    }
+    let mut prj = Project::default();
+    prj.devices.insert("-K9".into(), Default::default());
+    prj.structures.define(Aspect::Function, "A1", "");
+    set(&mut prj, &Object::Device("=A1-K1".into()), FURTHER_DESIGNATIONS, "=B2-K5\n\n =C3 \nB4\n-K9").unwrap();
+    assert_eq!(further_designations(&prj, "=A1-K1"), ["=B2-K5", "=C3", "B4", "-K9"]);
+    let usage = overview(&prj);
+    assert!(usage.iter().any(|u| u.aspect == Aspect::Function && u.id == "B2" && u.devices == 1), "{usage:?}");
+    let found = problems(&prj);
+    assert!(found.contains(&"Structure identifier =B2 is not defined in the structure management".to_string()), "{found:?}");
+    assert!(found.contains(&"=A1-K1: the further designation B4 is not a reference designation".to_string()), "{found:?}");
+    assert!(found.contains(&"=A1-K1: the further designation -K9 is the tag of another device".to_string()), "{found:?}");
+    rename(&mut prj, Aspect::Function, "B2", "D2").unwrap();
+    assert_eq!(further_designations(&prj, "=A1-K1")[0], "=D2-K5", "renaming an identifier renames it in the further designations");
+}
+
+#[test]
+fn identifiers_with_levels_form_a_tree() {
+    assert_eq!(levels(Aspect::Function, "A1.P2.M"), ["A1", "A1.P2", "A1.P2.M"]);
+    assert_eq!(levels(Aspect::Product, "U1-A2"), ["U1", "U1-A2"]);
+    assert_eq!(levels(Aspect::Function, "A-1"), ["A-1"], "only a product splits at -");
+    let st: Vec<(String, String)> = steps("=A1.P2+CAB1").into_iter().map(|s| (s.structure, s.label)).collect();
+    assert_eq!(st, [("=A1".into(), "=A1".into()), ("=A1.P2".into(), ".P2".into()), ("=A1.P2+CAB1".into(), "+CAB1".into())]);
+    let mut prj = Project { pages: vec![page("A1.P2", "CAB1"), page("A1.P10", "CAB1"), page("A1", "")], ..Default::default() };
+    prj.structures.define(Aspect::Function, "A1", "Plant");
+    assert_eq!(description(&prj, Aspect::Function, "A1.P2"), "Plant", "taken from the level above");
+    prj.pages.push(page("B", ""));
+    let rows = overview(&prj);
+    let tree: Vec<(usize, String, bool)> = tree_rows(&rows).into_iter().map(|(d, _, id, row)| (d, id, row.is_some())).collect();
+    assert_eq!(
+        tree,
+        [(0, "A1".into(), true), (1, "A1.P2".into(), true), (1, "A1.P10".into(), true), (0, "B".into(), true), (0, "CAB1".into(), true)]
+    );
+    let prj = Project { pages: vec![page("X.Y", "")], ..Default::default() };
+    let tree: Vec<(usize, String, bool)> = tree_rows(&overview(&prj)).into_iter().map(|(d, _, id, row)| (d, id, row.is_some())).collect();
+    assert_eq!(tree, [(0, "X".into(), false), (1, "X.Y".into(), true)], "a missing level is a row of its own");
+}
+
+#[test]
+fn the_sector_templates_use_levels() {
+    for name in ["Manufacturing line (stations as levels)", "Power supply system (feeders as levels)", "Building (levels and rooms as locations)"] {
+        let t = template(name).unwrap_or_else(|| panic!("{name}"));
+        assert!(t.entries.iter().any(|(a, id, _)| levels(*a, id).len() > 1), "{name}");
+        for (a, id, _) in t.entries {
+            assert_eq!(check_identifier(*a, id).as_deref(), Ok(*id));
+            for l in levels(*a, id) {
+                assert!(t.entries.iter().any(|(b, other, _)| b == a && *other == l), "{name}: {l} is not defined");
+            }
+        }
+    }
+}
+
+#[test]
+fn renaming_a_level_renames_the_levels_below() {
+    let mut prj = Project { pages: vec![page("A1.P2", "CAB1"), page("A10", "CAB1")], ..Default::default() };
+    prj.pages[0].symbols.push(crate::model::SymbolInst { id: 5, sym: "coil".into(), tag: "=A1.P2+CAB1-K1".into(), ..Default::default() });
+    prj.structures.define(Aspect::Function, "A1", "Plant");
+    prj.structures.define(Aspect::Function, "A1.P2", "Pump 2");
+    prj.structures.set_work_area(WorkArea { name: "P2".into(), filter: Dt { function: "A1.P2".into(), ..Default::default() } });
+    assert_eq!(rename(&mut prj, Aspect::Function, "A1", "B1"), Ok(2));
+    assert_eq!((prj.pages[0].function.as_str(), prj.pages[1].function.as_str()), ("B1.P2", "A10"), "A10 is no level of A1");
+    assert_eq!(prj.pages[0].symbols[0].tag, "=B1.P2+CAB1-K1");
+    assert_eq!(prj.structures.entry(Aspect::Function, "B1.P2").map(|e| e.description.as_str()), Some("Pump 2"));
+    assert!(prj.structures.entry(Aspect::Function, "A1").is_none());
+    assert_eq!(prj.structures.work_areas[0].filter.function, "B1.P2");
+}
+
+#[test]
+fn newer_aspects_are_stored_where_older_versions_do_not_read_them() {
+    let mut prj = Project { pages: vec![page("A1", "CAB1")], ..Default::default() };
+    assert_eq!(prj.file_format(), crate::model::BASE_FORMAT);
+    prj.structures.aspects = vec![Aspect::Assignment, Aspect::Function, Aspect::Other];
+    prj.structures.define(Aspect::Assignment, "PRD", "Production");
+    prj.structures.define(Aspect::Function, "A1", "Plant");
+    let json: serde_json::Value = serde_json::from_str(&prj.structures.to_json()).unwrap();
+    assert_eq!(json["aspects"], serde_json::json!(["Function"]), "older versions know four aspects");
+    assert_eq!(json["more_aspects"], serde_json::json!(["assignment", "other"]));
+    assert_eq!(json["entries"].as_array().map(Vec::len), Some(1));
+    assert_eq!(json["more_entries"][0]["aspect"], "assignment");
+    assert_eq!(Structures::from_json(&prj.structures.to_json()).unwrap(), prj.structures, "read back as written");
+    assert_eq!(prj.file_format(), crate::model::FORMAT, "older versions warn that they lose them");
+    let mut plain = Project { pages: vec![page("A1", "")], ..Default::default() };
+    plain.pages[0].other = "S1".into();
+    assert_eq!(plain.file_format(), crate::model::FORMAT);
+    plain.pages[0].other.clear();
+    plain.structures.letters = Some(crate::letter_codes::LetterScheme { name: "iec_81346_2019".into(), ..Default::default() });
+    assert_eq!(plain.file_format(), crate::model::FORMAT);
+}

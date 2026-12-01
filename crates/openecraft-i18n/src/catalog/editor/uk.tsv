@@ -8,6 +8,7 @@
 (empty)	(порожньо)
 (included)	(включено)
 (no cable highlighted)	(жоден кабель не виділено)
+(no part)	(без виробу)
 (none)	(немає)
 (project default)	(стандарт проєкту)
 (repairable)	(можна виправити)
@@ -135,6 +136,7 @@ All	Усі
 All connections take the values of their connection definition points	Усі з’єднання беруть значення своїх точок визначення з’єднання
 All devices are numbered already.	Усі пристрої вже пронумеровано.
 All devices between these heights (11.2.1); 0 … 0 switches the check off	Усі пристрої між цими висотами (11.2.1); 0 … 0 вимикає перевірку
+All devices fit	Усі пристрої відповідають
 All devices with mounting data are placed.	Усі пристрої з даними монтажу розміщено.
 All enclosures	Усі корпуси
 All groups	Усі групи
@@ -448,7 +450,6 @@ Connects free connection points of the selected symbols with facing ones	З’є
 Connects to the project server and shows its projects, without the project of the last session	Підключається до сервера проєктів і показує його проєкти, без проєкту останнього сеансу
 Consecutive addresses from the start byte, in schematic order	Послідовні адреси від початкового байта, у порядку схеми
 Contact image below coils	Відображення контактів під котушками
-Content	Вміст
 Content of an inactive option is hidden: it is not drawn, evaluated, reported or exported.	Вміст неактивної опції приховано: він не відображається, не обробляється, не потрапляє до звітів і не експортується.
 Control point {} added to {}: routing again…	Опорну точку {} додано до {}: повторне прокладання…
 Control point {} of {} moved: routing again…	Опорну точку {} для {} переміщено: повторне прокладання…
@@ -905,6 +906,7 @@ Generator junction box	Генераторна з'єднувальна короб
 Generic	Загальний
 German zones (DIN 18015-3)	Німецькі зони (DIN 18015-3)
 Getting started	Початок роботи
+Gives the devices whose letters do not fit the code of their class (all their functions); a tag that is taken gets the next number	Присвоює пристроям, літери яких не відповідають, код їхнього класу (усім їхнім функціям); зайняте позначення отримує наступний номер
 Global variable list with direct addresses for CODESYS, TwinCAT and others	Список глобальних змінних із прямими адресами для CODESYS, TwinCAT та інших
 Go on working locally; Save saves to a local file	Працювати далі локально; «Зберегти» зберігає в локальний файл
 Go to page	Перейти до сторінки
@@ -921,6 +923,7 @@ Grid {} mm	Сітка {} мм
 Group as assembly	Згрупувати як збірку
 Group column	Стовпець групування
 Group in the symbol list, e.g. your company	Група в списку символів, наприклад ваша компанія
+Group the devices by their type (%, the type number of their part)	Групувати пристрої за типом (%, номер типу їхнього виробу)
 Groups shown	Показані групи
 HEATER=yes	НАГРІВАЧ=так
 Hardware configuration and PLC tags for TIA Portal and other PLC tools	Апаратна конфігурація та змінні ПЛК для TIA Portal та інших засобів ПЛК
@@ -945,6 +948,7 @@ Hide PV modules	Сховати модулі ФЕ
 Hide the Discord button (shown again in Settings › Appearance)	Сховати кнопку Discord (повернути: Параметри › Вигляд інтерфейсу)
 Hide the details, the buttons and the note	Сховати подробиці, кнопки та нотатку
 Hide the groups you do not need and put the commands you use most into own groups.	Сховайте непотрібні групи й розмістіть найуживаніші команди у власних групах.
+Hide the levels below	Приховати нижчі рівні
 Highest phase unbalance	Найбільша несиметрія фаз
 Highest voltage (open circuit at the lowest temperature), mean and lowest voltage (at maximum power at the mean and the highest temperature), current at maximum power, peak power	Найбільша напруга (холостого ходу за найнижчої температури), середня та найменша напруга (за максимальної потужності за середньої та найвищої температури), струм за максимальної потужності, пікова потужність
 Highest: the lowest voltage	Найвища: найменша напруга
@@ -1129,6 +1133,8 @@ Length of a shield pigtail where there is no shield clamp	Довжина кос�
 Length of the rod	Довжина заземлювача
 Length of wires that are not routed in the panel layout	Довжина проводів, не прокладених у компонуванні шафи
 Length {} mm	Довжина {} мм
+Letter codes	Літерні коди
+Letters of the symbols (not checked)	Літери символів (без перевірки)
 Letters, digits, space, - _ . (up to 64 characters)	Літери, цифри, пробіл, - _ . (до 64 символів)
 Level of a multi-level terminal: upper levels sit on the block of the terminal before, or on the block of their designation where a terminal of it has its level on the symbol	Ярус багатоярусної клеми: верхні яруси розташовуються на блоці попередньої клеми, або на блоці свого позначення, якщо в одної з його клем ярус задано на символі
 Level of this kind of message	Рівень цього типу повідомлень
@@ -1297,6 +1303,7 @@ New building	Нова будівля
 New cable	Новий кабель
 New change request	Новий запит на зміну
 New cover sheet	Новий титульний аркуш
+New devices get the letters of the scheme; the check compares the tags with it	Нові пристрої отримують літери системи; перевірка порівнює з нею позначення
 New document page…	Нова сторінка документа…
 New empty	Новий порожній
 New enclosure	Новий корпус
@@ -1816,11 +1823,13 @@ Removes the definitions no page or device uses	Вилучає визначенн
 Removes the option; its content stays in the project	Вилучає опцію; її вміст залишається в проєкті
 Rename	Перейменувати
 Rename device	Перейменувати пристрій
+Rename devices	Перейменувати пристрої
 Rename device…	Перейменувати пристрій…
 Rename in the whole project	Перейменувати в усьому проєкті
 Rename property	Перейменувати властивість
 Renames the code on all pages	Перейменовує код на всіх сторінках
 Renames the devices (all their functions, also on other pages)	Перейменовує пристрої (усі їхні функції, також на інших сторінках)
+Renames the identifier and the levels below it on all pages and in all device tags	Перейменовує позначення та рівні під ним на всіх сторінках і в усіх позначеннях пристроїв
 Renames the identifier on all pages and in all device tags	Перейменовує позначення на всіх сторінках і в усіх позначеннях пристроїв
 Rename…	Перейменувати…
 Renumber 1 … n	Перенумерувати 1 … n
@@ -2092,6 +2101,7 @@ Show project manager	Показати менеджер проєктів
 Show the button of the Discord server	Показувати кнопку сервера Discord
 Show the details, the buttons and the note	Показати подробиці, кнопки та нотатку
 Show the enclosures bayed to this one as well	Також показувати корпуси, приєднані до цього
+Show the levels below	Показати нижчі рівні
 Show the messages accepted as checked	Показати повідомлення, прийняті як перевірені
 Show the modules of the PV arrays see-through in the 3D view: the wiring of the modules to each other under them is seen	Показувати модулі фотоелектричних полів прозорими в 3D-виді: видно з'єднання модулів між собою під ними
 Show the other wires	Показати інші проводи
@@ -2459,6 +2469,7 @@ Welcome to OpenECraft	Ласкаво просимо до OpenECraft
 What is new	Що нового
 What is selected in the panel layout or the 3D view on its page of the schematic: the main function of a device, the wires of a connection, the cores of a cable	Вибране в компонуванні шафи або в 3D-виді на його сторінці схеми: головна функція пристрою, проводи з'єднання, жили кабелю
 What is selected in the schematic is selected in the panel layout and the 3D view too, and the other way round: devices, terminals, wires and cables	Вибране на схемі вибирається й у компонуванні шафи та в 3D-виді, і навпаки: пристрої, клеми, проводи та кабелі
+What its devices are for (IEC 81346-2): gives them the letters of the project's scheme and lets the check compare their tags	Для чого служать його пристрої (IEC 81346-2): дає їм літери схеми проєкту й дозволяє перевірці порівнювати їхні позначення
 What should be checked or changed?	Що слід перевірити або змінити?
 What's new in OpenECraft {}	Що нового в OpenECraft {}
 Wheel and touch	Коліщатко та дотик
@@ -2571,6 +2582,8 @@ e.g. HALL1, PLANT2	напр. HALL1, PLANT2
 e.g. IEC 61355-1 (DCC)	напр. IEC 61355-1 (DCC)
 e.g. Motors	напр. Двигуни
 e.g. NAME=Pump; POWER={POWER}	напр. NAME=Насос; POWER={POWER}
+e.g. PRD, UTIL	напр. PRD, UTIL
+e.g. S1, OPT2	напр. S1, OPT2
 e.g. STARTER=DOL	напр. STARTER=DOL
 e.g. U1, U1-A2	напр. U1, U1-A2
 e.g. W	напр. W
@@ -2714,6 +2727,7 @@ x y	x y
 {} device descriptions imported	Імпортовано описів пристроїв: {}
 {} devices	Пристрої: {}
 {} devices added	Додано пристроїв: {}
+{} devices do not fit	Невідповідних пристроїв: {}
 {} devices get a new tag	Пристроїв, що отримають нове позначення: {}
 {} devices placed, {} wires routed ({} m)	Розміщено пристроїв: {}, прокладено проводів: {} ({} м)
 {} devices renamed	Перейменовано пристроїв: {}

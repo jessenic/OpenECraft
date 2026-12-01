@@ -44,9 +44,11 @@ impl Level {
     /// The title in English (a catalog key, for report headers).
     pub fn title_key(self) -> &'static str {
         match self {
+            Level::Aspect(Aspect::Assignment) => tr_const!("Functional assignment"),
             Level::Aspect(Aspect::Function) => tr_const!("Function"),
             Level::Aspect(Aspect::Installation) => tr_const!("Installation site"),
             Level::Aspect(Aspect::Location) => tr_const!("Location"),
+            Level::Aspect(Aspect::Other) => tr_const!("Other aspect"),
             Level::Aspect(Aspect::Product) => tr_const!("Product"),
             Level::Page(k) => k.title_key(),
         }

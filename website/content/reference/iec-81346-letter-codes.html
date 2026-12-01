@@ -50,6 +50,45 @@ kind: page
 </section>
 
 <section class="band">
+    <h2 data-t>The edition of 2019</h2>
+    <ul class="points">
+        <li data-t>The classes are named after the inherent function of the object, what it does by its nature, and not after the use it has in one plant.</li>
+        <li data-t>A code has up to three letters: the main class, a subclass and a class below it, as in B, BG and BGB for a position switch. A tag may use the level that is precise enough.</li>
+        <li data-t>The letter N stands for covering objects, and spaces such as rooms have a classification of their own.</li>
+        <li data-t>Many codes of two letters stay as they were. Some move: a push button is -SF in the edition of 2009 and -SJ in the edition of 2019, a brake -QL and -RL.</li>
+    </ul>
+</section>
+
+<section class="band">
+    <h2 data-t>Common devices in the four ways of writing</h2>
+    <div class="table-scroll reference"><table class="reference">
+        <thead><tr><th data-t>Device</th><th data-t>2009, one letter</th><th data-t>2009, two letters</th><th data-t>2019</th><th data-t>DIN 40719-2</th></tr></thead>
+        <tbody>
+            <tr><td data-t>Relay, time relay, counter</td><td>K</td><td>KF</td><td>KF</td><td>K</td></tr>
+            <tr><td data-t>Contactor</td><td>Q</td><td>QA</td><td>QA</td><td>K</td></tr>
+            <tr><td data-t>Circuit breaker</td><td>Q</td><td>QA</td><td>QA</td><td>Q</td></tr>
+            <tr><td data-t>Thyristor, triac, transistor</td><td>Q</td><td>QA</td><td>QA</td><td>V</td></tr>
+            <tr><td data-t>Disconnector, main switch</td><td>Q</td><td>QB</td><td>QB</td><td>Q</td></tr>
+            <tr><td data-t>Fuse</td><td>F</td><td>FC</td><td>FC</td><td>F</td></tr>
+            <tr><td data-t>Miniature circuit breaker</td><td>F</td><td>FC</td><td>FC</td><td>F</td></tr>
+            <tr><td data-t>Push button, switch</td><td>S</td><td>SF</td><td>SJ</td><td>S</td></tr>
+            <tr><td data-t>Position switch, proximity sensor</td><td>B</td><td>BG</td><td>BG</td><td>S</td></tr>
+            <tr><td data-t>Signal lamp</td><td>P</td><td>PF</td><td>PF</td><td>H</td></tr>
+            <tr><td data-t>Motor</td><td>M</td><td>MA</td><td>MA</td><td>M</td></tr>
+            <tr><td data-t>Linear motor</td><td>M</td><td>MA</td><td>MB</td><td>M</td></tr>
+            <tr><td data-t>Brake</td><td>Q</td><td>QL</td><td>RL</td><td>Y</td></tr>
+            <tr><td data-t>Transformer</td><td>T</td><td>TA</td><td>TA</td><td>T</td></tr>
+            <tr><td data-t>Frequency converter</td><td>T</td><td>TA</td><td>TA</td><td>U</td></tr>
+            <tr><td data-t>Resistor</td><td>R</td><td>RA</td><td>RA</td><td>R</td></tr>
+            <tr><td data-t>Diode</td><td>R</td><td>RA</td><td>RA</td><td>V</td></tr>
+            <tr><td data-t>Terminal strip</td><td>X</td><td>XD</td><td>XD</td><td>X</td></tr>
+            <tr><td data-t>Cable</td><td>W</td><td>WD</td><td>WD</td><td>W</td></tr>
+        </tbody>
+    </table></div>
+    <p class="text" data-t>In OpenECraft a project chooses one of these schemes in the structure management: new devices get its letters, the check reports the tags that do not fit, and one click renames them. Plugins add the schemes of a company.</p>
+</section>
+
+<section class="band">
     <h2 data-t>How a device tag is put together</h2>
     <ul class="points">
         <li data-t>The sign before the tag names the aspect: = for the function, + for the location and - for the product, as in =A1+S1-K1.</li>
@@ -59,6 +98,7 @@ kind: page
     <p class="text" data-t>In OpenECraft every symbol brings its letter along, and a new device is numbered when it is placed; the structure identifiers of a page are put before the tag.</p>
     <div class="actions">
         <a class="button" href="@/symbols/" data-t>Symbol library</a>
+        <a class="button ghost" href="@/reference/reference-designations/" data-t>Reference designations</a>
         <a class="button ghost" href="~/docs/schematic/" data-t>The schematic in the documentation</a>
         <a class="button ghost" href="@/reference/" data-t>More tables</a>
     </div>

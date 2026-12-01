@@ -8,6 +8,7 @@
 (empty)	(tom)
 (included)	(inkluderet)
 (no cable highlighted)	(intet kabel fremhævet)
+(no part)	(ingen artikel)
 (none)	(ingen)
 (project default)	(projektstandard)
 (repairable)	(kan repareres)
@@ -135,6 +136,7 @@ All	Alle
 All connections take the values of their connection definition points	Alle forbindelser overtager værdierne fra deres forbindelsesdefinitionspunkter
 All devices are numbered already.	Alle enheder er allerede nummereret.
 All devices between these heights (11.2.1); 0 … 0 switches the check off	Alle enheder mellem disse højder (11.2.1); 0 … 0 slår kontrollen fra
+All devices fit	Alle enheder passer
 All devices with mounting data are placed.	Alle enheder med monteringsdata er placeret.
 All enclosures	Alle kapslinger
 All groups	Alle grupper
@@ -449,7 +451,6 @@ Connects free connection points of the selected symbols with facing ones	Forbind
 Connects to the project server and shows its projects, without the project of the last session	Forbinder til projektserveren og viser dens projekter, uden projektet fra sidste session
 Consecutive addresses from the start byte, in schematic order	Fortløbende adresser fra startbyten i diagramrækkefølge
 Contact image below coils	Kontaktspejl under spoler
-Content	Indhold
 Content of an inactive option is hidden: it is not drawn, evaluated, reported or exported.	Indhold i en inaktiv option er skjult: det tegnes, evalueres, rapporteres og eksporteres ikke.
 Control point {} added to {}: routing again…	Støttepunkt {} tilføjet til {}: føres igen…
 Control point {} of {} moved: routing again…	Støttepunkt {} for {} flyttet: føres igen…
@@ -906,6 +907,7 @@ Generator junction box	Generatortilslutningsboks
 Generic	Generisk
 German zones (DIN 18015-3)	Tyske zoner (DIN 18015-3)
 Getting started	Kom i gang
+Gives the devices whose letters do not fit the code of their class (all their functions); a tag that is taken gets the next number	Giver de enheder, hvis bogstaver ikke passer, koden for deres klasse (alle deres funktioner); en mærkning, der er optaget, får det næste nummer
 Global variable list with direct addresses for CODESYS, TwinCAT and others	Global variabelliste med direkte adresser til CODESYS, TwinCAT og andre
 Go on working locally; Save saves to a local file	Arbejd videre lokalt; Gem gemmer i en lokal fil
 Go to page	Gå til side
@@ -922,6 +924,7 @@ Grid {} mm	Gitter {} mm
 Group as assembly	Gruppér som samling
 Group column	Grupperingskolonne
 Group in the symbol list, e.g. your company	Gruppe i symbollisten, f.eks. dit firma
+Group the devices by their type (%, the type number of their part)	Gruppér enhederne efter deres type (%, typenummeret på deres artikel)
 Groups shown	Viste grupper
 HEATER=yes	VARMER=ja
 Hardware configuration and PLC tags for TIA Portal and other PLC tools	Hardwarekonfiguration og PLC-variabler til TIA Portal og andre PLC-værktøjer
@@ -946,6 +949,7 @@ Hide PV modules	Skjul solcellemoduler
 Hide the Discord button (shown again in Settings › Appearance)	Skjul Discord-knappen (vises igen under Indstillinger › Udseende)
 Hide the details, the buttons and the note	Skjul detaljerne, knapperne og noten
 Hide the groups you do not need and put the commands you use most into own groups.	Skjul de grupper, du ikke har brug for, og læg de mest brugte kommandoer i egne grupper.
+Hide the levels below	Skjul niveauerne nedenunder
 Highest phase unbalance	Højeste faseubalance
 Highest voltage (open circuit at the lowest temperature), mean and lowest voltage (at maximum power at the mean and the highest temperature), current at maximum power, peak power	Højeste spænding (tomgang ved laveste temperatur), middel- og laveste spænding (ved maksimal effekt ved middel- og højeste temperatur), strøm ved maksimal effekt, spidseffekt
 Highest: the lowest voltage	Højeste: den laveste spænding
@@ -1130,6 +1134,8 @@ Length of a shield pigtail where there is no shield clamp	Længde af en skærmpi
 Length of the rod	Spydets længde
 Length of wires that are not routed in the panel layout	Længde af ledninger, der ikke er trukket i tavlelayoutet
 Length {} mm	Længde {} mm
+Letter codes	Bogstavkoder
+Letters of the symbols (not checked)	Symbolernes bogstaver (kontrolleres ikke)
 Letters, digits, space, - _ . (up to 64 characters)	Bogstaver, cifre, mellemrum, - _ . (op til 64 tegn)
 Level of a multi-level terminal: upper levels sit on the block of the terminal before, or on the block of their designation where a terminal of it has its level on the symbol	Etage for en etageklemme: øvre etager sidder på blokken for klemmen foran, eller på blokken for deres betegnelse, hvis en klemme af den har sin etage på symbolet
 Level of this kind of message	Niveau for denne type meddelelse
@@ -1298,6 +1304,7 @@ New building	Ny bygning
 New cable	Nyt kabel
 New change request	Ny ændringsanmodning
 New cover sheet	Ny forside
+New devices get the letters of the scheme; the check compares the tags with it	Nye enheder får skemaets bogstaver; kontrollen sammenligner mærkningerne med det
 New document page…	Ny dokumentside…
 New empty	Ny, tom
 New enclosure	Ny kapsling
@@ -1817,11 +1824,13 @@ Removes the definitions no page or device uses	Fjerner de definitioner, som inge
 Removes the option; its content stays in the project	Fjerner optionen; dens indhold forbliver i projektet
 Rename	Omdøb
 Rename device	Omdøb enhed
+Rename devices	Omdøb enheder
 Rename device…	Omdøb enhed…
 Rename in the whole project	Omdøb i hele projektet
 Rename property	Omdøb egenskab
 Renames the code on all pages	Omdøber koden på alle sider
 Renames the devices (all their functions, also on other pages)	Omdøber enhederne (alle deres funktioner, også på andre sider)
+Renames the identifier and the levels below it on all pages and in all device tags	Omdøber betegnelsen og niveauerne under den på alle sider og i alle enhedsmærkninger
 Renames the identifier on all pages and in all device tags	Omdøber betegnelsen på alle sider og i alle enhedsmærkninger
 Rename…	Omdøb…
 Renumber 1 … n	Omnummerér 1 … n
@@ -2093,6 +2102,7 @@ Show project manager	Vis projektstyring
 Show the button of the Discord server	Vis knappen til Discord-serveren
 Show the details, the buttons and the note	Vis detaljerne, knapperne og noten
 Show the enclosures bayed to this one as well	Vis også de kapslinger, der er sammenbygget med denne
+Show the levels below	Vis niveauerne nedenunder
 Show the messages accepted as checked	Vis de meddelelser, der er accepteret som kontrolleret
 Show the modules of the PV arrays see-through in the 3D view: the wiring of the modules to each other under them is seen	Vis solcellefelternes moduler gennemsigtige i 3D-visningen: modulernes indbyrdes ledningsføring under dem ses
 Show the other wires	Vis de andre ledninger
@@ -2460,6 +2470,7 @@ Welcome to OpenECraft	Velkommen til OpenECraft
 What is new	Nyheder
 What is selected in the panel layout or the 3D view on its page of the schematic: the main function of a device, the wires of a connection, the cores of a cable	Det, der er markeret i tavlelayoutet eller 3D-visningen, på dets side i diagrammet: en enheds hovedfunktion, en forbindelses ledninger, et kabels ledere
 What is selected in the schematic is selected in the panel layout and the 3D view too, and the other way round: devices, terminals, wires and cables	Det, der er markeret i diagrammet, markeres også i tavlelayoutet og 3D-visningen, og omvendt: enheder, klemmer, ledninger og kabler
+What its devices are for (IEC 81346-2): gives them the letters of the project's scheme and lets the check compare their tags	Hvad dets enheder er til (IEC 81346-2): giver dem bogstaverne fra projektets skema og lader kontrollen sammenligne deres mærkninger
 What should be checked or changed?	Hvad skal kontrolleres eller ændres?
 What's new in OpenECraft {}	Nyt i OpenECraft {}
 Wheel and touch	Hjul og berøring
@@ -2572,6 +2583,8 @@ e.g. HALL1, PLANT2	f.eks. HALL1, PLANT2
 e.g. IEC 61355-1 (DCC)	f.eks. IEC 61355-1 (DCC)
 e.g. Motors	f.eks. Motorer
 e.g. NAME=Pump; POWER={POWER}	f.eks. NAME=Pumpe; POWER={POWER}
+e.g. PRD, UTIL	f.eks. PRD, UTIL
+e.g. S1, OPT2	f.eks. S1, OPT2
 e.g. STARTER=DOL	f.eks. STARTER=DOL
 e.g. U1, U1-A2	f.eks. U1, U1-A2
 e.g. W	f.eks. W
@@ -2715,6 +2728,7 @@ x y	x y
 {} device descriptions imported	{} enhedsbeskrivelser importeret
 {} devices	{} enheder
 {} devices added	{} enheder tilføjet
+{} devices do not fit	{} enheder passer ikke
 {} devices get a new tag	{} enheder får en ny betegnelse
 {} devices placed, {} wires routed ({} m)	{} enheder placeret, {} ledninger ført ({} m)
 {} devices renamed	{} enheder omdøbt

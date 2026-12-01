@@ -8,6 +8,7 @@
 (empty)	（空）
 (included)	（已包含）
 (no cable highlighted)	（未突出显示电缆）
+(no part)	（无部件）
 (none)	（无）
 (project default)	（项目默认值）
 (repairable)	（可修复）
@@ -134,6 +135,7 @@ All	全部
 All connections take the values of their connection definition points	所有连接采用其连接定义点的值
 All devices are numbered already.	所有设备均已编号。
 All devices between these heights (11.2.1); 0 … 0 switches the check off	所有设备位于这些高度之间 (11.2.1)；0 … 0 关闭该检查
+All devices fit	所有设备均符合
 All devices with mounting data are placed.	所有具有安装数据的设备均已放置。
 All enclosures	所有机柜
 All groups	所有组
@@ -444,7 +446,6 @@ Connects free connection points of the selected symbols with facing ones	将所�
 Connects to the project server and shows its projects, without the project of the last session	连接项目服务器并显示其项目，不打开上次会话的项目
 Consecutive addresses from the start byte, in schematic order	从起始字节开始的连续地址，按原理图顺序
 Contact image below coils	线圈下方的触点映像
-Content	内容
 Content of an inactive option is hidden: it is not drawn, evaluated, reported or exported.	未激活选项的内容将被隐藏：不会被绘制、评估、生成报表或导出。
 Control point {} added to {}: routing again…	已添加控制点 {}（{}）：正在重新布线…
 Control point {} of {} moved: routing again…	已移动控制点 {}（{}）：正在重新布线…
@@ -895,6 +896,7 @@ Generator junction box	光伏汇流箱
 Generic	通用
 German zones (DIN 18015-3)	德国安装区（DIN 18015-3）
 Getting started	入门
+Gives the devices whose letters do not fit the code of their class (all their functions); a tag that is taken gets the next number	为字母不符合的设备设置其类别的代码（其所有功能）；已被占用的标识符取下一个编号
 Global variable list with direct addresses for CODESYS, TwinCAT and others	带直接地址的全局变量列表，用于 CODESYS、TwinCAT 等
 Go on working locally; Save saves to a local file	继续在本地工作；“保存”会保存到本地文件
 Go to page	转到页
@@ -911,6 +913,7 @@ Grid {} mm	栅格 {} mm
 Group as assembly	组合为组件
 Group column	分组列
 Group in the symbol list, e.g. your company	符号列表中的组，例如你的公司
+Group the devices by their type (%, the type number of their part)	按类型对设备分组（%，其部件的型号）
 Groups shown	显示的组
 HEATER=yes	HEATER=yes
 Hardware configuration and PLC tags for TIA Portal and other PLC tools	用于 TIA Portal 和其他 PLC 工具的硬件组态和 PLC 变量
@@ -935,6 +938,7 @@ Hide PV modules	隐藏光伏组件
 Hide the Discord button (shown again in Settings › Appearance)	隐藏 Discord 按钮 (可在 设置 › 外观 中重新显示)
 Hide the details, the buttons and the note	隐藏详细信息、按钮和备注
 Hide the groups you do not need and put the commands you use most into own groups.	隐藏不需要的组，并将最常用的命令放入自定义组。
+Hide the levels below	隐藏下级层级
 Highest phase unbalance	最大相不平衡度
 Highest voltage (open circuit at the lowest temperature), mean and lowest voltage (at maximum power at the mean and the highest temperature), current at maximum power, peak power	最高电压（最低温度下的开路电压），平均和最低电压（平均和最高温度下的最大功率点电压），最大功率点电流，峰值功率
 Highest: the lowest voltage	最高：最低电压
@@ -1113,6 +1117,8 @@ Length of a shield pigtail where there is no shield clamp	没有屏蔽夹时屏�
 Length of the rod	接地极长度
 Length of wires that are not routed in the panel layout	未在安装板布局中布线的导线长度
 Length {} mm	长度 {} mm
+Letter codes	字母代码
+Letters of the symbols (not checked)	符号的字母（不检查）
 Letters, digits, space, - _ . (up to 64 characters)	字母、数字、空格、- _ .（最多 64 个字符）
 Level of a multi-level terminal: upper levels sit on the block of the terminal before, or on the block of their designation where a terminal of it has its level on the symbol	多层端子的层：上层位于前一个端子的端子块上；若某端子的层设在符号上，则位于其名称的端子块上
 Level of this kind of message	此类消息的级别
@@ -1277,6 +1283,7 @@ New block	新建块
 New cable	新建电缆
 New change request	新建变更请求
 New cover sheet	新建封面
+New devices get the letters of the scheme; the check compares the tags with it	新设备采用方案的字母；检查将标识符与方案比较
 New document page…	新建文档页…
 New empty	新建空白
 New enclosure	新建机柜
@@ -1787,11 +1794,13 @@ Removes the definitions no page or device uses	移除没有页或设备使用的
 Removes the option; its content stays in the project	删除该选项；其内容保留在项目中
 Rename	重命名
 Rename device	重命名设备
+Rename devices	重命名设备
 Rename device…	重命名设备…
 Rename in the whole project	在整个项目中重命名
 Rename property	重命名属性
 Renames the code on all pages	在所有页上重命名该代码
 Renames the devices (all their functions, also on other pages)	重命名设备（其所有功能，包括其他页上的功能）
+Renames the identifier and the levels below it on all pages and in all device tags	在所有页和所有设备标识符中重命名该标识符及其下级层级
 Renames the identifier on all pages and in all device tags	在所有页和所有设备标识符中重命名该标识符
 Rename…	重命名…
 Renumber 1 … n	重新编号 1 … n
@@ -2058,6 +2067,7 @@ Show project manager	显示项目管理器
 Show the button of the Discord server	显示 Discord 服务器按钮
 Show the details, the buttons and the note	显示详细信息、按钮和备注
 Show the enclosures bayed to this one as well	同时显示与此机柜并柜的机柜
+Show the levels below	显示下级层级
 Show the messages accepted as checked	显示已接受为已检查的消息
 Show the modules of the PV arrays see-through in the 3D view: the wiring of the modules to each other under them is seen	在 3D 视图中透明显示光伏阵列的组件：可看到其下方组件之间的接线
 Show the other wires	显示其他导线
@@ -2421,6 +2431,7 @@ Welcome to OpenECraft	欢迎使用 OpenECraft
 What is new	新功能
 What is selected in the panel layout or the 3D view on its page of the schematic: the main function of a device, the wires of a connection, the cores of a cable	安装板布局或三维视图中选中的内容在原理图中所在的页面：设备的主功能、连接的导线、电缆的芯线
 What is selected in the schematic is selected in the panel layout and the 3D view too, and the other way round: devices, terminals, wires and cables	在原理图中选中的内容也会在安装板布局和三维视图中选中，反过来也一样：设备、端子、导线和电缆
+What its devices are for (IEC 81346-2): gives them the letters of the project's scheme and lets the check compare their tags	其设备的作用（IEC 81346-2）：为其分配项目方案的字母，并使检查能比较其标识符
 What should be checked or changed?	应检查或更改什么？
 What's new in OpenECraft {}	OpenECraft {} 的新功能
 Wheel and touch	滚轮和触摸
@@ -2533,6 +2544,8 @@ e.g. HALL1, PLANT2	例如 HALL1、PLANT2
 e.g. IEC 61355-1 (DCC)	例如 IEC 61355-1 (DCC)
 e.g. Motors	例如 电机
 e.g. NAME=Pump; POWER={POWER}	例如 NAME=Pump; POWER={POWER}
+e.g. PRD, UTIL	例如 PRD、UTIL
+e.g. S1, OPT2	例如 S1、OPT2
 e.g. STARTER=DOL	例如 STARTER=DOL
 e.g. U1, U1-A2	例如 U1、U1-A2
 e.g. W	例如 W
@@ -2671,6 +2684,7 @@ x y	x y
 {} device descriptions imported	已导入 {} 个设备描述
 {} devices	{} 个设备
 {} devices added	已添加 {} 个设备
+{} devices do not fit	{} 个设备不符合
 {} devices get a new tag	{} 个设备将获得新标识符
 {} devices placed, {} wires routed ({} m)	已放置 {} 个设备，已布线 {} 条导线（{} m）
 {} devices renamed	已重命名 {} 个设备

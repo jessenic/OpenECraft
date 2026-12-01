@@ -9,6 +9,7 @@ Adds an image (e.g. the company logo) to a title block of the project; without a
 Adds the company's form library of the parts server (title blocks, report schemes, plot frames) to the project	Føjer firmaets formularbibliotek fra komponentserveren (tegningshoveder, rapportskemaer, tegningsrammer) til projektet
 Adds the definitions and schemes of a property library file to the project	Føjer definitionerne og skemaerne fra en egenskabsbiblioteksfil til projektet
 All project files of a folder	Alle projektfiler i en mappe
+Also list the code of every object class	Vis også koden for hver objektklasse
 Also return the facets: values of groups, manufacturers, catalogs, lifecycle and technical data with their counts	Returnér også facetterne: værdier for grupper, producenter, kataloger, livscyklus og tekniske data med deres antal
 Also save the project in this local file	Gem også projektet i denne lokale fil
 Also take over values changed on both sides since the last export	Overtag også værdier, der er ændret på begge sider siden den seneste eksport
@@ -130,6 +131,7 @@ Lists the exports (built-in and of plugins): name for export, title, file extens
 Lists the folders and files of a Vault folder, or searches the file properties below it (or in the whole vault)	Viser mapperne og filerne i en Vault-mappe eller søger i filegenskaberne under den (eller i hele vaulten)
 Lists the project templates (the bundled ones and those of the templates folder: --templates / OPENECRAFT_TEMPLATES) with their parameters, formulas and the pages a condition leaves out	Viser projektskabelonerne (de medfølgende og dem i skabelonmappen: --templates / OPENECRAFT_TEMPLATES) med deres parametre, formler og de sider, en betingelse udelader
 Lists the reports (built-in and of plugins): name for report and title	Viser rapporterne (indbyggede og fra plugins): navn til report og titel
+Lists the schemes of letter codes for device tags (IEC 81346-2 and those of plugins) and the one of the project; with scheme, chooses the one new devices get and the check compares the tags with	Viser skemaer for bogstavkoder i enhedsmærkninger (IEC 81346-2 og plugins' skemaer) og projektets; med scheme vælges det, nye enheder får, og som kontrollen sammenligner mærkningerne med
 Lists the users of the parts server (administrators only)	Viser artikelserverens brugere (kun administratorer)
 Loaded plugins (built-in and from the plugin folders of --plugins / OPENECRAFT_PLUGINS) with their commands, checks, reports and exports; enables or disables one for this session	Indlæste plugins (indbyggede og fra plugin-mapperne i --plugins / OPENECRAFT_PLUGINS) med deres kommandoer, kontroller, rapporter og eksporter; aktiverer eller deaktiverer et for denne session
 Local file to put into the vault	Lokal fil, der skal lægges i vaulten
@@ -144,6 +146,7 @@ Name of a built-in template (list_structure_templates)	Navn på en indbygget ska
 Name of a template (list_project_templates) or a template file	Navn på en skabelon (list_project_templates) eller en skabelonfil
 Name of the importer (default: chosen by the extension)	Importørens navn (standard: vælges efter filendelsen)
 Name of the knowledge vault (default Vault)	Navnet på vaulten (standard Vault)
+Name of the scheme to choose; none = the letters of the symbols, unchecked	Navn på skemaet, der vælges; none = symbolernes bogstaver, ukontrolleret
 Name of the template (default: its template name, otherwise the project name)	Skabelonens navn (standard: dens skabelonnavn, ellers projektnavnet)
 New accounts wait for the approval of an administrator (true) or sign in at once (false)	Nye konti venter på godkendelse af en administrator (true) eller logger på med det samme (false)
 New file name (save as)	Nyt filnavn (gem som)
@@ -216,6 +219,7 @@ Redoes the last undone change	Gentager den sidst fortrudte ændring
 Remove the grants of the user or group (only of this role and scope, if given)	Fjern brugerens eller gruppens tildelinger (kun for denne rolle og dette område, hvis angivet)
 Remove the parts assigned so far	Fjern de hidtil tildelte artikler
 Removes a file from a part on the parts server	Fjerner en fil fra en artikel på artikelserveren
+Rename the devices whose letters do not fit the scheme	Omdøb de enheder, hvis bogstaver ikke passer til skemaet
 Replace a template of the same name	Erstat en skabelon med samme navn
 Replace the file at path if it exists	Erstat filen på path, hvis den findes
 Replace the project parts by their newer server versions	Erstat projektartiklerne med deres nyere serverversioner
@@ -283,6 +287,7 @@ Undoes the last change	Fortryder den seneste ændring
 Unknown command: {}. Run openecraft-cli help for a list.	Ukendt kommando: {}. Kør openecraft-cli help for at få en liste.
 Unknown example {}: see list_examples	Ukendt eksempel {}: se list_examples
 Unknown format {}: give oec, oecp or oecz	Ukendt format {}: angiv oec, oecp eller oecz
+Unknown letter code scheme: {}	Ukendt skema for bogstavkoder: {}
 Unknown page type: {} (schematic, overview, graphic, cover, mounting, drilling, installation_plan or a report of list_reports)	Ukendt sidetype: {} (schematic, overview, graphic, cover, mounting, drilling, installation_plan eller en rapport fra list_reports)
 Unknown part {} (parts server: {})	Ukendt artikel {} (artikelserver: {})
 Unknown plugin: {}	Ukendt plugin: {}

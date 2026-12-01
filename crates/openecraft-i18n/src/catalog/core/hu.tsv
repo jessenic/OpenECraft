@@ -102,6 +102,7 @@ Bare conductor	Csupaszított vezető
 Basis	Alap
 Battery	Akkumulátor
 Battery capacity	Akkumulátor-kapacitás
+Battery storage	Akkumulátoros energiatároló
 Baud rate	Átviteli sebesség (baud)
 Baying kit	Sorolókészlet
 Beacon, rotating	Forgófényes jelzőlámpa
@@ -118,7 +119,6 @@ Bonding conductor {} refers to the unknown bonding point {}	A(z) {} potenciálki
 Bonding conductor {} – {} has no cross-section	A(z) {} – {} potenciálkiegyenlítő vezetőnek nincs keresztmetszete
 Bonding conductor {} – {} has {} mm², at least {} mm² are required	A(z) {} – {} potenciálkiegyenlítő vezető {} mm², legalább {} mm² szükséges
 Both ends	Mindkét vég
-Brake	Fék
 Brake (electromagnetic)	Fék (elektromágneses)
 Brake torque	Fékezőnyomaték
 Brake voltage	Fékfeszültség
@@ -133,6 +133,8 @@ Bridge rectifier, form B	Hídegyenirányító, B forma
 Bridge rectifier, form C	Hídegyenirányító, C forma
 Bridge rectifier, form D	Hídegyenirányító, D forma
 Build the floor plans of the sheets as a building with levels and rooms in the layout, with their doors and devices; such a sheet becomes the installation plan page of its level	A lapok alaprajzainak felépítése épületként, szintekkel és helyiségekkel a szerelési térben, ajtóikkal és készülékeikkel; az ilyen lap a szintje telepítési terv oldala lesz
+Building (levels and rooms as locations)	Épület (szintek és helyiségek mint szerelési helyek)
+Building 1	1. épület
 Buildings, levels and shafts	Épületek, szintek és aknák
 Bundle	Köteg
 Bundle list	Kötegek listája
@@ -232,9 +234,11 @@ Circuit breaker 4-pole	Megszakító, 4 pólusú
 Circuit diagrams	Áramútrajzok
 Circuits, protective devices, switches and terminals labelled	Áramkörök, védőkészülékek, kapcsolók és sorkapcsok jelölve
 Circular milling	Körkörös marás
+Classes of the edition of 2019 after the inherent function: -KF1 relay, -QA1 contactor, -SJ1 push button	A 2019-es kiadás osztályai az eredendő funkció szerint: -KF1 relé, -QA1 mágneskapcsoló, -SJ1 nyomógomb
 Clip / snap-on	Bepattintás
 Clockwise	Jobbra forgás
 Cloud	Felhő
+Clutch	Tengelykapcsoló
 Clutch (electromagnetic)	Tengelykapcsoló (elektromágneses)
 Coil and timing	Tekercs és időzítés
 Coil voltage type	Tekercsfeszültség fajtája
@@ -244,6 +248,7 @@ Column Segment is missing	Hiányzik a Segment oszlop
 Column {} cannot be changed	A(z) {} oszlop nem módosítható
 Commissioning date	Üzembe helyezés dátuma
 Communication	Kommunikáció
+Communication and data	Kommunikáció és adatok
 Communication module	Kommunikációs modul
 Compact enclosure (wall-mounted)	Kompakt szekrény (falra szerelt)
 Completed	Befejezve
@@ -298,6 +303,7 @@ Control voltage type	Vezérlőfeszültség fajtája
 Conventional touch voltage limit UL (V)	Megegyezés szerinti érintési feszültséghatár UL (V)
 Converted from file format {} to {}: {}	Átalakítva a(z) {} fájlformátumról erre: {}: {}
 Conveyor	Szállítóberendezés
+Conveyors	Szállítóberendezések
 Coolant	Hűtőközeg
 Cooler	Hűtő
 Cooling method	Hűtési mód
@@ -322,7 +328,6 @@ Counter switch NO	Számlálókapcsoló, záróérintkező
 Country of origin	Származási ország
 Cover	Fedlap
 Cover and front matter	Fedlap és bevezető oldalak
-Cover sheet	Fedlap
 Cover sheet, single-line overview, schematic pages, bill of materials, enclosure climate and short circuit reports	Fedlap, egyvonalas áttekintés, kapcsolásirajz-oldalak, anyagjegyzék, szekrényklíma- és zárlati kimutatások
 Cover sheet, table of contents, schematic pages with function and location, device list, bill of materials, terminal and cable diagrams	Fedlap, tartalomjegyzék, kapcsolásirajz-oldalak funkcióval és szerelési hellyel, készüléklista, anyagjegyzék, sorkapocs- és kábeltervek
 Create projects	Projektek létrehozása
@@ -357,7 +362,9 @@ DC -	DC -
 DC control circuits should be blue (IEC 60204-1, 13.2.4)	A DC vezérlőáramköröknek kéknek kell lenniük (IEC 60204-1, 13.2.4)
 DC control circuits should be blue (NFPA 79, 13.2.4)	A DC vezérlőáramköröknek kéknek kell lenniük (NFPA 79, 13.2.4)
 DC/DC converter	DC/DC átalakító
+DIN 40719-2 / IEC 61346-2 (older schematics)	DIN 40719-2 / IEC 61346-2 (régebbi kapcsolási rajzok)
 DWG export failed: {}	A DWG-exportálás sikertelen: {}
+Data or antenna outlet	Adat- vagy antennaaljzat
 Data outlet	Adataljzat
 Data sheet	Adatlap
 Date of the approval of the last revision	Az utolsó revízió jóváhagyásának dátuma
@@ -404,7 +411,6 @@ Digital input / output module	Digitális be-/kimeneti modul
 Digital input module	Digitális bemeneti modul
 Digital output module	Digitális kimeneti modul
 Dimmer (installation)	Fényerő-szabályozó (installációs)
-Diode	Dióda
 Directional valve	Útszelep
 Disconnect switch 3-pole (NFPA)	Szakaszolókapcsoló, 3 pólusú (NFPA)
 Disconnect terminal	Bontható sorkapocs
@@ -422,7 +428,6 @@ Displacement	Lökettérfogat
 Distribution board	Elosztó
 Distribution board (IEC 61439)	Elosztó (IEC 61439)
 Division by zero in the formula	Nullával való osztás a képletben
-Document	Dokumentum
 Document (embedded file)	Dokumentum (beágyazott fájl)
 Document A4 portrait	Dokumentum, A4 álló
 Document kind	Dokumentumfajta
@@ -535,6 +540,8 @@ Fail-safe	Hibabiztos
 Fan 1-phase	Ventilátor, egyfázisú
 Fan 3-phase	Ventilátor, háromfázisú
 Fan 3-phase, 6 terminals	Ventilátor, háromfázisú, 6 csatlakozós
+Feeder 1	1. leágazás
+Feeder 2	2. leágazás
 Ferrule	Érvéghüvely
 Ferrule from	Érvéghüvely kezdet
 Ferrule to	Érvéghüvely vég
@@ -556,6 +563,7 @@ Filter rating	Szűrési finomság
 Fire barriers and protection against thermal effects	Tűzgátak és védelem a hőhatások ellen
 Firmware version	Firmware-verzió
 First end only	Csak az első vég
+First floor	Első emelet
 Fitting	Csatlakozószerelvény
 Fittings	Csatlakozószerelvények
 Flame retardant	Lángterjedésgátló
@@ -570,6 +578,7 @@ Floor-standing baying system	Álló sorolható szekrényrendszer
 Flow	Áramlás
 Flow control valve, adjustable	Fojtószelep, állítható
 Flow rate	Térfogatáram
+Flow sensor	Áramlásérzékelő
 Flow switch NC	Áramláskapcsoló, nyitóérintkező
 Flow switch NO	Áramláskapcsoló, záróérintkező
 Flow switch NO (NFPA)	Áramláskapcsoló, záróérintkező (NFPA)
@@ -606,8 +615,10 @@ Function and location	Funkció és szerelési hely
 Function category	Funkciókategória
 Function of the page	Az oldal funkciója
 Function, installation site and location	Funkció, telepítési hely és szerelési hely
+Functional assignment	Funkcionális hozzárendelés
+Functional assignment (==)	Funkcionális hozzárendelés (==)
 Functional bonding	Funkcionális potenciálkiegyenlítés
-Fuse	Biztosító
+Further reference designations	További referenciajelölések
 Fuse (NFPA)	Biztosító (NFPA)
 Fuse (single-line)	Biztosító (egyvonalas)
 Fuse 2-pole	Biztosító, 2 pólusú
@@ -660,6 +671,7 @@ Generic function	Általános funkció
 Graphics A4 portrait	Grafika, A4 álló
 Greenline	Greenline
 Grid and system protection relay (voltage and frequency)	Hálózat- és rendszervédelmi relé (feszültség és frekvencia)
+Ground floor	Földszint
 Grounded conductors must be white or grey (NFPA 79, 13.2.3)	A földelt vezetőknek fehérnek vagy szürkének kell lenniük (NFPA 79, 13.2.3)
 HMI	HMI
 HTML document for printing	HTML-dokumentum nyomtatáshoz
@@ -672,9 +684,11 @@ Harness nailboard drawing to scale (SVG)	Kábelköteg szögestábla-rajza méret
 Harness {}: connection {} – {} does not exist in the schematic	{} kábelköteg: a(z) {} – {} összeköttetés nem létezik a kapcsolási rajzon
 Hazardous area zone	Robbanásveszélyes zóna
 Heat exchanger	Hőcserélő
+Heater	Fűtőtest
 Heating (W)	Fűtés (W)
 Heating element	Fűtőelem
 Heating element three-phase	Háromfázisú fűtőelem
+Heating, ventilation and air conditioning	Fűtés, szellőzés és légkondicionálás
 Higher-level product (-)	Felettes termék (-)
 Higher-level product of the page	Az oldal felettes terméke
 Highest (°C)	Legfeljebb (°C)
@@ -691,6 +705,7 @@ Horn (NFPA)	Kürt (NFPA)
 Horn / buzzer	Kürt / berregő
 Horn / buzzer HA (GB)	Kürt / zümmer HA (GB)
 Horn / buzzer HA (GOST)	Kürt / zümmer HA (GOST)
+Horn, buzzer, bell	Kürt, zümmer, csengő
 Hose	Tömlő
 Hose configuration	Tömlőkonfiguráció
 Hose defaults	Tömlő-alapértékek
@@ -716,6 +731,8 @@ I sc max (A)	I sc max. (A)
 IEC 60204-1 (machinery: phases BK, DC control BU)	IEC 60204-1 (gépek: fázisvezetők BK, DC-vezérlés BU)
 IEC 60445 (phases BN, BK, GY)	IEC 60445 (fázisvezetők BN, BK, GY)
 IEC 61131-3 (%IX0.0 / %QX0.0)	IEC 61131-3 (%IX0.0 / %QX0.0)
+IEC 81346-2:2009, one letter	IEC 81346-2:2009, egy betű
+IEC 81346-2:2009, two letters	IEC 81346-2:2009, két betű
 IP address	IP-cím
 Id {} is used more than once	A(z) {} azonosító többször szerepel
 Ik max (A)	Ik max (A)
@@ -739,6 +756,7 @@ Indicator lamp, flashing	Jelzőlámpa, villogó
 Inductive sensor, 2-wire	Induktív érzékelő, 2 vezetékes
 Inductive sensor, 3-wire	Induktív érzékelő, 3 vezetékes
 Inductor	Induktivitás
+Inductor, choke	Induktivitás, fojtótekercs
 Industrial control panels for North America: listed components, AWG cross-sections, conductor colours	Ipari vezérlőpanelek Észak-Amerikába: listázott alkatrészek, AWG-keresztmetszetek, vezetőszínek
 Info	Tájékoztatás
 Initial value	Kezdőérték
@@ -781,6 +799,7 @@ Invalid length {}	Érvénytelen hossz: {}
 Invalid property key: {}	Érvénytelen tulajdonságkulcs: {}
 Inverter / charger	Inverter / töltő
 Inverter DC/AC	Inverter DC/AC
+Inverter, DC/DC converter, charge controller	Inverter, DC/DC átalakító, töltésszabályozó
 Isolating and switching devices in the right places	Leválasztó és kapcsolókészülékek a megfelelő helyen
 Item	Elem
 Item ID	Tételazonosító
@@ -816,11 +835,15 @@ Legend plate text	Jelölőtábla szövege
 Length (m)	Hossz (m)
 Length (mm)	Hossz (mm)
 Length known (not calculated)	Hossz ismert (nem számított)
+Letter codes of the device tags	A készülékazonosítók betűkódjai
 Letter landscape	Letter fekvő
 Letters (A, B, C)	Betűk (A, B, C)
+Letters before IEC 81346: -K1 relay and contactor, -H1 signal lamp, -V1 diode, -Y1 solenoid valve	Betűk az IEC 81346 előtt: -K1 relé és mágneskapcsoló, -H1 jelzőlámpa, -V1 dióda, -Y1 mágnesszelep
+Level sensor	Szintérzékelő
 Level switch	Szintkapcsoló
 Lifecycle state	Életciklus-állapot
 Light source	Fényforrás
+Lighting	Világítás
 Lighting outlet	Lámpakivezetés
 Limit switch NC (NFPA)	Végálláskapcsoló, nyitóérintkező (NFPA)
 Limit switch NO (NFPA)	Végálláskapcsoló, záróérintkező (NFPA)
@@ -833,6 +856,7 @@ Loads behind it: {}	Utána kapcsolt fogyasztók: {}
 Location of the page	Az oldal szerelési helye
 Longest RCD trip time at 5 × IΔn (ms)	Áram-védőkapcsoló leghosszabb kioldási ideje 5 × IΔn-nél (ms)
 Longest RCD trip time at IΔn (ms)	Áram-védőkapcsoló leghosszabb kioldási ideje IΔn-nél (ms)
+Low voltage main distribution	Kisfeszültségű főelosztó
 Low-voltage switchgear assemblies: rated diversity, temperature rise, documentation	Kisfeszültségű kapcsoló- és vezérlőberendezések: névleges egyidejűségi tényező, melegedés, dokumentáció
 Lowest insulation resistance of the mains (MΩ)	A hálózat legkisebb szigetelési ellenállása (MΩ)
 Lubricant	Kenőanyag
@@ -851,18 +875,21 @@ Macro	Makró
 Magnetic sensor	Mágneses érzékelő
 Magnetic trip current	Mágneses kioldóáram
 Main bonding	Védő-potenciálkiegyenlítés
+Main classes of the edition of 2009, as most schematics use them: -K1 relay, -Q1 contactor, -S1 push button	A 2009-es kiadás főosztályai, ahogy a legtöbb kapcsolási rajz használja őket: -K1 relé, -Q1 mágneskapcsoló, -S1 nyomógomb
 Main contact 1-pole	Főérintkező, 1 pólusú
 Main contacts 3-pole	Főérintkezők, 3 pólusú
 Main contacts 3-pole (NFPA)	Főérintkezők, 3 pólusú (NFPA)
 Main contacts 3-pole NC	Főérintkezők, 3 pólusú, nyitó
 Main contacts 3-pole, automatic tripping	Főérintkezők, 3 pólusú, automatikus kioldással
 Main contacts 4-pole	Főérintkezők, 4 pólusú
+Main distribution board	Főelosztó
 Main function	Főfunkció
 Main function with contact image	Főfunkció érintkezőtükörrel
 Main switch	Főkapcsoló
 Main switch 1-pole	Főkapcsoló, 1 pólusú
 Main switch 2-pole	Főkapcsoló, 2 pólusú
 Main switch 3-pole	Főkapcsoló, 3 pólusú
+Main switchboard	Fő kapcsolóberendezés
 Mains	Hálózat
 Mains and delta contactor	Hálózati és delta mágneskapcsoló
 Mains frequency	Hálózati frekvencia
@@ -878,6 +905,7 @@ Manual switch NO	Kézi kapcsoló, záróérintkező
 Manual switch NO, latching	Kézi kapcsoló, záróérintkező, reteszelő
 Manual work	Kézi munka
 Manufacturer's table	Gyártói táblázat
+Manufacturing line (stations as levels)	Gyártósor (állomások mint szintek)
 Marking (CSV)	Feliratozás (CSV)
 Marking (Excel)	Feliratozás (Excel)
 Mating faces	Csatlakozó felületek
@@ -899,8 +927,11 @@ Measuring transducer	Mérőátalakító
 Mechanical data	Mechanikai adatok
 Mechanical endurance (operating cycles)	Mechanikai élettartam (kapcsolási ciklusok)
 Medium temperature range	Közeg hőmérséklet-tartománya
+Medium voltage	Középfeszültség
+Medium voltage switchgear	Középfeszültségű kapcsolóberendezés
 Message levels	Üzenetszintek
 Metal cable carrier	Fém kábeltartó
+Meter	Fogyasztásmérő
 Minimum ambient temperature	Minimális környezeti hőmérséklet
 Minimum bending radius	Minimális hajlítási sugár
 Minimum clearance	Minimális távolság
@@ -911,8 +942,8 @@ Mirrored	Tükrözött
 Mission time	Használati idő
 Moisture	Nedvesség
 Moment of inertia	Tehetetlenségi nyomaték
+Monitoring and protection	Felügyelet és védelem
 Motion detector	Mozgásérzékelő
-Motor	Motor
 Motor (NFPA)	Motor (NFPA)
 Motor (single-line)	Motor (egyvonalas)
 Motor 1-phase	Motor, 1 fázisú
@@ -1069,6 +1100,7 @@ OpenDocument file	OpenDocument-fájl
 Operating hours	Üzemórák
 Operating range of the coil	A tekercs működési tartománya
 Operator desk	Kezelőpult
+Operator panel	Kezelőpanel
 Option {} is inactive: its content is hidden	A(z) {} opció inaktív: a tartalma rejtve van
 Option {}: {}	{} opció: {}
 Option {}: {} assigned objects no longer exist	{} opció: {} hozzárendelt objektum már nem létezik
@@ -1076,6 +1108,7 @@ Optocoupler	Optocsatoló
 Order numbers	Rendelési számok
 Order status	Rendelés állapota
 Ordered	Megrendelve
+Other aspect (#)	Egyéb aspektus (#)
 Other bus device	Egyéb buszrésztvevő
 Other module	Egyéb modul
 Other properties	Egyéb tulajdonságok
@@ -1158,12 +1191,15 @@ Page property of the property database (by key)	Oldal tulajdonsága a tulajdons�
 Page structure (=A1+CAB1)	Oldalstruktúra (=A1+CAB1)
 Page {}	Oldal {}
 Page {} has no single-line symbols	A(z) {} oldalon nincsenek egyvonalas szimbólumok
+Page {} is released: unlock it to rename its devices	A(z) {} oldal ki van adva: oldja fel a zárolását a készülékei átnevezéséhez
 Page {} shows an enclosure that no longer exists	A(z) {} oldal már nem létező szekrényt jelenít meg
 Page {}: its enclosure no longer exists	{}. oldal: a szekrénye már nem létezik
 Page {}: mounting layout pages stay in the main project	{} oldal: a szerelési terv oldalai a főprojektben maradnak
 Page {}: unknown symbol {}	{} oldal: ismeretlen szimbólum: {}
 Pages of subproject {} cannot be taken out again	A(z) {} alprojekt oldalai nem emelhetők ki újra
 Pages: names and ranges, e.g. 1-3, 5 (default: all pages)	Oldalak: nevek és tartományok, pl. 1-3, 5 (alapértelmezés: minden oldal)
+Panel 1	1. kapcsolószekrény
+Panel 2	2. kapcsolószekrény
 Panel layout in 3D (IFC)	Szekrényelrendezés 3D-ben (IFC)
 Panel layout in 3D (IGES)	Szekrényelrendezés 3D-ben (IGES)
 Panel layout in 3D (JT)	Szekrényelrendezés 3D-ben (JT)
@@ -1199,6 +1235,7 @@ Photoelectric sensor, diffuse, 4-wire	Optikai érzékelő, diffúz, 4 vezetékes
 Photoelectric sensor, retro-reflective, 3-wire	Optikai érzékelő, reflexiós, 3 vezetékes
 Photoelectric sensor, retro-reflective, 4-wire	Optikai érzékelő, reflexiós, 4 vezetékes
 Photoresistor (LDR)	Fotoellenállás (LDR)
+Photovoltaics	Fotovoltaika
 Pick-up power	Meghúzási teljesítmény
 Pick-up time	Meghúzási idő
 Pilot lamp PL (JIS)	Jelzőlámpa PL (JIS)
@@ -1223,6 +1260,7 @@ Plug female socket	Csatlakozódugó-hüvely
 Plug male pin	Csatlakozódugó-tű
 Plug pin and socket	Csatlakozódugó tűvel és hüvellyel
 Plug tag, e.g. -X10 (default: all plugs)	Csatlakozó jelölése, pl. -X10 (alapértelmezés: minden csatlakozó)
+Plug, socket outlet	Csatlakozódugó, dugaszolóaljzat
 Plug-in jumper	Dugaszolható áthidaló
 Plug: female socket	Csatlakozódugó: hüvely
 Plug: male pin	Csatlakozódugó: tű
@@ -1270,6 +1308,7 @@ Power supply	Betáplálás
 Power supply AC/DC	Tápegység AC/DC
 Power supply and transformers	Tápellátás és transzformátorok
 Power supply load budget	Tápegységek terhelési mérlege
+Power supply system (feeders as levels)	Energiaellátó rendszer (leágazások mint szintek)
 PowerPoint presentation	PowerPoint-bemutató
 Pre-arcing energy	Olvadási energia
 Preset counter, 1 stage	Előválasztó számláló, 1 fokozatú
@@ -1279,6 +1318,7 @@ Pressure gauge	Nyomásmérő
 Pressure line	Nyomóvezeték
 Pressure regulator	Nyomásszabályozó szelep
 Pressure relief valve	Nyomáshatároló szelep
+Pressure sensor	Nyomásérzékelő
 Pressure switch	Nyomáskapcsoló
 Pressure switch NC	Nyomáskapcsoló, nyitóérintkező
 Pressure switch NO	Nyomáskapcsoló, záróérintkező
@@ -1296,7 +1336,7 @@ Process range end	Folyamattartomány vége
 Process range start	Folyamattartomány kezdete
 Procurement	Beszerzés
 Procurement order list (CSV)	Beszerzési rendelési lista (CSV)
-Product	Termék
+Production line 1	1. gyártósor
 Production of {}{} failed: {}	{}{} gyártása sikertelen: {}
 Production wire list (CSV)	Gyártási vezetéklista (CSV)
 Project description	Projektleírás
@@ -1375,6 +1415,7 @@ Rated short-time withstand current	Névleges rövid idejű áramállóság
 Rated speed	Névleges fordulatszám
 Rated torque	Névleges nyomaték
 Rectangular punch	Négyszögletes lyukasztó
+Rectifier	Egyenirányító
 Rectifier / inverter AC/DC, bidirectional	Egyenirányító / inverter AC/DC, kétirányú
 Redline	Redline
 Redundancy	Redundancia
@@ -1408,7 +1449,6 @@ Residual current device 2-pole	Áram-védőkapcsoló, 2 pólusú
 Residual current device 3-pole	Áram-védőkapcsoló, 3 pólusú
 Residual current device 4-pole	Áram-védőkapcsoló, 4 pólusú
 Residual current type	Hibaáram-típus
-Resistor	Ellenállás
 Response time	Reakcióidő
 Return / exhaust line	Visszafolyó / kipufogó vezeték
 Revision overview (changes)	Revízió-áttekintés (változások)
@@ -1427,6 +1467,9 @@ Rockwell (Local:1:I.Data.0)	Rockwell (Local:1:I.Data.0)
 Roller switch NC	Görgős kapcsoló, nyitóérintkező
 Roller switch NO	Görgős kapcsoló, záróérintkező
 Roof top	Tető
+Room 001	Helyiség 001
+Room 002	Helyiség 002
+Room 101	Helyiség 101
 Room floor	Helyiség padlója
 Room {} stands outside the plot boundary	A(z) {} helyiség a telekhatáron kívül áll
 Round punch	Kerek lyukasztó
@@ -1445,6 +1488,7 @@ SVG image (one page)	SVG-kép (egy oldal)
 Saddle jumper	Dugaszolható áthidaló
 Safe torque off (STO)	Biztonságos nyomatékkikapcsolás (STO)
 Safety	Biztonság
+Safety and security	Biztonság és vagyonvédelem
 Safety category	Biztonsági kategória
 Safety function {} has no subsystems	A(z) {} biztonsági funkciónak nincsenek alrendszerei
 Safety function {} reaches PL {}, PL {} is required	A(z) {} biztonsági funkció PL {} szintet ér el, PL {} szükséges
@@ -1502,6 +1546,7 @@ Semiconductor contactor 3-pole	Félvezetős mágneskapcsoló, 3 pólusú
 Sensing distance	Kapcsolási távolság
 Sensing principle	Érzékelési elv
 Sensor and measurement	Érzékelés és mérés
+Sensor, measuring transducer	Érzékelő, mérőátalakító
 Sensors	Érzékelők
 Sequential (1, 2, 3 …)	Folyamatos (1, 2, 3 …)
 Serial number	Sorozatszám
@@ -1547,11 +1592,14 @@ Skipped	Kihagyva
 Sliding to the left	Balra toló
 Sliding to the right	Jobbra toló
 Smoke alarm	Füstérzékelő
+Smoke detector	Füstérzékelő
 Socket outlet	Csatlakozóaljzat
 Socket outlet three-phase	Háromfázisú csatlakozóaljzat
+Socket outlets and power	Dugaszolóaljzatok és erősáram
 Socket side (female)	Hüvely oldal (anya)
 Soft starter	Lágyindító
 Solar charge controller	Napelemes töltésszabályozó
+Solenoid	Elektromágnes
 Solenoid (NFPA)	Mágnestekercs (NFPA)
 Solenoid actuator	Emelőmágnes
 Solenoid valve coil	Mágnesszelep-tekercs
@@ -1578,6 +1626,9 @@ Start date	Kezdés dátuma
 Starting current ratio	Indítási áramviszony
 Starting torque	Indítónyomaték
 State of the project: draft, in review, approved, released	A projekt állapota: tervezet, ellenőrzés alatt, jóváhagyva, kiadva
+Station 10: feeding	10. állomás: adagolás
+Station 20: assembly	20. állomás: összeszerelés
+Station 30: testing	30. állomás: vizsgálat
 Station name (PROFINET)	Állomásnév (PROFINET)
 Station name {} is used {} times	A(z) {} állomásnév {}-szor van használva
 Station {} is not connected to bus {}	A(z) {} állomás nincs csatlakoztatva a(z) {} buszhoz
@@ -1601,11 +1652,13 @@ Structure identifier {} contains the sign {} of a page aspect: page designations
 Structure identifier {} is not defined in the structure management	A(z) {} struktúraazonosító nincs definiálva a struktúrakezelésben
 Structure identifier {} must not contain blanks or the signs = + - & # / :	A(z) {} struktúraazonosító nem tartalmazhat szóközt és = + - & # / : jeleket
 Structure identifiers	Struktúraazonosítók
+Subclasses of the edition of 2009: -KF1 relay, -QA1 contactor, -SF1 push button	A 2009-es kiadás alosztályai: -KF1 relé, -QA1 mágneskapcsoló, -SF1 nyomógomb
 Subnet mask	Alhálózati maszk
 Subproject {} is already out	A(z) {} alprojekt már ki van emelve
 Subproject {} is being edited outside (since {})	A(z) {} alprojektet külsőleg szerkesztik ({} óta)
 Subproject {} was not taken out of this project	A(z) {} alprojektet nem ebből a projektből emelték ki
 Subproject {}: {} of its pages no longer exist	{} alprojekt: {} oldala már nem létezik
+Substation 1	1. alállomás
 Substitute value	Helyettesítő érték
 Subsystem {} has no devices	A(z) {} alrendszernek nincsenek készülékei
 Suction line	Szívóvezeték
@@ -1615,6 +1668,7 @@ Supplementary bonding	Kiegészítő védő-potenciálkiegyenlítés
 Supplementary field	Kiegészítő mező
 Supplementary fields	Kiegészítő mezők
 Suppliers	Szállítók
+Supply and metering	Betáplálás és mérés
 Supply network	Hálózattípus
 Supply voltage	Tápfeszültség
 Supply {} V / 50 Hz, TN-S	Betáplálás {} V / 50 Hz, TN-S
@@ -1638,7 +1692,6 @@ Switching frequency	Kapcsolási gyakoriság
 Switching output	Kapcsolókimenet
 Syntax error in the formula at {}	Szintaktikai hiba a képletben itt: {}
 T-junction on page {} does not fit its wires: it needs one wire in its direction, two across and no connection point there	A(z) {}. lapon lévő T-elem nem illik a vezetékeihez: egy vezeték kell az irányában, kettő keresztben, és nem lehet ott csatlakozási pont
-Table of contents	Tartalomjegyzék
 Tabloid landscape	Tabloid fekvő
 Tachometer	Fordulatszámmérő
 Tank	Tartály
@@ -1650,6 +1703,7 @@ Target	Cél
 Temperature	Hőmérséklet
 Temperature controller	Hőmérséklet-szabályozó
 Temperature range	Hőmérséklet-tartomány
+Temperature sensor	Hőmérséklet-érzékelő
 Temperature switch	Hőmérséklet-kapcsoló
 Temperature switch NC	Hőmérséklet-kapcsoló, nyitóérintkező
 Temperature switch NO (NFPA)	Hőmérséklet-kapcsoló, záróérintkező (NFPA)
@@ -1706,6 +1760,7 @@ The index of the project names no file layout: it was not written by OpenECraft	
 The item is no frame in an opening of a side wall	Az elem nem egy oldalfal nyílásában lévő keret
 The kind of the devices drawn as {} in floor plans: they stand in their rooms as device connection boxes	Az alaprajzokon {} jellel rajzolt készülékek fajtája: helyiségeikben készülékcsatlakozó dobozként állnak
 The last page cannot be deleted	Az utolsó oldal nem törölhető
+The letter code scheme needs a name	A betűkódsémához név szükséges
 The levels of multi-level terminals: terminals with the same number were put on levels in their order	Az emeletes sorkapcsok szintjei: az azonos számú sorkapcsok a sorrendjük szerint kerültek szintekre
 The macro box has no items left	A makródoboznak nem maradt eleme
 The netlist has no component {} with connected pins	A hálózati listában nincs csatlakoztatott érintkezőkkel rendelkező {} alkatrész
@@ -1787,6 +1842,7 @@ Touch sensor, 2-wire	Érintésérzékelő, 2 vezetékes
 Touch sensor, 3-wire	Érintésérzékelő, 3 vezetékes
 Transformation ratio	Áttételi arány
 Transformer (single-line)	Transzformátor (egyvonalas)
+Transformer 1	1. transzformátor
 Transformer 1-phase with screen	Transzformátor, egyfázisú, árnyékolással
 Transformer 1-phase, centre tap	Transzformátor, egyfázisú, középleágazással
 Transformer 1-phase, multiple taps	Transzformátor, egyfázisú, több leágazással
@@ -1825,7 +1881,9 @@ Twin ferrule {} mm² {}	Iker érvéghüvely {} mm² {}
 Twin ferrules	Iker érvéghüvelyek
 Two connection symbols on page {} lie on the same point	A(z) {}. lapon két kapcsolati szimbólum ugyanazon a ponton fekszik
 Two-way switch (installation)	Váltókapcsoló (installációs)
+Type designation (%)	Típusjelölés (%)
 Type numbers	Típusszámok
+Type of the part (%)	Az alkatrész típusa (%)
 U max (V)	U max. (V)
 U mean (V)	U átl. (V)
 U min (V)	U min. (V)
@@ -1856,6 +1914,7 @@ Utilization category	Alkalmazási kategória
 Vacuum	Vákuum
 Valve function	Szelepfunkció
 Valve terminal	Szelepsziget
+Valve, solenoid valve	Szelep, mágnesszelep
 Var-hour meter	Meddőenergia-mérő
 Varistor	Varisztor
 Varmeter	Meddőteljesítmény-mérő
@@ -2215,11 +2274,14 @@ yellow	sárga
 {}: terminals {} are {} mm above the floor, at least {} mm required	{}: a(z) {} sorkapcsok {} mm-rel vannak a padló felett, legalább {} mm szükséges
 {}: the busbar system with {} bars joins {} conductors ({}): short circuit	{}: a(z) {} sínes gyűjtősín-rendszer {} vezetőt köt össze ({}): rövidzárlat
 {}: the busbar {} of earth electrode {} does not exist	{}: a(z) {} sín a(z) {} földelőhöz nem létezik
+{}: the class {} has the letter code {} in {}	{}: a(z) {} osztály betűkódja {} itt: {}
 {}: the cutout for {} reaches over the joint between the door leaves and is cut by hand	{}: a(z) {} kivágása átnyúlik az ajtószárnyak közötti illesztésen, kézzel készül
 {}: the device {} of PV array {} does not exist	{}: a(z) {} eszköz a(z) {} PV-mezőhöz nem létezik
 {}: the earthing busbar {} of PV array {} does not exist	{}: a(z) {} földelősín a(z) {} PV mezőhöz nem létezik
 {}: the freestanding PV array {} stands on {}	{}: a(z) {} szabadföldi PV-mező ezen áll: {}
 {}: the freestanding PV arrays {} and {} stand on each other	{}: a(z) {} és {} szabadföldi PV-mezők átfedik egymást
+{}: the further designation {} is not a reference designation	{}: a(z) {} további jelölés nem referenciajelölés
+{}: the further designation {} is the tag of another device	{}: a(z) {} további jelölés egy másik készülék azonosítója
 {}: the generator junction box {} of PV array {} does not exist	{}: a(z) {} generátor csatlakozódoboz a(z) {} PV mezőhöz nem létezik
 {}: the lightning protection has no earth electrode	{}: a villámvédelemnek nincs földelője
 {}: the lightning protection has no walls to run along: the building has no rooms or roofs	{}: a villámvédelemnek nincsenek falai, amelyek mentén futhatna: az épületnek nincsenek helyiségei vagy tetői
@@ -2228,6 +2290,7 @@ yellow	sárga
 {}: the strings of PV array {} connect {} modules, the array has {}	{}: a(z) {} PV-mező stringjei {} modult kötnek be, a mezőnek {} van
 {}: the {} ({} x {} mm) is larger than the working area of {}	{}: a(z) {} ({} x {} mm) nagyobb a(z) {} munkaterületénél
 {}: the {} is {} mm thick, {} takes at most {} mm	{}: a(z) {} {} mm vastag, {} legfeljebb {} mm-t fogad
+{}: there is no letter-code class {}	{}: nincs {} betűkód-osztály
 {}: voltage drop {} V ({} %) above {} %	{}: feszültségesés {} V ({} %), több mint {} %
 {}: wire colour {} differs from the potential definition ({})	{}: a(z) {} érszín eltér a potenciáldefiníciótól ({})
 {}: wire without core designation	{}: vezeték érmegnevezés nélkül
