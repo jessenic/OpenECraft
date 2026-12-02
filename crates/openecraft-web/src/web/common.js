@@ -4,7 +4,7 @@
 /// the session. Loaded first. The page script defines the hooks `adminAllowed()`,
 /// `signedIn()` (after a sign-in), `signedOut(left)` (the session ended; `left`: the
 /// user signed out) and `route()` (shows the view of the address).
-const API = "/api/v1";
+const API = "api/v1";
 let T = { texts: {}, keys: {}, languages: [], lang: "en", rights: [], roles: [] };
 function load(k) { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } }
 function save(k, v) { try { v === null ? localStorage.removeItem(k) : localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
@@ -15,11 +15,12 @@ let session = load("session") || loadTemporary("session");
 let loginMode = "user";
 let registrationOpen = false;
 
-/// Keeps the session for the next visit; one with the access token only for this tab.
+/// Keeps the session for the next visit; one with the access token only for this tab,
+/// one of a sign-in in front of the server (`proxy`) not at all.
 function keepSession() {
   const temporary = !!session && session.kind === "token";
   try { temporary ? sessionStorage.setItem("session", JSON.stringify(session)) : sessionStorage.removeItem("session"); } catch (e) {}
-  save("session", session && !temporary ? session : null);
+  save("session", session && !temporary && session.kind !== "proxy" ? session : null);
 }
 function esc(s) { return String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])); }
 function t(s) { return T.texts[s] || s; }
@@ -181,16 +182,20 @@ function renderAccount() {
 
 /// The user and the rights of the session as the server sees them now (roles and
 /// grants may have changed since the sign-in).
+/// A user the server knows without a session of the page was signed in in front of it
+/// (Cloudflare Access): the page takes the sign-in over and does not keep it.
 async function refreshSession() {
-  if (!session) return;
   try {
     const info = await api("/info");
     if (info.user && session) { session.user = info.user; session.access = info.access; keepSession(); }
+    else if (info.user) session = { user: info.user, access: info.access, kind: "proxy" };
   } catch (e) {}
   renderAccount();
 }
 
 async function logout() {
+  // The sign-in of Cloudflare Access ends on its own page.
+  if (session && session.kind === "proxy") { location.href = "/cdn-cgi/access/logout"; return; }
   try { await api("/logout", { method: "POST" }); } catch (e) {}
   session = null; keepSession();
   renderAccount();

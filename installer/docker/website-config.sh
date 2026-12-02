@@ -30,6 +30,8 @@ BEGIN {
     setting("    ", "issues", "OPENECRAFT_ISSUES_URL")
     setting("    ", "videos", "OPENECRAFT_VIDEOS_URL")
     setting("    ", "community", "OPENECRAFT_COMMUNITY_URL")
+    setting("    ", "partsServer", "OPENECRAFT_PARTS_SERVER_URL")
+    setting("    ", "projectServer", "OPENECRAFT_PROJECT_SERVER_URL")
     print "    legal: {"
     setting("        ", "name", "OPENECRAFT_LEGAL_NAME")
     setting("        ", "address", "OPENECRAFT_LEGAL_ADDRESS")

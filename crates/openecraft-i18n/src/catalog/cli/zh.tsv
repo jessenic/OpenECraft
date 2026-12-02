@@ -31,6 +31,7 @@ Changes project properties in many project files at once (fields name, descripti
 Changes the number of a part on the parts server	更改部件服务器上部件的编号
 Check scheme file (JSON)	检查方案文件 (JSON)
 Check-in comment	签入注释
+Cloudflare Access is only in front of an OpenECraft parts server	Cloudflare Access 只位于 OpenECraft 部件服务器前面
 Column mapping {field code: column name} (added to the profile's)	列映射 {字段代码: 列名}（添加到配置文件的映射中）
 Comment stored in the archive	存储在归档中的注释
 Compares the project parts with the parts server: newer versions, phase-out, discontinued and removed parts	将项目部件与部件服务器进行比较：更新版本、即将停产、已停产和已删除的部件
@@ -200,6 +201,7 @@ Remove the grants of the user or group (only of this role and scope, if given)	�
 Remove the parts assigned so far	移除迄今已分配的部件
 Removes a file from a part on the parts server	从部件服务器上的部件中删除文件
 Removes a macro, or one of its further variants, from a macro library file	从宏库文件中删除宏或其某个附加变体
+Removes the sign-in with Cloudflare Access saved for the parts server	删除为部件服务器保存的 Cloudflare Access 登录
 Replace a template of the same name	替换同名模板
 Replace the file at path if it exists	如果 path 处的文件已存在则替换
 Replace the project parts by their newer server versions	用服务器上的更新版本替换项目部件
@@ -232,6 +234,8 @@ Shows the manifest of a project archive	显示项目归档的清单
 Shows the project properties, file, number of pages and devices and the check result	显示项目属性、文件、页数和设备数以及检查结果
 Shows the roles, grants and directories of the parts server, optionally setting the role of anonymous requests (administrators only)	显示部件服务器的角色、授权和目录服务，可选择设置匿名请求的角色（仅限管理员）
 Shows whether users may register themselves on the parts server (as readers), optionally opening or closing the registration (administrators only)	显示用户是否可以在部件服务器上自行注册（作为读者），并可选择开放或关闭注册（仅限管理员）
+Sign in in the web browser: {}	在网页浏览器中登录：{}
+Signs in to the parts server behind Cloudflare Access in the web browser (managed OAuth) and saves the sign-in for this Windows user; OpenECraft, the command line and MCP use it	在网页浏览器中登录 Cloudflare Access 后面的部件服务器（托管 OAuth），并为此 Windows 用户保存登录；OpenECraft、命令行和 MCP 会使用它
 Start from a project template (list_project_templates: the bundled ones such as Machine or Motor starter direct on line, and those of the templates folder) or a template file	从项目模板（list_project_templates：内置模板，如“机器”或“电机启动器（直接启动）”，以及模板文件夹中的模板）或模板文件开始
 Start from a project template: a built-in one (Machine, Distribution board (IEC 61439), Empty (IEC 60204-1)) or a project file	从项目模板开始：内置模板（Machine、Distribution board (IEC 61439)、Empty (IEC 60204-1)）或项目文件
 Start from an example project (names: list_examples)	从示例项目开始（名称：list_examples）

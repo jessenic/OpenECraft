@@ -83,6 +83,9 @@ Check flap	Válvula de retenção tipo portinhola
 Chimney	Chaminé
 Choose logo…	Escolher logotipo…
 Closed	Fechada
+Cloudflare Access did not issue a token ({})	O Cloudflare Access não emitiu um token ({})
+Cloudflare Access did not register OpenECraft ({})	O Cloudflare Access não registrou o OpenECraft ({})
+Cloudflare Access refused the sign-in: {}	O Cloudflare Access recusou o login: {}
 Complete power units	Unidades de potência completas
 Components: {}	Componentes: {}
 Compressed air filters	Filtros de ar comprimido
@@ -478,11 +481,13 @@ Sign out everywhere	Sair de todos os dispositivos
 Sign out {} on all devices?	Desconectar {} em todos os dispositivos?
 Sign-in needed to read	É preciso entrar para ler
 Sign-in needed to view	É preciso entrar para visualizar
+Sign-in with Cloudflare Access is not available on this system	O login com Cloudflare Access não está disponível neste sistema
 Signal device	Dispositivo de sinalização
 Signal device, acoustic	Dispositivo de sinalização acústica
 Signal device, optical	Dispositivo de sinalização óptica
 Signature	Assinatura
 Signed in	Conectados
+Signed in with Cloudflare Access. You can close this window and go back to OpenECraft.	Login feito com Cloudflare Access. Você pode fechar esta janela e voltar ao OpenECraft.
 Silencers	Silenciadores
 Silo	Silo
 Single-phase motor	Motor monofásico
@@ -524,6 +529,8 @@ The ZIP archive is no enclosure package: it has no bill of materials (bill-of-ma
 The access settings would leave nobody who manages users	Com essas configurações de acesso, ninguém poderia gerenciar os usuários
 The access token is only needed for changes; it is not stored.	O token de acesso só é necessário para alterações; ele não é armazenado.
 The address must start with ldap:// or ldaps://	O endereço deve começar com ldap:// ou ldaps://
+The answer does not belong to this sign-in	A resposta não pertence a este login
+The answer of the sign-in has no code	A resposta do login não tem código
 The bill of materials of the enclosure package lists no parts	A lista de materiais do pacote de gabinete não contém peças
 The catalogs with their manufacturer, version and description.	Os catálogos com fabricante, versão e descrição.
 The checksum of {} does not match: the download is damaged	A soma de verificação de {} não confere: o download está danificado
@@ -549,9 +556,15 @@ The roles given here apply to this project; deny takes the rights of the role aw
 The roles, the grants, the groups and the access without sign-in, with the version of the server. Restoring replaces the roles and grants and adds the groups; the directories stay as set up on the server.	As funções, as concessões, os grupos e o acesso sem entrada, com a versão do servidor. Restaurar substitui as funções e concessões e adiciona os grupos; os serviços de diretório ficam como configurados no servidor.
 The server cannot be reached	Não é possível acessar o servidor
 The server keeps the last {} ended sessions.	O servidor mantém as últimas {} sessões encerradas.
+The server offers no sign-in with Cloudflare Access ({})	O servidor não oferece login com Cloudflare Access ({})
 The server records who changed a part and when (the history of the part).	O servidor registra quem alterou uma peça e quando (o histórico da peça).
 The server records who works on which project and when: the open sessions, the locked pages and the latest ended sessions with their saves. The other users of a project see who has locked a page; administrators see the sessions.	O servidor registra quem trabalha em qual projeto e quando: as sessões abertas, as páginas bloqueadas e as últimas sessões encerradas com seus salvamentos. Os outros usuários de um projeto veem quem bloqueou uma página; os administradores veem as sessões.
 The server sent no text	O servidor não enviou texto
+The sign-in in the web browser was not finished in time	O login no navegador não foi concluído a tempo
+The sign-in server of Cloudflare Access does not register clients	O servidor de login do Cloudflare Access não registra clientes
+The sign-in server of Cloudflare Access does not support PKCE (S256)	O servidor de login do Cloudflare Access não suporta PKCE (S256)
+The sign-in was cancelled	O login foi cancelado
+The sign-in with Cloudflare Access cannot be saved for this server	O login com Cloudflare Access não pode ser salvo para este servidor
 The test failed	O teste falhou
 The test succeeded	O teste foi bem-sucedido
 The upload is finished	O envio foi concluído

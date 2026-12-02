@@ -271,6 +271,18 @@ The public address of the editor (`https://…/`) is set with `OPENECRAFT_SITE_U
 with it the image writes the canonical address and the preview image of links into
 the page and names a sitemap in `robots.txt`, for search engines and link previews.
 
+The page uses relative addresses (`public_url = "./"` in `openecraft/Trunk.toml`), so
+a build works in any folder of a web server. Behind a reverse proxy that sends the
+whole address on, such as a Cloudflare Tunnel with `https://example.com/editor/`, set
+`OPENECRAFT_BASE_PATH=/editor`: the image serves the editor under the path as well
+(`installer/docker/editor-web-base.sh`).
+
+The servers the editor starts with, while the user has not chosen others, are
+`partsServer` and `projectServer` of `config.js` (`OPENECRAFT_PARTS_SERVER_URL`,
+`OPENECRAFT_PROJECT_SERVER_URL` in the image): an address or a path on the editor's
+host, e.g. `/parts` for a parts server under the same hostname. The web parts manager
+takes `partsServer` as well.
+
 The nginx site is `installer/docker/editor-web.conf` (mount your own at
 `/etc/nginx/conf.d/default.conf`): `index.html` and the other files are checked at
 every visit, the WebAssembly and its script, named after their hash, are cached for a

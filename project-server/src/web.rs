@@ -7,6 +7,7 @@
 //! written in English and translated through [`texts`].
 
 use axum::extract::Query;
+use axum::http::Uri;
 use axum::response::IntoResponse;
 use axum::routing::get;
 use axum::{Json, Router};
@@ -218,16 +219,20 @@ const TEXTS: &[&str] = &[
     tr_const!("Empty: the default. Set other values where the edition of the standard the installation is verified against differs."),
 ];
 
+/// The page with the versions of its files in their addresses.
+static VERSIONED: std::sync::LazyLock<String> =
+    std::sync::LazyLock::new(|| openecraft_web::versioned(PAGE, &[("project.js", SCRIPT), ("admin.js", ADMIN_SCRIPT), ("inspection.js", INSPECTION_SCRIPT)]));
+
 pub async fn index() -> impl IntoResponse {
-    openecraft_web::page(PAGE)
+    openecraft_web::page(VERSIONED.as_str())
 }
 
 /// The scripts and styles of the page.
 pub fn routes<S: Clone + Send + Sync + 'static>() -> Router<S> {
     openecraft_web::routes()
-        .route("/project.js", get(|| async { openecraft_web::script(SCRIPT) }))
-        .route("/admin.js", get(|| async { openecraft_web::script(ADMIN_SCRIPT) }))
-        .route("/inspection.js", get(|| async { openecraft_web::script(INSPECTION_SCRIPT) }))
+        .route("/project.js", get(|uri: Uri| async move { openecraft_web::script(SCRIPT, &uri) }))
+        .route("/admin.js", get(|uri: Uri| async move { openecraft_web::script(ADMIN_SCRIPT, &uri) }))
+        .route("/inspection.js", get(|uri: Uri| async move { openecraft_web::script(INSPECTION_SCRIPT, &uri) }))
 }
 
 pub fn web_texts(lang: Lang) -> WebTexts {

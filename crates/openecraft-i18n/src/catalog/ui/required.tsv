@@ -31,6 +31,7 @@ Clearance front	Abstand vorne	Dégagement à l'avant	Distancia delantera
 Clearance left	Abstand links	Dégagement à gauche	Distancia izquierda
 Clearance right	Abstand rechts	Dégagement à droite	Distancia derecha
 Click a face, edge or corner to look from there; drag to orbit	Auf eine Fläche, Kante oder Ecke klicken, um von dort zu schauen; ziehen zum Drehen	Cliquer sur une face, une arête ou un coin pour regarder depuis là ; faire glisser pour tourner autour	Haga clic en una cara, una arista o una esquina para mirar desde allí; arrastre para orbitar
+Cloudflare Access asks for a sign-in: use Sign in with Cloudflare Access	Cloudflare Access verlangt eine Anmeldung: Mit Cloudflare Access anmelden verwenden	Cloudflare Access demande une connexion : utilisez Se connecter avec Cloudflare Access	Cloudflare Access pide un inicio de sesión: use Iniciar sesión con Cloudflare Access
 Compared with {} parts of the server	Mit {} Artikeln des Servers verglichen	Comparé avec {} articles du serveur	Comparado con {} artículos del servidor
 Compares the local parts with the parts server: newer versions, phase-out, discontinued and removed parts	Vergleicht die lokalen Artikel mit dem Artikelserver: neuere Versionen, auslaufende, abgekündigte und entfernte Artikel	Compare les articles locaux avec le serveur d'articles : versions plus récentes, articles en fin de série, arrêtés et supprimés	Compara los artículos locales con el servidor de artículos: versiones más recientes, artículos en retirada, descatalogados y eliminados
 Connect to a parts server and search.	Verbinden Sie sich mit einem Artikelserver und suchen Sie.	Connectez-vous à un serveur d'articles et lancez une recherche.	Conéctese a un servidor de artículos y busque.
@@ -117,6 +118,7 @@ Placing	Platzierung	Placement	Colocación
 Plan symbol	Plansymbol	Symbole de plan	Símbolo de plano
 Prices / other	Preise / Sonstiges	Prix / divers	Precios / otros
 Rear	Hinten	Arrière	Atrás
+Remember sign-in	Anmeldung speichern	Mémoriser la connexion	Recordar el inicio de sesión
 Remember token on this computer	Token auf diesem Computer speichern	Mémoriser le jeton sur cet ordinateur	Recordar el token en este equipo
 Remove all	Alle entfernen	Tout supprimer	Quitar todos
 Remove picture	Bild entfernen	Supprimer l'image	Quitar la imagen
@@ -137,6 +139,7 @@ Save the file	Datei speichern	Enregistrer le fichier	Guardar el archivo
 Saved Data Portal token removed	Gespeichertes Data-Portal-Token entfernt	Jeton Data Portal enregistré supprimé	Token de Data Portal guardado eliminado
 Saved part {}	Artikel {} gespeichert	Article {} enregistré	Artículo {} guardado
 Saved the library {}	Bibliothek {} gespeichert	Bibliothèque {} enregistrée	Biblioteca {} guardada
+Saves the sign-in securely for this Windows user; OpenECraft, the command line and MCP use it. Signing out removes it.	Speichert die Anmeldung sicher für diesen Windows-Benutzer; OpenECraft, die Befehlszeile und MCP verwenden sie. Abmelden entfernt sie.	Enregistre la connexion de façon sécurisée pour cet utilisateur Windows ; OpenECraft, la ligne de commande et MCP l'utilisent. La déconnexion la supprime.	Guarda el inicio de sesión de forma segura para este usuario de Windows; OpenECraft, la línea de comandos y MCP lo usan. Cerrar la sesión lo elimina.
 Saving favorites…	Favoriten werden gespeichert…	Enregistrement des favoris…	Guardando favoritos…
 Saving {}…	{} wird gespeichert …	Enregistrement de {}…	Guardando {}…
 Scale ×	Maßstab ×	Échelle ×	Escala ×
@@ -148,7 +151,11 @@ Select a part to see its details.	Wählen Sie einen Artikel, um seine Details zu
 Select a row, then click into the view to place it.	Zeile wählen, dann in die Ansicht klicken, um den Anschluss zu platzieren.	Choisissez une ligne, puis cliquez dans la vue pour la placer.	Elija una fila y haga clic en la vista para colocarla.
 Server revision	Server-Revision	Révision du serveur	Revisión del servidor
 Show everything (Home)	Alles zeigen (Pos1)	Tout afficher (Origine)	Mostrar todo (Inicio)
+Sign in with Cloudflare Access	Mit Cloudflare Access anmelden	Se connecter avec Cloudflare Access	Iniciar sesión con Cloudflare Access
+Sign in with Cloudflare Access in the web browser…	Anmeldung mit Cloudflare Access im Webbrowser…	Connexion avec Cloudflare Access dans le navigateur web…	Inicio de sesión con Cloudflare Access en el navegador web…
+Signed in with Cloudflare Access	Mit Cloudflare Access angemeldet	Connecté avec Cloudflare Access	Sesión iniciada con Cloudflare Access
 Signing out…	Abmeldung…	Déconnexion…	Cerrando sesión…
+Signs in with Cloudflare Access in the web browser and saves the sign-in for this Windows user; OpenECraft, the command line and MCP use it. Signing out removes it.	Meldet sich im Webbrowser mit Cloudflare Access an und speichert die Anmeldung für diesen Windows-Benutzer; OpenECraft, die Kommandozeile und MCP verwenden sie. Abmelden entfernt sie.	Se connecte avec Cloudflare Access dans le navigateur web et enregistre la connexion pour cet utilisateur Windows ; OpenECraft, la ligne de commande et MCP l'utilisent. La déconnexion la supprime.	Inicia sesión con Cloudflare Access en el navegador web y guarda el inicio de sesión para este usuario de Windows; OpenECraft, la línea de comandos y MCP lo usan. Cerrar sesión lo elimina.
 Smallest conductor the clamp takes (0: not known)	Kleinster Leiter, den die Klemmstelle aufnimmt (0: unbekannt)	Plus petit conducteur accepté par la borne (0 : inconnu)	Conductor más pequeño que admite el borne (0: desconocido)
 Stands on the floor of a room	Steht auf dem Boden eines Raums	Posé au sol d'une salle	Se apoya en el suelo de una sala
 Stands on the floor of a room, like pumps, tanks and compressors	Steht auf dem Boden eines Raums, wie Pumpen, Behälter und Kompressoren	Posé au sol d'une salle, comme les pompes, réservoirs et compresseurs	Se apoya en el suelo de una sala, como bombas, depósitos y compresores

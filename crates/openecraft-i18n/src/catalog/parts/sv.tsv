@@ -83,6 +83,9 @@ Check flap	Backspjäll
 Chimney	Skorsten
 Choose logo…	Välj logotyp…
 Closed	Stängd
+Cloudflare Access did not issue a token ({})	Cloudflare Access utfärdade ingen token ({})
+Cloudflare Access did not register OpenECraft ({})	Cloudflare Access registrerade inte OpenECraft ({})
+Cloudflare Access refused the sign-in: {}	Cloudflare Access avvisade inloggningen: {}
 Complete power units	Kompletta aggregat
 Components: {}	Komponenter: {}
 Compressed air filters	Tryckluftsfilter
@@ -478,11 +481,13 @@ Sign out everywhere	Logga ut överallt
 Sign out {} on all devices?	Logga ut {} på alla enheter?
 Sign-in needed to read	Inloggning krävs för att läsa
 Sign-in needed to view	Inloggning krävs för att visa
+Sign-in with Cloudflare Access is not available on this system	Inloggning med Cloudflare Access är inte tillgänglig på det här systemet
 Signal device	Signalapparat
 Signal device, acoustic	Signaldon, akustiskt
 Signal device, optical	Signaldon, optiskt
 Signature	Signatur
 Signed in	Inloggade
+Signed in with Cloudflare Access. You can close this window and go back to OpenECraft.	Inloggad med Cloudflare Access. Du kan stänga det här fönstret och gå tillbaka till OpenECraft.
 Silencers	Ljuddämpare
 Silo	Silo
 Single-phase motor	Enfasmotor
@@ -524,6 +529,8 @@ The ZIP archive is no enclosure package: it has no bill of materials (bill-of-ma
 The access settings would leave nobody who manages users	Med dessa åtkomstinställningar skulle ingen kunna hantera användare
 The access token is only needed for changes; it is not stored.	Åtkomsttoken behövs bara för ändringar; den lagras inte.
 The address must start with ldap:// or ldaps://	Adressen måste börja med ldap:// eller ldaps://
+The answer does not belong to this sign-in	Svaret hör inte till den här inloggningen
+The answer of the sign-in has no code	Svaret från inloggningen har ingen kod
 The bill of materials of the enclosure package lists no parts	Kapslingspaketets stycklista innehåller inga artiklar
 The catalogs with their manufacturer, version and description.	Katalogerna med tillverkare, version och beskrivning.
 The checksum of {} does not match: the download is damaged	Kontrollsumman för {} stämmer inte: nedladdningen är skadad
@@ -549,9 +556,15 @@ The roles given here apply to this project; deny takes the rights of the role aw
 The roles, the grants, the groups and the access without sign-in, with the version of the server. Restoring replaces the roles and grants and adds the groups; the directories stay as set up on the server.	Rollerna, tilldelningarna, grupperna och åtkomsten utan inloggning, med serverns version. Återställning ersätter rollerna och tilldelningarna och lägger till grupperna; katalogtjänsterna förblir som de är inställda på servern.
 The server cannot be reached	Servern kan inte nås
 The server keeps the last {} ended sessions.	Servern behåller de senaste {} avslutade sessionerna.
+The server offers no sign-in with Cloudflare Access ({})	Servern erbjuder ingen inloggning med Cloudflare Access ({})
 The server records who changed a part and when (the history of the part).	Servern registrerar vem som ändrade en artikel och när (artikelns historik).
 The server records who works on which project and when: the open sessions, the locked pages and the latest ended sessions with their saves. The other users of a project see who has locked a page; administrators see the sessions.	Servern registrerar vem som arbetar med vilket projekt och när: de öppna sessionerna, de låsta sidorna och de senast avslutade sessionerna med deras sparningar. De andra användarna av ett projekt ser vem som har låst en sida; administratörer ser sessionerna.
 The server sent no text	Servern skickade ingen text
+The sign-in in the web browser was not finished in time	Inloggningen i webbläsaren slutfördes inte i tid
+The sign-in server of Cloudflare Access does not register clients	Inloggningsservern för Cloudflare Access registrerar inte klienter
+The sign-in server of Cloudflare Access does not support PKCE (S256)	Inloggningsservern för Cloudflare Access stöder inte PKCE (S256)
+The sign-in was cancelled	Inloggningen avbröts
+The sign-in with Cloudflare Access cannot be saved for this server	Inloggningen med Cloudflare Access kan inte sparas för den här servern
 The test failed	Testet misslyckades
 The test succeeded	Testet lyckades
 The upload is finished	Uppladdningen är klar

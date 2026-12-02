@@ -564,10 +564,14 @@ impl App {
         let mut prj: Option<Project> = None;
         let mut file_name = None;
         let mut parts_db: Option<PartsDb> = None;
-        let mut server_url: Option<String> = None;
+        // A web editor starts with the servers its operator set (config.js).
+        let mut server_url: Option<String> = openecraft_ui::io::site_server("partsServer");
         let mut eplan_url: Option<String> = None;
         let mut server_kind: Option<PortalKind> = None;
         let mut remote = crate::remote::Remote::default();
+        if let Some(url) = openecraft_ui::io::site_server("projectServer") {
+            remote.url = url;
+        }
         let mut vault = crate::vault::Vault::default();
         let mut macro_lib = None;
         let mut stored_templates: Vec<Project> = Vec::new();
@@ -596,7 +600,7 @@ impl App {
             file_name = stored::get(storage, "file_name").flatten();
             tracked = stored::get(storage, TRACKED_KEY).flatten();
             parts_db = stored::get_as(storage, "parts_db", PartsDb::from_json);
-            server_url = stored::get(storage, "parts_server_url");
+            server_url = stored::get(storage, "parts_server_url").or(server_url);
             eplan_url = stored::get(storage, "eplan_portal_url");
             server_kind = stored::get(storage, "parts_server_kind");
             macro_lib = stored::get_as(storage, "macros", |text| openecraft_core::macros::MacroLibrary::from_json(text).ok());

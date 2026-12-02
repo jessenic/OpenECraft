@@ -82,6 +82,9 @@ Check flap	체크 플랩
 Chimney	굴뚝
 Choose logo…	로고 선택…
 Closed	닫힘
+Cloudflare Access did not issue a token ({})	Cloudflare Access에서 토큰을 발급하지 않았습니다 ({})
+Cloudflare Access did not register OpenECraft ({})	Cloudflare Access에서 OpenECraft를 등록하지 않았습니다 ({})
+Cloudflare Access refused the sign-in: {}	Cloudflare Access에서 로그인을 거부했습니다: {}
 Complete power units	완성형 동력 장치
 Components: {}	구성 요소: {}
 Compressed air filters	압축 공기 필터
@@ -477,11 +480,13 @@ Sign out everywhere	모든 곳에서 로그아웃
 Sign out {} on all devices?	모든 기기에서 {}을(를) 로그아웃하시겠습니까?
 Sign-in needed to read	읽으려면 로그인 필요
 Sign-in needed to view	보려면 로그인 필요
+Sign-in with Cloudflare Access is not available on this system	이 시스템에서는 Cloudflare Access 로그인을 사용할 수 없습니다
 Signal device	신호 장치
 Signal device, acoustic	신호 장치, 음향
 Signal device, optical	신호 장치, 광학
 Signature	서명
 Signed in	로그인됨
+Signed in with Cloudflare Access. You can close this window and go back to OpenECraft.	Cloudflare Access(으)로 로그인했습니다. 이 창을 닫고 OpenECraft로 돌아가도 됩니다.
 Silencers	소음기
 Silo	사일로
 Single-phase motor	단상 모터
@@ -523,6 +528,8 @@ The ZIP archive is no enclosure package: it has no bill of materials (bill-of-ma
 The access settings would leave nobody who manages users	이 액세스 설정으로는 사용자를 관리할 사람이 없게 됩니다
 The access token is only needed for changes; it is not stored.	액세스 토큰은 변경 시에만 필요하며 저장되지 않습니다.
 The address must start with ldap:// or ldaps://	주소는 ldap:// 또는 ldaps://로 시작해야 합니다
+The answer does not belong to this sign-in	이 응답은 이 로그인에 속하지 않습니다
+The answer of the sign-in has no code	로그인 응답에 코드가 없습니다
 The bill of materials of the enclosure package lists no parts	외함 패키지의 자재 명세서에 부품이 없습니다
 The catalogs with their manufacturer, version and description.	제조업체, 버전 및 설명이 포함된 카탈로그입니다.
 The checksum of {} does not match: the download is damaged	{}의 SHA-256 값이 일치하지 않습니다: 다운로드가 손상되었습니다
@@ -548,9 +555,15 @@ The roles given here apply to this project; deny takes the rights of the role aw
 The roles, the grants, the groups and the access without sign-in, with the version of the server. Restoring replaces the roles and grants and adds the groups; the directories stay as set up on the server.	역할, 권한 부여, 그룹 및 로그인 없는 액세스(서버 버전 포함). 복원하면 역할과 권한 부여가 대체되고 그룹이 추가됩니다. 디렉터리 서비스는 서버에 설정된 대로 유지됩니다.
 The server cannot be reached	서버에 연결할 수 없습니다
 The server keeps the last {} ended sessions.	서버는 종료된 세션을 최근 {}개까지 보관합니다.
+The server offers no sign-in with Cloudflare Access ({})	서버가 Cloudflare Access 로그인을 제공하지 않습니다 ({})
 The server records who changed a part and when (the history of the part).	서버는 누가 언제 부품을 변경했는지 기록합니다(부품의 기록).
 The server records who works on which project and when: the open sessions, the locked pages and the latest ended sessions with their saves. The other users of a project see who has locked a page; administrators see the sessions.	서버는 누가 언제 어떤 프로젝트에서 작업하는지 기록합니다. 열린 세션, 잠긴 페이지, 그리고 최근에 종료된 세션과 그 저장 내역입니다. 프로젝트의 다른 사용자는 누가 페이지를 잠갔는지 볼 수 있고, 관리자는 세션을 볼 수 있습니다.
 The server sent no text	서버가 텍스트를 보내지 않았습니다
+The sign-in in the web browser was not finished in time	웹 브라우저에서 로그인이 제시간에 완료되지 않았습니다
+The sign-in server of Cloudflare Access does not register clients	Cloudflare Access 로그인 서버가 클라이언트를 등록하지 않습니다
+The sign-in server of Cloudflare Access does not support PKCE (S256)	Cloudflare Access 로그인 서버가 PKCE (S256)를 지원하지 않습니다
+The sign-in was cancelled	로그인이 취소되었습니다
+The sign-in with Cloudflare Access cannot be saved for this server	이 서버의 Cloudflare Access 로그인을 저장할 수 없습니다
 The test failed	테스트에 실패했습니다
 The test succeeded	테스트에 성공했습니다
 The upload is finished	업로드가 완료되었습니다

@@ -83,6 +83,9 @@ Check flap	Clapetă de reținere
 Chimney	Coș de fum
 Choose logo…	Alegere logo…
 Closed	Închisă
+Cloudflare Access did not issue a token ({})	Cloudflare Access nu a emis un token ({})
+Cloudflare Access did not register OpenECraft ({})	Cloudflare Access nu a înregistrat OpenECraft ({})
+Cloudflare Access refused the sign-in: {}	Cloudflare Access a refuzat autentificarea: {}
 Complete power units	Agregate complete
 Components: {}	Componente: {}
 Compressed air filters	Filtre de aer comprimat
@@ -478,11 +481,13 @@ Sign out everywhere	Deconectare peste tot
 Sign out {} on all devices?	Deconectați {} pe toate dispozitivele?
 Sign-in needed to read	Citirea necesită conectare
 Sign-in needed to view	Vizualizarea necesită conectare
+Sign-in with Cloudflare Access is not available on this system	Autentificarea cu Cloudflare Access nu este disponibilă pe acest sistem
 Signal device	Dispozitiv de semnalizare
 Signal device, acoustic	Dispozitiv de semnalizare, acustic
 Signal device, optical	Dispozitiv de semnalizare, optic
 Signature	Semnătură
 Signed in	Conectați
+Signed in with Cloudflare Access. You can close this window and go back to OpenECraft.	Autentificat cu Cloudflare Access. Puteți închide această fereastră și reveni la OpenECraft.
 Silencers	Amortizoare de zgomot
 Silo	Siloz
 Single-phase motor	Motor monofazat
@@ -524,6 +529,8 @@ The ZIP archive is no enclosure package: it has no bill of materials (bill-of-ma
 The access settings would leave nobody who manages users	Cu aceste setări de acces nimeni nu ar mai putea gestiona utilizatorii
 The access token is only needed for changes; it is not stored.	Tokenul de acces este necesar doar pentru modificări; nu se stochează.
 The address must start with ldap:// or ldaps://	Adresa trebuie să înceapă cu ldap:// sau ldaps://
+The answer does not belong to this sign-in	Răspunsul nu aparține acestei autentificări
+The answer of the sign-in has no code	Răspunsul autentificării nu are cod
 The bill of materials of the enclosure package lists no parts	Lista de materiale a pachetului de carcasă nu conține articole
 The catalogs with their manufacturer, version and description.	Cataloagele cu producătorul, versiunea și descrierea lor.
 The checksum of {} does not match: the download is damaged	Suma de control a {} nu corespunde: descărcarea este deteriorată
@@ -549,9 +556,15 @@ The roles given here apply to this project; deny takes the rights of the role aw
 The roles, the grants, the groups and the access without sign-in, with the version of the server. Restoring replaces the roles and grants and adds the groups; the directories stay as set up on the server.	Rolurile, atribuirile, grupele și accesul fără autentificare, cu versiunea serverului. Restaurarea înlocuiește rolurile și atribuirile și adaugă grupele; serviciile de director rămân cum sunt configurate pe server.
 The server cannot be reached	Serverul nu poate fi accesat
 The server keeps the last {} ended sessions.	Serverul păstrează ultimele {} sesiuni încheiate.
+The server offers no sign-in with Cloudflare Access ({})	Serverul nu oferă autentificare cu Cloudflare Access ({})
 The server records who changed a part and when (the history of the part).	Serverul înregistrează cine a modificat un articol și când (istoricul articolului).
 The server records who works on which project and when: the open sessions, the locked pages and the latest ended sessions with their saves. The other users of a project see who has locked a page; administrators see the sessions.	Serverul înregistrează cine lucrează la ce proiect și când: sesiunile deschise, paginile blocate și ultimele sesiuni încheiate, cu salvările lor. Ceilalți utilizatori ai unui proiect văd cine a blocat o pagină; administratorii văd sesiunile.
 The server sent no text	Serverul nu a trimis niciun text
+The sign-in in the web browser was not finished in time	Autentificarea în browserul web nu a fost terminată la timp
+The sign-in server of Cloudflare Access does not register clients	Serverul de autentificare Cloudflare Access nu înregistrează clienți
+The sign-in server of Cloudflare Access does not support PKCE (S256)	Serverul de autentificare Cloudflare Access nu acceptă PKCE (S256)
+The sign-in was cancelled	Autentificarea a fost anulată
+The sign-in with Cloudflare Access cannot be saved for this server	Autentificarea cu Cloudflare Access nu poate fi salvată pentru acest server
 The test failed	Testul a eșuat
 The test succeeded	Testul a reușit
 The upload is finished	Încărcarea s-a încheiat

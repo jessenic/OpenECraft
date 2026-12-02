@@ -26,6 +26,12 @@ data = "projects"
 # and the administration of users, access rights and directories. Off by default.
 # web = true
 
+# Path the server is also reached under behind a reverse proxy that sends the whole
+# address on (or --base-path, OPENECRAFT_PROJECT_BASE_PATH), e.g. a Cloudflare Tunnel
+# with https://example.com/projects. The root keeps working for clients on the network;
+# in the clients the server is https://example.com/projects.
+# base_path = "/projects"
+
 # The legal notice of who runs the server, shown by the web page (in Germany the
 # Impressum): a link "Legal notice" below the page when a name is set. Lines of the
 # address and of the texts are separated by "|". Each field is also set by a variable:

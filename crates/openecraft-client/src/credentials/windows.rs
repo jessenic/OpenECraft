@@ -2,6 +2,7 @@ use super::{CredentialError, Operation};
 use std::{ptr, slice};
 use windows_sys::Win32::Foundation::{CloseHandle, GetLastError, HANDLE, ERROR_INVALID_DATA, ERROR_INVALID_PARAMETER, ERROR_NOT_FOUND, ERROR_TIMEOUT, WAIT_ABANDONED, WAIT_FAILED, WAIT_OBJECT_0, WAIT_TIMEOUT};
 use windows_sys::Win32::Security::Credentials::{CredDeleteW, CredFree, CredReadW, CredWriteW, CREDENTIALW, CRED_MAX_CREDENTIAL_BLOB_SIZE, CRED_PERSIST_LOCAL_MACHINE, CRED_TYPE_GENERIC};
+use windows_sys::Win32::Security::Cryptography::{BCryptGenRandom, BCRYPT_USE_SYSTEM_PREFERRED_RNG};
 use windows_sys::Win32::System::Threading::{CreateMutexW, ReleaseMutex, WaitForSingleObject};
 use zeroize::{Zeroize, Zeroizing};
 
@@ -85,6 +86,11 @@ fn load_unlocked(target: &str) -> Result<Option<String>, CredentialError> {
     let bytes = unsafe { slice::from_raw_parts(c.CredentialBlob, c.CredentialBlobSize as usize) };
     let token = std::str::from_utf8(bytes).map_err(|_| invalid())?.to_owned();
     Ok((!token.trim().is_empty()).then_some(token))
+}
+
+/// Fills the buffer from the random number generator of the system.
+pub fn random(buffer: &mut [u8]) -> bool {
+    unsafe { BCryptGenRandom(ptr::null_mut(), buffer.as_mut_ptr(), buffer.len() as u32, BCRYPT_USE_SYSTEM_PREFERRED_RNG) == 0 }
 }
 
 pub fn save(target: &str, token: &str, user: &str) -> Result<bool, CredentialError> {

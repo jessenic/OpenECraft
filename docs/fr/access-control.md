@@ -77,6 +77,193 @@ Le contrôle isolé en conditions réelles est `scripts/test-project-sign-in.ps1
 comptes synthétiques, son propre dossier de métadonnées et des clés d'identifiants uniques,
 que le test retire ensuite.
 
+## Connexions mémorisées au serveur d'articles
+
+Le volet des articles de l'éditeur et le gestionnaire d'articles ont **Mémoriser la
+connexion** à côté des champs de connexion (activé par défaut, Windows seulement). Après une
+connexion réussie, le jeton de session du serveur d'articles va dans le Gestionnaire
+d'identification de Windows sous le schéma, l'hôte, le port et le chemin du serveur (HTTP et
+HTTPS restent distincts ; jamais le mot de passe). **Se déconnecter** le retire, tout comme
+une connexion avec la case décochée.
+
+- L'éditeur contrôle la connexion à l'ouverture du portail de données et le gestionnaire
+  d'articles à son démarrage : sans jeton saisi, ils utilisent la connexion mémorisée. Une
+  connexion que le serveur refuse (la session a pris fin, `401`) est retirée et le contrôle
+  continue sans elle.
+- La ligne de commande et le serveur MCP utilisent la connexion mémorisée du serveur auquel
+  ils s'adressent lorsque ni `--token` ni `OPENECRAFT_TOKEN` n'en donne une, pour la lecture
+  comme pour les modifications. Ils ne la mémorisent ni ne la retirent jamais.
+- Le navigateur ne garde les connexions que pour la session (aucun jeton dans le stockage
+  local) ; derrière Cloudflare Access, son propre cookie garde l'utilisateur connecté.
+
+Code : `openecraft_client::credentials` (`*_sign_in` de `CredentialStore`), le client
+de `openecraft-ui` et `cli/src/parts_server.rs`.
+
+## Cloudflare Access (serveur d'articles)
+
+Le serveur d'articles peut fonctionner derrière une application [Cloudflare Access](https://developers.cloudflare.com/cloudflare-one/access-controls/),
+qui connecte les utilisateurs avec Entra ID ou un autre fournisseur d'identité. Access
+envoie chaque requête qu'il laisse passer avec son jeton signé dans `Cf-Access-Jwt-Assertion`
+et retire l'en-tête `Authorization` des clients qui se sont connectés avec l'OAuth géré
+d'Access, de sorte que le serveur prend l'utilisateur de ce jeton :
+
+```json
+"cloudflare_access": {
+  "id": "cf",
+  "team_domain": "yourteam.cloudflareaccess.com",
+  "audience": ["<Application Audience (AUD) tag>"],
+  "groups_claim": "groups"
+}
+```
+
+| Clé | Signification |
+| --- | --- |
+| `id` | fournisseur des comptes et qualificatif de leurs groupes (`cf:Engineering`) ; `cf` par défaut |
+| `team_domain` | domaine d'équipe de Cloudflare Zero Trust ; le `iss` du jeton |
+| `audience` | étiquettes AUD de la ou des applications Access |
+| `groups_claim` | revendication sous `custom` contenant les groupes (une revendication OIDC ou un attribut SAML configuré dans l'application Access) ; vide : pas de groupes |
+| `title` | affiché pour le fournisseur (*Cloudflare Access* par défaut) |
+
+- Le serveur contrôle le jeton : signature RS256 avec les clés publiques de l'équipe
+  (`https://<team_domain>/cdn-cgi/access/certs`, récupérées de nouveau au plus toutes les
+  30 secondes lorsqu'un jeton nomme une clé inconnue), émetteur, audience, `type` `app`,
+  `exp` et `nbf` (60 secondes d'écart d'horloge). Une requête dont le jeton échoue est
+  refusée avec `401` ; l'en-tête `Cf-Access-Authenticated-User-Email` n'est jamais tenu
+  pour fiable.
+- L'utilisateur est l'adresse e-mail du jeton (en minuscules), pour un jeton de service son
+  identifiant client (`common_name`). La première requête crée le compte (fournisseur `cf`,
+  rôle lecteur, pas de mot de passe) ; les requêtes suivantes actualisent ses groupes depuis
+  le jeton. Les administrateurs donnent des rôles et des attributions comme aux autres
+  utilisateurs, par exemple le rôle `editor` à l'utilisateur `anna@example.com` ou des
+  attributions au groupe `cf:Engineering`. Un nom qui appartient à un compte local ou
+  d'annuaire est refusé.
+- Access ne garde les groupes dans le jeton que s'ils sont configurés comme revendication,
+  et coupe les revendications personnalisées à environ 1 Ko : pour de nombreux groupes,
+  préférez les groupes du serveur.
+- Une session ou le jeton administrateur du serveur l'emporte toujours lorsqu'un client en
+  envoie un : sur le réseau local, les clients atteignent le serveur directement et se
+  connectent comme avant. Un serveur atteint seulement par Access écoute sur `127.0.0.1`,
+  de sorte que personne d'autre ne lui envoie de jetons.
+- Derrière cloudflared, chaque requête vient de `127.0.0.1` : démarrez le serveur avec
+  `--trusted-proxy 127.0.0.1` (`trusted_proxies` dans le fichier de configuration) pour que
+  les connexions échouées soient comptées pour le client de `CF-Connecting-IP` (ou la
+  dernière adresse de `X-Forwarded-For`).
+- Le serveur de projets prend le même `cloudflare_access` dans ses réglages d'accès. Ses
+  utilisateurs d'Access reçoivent un compte sans rôle intégré, comme les utilisateurs
+  d'un annuaire : seules des attributions (p. ex. au groupe `cf:Engineering`) leur
+  ouvrent des projets. Sa page web et un éditeur web sur le même hôte utilisent la
+  connexion du navigateur ; l'éditeur de bureau et la ligne de commande atteignent un
+  serveur de projets derrière Access sur le réseau local.
+- **Connexion avec Cloudflare Access** (éditeur, gestionnaire d'articles,
+  `parts_sign_in_access`) : OpenECraft lit les métadonnées OAuth publiées par Access
+  (`/.well-known/oauth-protected-resource`, `/.well-known/oauth-authorization-server`),
+  s'enregistre comme client avec une redirection vers un port de `127.0.0.1`, ouvre la
+  page de connexion dans le navigateur web (PKCE S256) et échange la réponse contre un
+  jeton d'accès et un jeton d'actualisation. Ils sont conservés dans le Gestionnaire
+  d'identification Windows sous l'hôte, le port et le chemin du serveur (HTTPS seulement)
+  et renouvelés peu avant l'expiration du jeton d'accès ; un renouvellement refusé
+  supprime la connexion. Chaque requête envoie le jeton d'accès comme
+  `Authorization: Bearer`, qu'Access remplace par son jeton de l'utilisateur.
+  **Se déconnecter** et `parts_sign_out_access` la suppriment. Code :
+  `openecraft_client::access`.
+
+### Exemple : parts.example.com avec Entra ID
+
+Le serveur d'articles fonctionne sur un hôte Linux à côté de cloudflared, qui lui transmet
+`https://parts.example.com`. Les utilisateurs se connectent avec leurs comptes Microsoft 365.
+
+1. **Fournisseur d'identité.** Dans Cloudflare One, sous *Settings › Authentication*,
+   ajoutez [Microsoft Entra ID](https://developers.cloudflare.com/cloudflare-one/integrations/identity-providers/entra-id/)
+   (un enregistrement d'application dans Entra avec l'URL de redirection
+   `https://<team>.cloudflareaccess.com/cdn-cgi/access/callback`). Pour les groupes du
+   jeton, activez *Support groups* et ajoutez `groups` sous *OIDC claims*. Le jeton porte
+   alors les identifiants d'objet des groupes (`cf:3f2a…`), sauf si Entra est réglé pour
+   envoyer les noms.
+2. **Tunnel.** Créez un [Cloudflare Tunnel](https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/)
+   sur l'hôte avec un nom d'hôte public `parts.example.com` → `http://127.0.0.1:8090`,
+   soit dans le tableau de bord, soit dans le
+   [fichier de configuration](https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/do-more-with-tunnels/local-management/configuration-file/)
+   d'un tunnel géré localement :
+
+   ```yaml
+   # /etc/cloudflared/config.yml
+   tunnel: <tunnel id>
+   credentials-file: /etc/cloudflared/<tunnel id>.json
+   ingress:
+     - hostname: parts.example.com
+       service: http://127.0.0.1:8090
+     - service: http_status:404
+   ```
+
+   Un même nom d'hôte peut porter plusieurs services : une règle avec
+   `path: ^/parts(/|$)` placée avant les autres envoie `https://example.com/parts` au
+   serveur, qui tourne alors avec `base_path = "/parts"` ; les clients utilisent
+   l'adresse avec le chemin.
+3. **Application Access.** Ajoutez une
+   [application auto-hébergée](https://developers.cloudflare.com/cloudflare-one/access-controls/applications/http-apps/self-hosted-public-app/)
+   pour `parts.example.com` avec Entra ID comme méthode de connexion et une politique
+   *Allow* pour les utilisateurs ou les groupes Entra qui peuvent utiliser le serveur
+   d'articles. Copiez l'*Application Audience (AUD) tag* de l'application depuis sa vue
+   d'ensemble.
+4. **Clients autres que les navigateurs.** Activez l'[OAuth géré](https://developers.cloudflare.com/cloudflare-one/access-controls/applications/http-apps/managed-oauth/)
+   dans les paramètres avancés de l'application, avec *Allow loopback clients*. L'éditeur
+   et le gestionnaire d'articles affichent alors **Se connecter avec Cloudflare Access**
+   quand Access demande une connexion, et la ligne de commande et MCP ont l'outil
+   `parts_sign_in_access` : le navigateur web ouvre la connexion avec Entra ID, et la
+   connexion est enregistrée pour l'utilisateur Windows dans le Gestionnaire
+   d'identification, partagée par tous (voir ci-dessous). Les autres clients MCP se
+   connectent eux-mêmes avec OAuth. Les scripts peuvent utiliser un
+   [jeton de service](https://developers.cloudflare.com/cloudflare-one/access-controls/service-credentials/service-tokens/)
+   avec une politique *Service Auth* : ils envoient `CF-Access-Client-Id` et
+   `CF-Access-Client-Secret`, et l'utilisateur du serveur est l'identifiant client du
+   jeton.
+5. **Serveur d'articles.** Atteint seulement par Access, il écoute sur l'adresse de boucle
+   locale (pour l'éditeur sur le réseau local aussi, liez `0.0.0.0:8090` : ces clients se
+   connectent avec les comptes propres du serveur, et le serveur en avertit). Il fait
+   confiance à l'adresse de client de cloudflared :
+
+   ```toml
+   # parts-server.toml
+   bind = "127.0.0.1:8090"
+   data = "/var/lib/openecraft-parts-server/parts-db.sqlite"
+   access = "/var/lib/openecraft-parts-server/parts-db.access.json"
+   trusted_proxies = ["127.0.0.1"]
+   ```
+
+   et le fichier des paramètres d'accès nomme l'application Access :
+
+   ```json
+   {
+     "cloudflare_access": {
+       "id": "cf",
+       "title": "Microsoft 365",
+       "team_domain": "yourteam.cloudflareaccess.com",
+       "audience": ["<Application Audience (AUD) tag>"],
+       "groups_claim": "groups"
+     },
+     "grants": [
+       { "subject": { "user": "jane@example.com" }, "role": "admin", "scope": "*" },
+       { "subject": { "group": "cf:<object id of an Entra group>" }, "role": "editor", "scope": "*" }
+     ]
+   }
+   ```
+
+   La forme de `grants` et les autres clés du fichier sont décrites dans
+   [Le fichier de paramètres](#le-fichier-de-paramètres). Redémarrez le serveur ; le
+   journal affiche
+   `sign-in with Cloudflare Access (https://yourteam.cloudflareaccess.com, users as cf:…)`.
+6. **Contrôle.** Ouvrez `https://parts.example.com` dans un navigateur et connectez-vous
+   avec Entra ID : le serveur journalise `jane@example.com signed in with Cloudflare Access`
+   à la première requête, et *Administration › Utilisateurs* liste le compte avec le
+   fournisseur `cf`.
+
+Comment les jetons Access sont contrôlés :
+[Validate JWTs](https://developers.cloudflare.com/cloudflare-one/access-controls/applications/http-apps/authorization-cookie/validating-json/)
+et [Application token](https://developers.cloudflare.com/cloudflare-one/access-controls/applications/http-apps/authorization-cookie/application-token/).
+
+Code : `openecraft_auth::cloudflare` (contrôle du jeton) et `parts-server/src/cloudflare.rs`
+(comptes).
+
 ## Droits et rôles intégrés
 
 Serveur de projets (la portée d'une attribution est un nom de projet) :

@@ -93,6 +93,8 @@ pub struct PartsUi {
     /// Data portal window (search on the parts server).
     pub show_portal: bool,
     pub(crate) portal: Browser,
+    /// The connection was checked once (it applies a sign-in saved on this computer).
+    checked: bool,
     /// Part (source, number) that receives the next imported model.
     model_target: Option<(Source, String)>,
     /// No project is open (File › Start): its parts and their actions are greyed out.
@@ -115,6 +117,7 @@ impl Default for PartsUi {
             show_server: false,
             show_portal: false,
             portal: browser(),
+            checked: false,
             model_target: None,
             no_project: false,
         }
@@ -156,6 +159,7 @@ impl PartsUi {
                     Err(_) => self.server.status = tr_fmt!("Not a macro file: {}", name),
                 },
                 Reply::SignedIn(Ok(_)) => self.server.favorites(ctx),
+                Reply::AccessSignedIn(Ok(())) => self.server.check(ctx),
                 Reply::Library(name, Ok(Some(json))) if name == openecraft_parts::api::FORMS_LIBRARY => actions.push(PartsAction::ImportForms(json)),
                 _ => {}
             }
@@ -172,6 +176,10 @@ impl PartsUi {
     pub fn portal(&mut self, ui: &mut egui::Ui, db: &mut PartsDb) -> Vec<PartsAction> {
         let ctx = &ui.ctx().clone();
         let mut actions = Vec::new();
+        if !self.checked {
+            self.checked = true;
+            self.server.check(ctx);
+        }
         ui.scope(|ui| {
             ui.horizontal_wrapped(|ui| {
                 if portal::kind_choice(ui, &mut self.server) {
@@ -221,6 +229,9 @@ impl PartsUi {
             ui.add(egui::TextEdit::singleline(&mut self.server.token).password(true).desired_width(320.0).hint_text(hint)).on_hover_text(hint);
             ui.end_row();
         });
+        if !self.server.read_only() {
+            ui.horizontal_wrapped(|ui| portal::account(ui, &mut self.server, &mut self.portal.user_name, &mut self.portal.password));
+        }
         let busy = self.server.busy();
         // The EPLAN Data Portal is read in the data portal window.
         let full = !self.server.read_only();

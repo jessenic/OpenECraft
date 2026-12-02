@@ -221,6 +221,12 @@ ghcr.io/nilres/openecraft-parts-server` (see [installation](installation.md)).
   Keep it on `127.0.0.1` behind a TLS reverse proxy when it is reachable from other
   machines, e.g. with [Caddy](https://caddyserver.com/), which fetches the certificate:
   `caddy reverse-proxy --from parts.example.com --to 127.0.0.1:8090`.
+- Behind a reverse proxy that sends the whole address on, such as a Cloudflare Tunnel
+  with `https://example.com/parts`, start the server with `--base-path /parts`
+  (`OPENECRAFT_BASE_PATH`, `base_path` in the configuration file): it answers under the
+  path and still at the root, for clients on the network; the clients use
+  `https://example.com/parts`. One hostname can so carry the parts server, the project
+  server (`/projects`) and the web editor (`/editor/`).
 
 ## Public parts server
 

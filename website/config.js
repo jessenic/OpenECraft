@@ -21,6 +21,13 @@ window.OPENECRAFT_SITE = {
     // The chat of the community, a Discord server (OPENECRAFT_COMMUNITY_URL). Empty
     // hides the links to it.
     community: "https://discord.gg/hC4FRJt2fk",
+    // The servers the web editor starts with while the user has not
+    // chosen others: an address or a path on this host (/parts). Empty: the public
+    // parts server and no project server.
+    // The parts server (OPENECRAFT_PARTS_SERVER_URL).
+    partsServer: "",
+    // The project server (OPENECRAFT_PROJECT_SERVER_URL).
+    projectServer: "",
     // The legal notice (Impressum) of the operator of the site, shown by the link
     // "Legal notice" of the footer. Without a name there is neither link nor notice.
     // Addresses and texts take several lines, separated by "\n" or "|".

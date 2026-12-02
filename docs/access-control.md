@@ -64,6 +64,179 @@ The isolated live check is `scripts/test-project-sign-in.ps1` (PowerShell 7,
 Windows). It uses a disposable loopback project server, synthetic accounts, its
 own metadata folder and unique credential keys, which the test removes afterwards.
 
+## Remembered parts-server sign-ins
+
+The parts pane of the editor and the parts manager have **Remember sign-in** next to
+the sign-in fields (on by default, Windows only). After a successful sign-in the
+session token of the parts server goes into Windows Credential Manager under the
+server's scheme, host, port and path (HTTP and HTTPS stay apart; never the password).
+**Sign out** removes it, as does signing in with the box cleared.
+
+- The editor checks the connection when the data portal opens and the parts manager
+  at its start: without a token typed in, they use the saved sign-in. A sign-in the
+  server refuses (the session ended, `401`) is removed and the check goes on without it.
+- The command line and the MCP server use the saved sign-in of the server they talk to
+  when neither `--token` nor `OPENECRAFT_TOKEN` gives one, for reading and for changes.
+  They never save or remove it.
+- The browser keeps sign-ins for the session only (no token in local storage); behind
+  Cloudflare Access its own cookie keeps the user signed in.
+
+Code: `openecraft_client::credentials` (`*_sign_in` of `CredentialStore`), the client
+of `openecraft-ui` and `cli/src/parts_server.rs`.
+
+## Cloudflare Access (parts server)
+
+The parts server can run behind a [Cloudflare Access](https://developers.cloudflare.com/cloudflare-one/access-controls/)
+application, which signs users in with Entra ID or another identity provider. Access
+sends every request it lets through with its signed token in `Cf-Access-Jwt-Assertion`
+and removes the `Authorization` header of clients that signed in with Access's managed
+OAuth, so the server takes the user from that token:
+
+```json
+"cloudflare_access": {
+  "id": "cf",
+  "team_domain": "yourteam.cloudflareaccess.com",
+  "audience": ["<Application Audience (AUD) tag>"],
+  "groups_claim": "groups"
+}
+```
+
+| Key | Meaning |
+| --- | --- |
+| `id` | provider of the accounts and qualifier of their groups (`cf:Engineering`); default `cf` |
+| `team_domain` | team domain of Cloudflare Zero Trust; the token's `iss` |
+| `audience` | AUD tags of the Access application(s) |
+| `groups_claim` | claim under `custom` with the groups (an OIDC claim or SAML attribute configured in the Access application); empty: no groups |
+| `title` | shown for the provider (default *Cloudflare Access*) |
+
+- The server checks the token: RS256 signature with the public keys of the team
+  (`https://<team_domain>/cdn-cgi/access/certs`, fetched again at most every 30 seconds
+  when a token names an unknown key), issuer, audience, `type` `app`, `exp` and `nbf`
+  (60 seconds of clock difference). A request with a token that fails is refused with
+  `401`; the header `Cf-Access-Authenticated-User-Email` is never trusted.
+- The user is the token's email (lower case), for a service token its client id
+  (`common_name`). The first request creates the account (provider `cf`, role reader,
+  no password); later requests update its groups from the token. Administrators give
+  roles and grants as to other users, e.g. the role `editor` to the user
+  `anna@example.com` or grants to the group `cf:Engineering`. A name that belongs to a local or directory account
+  is refused.
+- Access keeps the groups in the token only when they are configured as a claim, and
+  cuts the custom claims at about 1 KB: for many groups prefer groups of the server.
+- A session or the administrator token of the server still wins when a client sends
+  one: on the local network clients reach the server directly and sign in as before.
+  A server reached only through Access listens on `127.0.0.1`, so that nobody else
+  sends it tokens.
+- Behind cloudflared every request comes from `127.0.0.1`: start the server with
+  `--trusted-proxy 127.0.0.1` (`trusted_proxies` in the configuration file) so that
+  failed sign-ins are counted for the client in `CF-Connecting-IP` (or the last address
+  of `X-Forwarded-For`).
+- The project server takes the same `cloudflare_access` in its access settings. Its
+  users of Access get an account without a built-in role, like users of a directory, so
+  only grants (e.g. to the group `cf:Engineering`) open projects to them. Its web page
+  and a web editor on the same host use the sign-in of the web browser; the desktop
+  editor and the command line reach a project server behind Access on the local network.
+- **Sign-in with Cloudflare Access** (editor, parts manager, `parts_sign_in_access`):
+  OpenECraft reads the OAuth metadata Access publishes
+  (`/.well-known/oauth-protected-resource`, `/.well-known/oauth-authorization-server`),
+  registers itself as a client with a redirect to a port of `127.0.0.1`, opens the
+  sign-in page in the web browser (PKCE S256) and exchanges the answer for an access
+  token and a refresh token. They are kept in Windows Credential Manager under the
+  server's host, port and path (HTTPS only) and renewed shortly before the access token
+  expires; a refused renewal removes the sign-in. Every request sends the access token
+  as `Authorization: Bearer`, which Access replaces with its token of the user. **Sign
+  out** and `parts_sign_out_access` remove it. Code: `openecraft_client::access`.
+
+### Example: parts.example.com with Entra ID
+
+The parts server runs on a Linux host next to cloudflared, which forwards
+`https://parts.example.com` to it. Users sign in with their Microsoft 365 accounts.
+
+1. **Identity provider.** In Cloudflare One, under *Settings › Authentication*, add
+   [Microsoft Entra ID](https://developers.cloudflare.com/cloudflare-one/integrations/identity-providers/entra-id/)
+   (an app registration in Entra with the redirect URL
+   `https://<team>.cloudflareaccess.com/cdn-cgi/access/callback`). For groups of the
+   token, turn on *Support groups* and add `groups` under *OIDC claims*. The token then
+   carries group object ids (`cf:3f2a…`), unless Entra is set to send names.
+2. **Tunnel.** Create a [Cloudflare Tunnel](https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/)
+   on the host with a public hostname `parts.example.com` → `http://127.0.0.1:8090`,
+   either in the dashboard or in the
+   [configuration file](https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/do-more-with-tunnels/local-management/configuration-file/)
+   of a locally managed tunnel:
+
+   ```yaml
+   # /etc/cloudflared/config.yml
+   tunnel: <tunnel id>
+   credentials-file: /etc/cloudflared/<tunnel id>.json
+   ingress:
+     - hostname: parts.example.com
+       service: http://127.0.0.1:8090
+     - service: http_status:404
+   ```
+
+   One hostname can carry several services: a rule with `path: ^/parts(/|$)` before the
+   others sends `https://example.com/parts` to the server, which then runs with
+   `base_path = "/parts"`; the clients use the address with the path.
+3. **Access application.** Add a
+   [self-hosted application](https://developers.cloudflare.com/cloudflare-one/access-controls/applications/http-apps/self-hosted-public-app/)
+   for `parts.example.com` with Entra ID as login method and a policy *Allow* for the
+   users or Entra groups who may use the parts server. Copy the application's
+   *Application Audience (AUD) tag* from its overview.
+4. **Clients other than browsers.** Turn on
+   [Managed OAuth](https://developers.cloudflare.com/cloudflare-one/access-controls/applications/http-apps/managed-oauth/)
+   in the application's advanced settings, with *Allow loopback clients*. The editor and
+   the parts manager then show **Sign in with Cloudflare Access** when Access asks for a
+   sign-in, and the command line and MCP have the tool `parts_sign_in_access`: the web
+   browser opens the sign-in with Entra ID, and the sign-in is saved for the Windows user
+   in Credential Manager, shared by all of them (see below). Other MCP clients sign in
+   with OAuth on their own. Scripts can use a
+   [service token](https://developers.cloudflare.com/cloudflare-one/access-controls/service-credentials/service-tokens/)
+   with a policy *Service Auth*: they send `CF-Access-Client-Id` and
+   `CF-Access-Client-Secret`, and the server's user is the token's client id.
+5. **Parts server.** Reached only through Access it listens on the loopback address
+   (for the editor on the local network as well, bind `0.0.0.0:8090`: those clients
+   sign in with the server's own accounts, and the server warns about it). It trusts
+   cloudflared's client address:
+
+   ```toml
+   # parts-server.toml
+   bind = "127.0.0.1:8090"
+   data = "/var/lib/openecraft-parts-server/parts-db.sqlite"
+   access = "/var/lib/openecraft-parts-server/parts-db.access.json"
+   trusted_proxies = ["127.0.0.1"]
+   ```
+
+   and the access settings file names the Access application:
+
+   ```json
+   {
+     "cloudflare_access": {
+       "id": "cf",
+       "title": "Microsoft 365",
+       "team_domain": "yourteam.cloudflareaccess.com",
+       "audience": ["<Application Audience (AUD) tag>"],
+       "groups_claim": "groups"
+     },
+     "grants": [
+       { "subject": { "user": "jane@example.com" }, "role": "admin", "scope": "*" },
+       { "subject": { "group": "cf:<object id of an Entra group>" }, "role": "editor", "scope": "*" }
+     ]
+   }
+   ```
+
+   The shape of `grants` and the other keys of the file are described in
+   [The settings file](#the-settings-file). Restart the server; the log shows
+   `sign-in with Cloudflare Access (https://yourteam.cloudflareaccess.com, users as cf:…)`.
+6. **Check.** Open `https://parts.example.com` in a browser and sign in with Entra ID:
+   the server logs `jane@example.com signed in with Cloudflare Access` at the first
+   request, and *Administration › Users* lists the account with provider `cf`.
+
+How Access tokens are checked:
+[Validate JWTs](https://developers.cloudflare.com/cloudflare-one/access-controls/applications/http-apps/authorization-cookie/validating-json/)
+and [Application token](https://developers.cloudflare.com/cloudflare-one/access-controls/applications/http-apps/authorization-cookie/application-token/).
+
+Code: `openecraft_auth::cloudflare` (token check) and `parts-server/src/cloudflare.rs`
+(accounts).
+
 ## Rights and built-in roles
 
 Project server (the scope of a grant is a project name):

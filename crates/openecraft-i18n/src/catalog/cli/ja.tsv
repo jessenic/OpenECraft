@@ -31,6 +31,7 @@ Changes project properties in many project files at once (fields name, descripti
 Changes the number of a part on the parts server	部品サーバー上の部品の番号を変更します
 Check scheme file (JSON)	チェックスキームファイル (JSON)
 Check-in comment	チェックインのコメント
+Cloudflare Access is only in front of an OpenECraft parts server	Cloudflare Access は OpenECraft 部品サーバーの前にのみあります
 Column mapping {field code: column name} (added to the profile's)	列マッピング {フィールドコード: 列名} (プロファイルのマッピングに追加)
 Comment stored in the archive	アーカイブに保存するコメント
 Compares the project parts with the parts server: newer versions, phase-out, discontinued and removed parts	プロジェクト部品を部品サーバーと比較します: 新しいバージョン、生産終了予定、生産終了、削除された部品
@@ -200,6 +201,7 @@ Remove the grants of the user or group (only of this role and scope, if given)	�
 Remove the parts assigned so far	これまでに割り当てた部品を削除
 Removes a file from a part on the parts server	部品サーバー上の部品からファイルを削除します
 Removes a macro, or one of its further variants, from a macro library file	マクロ、またはその追加バリアントの 1 つをマクロライブラリファイルから削除します
+Removes the sign-in with Cloudflare Access saved for the parts server	部品サーバー用に保存された Cloudflare Access サインインを削除します
 Replace a template of the same name	同じ名前のテンプレートを置き換える
 Replace the file at path if it exists	path のファイルが存在する場合は置き換える
 Replace the project parts by their newer server versions	プロジェクト部品をサーバーの新しいバージョンに置き換える
@@ -232,6 +234,8 @@ Shows the manifest of a project archive	プロジェクトアーカイブのマ�
 Shows the project properties, file, number of pages and devices and the check result	プロジェクトプロパティ、ファイル、ページ数、デバイス数、チェック結果を表示します
 Shows the roles, grants and directories of the parts server, optionally setting the role of anonymous requests (administrators only)	部品サーバーのロール、付与、ディレクトリを表示し、必要に応じて匿名リクエストのロールを設定します (管理者のみ)
 Shows whether users may register themselves on the parts server (as readers), optionally opening or closing the registration (administrators only)	ユーザーが部品サーバーに自分で登録できるか (閲覧者として) を表示し、必要に応じて登録の受け付けを開始または停止します (管理者のみ)
+Sign in in the web browser: {}	Web ブラウザーでサインインしてください: {}
+Signs in to the parts server behind Cloudflare Access in the web browser (managed OAuth) and saves the sign-in for this Windows user; OpenECraft, the command line and MCP use it	Web ブラウザーで Cloudflare Access の背後にある部品サーバーにサインインし (マネージド OAuth)、この Windows ユーザーのサインインを保存します。OpenECraft、コマンド ライン、MCP が使用します
 Start from a project template (list_project_templates: the bundled ones such as Machine or Motor starter direct on line, and those of the templates folder) or a template file	プロジェクトテンプレート (list_project_templates: 「機械」や「モーター始動器 (直入れ始動)」などの組み込みのものと、テンプレートフォルダーのもの) またはテンプレートファイルから開始します
 Start from a project template: a built-in one (Machine, Distribution board (IEC 61439), Empty (IEC 60204-1)) or a project file	プロジェクトテンプレートから開始します: 組み込みテンプレート (Machine、Distribution board (IEC 61439)、Empty (IEC 60204-1)) またはプロジェクトファイル
 Start from an example project (names: list_examples)	サンプルプロジェクトから開始（名前：list_examples）

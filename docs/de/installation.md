@@ -292,6 +292,18 @@ eingestellt: Damit schreibt das Image die kanonische Adresse und das Vorschaubil
 Links in die Seite und nennt in `robots.txt` eine Sitemap, für Suchmaschinen und
 Linkvorschauen.
 
+Die Seite verwendet relative Adressen (`public_url = "./"` in `openecraft/Trunk.toml`),
+daher funktioniert ein Build in jedem Ordner eines Webservers. Hinter einem
+Reverse-Proxy, der die ganze Adresse weitergibt, etwa einem Cloudflare Tunnel mit
+`https://example.com/editor/`, setzen Sie `OPENECRAFT_BASE_PATH=/editor`: Das Image
+stellt den Editor auch unter dem Pfad bereit (`installer/docker/editor-web-base.sh`).
+
+Die Server, mit denen der Editor startet, solange der Benutzer keine anderen gewählt
+hat, sind `partsServer` und `projectServer` der `config.js` (`OPENECRAFT_PARTS_SERVER_URL`,
+`OPENECRAFT_PROJECT_SERVER_URL` im Image): eine Adresse oder ein Pfad auf dem Host des
+Editors, z. B. `/parts` für einen Artikelserver unter demselben Hostnamen. Die
+Web-Artikelverwaltung übernimmt `partsServer` ebenfalls.
+
 Die nginx-Site ist `installer/docker/editor-web.conf` (eine eigene unter
 `/etc/nginx/conf.d/default.conf` einhängen): `index.html` und die anderen Dateien werden
 bei jedem Besuch geprüft, das WebAssembly und sein Skript, nach ihrem Hash benannt,

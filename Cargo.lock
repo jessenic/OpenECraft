@@ -3566,11 +3566,14 @@ version = "0.1.4"
 dependencies = [
  "argon2",
  "axum",
+ "base64 0.22.1",
+ "ehttp",
  "getrandom 0.2.17",
  "ldap3",
  "log",
  "openecraft-parts",
  "password-hash",
+ "ring",
  "serde",
  "serde_json",
  "sha2 0.10.9",
@@ -3710,6 +3713,7 @@ name = "openecraft-parts-server"
 version = "0.1.4"
 dependencies = [
  "axum",
+ "base64 0.22.1",
  "clap",
  "env_logger",
  "http-body-util",
@@ -3718,6 +3722,7 @@ dependencies = [
  "openecraft-i18n",
  "openecraft-parts",
  "openecraft-web",
+ "ring",
  "rusqlite",
  "serde",
  "serde_json",
@@ -3731,6 +3736,7 @@ name = "openecraft-project-server"
 version = "0.1.4"
 dependencies = [
  "axum",
+ "base64 0.22.1",
  "clap",
  "env_logger",
  "http-body-util",
@@ -3741,6 +3747,7 @@ dependencies = [
  "openecraft-parts",
  "openecraft-view",
  "openecraft-web",
+ "ring",
  "serde",
  "serde_json",
  "tokio",
@@ -3856,6 +3863,8 @@ dependencies = [
  "openecraft-i18n",
  "openecraft-parts",
  "serde",
+ "tokio",
+ "tower",
 ]
 
 [[package]]

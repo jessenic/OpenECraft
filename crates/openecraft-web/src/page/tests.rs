@@ -44,3 +44,34 @@ fn texts_hold_the_page_the_rights_and_the_roles() {
     assert_eq!(de.roles[0].rights, ["read"]);
     assert_eq!(de.roles.last().unwrap().title, translate("Administrator", Lang::De));
 }
+
+#[test]
+fn a_sign_in_in_front_of_the_server_is_taken_over_and_not_kept() {
+    // Cloudflare Access signs the user in before the page loads: the server names the
+    // user in /info, the page shows it instead of its sign-in form, and signing out ends
+    // the sign-in of Access.
+    assert!(COMMON_SCRIPT.contains("else if (info.user) session = { user: info.user, access: info.access, kind: \"proxy\" };"));
+    assert!(COMMON_SCRIPT.contains("session.kind !== \"proxy\" ? session : null"));
+    assert!(COMMON_SCRIPT.contains("location.href = \"/cdn-cgi/access/logout\""));
+}
+
+#[test]
+fn files_are_named_by_the_hash_of_their_content() {
+    assert_eq!(version("a"), version("a"));
+    assert_ne!(version("a"), version("b"));
+    assert_eq!(version("a").len(), 12);
+    let page = versioned(r#"<link href="web.css"><img src="logo.svg"><script src="own.js"></script><script src="other.js"></script>"#, &[("own.js", "x")]);
+    assert!(page.contains(&format!(r#"href="web.css?v={}""#, version(STYLE))));
+    assert!(page.contains(&format!(r#"src="logo.svg?v={}""#, version(LOGO))));
+    assert!(page.contains(&format!(r#"src="own.js?v={}""#, version("x"))));
+    // A file the page does not name stays as it is.
+    assert!(page.contains(r#"src="other.js""#));
+}
+
+#[test]
+fn only_a_file_asked_for_by_version_is_kept() {
+    assert_eq!(file_cache(&"/common.js?v=0123456789ab".parse().unwrap()), IMMUTABLE);
+    assert_eq!(file_cache(&"/common.js?lang=de&v=1".parse().unwrap()), IMMUTABLE);
+    assert_eq!(file_cache(&"/common.js".parse().unwrap()), NO_CACHE);
+    assert_eq!(file_cache(&"/common.js?x=1".parse().unwrap()), NO_CACHE);
+}

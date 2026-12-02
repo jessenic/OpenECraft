@@ -104,8 +104,13 @@ RUN sh installer/docker/compress.sh /src/openecraft/dist \
 # the public address of the editor (https://…/) for search engines and link previews:
 # with it the image writes the canonical address and the preview image into the page
 # and names a sitemap in robots.txt (website-site.sh, as for the website).
+# OPENECRAFT_BASE_PATH (/editor) is a path the editor is also served under, for a reverse
+# proxy that sends the whole address on, such as a Cloudflare Tunnel (editor-web-base.sh).
 FROM nginxinc/nginx-unprivileged:${NGINX_VERSION}-alpine AS editor-web
 ENV OPENECRAFT_SITE_URL= \
+    OPENECRAFT_BASE_PATH= \
+    OPENECRAFT_PARTS_SERVER_URL= \
+    OPENECRAFT_PROJECT_SERVER_URL= \
     OPENECRAFT_LEGAL_NAME= \
     OPENECRAFT_LEGAL_ADDRESS= \
     OPENECRAFT_LEGAL_EMAIL= \
@@ -119,6 +124,7 @@ ENV OPENECRAFT_SITE_URL= \
 COPY installer/docker/editor-web.conf /etc/nginx/conf.d/default.conf
 COPY --chmod=0755 installer/docker/website-config.sh /docker-entrypoint.d/40-openecraft-website-config.sh
 COPY --chmod=0755 installer/docker/website-site.sh /docker-entrypoint.d/41-openecraft-website-site.sh
+COPY --chmod=0755 installer/docker/editor-web-base.sh /docker-entrypoint.d/42-openecraft-base-path.sh
 COPY --from=web-compressed /web/editor/ /usr/share/nginx/html/
 EXPOSE 8080
 

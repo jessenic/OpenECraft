@@ -55,6 +55,40 @@ its GitHub release ([docs/releasing.md](docs/releasing.md)).
   signal type (digital or analog input or output), which a copy keeps and the symbol
   editor sets for a symbol of the function *PLC connection point*. Copies made before
   get theirs back there.
+- **Parts server behind Cloudflare Access**: with `cloudflare_access` in the access
+  settings the parts server signs users in with the token of a Cloudflare Access
+  application (Entra ID or another identity provider): it checks the signature with
+  the team's keys, creates the account of the user at the first request and takes its
+  groups from the token; the users list shows when Access last signed each one in.
+  `--trusted-proxy` (`trusted_proxies`) counts failed sign-ins
+  for the client a reverse proxy such as cloudflared names. See
+  [docs/access-control.md](docs/access-control.md). The project server takes the same
+  setting: its web page and a web editor on the same host sign in through Access.
+- **Remembered parts-server sign-ins**: the editor and the parts manager save the sign-in
+  of a parts server in Windows Credential Manager (*Remember sign-in*, removed by
+  *Sign out*); the command line and the MCP server use it when no token is given.
+- **Sign-in with Cloudflare Access** (managed OAuth): the editor and the parts manager
+  show *Sign in with Cloudflare Access* when Access in front of the parts server asks for
+  a sign-in (in the data portal and in the server settings of the parts management,
+  which also gained the user name and password of the data portal); the web browser
+  opens the sign-in of the identity provider (e.g. Entra ID),
+  and the sign-in is kept in Windows Credential Manager and renewed. The command line and
+  MCP sign in with `parts_sign_in_access` (`parts_sign_out_access`) and use it for every
+  request.
+- **Servers and web editor under a path**: `--base-path /parts` (`base_path`) lets the
+  parts server and the project server answer under a path, for a reverse proxy that sends
+  the whole address on (one Cloudflare Tunnel hostname for all of them), and still at the
+  root. Their web pages and the web builds of the editor and the parts manager use
+  relative addresses; the editor's Docker image takes `OPENECRAFT_BASE_PATH`.
+- **Server pages behind caches**: the web pages of both servers name their scripts,
+  styles and logo with the hash of their content (`common.js?v=…`), so browsers and a
+  cache in front such as Cloudflare keep them for a year and never mix a new page with
+  old scripts. Behind Cloudflare Access the page shows the user Access signed in
+  instead of its sign-in form; *Sign out* ends the sign-in of Access.
+- **Servers of a hosted web editor**: `partsServer` and `projectServer` in `config.js`
+  beside the page (`OPENECRAFT_PARTS_SERVER_URL`, `OPENECRAFT_PROJECT_SERVER_URL` in the
+  Docker image) are the servers the web editor and the web parts manager start with,
+  e.g. `/parts` for a parts server on the same host.
 - **Part pictures in symbols** (#367): the symbol editor's tool *Part picture* draws a
   placeholder for the product picture of a part of the device, as fields are for texts:
   the picture of its main part, of the part at a position of its parts list or of the

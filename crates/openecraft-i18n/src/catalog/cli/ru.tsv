@@ -32,6 +32,7 @@ Changes project properties in many project files at once (fields name, descripti
 Changes the number of a part on the parts server	Изменяет номер изделия на сервере изделий
 Check scheme file (JSON)	Файл схемы проверки (JSON)
 Check-in comment	Комментарий при возврате
+Cloudflare Access is only in front of an OpenECraft parts server	Cloudflare Access стоит только перед сервером деталей OpenECraft
 Column mapping {field code: column name} (added to the profile's)	Сопоставление столбцов {код поля: имя столбца} (дополняет сопоставление профиля)
 Comment stored in the archive	Комментарий, сохраняемый в архиве
 Compares the project parts with the parts server: newer versions, phase-out, discontinued and removed parts	Сравнивает изделия проекта с сервером изделий: более новые версии, снимаемые, снятые с производства и удалённые изделия
@@ -207,6 +208,7 @@ Remove the grants of the user or group (only of this role and scope, if given)	�
 Remove the parts assigned so far	Удалить ранее назначенные изделия
 Removes a file from a part on the parts server	Удаляет файл изделия на сервере изделий
 Removes a macro, or one of its further variants, from a macro library file	Удаляет макрос или один из его дополнительных вариантов из файла библиотеки макросов
+Removes the sign-in with Cloudflare Access saved for the parts server	Удаляет вход через Cloudflare Access, сохранённый для сервера деталей
 Replace a template of the same name	Заменить шаблон с тем же именем
 Replace the file at path if it exists	Заменить файл path, если он существует
 Replace the project parts by their newer server versions	Заменить изделия проекта их более новыми версиями с сервера
@@ -239,6 +241,8 @@ Shows the manifest of a project archive	Показывает манифест а
 Shows the project properties, file, number of pages and devices and the check result	Показывает свойства проекта, файл, число листов и устройств, а также результат проверки
 Shows the roles, grants and directories of the parts server, optionally setting the role of anonymous requests (administrators only)	Показывает роли, назначения и службы каталогов сервера изделий и при необходимости задаёт роль анонимных запросов (только администраторы)
 Shows whether users may register themselves on the parts server (as readers), optionally opening or closing the registration (administrators only)	Показывает, могут ли пользователи сами регистрироваться на сервере изделий (как читатели), и при необходимости открывает или закрывает регистрацию (только администраторы)
+Sign in in the web browser: {}	Войдите в веб-браузере: {}
+Signs in to the parts server behind Cloudflare Access in the web browser (managed OAuth) and saves the sign-in for this Windows user; OpenECraft, the command line and MCP use it	Выполняет вход на сервер деталей за Cloudflare Access в веб-браузере (управляемый OAuth) и сохраняет вход для этого пользователя Windows; его используют OpenECraft, командная строка и MCP
 Start from a project template (list_project_templates: the bundled ones such as Machine or Motor starter direct on line, and those of the templates folder) or a template file	Начать с шаблона проекта (list_project_templates: поставляемые, например Machine или Motor starter direct on line, и шаблоны из папки шаблонов) или файла шаблона
 Start from a project template: a built-in one (Machine, Distribution board (IEC 61439), Empty (IEC 60204-1)) or a project file	Начать с шаблона проекта: встроенного (Machine, Distribution board (IEC 61439), Empty (IEC 60204-1)) или файла проекта
 Start from an example project (names: list_examples)	Начать с примера проекта (имена: list_examples)

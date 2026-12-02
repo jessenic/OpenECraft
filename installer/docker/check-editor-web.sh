@@ -26,7 +26,7 @@ has() {
 }
 
 docker run -d --name "$name" -p "$port:8080" -e OPENECRAFT_LEGAL_NAME='ACME "Tools" GmbH' \
-  -e OPENECRAFT_SITE_URL=https://editor.example "$image" > /dev/null
+  -e OPENECRAFT_SITE_URL=https://editor.example -e OPENECRAFT_BASE_PATH=/editor "$image" > /dev/null
 for _ in $(seq 30); do curl -fs "http://127.0.0.1:$port/" > /dev/null && break; sleep 1; done
 curl -fsS "http://127.0.0.1:$port/" -o "$work/index.html" || { docker logs "$name"; exit 1; }
 grep -q openecraft_canvas "$work/index.html"
@@ -79,5 +79,14 @@ grep -qi '^cache-control: no-cache' "$work/headers.txt"
 if grep -qi '^content-encoding: br' "$work/headers.txt"; then exit 1; fi
 grep -q 'src="config.js"' "$work/index.html"
 has "http://127.0.0.1:$port/config.js" -F 'name: "ACME \"Tools\" GmbH",'
+# The path of a reverse proxy in front (OPENECRAFT_BASE_PATH): the page and its files
+# below it, and the path itself sent on to the folder, where the relative addresses of
+# the page resolve.
+has "http://127.0.0.1:$port/editor/" -F openecraft_canvas
+for file in "$wasm" "$script" config.js worker.js i18n/ja.tsv; do
+  curl -fsS -o /dev/null "http://127.0.0.1:$port/editor/$file"
+done
+curl -sS -o /dev/null -D "$work/headers.txt" "http://127.0.0.1:$port/editor?lang=de"
+grep -qi '^location: /editor/?lang=de' "$work/headers.txt"
 docker logs "$name"
 echo "$image serves the web editor"

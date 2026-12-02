@@ -22,6 +22,8 @@ pub struct Call<T> {
 enum Handler<T> {
     Decode(Decoder<T>),
     Follow(Follow<T>),
+    /// Decode, unless the answer has the status: then the other call.
+    Instead(u16, Decoder<T>, Box<dyn FnOnce() -> Call<T> + Send>),
 }
 
 impl<T: 'static> Call<T> {
@@ -34,6 +36,15 @@ impl<T: 'static> Call<T> {
         Call { request, handler: Handler::Follow(Box::new(follow)) }
     }
 
+    /// Sends `other` instead of decoding when the answer has this status (e.g. `401`
+    /// for a saved sign-in that ended). Only for calls that decode their answer.
+    pub fn or_on_status(self, status: u16, other: impl FnOnce() -> Call<T> + Send + 'static) -> Call<T> {
+        match self.handler {
+            Handler::Decode(decode) => Call { request: self.request, handler: Handler::Instead(status, decode, Box::new(other)) },
+            handler => Call { request: self.request, handler },
+        }
+    }
+
     /// Sends the request with `fetch` (blocking) and decodes the answer.
     pub fn run(mut self, mut fetch: impl FnMut(&ehttp::Request) -> ehttp::Result<ehttp::Response>) -> Result<T, String> {
         loop {
@@ -41,6 +52,8 @@ impl<T: 'static> Call<T> {
             match self.handler {
                 Handler::Decode(decode) => return decode(response),
                 Handler::Follow(follow) => self = follow(response)?,
+                Handler::Instead(status, _, other) if has_status(&response, status) => self = other(),
+                Handler::Instead(_, decode, _) => return decode(response),
             }
         }
     }
@@ -53,8 +66,14 @@ impl<T: 'static> Call<T> {
                 Ok(next) => next.fetch(done),
                 Err(error) => done(Err(error)),
             },
+            Handler::Instead(status, _, other) if has_status(&response, status) => other().fetch(done),
+            Handler::Instead(_, decode, _) => done(decode(response)),
         });
     }
+}
+
+fn has_status(response: &ehttp::Result<ehttp::Response>, status: u16) -> bool {
+    matches!(response, Ok(r) if r.status == status)
 }
 
 /// Kind of the server a parts connection talks to.

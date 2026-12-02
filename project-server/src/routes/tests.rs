@@ -53,7 +53,7 @@ fn app(token: Option<&str>) -> Router {
 
 fn app_with(token: Option<&str>, web: bool) -> Router {
     let server = Server { store: Store::in_memory(), sessions: Sessions::default(), users: Users::default(), access: AccessFile::in_memory(Default::default()), throttle: Throttle::default(), views: Views::default() };
-    router(AppState { server: Arc::new(Mutex::new(server)), token: token.map(String::from), web, legal: Arc::new(legal()) })
+    router(AppState { server: Arc::new(Mutex::new(server)), token: token.map(String::from), web, legal: Arc::new(legal()), cloudflare: None })
 }
 
 async fn call(app: &Router, method: &str, uri: &str, token: Option<&str>, body: String) -> (StatusCode, String) {
@@ -405,7 +405,7 @@ async fn directory_sign_in() {
     };
     server.access.config.directories.push(corp);
     server.users.set_admin("root", "root-password").unwrap();
-    let app = router(AppState { server: Arc::new(Mutex::new(server)), token: None, web: false, legal: Arc::default() });
+    let app = router(AppState { server: Arc::new(Mutex::new(server)), token: None, web: false, legal: Arc::default(), cloudflare: None });
     // A directory alone makes the server private.
     let (s, _) = call(&app, "GET", "/api/v1/projects", None, String::new()).await;
     assert_eq!(s, StatusCode::UNAUTHORIZED);
@@ -752,7 +752,7 @@ async fn current_account_does_not_renew_tokens_and_rejects_expired_sessions() {
     let mut users = Users::default();
     users.accounts = accounts.clone();
     let server = Server { store: Store::in_memory(), sessions: Sessions::default(), users, access: AccessFile::in_memory(Default::default()), throttle: Throttle::default(), views: Views::default() };
-    let state = AppState { server: Arc::new(Mutex::new(server)), token: Some(TOKEN.into()), web: false, legal: Arc::default() };
+    let state = AppState { server: Arc::new(Mutex::new(server)), token: Some(TOKEN.into()), web: false, legal: Arc::default(), cloudflare: None };
     let app = router(state.clone());
     for _ in 0..2 {
         let request = Request::builder().uri("/api/v1/session").header(header::AUTHORIZATION, format!("Bearer {token}")).body(Body::empty()).unwrap();
@@ -790,7 +790,7 @@ async fn the_web_page_is_served_only_with_the_option() {
     let (status, headers, page) = get(&on, "/", None).await;
     assert_eq!(status, StatusCode::OK);
     assert_eq!(headers[header::CONTENT_SECURITY_POLICY], openecraft_web::PAGE_CSP);
-    assert!(page.contains("<script src=\"/project.js\"></script>"));
+    assert!(page.contains("<script src=\"project.js?v="));
     for (uri, kind) in [("/project.js", "text/javascript"), ("/admin.js", "text/javascript"), ("/common.js", "text/javascript"), ("/access.js", "text/javascript"), ("/web.css", "text/css"), ("/logo.svg", "image/svg+xml")] {
         let (status, headers, _) = get(&on, uri, None).await;
         assert_eq!(status, StatusCode::OK, "{uri}");
@@ -1223,4 +1223,15 @@ async fn inspection_results_are_entered_without_opening_the_project() {
     let (s, headers, _) = get(&app, &format!("{path}.xlsx?lang=de"), Some(vic)).await;
     assert_eq!(s, StatusCode::OK);
     assert!(headers[header::CONTENT_DISPOSITION].to_str().unwrap().contains("Demo-inspection.xlsx"));
+}
+
+#[tokio::test]
+async fn the_page_and_the_api_answer_under_a_base_path() {
+    let app = openecraft_web::base_path::under(Some("/projects"), app_with(None, true));
+    let (status, _, page) = get(&app, "/projects/", None).await;
+    assert_eq!(status, StatusCode::OK);
+    assert!(page.contains("<script src=\"project.js?v="));
+    for uri in ["/projects/project.js", "/projects/api/v1/texts", "/api/v1/texts"] {
+        assert_eq!(get(&app, uri, None).await.0, StatusCode::OK, "{uri}");
+    }
 }

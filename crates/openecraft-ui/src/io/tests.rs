@@ -100,3 +100,10 @@ fn the_platform_names_the_version_of_the_system() {
         assert!(platform().contains(&version), "{}", platform());
     }
 }
+
+#[test]
+fn the_desktop_has_no_servers_of_a_site() {
+    // Only a hosted web page has config.js; the desktop keeps its own defaults.
+    assert_eq!(site_server("partsServer"), None);
+    assert_eq!(site_server("projectServer"), None);
+}

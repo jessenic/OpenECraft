@@ -83,6 +83,9 @@ Check flap	Zpětná klapka
 Chimney	Komín
 Choose logo…	Vybrat logo…
 Closed	Zavřena
+Cloudflare Access did not issue a token ({})	Cloudflare Access nevydal token ({})
+Cloudflare Access did not register OpenECraft ({})	Cloudflare Access nezaregistroval OpenECraft ({})
+Cloudflare Access refused the sign-in: {}	Cloudflare Access odmítl přihlášení: {}
 Complete power units	Kompletní agregáty
 Components: {}	Komponenty: {}
 Compressed air filters	Filtry stlačeného vzduchu
@@ -478,11 +481,13 @@ Sign out everywhere	Odhlásit všude
 Sign out {} on all devices?	Odhlásit {} na všech zařízeních?
 Sign-in needed to read	Čtení vyžaduje přihlášení
 Sign-in needed to view	Zobrazení vyžaduje přihlášení
+Sign-in with Cloudflare Access is not available on this system	Přihlášení přes Cloudflare Access není v tomto systému k dispozici
 Signal device	Signalizační přístroj
 Signal device, acoustic	Signalizační zařízení, akustické
 Signal device, optical	Signalizační zařízení, optické
 Signature	Podpis
 Signed in	Přihlášeni
+Signed in with Cloudflare Access. You can close this window and go back to OpenECraft.	Přihlášeno přes Cloudflare Access. Můžete zavřít toto okno a vrátit se do OpenECraft.
 Silencers	Tlumiče hluku
 Silo	Silo
 Single-phase motor	Jednofázový motor
@@ -524,6 +529,8 @@ The ZIP archive is no enclosure package: it has no bill of materials (bill-of-ma
 The access settings would leave nobody who manages users	S tímto nastavením přístupu by nikdo nemohl spravovat uživatele
 The access token is only needed for changes; it is not stored.	Přístupový token je potřeba jen pro změny; neukládá se.
 The address must start with ldap:// or ldaps://	Adresa musí začínat ldap:// nebo ldaps://
+The answer does not belong to this sign-in	Odpověď nepatří k tomuto přihlášení
+The answer of the sign-in has no code	Odpověď přihlášení neobsahuje kód
 The bill of materials of the enclosure package lists no parts	Kusovník balíčku skříně neobsahuje žádné artikly
 The catalogs with their manufacturer, version and description.	Katalogy s výrobcem, verzí a popisem.
 The checksum of {} does not match: the download is damaged	Kontrolní součet {} nesouhlasí: stažený soubor je poškozený
@@ -549,9 +556,15 @@ The roles given here apply to this project; deny takes the rights of the role aw
 The roles, the grants, the groups and the access without sign-in, with the version of the server. Restoring replaces the roles and grants and adds the groups; the directories stay as set up on the server.	Role, přidělení, skupiny a přístup bez přihlášení, s verzí serveru. Obnovení nahradí role a přidělení a přidá skupiny; adresářové služby zůstanou, jak jsou nastaveny na serveru.
 The server cannot be reached	Server není dostupný
 The server keeps the last {} ended sessions.	Server uchovává poslední ukončené relace, nejvýše {}.
+The server offers no sign-in with Cloudflare Access ({})	Server nenabízí přihlášení přes Cloudflare Access ({})
 The server records who changed a part and when (the history of the part).	Server zaznamenává, kdo a kdy artikl změnil (historie artiklu).
 The server records who works on which project and when: the open sessions, the locked pages and the latest ended sessions with their saves. The other users of a project see who has locked a page; administrators see the sessions.	Server zaznamenává, kdo a kdy pracuje na kterém projektu: otevřené relace, zamčené stránky a poslední ukončené relace s jejich uloženími. Ostatní uživatelé projektu vidí, kdo stránku zamkl; správci vidí relace.
 The server sent no text	Server neposlal žádný text
+The sign-in in the web browser was not finished in time	Přihlášení ve webovém prohlížeči nebylo včas dokončeno
+The sign-in server of Cloudflare Access does not register clients	Přihlašovací server Cloudflare Access neregistruje klienty
+The sign-in server of Cloudflare Access does not support PKCE (S256)	Přihlašovací server Cloudflare Access nepodporuje PKCE (S256)
+The sign-in was cancelled	Přihlášení bylo zrušeno
+The sign-in with Cloudflare Access cannot be saved for this server	Přihlášení přes Cloudflare Access nelze pro tento server uložit
 The test failed	Test selhal
 The test succeeded	Test proběhl úspěšně
 The upload is finished	Nahrávání je dokončeno

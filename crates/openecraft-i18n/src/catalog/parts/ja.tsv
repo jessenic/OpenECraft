@@ -82,6 +82,9 @@ Check flap	逆止ダンパー
 Chimney	煙突
 Choose logo…	ロゴを選択…
 Closed	クローズ済み
+Cloudflare Access did not issue a token ({})	Cloudflare Access はトークンを発行しませんでした ({})
+Cloudflare Access did not register OpenECraft ({})	Cloudflare Access は OpenECraft を登録しませんでした ({})
+Cloudflare Access refused the sign-in: {}	Cloudflare Access がサインインを拒否しました: {}
 Complete power units	パワーユニット (完成品)
 Components: {}	構成部品: {}
 Compressed air filters	圧縮空気フィルター
@@ -477,11 +480,13 @@ Sign out everywhere	すべてサインアウト
 Sign out {} on all devices?	すべてのデバイスで {} をサインアウトしますか?
 Sign-in needed to read	閲覧にはサインインが必要
 Sign-in needed to view	表示にはサインインが必要
+Sign-in with Cloudflare Access is not available on this system	このシステムでは Cloudflare Access によるサインインを利用できません
 Signal device	表示機器
 Signal device, acoustic	信号装置 (音響)
 Signal device, optical	信号装置 (光学)
 Signature	サイン
 Signed in	サインイン中
+Signed in with Cloudflare Access. You can close this window and go back to OpenECraft.	Cloudflare Access でサインインしました。このウィンドウを閉じて OpenECraft に戻れます。
 Silencers	サイレンサー
 Silo	サイロ
 Single-phase motor	単相モーター
@@ -523,6 +528,8 @@ The ZIP archive is no enclosure package: it has no bill of materials (bill-of-ma
 The access settings would leave nobody who manages users	このアクセス設定では、ユーザーを管理できる人がいなくなります
 The access token is only needed for changes; it is not stored.	アクセストークンは変更時にのみ必要です。保存されません。
 The address must start with ldap:// or ldaps://	アドレスは ldap:// または ldaps:// で始まる必要があります
+The answer does not belong to this sign-in	この応答はこのサインインのものではありません
+The answer of the sign-in has no code	サインインの応答にコードがありません
 The bill of materials of the enclosure package lists no parts	エンクロージャーパッケージの部品表に部品がありません
 The catalogs with their manufacturer, version and description.	メーカー、バージョン、説明付きのカタログです。
 The checksum of {} does not match: the download is damaged	{} のチェックサムが一致しません：ダウンロードが破損しています
@@ -548,9 +555,15 @@ The roles given here apply to this project; deny takes the rights of the role aw
 The roles, the grants, the groups and the access without sign-in, with the version of the server. Restoring replaces the roles and grants and adds the groups; the directories stay as set up on the server.	ロール、付与、グループ、サインインなしのアクセス（サーバーのバージョン付き）。復元するとロールと付与が置き換えられ、グループが追加されます。ディレクトリはサーバーの設定のまま残ります。
 The server cannot be reached	サーバーに接続できません
 The server keeps the last {} ended sessions.	サーバーは終了したセッションを最新 {} 件まで保持します。
+The server offers no sign-in with Cloudflare Access ({})	サーバーは Cloudflare Access によるサインインを提供していません ({})
 The server records who changed a part and when (the history of the part).	サーバーは、誰がいつ部品を変更したかを記録します (部品の履歴)。
 The server records who works on which project and when: the open sessions, the locked pages and the latest ended sessions with their saves. The other users of a project see who has locked a page; administrators see the sessions.	サーバーは、誰がいつどのプロジェクトで作業しているかを記録します。開いているセッション、ロックされたページ、および最近終了したセッションとその保存です。プロジェクトの他のユーザーには誰がページをロックしたかが表示され、管理者にはセッションが表示されます。
 The server sent no text	サーバーからテキストが送信されませんでした
+The sign-in in the web browser was not finished in time	Web ブラウザーでのサインインが時間内に完了しませんでした
+The sign-in server of Cloudflare Access does not register clients	Cloudflare Access のサインイン サーバーはクライアントを登録しません
+The sign-in server of Cloudflare Access does not support PKCE (S256)	Cloudflare Access のサインイン サーバーは PKCE (S256) をサポートしていません
+The sign-in was cancelled	サインインはキャンセルされました
+The sign-in with Cloudflare Access cannot be saved for this server	このサーバーの Cloudflare Access サインインを保存できません
 The test failed	テストに失敗しました
 The test succeeded	テストに成功しました
 The upload is finished	アップロードが完了しました

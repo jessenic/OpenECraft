@@ -79,3 +79,13 @@ fn the_file_holds_the_legal_notice_of_the_operator() {
     assert!(!Settings::merge(args(&[]), File::default()).legal.shown());
     assert!(server_config::parse::<File>("[legal]\nnmae = \"x\"\n").is_err(), "a misspelt field is refused");
 }
+
+#[test]
+fn the_base_path_comes_from_the_options_or_the_file() {
+    assert_eq!(Settings::checked(args(&[]), File::default()).unwrap().base_path, None);
+    assert_eq!(Settings::checked(args(&[]), file("base_path = \"/projects/\"
+")).unwrap().base_path.as_deref(), Some("/projects"));
+    assert_eq!(Settings::checked(args(&["--base-path", "/oec"]), file("base_path = \"/projects\"
+")).unwrap().base_path.as_deref(), Some("/oec"));
+    assert!(Settings::checked(args(&["--base-path", "a b"]), File::default()).is_err());
+}

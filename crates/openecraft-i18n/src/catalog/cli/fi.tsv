@@ -32,6 +32,7 @@ Changes project properties in many project files at once (fields name, descripti
 Changes the number of a part on the parts server	Muuttaa osan numeron osapalvelimella
 Check scheme file (JSON)	Tarkistusskeematiedosto (JSON)
 Check-in comment	Sisäänkirjauksen kommentti
+Cloudflare Access is only in front of an OpenECraft parts server	Cloudflare Access on vain OpenECraft-osapalvelimen edessä
 Column mapping {field code: column name} (added to the profile's)	Sarakemääritys {kenttäkoodi: sarakkeen nimi} (lisätään profiilin määritykseen)
 Comment stored in the archive	Arkistoon tallennettava kommentti
 Compares the project parts with the parts server: newer versions, phase-out, discontinued and removed parts	Vertaa projektin osia osapalvelimeen: uudemmat versiot, poistumassa olevat, valikoimasta poistuneet ja poistetut osat
@@ -207,6 +208,7 @@ Remove the grants of the user or group (only of this role and scope, if given)	P
 Remove the parts assigned so far	Poista tähän mennessä määritetyt osat
 Removes a file from a part on the parts server	Poistaa tiedoston osasta osapalvelimella
 Removes a macro, or one of its further variants, from a macro library file	Poistaa makron tai yhden sen lisämuunnelmista makrokirjastotiedostosta
+Removes the sign-in with Cloudflare Access saved for the parts server	Poistaa osapalvelimelle tallennetun Cloudflare Access-kirjautumisen
 Replace a template of the same name	Korvaa samanniminen malli
 Replace the file at path if it exists	Korvaa path-tiedosto, jos se on olemassa
 Replace the project parts by their newer server versions	Korvaa projektin osat niiden uudemmilla palvelinversioilla
@@ -239,6 +241,8 @@ Shows the manifest of a project archive	Näyttää projektiarkiston manifestin
 Shows the project properties, file, number of pages and devices and the check result	Näyttää projektin ominaisuudet, tiedoston, sivujen ja laitteiden määrän sekä tarkistuksen tuloksen
 Shows the roles, grants and directories of the parts server, optionally setting the role of anonymous requests (administrators only)	Näyttää osapalvelimen roolit, myönnöt ja hakemistopalvelut ja valinnaisesti asettaa anonyymien pyyntöjen roolin (vain järjestelmänvalvojat)
 Shows whether users may register themselves on the parts server (as readers), optionally opening or closing the registration (administrators only)	Näyttää, voivatko käyttäjät rekisteröityä osapalvelimelle itse (lukijoina), ja valinnaisesti avaa tai sulkee rekisteröitymisen (vain järjestelmänvalvojat)
+Sign in in the web browser: {}	Kirjaudu verkkoselaimessa: {}
+Signs in to the parts server behind Cloudflare Access in the web browser (managed OAuth) and saves the sign-in for this Windows user; OpenECraft, the command line and MCP use it	Kirjautuu Cloudflare Access-palvelun takana olevaan osapalvelimeen verkkoselaimessa (hallittu OAuth) ja tallentaa kirjautumisen tälle Windows-käyttäjälle; OpenECraft, komentorivi ja MCP käyttävät sitä
 Start from a project template (list_project_templates: the bundled ones such as Machine or Motor starter direct on line, and those of the templates folder) or a template file	Aloita projektimallista (list_project_templates: mukana tulevat, kuten Kone tai Moottorin suorakäynnistys, ja mallikansion mallit) tai mallitiedostosta
 Start from a project template: a built-in one (Machine, Distribution board (IEC 61439), Empty (IEC 60204-1)) or a project file	Aloita projektimallista: sisäisestä (Machine, Distribution board (IEC 61439), Empty (IEC 60204-1)) tai projektitiedostosta
 Start from an example project (names: list_examples)	Aloita esimerkkiprojektista (nimet: list_examples)

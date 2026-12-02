@@ -28,15 +28,31 @@ pub async fn security_headers(mut resp: Response) -> Response {
 }
 
 /// The address of the client, if the server was started with
-/// `into_make_service_with_connect_info::<SocketAddr>()` (not in tests).
+/// `into_make_service_with_connect_info::<SocketAddr>()` (not in tests). Requests from
+/// a [`TrustedProxies`] address are counted for the client the proxy names in
+/// `CF-Connecting-IP` (Cloudflare) or as the last address of `X-Forwarded-For`.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
 pub struct ClientIp(pub Option<IpAddr>);
+
+/// Reverse proxies whose headers name the client (an extension of the router, e.g.
+/// `127.0.0.1` for cloudflared on the same machine).
+#[derive(Clone, Debug, Default, PartialEq, Eq)]
+pub struct TrustedProxies(pub Vec<IpAddr>);
 
 impl<S: Send + Sync> FromRequestParts<S> for ClientIp {
     type Rejection = Infallible;
 
     async fn from_request_parts(parts: &mut Parts, _: &S) -> Result<Self, Self::Rejection> {
-        Ok(ClientIp(parts.extensions.get::<ConnectInfo<SocketAddr>>().map(|c| c.0.ip())))
+        let peer = parts.extensions.get::<ConnectInfo<SocketAddr>>().map(|c| c.0.ip());
+        let trusted = peer.is_some_and(|p| parts.extensions.get::<TrustedProxies>().is_some_and(|t| t.0.contains(&p)));
+        if !trusted {
+            return Ok(ClientIp(peer));
+        }
+        let header = |name: &str| parts.headers.get(name).and_then(|v| v.to_str().ok());
+        let named = header("cf-connecting-ip")
+            .and_then(|v| v.trim().parse().ok())
+            .or_else(|| header("x-forwarded-for").and_then(|v| v.rsplit(',').next()).and_then(|v| v.trim().parse().ok()));
+        Ok(ClientIp(named.or(peer)))
     }
 }
 

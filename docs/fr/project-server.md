@@ -82,6 +82,11 @@ En conteneur : `docker run -d -p 127.0.0.1:8091:8091 -e OPENECRAFT_PROJECT_TOKEN
   obtient le certificat :
   `caddy reverse-proxy --from projects.example.com --to 127.0.0.1:8091`. L'éditeur
   utilise alors `https://projects.example.com`.
+- Derrière un proxy inverse qui transmet l'adresse entière, comme un Cloudflare Tunnel
+  avec `https://example.com/projects`, démarrez le serveur avec `--base-path /projects`
+  (`OPENECRAFT_PROJECT_BASE_PATH`, `base_path` dans le fichier de configuration) : il
+  répond sous ce chemin et toujours à la racine ; l'éditeur utilise alors
+  `https://example.com/projects`.
 - **Comptes d'utilisateurs** (`users.json` dans le répertoire de données, hachages de mots
   de passe Argon2) : les lecteurs ouvrent les projets en lecture seule, les réviseurs
   enregistrent aussi des commentaires, des annotations et des approbations, les éditeurs

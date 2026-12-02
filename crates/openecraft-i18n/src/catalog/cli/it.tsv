@@ -32,6 +32,7 @@ Changes project properties in many project files at once (fields name, descripti
 Changes the number of a part on the parts server	Modifica il codice di un articolo sul server articoli
 Check scheme file (JSON)	File dello schema di verifica (JSON)
 Check-in comment	Commento del check-in
+Cloudflare Access is only in front of an OpenECraft parts server	Cloudflare Access si trova solo davanti a un server dei componenti OpenECraft
 Column mapping {field code: column name} (added to the profile's)	Mappatura delle colonne {codice campo: nome colonna} (aggiunta a quella del profilo)
 Comment stored in the archive	Commento salvato nell'archivio
 Compares the project parts with the parts server: newer versions, phase-out, discontinued and removed parts	Confronta gli articoli del progetto con il server articoli: versioni più recenti, articoli in dismissione, fuori produzione e rimossi
@@ -207,6 +208,7 @@ Remove the grants of the user or group (only of this role and scope, if given)	R
 Remove the parts assigned so far	Rimuovi gli articoli assegnati finora
 Removes a file from a part on the parts server	Rimuove un file da un articolo sul server articoli
 Removes a macro, or one of its further variants, from a macro library file	Rimuove una macro, o una delle sue altre varianti, da un file di libreria delle macro
+Removes the sign-in with Cloudflare Access saved for the parts server	Rimuove l'accesso con Cloudflare Access salvato per il server dei componenti
 Replace a template of the same name	Sostituisci un modello con lo stesso nome
 Replace the file at path if it exists	Sostituire il file in path se esiste
 Replace the project parts by their newer server versions	Sostituisci gli articoli del progetto con le loro versioni più recenti del server
@@ -239,6 +241,8 @@ Shows the manifest of a project archive	Mostra il manifest di un archivio di pro
 Shows the project properties, file, number of pages and devices and the check result	Mostra le proprietà del progetto, il file, il numero di pagine e di dispositivi e il risultato della verifica
 Shows the roles, grants and directories of the parts server, optionally setting the role of anonymous requests (administrators only)	Mostra i ruoli, le assegnazioni e i servizi di directory del server articoli, impostando facoltativamente il ruolo delle richieste anonime (solo amministratori)
 Shows whether users may register themselves on the parts server (as readers), optionally opening or closing the registration (administrators only)	Mostra se gli utenti possono registrarsi da soli sul server degli articoli (come lettori), aprendo o chiudendo facoltativamente la registrazione (solo amministratori)
+Sign in in the web browser: {}	Accedi nel browser web: {}
+Signs in to the parts server behind Cloudflare Access in the web browser (managed OAuth) and saves the sign-in for this Windows user; OpenECraft, the command line and MCP use it	Accede al server dei componenti dietro Cloudflare Access nel browser web (OAuth gestito) e salva l'accesso per questo utente Windows; OpenECraft, la riga di comando e MCP lo usano
 Start from a project template (list_project_templates: the bundled ones such as Machine or Motor starter direct on line, and those of the templates folder) or a template file	Inizia da un modello di progetto (list_project_templates: quelli inclusi come Machine o Motor starter direct on line e quelli della cartella dei modelli) o da un file di modello
 Start from a project template: a built-in one (Machine, Distribution board (IEC 61439), Empty (IEC 60204-1)) or a project file	Inizia da un modello di progetto: uno predefinito (Machine, Distribution board (IEC 61439), Empty (IEC 60204-1)) o un file di progetto
 Start from an example project (names: list_examples)	Partire da un progetto di esempio (nomi: list_examples)

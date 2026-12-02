@@ -27,6 +27,7 @@ Clearance front	Szabad tér elöl
 Clearance left	Szabad tér balra
 Clearance right	Szabad tér jobbra
 Click a face, edge or corner to look from there; drag to orbit	Kattintson egy lapra, élre vagy sarokra, hogy onnan nézzen; húzza a forgatáshoz
+Cloudflare Access asks for a sign-in: use Sign in with Cloudflare Access	A Cloudflare Access bejelentkezést kér: kattintson a Bejelentkezés: Cloudflare Access gombra
 Compared with {} parts of the server	Összehasonlítva a szerver {} alkatrészével
 Compares the local parts with the parts server: newer versions, phase-out, discontinued and removed parts	Összehasonlítja a helyi alkatrészeket az alkatrészszerverrel: újabb verziók, kifutó, megszűnt és eltávolított alkatrészek
 Connect to a parts server and search.	Csatlakozzon egy alkatrészszerverhez, és keressen.
@@ -109,6 +110,7 @@ Place by clicking into the view	Elhelyezés a nézetbe kattintással
 Placing	Elhelyezés
 Prices / other	Árak / egyéb
 Rear	Hátul
+Remember sign-in	Bejelentkezés megjegyzése
 Remove all	Összes eltávolítása
 Remove picture	Kép eltávolítása
 Remove screenshot	Képernyőkép eltávolítása
@@ -127,6 +129,7 @@ Save screenshot…	Képernyőkép mentése…
 Save the file	A fájl mentése
 Saved part {}	A(z) {} alkatrész mentve
 Saved the library {}	{} könyvtár mentve
+Saves the sign-in securely for this Windows user; OpenECraft, the command line and MCP use it. Signing out removes it.	Biztonságosan menti a bejelentkezést ehhez a Windows-felhasználóhoz; az OpenECraft, a parancssor és az MCP használja. A kijelentkezés törli.
 Saving favorites…	Kedvencek mentése…
 Saving {}…	{} mentése…
 Scale ×	Lépték ×
@@ -138,7 +141,11 @@ Select a part to see its details.	Válasszon ki egy alkatrészt a részletei meg
 Select a row, then click into the view to place it.	Jelöljön ki egy sort, majd kattintson a nézetbe az elhelyezéséhez.
 Server revision	Szerverrevízió
 Show everything (Home)	Minden megjelenítése (Home)
+Sign in with Cloudflare Access	Bejelentkezés: Cloudflare Access
+Sign in with Cloudflare Access in the web browser…	Cloudflare Access-bejelentkezés a webböngészőben…
+Signed in with Cloudflare Access	Bejelentkezve: Cloudflare Access
 Signing out…	Kijelentkezés…
+Signs in with Cloudflare Access in the web browser and saves the sign-in for this Windows user; OpenECraft, the command line and MCP use it. Signing out removes it.	Bejelentkezik a Cloudflare Access segítségével a webböngészőben, és menti a bejelentkezést ehhez a Windows-felhasználóhoz; az OpenECraft, a parancssor és az MCP ezt használja. A kijelentkezés eltávolítja.
 Smallest conductor the clamp takes (0: not known)	A kapocs által befogadott legkisebb vezető (0: ismeretlen)
 Stands on the floor of a room	Egy helyiség padlóján áll
 Stands on the floor of a room, like pumps, tanks and compressors	Egy helyiség padlóján áll, mint a szivattyúk, tartályok és kompresszorok

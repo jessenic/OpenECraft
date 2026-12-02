@@ -46,3 +46,22 @@ fn the_portal_only_reads() {
     let parts = Connection::new(PortalKind::OpenECraft, "http://host", "");
     assert_eq!(parts.file_link("f1").as_deref(), Some("http://host/api/v1/files/f1"));
 }
+
+#[test]
+fn a_refused_call_can_be_sent_again_differently() {
+    let with = Connection::new(PortalKind::OpenECraft, "http://host:8090", "ended-session");
+    let without = Connection::new(PortalKind::OpenECraft, "http://host:8090", "");
+    let mut sent = Vec::new();
+    let info = with.info().or_on_status(401, move || without.info()).run(|req| {
+        let signed = req.headers.get("Authorization").is_some();
+        sent.push(signed);
+        if signed {
+            Ok(ehttp::Response { status: 401, ok: false, status_text: "Unauthorized".into(), ..response("{\"error\": \"missing or wrong access token\"}").unwrap() })
+        } else {
+            response("{\"name\": \"srv\"}")
+        }
+    });
+    assert_eq!(info.unwrap().name, "srv");
+    let other = Connection::new(PortalKind::OpenECraft, "http://host:8090", "").info().or_on_status(401, || panic!("not refused"));
+    assert_eq!(other.run(|_| response("{\"name\": \"srv\"}")).unwrap().name, "srv");
+}

@@ -32,6 +32,7 @@ Changes project properties in many project files at once (fields name, descripti
 Changes the number of a part on the parts server	Změní číslo artiklu na serveru artiklů
 Check scheme file (JSON)	Soubor schématu kontroly (JSON)
 Check-in comment	Komentář k vrácení se změnami
+Cloudflare Access is only in front of an OpenECraft parts server	Cloudflare Access stojí jen před serverem dílů OpenECraft
 Column mapping {field code: column name} (added to the profile's)	Mapování sloupců {kód pole: název sloupce} (přidá se k mapování profilu)
 Comment stored in the archive	Komentář uložený v archivu
 Compares the project parts with the parts server: newer versions, phase-out, discontinued and removed parts	Porovná artikly projektu se serverem artiklů: novější verze, dobíhající, s ukončenou výrobou a odebrané artikly
@@ -207,6 +208,7 @@ Remove the grants of the user or group (only of this role and scope, if given)	O
 Remove the parts assigned so far	Odebrat dosud přiřazené artikly
 Removes a file from a part on the parts server	Odebere soubor z artiklu na serveru artiklů
 Removes a macro, or one of its further variants, from a macro library file	Odstraní makro nebo jednu z jeho dalších variant ze souboru knihovny maker
+Removes the sign-in with Cloudflare Access saved for the parts server	Odstraní přihlášení přes Cloudflare Access uložené pro server dílů
 Replace a template of the same name	Nahradit šablonu stejného názvu
 Replace the file at path if it exists	Nahradit soubor v path, pokud existuje
 Replace the project parts by their newer server versions	Nahradit artikly projektu jejich novějšími verzemi ze serveru
@@ -239,6 +241,8 @@ Shows the manifest of a project archive	Zobrazí manifest archivu projektu
 Shows the project properties, file, number of pages and devices and the check result	Zobrazí vlastnosti projektu, soubor, počet stránek a přístrojů a výsledek kontroly
 Shows the roles, grants and directories of the parts server, optionally setting the role of anonymous requests (administrators only)	Zobrazí role, přidělení a adresářové služby serveru artiklů, volitelně nastaví roli anonymních požadavků (pouze správci)
 Shows whether users may register themselves on the parts server (as readers), optionally opening or closing the registration (administrators only)	Ukazuje, zda se uživatelé mohou sami registrovat na serveru artiklů (jako čtenáři), a volitelně registraci otevře nebo uzavře (jen správci)
+Sign in in the web browser: {}	Přihlaste se ve webovém prohlížeči: {}
+Signs in to the parts server behind Cloudflare Access in the web browser (managed OAuth) and saves the sign-in for this Windows user; OpenECraft, the command line and MCP use it	Přihlásí se k serveru dílů za Cloudflare Access ve webovém prohlížeči (spravovaný OAuth) a uloží přihlášení pro tohoto uživatele Windows; OpenECraft, příkazový řádek a MCP ho používají
 Start from a project template (list_project_templates: the bundled ones such as Machine or Motor starter direct on line, and those of the templates folder) or a template file	Začít ze šablony projektu (list_project_templates: dodávané jako Machine nebo Motor starter direct on line a ty ze složky šablon) nebo ze souboru šablony
 Start from a project template: a built-in one (Machine, Distribution board (IEC 61439), Empty (IEC 60204-1)) or a project file	Začít ze šablony projektu: vestavěné (Machine, Distribution board (IEC 61439), Empty (IEC 60204-1)) nebo projektového souboru
 Start from an example project (names: list_examples)	Začít z ukázkového projektu (názvy: list_examples)

@@ -32,6 +32,7 @@ Changes project properties in many project files at once (fields name, descripti
 Changes the number of a part on the parts server	Modifică numărul unui articol pe serverul de articole
 Check scheme file (JSON)	Fișier de schemă de verificare (JSON)
 Check-in comment	Comentariu de check-in
+Cloudflare Access is only in front of an OpenECraft parts server	Cloudflare Access stă doar în fața unui server de piese OpenECraft
 Column mapping {field code: column name} (added to the profile's)	Maparea coloanelor {cod câmp: nume coloană} (adăugată la cea a profilului)
 Comment stored in the archive	Comentariu stocat în arhivă
 Compares the project parts with the parts server: newer versions, phase-out, discontinued and removed parts	Compară articolele proiectului cu serverul de articole: versiuni mai noi, articole în curs de retragere, scoase din fabricație și eliminate
@@ -207,6 +208,7 @@ Remove the grants of the user or group (only of this role and scope, if given)	E
 Remove the parts assigned so far	Eliminare articole atribuite până acum
 Removes a file from a part on the parts server	Elimină un fișier al unui articol de pe serverul de articole
 Removes a macro, or one of its further variants, from a macro library file	Elimină un macro sau una dintre variantele sale suplimentare dintr-un fișier de bibliotecă de macro-uri
+Removes the sign-in with Cloudflare Access saved for the parts server	Elimină autentificarea cu Cloudflare Access salvată pentru serverul de piese
 Replace a template of the same name	Înlocuiește un șablon cu același nume
 Replace the file at path if it exists	Înlocuiește fișierul din path dacă există
 Replace the project parts by their newer server versions	Înlocuirea articolelor proiectului cu versiunile lor mai noi de pe server
@@ -239,6 +241,8 @@ Shows the manifest of a project archive	Afișează manifestul unei arhive de pro
 Shows the project properties, file, number of pages and devices and the check result	Afișează proprietățile proiectului, fișierul, numărul de pagini și de dispozitive și rezultatul verificării
 Shows the roles, grants and directories of the parts server, optionally setting the role of anonymous requests (administrators only)	Afișează rolurile, atribuirile și serviciile de director ale serverului de articole și, opțional, setează rolul cererilor anonime (numai administratori)
 Shows whether users may register themselves on the parts server (as readers), optionally opening or closing the registration (administrators only)	Arată dacă utilizatorii se pot înregistra singuri pe serverul de articole (ca cititori) și, opțional, deschide sau închide înregistrarea (doar administratori)
+Sign in in the web browser: {}	Autentificați-vă în browserul web: {}
+Signs in to the parts server behind Cloudflare Access in the web browser (managed OAuth) and saves the sign-in for this Windows user; OpenECraft, the command line and MCP use it	Se autentifică la serverul de piese din spatele Cloudflare Access în browserul web (OAuth gestionat) și salvează autentificarea pentru acest utilizator Windows; OpenECraft, linia de comandă și MCP o folosesc
 Start from a project template (list_project_templates: the bundled ones such as Machine or Motor starter direct on line, and those of the templates folder) or a template file	Pornire de la un șablon de proiect (list_project_templates: cele integrate, precum Mașină sau Demaror de motor cu pornire directă, și cele din folderul de șabloane) sau de la un fișier de șablon
 Start from a project template: a built-in one (Machine, Distribution board (IEC 61439), Empty (IEC 60204-1)) or a project file	Pornire de la un șablon de proiect: unul integrat (Machine, Distribution board (IEC 61439), Empty (IEC 60204-1)) sau un fișier de proiect
 Start from an example project (names: list_examples)	Pornește de la un proiect exemplu (nume: list_examples)

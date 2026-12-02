@@ -8,7 +8,7 @@ use openecraft_auth::server_config;
 use openecraft_parts::api::DEFAULT_PORT;
 use openecraft_parts::legal::LegalNotice;
 use serde::Deserialize;
-use std::net::SocketAddr;
+use std::net::{IpAddr, SocketAddr};
 use std::path::PathBuf;
 
 #[derive(Parser)]
@@ -55,6 +55,15 @@ pub struct Args {
     /// (`false`); without it administrators switch it on the web page.
     #[arg(long, env = "OPENECRAFT_DASHBOARD", value_parser = clap::builder::BoolishValueParser::new())]
     dashboard: Option<bool>,
+    /// Reverse proxy whose `CF-Connecting-IP` or `X-Forwarded-For` header names the
+    /// client (counted for failed sign-ins), e.g. `127.0.0.1` for cloudflared on this
+    /// machine; repeatable.
+    #[arg(long = "trusted-proxy", value_delimiter = ',')]
+    trusted_proxies: Vec<IpAddr>,
+    /// Path the server is also reached under behind a reverse proxy that sends it on,
+    /// e.g. `/parts` for `https://example.com/parts`; the root keeps working.
+    #[arg(long, env = "OPENECRAFT_BASE_PATH")]
+    base_path: Option<String>,
 }
 
 /// The configuration file: the options without `--config` and `--migrate-from`.
@@ -70,6 +79,8 @@ struct File {
     access: Option<PathBuf>,
     registration: Option<bool>,
     dashboard: Option<bool>,
+    trusted_proxies: Vec<IpAddr>,
+    base_path: Option<String>,
     /// The legal notice of the operator (`[legal]`; the variables `OPENECRAFT_LEGAL_…` win).
     legal: LegalNotice,
 }
@@ -91,6 +102,10 @@ pub struct Settings {
     pub registration: Option<bool>,
     /// Dashboard shown or hidden by the start options; `None`: as administrators set it.
     pub dashboard: Option<bool>,
+    /// Reverse proxies whose headers name the client.
+    pub trusted_proxies: Vec<IpAddr>,
+    /// Path the server is also reached under (`/parts`, no trailing slash).
+    pub base_path: Option<String>,
     /// The legal notice of the operator, shown by the web page.
     pub legal: LegalNotice,
 }
@@ -102,9 +117,15 @@ impl Settings {
             Some(path) => server_config::load(path)?,
             None => File::default(),
         };
-        let mut settings = Settings::merge(args, file);
+        let mut settings = Settings::checked(args, file)?;
         settings.legal = settings.legal.with_environment(|variable| std::env::var(variable).ok());
         Ok(settings)
+    }
+
+    /// [`Settings::merge`] with the settings that can be wrong checked.
+    fn checked(args: Args, file: File) -> Result<Settings, String> {
+        let base_path = openecraft_web::base_path::parse(args.base_path.as_deref().or(file.base_path.as_deref()).unwrap_or(""))?;
+        Ok(Settings { base_path, ..Settings::merge(args, file) })
     }
 
     fn merge(args: Args, file: File) -> Settings {
@@ -123,6 +144,8 @@ impl Settings {
             install_catalogs: if args.install_catalogs.is_empty() { file.install_catalogs } else { args.install_catalogs },
             registration: args.registration.or(file.registration),
             dashboard: args.dashboard.or(file.dashboard),
+            trusted_proxies: if args.trusted_proxies.is_empty() { file.trusted_proxies } else { args.trusted_proxies },
+            base_path: None,
             legal: file.legal,
             data,
             access,

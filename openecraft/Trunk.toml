@@ -1,6 +1,8 @@
 [build]
 target = "index.html"
 dist = "dist"
+# Relative addresses: the page works in any folder of a web server (/editor/).
+public_url = "./"
 
 [serve]
 addresses = ["127.0.0.1"]

@@ -462,3 +462,25 @@ fn the_legal_notice_is_set_the_same_way_everywhere() {
     assert!(read("installer/docker/editor-web.conf").contains("location = /config.js {\n        alias /tmp/openecraft/config.js;"));
     assert!(read("installer/docker/website.conf").contains("location = /editor/config.js {\n        alias /tmp/openecraft/config.js;"));
 }
+
+/// The servers a web editor starts with are set like the legal notice: in config.js
+/// beside the page, by the Docker images and in the documentation.
+#[test]
+fn the_servers_of_a_web_editor_are_set_the_same_way_everywhere() {
+    let read = |path: &str| std::fs::read_to_string(root().join(path)).unwrap_or_else(|e| panic!("{path}: {e}")).replace("\r\n", "\n");
+    let writer = read("installer/docker/website-config.sh");
+    let dockerfile = read("installer/docker/Dockerfile");
+    let editor_image = dockerfile.split("AS editor-web").nth(1).and_then(|rest| rest.split("\nFROM ").next()).expect("the image of the web editor");
+    let compose = read("installer/docker/compose.yaml");
+    let docs = read("docs/installation.md");
+    for (name, variable) in [("partsServer", "OPENECRAFT_PARTS_SERVER_URL"), ("projectServer", "OPENECRAFT_PROJECT_SERVER_URL")] {
+        for config in ["openecraft/config.js", "website/config.js"] {
+            let text = read(config);
+            assert!(text.contains(&format!("\n    {name}: \"")) && text.contains(variable), "{config}: {name}");
+        }
+        assert!(writer.contains(&format!("setting(\"    \", \"{name}\", \"{variable}\")")), "website-config.sh: {name}");
+        assert!(editor_image.contains(&format!("{variable}=")), "Dockerfile, editor-web: {variable}");
+        assert!(compose.contains(&format!("{variable}: ${{{variable}:-}}")), "compose.yaml: {variable}");
+        assert!(docs.contains(name) && docs.contains(variable), "docs/installation.md: {name}");
+    }
+}

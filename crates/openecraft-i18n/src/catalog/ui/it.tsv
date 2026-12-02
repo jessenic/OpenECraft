@@ -27,6 +27,7 @@ Clearance front	Distanza anteriore
 Clearance left	Distanza a sinistra
 Clearance right	Distanza a destra
 Click a face, edge or corner to look from there; drag to orbit	Fare clic su una faccia, uno spigolo o un angolo per guardare da lì; trascinare per orbitare
+Cloudflare Access asks for a sign-in: use Sign in with Cloudflare Access	Cloudflare Access richiede l'accesso: usa Accedi con Cloudflare Access
 Compared with {} parts of the server	Confrontato con {} articoli del server
 Compares the local parts with the parts server: newer versions, phase-out, discontinued and removed parts	Confronta gli articoli locali con il server articoli: versioni più recenti, articoli in dismissione, fuori produzione e rimossi
 Connect to a parts server and search.	Connettiti a un server articoli e avvia la ricerca.
@@ -109,6 +110,7 @@ Place by clicking into the view	Posiziona facendo clic nella vista
 Placing	Posizionamento
 Prices / other	Prezzi / altro
 Rear	Retro
+Remember sign-in	Ricorda l'accesso
 Remove all	Rimuovi tutto
 Remove picture	Rimuovi immagine
 Remove screenshot	Rimuovi lo screenshot
@@ -127,6 +129,7 @@ Save screenshot…	Salva lo screenshot…
 Save the file	Salva il file
 Saved part {}	Articolo {} salvato
 Saved the library {}	Libreria {} salvata
+Saves the sign-in securely for this Windows user; OpenECraft, the command line and MCP use it. Signing out removes it.	Salva l'accesso in modo sicuro per questo utente Windows; OpenECraft, la riga di comando e MCP lo usano. La disconnessione lo rimuove.
 Saving favorites…	Salvataggio dei preferiti…
 Saving {}…	Salvataggio di {}…
 Scale ×	Scala ×
@@ -138,7 +141,11 @@ Select a part to see its details.	Seleziona un articolo per visualizzarne i dett
 Select a row, then click into the view to place it.	Seleziona una riga, quindi fai clic nella vista per posizionarla.
 Server revision	Revisione del server
 Show everything (Home)	Mostra tutto (Home)
+Sign in with Cloudflare Access	Accedi con Cloudflare Access
+Sign in with Cloudflare Access in the web browser…	Accesso con Cloudflare Access nel browser web…
+Signed in with Cloudflare Access	Accesso eseguito con Cloudflare Access
 Signing out…	Disconnessione in corso…
+Signs in with Cloudflare Access in the web browser and saves the sign-in for this Windows user; OpenECraft, the command line and MCP use it. Signing out removes it.	Accede con Cloudflare Access nel browser web e salva l'accesso per questo utente Windows; OpenECraft, la riga di comando e MCP lo usano. La disconnessione lo rimuove.
 Smallest conductor the clamp takes (0: not known)	Conduttore più piccolo accettato dal morsetto (0: sconosciuto)
 Stands on the floor of a room	Poggia sul pavimento di un locale
 Stands on the floor of a room, like pumps, tanks and compressors	Poggia sul pavimento di un locale, come pompe, serbatoi e compressori

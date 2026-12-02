@@ -83,6 +83,9 @@ Check flap	Rückschlagklappe	Clapet anti-retour	Mariposa de retención
 Chimney	Schornstein	Cheminée	Chimenea
 Choose logo…	Logo wählen…	Choisir un logo…	Elegir logotipo…
 Closed	Geschlossen	Fermée	Cerrada
+Cloudflare Access did not issue a token ({})	Cloudflare Access hat kein Token ausgestellt ({})	Cloudflare Access n'a pas délivré de jeton ({})	Cloudflare Access no emitió ningún token ({})
+Cloudflare Access did not register OpenECraft ({})	Cloudflare Access hat OpenECraft nicht registriert ({})	Cloudflare Access n'a pas enregistré OpenECraft ({})	Cloudflare Access no registró OpenECraft ({})
+Cloudflare Access refused the sign-in: {}	Cloudflare Access hat die Anmeldung abgelehnt: {}	Cloudflare Access a refusé la connexion : {}	Cloudflare Access rechazó el inicio de sesión: {}
 Complete power units	Komplettaggregate	Unités complètes	Unidades de motor completas
 Components: {}	Komponenten: {}	Composants : {}	Componentes: {}
 Compressed air filters	Druckluftfilter	Filtres à air comprimé	Filtros de aire comprimido
@@ -487,11 +490,13 @@ Sign out everywhere	Überall abmelden	Déconnecter partout	Cerrar todas las sesi
 Sign out {} on all devices?	{} auf allen Geräten abmelden?	Déconnecter {} sur tous les appareils ?	¿Cerrar la sesión de {} en todos los dispositivos?
 Sign-in needed to read	Lesen nur nach Anmeldung	Connexion requise pour lire	Se requiere iniciar sesión para leer
 Sign-in needed to view	Anmeldung zum Ansehen nötig	Connexion nécessaire pour consulter	Inicio de sesión necesario para ver
+Sign-in with Cloudflare Access is not available on this system	Die Anmeldung mit Cloudflare Access ist auf diesem System nicht verfügbar	La connexion avec Cloudflare Access n'est pas disponible sur ce système	El inicio de sesión con Cloudflare Access no está disponible en este sistema
 Signal device	Meldegerät	Appareil de signalisation	Dispositivo de señalización
 Signal device, acoustic	Meldeeinrichtung, akustisch	Unité d'alarme, acoustique	Dispositivo de avisos acústicos
 Signal device, optical	Meldeeinrichtung, optisch	Unité d'alarme, optique	Dispositivo de avisos ópticos
 Signature	Unterschrift	Signature	Firma
 Signed in	Angemeldet	Connectés	Con sesión abierta
+Signed in with Cloudflare Access. You can close this window and go back to OpenECraft.	Mit Cloudflare Access angemeldet. Sie können dieses Fenster schließen und zu OpenECraft zurückkehren.	Connecté avec Cloudflare Access. Vous pouvez fermer cette fenêtre et revenir à OpenECraft.	Sesión iniciada con Cloudflare Access. Puede cerrar esta ventana y volver a OpenECraft.
 Silencers	Schalldämpfer	Amortisseurs	Silenciadores
 Silo	Silo	Silo	Silo
 Single-phase motor	Wechselstrommotor	Moteur monophasé	Motor monofásico
@@ -533,6 +538,8 @@ The ZIP archive is no enclosure package: it has no bill of materials (bill-of-ma
 The access settings would leave nobody who manages users	Mit diesen Zugriffseinstellungen könnte niemand mehr Benutzer verwalten	Avec ces paramètres d'accès, plus personne ne pourrait gérer les utilisateurs	Con esta configuración de acceso nadie podría gestionar los usuarios
 The access token is only needed for changes; it is not stored.	Das Zugriffstoken wird nur für Änderungen benötigt; es wird nicht gespeichert.	Le jeton d'accès n'est nécessaire que pour les modifications ; il n'est pas enregistré.	El token de acceso solo se necesita para los cambios; no se guarda.
 The address must start with ldap:// or ldaps://	Die Adresse muss mit ldap:// oder ldaps:// beginnen	L'adresse doit commencer par ldap:// ou ldaps://	La dirección debe empezar por ldap:// o ldaps://
+The answer does not belong to this sign-in	Die Antwort gehört nicht zu dieser Anmeldung	La réponse n'appartient pas à cette connexion	La respuesta no pertenece a este inicio de sesión
+The answer of the sign-in has no code	Die Antwort der Anmeldung enthält keinen Code	La réponse de la connexion ne contient pas de code	La respuesta del inicio de sesión no tiene código
 The bill of materials of the enclosure package lists no parts	Die Stückliste des Gehäusepakets enthält keine Artikel	La nomenclature du paquet d'enveloppe ne contient aucun article	La lista de materiales del paquete de envolvente no contiene artículos
 The catalogs with their manufacturer, version and description.	Die Kataloge mit Hersteller, Version und Beschreibung.	Les catalogues avec leur fabricant, leur version et leur description.	Los catálogos con su fabricante, versión y descripción.
 The checksum of {} does not match: the download is damaged	Die Prüfsumme von {} stimmt nicht: der Download ist beschädigt	La somme de contrôle de {} ne correspond pas : le téléchargement est endommagé	La suma de comprobación de {} no coincide: la descarga está dañada
@@ -559,9 +566,15 @@ The roles given here apply to this project; deny takes the rights of the role aw
 The roles, the grants, the groups and the access without sign-in, with the version of the server. Restoring replaces the roles and grants and adds the groups; the directories stay as set up on the server.	Die Rollen, die Zuweisungen, die Gruppen und der Zugriff ohne Anmeldung, mit der Version des Servers. Wiederherstellen ersetzt die Rollen und Zuweisungen und fügt die Gruppen hinzu; die Verzeichnisdienste bleiben, wie sie auf dem Server eingerichtet sind.	Les rôles, les attributions, les groupes et l'accès sans connexion, avec la version du serveur. La restauration remplace les rôles et les attributions et ajoute les groupes ; les annuaires restent tels que configurés sur le serveur.	Los roles, las asignaciones, los grupos y el acceso sin inicio de sesión, con la versión del servidor. Restaurar sustituye los roles y asignaciones y añade los grupos; los directorios quedan como están configurados en el servidor.
 The server cannot be reached	Der Server ist nicht erreichbar	Le serveur est injoignable	No se puede acceder al servidor
 The server keeps the last {} ended sessions.	Der Server behält die letzten {} beendeten Sitzungen.	Le serveur conserve les {} dernières sessions terminées.	El servidor conserva las últimas {} sesiones finalizadas.
+The server offers no sign-in with Cloudflare Access ({})	Der Server bietet keine Anmeldung mit Cloudflare Access an ({})	Le serveur ne propose pas de connexion avec Cloudflare Access ({})	El servidor no ofrece inicio de sesión con Cloudflare Access ({})
 The server records who changed a part and when (the history of the part).	Der Server hält fest, wer einen Artikel wann geändert hat (die Historie des Artikels).	Le serveur enregistre qui a modifié un article et quand (l'historique de l'article).	El servidor registra quién modificó un artículo y cuándo (el historial del artículo).
 The server records who works on which project and when: the open sessions, the locked pages and the latest ended sessions with their saves. The other users of a project see who has locked a page; administrators see the sessions.	Der Server hält fest, wer wann an welchem Projekt arbeitet: die offenen Sitzungen, die gesperrten Seiten und die letzten beendeten Sitzungen mit ihren Speichervorgängen. Die anderen Benutzer eines Projekts sehen, wer eine Seite gesperrt hat; Administratoren sehen die Sitzungen.	Le serveur enregistre qui travaille sur quel projet et quand : les sessions ouvertes, les pages verrouillées et les dernières sessions terminées avec leurs enregistrements. Les autres utilisateurs d'un projet voient qui a verrouillé une page ; les administrateurs voient les sessions.	El servidor registra quién trabaja en qué proyecto y cuándo: las sesiones abiertas, las páginas bloqueadas y las últimas sesiones terminadas con sus guardados. Los demás usuarios de un proyecto ven quién ha bloqueado una página; los administradores ven las sesiones.
 The server sent no text	Der Server hat keinen Text gesendet	Le serveur n'a pas envoyé de texte	El servidor no ha enviado texto
+The sign-in in the web browser was not finished in time	Die Anmeldung im Webbrowser wurde nicht rechtzeitig abgeschlossen	La connexion dans le navigateur web n'a pas été terminée à temps	El inicio de sesión en el navegador web no se terminó a tiempo
+The sign-in server of Cloudflare Access does not register clients	Der Anmeldeserver von Cloudflare Access registriert keine Clients	Le serveur de connexion de Cloudflare Access n'enregistre pas de clients	El servidor de inicio de sesión de Cloudflare Access no registra clientes
+The sign-in server of Cloudflare Access does not support PKCE (S256)	Der Anmeldeserver von Cloudflare Access unterstützt kein PKCE (S256)	Le serveur de connexion de Cloudflare Access ne prend pas en charge PKCE (S256)	El servidor de inicio de sesión de Cloudflare Access no admite PKCE (S256)
+The sign-in was cancelled	Die Anmeldung wurde abgebrochen	La connexion a été annulée	Se canceló el inicio de sesión
+The sign-in with Cloudflare Access cannot be saved for this server	Die Anmeldung mit Cloudflare Access kann für diesen Server nicht gespeichert werden	La connexion avec Cloudflare Access ne peut pas être enregistrée pour ce serveur	El inicio de sesión con Cloudflare Access no se puede guardar para este servidor
 The test failed	Der Test ist fehlgeschlagen	Le test a échoué	La prueba falló
 The test succeeded	Der Test war erfolgreich	Le test a réussi	La prueba se realizó con éxito
 The upload is finished	Das Hochladen ist abgeschlossen	L'envoi est terminé	La subida ha terminado

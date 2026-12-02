@@ -31,6 +31,7 @@ Changes project properties in many project files at once (fields name, descripti
 Changes the number of a part on the parts server	부품 서버에서 부품의 번호를 변경합니다
 Check scheme file (JSON)	검사 스키마 파일(JSON)
 Check-in comment	체크 인 설명
+Cloudflare Access is only in front of an OpenECraft parts server	Cloudflare Access는 OpenECraft 부품 서버 앞에만 있습니다
 Column mapping {field code: column name} (added to the profile's)	열 매핑 {필드 코드: 열 이름}(프로필의 매핑에 추가됨)
 Comment stored in the archive	아카이브에 저장되는 설명
 Compares the project parts with the parts server: newer versions, phase-out, discontinued and removed parts	프로젝트 부품을 부품 서버와 비교합니다: 최신 버전, 단종 예정, 단종 및 제거된 부품
@@ -200,6 +201,7 @@ Remove the grants of the user or group (only of this role and scope, if given)	�
 Remove the parts assigned so far	지금까지 지정된 부품 제거
 Removes a file from a part on the parts server	부품 서버의 부품에서 파일을 제거합니다
 Removes a macro, or one of its further variants, from a macro library file	매크로 라이브러리 파일에서 매크로 또는 그 추가 변형 중 하나를 제거합니다
+Removes the sign-in with Cloudflare Access saved for the parts server	부품 서버용으로 저장된 Cloudflare Access 로그인을 삭제합니다
 Replace a template of the same name	같은 이름의 템플릿 교체
 Replace the file at path if it exists	path에 파일이 있으면 바꾸기
 Replace the project parts by their newer server versions	프로젝트 부품을 최신 서버 버전으로 대체
@@ -232,6 +234,8 @@ Shows the manifest of a project archive	프로젝트 아카이브의 매니페�
 Shows the project properties, file, number of pages and devices and the check result	프로젝트 속성, 파일, 페이지 및 장치 수와 검사 결과를 표시합니다
 Shows the roles, grants and directories of the parts server, optionally setting the role of anonymous requests (administrators only)	부품 서버의 역할, 권한 부여 및 디렉터리 서비스를 표시하고, 선택적으로 익명 요청의 역할을 설정합니다(관리자 전용)
 Shows whether users may register themselves on the parts server (as readers), optionally opening or closing the registration (administrators only)	사용자가 부품 서버에 직접 가입할 수 있는지(읽기 사용자로) 표시하고 필요하면 가입을 열거나 닫습니다(관리자만)
+Sign in in the web browser: {}	웹 브라우저에서 로그인하세요: {}
+Signs in to the parts server behind Cloudflare Access in the web browser (managed OAuth) and saves the sign-in for this Windows user; OpenECraft, the command line and MCP use it	웹 브라우저에서 Cloudflare Access 뒤의 부품 서버에 로그인하고(관리형 OAuth) 이 Windows 사용자의 로그인을 저장합니다. OpenECraft, 명령줄, MCP가 이를 사용합니다
 Start from a project template (list_project_templates: the bundled ones such as Machine or Motor starter direct on line, and those of the templates folder) or a template file	프로젝트 템플릿(list_project_templates: 기계, 모터 기동기(직입 기동) 등 기본 제공 템플릿과 템플릿 폴더의 템플릿) 또는 템플릿 파일에서 시작
 Start from a project template: a built-in one (Machine, Distribution board (IEC 61439), Empty (IEC 60204-1)) or a project file	프로젝트 템플릿으로 시작: 기본 제공 템플릿(Machine, Distribution board (IEC 61439), Empty (IEC 60204-1)) 또는 프로젝트 파일
 Start from an example project (names: list_examples)	예제 프로젝트에서 시작 (이름: list_examples)

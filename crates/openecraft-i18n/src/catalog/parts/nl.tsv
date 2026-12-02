@@ -83,6 +83,9 @@ Check flap	Terugslagklep
 Chimney	Schoorsteen
 Choose logo…	Logo kiezen…
 Closed	Gesloten
+Cloudflare Access did not issue a token ({})	Cloudflare Access heeft geen token uitgegeven ({})
+Cloudflare Access did not register OpenECraft ({})	Cloudflare Access heeft OpenECraft niet geregistreerd ({})
+Cloudflare Access refused the sign-in: {}	Cloudflare Access heeft de aanmelding geweigerd: {}
 Complete power units	Complete aggregaten
 Components: {}	Componenten: {}
 Compressed air filters	Persluchtfilters
@@ -478,11 +481,13 @@ Sign out everywhere	Overal afmelden
 Sign out {} on all devices?	{} op alle apparaten afmelden?
 Sign-in needed to read	Aanmelden vereist om te lezen
 Sign-in needed to view	Aanmelden vereist om te bekijken
+Sign-in with Cloudflare Access is not available on this system	Aanmelden met Cloudflare Access is op dit systeem niet beschikbaar
 Signal device	Signaleringsapparaat
 Signal device, acoustic	Signaalapparaat, akoestisch
 Signal device, optical	Signaalapparaat, optisch
 Signature	Handtekening
 Signed in	Aangemeld
+Signed in with Cloudflare Access. You can close this window and go back to OpenECraft.	Aangemeld met Cloudflare Access. U kunt dit venster sluiten en teruggaan naar OpenECraft.
 Silencers	Geluiddempers
 Silo	Silo
 Single-phase motor	Eenfasemotor
@@ -524,6 +529,8 @@ The ZIP archive is no enclosure package: it has no bill of materials (bill-of-ma
 The access settings would leave nobody who manages users	Met deze toegangsinstellingen kan niemand meer gebruikers beheren
 The access token is only needed for changes; it is not stored.	Het toegangstoken is alleen nodig voor wijzigingen; het wordt niet opgeslagen.
 The address must start with ldap:// or ldaps://	Het adres moet beginnen met ldap:// of ldaps://
+The answer does not belong to this sign-in	Het antwoord hoort niet bij deze aanmelding
+The answer of the sign-in has no code	Het antwoord van de aanmelding bevat geen code
 The bill of materials of the enclosure package lists no parts	De stuklijst van het behuizingspakket bevat geen artikelen
 The catalogs with their manufacturer, version and description.	De catalogi met hun fabrikant, versie en beschrijving.
 The checksum of {} does not match: the download is damaged	De controlesom van {} klopt niet: de download is beschadigd
@@ -549,9 +556,15 @@ The roles given here apply to this project; deny takes the rights of the role aw
 The roles, the grants, the groups and the access without sign-in, with the version of the server. Restoring replaces the roles and grants and adds the groups; the directories stay as set up on the server.	De rollen, de toekenningen, de groepen en de toegang zonder aanmelding, met de versie van de server. Herstellen vervangt de rollen en toekenningen en voegt de groepen toe; de directoryservices blijven zoals ingesteld op de server.
 The server cannot be reached	De server is niet bereikbaar
 The server keeps the last {} ended sessions.	De server bewaart de laatste {} beëindigde sessies.
+The server offers no sign-in with Cloudflare Access ({})	De server biedt geen aanmelding met Cloudflare Access ({})
 The server records who changed a part and when (the history of the part).	De server legt vast wie een artikel heeft gewijzigd en wanneer (de geschiedenis van het artikel).
 The server records who works on which project and when: the open sessions, the locked pages and the latest ended sessions with their saves. The other users of a project see who has locked a page; administrators see the sessions.	De server legt vast wie wanneer aan welk project werkt: de open sessies, de vergrendelde pagina's en de laatste beëindigde sessies met hun opslagen. De andere gebruikers van een project zien wie een pagina heeft vergrendeld; beheerders zien de sessies.
 The server sent no text	De server heeft geen tekst verzonden
+The sign-in in the web browser was not finished in time	De aanmelding in de webbrowser is niet op tijd voltooid
+The sign-in server of Cloudflare Access does not register clients	De aanmeldserver van Cloudflare Access registreert geen clients
+The sign-in server of Cloudflare Access does not support PKCE (S256)	De aanmeldserver van Cloudflare Access ondersteunt geen PKCE (S256)
+The sign-in was cancelled	De aanmelding is geannuleerd
+The sign-in with Cloudflare Access cannot be saved for this server	De aanmelding met Cloudflare Access kan voor deze server niet worden opgeslagen
 The test failed	De test is mislukt
 The test succeeded	De test is geslaagd
 The upload is finished	Het uploaden is voltooid

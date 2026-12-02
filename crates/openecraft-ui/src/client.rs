@@ -6,11 +6,13 @@
 
 use openecraft_i18n::{tr, tr_fmt};
 use openecraft_client::{check, decode, decode_found, ehttp, Call, Connection, Endpoint, PortalKind};
+use openecraft_client::access::{self, Source};
 use openecraft_client::credentials::{self, CredentialStore, SystemCredentialStore};
 use openecraft_parts::api::{Accessories, ImportResult, PartList, PartQuery, ServerInfo, Session, UserUpdate};
 use openecraft_parts::portal::{AttachmentKind, Catalog, HistoryEntry, SearchResult, User};
 use openecraft_parts::Part;
 use std::collections::HashMap;
+use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::{Arc, Mutex, OnceLock};
 
 /// Result of a finished request.
@@ -41,6 +43,8 @@ pub enum Reply {
     CatalogDeleted(String, Result<(), String>),
     SignedIn(Result<Session, String>),
     SignedOut,
+    /// The sign-in with Cloudflare Access in the web browser ended.
+    AccessSignedIn(Result<(), String>),
     Favorites(Result<Vec<String>, String>),
     Users(Result<Vec<User>, String>),
     UserSaved(Result<User, String>),
@@ -59,6 +63,12 @@ pub struct CheckedConnection {
     generation: u64,
     result: Result<ServerInfo, String>,
     warning: Option<String>,
+    /// The parts server sign-in saved on this computer that the check used.
+    saved_token: Option<String>,
+    /// Cloudflare Access asked for a sign-in.
+    challenge: bool,
+    /// The check used the sign-in with Cloudflare Access.
+    via_access: bool,
 }
 
 impl std::fmt::Debug for CheckedConnection {
@@ -95,6 +105,7 @@ impl Reply {
             | Reply::CatalogSaved(Err(e))
             | Reply::CatalogDeleted(_, Err(e))
             | Reply::SignedIn(Err(e))
+            | Reply::AccessSignedIn(Err(e))
             | Reply::Favorites(Err(e))
             | Reply::Users(Err(e))
             | Reply::UserSaved(Err(e))
@@ -136,6 +147,7 @@ impl Reply {
             Reply::CatalogDeleted(id, Ok(())) => tr_fmt!("Deleted catalog {}", id),
             Reply::SignedIn(Ok(s)) => tr_fmt!("Signed in as {} ({})", s.user.name, tr(s.user.role.title())),
             Reply::SignedOut => tr("Signed out").to_string(),
+            Reply::AccessSignedIn(Ok(())) => tr("Signed in with Cloudflare Access").to_string(),
             Reply::Favorites(Ok(f)) => tr_fmt!("{} favorites", f.len()),
             Reply::Users(Ok(u)) => tr_fmt!("{} users", u.len()),
             Reply::UserSaved(Ok(u)) => tr_fmt!("Saved user {}", u.name),
@@ -152,20 +164,29 @@ impl Reply {
 /// One lazy credential lookup shared by concurrent requests for this selection.
 /// Only background workers initialize it, including the Credential Manager read.
 #[derive(Clone)]
+/// A sign-in with Cloudflare Access is looked up again for every request, as its
+/// access token is renewed every few minutes.
 struct CredentialCache {
     selection: Connection,
-    resolved: Arc<OnceLock<Result<Connection, String>>>,
+    resolved: Arc<OnceLock<Result<(Connection, Source), String>>>,
 }
 
 impl CredentialCache {
-    fn resolve(&self, store: &impl CredentialStore) -> Result<Connection, String> {
-        let Connection::Eplan(endpoint) = &self.selection else { return Ok(self.selection.clone()); };
-        if !endpoint.token.trim().is_empty() { return Ok(self.selection.clone()); }
-        self.resolved.get_or_init(|| credentials::connection_with_store(PortalKind::Eplan, &endpoint.url, &endpoint.token, store)).clone()
+    fn resolve(&self, store: &impl CredentialStore) -> Result<(Connection, Source), String> {
+        let (url, token) = match &self.selection {
+            Connection::Eplan(e) => (&e.url, &e.token),
+            Connection::Parts(e) => (&e.url, &e.token),
+        };
+        if !token.trim().is_empty() { return Ok((self.selection.clone(), Source::Given)); }
+        let lookup = || access::connection(self.selection.kind(), url, token, store, &crate::io::fetch_blocking);
+        match self.resolved.get_or_init(lookup) {
+            Ok((_, Source::Access)) => lookup(),
+            resolved => resolved.clone(),
+        }
     }
 
     fn call<T: 'static>(&self, store: &impl CredentialStore, build: impl FnOnce(Connection) -> Call<T>) -> Result<Call<T>, String> {
-        self.resolve(store).map(build)
+        self.resolve(store).map(|(connection, _)| build(connection))
     }
 }
 
@@ -179,6 +200,13 @@ pub struct ServerClient {
     pub token: String,
     /// Explicit opt-in; never persisted with application settings.
     pub remember_pat: bool,
+    /// Sign-ins to a parts server are saved for this Windows user (OpenECraft, the
+    /// command line and MCP use them) and removed on signing out.
+    pub remember_sign_in: bool,
+    /// Cloudflare Access in front of the server asked for a sign-in (last check).
+    pub access_offered: bool,
+    /// Requests use the sign-in with Cloudflare Access saved on this computer.
+    via_access: bool,
     cached_connection: Option<CredentialCache>,
     check_generation: u64,
     pub info: Option<ServerInfo>,
@@ -202,6 +230,9 @@ impl Default for ServerClient {
             url,
             token,
             remember_pat: false,
+            remember_sign_in: true,
+            access_offered: false,
+            via_access: false,
             cached_connection: None,
             check_generation: 0,
             info: None,
@@ -325,6 +356,17 @@ impl ServerClient {
     ) {
         let deliver = self.begin_request(ctx, status);
         match call {
+            // The access token of the sign-in with Cloudflare Access, renewed if needed.
+            Ok(mut call) if self.via_access && self.token.trim().is_empty() => {
+                let url = self.url.clone();
+                crate::io::background(move || {
+                    if let Ok(Some(token)) = access::bearer(&url, &SystemCredentialStore, &crate::io::fetch_blocking, access::now()) {
+                        call.request.headers.headers.retain(|(k, _)| !k.eq_ignore_ascii_case("authorization"));
+                        call.request.headers.insert("Authorization", format!("Bearer {token}"));
+                    }
+                    call.fetch(move |result| deliver(wrap(result)));
+                });
+            }
             Ok(call) => call.fetch(move |result| deliver(wrap(result))),
             Err(e) => deliver(wrap(Err(e))),
         }
@@ -387,18 +429,66 @@ impl ServerClient {
         let deliver = self.begin_request(ctx, tr("Connecting…").into());
         // Explicit checks refresh the same cache used by ordinary requests.
         crate::io::background(move || {
-            let connection = cache.resolve(&SystemCredentialStore);
+            let resolved = cache.resolve(&SystemCredentialStore);
+            let source = resolved.as_ref().ok().map(|(_, source)| *source);
+            let connection = resolved.map(|(connection, _)| connection);
+            // A saved sign-in (of the server, or with Cloudflare Access) that ended is
+            // forgotten; the check goes on without it.
+            let saved_sign_in = matches!(&connection, Ok(Connection::Parts(e)) if !e.token.is_empty() && matches!(source, Some(Source::Saved | Source::Access)));
+            let via_access = source == Some(Source::Access);
+            let saved = match &connection {
+                Ok(Connection::Parts(e)) if saved_sign_in && !via_access => Some(e.token.clone()),
+                _ => None,
+            };
+            let ended = Arc::new(AtomicBool::new(false));
+            let challenge = Arc::new(AtomicBool::new(false));
+            let plain = (Connection::new(kind, &url, ""), url.clone(), ended.clone(), challenge.clone());
             let explicit = (remember && kind == PortalKind::Eplan && !token.trim().is_empty())
                 .then_some(openecraft_client::EplanEndpoint { url, token });
-            let finish = move |result| {
-                let (result, warning) = match credentials::remember_verified(result, explicit.as_ref(), &SystemCredentialStore) {
-                    Ok((info, warning)) => (Ok(info), warning),
-                    Err(error) => (Err(error), None),
-                };
-                let check = CheckedConnection { selection, generation, result, warning };
-                deliver(Reply::Checked(Box::new(check)));
+            let finish = {
+                let (ended, challenge) = (ended.clone(), challenge.clone());
+                move |result| {
+                    let (result, warning) = match credentials::remember_verified(result, explicit.as_ref(), &SystemCredentialStore) {
+                        Ok((info, warning)) => (Ok(info), warning),
+                        Err(error) => (Err(error), None),
+                    };
+                    let ended = ended.load(Ordering::SeqCst);
+                    let saved_token = saved.filter(|_| !ended);
+                    let challenge = challenge.load(Ordering::SeqCst);
+                    let via_access = via_access && !ended;
+                    let check = CheckedConnection { selection, generation, result, warning, saved_token, challenge, via_access };
+                    deliver(Reply::Checked(Box::new(check)));
+                }
             };
-            match connection { Ok(connection) => connection.info().fetch(finish), Err(error) => finish(Err(error)) }
+            match connection {
+                Ok(connection) if saved_sign_in => {
+                    let (without, url, ended, again) = plain;
+                    info_call(&connection, challenge).or_on_status(401, move || {
+                        if via_access {
+                            let _ = access::forget(&url, &SystemCredentialStore);
+                        } else {
+                            let _ = SystemCredentialStore.forget_sign_in(&url);
+                        }
+                        ended.store(true, Ordering::SeqCst);
+                        info_call(&without, again)
+                    }).fetch(finish)
+                }
+                Ok(connection) => info_call(&connection, challenge).fetch(finish),
+                Err(error) => finish(Err(error)),
+            }
+        });
+    }
+
+    /// Signs in to the parts server behind Cloudflare Access in the web browser; the
+    /// sign-in is saved for this Windows user. Answered with [`Reply::AccessSignedIn`].
+    pub fn sign_in_access(&mut self, ctx: &egui::Context) {
+        let url = self.url.clone();
+        let browser = ctx.clone();
+        let deliver = self.begin_request(ctx, tr("Sign in with Cloudflare Access in the web browser…").into());
+        crate::io::background(move || {
+            let open = |page: &str| browser.open_url(egui::OpenUrl::new_tab(page));
+            let result = access::sign_in(&url, &SystemCredentialStore, &crate::io::fetch_blocking, &open, &|| false);
+            deliver(Reply::AccessSignedIn(result));
         });
     }
 
@@ -591,13 +681,22 @@ impl ServerClient {
     /// Takes the finished requests and updates `status`, `info` and the token.
     pub fn poll(&mut self) -> Vec<Reply> {
         let replies: Vec<Reply> = self.inbox.lock().map(|mut i| std::mem::take(&mut *i)).unwrap_or_default();
+        let mut current = Vec::with_capacity(replies.len());
         for reply in &replies {
             self.pending = self.pending.saturating_sub(1);
             if let Reply::Checked(check) = reply {
                 // Ignore metadata from checks superseded by endpoint/token edits
                 // or a later check/forget action.
-                if check.generation != self.check_generation || check.selection != self.connection() { continue; }
+                let fresh = check.generation == self.check_generation && check.selection == self.connection();
+                current.push(fresh);
+                if !fresh { continue; }
                 self.info = check.result.as_ref().ok().cloned();
+                self.access_offered = check.challenge;
+                self.via_access = check.via_access && check.result.is_ok();
+                if let (Ok(_), Some(token)) = (&check.result, &check.saved_token) {
+                    self.token = token.clone();
+                    self.cached_connection = None;
+                }
             }
             let found = match reply {
                 Reply::Search(Ok(r)) | Reply::Versions(Ok(r)) => r.parts.as_slice(),
@@ -615,13 +714,36 @@ impl ServerClient {
                     if let Some(info) = &mut self.info {
                         info.user = Some(session.user.clone());
                     }
+                    if self.kind == PortalKind::OpenECraft {
+                        let (url, token, remember) = (self.url.clone(), session.token.clone(), self.remember_sign_in);
+                        crate::io::background(move || {
+                            let stored = if remember { SystemCredentialStore.save_sign_in(&url, &token) } else { SystemCredentialStore.forget_sign_in(&url) };
+                            if let Err(e) = stored {
+                                log::warn!("{e}");
+                            }
+                        });
+                    }
                 }
                 Reply::SignedOut => {
                     self.token.clear();
+                    self.via_access = false;
+                    self.cached_connection = None;
                     if let Some(info) = &mut self.info {
                         info.user = None;
                     }
+                    if self.kind == PortalKind::OpenECraft {
+                        let url = self.url.clone();
+                        crate::io::background(move || {
+                            if let Err(e) = SystemCredentialStore.forget_sign_in(&url) {
+                                log::warn!("{e}");
+                            }
+                            if let Err(e) = access::forget(&url, &SystemCredentialStore) {
+                                log::warn!("{e}");
+                            }
+                        });
+                    }
                 }
+                Reply::AccessSignedIn(Ok(())) => self.cached_connection = None,
                 _ => {}
             }
             // Details and logos load in the background, beside what the status shows.
@@ -629,11 +751,18 @@ impl ServerClient {
                 self.status = reply.describe();
                 self.failed = reply.error().is_some();
             }
+            // Access answers `invalid_token` to any request without its sign-in.
+            if let Reply::Checked(check) = reply {
+                if check.challenge && check.result.is_err() {
+                    self.status = tr("Cloudflare Access asks for a sign-in: use Sign in with Cloudflare Access").to_string();
+                }
+            }
         }
         // Keep the public Info notification used by the parts manager to reload
         // parts and catalogs; credential details stay inside this client.
+        let mut current = current.into_iter();
         replies.into_iter().filter_map(|reply| match reply {
-            Reply::Checked(check) if check.generation == self.check_generation && check.selection == self.connection() => Some(Reply::Info(check.result)),
+            Reply::Checked(check) if current.next().unwrap_or(false) => Some(Reply::Info(check.result)),
             Reply::Checked(_) => None,
             reply => Some(reply),
         }).collect()
@@ -642,6 +771,19 @@ impl ServerClient {
     /// True if the status line shows an error.
     pub fn failed(&self) -> bool {
         self.failed
+    }
+}
+
+/// The info of the server; notes whether Cloudflare Access asked for a sign-in.
+fn info_call(connection: &Connection, challenge: Arc<AtomicBool>) -> Call<ServerInfo> {
+    match connection {
+        Connection::Parts(e) => Call::new(e.info(), move |response| {
+            if access::is_challenge(&response) {
+                challenge.store(true, Ordering::SeqCst);
+            }
+            decode(response)
+        }),
+        connection => connection.info(),
     }
 }
 

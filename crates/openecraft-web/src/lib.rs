@@ -5,6 +5,7 @@
 //! loads them before its own scripts. Its texts are written in English and translated
 //! through [`WebTexts`] (`GET /api/v1/texts?lang=de`).
 
+pub mod base_path;
 mod page;
 
 pub use page::*;

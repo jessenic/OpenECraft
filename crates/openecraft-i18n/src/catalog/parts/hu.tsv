@@ -83,6 +83,9 @@ Check flap	Visszacsapó csappantyú
 Chimney	Kémény
 Choose logo…	Logó kiválasztása…
 Closed	Bezárva
+Cloudflare Access did not issue a token ({})	A Cloudflare Access nem adott ki tokent ({})
+Cloudflare Access did not register OpenECraft ({})	A Cloudflare Access nem regisztrálta az OpenECraftot ({})
+Cloudflare Access refused the sign-in: {}	A Cloudflare Access elutasította a bejelentkezést: {}
 Complete power units	Komplett aggregátok
 Components: {}	Alkotóelemek: {}
 Compressed air filters	Sűrítettlevegő-szűrők
@@ -478,11 +481,13 @@ Sign out everywhere	Kijelentkeztetés mindenhol
 Sign out {} on all devices?	Kijelentkezteti a(z) {} felhasználót minden eszközön?
 Sign-in needed to read	Az olvasáshoz bejelentkezés szükséges
 Sign-in needed to view	A megtekintéshez bejelentkezés szükséges
+Sign-in with Cloudflare Access is not available on this system	A Cloudflare Access-bejelentkezés nem érhető el ezen a rendszeren
 Signal device	Jelzőkészülék
 Signal device, acoustic	Jelzőkészülék, akusztikus
 Signal device, optical	Jelzőkészülék, optikai
 Signature	Aláírás
 Signed in	Bejelentkezve
+Signed in with Cloudflare Access. You can close this window and go back to OpenECraft.	Bejelentkezve: Cloudflare Access. Bezárhatja ezt az ablakot, és visszatérhet az OpenECrafthoz.
 Silencers	Hangtompítók
 Silo	Siló
 Single-phase motor	Egyfázisú motor
@@ -524,6 +529,8 @@ The ZIP archive is no enclosure package: it has no bill of materials (bill-of-ma
 The access settings would leave nobody who manages users	Ezekkel a hozzáférési beállításokkal senki sem tudná kezelni a felhasználókat
 The access token is only needed for changes; it is not stored.	A hozzáférési token csak a módosításokhoz szükséges; nem tárolódik.
 The address must start with ldap:// or ldaps://	A címnek ldap:// vagy ldaps:// kezdetűnek kell lennie
+The answer does not belong to this sign-in	A válasz nem ehhez a bejelentkezéshez tartozik
+The answer of the sign-in has no code	A bejelentkezés válaszában nincs kód
 The bill of materials of the enclosure package lists no parts	A szekrénycsomag anyagjegyzéke nem tartalmaz alkatrészeket
 The catalogs with their manufacturer, version and description.	A katalógusok a gyártójukkal, verziójukkal és leírásukkal.
 The checksum of {} does not match: the download is damaged	A(z) {} ellenőrzőösszege nem egyezik: a letöltés sérült
@@ -549,9 +556,15 @@ The roles given here apply to this project; deny takes the rights of the role aw
 The roles, the grants, the groups and the access without sign-in, with the version of the server. Restoring replaces the roles and grants and adds the groups; the directories stay as set up on the server.	A szerepkörök, a hozzárendelések, a csoportok és a bejelentkezés nélküli hozzáférés, a kiszolgáló verziójával. A visszaállítás lecseréli a szerepköröket és hozzárendeléseket, és hozzáadja a csoportokat; a címtárak úgy maradnak, ahogy a kiszolgálón be vannak állítva.
 The server cannot be reached	A szerver nem érhető el
 The server keeps the last {} ended sessions.	A szerver az utolsó {} befejezett munkamenetet őrzi meg.
+The server offers no sign-in with Cloudflare Access ({})	A kiszolgáló nem kínál Cloudflare Access-bejelentkezést ({})
 The server records who changed a part and when (the history of the part).	A szerver rögzíti, hogy ki és mikor módosított egy alkatrészt (az alkatrész előzményei).
 The server records who works on which project and when: the open sessions, the locked pages and the latest ended sessions with their saves. The other users of a project see who has locked a page; administrators see the sessions.	A szerver rögzíti, hogy ki melyik projekten és mikor dolgozik: a nyitott munkameneteket, a zárolt oldalakat és a legutóbb befejezett munkameneteket a mentéseikkel együtt. A projekt többi felhasználója látja, hogy ki zárolt egy oldalt; a rendszergazdák látják a munkameneteket.
 The server sent no text	A szerver nem küldött szöveget
+The sign-in in the web browser was not finished in time	A bejelentkezés a webböngészőben nem fejeződött be időben
+The sign-in server of Cloudflare Access does not register clients	A Cloudflare Access bejelentkezési kiszolgálója nem regisztrál klienseket
+The sign-in server of Cloudflare Access does not support PKCE (S256)	A Cloudflare Access bejelentkezési kiszolgálója nem támogatja a PKCE-t (S256)
+The sign-in was cancelled	A bejelentkezés megszakadt
+The sign-in with Cloudflare Access cannot be saved for this server	A Cloudflare Access-bejelentkezés nem menthető ehhez a kiszolgálóhoz
 The test failed	A teszt nem sikerült
 The test succeeded	A teszt sikerült
 The upload is finished	A feltöltés befejeződött

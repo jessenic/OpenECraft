@@ -12,6 +12,18 @@ pub fn background(work: impl FnOnce() + Send + 'static) {
     work();
 }
 
+/// Sends a request and waits for the answer (renewing a sign-in in the background).
+/// The browser cannot wait: there it fails.
+pub fn fetch_blocking(request: &openecraft_client::ehttp::Request) -> openecraft_client::ehttp::Result<openecraft_client::ehttp::Response> {
+    #[cfg(not(target_arch = "wasm32"))]
+    return openecraft_client::ehttp::fetch_blocking(request);
+    #[cfg(target_arch = "wasm32")]
+    {
+        let _ = request;
+        Err("blocking requests are not available in the browser".into())
+    }
+}
+
 /// What a file is opened for; provides the file dialog filter.
 pub trait FileKind: Copy + Send + 'static {
     /// Filter name and extensions.
@@ -370,6 +382,31 @@ pub fn site_legal() -> openecraft_parts::legal::LegalNotice {
         }
     }
     notice
+}
+
+/// The address of a server the operator of this web page set (`partsServer` or
+/// `projectServer` of `window.OPENECRAFT_SITE` in `config.js`), resolved against the
+/// address of the page, so that `/parts` names the parts server of the same host;
+/// `None` when it is empty and on the desktop, which nobody hosts.
+pub fn site_server(name: &str) -> Option<String> {
+    #[cfg(target_arch = "wasm32")]
+    {
+        let window = web_sys::window()?;
+        let site = js_sys::Reflect::get(&window, &wasm_bindgen::JsValue::from_str("OPENECRAFT_SITE")).ok()?;
+        let value = js_sys::Reflect::get(&site, &wasm_bindgen::JsValue::from_str(name)).ok()?.as_string()?;
+        let value = value.trim();
+        if value.is_empty() {
+            return None;
+        }
+        let page = window.location().href().ok()?;
+        let url = web_sys::Url::new_with_base(value, &page).ok()?.href();
+        Some(url.trim_end_matches('/').to_string())
+    }
+    #[cfg(not(target_arch = "wasm32"))]
+    {
+        let _ = name;
+        None
+    }
 }
 
 /// A value an application stored with its settings: JSON. The desktop reads RON as

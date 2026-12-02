@@ -83,6 +83,9 @@ Check flap	Clapet di ritegno
 Chimney	Camino
 Choose logo…	Scegli logo…
 Closed	Chiusa
+Cloudflare Access did not issue a token ({})	Cloudflare Access non ha emesso un token ({})
+Cloudflare Access did not register OpenECraft ({})	Cloudflare Access non ha registrato OpenECraft ({})
+Cloudflare Access refused the sign-in: {}	Cloudflare Access ha rifiutato l'accesso: {}
 Complete power units	Centraline complete
 Components: {}	Componenti: {}
 Compressed air filters	Filtri per aria compressa
@@ -478,11 +481,13 @@ Sign out everywhere	Disconnetti ovunque
 Sign out {} on all devices?	Disconnettere {} su tutti i dispositivi?
 Sign-in needed to read	Accesso necessario per leggere
 Sign-in needed to view	Accesso necessario per visualizzare
+Sign-in with Cloudflare Access is not available on this system	L'accesso con Cloudflare Access non è disponibile su questo sistema
 Signal device	Dispositivo di segnalazione
 Signal device, acoustic	Dispositivo di segnalazione acustica
 Signal device, optical	Dispositivo di segnalazione ottica
 Signature	Firma
 Signed in	Connessi
+Signed in with Cloudflare Access. You can close this window and go back to OpenECraft.	Accesso eseguito con Cloudflare Access. Puoi chiudere questa finestra e tornare a OpenECraft.
 Silencers	Silenziatori
 Silo	Silo
 Single-phase motor	Motore monofase
@@ -524,6 +529,8 @@ The ZIP archive is no enclosure package: it has no bill of materials (bill-of-ma
 The access settings would leave nobody who manages users	Con queste impostazioni di accesso nessuno potrebbe più gestire gli utenti
 The access token is only needed for changes; it is not stored.	Il token di accesso è necessario solo per le modifiche; non viene salvato.
 The address must start with ldap:// or ldaps://	L'indirizzo deve iniziare con ldap:// o ldaps://
+The answer does not belong to this sign-in	La risposta non appartiene a questo accesso
+The answer of the sign-in has no code	La risposta dell'accesso non contiene un codice
 The bill of materials of the enclosure package lists no parts	La distinta base del pacchetto armadio non contiene articoli
 The catalogs with their manufacturer, version and description.	I cataloghi con produttore, versione e descrizione.
 The checksum of {} does not match: the download is damaged	Il checksum di {} non corrisponde: il download è danneggiato
@@ -549,9 +556,15 @@ The roles given here apply to this project; deny takes the rights of the role aw
 The roles, the grants, the groups and the access without sign-in, with the version of the server. Restoring replaces the roles and grants and adds the groups; the directories stay as set up on the server.	I ruoli, le assegnazioni, i gruppi e l'accesso senza login, con la versione del server. Il ripristino sostituisce ruoli e assegnazioni e aggiunge i gruppi; i servizi di directory restano come configurati sul server.
 The server cannot be reached	Il server non è raggiungibile
 The server keeps the last {} ended sessions.	Il server conserva le ultime {} sessioni terminate.
+The server offers no sign-in with Cloudflare Access ({})	Il server non offre l'accesso con Cloudflare Access ({})
 The server records who changed a part and when (the history of the part).	Il server registra chi ha modificato un articolo e quando (la cronologia dell'articolo).
 The server records who works on which project and when: the open sessions, the locked pages and the latest ended sessions with their saves. The other users of a project see who has locked a page; administrators see the sessions.	Il server registra chi lavora a quale progetto e quando: le sessioni aperte, le pagine bloccate e le ultime sessioni terminate con i relativi salvataggi. Gli altri utenti di un progetto vedono chi ha bloccato una pagina; gli amministratori vedono le sessioni.
 The server sent no text	Il server non ha inviato alcun testo
+The sign-in in the web browser was not finished in time	L'accesso nel browser web non è stato completato in tempo
+The sign-in server of Cloudflare Access does not register clients	Il server di accesso di Cloudflare Access non registra client
+The sign-in server of Cloudflare Access does not support PKCE (S256)	Il server di accesso di Cloudflare Access non supporta PKCE (S256)
+The sign-in was cancelled	L'accesso è stato annullato
+The sign-in with Cloudflare Access cannot be saved for this server	L'accesso con Cloudflare Access non può essere salvato per questo server
 The test failed	La prova non è riuscita
 The test succeeded	La prova è riuscita
 The upload is finished	Il caricamento è completato

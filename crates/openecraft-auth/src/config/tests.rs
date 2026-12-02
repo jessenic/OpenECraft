@@ -98,3 +98,20 @@ fn groups_directories_and_the_dashboard_are_stored() {
     assert_eq!(back.settings().groups, [wiring]);
     let _ = std::fs::remove_dir_all(&dir);
 }
+
+#[test]
+fn the_access_application_is_read_checked_and_kept() {
+    let path = dir().join("cloudflare.json");
+    std::fs::write(&path, r#"{ "cloudflare_access": { "team_domain": "team.cloudflareaccess.com", "audience": ["aud1"] } }"#).unwrap();
+    let mut file = AccessFile::<PartsRight>::open(&path, AccessConfig::default()).unwrap();
+    let cf = file.config.cloudflare_access.clone().unwrap();
+    assert_eq!((cf.id.as_str(), cf.issuer()), ("cf", "https://team.cloudflareaccess.com".to_string()), "the id defaults to cf");
+    file.set_dashboard(false).unwrap();
+    assert_eq!(AccessFile::<PartsRight>::open(&path, AccessConfig::default()).unwrap().config.cloudflare_access, Some(cf), "kept when other settings change");
+    std::fs::write(&path, r#"{ "cloudflare_access": { "team_domain": "team.cloudflareaccess.com" } }"#).unwrap();
+    assert!(AccessFile::<PartsRight>::open(&path, AccessConfig::default()).is_err(), "the AUD tag is needed");
+    let clash = r#"{ "directories": [{ "id": "cf", "url": "ldap://dc", "base_dn": "dc=x", "user_bind": "{user}@x" }],
+                     "cloudflare_access": { "team_domain": "team.cloudflareaccess.com", "audience": ["aud1"] } }"#;
+    std::fs::write(&path, clash).unwrap();
+    assert!(AccessFile::<PartsRight>::open(&path, AccessConfig::default()).unwrap_err().to_string().contains("id of a directory"));
+}

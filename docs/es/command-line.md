@@ -131,7 +131,10 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path Beckhoff --part
   facetas (`parts_search`), gestionan catálogos, archivos, favoritos y usuarios
   (`parts_catalog_save`, `parts_attach`, `parts_favorites`, `parts_user_save`, …), comparan
   los artículos del proyecto con el servidor (`parts_check_updates`) y comparten los
-  formularios de la empresa (`parts_company_forms` (`publish`)).
+  formularios de la empresa (`parts_company_forms` (`publish`)). Detrás de Cloudflare Access,
+  `parts_sign_in_access` inicia sesión en el navegador web y guarda el inicio de sesión
+  para el usuario de Windows, que usan las solicitudes posteriores;
+  `parts_sign_out_access` lo elimina.
 - La ayuda y los mensajes siguen `--lang` o el idioma del sistema; el servidor MCP responde
   en inglés salvo que se indique `--lang`.
 
