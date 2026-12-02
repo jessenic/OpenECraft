@@ -72,7 +72,7 @@ fn the_settings_are_the_same_everywhere() {
     let dockerfile = read("../installer/docker/Dockerfile");
     let compose = read("../installer/docker/compose.yaml");
     let docs = read("../docs/website.md");
-    let all = SETTINGS.iter().map(|s| ("    ", "", s)).chain(LEGAL.iter().map(|s| ("        ", "legal.", s)));
+    let all = SETTINGS.iter().chain(&SERVERS).map(|s| ("    ", "", s)).chain(LEGAL.iter().map(|s| ("        ", "legal.", s)));
     for (indent, prefix, (name, variable)) in all {
         assert!(config.contains(&format!("\n{indent}{name}: \"")), "config.js: {prefix}{name}");
         assert!(config.contains(variable), "config.js names {variable}");
@@ -85,7 +85,7 @@ fn the_settings_are_the_same_everywhere() {
         assert!(script.contains(&format!("(\"{name}\")")), "site.js: {name}");
     }
     let listed = |indent: &str| config.lines().filter(|l| l.starts_with(indent) && !l[indent.len()..].starts_with([' ', '/', '}'])).count();
-    assert_eq!(listed("    "), SETTINGS.len() + 1, "a setting of config.js is not listed");
+    assert_eq!(listed("    "), SETTINGS.len() + SERVERS.len() + 1, "a setting of config.js is not listed");
     assert_eq!(listed("        "), LEGAL.len(), "a field of the legal notice is not listed");
     assert!(nginx.contains("alias /tmp/openecraft/config.js;") && writer.contains("> /tmp/openecraft/config.js"));
     assert!(dockerfile.contains("installer/docker/website-config.sh /docker-entrypoint.d/"));

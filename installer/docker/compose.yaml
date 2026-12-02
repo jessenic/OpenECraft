@@ -110,6 +110,10 @@ services:
       OPENECRAFT_VIDEOS_URL: ${OPENECRAFT_VIDEOS_URL:-https://www.youtube.com/@OpenECraft}
       OPENECRAFT_VIDEOS_CHANNEL: ${OPENECRAFT_VIDEOS_CHANNEL:-UCyqRmnEuKZZSQcZ8HSqmewA}
       OPENECRAFT_VIDEOS_INTERVAL: ${OPENECRAFT_VIDEOS_INTERVAL:-21600}
+      # The servers the web editor of the site starts with (an address or a path on
+      # this host); empty: the public parts server and no project server.
+      OPENECRAFT_PARTS_SERVER_URL: ${OPENECRAFT_PARTS_SERVER_URL:-}
+      OPENECRAFT_PROJECT_SERVER_URL: ${OPENECRAFT_PROJECT_SERVER_URL:-}
 
 volumes:
   parts:
