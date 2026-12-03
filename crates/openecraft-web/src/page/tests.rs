@@ -70,8 +70,14 @@ fn files_are_named_by_the_hash_of_their_content() {
 
 #[test]
 fn only_a_file_asked_for_by_version_is_kept() {
-    assert_eq!(file_cache(&"/common.js?v=0123456789ab".parse().unwrap()), IMMUTABLE);
-    assert_eq!(file_cache(&"/common.js?lang=de&v=1".parse().unwrap()), IMMUTABLE);
-    assert_eq!(file_cache(&"/common.js".parse().unwrap()), NO_CACHE);
-    assert_eq!(file_cache(&"/common.js?x=1".parse().unwrap()), NO_CACHE);
+    let v = version(COMMON_SCRIPT);
+    let cache = |uri: &str| file_cache(&uri.parse().unwrap(), COMMON_SCRIPT);
+    assert_eq!(cache(&format!("/common.js?v={v}")), IMMUTABLE);
+    assert_eq!(cache(&format!("/common.js?lang=de&v={v}")), IMMUTABLE);
+    assert_eq!(cache("/common.js"), NO_CACHE);
+    assert_eq!(cache("/common.js?x=1"), NO_CACHE);
+    // The version of the next release, asked for before it runs, must not pin this
+    // content under its address in a cache in front.
+    assert_eq!(cache("/common.js?v=0123456789ab"), NO_CACHE);
+    assert_eq!(cache(&format!("/common.js?v={v}x")), NO_CACHE);
 }

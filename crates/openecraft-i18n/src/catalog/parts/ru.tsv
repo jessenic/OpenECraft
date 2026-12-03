@@ -564,7 +564,6 @@ The sign-in in the web browser was not finished in time	Вход в веб-бр�
 The sign-in server of Cloudflare Access does not register clients	Сервер входа Cloudflare Access не регистрирует клиентов
 The sign-in server of Cloudflare Access does not support PKCE (S256)	Сервер входа Cloudflare Access не поддерживает PKCE (S256)
 The sign-in server of Cloudflare Access names an address that is not https: {}	Сервер входа Cloudflare Access указывает адрес не по https: {}
-The sign-in was cancelled	Вход отменён
 The sign-in with Cloudflare Access cannot be saved for this server	Вход через Cloudflare Access нельзя сохранить для этого сервера
 The test failed	Проверка не удалась
 The test succeeded	Проверка прошла успешно

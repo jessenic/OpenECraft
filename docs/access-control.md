@@ -132,7 +132,9 @@ OAuth, so the server takes the user from that token:
   of `X-Forwarded-For`).
 - Web pages of other sites cannot change anything for a user of Access: their requests
   (`Sec-Fetch-Site` or `Origin` of another origin) are refused, so that the cookie of
-  Access does not act for the user. While `cloudflare_access` is set, nobody registers a
+  Access does not act for the user. A proxy that rewrites `Host` (cloudflared's
+  `httpHostHeader`, nginx `proxy_set_header Host`) has to be a trusted proxy: its
+  `X-Forwarded-Host` then names the host the browser asked for. While `cloudflare_access` is set, nobody registers a
   name with `@`: email addresses are kept for the users of Access.
 - The project server takes the same `cloudflare_access` in its access settings. Its
   users of Access get an account without a built-in role, like users of a directory, so

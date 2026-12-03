@@ -505,6 +505,12 @@ impl App {
                         if ui.add_enabled(!self.remote.busy(), egui::Button::new(tr("Sign out of Cloudflare Access"))).clicked() {
                             self.remote.sign_out_cloudflare();
                         }
+                    } else if self.remote.cloudflare.signing_in() {
+                        ui.spinner();
+                        ui.label(tr("Sign in with Cloudflare Access in the web browser…"));
+                        if ui.button(tr("Cancel")).clicked() {
+                            self.remote.cancel_cloudflare_sign_in();
+                        }
                     } else if ui.add_enabled(!self.remote.busy(), egui::Button::new(tr("Sign in with Cloudflare Access")))
                         .on_hover_text(tr("Signs in with Cloudflare Access in the web browser and saves the sign-in for this Windows user; signing out removes it."))
                         .clicked()

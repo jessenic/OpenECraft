@@ -17,7 +17,8 @@ const RETRY: f64 = 30.0;
 enum Event {
     /// The saved token of an address and the seconds it stays valid.
     Loaded(String, Result<Option<(String, u64)>, String>),
-    SignedIn(Result<(), String>),
+    /// The answer of the sign-in with this cancel flag.
+    SignedIn(Arc<AtomicBool>, Result<(), String>),
 }
 
 #[derive(Default)]
@@ -30,12 +31,15 @@ pub struct Cloudflare {
     /// The address the saved sign-in was last read for.
     loaded_for: Option<String>,
     busy: bool,
+    /// Set to end the sign-in in the web browser under way.
+    signing_in: Option<Arc<AtomicBool>>,
     /// Access asked for a sign-in.
     pub offered: bool,
     /// Projects are listed once the new sign-in is read.
     list_after: bool,
-    /// An answer was a challenge of Access (set by the requests).
-    challenged: Arc<AtomicBool>,
+    /// Answers that were challenges of Access (set by the requests): the token of Access
+    /// each request was sent with.
+    challenged: Arc<Mutex<Vec<Option<String>>>>,
     inbox: Arc<Mutex<Vec<Event>>>,
 }
 
@@ -45,18 +49,28 @@ impl Cloudflare {
         self.bearer.as_ref().filter(|(at, _)| at == url.trim()).map(|(_, token)| token.as_str())
     }
 
-    /// Marks the answers that are challenges of Access.
-    pub fn watch(&self) -> impl Fn(&openecraft_client::ehttp::Result<openecraft_client::ehttp::Response>) + Send + 'static {
+    /// Marks the answers to a request to `url` that are challenges of Access, with the
+    /// token the request was sent with.
+    pub fn watch(&self, url: &str) -> impl Fn(&openecraft_client::ehttp::Result<openecraft_client::ehttp::Response>) + Send + 'static {
         let challenged = self.challenged.clone();
+        let sent_with = self.bearer_for(url).map(str::to_string);
         move |result| {
             if access::is_challenge(result) {
-                challenged.store(true, Ordering::SeqCst);
+                if let Ok(mut challenged) = challenged.lock() {
+                    challenged.push(sent_with.clone());
+                }
             }
         }
     }
 
+    /// The saved sign-in is being read; the sign-in in the web browser is not counted,
+    /// it can be cancelled.
     pub fn busy(&self) -> bool {
         self.busy
+    }
+
+    pub fn signing_in(&self) -> bool {
+        self.signing_in.is_some()
     }
 
     fn push(inbox: &Arc<Mutex<Vec<Event>>>, ctx: &Option<egui::Context>, event: Event) {
@@ -85,7 +99,8 @@ impl Remote {
     pub fn sign_in_cloudflare(&mut self) {
         let url = self.url.trim().to_string();
         let (inbox, ctx) = (self.cloudflare.inbox.clone(), self.ctx.clone());
-        self.cloudflare.busy = true;
+        let cancel = Arc::new(AtomicBool::new(false));
+        self.cloudflare.signing_in = Some(cancel.clone());
         self.status = tr("Sign in with Cloudflare Access in the web browser…").into();
         openecraft_ui::io::background(move || {
             let open = |page: &str| {
@@ -93,9 +108,17 @@ impl Remote {
                     ctx.open_url(egui::OpenUrl::new_tab(page));
                 }
             };
-            let result = access::sign_in(&url, &SystemCredentialStore, &openecraft_ui::io::fetch_blocking, &open, &|| false);
-            Cloudflare::push(&inbox, &ctx, Event::SignedIn(result));
+            let result = access::sign_in(&url, &SystemCredentialStore, &openecraft_ui::io::fetch_blocking, &open, &|| cancel.load(Ordering::SeqCst));
+            Cloudflare::push(&inbox, &ctx, Event::SignedIn(cancel, result));
         });
+    }
+
+    /// Ends the wait for the sign-in in the web browser.
+    pub fn cancel_cloudflare_sign_in(&mut self) {
+        if let Some(cancel) = self.cloudflare.signing_in.take() {
+            cancel.store(true, Ordering::SeqCst);
+            self.status = tr("The sign-in was cancelled").into();
+        }
     }
 
     /// Removes the saved sign-in with Cloudflare Access of this server.
@@ -138,8 +161,15 @@ impl Remote {
                         }
                     }
                 }
-                Event::SignedIn(result) => {
-                    self.cloudflare.busy = false;
+                Event::SignedIn(of, result) => {
+                    if !self.cloudflare.signing_in.as_ref().is_some_and(|c| Arc::ptr_eq(c, &of)) {
+                        // Cancelled: one finished meanwhile is saved, so it is read.
+                        if result.is_ok() {
+                            self.cloudflare.loaded_for = None;
+                        }
+                        continue;
+                    }
+                    self.cloudflare.signing_in = None;
                     match result {
                         Ok(()) => {
                             self.cloudflare.offered = false;
@@ -152,9 +182,14 @@ impl Remote {
                 }
             }
         }
-        if self.cloudflare.challenged.swap(false, Ordering::SeqCst) {
+        let challenged: Vec<Option<String>> = self.cloudflare.challenged.lock().map(|mut c| std::mem::take(&mut *c)).unwrap_or_default();
+        if !challenged.is_empty() {
             self.cloudflare.offered = true;
-            if let Some((url, _)) = self.cloudflare.bearer.take() {
+            // Only a refusal of the current token ends the sign-in: a request sent
+            // before it was read (or with an older one) proves nothing about it.
+            let current = self.cloudflare.bearer.as_ref().map(|(_, token)| token.clone());
+            let refused = current.is_some() && challenged.contains(&current);
+            if let Some((url, _)) = self.cloudflare.bearer.take_if(|_| refused) {
                 if self.cloudflare.next_load.is_some_and(|t| now < t) {
                     // Refused while it should be valid: the sign-in ended at Access.
                     openecraft_ui::io::background(move || {
@@ -165,7 +200,7 @@ impl Remote {
                     self.cloudflare.loaded_for = None;
                 }
             }
-            if self.cloudflare.loaded_for.is_some() {
+            if self.cloudflare.bearer.is_none() && self.cloudflare.loaded_for.is_some() {
                 self.status = tr("Cloudflare Access asks for a sign-in: use Sign in with Cloudflare Access").into();
             }
         }

@@ -273,7 +273,7 @@ impl Remote {
 
     fn send(&mut self, request: ehttp::Request, status: String, wrap: impl 'static + Send + FnOnce(ehttp::Result<ehttp::Response>) -> Reply) {
         let receive = self.receiver(status);
-        let watch = self.cloudflare.watch();
+        let watch = self.cloudflare.watch(&self.url);
         openecraft_client::fetch(request, move |result| {
             watch(&result);
             receive(wrap(result))
@@ -514,7 +514,7 @@ impl Remote {
         let req = self.endpoint().list();
         self.send(req, tr("Connecting…").into(), |r| Reply::List(decode(r)));
         let receive = self.answer_receiver(false);
-        let watch = self.cloudflare.watch();
+        let watch = self.cloudflare.watch(&self.url);
         openecraft_client::fetch(self.endpoint().info(), move |result| {
             watch(&result);
             receive(Reply::Info(decode(result)))
@@ -526,16 +526,26 @@ impl Remote {
         !self.user.trim().is_empty() || self.identity.is_some()
     }
 
+    /// The user name sent to open or create a project: the one typed, else who the
+    /// server knows. A caller with the server's token is named by the request, so it
+    /// sends the name the server gave it.
+    fn user_name(&self) -> String {
+        match self.user.trim() {
+            "" => self.identity.clone().unwrap_or_default(),
+            user => user.to_string(),
+        }
+    }
+
     pub fn open(&mut self, name: &str) {
         if self.restore_before(Some(After::Open(name.into()))) { return; }
-        let req = self.endpoint().open(name, self.user.trim());
+        let req = self.endpoint().open(name, &self.user_name());
         let n = name.to_string();
         self.send(req, tr_fmt!("Opening {}…", name), move |r| Reply::Opened(n, decode(r).map(Box::new)));
     }
 
     /// Stores `prj` as a new project on the server and opens it.
     pub fn create(&mut self, name: &str, prj: &Project) {
-        let req = self.endpoint().create(name, self.user.trim(), prj);
+        let req = self.endpoint().create(name, &self.user_name(), prj);
         let n = name.to_string();
         self.send(req, tr_fmt!("Uploading {}…", name), move |r| Reply::Opened(n, decode(r).map(Box::new)));
     }

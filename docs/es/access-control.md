@@ -151,7 +151,9 @@ gestionado de Access, de modo que el servidor toma el usuario de ese token:
   última dirección de `X-Forwarded-For`).
 - Las páginas web de otros sitios no pueden cambiar nada para un usuario de Access: sus
   peticiones (`Sec-Fetch-Site` u `Origin` de otro origen) se rechazan, para que la cookie
-  de Access no actúe por el usuario. Mientras `cloudflare_access` esté definido, nadie
+  de Access no actúe por el usuario. Un proxy que reescribe `Host` (`httpHostHeader` de
+  cloudflared, `proxy_set_header Host` de nginx) tiene que ser un proxy de confianza: su
+  `X-Forwarded-Host` nombra entonces el host que pidió el navegador. Mientras `cloudflare_access` esté definido, nadie
   registra un nombre con `@`: las direcciones de correo quedan reservadas a los usuarios
   de Access.
 - El servidor de proyectos toma el mismo `cloudflare_access` en sus ajustes de acceso.

@@ -88,6 +88,14 @@ fn a_challenge_of_access_has_www_authenticate() {
     assert!(is_challenge(&Ok(challenged)));
     assert!(!is_challenge(&respond(401, "{\"error\":\"missing or wrong access token\"}")), "the parts server's own 401");
     assert!(!is_challenge(&respond(200, "{}")));
+    let challenge = |value: &str| {
+        let mut r = respond(401, "").unwrap();
+        r.headers.insert("WWW-Authenticate", value);
+        is_challenge(&Ok(r))
+    };
+    assert!(!challenge("Basic realm=\"proxy\""), "an authenticating proxy is not Access");
+    assert!(challenge("Basic realm=\"proxy\", Bearer error=\"invalid_token\""));
+    assert!(challenge("bearer"));
 }
 
 #[test]

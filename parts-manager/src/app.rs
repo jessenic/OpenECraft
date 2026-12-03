@@ -95,8 +95,10 @@ impl ManagerApp {
         openecraft_i18n::init(cc.storage.and_then(|s| eframe::get_value::<String>(s, openecraft_ui::language::STORAGE_KEY)).as_deref());
         openecraft_ui::fonts::install_system_fallbacks(&cc.egui_ctx);
         openecraft_ui::theme::follow_system(&cc.egui_ctx);
-        // A web parts manager starts with the server its operator set (config.js).
-        if let Some(url) = cc.storage.and_then(|s| eframe::get_value::<String>(s, URL_KEY)).or_else(|| openecraft_ui::io::site_server("partsServer")) {
+        // A web parts manager starts with the server its operator set (config.js), as
+        // the web editor does.
+        let stored = cc.storage.and_then(|s| eframe::get_value::<String>(s, URL_KEY));
+        if let Some(url) = openecraft_ui::io::site_or_stored(openecraft_ui::io::site_server("partsServer"), stored, &client.url) {
             client.url = url;
         }
         ManagerApp {

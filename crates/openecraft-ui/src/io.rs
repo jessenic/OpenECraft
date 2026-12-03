@@ -656,6 +656,17 @@ pub fn site_legal() -> openecraft_parts::legal::LegalNotice {
     notice
 }
 
+/// The server a web page starts with: the address the user chose (stored), else the
+/// one its operator set ([`site_server`]). A stored built-in `default` was never chosen:
+/// it was saved before the operator set one.
+pub fn site_or_stored(site: Option<String>, stored: Option<String>, default: &str) -> Option<String> {
+    match stored {
+        Some(url) if site.is_some() && url.trim() == default => site,
+        Some(url) => Some(url),
+        None => site,
+    }
+}
+
 /// The address of a server the operator of this web page set (`partsServer` or
 /// `projectServer` of `window.OPENECRAFT_SITE` in `config.js`), resolved against the
 /// address of the page, so that `/parts` names the parts server of the same host;

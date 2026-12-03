@@ -127,3 +127,14 @@ fn a_folder_write_is_refused_for_files_another_program_changed() {
     assert_eq!(changed_files(&write, &disk(&[])), ["p/a.json"]);
     assert!(changed_files(&Write::File(Vec::new()), &[]).is_empty());
 }
+
+#[test]
+fn a_web_page_starts_with_the_servers_of_its_operator_unless_the_user_chose_others() {
+    let default = "http://127.0.0.1:8091";
+    let site = || Some("/projects".to_string());
+    assert_eq!(site_or_stored(site(), None, default).as_deref(), Some("/projects"));
+    assert_eq!(site_or_stored(site(), Some(default.into()), default).as_deref(), Some("/projects"), "a default saved before the operator set one");
+    assert_eq!(site_or_stored(site(), Some("https://other.example".into()), default).as_deref(), Some("https://other.example"), "the user's choice");
+    assert_eq!(site_or_stored(None, Some(default.into()), default).as_deref(), Some(default), "without a site setting nothing changes");
+    assert_eq!(site_or_stored(None, None, default), None);
+}

@@ -564,7 +564,6 @@ The sign-in in the web browser was not finished in time	Web tarayıcısında otu
 The sign-in server of Cloudflare Access does not register clients	Cloudflare Access oturum açma sunucusu istemci kaydetmiyor
 The sign-in server of Cloudflare Access does not support PKCE (S256)	Cloudflare Access oturum açma sunucusu PKCE (S256) desteklemiyor
 The sign-in server of Cloudflare Access names an address that is not https: {}	Cloudflare Access oturum açma sunucusu https olmayan bir adres bildiriyor: {}
-The sign-in was cancelled	Oturum açma iptal edildi
 The sign-in with Cloudflare Access cannot be saved for this server	Cloudflare Access ile oturum açma bu sunucu için kaydedilemiyor
 The test failed	Test başarısız oldu
 The test succeeded	Test başarılı oldu

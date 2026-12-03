@@ -1221,3 +1221,12 @@ fn a_user_the_server_knows_needs_no_user_name_for_locks() {
     r.select_server("http://other.invalid:8091");
     assert!(r.identity.is_none(), "another server does not know the user");
 }
+
+#[test]
+fn the_server_token_opens_projects_with_the_name_the_server_gave() {
+    let mut r = Remote { identity: Some("admin".into()), user: String::new(), ..Default::default() };
+    assert!(r.named());
+    assert_eq!(r.user_name(), "admin", "a caller with the server's token is named by the request");
+    r.user = " Ada ".into();
+    assert_eq!(r.user_name(), "Ada");
+}
