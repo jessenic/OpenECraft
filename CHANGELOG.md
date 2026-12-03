@@ -5,6 +5,15 @@ its GitHub release ([docs/releasing.md](docs/releasing.md)).
 
 ## [0.1.5] - unreleased
 
+- **Large EPLAN catalogs import with little memory** (#408): `parts_import` of an EPLAN
+  parts XML file reads the macros, pictures and 3D models of a few parts at a time,
+  merges them and uploads them before it reads the next ones. A catalog of 132 parts
+  with 139 macros took 2 GB of memory and now takes about 320 MB; the parts, files and
+  renames on the server are the same. The parts server needs less time for an import:
+  it reads only the file lists of a part and its history to see which files are left,
+  searches the database for unused files only when a change drops a file, and reads
+  and writes the models of a part at once (the same import now takes 18 s of its
+  processor time instead of 33 s, importing it again 23 s instead of 122 s).
 - **SolidCraft designs** (#387): the native files of the parametric CAD SolidCraft
   (`.sc`) are read and written wherever 3D files are. A part takes a design as its 3D
   model (part editor, parts manager, Autodesk Vault): the bodies of the model SolidCraft

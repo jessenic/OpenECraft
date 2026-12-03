@@ -120,6 +120,23 @@ fn eplan_variants_round_trip_without_other_models() {
 }
 
 #[test]
+fn models_are_read_at_once_and_one_unreadable_model_is_left_out() {
+    let full = default_catalog().into_iter().find(|p| p.model_3d.is_some()).unwrap();
+    let mut with_variants = full.clone();
+    with_variants.eplan_variants.push(serde_json::json!({ "symbol": "S" }).into());
+    let (data, models) = split_models(&with_variants);
+    let text = serde_json::to_string(&models).unwrap();
+    assert_eq!(content(&join_models(data.clone(), Some(&text))), content(&with_variants));
+    // As earlier versions wrote them: every key, null for a missing model.
+    let old = serde_json::json!({ "model_2d": full.model_2d, "model_3d": full.model_3d, "connection_points": full.connection_points, "eplan_variants": [{ "symbol": "S" }] });
+    assert_eq!(content(&join_models(data.clone(), Some(&old.to_string()))), content(&with_variants));
+    let broken = serde_json::json!({ "model_3d": "not a mesh", "eplan_variants": [{ "symbol": "S" }] });
+    let got = join_models(data, Some(&broken.to_string()));
+    assert!(got.model_3d.is_none());
+    assert_eq!(got.eplan_variants, with_variants.eplan_variants);
+}
+
+#[test]
 fn catalogs_count_their_parts() {
     for mut store in stores() {
         let c = Catalog { id: "acme".into(), name: "ACME".into(), manufacturer: "ACME".into(), version: "1".into(), ..Default::default() };
@@ -201,6 +218,77 @@ fn files_are_removed_when_nothing_refers_to_them() {
         assert!(store.file(&shared).unwrap().is_some());
         assert_eq!(store.collect_garbage().unwrap(), 0);
     }
+}
+
+/// A backend that counts the searches for unused files.
+struct Counting(JsonBackend, std::sync::Arc<std::sync::atomic::AtomicUsize>);
+
+impl Backend for Counting {
+    fn kind(&self) -> &'static str {
+        self.0.kind()
+    }
+    fn revision(&self) -> u64 {
+        self.0.revision()
+    }
+    fn count(&self) -> io::Result<usize> {
+        self.0.count()
+    }
+    fn candidates(&self, words: &[String], numbers: &[String], brief: bool) -> io::Result<Vec<Part>> {
+        self.0.candidates(words, numbers, brief)
+    }
+    fn part(&self, number: &str) -> io::Result<Option<Part>> {
+        self.0.part(number)
+    }
+    fn catalog_counts(&self) -> io::Result<HashMap<String, usize>> {
+        self.0.catalog_counts()
+    }
+    fn catalogs(&self) -> io::Result<Vec<Catalog>> {
+        self.0.catalogs()
+    }
+    fn accounts(&self) -> io::Result<Vec<Account>> {
+        self.0.accounts()
+    }
+    fn history(&self, number: &str) -> io::Result<Vec<Snapshot>> {
+        self.0.history(number)
+    }
+    fn favorites(&self, user: &str) -> io::Result<Vec<String>> {
+        self.0.favorites(user)
+    }
+    fn library(&self, name: &str) -> io::Result<Option<String>> {
+        self.0.library(name)
+    }
+    fn file(&self, id: &str) -> io::Result<Option<StoredFile>> {
+        self.0.file(id)
+    }
+    fn file_ids(&self) -> io::Result<Vec<String>> {
+        self.0.file_ids()
+    }
+    fn unused_files(&self, ids: &[String]) -> io::Result<Vec<String>> {
+        self.1.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
+        self.0.unused_files(ids)
+    }
+    fn commit(&mut self, change: Change) -> io::Result<()> {
+        self.0.commit(change)
+    }
+}
+
+#[test]
+fn files_the_new_version_keeps_are_not_searched_for() {
+    let searches = std::sync::Arc::new(std::sync::atomic::AtomicUsize::new(0));
+    let mut store = Store::with_backend(Box::new(Counting(JsonBackend::in_memory(), searches.clone())), Vec::new()).unwrap();
+    let count = || searches.load(std::sync::atomic::Ordering::Relaxed);
+    store.put_parts("u", vec![part("A")]).unwrap();
+    let a = store.attach("u", "A", "a.pdf", None, b"a".to_vec()).unwrap().unwrap();
+    store.attach("u", "A", "b.ema", None, b"b".to_vec()).unwrap();
+    // Imported again with its files: nothing is searched for.
+    let mut again = store.get("A").unwrap().unwrap();
+    again.description = "Changed".into();
+    store.put_parts("u", vec![again]).unwrap();
+    assert_eq!(count(), 0);
+    // A file the part drops is still searched for (its history keeps it).
+    store.detach("u", "A", &a.attachments[0].id).unwrap();
+    assert_eq!(count(), 1);
+    assert!(store.file(&a.attachments[0].id).unwrap().is_some());
 }
 
 #[test]

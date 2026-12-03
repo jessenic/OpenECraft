@@ -3,7 +3,7 @@
 
 use super::{join_models, search_text, split_models, Backend, Change, Snapshot, StoredFile, HISTORY_LIMIT};
 use crate::auth::Account;
-use openecraft_parts::portal::{Catalog, HistoryEntry};
+use openecraft_parts::portal::{Attachment, Catalog, HistoryEntry};
 use openecraft_parts::Part;
 use rusqlite::{params, params_from_iter, Connection, OptionalExtension};
 use serde::de::DeserializeOwned;
@@ -168,6 +168,22 @@ impl Backend for SqliteBackend {
                 Ok(Snapshot { number: number.into(), entry, part })
             })
             .collect()
+    }
+
+    fn file_refs(&self, number: &str) -> io::Result<Vec<String>> {
+        // Only the files of the part data: its models and macros are not read.
+        #[derive(serde::Deserialize)]
+        struct Files {
+            #[serde(default)]
+            attachments: Vec<Attachment>,
+        }
+        let mut stmt = self.conn.prepare("SELECT data FROM parts WHERE number = ?1 UNION ALL SELECT part FROM history WHERE number = ?1 AND part IS NOT NULL").map_err(err)?;
+        let rows = stmt.query_map([number], |r| r.get::<_, String>(0)).map_err(err)?;
+        let mut ids = Vec::new();
+        for text in rows {
+            ids.extend(parse::<Files>(&text.map_err(err)?)?.attachments.into_iter().map(|a| a.id));
+        }
+        Ok(ids)
     }
 
     fn favorites(&self, user: &str) -> io::Result<Vec<String>> {

@@ -10,8 +10,8 @@ use crate::auth::{sha256_hex, Account};
 use crate::bundled::{self, Bundle};
 use openecraft_parts::api::{ExportInfo, Installed, PartQuery};
 use openecraft_parts::portal::{brief, content, Attachment, AttachmentKind, Catalog, ChangeKind, HistoryEntry, SearchResult};
-use openecraft_parts::{default_catalog, Part};
-use std::collections::HashMap;
+use openecraft_parts::{default_catalog, ConnectionPoint, Mesh3d, Model2d, Part, Shared};
+use std::collections::{HashMap, HashSet};
 use std::io;
 use std::path::Path;
 
@@ -94,6 +94,12 @@ pub trait Backend: Send {
     fn file_ids(&self) -> io::Result<Vec<String>>;
     /// Those of `ids` that no part and no history entry refers to.
     fn unused_files(&self, ids: &[String]) -> io::Result<Vec<String>>;
+    /// Ids of the files a part and its history refer to.
+    fn file_refs(&self, number: &str) -> io::Result<Vec<String>> {
+        let current = self.part(number)?.map(|p| p.attachments).unwrap_or_default();
+        let history = self.history(number)?.into_iter().flat_map(|s| s.part.map(|p| p.attachments).unwrap_or_default());
+        Ok(current.into_iter().chain(history).map(|a| a.id).collect())
+    }
     fn commit(&mut self, change: Change) -> io::Result<()>;
 }
 
@@ -202,6 +208,10 @@ impl Store {
         for number in change.parts.iter().map(|p| &p.number).chain(&change.deleted) {
             files.extend(self.file_refs(number)?);
         }
+        // The files the new versions keep stay: an import or a new attachment then need
+        // no search through all parts and their history.
+        let kept: HashSet<&str> = change.parts.iter().flat_map(|p| p.attachments.iter().map(|a| a.id.as_str())).collect();
+        files.retain(|id| !kept.contains(id.as_str()));
         let accounts = change.accounts.clone();
         let deleted = change.deleted_accounts.clone();
         let revision = change.revision;
@@ -224,9 +234,7 @@ impl Store {
 
     /// Ids of the files a part and its history refer to.
     fn file_refs(&self, number: &str) -> io::Result<Vec<String>> {
-        let current = self.backend.part(number)?.map(|p| p.attachments).unwrap_or_default();
-        let history = self.backend.history(number)?.into_iter().flat_map(|s| s.part.map(|p| p.attachments).unwrap_or_default());
-        Ok(current.into_iter().chain(history).map(|a| a.id).collect())
+        self.backend.file_refs(number)
     }
 
     /// Deletes those of the files that no part and no history entry refers to (files
@@ -503,16 +511,38 @@ impl Store {
     }
 }
 
+/// The models of a part as they are stored (keys as `serde_json::json!` sorts them).
+#[derive(serde::Serialize)]
+pub(crate) struct ModelsRef<'a> {
+    connection_points: &'a [ConnectionPoint],
+    eplan_variants: &'a [Shared<serde_json::Value>],
+    model_2d: &'a Option<Shared<Model2d>>,
+    model_3d: &'a Option<Shared<Mesh3d>>,
+}
+
+#[derive(Default, serde::Deserialize)]
+#[serde(default)]
+struct Models {
+    connection_points: Vec<ConnectionPoint>,
+    eplan_variants: Vec<Shared<serde_json::Value>>,
+    model_2d: Option<Shared<Model2d>>,
+    model_3d: Option<Shared<Mesh3d>>,
+}
+
 /// Part data without the models, and the models (stored apart, so lists stay small).
-pub(crate) fn split_models(part: &Part) -> (Part, Option<serde_json::Value>) {
+pub(crate) fn split_models(part: &Part) -> (Part, Option<ModelsRef<'_>>) {
     let models = (part.model_2d.is_some() || part.model_3d.is_some() || !part.connection_points.is_empty() || !part.eplan_variants.is_empty()).then(|| {
-        serde_json::json!({ "model_2d": part.model_2d, "model_3d": part.model_3d, "connection_points": part.connection_points, "eplan_variants": part.eplan_variants })
+        ModelsRef { connection_points: &part.connection_points, eplan_variants: &part.eplan_variants, model_2d: &part.model_2d, model_3d: &part.model_3d }
     });
     (brief(part), models)
 }
 
 pub(crate) fn join_models(mut part: Part, models: Option<&str>) -> Part {
-    if let Some(m) = models.and_then(|m| serde_json::from_str::<serde_json::Value>(m).ok()) {
+    let Some(models) = models else { return part };
+    // At once; a model this version cannot read is left out alone.
+    if let Ok(m) = serde_json::from_str::<Models>(models) {
+        (part.connection_points, part.eplan_variants, part.model_2d, part.model_3d) = (m.connection_points, m.eplan_variants, m.model_2d, m.model_3d);
+    } else if let Ok(m) = serde_json::from_str::<serde_json::Value>(models) {
         part.model_2d = serde_json::from_value(m["model_2d"].clone()).unwrap_or(None);
         part.model_3d = serde_json::from_value(m["model_3d"].clone()).unwrap_or(None);
         part.connection_points = serde_json::from_value(m["connection_points"].clone()).unwrap_or_default();

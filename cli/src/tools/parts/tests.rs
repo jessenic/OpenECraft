@@ -353,3 +353,80 @@ fn eplan_uses_shared_pat_without_caching_it_or_requiring_a_token_argument() {
     run(&mut s, "parts_connect", json!({ "token": "secret" })).unwrap();
     assert!(saved.lock().unwrap().is_empty(), "MCP does not persist explicit session credentials");
 }
+
+/// A folder with an EPLAN parts XML of several parts, each with its macro (two share
+/// one): `known` (order number, manufacturer) is a part of a shipped catalog under
+/// another number, one number is listed twice.
+fn article(dir: &std::path::Path, known: (&str, &str)) -> std::path::PathBuf {
+    let ema = |name: &str| {
+        format!(
+            r#"<EplanPxfRoot Name="{name}" Type="WindowMacro"><MacroVariant MacroFuncType="1" VariantId="0" ReferencePoint="0/0/0">
+            <ESymLib ID="0" Name="SPECIAL"/><O4><O26>
+            <O17 A1261="0" A1262="13" A1263="0" A1381="300" A1382="1" A1383="4" A185="1" A186="U1+"><S61x183 A1061="1"/><P11 P20405="INT" P20407="AI Standard Channel 1.Value"/></O17>
+            </O26></O4></MacroVariant></EplanPxfRoot>"#
+        )
+    };
+    for name in ["a", "b", "c"] {
+        std::fs::write(dir.join(format!("{name}.ema")), ema(name)).unwrap();
+    }
+    std::fs::write(dir.join("a.png"), b"PNG").unwrap();
+    let part = |number: &str, (order, maker): (&str, &str), macro_file: &str, extra: &str| {
+        format!(r#"<part P_ARTICLE_PARTNR="{number}" P_ARTICLE_ORDERNR="{order}" P_ARTICLE_MANUFACTURER="{maker}" P_ARTICLE_DESCR1="en_US@{number};" P_ARTICLE_GROUPSYMBOLMACRO="$(MD_MACROS)\{macro_file}" {extra}/>"#)
+    };
+    let xml = [
+        part("NEW.A", ("ORDER-A1", "ACME"), "a.ema", r#"P_ARTICLE_PICTUREFILE="$(MD_IMG)\a.png""#),
+        part("NEW.K1", known, "b.ema", ""),
+        part("NEW.B", ("ORDER-B1", "ACME"), "b.ema", ""),
+        part("NEW.C", ("ORDER-C1", "ACME"), "c.ema", ""),
+        part("NEW.A", ("ORDER-A1", "ACME"), "a.ema", r#"P_ARTICLE_NOTE="en_US@Twice;""#),
+    ]
+    .concat();
+    let file = std::path::absolute(dir.join("Article_Data.xml")).unwrap();
+    std::fs::write(&file, format!(r#"<?xml version="1.0" encoding="utf-8"?><EplanPxfRoot><partsmanagement>{xml}</partsmanagement></EplanPxfRoot>"#)).unwrap();
+    file
+}
+
+#[test]
+fn an_article_is_imported_in_pieces_as_it_was_at_once() {
+    let shipped: Vec<Part> = openecraft_parts::bundled::all().unwrap().into_iter().flat_map(|b| b.parts).collect();
+    let known = shipped.iter().find(|p| p.order_number.chars().filter(char::is_ascii_alphanumeric).count() >= 6 && !p.manufacturer.is_empty()).unwrap();
+    // The server has the shipped part with a file of its own.
+    let on_server = Part { note: "On the server".into(), ..known.clone() };
+    let dir = temp_dir("parts-article");
+    let file = article(&dir, (&known.order_number, &known.manufacturer));
+    let content = std::fs::read(&file).unwrap();
+    let import = |piece: usize| {
+        let srv = server();
+        srv.parts.borrow_mut().push(on_server.clone());
+        let mut s = session_with(&srv);
+        let r = import_article(&mut s, openecraft_edz::folder::Article::new(&file, &content).unwrap(), piece).unwrap();
+        let all = srv.files.borrow();
+        let mut files: Vec<(String, String, Vec<u8>)> = srv
+            .parts
+            .borrow()
+            .iter()
+            .flat_map(|p| p.attachments.iter().map(|a| (p.number.clone(), a.name.clone(), all.iter().find(|f| f.0 == a.id).unwrap().2.clone())))
+            .collect();
+        files.sort();
+        let parts: Vec<Part> = srv.parts.borrow().iter().map(|p| Part { attachments: Vec::new(), ..p.clone() }).collect();
+        (r, parts, files)
+    };
+    let (whole, parts, files) = import(usize::MAX);
+    assert_eq!(whole["renamed"], json!([{ "imported": "NEW.K1", "number": known.number }]));
+    let k = parts.iter().find(|p| p.number == known.number).unwrap();
+    assert_eq!(k.note, "On the server");
+    assert!(!k.eplan_variants.is_empty(), "the macros are decoded");
+    assert!(files.iter().any(|f| f.1 == "a.png") && files.iter().any(|f| f.0 == known.number && f.1 == "b.ema"));
+    // As the parts read at once were merged before.
+    let edz = openecraft_edz::folder::read_file(&file, &content).unwrap();
+    let merged = openecraft_parts::merge::merge_imported(edz.parts, std::iter::once(&on_server).chain(&shipped));
+    assert_eq!(whole["imported"], merged.parts.len());
+    for expected in &merged.parts {
+        assert_eq!(parts.iter().find(|p| p.number == expected.number), Some(expected), "{}", expected.number);
+    }
+    // One piece for every part: the same parts and files.
+    let (pieces, in_pieces, pieces_files) = import(0);
+    assert_eq!((&pieces["imported"], &pieces["merged"], &pieces["renamed"]), (&whole["imported"], &whole["merged"], &whole["renamed"]));
+    assert_eq!(in_pieces, parts);
+    assert_eq!(pieces_files, files);
+}
