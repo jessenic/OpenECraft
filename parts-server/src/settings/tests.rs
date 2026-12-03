@@ -18,6 +18,16 @@ fn without_options_the_defaults_apply() {
     assert_eq!(s.token, None, "an empty token is no token");
     assert!(s.install_catalogs.is_empty());
     assert_eq!(s.registration, None, "administrators decide");
+    assert_eq!(s.history, HistoryRetention::default());
+}
+
+#[test]
+fn the_history_retention_is_set_by_the_options() {
+    let s = Settings::merge(args(&["--history-keep", "3"]), file("history_keep = 10\nhistory_max_age_days = 90\n"));
+    assert_eq!(s.history, HistoryRetention { keep: 3, max_age_days: Some(90) }, "the command line wins");
+    let s = Settings::merge(args(&[]), file("history_keep = 0\n"));
+    assert_eq!(s.history.keep, 1, "the newest entry always stays");
+    assert!(Args::try_parse_from(["openecraft-parts-server", "--history-keep", "0"]).is_err());
 }
 
 #[test]

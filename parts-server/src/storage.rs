@@ -8,7 +8,7 @@ pub mod sqlite;
 
 use crate::auth::{sha256_hex, Account};
 use crate::bundled::{self, Bundle};
-use openecraft_parts::api::{ExportInfo, Installed, PartQuery};
+use openecraft_parts::api::{ExportInfo, HistoryRetention, Installed, PartQuery};
 use openecraft_parts::portal::{brief, content, Attachment, AttachmentKind, Catalog, ChangeKind, HistoryEntry, SearchResult};
 use openecraft_parts::{default_catalog, ConnectionPoint, Mesh3d, Model2d, Part, Shared};
 use std::collections::{HashMap, HashSet};
@@ -16,10 +16,47 @@ use std::io;
 use std::path::Path;
 
 pub use json::JsonBackend;
-pub use sqlite::SqliteBackend;
+pub use sqlite::{Compaction, SqliteBackend};
 
-/// Changes kept per part in the history.
-pub const HISTORY_LIMIT: usize = 20;
+/// Which history entries of a part a backend removes. The newest entry of a part is
+/// always kept: it tells who changed the part last (see [`Store::install`]).
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct HistoryLimit {
+    /// Entries kept per part.
+    pub keep: usize,
+    /// Entries of an earlier time (Unix time) are removed.
+    pub before: Option<u64>,
+}
+
+impl Default for HistoryLimit {
+    /// No limit.
+    fn default() -> Self {
+        HistoryLimit { keep: usize::MAX, before: None }
+    }
+}
+
+impl HistoryLimit {
+    /// The limit of `retention` at the time `now`.
+    pub fn new(retention: HistoryRetention, now: u64) -> HistoryLimit {
+        HistoryLimit { keep: retention.keep.max(1), before: retention.max_age_days.map(|d| now.saturating_sub(d.saturating_mul(86_400))) }
+    }
+
+    pub fn is_none(&self) -> bool {
+        *self == HistoryLimit::default()
+    }
+
+    /// Whether an entry is removed: `position` 0 is the newest entry of its part.
+    pub fn removes(&self, position: usize, time: u64) -> bool {
+        position > 0 && (position >= self.keep || self.before.is_some_and(|b| time < b))
+    }
+}
+
+/// History entries a backend removed, with the ids of the files they referred to.
+#[derive(Clone, Debug, Default, PartialEq)]
+pub struct Trimmed {
+    pub entries: usize,
+    pub files: Vec<String>,
+}
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, clap::ValueEnum, serde::Deserialize)]
 #[serde(rename_all = "lowercase")]
@@ -69,6 +106,8 @@ pub struct Change {
     pub files: Vec<StoredFile>,
     /// Ids of files no part or history entry refers to any more.
     pub deleted_files: Vec<String>,
+    /// Applied to the history of the parts in `history` after it was added.
+    pub history_limit: HistoryLimit,
 }
 
 pub trait Backend: Send {
@@ -101,7 +140,30 @@ pub trait Backend: Send {
         Ok(current.into_iter().chain(history).map(|a| a.id).collect())
     }
     fn commit(&mut self, change: Change) -> io::Result<()>;
+    /// Removes the history entries of all parts the limit removes.
+    fn trim_history(&mut self, limit: HistoryLimit) -> io::Result<Trimmed>;
+    /// Size of the stored data (bytes; 0 if not known).
+    fn size(&self) -> io::Result<u64> {
+        Ok(0)
+    }
+    /// Starts compacting the database: a copy without free space is made without the
+    /// backend (while the server goes on), see [`Compaction`]. `None` if there is
+    /// nothing to compact.
+    fn compaction(&self) -> Option<Compaction> {
+        None
+    }
+    /// Takes the copy of a finished compaction in place of the database. Returns false
+    /// (and drops the copy) if the database was changed in between.
+    fn finish_compaction(&mut self, compaction: Compaction) -> io::Result<bool> {
+        compaction.discard();
+        Ok(false)
+    }
+    /// Compacts the database in place (blocking all requests until it is done).
+    fn compact(&mut self) -> io::Result<()> {
+        Ok(())
+    }
 }
+
 
 pub fn open_backend(kind: StorageKind, path: &Path) -> io::Result<Box<dyn Backend>> {
     Ok(match kind {
@@ -123,6 +185,8 @@ pub struct Store {
     pub revision: u64,
     /// Kept in memory: needed for every authorized request.
     accounts: Vec<Account>,
+    /// History kept per part.
+    retention: HistoryRetention,
 }
 
 impl Store {
@@ -142,7 +206,7 @@ impl Store {
 
     /// Opens a backend; seeds it with `seed` if it is new.
     pub fn with_backend(backend: Box<dyn Backend>, seed: Vec<Part>) -> io::Result<Store> {
-        let mut store = Store { revision: backend.revision(), accounts: backend.accounts()?, backend };
+        let mut store = Store { revision: backend.revision(), accounts: backend.accounts()?, backend, retention: HistoryRetention::default() };
         if store.revision == 0 {
             let time = now();
             let parts = seed.into_iter().map(|p| Part { revision: 1, modified: time, ..p }).collect();
@@ -165,6 +229,44 @@ impl Store {
 
     pub fn kind(&self) -> &'static str {
         self.backend.kind()
+    }
+
+    pub fn retention(&self) -> HistoryRetention {
+        self.retention
+    }
+
+    /// Sets the history kept per part for the next changes ([`Store::trim_history`]
+    /// applies it to the history there is).
+    pub fn set_retention(&mut self, retention: HistoryRetention) {
+        self.retention = HistoryRetention { keep: retention.keep.max(1), ..retention };
+    }
+
+    /// Removes the history entries `retention` does not keep from all parts, then the
+    /// files only they referred to. Returns the number of removed entries and files.
+    pub fn trim_history(&mut self, retention: HistoryRetention) -> io::Result<(usize, usize)> {
+        let trimmed = self.backend.trim_history(HistoryLimit::new(retention, now()))?;
+        let files = self.remove_unused(trimmed.files)?;
+        Ok((trimmed.entries, files))
+    }
+
+    /// Size of the stored data (bytes; 0 if not known).
+    pub fn size(&self) -> io::Result<u64> {
+        self.backend.size()
+    }
+
+    /// See [`Backend::compaction`].
+    pub fn compaction(&self) -> Option<Compaction> {
+        self.backend.compaction()
+    }
+
+    /// See [`Backend::finish_compaction`].
+    pub fn finish_compaction(&mut self, compaction: Compaction) -> io::Result<bool> {
+        self.backend.finish_compaction(compaction)
+    }
+
+    /// See [`Backend::compact`].
+    pub fn compact(&mut self) -> io::Result<()> {
+        self.backend.compact()
     }
 
     pub fn count(&self) -> io::Result<usize> {
@@ -204,6 +306,7 @@ impl Store {
     /// removes the files the changed parts no longer use (see [`Store::remove_unused`]).
     fn commit(&mut self, mut change: Change, new_revision: bool) -> io::Result<()> {
         change.revision = if new_revision { self.revision + 1 } else { self.revision };
+        change.history_limit = HistoryLimit::new(self.retention, now());
         let mut files = Vec::new();
         for number in change.parts.iter().map(|p| &p.number).chain(&change.deleted) {
             files.extend(self.file_refs(number)?);

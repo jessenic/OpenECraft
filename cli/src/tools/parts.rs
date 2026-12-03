@@ -7,7 +7,7 @@ use crate::session::Session;
 use openecraft_client::{Endpoint, PortalKind};
 use openecraft_i18n::{tr, tr_const, tr_fmt};
 use openecraft_parts::access::{Grant, Policy, Right, Role as DefinedRole, Subject, SERVER};
-use openecraft_parts::api::{PartQuery, UserUpdate};
+use openecraft_parts::api::{Compact, PartQuery, UserUpdate};
 use openecraft_parts::portal::{self, catalog_id, AttachmentKind, Catalog, Facet, Lifecycle, PartsRight, Role, Sort};
 use openecraft_parts::{Part, TopGroup};
 use serde_json::{json, Value};
@@ -182,6 +182,16 @@ pub static TOOLS: &[Tool] = &[
         ],
         needs_project: false,
         run: registration,
+    },
+    Tool {
+        name: "parts_compact",
+        help: tr_const!("Trims the history of all parts on the parts server, removes the files nothing uses any more and compacts the database (administrators only)"),
+        params: &[
+            optional("keep", Kind::Int, tr_const!("History entries kept per part (default: the setting of the server)")),
+            optional("max_age_days", Kind::Int, tr_const!("Remove history entries older than this many days; the newest entry of a part stays (default: the setting of the server)")),
+        ],
+        needs_project: false,
+        run: compact,
     },
     Tool {
         name: "parts_grant",
@@ -538,6 +548,11 @@ fn registration(s: &mut Session, a: &Args) -> Result<Value, String> {
         r = s.server.save_registration(&r)?;
     }
     Ok(serde_json::to_value(r).unwrap_or_default())
+}
+
+fn compact(s: &mut Session, a: &Args) -> Result<Value, String> {
+    let request = Compact { keep: a.int("keep").map(|n| n.max(1) as usize), max_age_days: a.int("max_age_days").map(|d| d.max(0) as u64) };
+    Ok(serde_json::to_value(s.server.compact(&request)?).unwrap_or_default())
 }
 
 fn user_approve(s: &mut Session, a: &Args) -> Result<Value, String> {

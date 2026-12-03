@@ -36,6 +36,16 @@ data = "parts-db.sqlite"
 # the web page (Administration > Overview); it is shown by default.
 # dashboard = false
 
+# History kept per part (--history-keep, --history-max-age-days). Every change of a part
+# stores a full copy of it; with large imports (EPLAN macros) the history can make up most
+# of the database. Lowering the values removes older entries at the next start; the
+# newest entry of a part always stays. To give the space back to the file system (and to
+# compress the data of databases of earlier versions), an administrator compacts the
+# database (parts manager: Users > Compact database, or the command line tool
+# parts_compact).
+# history_keep = 20
+# history_max_age_days = 365
+
 # The legal notice of who runs the server, shown by the web page (in Germany the
 # Impressum): a link "Legal notice" below the page when a name is set. Lines of the
 # address and of the texts are separated by "|". Each field is also set by a variable:

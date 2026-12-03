@@ -91,6 +91,7 @@ Give either template or path	Indicați fie template, fie path
 Gives a user or group a role on a manufacturer (scope) of the parts server, with deny takes its rights away, with revoke removes grants (administrators only)	Acordă unui utilizator sau grup un rol pentru un producător (domeniu) al serverului de articole, cu deny îi retrage drepturile, cu revoke elimină atribuiri (numai administratori)
 Groups to generate, wildcards allowed (-X*, -W1); empty: all	Grupe de generat, caractere joker permise (-X*, -W1); gol: toate
 Height in mm; the image keeps its aspect ratio inside	Înălțime în mm; imaginea își păstrează proporțiile în interior
+History entries kept per part (default: the setting of the server)	Intrări de istoric păstrate pentru fiecare articol (implicit: setarea serverului)
 Id of a file (file_id of vault_browse) that gets a new version	ID-ul unui fișier (file_id din vault_browse) care primește o versiune nouă
 Id of the file version (version_id of vault_browse)	ID-ul versiunii de fișier (version_id din vault_browse)
 Id of the knowledge vault (taken from the session if not given)	ID-ul seifului de cunoștințe (preluat din sesiune dacă nu este indicat)
@@ -203,6 +204,7 @@ Reads a file of another system (CSV, JSON, a KiCad netlist or a FreeCAD document
 Reads the project files and archives of a folder (and its subfolders) into the project database	Citește fișierele de proiect și arhivele unui folder (și ale subfolderelor sale) în baza de date de proiecte
 Reads translations from CSV: first column the source line, one column per language code	Citește traduceri din CSV: prima coloană este rândul sursă, câte o coloană pentru fiecare cod de limbă
 Redoes the last undone change	Reface ultima modificare anulată
+Remove history entries older than this many days; the newest entry of a part stays (default: the setting of the server)	Elimină intrările de istoric mai vechi de atâtea zile; cea mai nouă intrare a unui articol rămâne (implicit: setarea serverului)
 Remove the grants of the user or group (only of this role and scope, if given)	Eliminarea atribuirilor utilizatorului sau grupului (numai pentru acest rol și domeniu, dacă sunt indicate)
 Remove the parts assigned so far	Eliminare articole atribuite până acum
 Removes a file from a part on the parts server	Elimină un fișier al unui articol de pe serverul de articole
@@ -267,6 +269,7 @@ The project has no title blocks, report schemes or plot frames of its own	Proiec
 This command needs a project: --project <file>	Această comandă necesită un proiect: --project <fișier>
 Title block of the project (list_title_blocks)	Cartuș al proiectului (list_title_blocks)
 Top edge in mm from the top of the title block area	Marginea de sus în mm de la partea de sus a zonei cartușului
+Trims the history of all parts on the parts server, removes the files nothing uses any more and compacts the database (administrators only)	Scurtează istoricul tuturor articolelor de pe serverul de articole, elimină fișierele care nu mai sunt folosite și compactează baza de date (doar administratori)
 Undoes the last change	Anulează ultima modificare
 Unknown command: {}. Run openecraft-cli help for a list.	Comandă necunoscută: {}. Rulați openecraft-cli help pentru o listă.
 Unknown example {}: see list_examples	Exemplu necunoscut {}: vezi list_examples

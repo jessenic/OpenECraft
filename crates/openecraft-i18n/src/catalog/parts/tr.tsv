@@ -83,6 +83,8 @@ Check flap	Çek klape
 Chimney	Baca
 Choose logo…	Logo seç…
 Closed	Kapatıldı
+Compact	Sıkıştır
+Compact database…	Veritabanını sıkıştır…
 Complete power units	Komple güç üniteleri
 Components: {}	Bileşenler: {}
 Compressed air filters	Basınçlı hava filtreleri
@@ -415,8 +417,10 @@ Registration	Kayıt
 Reject the registration of {}? The account is deleted.	{} kaydı reddedilsin mi? Hesap silinir.
 Remove logo	Logoyu kaldır
 Remove the file from the part	Dosyayı parçadan kaldır
+Remove the history entries beyond the limits of the server and compact the database? The removed versions cannot be restored; with a large database this takes a few minutes.	Sunucunun sınırlarını aşan geçmiş kayıtları kaldırılsın ve veritabanı sıkıştırılsın mı? Kaldırılan sürümler geri yüklenemez; büyük bir veritabanında bu birkaç dakika sürer.
 Remove the logo	Logoyu kaldır
 Removed from the server	Sunucudan kaldırıldı
+Removes the history entries beyond the limits of the server and the files nothing uses any more, and gives the free space back	Sunucunun sınırlarını aşan geçmiş kayıtlarını ve artık kullanılmayan dosyaları kaldırır, boş alanı geri verir
 Repeat password	Parolayı yinele
 Replace the roles and grants with those of the file?	Roller ve yetki atamaları dosyadakilerle değiştirilsin mi?
 Replaced by {}	{} ile değiştirildi

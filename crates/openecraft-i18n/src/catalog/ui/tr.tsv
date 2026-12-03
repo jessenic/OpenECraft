@@ -27,6 +27,7 @@ Clearance front	Ön mesafe
 Clearance left	Sol mesafe
 Clearance right	Sağ mesafe
 Click a face, edge or corner to look from there; drag to orbit	Oradan bakmak için bir yüze, kenara veya köşeye tıklayın; döndürmek için sürükleyin
+Compacting the database…	Veritabanı sıkıştırılıyor…
 Compared with {} parts of the server	Sunucunun {} parçasıyla karşılaştırıldı
 Compares the local parts with the parts server: newer versions, phase-out, discontinued and removed parts	Yerel parçaları parça sunucusuyla karşılaştırır: daha yeni sürümler, üretimden kalkan, üretimi durdurulan ve kaldırılan parçalar
 Connect to a parts server and search.	Bir parça sunucusuna bağlanın ve arayın.
@@ -112,6 +113,7 @@ Rear	Arka
 Remove all	Tümünü kaldır
 Remove picture	Resmi kaldır
 Remove screenshot	Ekran görüntüsünü kaldır
+Removed {} history entries and {} files; the database has {} MB instead of {} MB	{} geçmiş kaydı ve {} dosya kaldırıldı; veritabanı {} MB yerine {} MB
 Removing the file…	Dosya kaldırılıyor…
 Replaces the connection points by the IEC convention: odd designations at the top, even ones at the bottom	Bağlantı noktalarını IEC kuralına göre değiştirir: tek tanımlar üstte, çift olanlar altta
 Report copied. Keep it to submit on GitHub when you are online.	Rapor kopyalandı. Çevrimiçi olduğunuzda GitHub'da göndermek için saklayın.

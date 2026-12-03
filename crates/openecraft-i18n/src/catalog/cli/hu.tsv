@@ -91,6 +91,7 @@ Give either template or path	Adja meg vagy a template, vagy a path paramétert
 Gives a user or group a role on a manufacturer (scope) of the parts server, with deny takes its rights away, with revoke removes grants (administrators only)	Szerepkört ad egy felhasználónak vagy csoportnak az alkatrészszerver egy gyártójára (hatókörére), deny esetén visszavonja a jogosultságait, revoke esetén eltávolítja a hozzárendeléseket (csak rendszergazdák)
 Groups to generate, wildcards allowed (-X*, -W1); empty: all	Generálandó csoportok, helyettesítő karakterek megengedettek (-X*, -W1); üres: az összes
 Height in mm; the image keeps its aspect ratio inside	Magasság mm-ben; a kép megtartja benne a méretarányát
+History entries kept per part (default: the setting of the server)	Alkatrészenként megtartott előzménybejegyzések (alapértelmezés: a szerver beállítása)
 Id of a file (file_id of vault_browse) that gets a new version	Az új verziót kapó fájl azonosítója (a vault_browse file_id mezője)
 Id of the file version (version_id of vault_browse)	A fájlverzió azonosítója (a vault_browse version_id mezője)
 Id of the knowledge vault (taken from the session if not given)	A vault azonosítója (ha nincs megadva, a munkamenetből)
@@ -203,6 +204,7 @@ Reads a file of another system (CSV, JSON, a KiCad netlist or a FreeCAD document
 Reads the project files and archives of a folder (and its subfolders) into the project database	Beolvassa egy mappa (és almappái) projektfájljait és archívumait a projektadatbázisba
 Reads translations from CSV: first column the source line, one column per language code	Fordításokat olvas be CSV-ből: az első oszlop a forrássor, nyelvkódonként egy oszlop
 Redoes the last undone change	Újra végrehajtja az utoljára visszavont módosítást
+Remove history entries older than this many days; the newest entry of a part stays (default: the setting of the server)	Az ennyi napnál régebbi előzménybejegyzések eltávolítása; egy alkatrész legújabb bejegyzése megmarad (alapértelmezés: a szerver beállítása)
 Remove the grants of the user or group (only of this role and scope, if given)	A felhasználó vagy csoport hozzárendeléseinek eltávolítása (ha meg van adva, csak ennek a szerepkörnek és hatókörnek a hozzárendeléseié)
 Remove the parts assigned so far	Az eddig hozzárendelt alkatrészek eltávolítása
 Removes a file from a part on the parts server	Eltávolít egy fájlt egy alkatrészből az alkatrészszerveren
@@ -267,6 +269,7 @@ The project has no title blocks, report schemes or plot frames of its own	A proj
 This command needs a project: --project <file>	Ehhez a parancshoz projekt szükséges: --project <fájl>
 Title block of the project (list_title_blocks)	A projekt szövegmezője (list_title_blocks)
 Top edge in mm from the top of the title block area	Felső szél mm-ben a szövegmező területének tetejétől
+Trims the history of all parts on the parts server, removes the files nothing uses any more and compacts the database (administrators only)	Lerövidíti az alkatrészszerver összes alkatrészének előzményeit, eltávolítja a már nem használt fájlokat, és tömöríti az adatbázist (csak rendszergazdák)
 Undoes the last change	Visszavonja az utolsó módosítást
 Unknown command: {}. Run openecraft-cli help for a list.	Ismeretlen parancs: {}. A listát az openecraft-cli help parancs jeleníti meg.
 Unknown example {}: see list_examples	Ismeretlen példa: {}; lásd list_examples

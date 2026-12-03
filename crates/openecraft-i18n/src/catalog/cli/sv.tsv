@@ -91,6 +91,7 @@ Give either template or path	Ange antingen template eller path
 Gives a user or group a role on a manufacturer (scope) of the parts server, with deny takes its rights away, with revoke removes grants (administrators only)	Ger en användare eller grupp en roll för en tillverkare (omfång) på artikelservern, tar med deny bort dess behörigheter, tar med revoke bort tilldelningar (endast administratörer)
 Groups to generate, wildcards allowed (-X*, -W1); empty: all	Grupper att generera, jokertecken tillåtna (-X*, -W1); tomt: alla
 Height in mm; the image keeps its aspect ratio inside	Höjd i mm; bilden behåller sitt bildförhållande inuti
+History entries kept per part (default: the setting of the server)	Historikposter som behålls per artikel (standard: serverns inställning)
 Id of a file (file_id of vault_browse) that gets a new version	ID för en fil (file_id från vault_browse) som får en ny version
 Id of the file version (version_id of vault_browse)	Filversionens ID (version_id från vault_browse)
 Id of the knowledge vault (taken from the session if not given)	Kunskapsvalvets ID (hämtas från sessionen om det inte anges)
@@ -203,6 +204,7 @@ Reads a file of another system (CSV, JSON, a KiCad netlist or a FreeCAD document
 Reads the project files and archives of a folder (and its subfolders) into the project database	Läser in projektfilerna och arkiven i en mapp (och dess undermappar) i projektdatabasen
 Reads translations from CSV: first column the source line, one column per language code	Läser översättningar från CSV: första kolumnen är källraden, en kolumn per språkkod
 Redoes the last undone change	Gör om den senast ångrade ändringen
+Remove history entries older than this many days; the newest entry of a part stays (default: the setting of the server)	Ta bort historikposter som är äldre än så många dagar; den senaste posten för en artikel finns kvar (standard: serverns inställning)
 Remove the grants of the user or group (only of this role and scope, if given)	Ta bort användarens eller gruppens tilldelningar (endast för den här rollen och det här omfånget, om de anges)
 Remove the parts assigned so far	Ta bort de artiklar som tilldelats hittills
 Removes a file from a part on the parts server	Tar bort en fil från en artikel på artikelservern
@@ -267,6 +269,7 @@ The project has no title blocks, report schemes or plot frames of its own	Projek
 This command needs a project: --project <file>	Det här kommandot kräver ett projekt: --project <fil>
 Title block of the project (list_title_blocks)	Namnruta i projektet (list_title_blocks)
 Top edge in mm from the top of the title block area	Överkant i mm från namnrutans överkant
+Trims the history of all parts on the parts server, removes the files nothing uses any more and compacts the database (administrators only)	Kortar historiken för alla artiklar på artikelservern, tar bort filer som inte längre används och komprimerar databasen (endast administratörer)
 Undoes the last change	Ångrar den senaste ändringen
 Unknown command: {}. Run openecraft-cli help for a list.	Okänt kommando: {}. Kör openecraft-cli help för att få en lista.
 Unknown example {}: see list_examples	Okänt exempel {}: se list_examples

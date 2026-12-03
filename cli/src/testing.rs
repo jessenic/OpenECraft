@@ -152,6 +152,14 @@ impl Transport for FakeServer {
                 self.libraries.borrow_mut().insert(name.to_string(), String::from_utf8(req.body.clone()).map_err(|e| e.to_string())?);
                 return Ok(response(204, Vec::new()));
             }
+            (["compact"], ehttp::Method::POST) => {
+                if !authorized {
+                    return Ok(error(401, "invalid token"));
+                }
+                let request: openecraft_parts::api::Compact = serde_json::from_slice(&req.body).map_err(|e| e.to_string())?;
+                let retention = openecraft_parts::api::HistoryRetention { keep: request.keep.unwrap_or(20), max_age_days: request.max_age_days };
+                return Ok(json(&openecraft_parts::api::Compacted { retention, entries: 4, files: 1, size_before: 2000, size_after: 1000 }));
+            }
             (["registration"], method) => {
                 if !authorized {
                     return Ok(error(401, "invalid token"));

@@ -83,6 +83,8 @@ Check flap	Terugslagklep
 Chimney	Schoorsteen
 Choose logo…	Logo kiezen…
 Closed	Gesloten
+Compact	Comprimeren
+Compact database…	Database comprimeren…
 Complete power units	Complete aggregaten
 Components: {}	Componenten: {}
 Compressed air filters	Persluchtfilters
@@ -415,8 +417,10 @@ Registration	Registratie
 Reject the registration of {}? The account is deleted.	De registratie van {} afwijzen? Het account wordt verwijderd.
 Remove logo	Logo verwijderen
 Remove the file from the part	Het bestand uit het artikel verwijderen
+Remove the history entries beyond the limits of the server and compact the database? The removed versions cannot be restored; with a large database this takes a few minutes.	De geschiedenisitems boven de limieten van de server verwijderen en de database comprimeren? De verwijderde versies kunnen niet worden hersteld; bij een grote database duurt dit enkele minuten.
 Remove the logo	Logo verwijderen
 Removed from the server	Verwijderd van de server
+Removes the history entries beyond the limits of the server and the files nothing uses any more, and gives the free space back	Verwijdert de geschiedenisitems boven de limieten van de server en bestanden die niet meer worden gebruikt, en geeft de vrije ruimte terug
 Repeat password	Wachtwoord herhalen
 Replace the roles and grants with those of the file?	De rollen en toekenningen vervangen door die van het bestand?
 Replaced by {}	Vervangen door {}

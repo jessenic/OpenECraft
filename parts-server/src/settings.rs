@@ -5,7 +5,7 @@
 use crate::storage::StorageKind;
 use clap::Parser;
 use openecraft_auth::server_config;
-use openecraft_parts::api::DEFAULT_PORT;
+use openecraft_parts::api::{HistoryRetention, DEFAULT_PORT, HISTORY_KEEP};
 use openecraft_parts::legal::LegalNotice;
 use serde::Deserialize;
 use std::net::SocketAddr;
@@ -55,6 +55,14 @@ pub struct Args {
     /// (`false`); without it administrators switch it on the web page.
     #[arg(long, env = "OPENECRAFT_DASHBOARD", value_parser = clap::builder::BoolishValueParser::new())]
     dashboard: Option<bool>,
+    /// History entries kept per part; lowering it removes the older ones at the next
+    /// start [default: 20].
+    #[arg(long, value_parser = clap::value_parser!(u64).range(1..))]
+    history_keep: Option<u64>,
+    /// History entries older than this many days are removed (the newest entry of a
+    /// part always stays) [default: no limit].
+    #[arg(long)]
+    history_max_age_days: Option<u64>,
 }
 
 /// The configuration file: the options without `--config` and `--migrate-from`.
@@ -70,6 +78,8 @@ struct File {
     access: Option<PathBuf>,
     registration: Option<bool>,
     dashboard: Option<bool>,
+    history_keep: Option<u64>,
+    history_max_age_days: Option<u64>,
     /// The legal notice of the operator (`[legal]`; the variables `OPENECRAFT_LEGAL_…` win).
     legal: LegalNotice,
 }
@@ -91,6 +101,8 @@ pub struct Settings {
     pub registration: Option<bool>,
     /// Dashboard shown or hidden by the start options; `None`: as administrators set it.
     pub dashboard: Option<bool>,
+    /// History kept per part.
+    pub history: HistoryRetention,
     /// The legal notice of the operator, shown by the web page.
     pub legal: LegalNotice,
 }
@@ -123,6 +135,10 @@ impl Settings {
             install_catalogs: if args.install_catalogs.is_empty() { file.install_catalogs } else { args.install_catalogs },
             registration: args.registration.or(file.registration),
             dashboard: args.dashboard.or(file.dashboard),
+            history: HistoryRetention {
+                keep: args.history_keep.or(file.history_keep).map_or(HISTORY_KEEP, |n| usize::try_from(n).unwrap_or(usize::MAX).max(1)),
+                max_age_days: args.history_max_age_days.or(file.history_max_age_days),
+            },
             legal: file.legal,
             data,
             access,

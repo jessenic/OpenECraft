@@ -87,6 +87,7 @@ Give either template or path	template または path のいずれかを指定し
 Gives a user or group a role on a manufacturer (scope) of the parts server, with deny takes its rights away, with revoke removes grants (administrators only)	ユーザーまたはグループに部品サーバーのメーカー (スコープ) に対するロールを付与します。deny で権限を取り消し、revoke で付与を削除します (管理者のみ)
 Groups to generate, wildcards allowed (-X*, -W1); empty: all	生成するグループ。ワイルドカード使用可 (-X*、-W1)。空: すべて
 Height in mm; the image keeps its aspect ratio inside	高さ（mm）。画像はその中で縦横比を保ちます
+History entries kept per part (default: the setting of the server)	部品ごとに保持する履歴の件数 (既定: サーバーの設定)
 Id of a file (file_id of vault_browse) that gets a new version	新しいバージョンにするファイルの ID (vault_browse の file_id)
 Id of the file version (version_id of vault_browse)	ファイルバージョンの ID (vault_browse の version_id)
 Id of the knowledge vault (taken from the session if not given)	ナレッジ Vault の ID (省略時はセッションから取得)
@@ -196,6 +197,7 @@ Reader, Manufacturer, Editor or Admin	Reader、Manufacturer、Editor または A
 Reads the project files and archives of a folder (and its subfolders) into the project database	フォルダー (およびサブフォルダー) のプロジェクトファイルとアーカイブをプロジェクトデータベースに読み込みます
 Reads translations from CSV: first column the source line, one column per language code	CSV から翻訳を読み込みます: 最初の列はソース行、言語コードごとに 1 列
 Redoes the last undone change	最後に元に戻した変更をやり直します
+Remove history entries older than this many days; the newest entry of a part stays (default: the setting of the server)	この日数より古い履歴を削除します。部品の最新の履歴は残ります (既定: サーバーの設定)
 Remove the grants of the user or group (only of this role and scope, if given)	ユーザーまたはグループの付与を削除 (指定した場合はこのロールとスコープのみ)
 Remove the parts assigned so far	これまでに割り当てた部品を削除
 Removes a file from a part on the parts server	部品サーバー上の部品からファイルを削除します
@@ -260,6 +262,7 @@ The project has no title blocks, report schemes or plot frames of its own	プロ
 This command needs a project: --project <file>	このコマンドにはプロジェクトが必要です: --project <ファイル>
 Title block of the project (list_title_blocks)	プロジェクトの表題欄（list_title_blocks）
 Top edge in mm from the top of the title block area	上端。表題欄領域の上端からの mm
+Trims the history of all parts on the parts server, removes the files nothing uses any more and compacts the database (administrators only)	部品サーバーのすべての部品の履歴を削減し、使われなくなったファイルを削除して、データベースを圧縮します (管理者のみ)
 Undoes the last change	最後の変更を元に戻します
 Unknown command: {}. Run openecraft-cli help for a list.	不明なコマンド: {}。一覧は openecraft-cli help で表示できます。
 Unknown example {}: see list_examples	不明なサンプル {}：list_examples を参照

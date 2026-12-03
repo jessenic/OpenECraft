@@ -91,6 +91,7 @@ Give either template or path	Укажите либо template, либо path
 Gives a user or group a role on a manufacturer (scope) of the parts server, with deny takes its rights away, with revoke removes grants (administrators only)	Назначает пользователю или группе роль для производителя (области) сервера изделий, с deny отнимает её права, с revoke удаляет назначения (только администраторы)
 Groups to generate, wildcards allowed (-X*, -W1); empty: all	Создаваемые группы, подстановочные знаки разрешены (-X*, -W1); пусто: все
 Height in mm; the image keeps its aspect ratio inside	Высота в мм; изображение сохраняет внутри свои пропорции
+History entries kept per part (default: the setting of the server)	Число записей истории, сохраняемых для изделия (по умолчанию: настройка сервера)
 Id of a file (file_id of vault_browse) that gets a new version	ID файла (file_id из vault_browse), который получает новую версию
 Id of the file version (version_id of vault_browse)	ID версии файла (version_id из vault_browse)
 Id of the knowledge vault (taken from the session if not given)	ID хранилища (если не указан, берётся из сеанса)
@@ -203,6 +204,7 @@ Reads a file of another system (CSV, JSON, a KiCad netlist or a FreeCAD document
 Reads the project files and archives of a folder (and its subfolders) into the project database	Считывает файлы проектов и архивы папки (и её вложенных папок) в базу данных проектов
 Reads translations from CSV: first column the source line, one column per language code	Считывает переводы из CSV: первый столбец – исходная строка, по одному столбцу на код языка
 Redoes the last undone change	Повторяет последнее отменённое изменение
+Remove history entries older than this many days; the newest entry of a part stays (default: the setting of the server)	Удалить записи истории старше этого числа дней; последняя запись изделия остаётся (по умолчанию: настройка сервера)
 Remove the grants of the user or group (only of this role and scope, if given)	Удалить назначения пользователя или группы (только для этой роли и области, если указаны)
 Remove the parts assigned so far	Удалить ранее назначенные изделия
 Removes a file from a part on the parts server	Удаляет файл изделия на сервере изделий
@@ -267,6 +269,7 @@ The project has no title blocks, report schemes or plot frames of its own	У п�
 This command needs a project: --project <file>	Этой команде нужен проект: --project <файл>
 Title block of the project (list_title_blocks)	Основная надпись проекта (list_title_blocks)
 Top edge in mm from the top of the title block area	Верхний край в мм от верхней границы области основной надписи
+Trims the history of all parts on the parts server, removes the files nothing uses any more and compacts the database (administrators only)	Сокращает историю всех изделий на сервере изделий, удаляет больше не используемые файлы и сжимает базу данных (только администраторы)
 Undoes the last change	Отменяет последнее изменение
 Unknown command: {}. Run openecraft-cli help for a list.	Неизвестная команда: {}. Список команд: openecraft-cli help.
 Unknown example {}: see list_examples	Неизвестный пример {}: см. list_examples

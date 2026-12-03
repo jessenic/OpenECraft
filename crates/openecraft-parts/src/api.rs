@@ -18,6 +18,7 @@
 //! | GET | `/api/v1/export.csv` | all parts as CSV, after a [`ExportInfo::csv_comment`] line |
 //! | GET | `/api/v1/export.json` | all parts as a [`PartsExport`] (with models), as `/import` reads it |
 //! | GET | `/api/v1/backup` | the whole database as a SQLite file (administrator; `meta` table: [`ExportInfo`] keys) |
+//! | POST | `/api/v1/compact` | [`Compact`] JSON (may be empty) → [`Compacted`]: trims the history of all parts, removes unused files and compacts (and compresses) the database (administrator) |
 //! | GET | `/api/v1/catalogs` | [`Catalog`] list |
 //! | PUT / DELETE | `/api/v1/catalogs/{id}` | create, change, delete a catalog (editor) |
 //! | GET | `/api/v1/catalogs/{id}/logo` | the logo of the catalog's company (image) |
@@ -264,6 +265,50 @@ pub struct UserUpdate {
     /// from the directory.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub groups: Option<Vec<String>>,
+}
+
+/// History entries the parts server keeps per part by default.
+pub const HISTORY_KEEP: usize = 20;
+
+/// How much history of each part the parts server keeps. The newest entry of a part
+/// is always kept.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct HistoryRetention {
+    /// Entries kept per part (at least 1).
+    pub keep: usize,
+    /// Older entries are removed (days; `None`: no limit by age).
+    pub max_age_days: Option<u64>,
+}
+
+impl Default for HistoryRetention {
+    fn default() -> Self {
+        HistoryRetention { keep: HISTORY_KEEP, max_age_days: None }
+    }
+}
+
+/// Body of `POST /api/v1/compact`: limits for this clean-up instead of the settings
+/// of the server (each one that is `None`).
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct Compact {
+    pub keep: Option<usize>,
+    pub max_age_days: Option<u64>,
+}
+
+/// What `POST /api/v1/compact` did.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct Compacted {
+    /// The limits applied.
+    pub retention: HistoryRetention,
+    /// History entries removed.
+    pub entries: usize,
+    /// Files removed that nothing referred to any more.
+    pub files: usize,
+    /// Size of the database before and after (bytes; 0 if not known).
+    pub size_before: u64,
+    pub size_after: u64,
 }
 
 /// Whether users may register themselves (`GET|PUT /api/v1/registration`; `PUT`

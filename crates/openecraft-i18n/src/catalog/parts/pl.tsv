@@ -83,6 +83,8 @@ Check flap	Klapa zwrotna
 Chimney	Komin
 Choose logo…	Wybierz logo…
 Closed	Zamknięta
+Compact	Kompaktuj
+Compact database…	Kompaktuj bazę danych…
 Complete power units	Agregaty kompletne
 Components: {}	Komponenty: {}
 Compressed air filters	Filtry sprężonego powietrza
@@ -415,8 +417,10 @@ Registration	Rejestracja
 Reject the registration of {}? The account is deleted.	Odrzucić rejestrację {}? Konto zostanie usunięte.
 Remove logo	Usuń logo
 Remove the file from the part	Usuń plik z artykułu
+Remove the history entries beyond the limits of the server and compact the database? The removed versions cannot be restored; with a large database this takes a few minutes.	Usunąć wpisy historii ponad limity serwera i skompaktować bazę danych? Usuniętych wersji nie można przywrócić; przy dużej bazie danych trwa to kilka minut.
 Remove the logo	Usuń logo
 Removed from the server	Usunięto z serwera
+Removes the history entries beyond the limits of the server and the files nothing uses any more, and gives the free space back	Usuwa wpisy historii ponad limity serwera oraz nieużywane już pliki i zwalnia miejsce
 Repeat password	Powtórz hasło
 Replace the roles and grants with those of the file?	Zastąpić role i przydziały tymi z pliku?
 Replaced by {}	Zastąpiony przez {}

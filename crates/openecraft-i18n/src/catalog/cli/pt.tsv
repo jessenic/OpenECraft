@@ -91,6 +91,7 @@ Give either template or path	Informe template ou path
 Gives a user or group a role on a manufacturer (scope) of the parts server, with deny takes its rights away, with revoke removes grants (administrators only)	Atribui a um usuário ou grupo uma função em um fabricante (escopo) do servidor de peças; com deny retira seus direitos, com revoke remove concessões (somente administradores)
 Groups to generate, wildcards allowed (-X*, -W1); empty: all	Grupos a gerar, curingas permitidos (-X*, -W1); vazio: todos
 Height in mm; the image keeps its aspect ratio inside	Altura em mm; a imagem mantém sua proporção dentro dela
+History entries kept per part (default: the setting of the server)	Entradas de histórico mantidas por peça (padrão: a configuração do servidor)
 Id of a file (file_id of vault_browse) that gets a new version	ID de um arquivo (file_id de vault_browse) que recebe uma nova versão
 Id of the file version (version_id of vault_browse)	ID da versão do arquivo (version_id de vault_browse)
 Id of the knowledge vault (taken from the session if not given)	ID do vault (obtido da sessão se não for informado)
@@ -203,6 +204,7 @@ Reads a file of another system (CSV, JSON, a KiCad netlist or a FreeCAD document
 Reads the project files and archives of a folder (and its subfolders) into the project database	Lê os arquivos de projeto e arquivos compactados de uma pasta (e suas subpastas) para o banco de dados de projetos
 Reads translations from CSV: first column the source line, one column per language code	Lê traduções de CSV: primeira coluna a linha de origem, uma coluna por código de idioma
 Redoes the last undone change	Refaz a última alteração desfeita
+Remove history entries older than this many days; the newest entry of a part stays (default: the setting of the server)	Remover entradas de histórico mais antigas que esse número de dias; a entrada mais recente de uma peça permanece (padrão: a configuração do servidor)
 Remove the grants of the user or group (only of this role and scope, if given)	Remover as concessões do usuário ou grupo (somente desta função e escopo, se informados)
 Remove the parts assigned so far	Remover as peças atribuídas até agora
 Removes a file from a part on the parts server	Remove um arquivo de uma peça no servidor de peças
@@ -267,6 +269,7 @@ The project has no title blocks, report schemes or plot frames of its own	O proj
 This command needs a project: --project <file>	Este comando requer um projeto: --project <arquivo>
 Title block of the project (list_title_blocks)	Selo do projeto (list_title_blocks)
 Top edge in mm from the top of the title block area	Borda superior em mm a partir do topo da área do selo
+Trims the history of all parts on the parts server, removes the files nothing uses any more and compacts the database (administrators only)	Reduz o histórico de todas as peças no servidor de peças, remove os arquivos que não são mais usados e compacta o banco de dados (somente administradores)
 Undoes the last change	Desfaz a última alteração
 Unknown command: {}. Run openecraft-cli help for a list.	Comando desconhecido: {}. Execute openecraft-cli help para obter uma lista.
 Unknown example {}: see list_examples	Exemplo desconhecido {}: veja list_examples

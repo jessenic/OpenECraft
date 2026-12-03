@@ -91,6 +91,7 @@ Give either template or path	Geef template of path op
 Gives a user or group a role on a manufacturer (scope) of the parts server, with deny takes its rights away, with revoke removes grants (administrators only)	Geeft een gebruiker of groep een rol voor een fabrikant (bereik) van de artikelserver, ontneemt met deny de rechten ervan, verwijdert met revoke toekenningen (alleen beheerders)
 Groups to generate, wildcards allowed (-X*, -W1); empty: all	Te genereren groepen, jokertekens toegestaan (-X*, -W1); leeg: alle
 Height in mm; the image keeps its aspect ratio inside	Hoogte in mm; de afbeelding behoudt daarbinnen haar beeldverhouding
+History entries kept per part (default: the setting of the server)	Geschiedenisitems die per artikel worden bewaard (standaard: de instelling van de server)
 Id of a file (file_id of vault_browse) that gets a new version	ID van een bestand (file_id van vault_browse) dat een nieuwe versie krijgt
 Id of the file version (version_id of vault_browse)	ID van de bestandsversie (version_id van vault_browse)
 Id of the knowledge vault (taken from the session if not given)	ID van de knowledge vault (uit de sessie als deze niet is opgegeven)
@@ -203,6 +204,7 @@ Reads a file of another system (CSV, JSON, a KiCad netlist or a FreeCAD document
 Reads the project files and archives of a folder (and its subfolders) into the project database	Leest de projectbestanden en archieven van een map (en de submappen) in de projectdatabase in
 Reads translations from CSV: first column the source line, one column per language code	Leest vertalingen uit CSV: eerste kolom de bronregel, één kolom per taalcode
 Redoes the last undone change	Voert de laatst ongedaan gemaakte wijziging opnieuw uit
+Remove history entries older than this many days; the newest entry of a part stays (default: the setting of the server)	Geschiedenisitems ouder dan zoveel dagen verwijderen; het nieuwste item van een artikel blijft (standaard: de instelling van de server)
 Remove the grants of the user or group (only of this role and scope, if given)	De toekenningen van de gebruiker of groep verwijderen (alleen van deze rol en dit bereik, indien opgegeven)
 Remove the parts assigned so far	De tot nu toe toegewezen artikelen verwijderen
 Removes a file from a part on the parts server	Verwijdert een bestand van een artikel op de artikelserver
@@ -267,6 +269,7 @@ The project has no title blocks, report schemes or plot frames of its own	Het pr
 This command needs a project: --project <file>	Deze opdracht heeft een project nodig: --project <bestand>
 Title block of the project (list_title_blocks)	Titelblok van het project (list_title_blocks)
 Top edge in mm from the top of the title block area	Bovenrand in mm vanaf de bovenkant van het titelblokgebied
+Trims the history of all parts on the parts server, removes the files nothing uses any more and compacts the database (administrators only)	Kort de geschiedenis van alle artikelen op de artikelserver in, verwijdert bestanden die niet meer worden gebruikt en comprimeert de database (alleen beheerders)
 Undoes the last change	Maakt de laatste wijziging ongedaan
 Unknown command: {}. Run openecraft-cli help for a list.	Onbekende opdracht: {}. Voer openecraft-cli help uit voor een lijst.
 Unknown example {}: see list_examples	Onbekend voorbeeld {}: zie list_examples

@@ -83,6 +83,8 @@ Check flap	Rückschlagklappe	Clapet anti-retour	Mariposa de retención
 Chimney	Schornstein	Cheminée	Chimenea
 Choose logo…	Logo wählen…	Choisir un logo…	Elegir logotipo…
 Closed	Geschlossen	Fermée	Cerrada
+Compact	Komprimieren	Compacter	Compactar
+Compact database…	Datenbank komprimieren…	Compacter la base de données…	Compactar base de datos…
 Complete power units	Komplettaggregate	Unités complètes	Unidades de motor completas
 Components: {}	Komponenten: {}	Composants : {}	Componentes: {}
 Compressed air filters	Druckluftfilter	Filtres à air comprimé	Filtros de aire comprimido
@@ -424,8 +426,10 @@ Registration	Registrierung	Inscription	Registro
 Reject the registration of {}? The account is deleted.	Registrierung von {} ablehnen? Das Konto wird gelöscht.	Refuser l'inscription de {} ? Le compte est supprimé.	¿Rechazar el registro de {}? La cuenta se elimina.
 Remove logo	Logo entfernen	Supprimer le logo	Quitar logotipo
 Remove the file from the part	Datei vom Artikel entfernen	Retirer le fichier de l'article	Quitar el archivo del artículo
+Remove the history entries beyond the limits of the server and compact the database? The removed versions cannot be restored; with a large database this takes a few minutes.	Die Historieneinträge über den Grenzen des Servers entfernen und die Datenbank komprimieren? Die entfernten Versionen lassen sich nicht wiederherstellen; bei einer großen Datenbank dauert das einige Minuten.	Supprimer les entrées d'historique au-delà des limites du serveur et compacter la base de données ? Les versions supprimées ne peuvent pas être restaurées ; avec une grande base de données, cela prend quelques minutes.	¿Eliminar las entradas de historial que superan los límites del servidor y compactar la base de datos? Las versiones eliminadas no se pueden restaurar; con una base de datos grande tarda unos minutos.
 Remove the logo	Logo entfernen	Supprimer le logo	Quitar el logotipo
 Removed from the server	Vom Server entfernt	Supprimé du serveur	Eliminado del servidor
+Removes the history entries beyond the limits of the server and the files nothing uses any more, and gives the free space back	Entfernt die Historieneinträge über den Grenzen des Servers und die nicht mehr verwendeten Dateien und gibt den freien Speicher zurück	Supprime les entrées d'historique au-delà des limites du serveur et les fichiers qui ne sont plus utilisés, et libère l'espace	Elimina las entradas de historial que superan los límites del servidor y los archivos que ya no se usan, y libera el espacio
 Repeat password	Passwort wiederholen	Répéter le mot de passe	Repetir la contraseña
 Replace the roles and grants with those of the file?	Rollen und Zuweisungen durch die der Datei ersetzen?	Remplacer les rôles et les attributions par ceux du fichier ?	¿Sustituir los roles y las asignaciones por los del archivo?
 Replaced by {}	Ersetzt durch {}	Remplacé par {}	Sustituido por {}

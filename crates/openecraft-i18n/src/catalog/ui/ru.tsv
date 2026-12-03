@@ -27,6 +27,7 @@ Clearance front	Зазор спереди
 Clearance left	Зазор слева
 Clearance right	Зазор справа
 Click a face, edge or corner to look from there; drag to orbit	Щёлкните грань, ребро или угол, чтобы смотреть оттуда; перетащите для вращения
+Compacting the database…	Сжатие базы данных…
 Compared with {} parts of the server	Сравнено с изделиями сервера: {}
 Compares the local parts with the parts server: newer versions, phase-out, discontinued and removed parts	Сравнивает локальные изделия с сервером изделий: более новые версии, снимаемые, снятые с производства и удалённые изделия
 Connect to a parts server and search.	Подключитесь к серверу изделий и выполните поиск.
@@ -112,6 +113,7 @@ Rear	Сзади
 Remove all	Удалить все
 Remove picture	Удалить изображение
 Remove screenshot	Удалить снимок экрана
+Removed {} history entries and {} files; the database has {} MB instead of {} MB	Удалено записей истории: {}, файлов: {}; база данных занимает {} МБ вместо {} МБ
 Removing the file…	Удаление файла…
 Replaces the connection points by the IEC convention: odd designations at the top, even ones at the bottom	Заменяет точки подключения по правилу IEC: нечётные обозначения сверху, чётные снизу
 Report copied. Keep it to submit on GitHub when you are online.	Отчёт скопирован. Сохраните его, чтобы отправить на GitHub, когда появится сеть.

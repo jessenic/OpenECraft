@@ -117,3 +117,11 @@ fn import_bodies_are_the_batches_of_the_parts() {
     assert_eq!(import_bodies(json), bodies);
     assert!(import_bodies(Vec::new()).is_empty());
 }
+
+#[test]
+fn compact_requests_fall_back_to_the_server_settings() {
+    assert_eq!(serde_json::from_str::<Compact>("{}").unwrap(), Compact::default());
+    assert_eq!(HistoryRetention::default(), HistoryRetention { keep: HISTORY_KEEP, max_age_days: None });
+    let done: Compacted = serde_json::from_str(r#"{"entries": 3, "retention": {"keep": 2}}"#).unwrap();
+    assert_eq!((done.entries, done.retention.keep, done.retention.max_age_days), (3, 2, None));
+}

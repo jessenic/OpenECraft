@@ -183,6 +183,9 @@ fn roles_and_grants() {
     assert_eq!(run(&mut s, "parts_registration", json!({ "enabled": true })).unwrap()["approval"], true, "kept");
     assert_eq!(run(&mut s, "parts_registration", json!({ "approval": false })).unwrap()["enabled"], true, "kept");
     assert!(srv.registration.borrow().enabled && !srv.registration.borrow().approval);
+    let done = run(&mut s, "parts_compact", json!({ "keep": 3, "max_age_days": 30 })).unwrap();
+    assert_eq!((done["retention"]["keep"].clone(), done["retention"]["max_age_days"].clone(), done["entries"].clone()), (json!(3), json!(30), json!(4)));
+    assert_eq!(run(&mut s, "parts_compact", json!({})).unwrap()["retention"]["keep"], 20);
     run(&mut s, "parts_access", json!({ "anonymous": "none" })).unwrap();
     let shown = run(&mut s, "parts_access", json!({})).unwrap();
     assert_eq!(shown["policy"]["grants"].as_array().unwrap().len(), 1);

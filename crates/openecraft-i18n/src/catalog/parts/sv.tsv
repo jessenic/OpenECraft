@@ -83,6 +83,8 @@ Check flap	Backspjäll
 Chimney	Skorsten
 Choose logo…	Välj logotyp…
 Closed	Stängd
+Compact	Komprimera
+Compact database…	Komprimera databas…
 Complete power units	Kompletta aggregat
 Components: {}	Komponenter: {}
 Compressed air filters	Tryckluftsfilter
@@ -415,8 +417,10 @@ Registration	Registrering
 Reject the registration of {}? The account is deleted.	Vill du avvisa registreringen av {}? Kontot tas bort.
 Remove logo	Ta bort logotyp
 Remove the file from the part	Ta bort filen från artikeln
+Remove the history entries beyond the limits of the server and compact the database? The removed versions cannot be restored; with a large database this takes a few minutes.	Ta bort historikposterna utöver serverns gränser och komprimera databasen? De borttagna versionerna kan inte återställas; med en stor databas tar det några minuter.
 Remove the logo	Ta bort logotypen
 Removed from the server	Borttagen från servern
+Removes the history entries beyond the limits of the server and the files nothing uses any more, and gives the free space back	Tar bort historikposterna utöver serverns gränser och filer som inte längre används, och frigör utrymmet
 Repeat password	Upprepa lösenordet
 Replace the roles and grants with those of the file?	Vill du ersätta rollerna och tilldelningarna med dem i filen?
 Replaced by {}	Ersatt av {}

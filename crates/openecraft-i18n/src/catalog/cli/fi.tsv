@@ -91,6 +91,7 @@ Give either template or path	Anna joko template tai path
 Gives a user or group a role on a manufacturer (scope) of the parts server, with deny takes its rights away, with revoke removes grants (administrators only)	Antaa käyttäjälle tai ryhmälle roolin osapalvelimen valmistajaan (laajuus), valinnalla deny poistaa sen oikeudet, valinnalla revoke poistaa myönnöt (vain järjestelmänvalvojat)
 Groups to generate, wildcards allowed (-X*, -W1); empty: all	Luotavat ryhmät, jokerimerkit sallittu (-X*, -W1); tyhjä: kaikki
 Height in mm; the image keeps its aspect ratio inside	Korkeus millimetreinä; kuva säilyttää sen sisällä kuvasuhteensa
+History entries kept per part (default: the setting of the server)	Osaa kohden säilytettävät historiamerkinnät (oletus: palvelimen asetus)
 Id of a file (file_id of vault_browse) that gets a new version	Sen tiedoston ID (vault_browse-komennon file_id), joka saa uuden version
 Id of the file version (version_id of vault_browse)	Tiedostoversion ID (vault_browse-komennon version_id)
 Id of the knowledge vault (taken from the session if not given)	Vaultin ID (otetaan istunnosta, jos ei annettu)
@@ -203,6 +204,7 @@ Reads a file of another system (CSV, JSON, a KiCad netlist or a FreeCAD document
 Reads the project files and archives of a folder (and its subfolders) into the project database	Lukee kansion (ja sen alikansioiden) projektitiedostot ja arkistot projektitietokantaan
 Reads translations from CSV: first column the source line, one column per language code	Lukee käännökset CSV:stä: ensimmäinen sarake on lähderivi, yksi sarake kielikoodia kohden
 Redoes the last undone change	Tekee uudelleen viimeksi kumotun muutoksen
+Remove history entries older than this many days; the newest entry of a part stays (default: the setting of the server)	Poista näin monta päivää vanhemmat historiamerkinnät; osan uusin merkintä säilyy (oletus: palvelimen asetus)
 Remove the grants of the user or group (only of this role and scope, if given)	Poista käyttäjän tai ryhmän myönnöt (vain tämän roolin ja laajuuden, jos annettu)
 Remove the parts assigned so far	Poista tähän mennessä määritetyt osat
 Removes a file from a part on the parts server	Poistaa tiedoston osasta osapalvelimella
@@ -267,6 +269,7 @@ The project has no title blocks, report schemes or plot frames of its own	Projek
 This command needs a project: --project <file>	Tämä komento vaatii projektin: --project <tiedosto>
 Title block of the project (list_title_blocks)	Projektin nimiö (list_title_blocks)
 Top edge in mm from the top of the title block area	Yläreuna millimetreinä nimiöalueen yläreunasta
+Trims the history of all parts on the parts server, removes the files nothing uses any more and compacts the database (administrators only)	Lyhentää osapalvelimen kaikkien osien historiaa, poistaa tiedostot, joita mikään ei enää käytä, ja tiivistää tietokannan (vain järjestelmänvalvojat)
 Undoes the last change	Kumoaa viimeisimmän muutoksen
 Unknown command: {}. Run openecraft-cli help for a list.	Tuntematon komento: {}. Saat luettelon komennolla openecraft-cli help.
 Unknown example {}: see list_examples	Tuntematon esimerkki {}: katso list_examples

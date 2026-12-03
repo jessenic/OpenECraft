@@ -31,6 +31,7 @@ Clearance front	Abstand vorne	Dégagement à l'avant	Distancia delantera
 Clearance left	Abstand links	Dégagement à gauche	Distancia izquierda
 Clearance right	Abstand rechts	Dégagement à droite	Distancia derecha
 Click a face, edge or corner to look from there; drag to orbit	Auf eine Fläche, Kante oder Ecke klicken, um von dort zu schauen; ziehen zum Drehen	Cliquer sur une face, une arête ou un coin pour regarder depuis là ; faire glisser pour tourner autour	Haga clic en una cara, una arista o una esquina para mirar desde allí; arrastre para orbitar
+Compacting the database…	Datenbank wird komprimiert…	Compactage de la base de données…	Compactando la base de datos…
 Compared with {} parts of the server	Mit {} Artikeln des Servers verglichen	Comparé avec {} articles du serveur	Comparado con {} artículos del servidor
 Compares the local parts with the parts server: newer versions, phase-out, discontinued and removed parts	Vergleicht die lokalen Artikel mit dem Artikelserver: neuere Versionen, auslaufende, abgekündigte und entfernte Artikel	Compare les articles locaux avec le serveur d'articles : versions plus récentes, articles en fin de série, arrêtés et supprimés	Compara los artículos locales con el servidor de artículos: versiones más recientes, artículos en retirada, descatalogados y eliminados
 Connect to a parts server and search.	Verbinden Sie sich mit einem Artikelserver und suchen Sie.	Connectez-vous à un serveur d'articles et lancez une recherche.	Conéctese a un servidor de artículos y busque.
@@ -121,6 +122,7 @@ Remember token on this computer	Token auf diesem Computer speichern	Mémoriser l
 Remove all	Alle entfernen	Tout supprimer	Quitar todos
 Remove picture	Bild entfernen	Supprimer l'image	Quitar la imagen
 Remove screenshot	Bildschirmfoto entfernen	Retirer la capture d'écran	Quitar la captura de pantalla
+Removed {} history entries and {} files; the database has {} MB instead of {} MB	{} Historieneinträge und {} Dateien entfernt; die Datenbank hat {} MB statt {} MB	{} entrées d'historique et {} fichiers supprimés ; la base de données fait {} Mo au lieu de {} Mo	Se eliminaron {} entradas de historial y {} archivos; la base de datos ocupa {} MB en lugar de {} MB
 Removing the file…	Datei wird entfernt…	Suppression du fichier…	Quitando el archivo…
 Replaces the connection points by the IEC convention: odd designations at the top, even ones at the bottom	Ersetzt die Anschlüsse nach IEC-Konvention: ungerade Bezeichnungen oben, gerade unten	Remplace les points de connexion selon la convention CEI : désignations impaires en haut, paires en bas	Sustituye los puntos de conexión según la convención IEC: designaciones impares arriba, pares abajo
 Report copied. Keep it to submit on GitHub when you are online.	Bericht kopiert. Bewahren Sie ihn auf, um ihn auf GitHub abzusenden, sobald Sie online sind.	Rapport copié. Gardez-le pour l'envoyer sur GitHub une fois en ligne.	Informe copiado. Guárdelo para enviarlo en GitHub cuando tenga conexión.

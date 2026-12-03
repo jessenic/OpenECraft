@@ -91,6 +91,7 @@ Give either template or path	Zadejte buď template, nebo path
 Gives a user or group a role on a manufacturer (scope) of the parts server, with deny takes its rights away, with revoke removes grants (administrators only)	Přidělí uživateli nebo skupině roli pro výrobce (rozsah) na serveru artiklů, s deny odebere její práva, s revoke odebere přidělení (pouze správci)
 Groups to generate, wildcards allowed (-X*, -W1); empty: all	Skupiny k vytvoření, zástupné znaky povoleny (-X*, -W1); prázdné: všechny
 Height in mm; the image keeps its aspect ratio inside	Výška v mm; obrázek si v ní zachová poměr stran
+History entries kept per part (default: the setting of the server)	Počet záznamů historie na artikl (výchozí: nastavení serveru)
 Id of a file (file_id of vault_browse) that gets a new version	ID souboru (file_id z vault_browse), který dostane novou verzi
 Id of the file version (version_id of vault_browse)	ID verze souboru (version_id z vault_browse)
 Id of the knowledge vault (taken from the session if not given)	ID trezoru (pokud není zadáno, převezme se z relace)
@@ -203,6 +204,7 @@ Reads a file of another system (CSV, JSON, a KiCad netlist or a FreeCAD document
 Reads the project files and archives of a folder (and its subfolders) into the project database	Načte projektové soubory a archivy složky (a jejích podsložek) do databáze projektů
 Reads translations from CSV: first column the source line, one column per language code	Načte překlady z CSV: první sloupec zdrojový řádek, jeden sloupec na kód jazyka
 Redoes the last undone change	Znovu provede poslední vrácenou změnu
+Remove history entries older than this many days; the newest entry of a part stays (default: the setting of the server)	Odstranit záznamy historie starší než tento počet dní; nejnovější záznam artiklu zůstane (výchozí: nastavení serveru)
 Remove the grants of the user or group (only of this role and scope, if given)	Odebrat přidělení uživatele nebo skupiny (pouze této role a rozsahu, jsou-li zadány)
 Remove the parts assigned so far	Odebrat dosud přiřazené artikly
 Removes a file from a part on the parts server	Odebere soubor z artiklu na serveru artiklů
@@ -267,6 +269,7 @@ The project has no title blocks, report schemes or plot frames of its own	Projek
 This command needs a project: --project <file>	Tento příkaz vyžaduje projekt: --project <soubor>
 Title block of the project (list_title_blocks)	Rohové razítko projektu (list_title_blocks)
 Top edge in mm from the top of the title block area	Horní okraj v mm od horní strany oblasti razítka
+Trims the history of all parts on the parts server, removes the files nothing uses any more and compacts the database (administrators only)	Zkrátí historii všech artiklů na serveru artiklů, odstraní již nepoužívané soubory a zkomprimuje databázi (jen správci)
 Undoes the last change	Vrátí zpět poslední změnu
 Unknown command: {}. Run openecraft-cli help for a list.	Neznámý příkaz: {}. Seznam zobrazí openecraft-cli help.
 Unknown example {}: see list_examples	Neznámý příklad {}: viz list_examples

@@ -82,6 +82,8 @@ Check flap	止回挡板
 Chimney	烟囱
 Choose logo…	选择标志…
 Closed	已关闭
+Compact	压缩
+Compact database…	压缩数据库…
 Complete power units	成套动力单元
 Components: {}	构件：{}
 Compressed air filters	压缩空气过滤器
@@ -414,8 +416,10 @@ Registration	注册
 Reject the registration of {}? The account is deleted.	是否拒绝 {} 的注册？该帐户将被删除。
 Remove logo	删除标志
 Remove the file from the part	从部件中删除该文件
+Remove the history entries beyond the limits of the server and compact the database? The removed versions cannot be restored; with a large database this takes a few minutes.	删除超出服务器限制的历史记录并压缩数据库？删除的版本无法恢复；数据库较大时需要一些时间。
 Remove the logo	删除标志
 Removed from the server	已从服务器删除
+Removes the history entries beyond the limits of the server and the files nothing uses any more, and gives the free space back	删除超出服务器限制的历史记录和不再使用的文件，并释放空间
 Repeat password	重复密码
 Replace the roles and grants with those of the file?	是否用文件中的角色和授权替换现有的？
 Replaced by {}	已由 {} 替代

@@ -1,4 +1,5 @@
 use super::*;
+use openecraft_parts::api::HISTORY_KEEP;
 use openecraft_parts::portal::{Lifecycle, Role, User};
 
 pub(crate) fn temp_file(name: &str) -> std::path::PathBuf {
@@ -55,11 +56,11 @@ fn changes_get_revisions_and_history() {
 #[test]
 fn history_is_limited() {
     for mut store in stores() {
-        for i in 0..HISTORY_LIMIT + 5 {
+        for i in 0..HISTORY_KEEP + 5 {
             store.put_parts("u", vec![Part { note: i.to_string(), ..part("TEST.1") }]).unwrap();
         }
         let history = store.history("TEST.1").unwrap();
-        assert_eq!(history.len(), HISTORY_LIMIT);
+        assert_eq!(history.len(), HISTORY_KEEP);
         assert_eq!(history[0].revision, store.revision);
     }
 }
@@ -205,7 +206,7 @@ fn files_are_removed_when_nothing_refers_to_them() {
         store.detach("u", "A", &a.id).unwrap();
         // Older versions of A in the history still need the file.
         assert!(store.file(&a.id).unwrap().is_some());
-        for i in 0..HISTORY_LIMIT {
+        for i in 0..HISTORY_KEEP {
             let mut p = store.get("A").unwrap().unwrap();
             p.note = i.to_string();
             store.put_parts("u", vec![p]).unwrap();
@@ -269,6 +270,8 @@ impl Backend for Counting {
     }
     fn commit(&mut self, change: Change) -> io::Result<()> {
         self.0.commit(change)
+    }    fn trim_history(&mut self, limit: HistoryLimit) -> io::Result<Trimmed> {
+        self.0.trim_history(limit)
     }
 }
 
@@ -446,4 +449,79 @@ fn libraries_are_stored_by_name() {
     drop(store);
     let store = Store::open(StorageKind::Json, &path).unwrap();
     assert_eq!(store.library("forms").unwrap().as_deref(), Some(r#"{"frames":[]}"#));
+}
+
+#[test]
+fn history_limits_by_number_and_age() {
+    let limit = HistoryLimit::new(HistoryRetention { keep: 0, max_age_days: Some(2) }, 10 * 86_400);
+    assert_eq!(limit, HistoryLimit { keep: 1, before: Some(8 * 86_400) }, "at least one entry is kept");
+    let limit = HistoryLimit { keep: 3, before: Some(100) };
+    assert!(!limit.removes(0, 0), "the newest entry stays, however old");
+    assert!(limit.removes(1, 99) && !limit.removes(1, 100));
+    assert!(limit.removes(3, 500) && !limit.removes(2, 500));
+    assert!(HistoryLimit::default().is_none() && !HistoryLimit::default().removes(1_000_000, 0));
+}
+
+#[test]
+fn history_keeps_the_configured_number() {
+    for mut store in stores() {
+        store.set_retention(HistoryRetention { keep: 3, max_age_days: None });
+        for i in 0..6 {
+            store.put_parts("u", vec![Part { note: i.to_string(), ..part("TEST.1") }]).unwrap();
+        }
+        store.put_parts("u", vec![part("TEST.2")]).unwrap();
+        let history = store.history("TEST.1").unwrap();
+        assert_eq!(history.iter().map(|h| h.revision).collect::<Vec<_>>(), [7, 6, 5]);
+        assert_eq!(store.history("TEST.2").unwrap().len(), 1);
+    }
+}
+
+#[test]
+fn trimming_applies_a_lower_limit_to_all_parts() {
+    for mut store in stores() {
+        for i in 0..5 {
+            store.put_parts("u", vec![Part { note: i.to_string(), ..part("A") }, Part { note: i.to_string(), ..part("B") }]).unwrap();
+        }
+        store.put_parts("u", vec![part("C")]).unwrap();
+        assert_eq!(store.trim_history(HistoryRetention { keep: 2, max_age_days: None }).unwrap(), (6, 0));
+        assert_eq!(store.history("A").unwrap().len(), 2);
+        assert_eq!(store.history("B").unwrap()[0].revision, 6);
+        assert_eq!(store.history("C").unwrap().len(), 1);
+        // Nothing left to remove; an age of 0 days keeps the newest entry of each part.
+        assert_eq!(store.trim_history(HistoryRetention { keep: 2, max_age_days: None }).unwrap(), (0, 0));
+        let now = HistoryRetention { keep: 20, max_age_days: Some(0) };
+        assert_eq!(HistoryLimit::new(now, 1000).before, Some(1000));
+    }
+}
+
+#[test]
+fn trimming_by_age_keeps_the_newest_entry() {
+    for store in stores() {
+        let mut backend = store.into_backend();
+        let snapshot = |number: &str, time: u64, file: &str| {
+            let attachments = vec![Attachment { id: file.into(), ..Default::default() }];
+            Snapshot { number: number.into(), entry: HistoryEntry { revision: time, time, ..Default::default() }, part: Some(Part { attachments, ..part(number) }) }
+        };
+        let history = vec![snapshot("A", 100, "f1"), snapshot("B", 100, "f2"), snapshot("A", 200, "f3"), snapshot("A", 300, "f4")];
+        backend.commit(Change { revision: 2, history, ..Default::default() }).unwrap();
+        let trimmed = backend.trim_history(HistoryLimit { keep: usize::MAX, before: Some(250) }).unwrap();
+        let mut files = trimmed.files.clone();
+        files.sort();
+        assert_eq!((trimmed.entries, files), (2, vec!["f1".to_string(), "f3".to_string()]));
+        assert_eq!(backend.history("A").unwrap().iter().map(|s| s.entry.time).collect::<Vec<_>>(), [300]);
+        assert_eq!(backend.history("B").unwrap().len(), 1, "the only entry of B stays");
+    }
+}
+
+#[test]
+fn trimming_removes_the_files_only_old_versions_used() {
+    for mut store in stores() {
+        store.put_parts("u", vec![part("A")]).unwrap();
+        let id = store.attach("u", "A", "a.pdf", None, b"old".to_vec()).unwrap().unwrap().attachments[0].id.clone();
+        store.detach("u", "A", &id).unwrap();
+        assert!(store.file(&id).unwrap().is_some());
+        assert_eq!(store.trim_history(HistoryRetention { keep: 1, max_age_days: None }).unwrap(), (2, 1));
+        assert!(store.file(&id).unwrap().is_none());
+        assert_eq!(store.history("A").unwrap().len(), 1);
+    }
 }

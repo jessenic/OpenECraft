@@ -83,6 +83,8 @@ Check flap	Válvula de retenção tipo portinhola
 Chimney	Chaminé
 Choose logo…	Escolher logotipo…
 Closed	Fechada
+Compact	Compactar
+Compact database…	Compactar banco de dados…
 Complete power units	Unidades de potência completas
 Components: {}	Componentes: {}
 Compressed air filters	Filtros de ar comprimido
@@ -415,8 +417,10 @@ Registration	Cadastro
 Reject the registration of {}? The account is deleted.	Recusar o cadastro de {}? A conta é excluída.
 Remove logo	Remover logotipo
 Remove the file from the part	Remover o arquivo da peça
+Remove the history entries beyond the limits of the server and compact the database? The removed versions cannot be restored; with a large database this takes a few minutes.	Remover as entradas de histórico além dos limites do servidor e compactar o banco de dados? As versões removidas não podem ser restauradas; com um banco de dados grande isso leva alguns minutos.
 Remove the logo	Remover o logotipo
 Removed from the server	Removido do servidor
+Removes the history entries beyond the limits of the server and the files nothing uses any more, and gives the free space back	Remove as entradas de histórico além dos limites do servidor e os arquivos que não são mais usados, e libera o espaço
 Repeat password	Repetir a senha
 Replace the roles and grants with those of the file?	Substituir as funções e as concessões pelas do arquivo?
 Replaced by {}	Substituído por {}

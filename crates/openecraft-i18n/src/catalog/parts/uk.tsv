@@ -83,6 +83,8 @@ Check flap	Зворотна заслінка
 Chimney	Димова труба
 Choose logo…	Вибрати логотип…
 Closed	Закрито
+Compact	Стиснути
+Compact database…	Стиснути базу даних…
 Complete power units	Комплектні агрегати
 Components: {}	Компоненти: {}
 Compressed air filters	Фільтри стисненого повітря
@@ -415,8 +417,10 @@ Registration	Реєстрація
 Reject the registration of {}? The account is deleted.	Відхилити реєстрацію {}? Обліковий запис буде видалено.
 Remove logo	Видалити логотип
 Remove the file from the part	Вилучити файл із виробу
+Remove the history entries beyond the limits of the server and compact the database? The removed versions cannot be restored; with a large database this takes a few minutes.	Видалити записи журналу понад обмеження сервера і стиснути базу даних? Видалені версії не можна відновити; для великої бази даних це триває кілька хвилин.
 Remove the logo	Видалити логотип
 Removed from the server	Вилучено із сервера
+Removes the history entries beyond the limits of the server and the files nothing uses any more, and gives the free space back	Видаляє записи журналу понад обмеження сервера і файли, які більше не використовуються, та звільняє місце
 Repeat password	Повторіть пароль
 Replace the roles and grants with those of the file?	Замінити ролі та призначення даними з файлу?
 Replaced by {}	Замінено на {}

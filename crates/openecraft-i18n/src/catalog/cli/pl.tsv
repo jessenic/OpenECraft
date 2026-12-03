@@ -91,6 +91,7 @@ Give either template or path	Podaj template lub path
 Gives a user or group a role on a manufacturer (scope) of the parts server, with deny takes its rights away, with revoke removes grants (administrators only)	Nadaje użytkownikowi lub grupie rolę dla producenta (zakresu) serwera artykułów, z deny odbiera jej uprawnienia, z revoke usuwa przydziały (tylko administratorzy)
 Groups to generate, wildcards allowed (-X*, -W1); empty: all	Grupy do wygenerowania, symbole wieloznaczne dozwolone (-X*, -W1); puste: wszystkie
 Height in mm; the image keeps its aspect ratio inside	Wysokość w mm; obraz zachowuje w niej swoje proporcje
+History entries kept per part (default: the setting of the server)	Liczba wpisów historii zachowywanych na artykuł (domyślnie: ustawienie serwera)
 Id of a file (file_id of vault_browse) that gets a new version	Identyfikator pliku (file_id z vault_browse), który otrzyma nową wersję
 Id of the file version (version_id of vault_browse)	Identyfikator wersji pliku (version_id z vault_browse)
 Id of the knowledge vault (taken from the session if not given)	Identyfikator magazynu Vault (jeśli nie podano, pobierany z sesji)
@@ -203,6 +204,7 @@ Reads a file of another system (CSV, JSON, a KiCad netlist or a FreeCAD document
 Reads the project files and archives of a folder (and its subfolders) into the project database	Wczytuje pliki projektów i archiwa z folderu (i jego podfolderów) do bazy danych projektów
 Reads translations from CSV: first column the source line, one column per language code	Odczytuje tłumaczenia z CSV: pierwsza kolumna to wiersz źródłowy, jedna kolumna na kod języka
 Redoes the last undone change	Ponawia ostatnio cofniętą zmianę
+Remove history entries older than this many days; the newest entry of a part stays (default: the setting of the server)	Usuń wpisy historii starsze niż tyle dni; najnowszy wpis artykułu zostaje (domyślnie: ustawienie serwera)
 Remove the grants of the user or group (only of this role and scope, if given)	Usuń przydziały użytkownika lub grupy (tylko tej roli i tego zakresu, jeśli podano)
 Remove the parts assigned so far	Usuń dotychczas przypisane artykuły
 Removes a file from a part on the parts server	Usuwa plik z artykułu na serwerze artykułów
@@ -267,6 +269,7 @@ The project has no title blocks, report schemes or plot frames of its own	Projek
 This command needs a project: --project <file>	To polecenie wymaga projektu: --project <plik>
 Title block of the project (list_title_blocks)	Tabliczka rysunkowa projektu (list_title_blocks)
 Top edge in mm from the top of the title block area	Górna krawędź w mm od góry obszaru tabliczki
+Trims the history of all parts on the parts server, removes the files nothing uses any more and compacts the database (administrators only)	Skraca historię wszystkich artykułów na serwerze artykułów, usuwa nieużywane już pliki i kompaktuje bazę danych (tylko administratorzy)
 Undoes the last change	Cofa ostatnią zmianę
 Unknown command: {}. Run openecraft-cli help for a list.	Nieznane polecenie: {}. Uruchom openecraft-cli help, aby wyświetlić listę.
 Unknown example {}: see list_examples	Nieznany przykład {}: zobacz list_examples
