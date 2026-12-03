@@ -78,15 +78,46 @@ pub const IMPORT_BATCH: usize = MAX_BODY / 4;
 /// file with their 3D models and EPLAN macros are larger together); a part larger than
 /// that alone goes in a batch of its own.
 pub fn import_batches(parts: Vec<Part>) -> Vec<Vec<Part>> {
-    let limit = IMPORT_BATCH;
-    let mut out: Vec<Vec<Part>> = Vec::new();
+    batches(parts.into_iter().map(|p| {
+        let n = serde_json::to_vec(&p).map_or(0, |v| v.len());
+        (p, n)
+    }))
+}
+
+/// The bodies of the import requests of parts given as their JSON, in batches as
+/// [`import_batches`] makes them: each part is serialized once.
+pub fn import_bodies(parts: Vec<Vec<u8>>) -> Vec<Vec<u8>> {
+    batches(parts.into_iter().map(|json| {
+        let n = json.len();
+        (json, n)
+    }))
+    .into_iter()
+    .map(|batch| {
+        let mut body = Vec::with_capacity(batch.iter().map(|j| j.len() + 1).sum::<usize>() + 1);
+        body.push(b'[');
+        for (i, json) in batch.iter().enumerate() {
+            if i > 0 {
+                body.push(b',');
+            }
+            body.extend_from_slice(json);
+        }
+        body.push(b']');
+        body
+    })
+    .collect()
+}
+
+/// Items of the given JSON sizes in batches of at most [`IMPORT_BATCH`] (with a comma
+/// each); an item larger than that alone in a batch of its own.
+fn batches<T>(items: impl Iterator<Item = (T, usize)>) -> Vec<Vec<T>> {
+    let mut out: Vec<Vec<T>> = Vec::new();
     let mut size = 0;
-    for p in parts {
-        let n = serde_json::to_vec(&p).map_or(0, |v| v.len()) + 1;
+    for (item, n) in items {
+        let n = n + 1;
         match out.last_mut() {
-            Some(batch) if size + n <= limit => batch.push(p),
+            Some(batch) if size + n <= IMPORT_BATCH => batch.push(item),
             _ => {
-                out.push(vec![p]);
+                out.push(vec![item]);
                 size = 0;
             }
         }

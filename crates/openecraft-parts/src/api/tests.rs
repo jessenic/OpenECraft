@@ -107,3 +107,13 @@ fn large_imports_go_in_batches_below_the_limit() {
     assert_eq!(import_batches(vec![Part { note: "x".repeat(IMPORT_BATCH), ..Default::default() }, big("E")]).len(), 2);
     assert!(import_batches(Vec::new()).is_empty());
 }
+
+#[test]
+fn import_bodies_are_the_batches_of_the_parts() {
+    let big = |n: &str| Part { number: n.into(), note: "x".repeat(IMPORT_BATCH * 4 / 9), ..Default::default() };
+    let parts = vec![big("A"), big("B"), Part { number: "C".into(), ..Default::default() }, big("D")];
+    let json: Vec<Vec<u8>> = parts.iter().map(|p| serde_json::to_vec(p).unwrap()).collect();
+    let bodies: Vec<Vec<u8>> = import_batches(parts).iter().map(|b| serde_json::to_vec(b).unwrap()).collect();
+    assert_eq!(import_bodies(json), bodies);
+    assert!(import_bodies(Vec::new()).is_empty());
+}
