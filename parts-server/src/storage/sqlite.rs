@@ -193,7 +193,9 @@ impl Backend for SqliteBackend {
 
     /// The attachments are part of the stored part data, so the (content hash) ids
     /// are looked up as text in the parts and the history: one pass over both, not
-    /// one per id, which made the start of a server with many files very slow.
+    /// one per id, which made the start of a server with many files very slow. The
+    /// text search is kept on purpose: a file whose id appears anywhere is kept, so a
+    /// file still needed is never deleted, whatever field of the part names it.
     fn unused_files(&self, ids: &[String]) -> io::Result<Vec<String>> {
         let mut found = Found::new(ids);
         for sql in ["SELECT data FROM parts", "SELECT part FROM history WHERE part IS NOT NULL"] {
@@ -271,9 +273,13 @@ struct Found<'a> {
 
 const HASH_LEN: usize = 64;
 
+fn is_lower_hex(b: u8) -> bool {
+    matches!(b, b'0'..=b'9' | b'a'..=b'f')
+}
+
 impl<'a> Found<'a> {
     fn new(ids: &'a [String]) -> Self {
-        let is_hash = |id: &str| id.len() == HASH_LEN && id.bytes().all(|b| matches!(b, b'0'..=b'9' | b'a'..=b'f'));
+        let is_hash = |id: &str| id.len() == HASH_LEN && id.bytes().all(is_lower_hex);
         let (hashes, others): (Vec<&str>, Vec<&str>) = ids.iter().map(String::as_str).partition(|id| is_hash(id));
         Found { hashes: hashes.into_iter().collect(), others, used: HashSet::new() }
     }
@@ -282,9 +288,8 @@ impl<'a> Found<'a> {
         let bytes = text.as_bytes();
         let mut start = 0;
         while start < bytes.len() {
-            let hex = |b: &u8| matches!(b, b'0'..=b'9' | b'a'..=b'f');
-            let Some(begin) = bytes[start..].iter().position(hex).map(|i| start + i) else { break };
-            let end = bytes[begin..].iter().position(|b| !hex(b)).map_or(bytes.len(), |i| begin + i);
+            let Some(begin) = bytes[start..].iter().position(|&b| is_lower_hex(b)).map(|i| start + i) else { break };
+            let end = bytes[begin..].iter().position(|&b| !is_lower_hex(b)).map_or(bytes.len(), |i| begin + i);
             if end - begin >= HASH_LEN {
                 for at in begin..=end - HASH_LEN {
                     if let Some(id) = self.hashes.get(&text[at..at + HASH_LEN]) {

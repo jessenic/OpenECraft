@@ -10,6 +10,8 @@ its GitHub release ([docs/releasing.md](docs/releasing.md)).
   and their history instead of one pass per file, so a server with thousands of
   attachments (macros of a vendor package) starts in seconds instead of not coming up
   for many minutes.
+  Imports get faster for the same reason: a change of many parts with attachments
+  makes one pass instead of one per file.
 - **SolidCraft designs** (#387): the native files of the parametric CAD SolidCraft
   (`.sc`) are read and written wherever 3D files are. A part takes a design as its 3D
   model (part editor, parts manager, Autodesk Vault): the bodies of the model SolidCraft

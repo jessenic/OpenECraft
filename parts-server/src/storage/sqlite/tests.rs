@@ -58,6 +58,26 @@ fn unused_files_are_found_in_one_pass_over_parts_and_history() {
 }
 
 #[test]
+fn attached_files_of_parts_and_their_history_are_kept() {
+    let path = temp_file("attached.sqlite");
+    let mut store = Store::with_backend(Box::new(SqliteBackend::open(&path).unwrap()), Vec::new()).unwrap();
+    store.put_parts("u", vec![Part { number: "A".into(), ..Default::default() }, Part { number: "B".into(), ..Default::default() }]).unwrap();
+    store.attach("u", "A", "a.pdf", None, b"current".to_vec()).unwrap();
+    store.attach("u", "B", "b.pdf", None, b"old".to_vec()).unwrap();
+    let b = store.get("B").unwrap().unwrap();
+    let old = b.attachments[0].id.clone();
+    // B drops its file; only the history snapshot still names it.
+    store.put_parts("u", vec![Part { attachments: Vec::new(), ..b }]).unwrap();
+    let current = store.get("A").unwrap().unwrap().attachments[0].id.clone();
+    drop(store);
+    let db = SqliteBackend::open(&path).unwrap();
+    let unused = crate::auth::sha256_hex(b"unused");
+    assert_eq!(db.unused_files(&[current, old, unused.clone()]).unwrap(), vec![unused]);
+    drop(db);
+    std::fs::remove_dir_all(path.parent().unwrap()).ok();
+}
+
+#[test]
 fn many_files_are_checked_quickly() {
     let mut db = SqliteBackend::in_memory().unwrap();
     let ids: Vec<String> = (0..3000).map(|i| crate::auth::sha256_hex(i.to_string().as_bytes())).collect();
