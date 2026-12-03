@@ -597,3 +597,19 @@ fn a_picked_folder_opens_its_split_project() {
     let err = open_picked("plant.oecp", vec![("docs/readme.md".into(), Vec::new())]).unwrap_err();
     assert!(err.contains(".oecp"), "{err}");
 }
+
+#[test]
+fn a_save_writes_the_changed_files_and_removes_the_gone_ones() {
+    let prj = with_document();
+    let (index, files) = read_picked("plant.oecp", picked_folder("plant/", &prj)).unwrap();
+    assert_eq!(index, "plant/plant.oecp");
+    assert_eq!(files, split(&prj).unwrap());
+    assert_eq!(changes(&files, &files), (Vec::new(), Vec::new()));
+    let mut edited = prj.clone();
+    edited.info.description = "Changed".into();
+    edited.pages.pop();
+    let (writes, removes) = changes(&files, &split(&edited).unwrap());
+    assert!(writes.contains(&INDEX.to_string()), "{writes:?}");
+    assert!(!writes.iter().any(|name| name.starts_with("pages/")), "unchanged pages are not written: {writes:?}");
+    assert!(!removes.is_empty() && removes.iter().all(|name| !split(&edited).unwrap().contains_key(name)), "{removes:?}");
+}

@@ -36,6 +36,34 @@ pub fn send_site_cookies() {
 pub trait FileKind: Copy + Send + 'static {
     /// Filter name and extensions.
     fn filter(self) -> (&'static str, &'static [&'static str]);
+
+    /// A file of this kind can be saved back where it was opened: a browser that
+    /// allows it ([`can_write_back`]) hands over a [`Handle`] with it.
+    fn writable(self) -> bool {
+        false
+    }
+}
+
+/// A file or folder opened in the browser that the program may write back to
+/// (the File System Access of Chromium browsers): [`Loaded::handle`],
+/// [`FileIo::write_back`].
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub struct Handle(usize);
+
+/// What [`FileIo::write_back`] writes.
+pub enum Write {
+    /// The whole file.
+    File(Vec<u8>),
+    /// Files of a folder to write and to remove (paths below it, separated by `/`).
+    Folder { writes: Vec<(String, Vec<u8>)>, removes: Vec<String> },
+}
+
+/// The browser lets the program write back to the files and folders it opens.
+pub fn can_write_back() -> bool {
+    #[cfg(target_arch = "wasm32")]
+    return web_files::can_pick();
+    #[cfg(not(target_arch = "wasm32"))]
+    false
 }
 
 pub struct Loaded<K> {
@@ -47,6 +75,8 @@ pub struct Loaded<K> {
     /// The files of a folder picked in the browser ([`FileIo::open_folder`]): every
     /// path below it (separated by `/`) with the content of those it selected.
     pub folder: Option<Vec<(String, Vec<u8>)>>,
+    /// The file or folder to write back to ([`FileKind::writable`]).
+    pub handle: Option<Handle>,
 }
 
 impl<K> Loaded<K> {
@@ -57,17 +87,22 @@ impl<K> Loaded<K> {
 
 pub struct FileIo<K> {
     inbox: Arc<Mutex<Vec<Loaded<K>>>>,
+    /// Writes back that finished ([`FileIo::write_back`]).
+    written: Arc<Mutex<Vec<Written>>>,
 }
+
+/// A finished write back: the file or folder and whether it was written.
+pub type Written = (Handle, Result<(), String>);
 
 impl<K> Default for FileIo<K> {
     fn default() -> Self {
-        FileIo { inbox: Arc::default() }
+        FileIo { inbox: Arc::default(), written: Arc::default() }
     }
 }
 
 impl<K> Clone for FileIo<K> {
     fn clone(&self) -> Self {
-        FileIo { inbox: self.inbox.clone() }
+        FileIo { inbox: self.inbox.clone(), written: self.written.clone() }
     }
 }
 
@@ -86,6 +121,9 @@ impl<K: FileKind> FileIo<K> {
 
     #[cfg(target_arch = "wasm32")]
     pub fn open(&self, ctx: &egui::Context, purpose: K) {
+        if purpose.writable() && web_files::can_pick() {
+            return self.open_writable(ctx, purpose);
+        }
         let inbox = self.inbox.clone();
         let ctx = ctx.clone();
         wasm_bindgen_futures::spawn_local(async move {
@@ -99,7 +137,28 @@ impl<K: FileKind> FileIo<K> {
             };
             let bytes = file.read().await;
             if let Ok(mut inbox) = inbox.lock() {
-                inbox.push(Loaded { purpose, name: file.file_name(), bytes, folder: None });
+                inbox.push(Loaded { purpose, name: file.file_name(), bytes, folder: None, handle: None });
+            }
+            ctx.request_repaint();
+        });
+    }
+
+    /// [`FileIo::open`] with a handle to write the file back to.
+    #[cfg(target_arch = "wasm32")]
+    fn open_writable(&self, ctx: &egui::Context, purpose: K) {
+        let (name, ext) = purpose.filter();
+        let accept: Vec<String> = ext.iter().filter(|e| **e != "*").map(|e| format!(".{e}")).collect();
+        let types = if accept.is_empty() { serde_json::json!([]) } else { serde_json::json!([{ "description": name, "accept": { "application/octet-stream": accept } }]) };
+        let types = js_sys::JSON::parse(&types.to_string()).unwrap_or(wasm_bindgen::JsValue::UNDEFINED);
+        let Ok(picked) = web_files::pick_file(&types) else { return };
+        let (inbox, ctx) = (self.inbox.clone(), ctx.clone());
+        wasm_bindgen_futures::spawn_local(async move {
+            // Cancelled: nothing.
+            let Ok(handle) = wasm_bindgen_futures::JsFuture::from(picked).await else { return };
+            let Ok(bytes) = wasm_bindgen_futures::JsFuture::from(web_files::read_handle(&handle)).await else { return };
+            let name = web_files::name(&handle);
+            if let Ok(mut inbox) = inbox.lock() {
+                inbox.push(Loaded { purpose, name, bytes: js_sys::Uint8Array::new(&bytes).to_vec(), folder: None, handle: Some(web_files::keep(handle)) });
             }
             ctx.request_repaint();
         });
@@ -109,11 +168,43 @@ impl<K: FileKind> FileIo<K> {
 impl<K: FileKind> FileIo<K> {
     /// Asks for a folder in the browser and reads the files `select` picks from the
     /// paths below it (the others are listed without content); the result comes as a
-    /// [`Loaded`] named `name` with [`Loaded::folder`]. Desktop programs open the
-    /// files of a folder by path, so there it does nothing (see [`can_open_folder`]).
+    /// [`Loaded`] named `name` with [`Loaded::folder`], and a [`Handle`] to write to
+    /// where the browser allows it (the picker then starts at `start`). Desktop
+    /// programs open the files of a folder by path, so there it does nothing (see
+    /// [`can_open_folder`]).
     #[cfg(target_arch = "wasm32")]
-    pub fn open_folder(&self, ctx: &egui::Context, purpose: K, name: &str, select: impl Fn(&[String]) -> Vec<usize> + 'static) {
+    pub fn open_folder(&self, ctx: &egui::Context, purpose: K, name: &str, start: Option<Handle>, select: impl Fn(&[String]) -> Vec<usize> + 'static) {
         use wasm_bindgen::JsCast;
+        if web_files::can_pick() {
+            let start = start.and_then(web_files::get).unwrap_or(wasm_bindgen::JsValue::UNDEFINED);
+            let Ok(picked) = web_files::pick_folder(&start) else { return };
+            let (inbox, ctx, name) = (self.inbox.clone(), ctx.clone(), name.to_string());
+            wasm_bindgen_futures::spawn_local(async move {
+                let Ok(root) = wasm_bindgen_futures::JsFuture::from(picked).await else { return };
+                let Ok(listed) = wasm_bindgen_futures::JsFuture::from(web_files::list_folder(&root)).await else { return };
+                let listed: Vec<(String, wasm_bindgen::JsValue)> = js_sys::Array::from(&listed)
+                    .iter()
+                    .map(|entry| {
+                        let entry = js_sys::Array::from(&entry);
+                        (entry.get(0).as_string().unwrap_or_default(), entry.get(1))
+                    })
+                    .collect();
+                let paths: Vec<String> = listed.iter().map(|(path, _)| path.clone()).collect();
+                let wanted = select(&paths);
+                let mut folder: Vec<(String, Vec<u8>)> = paths.into_iter().map(|path| (path, Vec::new())).collect();
+                for at in wanted {
+                    let (Some((_, file)), Some((_, content))) = (listed.get(at), folder.get_mut(at)) else { continue };
+                    if let Ok(bytes) = wasm_bindgen_futures::JsFuture::from(web_files::read_handle(file)).await {
+                        *content = js_sys::Uint8Array::new(&bytes).to_vec();
+                    }
+                }
+                if let Ok(mut inbox) = inbox.lock() {
+                    inbox.push(Loaded { purpose, name, bytes: Vec::new(), folder: Some(folder), handle: Some(web_files::keep(root)) });
+                }
+                ctx.request_repaint();
+            });
+            return;
+        }
         let Some(document) = web_sys::window().and_then(|w| w.document()) else { return };
         let Some(input) = document.create_element("input").ok().and_then(|e| e.dyn_into::<web_sys::HtmlInputElement>().ok()) else { return };
         input.set_type("file");
@@ -141,7 +232,7 @@ impl<K: FileKind> FileIo<K> {
                     }
                 }
                 if let Ok(mut inbox) = inbox.lock() {
-                    inbox.push(Loaded { purpose, name, bytes: Vec::new(), folder: Some(folder) });
+                    inbox.push(Loaded { purpose, name, bytes: Vec::new(), folder: Some(folder), handle: None });
                 }
                 ctx.request_repaint();
             });
@@ -152,7 +243,7 @@ impl<K: FileKind> FileIo<K> {
     }
 
     #[cfg(not(target_arch = "wasm32"))]
-    pub fn open_folder(&self, _ctx: &egui::Context, _purpose: K, _name: &str, _select: impl Fn(&[String]) -> Vec<usize> + 'static) {}
+    pub fn open_folder(&self, _ctx: &egui::Context, _purpose: K, _name: &str, _start: Option<Handle>, _select: impl Fn(&[String]) -> Vec<usize> + 'static) {}
 }
 
 /// The browser can hand over the files of a folder ([`FileIo::open_folder`]).
@@ -172,12 +263,43 @@ impl<K> FileIo<K> {
         self.inbox.lock().ok()?.pop()
     }
 
+    /// Writes back to a file or folder the browser opened; the result comes from
+    /// [`FileIo::poll_written`].
+    pub fn write_back(&self, ctx: &egui::Context, handle: Handle, write: Write) {
+        #[cfg(target_arch = "wasm32")]
+        {
+            let (written, ctx) = (self.written.clone(), ctx.clone());
+            wasm_bindgen_futures::spawn_local(async move {
+                let result = match web_files::get(handle) {
+                    Some(target) => web_files::write(&target, write).await,
+                    None => Err("the file is no longer open".to_string()),
+                };
+                if let Ok(mut written) = written.lock() {
+                    written.push((handle, result));
+                }
+                ctx.request_repaint();
+            });
+        }
+        #[cfg(not(target_arch = "wasm32"))]
+        {
+            let _ = (ctx, write);
+            if let Ok(mut written) = self.written.lock() {
+                written.push((handle, Err("no file handles on the desktop".to_string())));
+            }
+        }
+    }
+
+    /// Takes a write back that finished ([`FileIo::write_back`]).
+    pub fn poll_written(&self) -> Option<Written> {
+        self.written.lock().ok()?.pop()
+    }
+
     /// Reads a file by path, e.g. a project passed on the command line (desktop only).
     pub fn open_path(&self, path: &str, purpose: K) {
         match read_file(path) {
             Ok(bytes) => {
                 if let Ok(mut inbox) = self.inbox.lock() {
-                    inbox.push(Loaded { purpose, name: path.to_string(), bytes, folder: None });
+                    inbox.push(Loaded { purpose, name: path.to_string(), bytes, folder: None, handle: None });
                 }
             }
             Err(e) => log::error!("Could not read {path}: {e}"),
@@ -792,6 +914,131 @@ impl Store {
 #[cfg(not(target_arch = "wasm32"))]
 fn data_dir(app: &str) -> std::path::PathBuf {
     openecraft_client::places::data_dir(app).unwrap_or_else(|| std::env::temp_dir().join(app).join("data"))
+}
+
+/// Files and folders opened with the File System Access API (Chromium browsers):
+/// the program keeps their handles and writes back to them.
+#[cfg(target_arch = "wasm32")]
+mod web_files {
+    use super::{Handle, Write};
+    use std::cell::RefCell;
+    use wasm_bindgen::prelude::*;
+    use wasm_bindgen_futures::JsFuture;
+
+    #[wasm_bindgen(inline_js = r#"
+export function can_pick() {
+  return typeof window.showOpenFilePicker === "function" && typeof window.showDirectoryPicker === "function";
+}
+export function pick_file(types) {
+  return window.showOpenFilePicker({ id: "openecraft-open", types }).then((handles) => handles[0]);
+}
+export function pick_folder(start) {
+  const options = { id: "openecraft-folder", mode: "readwrite" };
+  if (start) options.startIn = start;
+  return window.showDirectoryPicker(options);
+}
+export async function read_handle(handle) {
+  const file = await handle.getFile();
+  return new Uint8Array(await file.arrayBuffer());
+}
+export async function list_folder(root) {
+  const out = [];
+  const walk = async (dir, prefix) => {
+    for await (const [name, entry] of dir.entries()) {
+      if (name.startsWith(".")) continue;
+      if (entry.kind === "directory") await walk(entry, prefix + name + "/");
+      else out.push([prefix + name, entry]);
+    }
+  };
+  await walk(root, root.name + "/");
+  return out;
+}
+async function allowed(handle) {
+  if ((await handle.queryPermission({ mode: "readwrite" })) === "granted") return;
+  if ((await handle.requestPermission({ mode: "readwrite" })) !== "granted") throw new Error("the browser did not allow writing");
+}
+async function write_to(file, bytes) {
+  const out = await file.createWritable();
+  await out.write(bytes);
+  await out.close();
+}
+export async function write_file(handle, bytes) {
+  await allowed(handle);
+  await write_to(handle, bytes);
+}
+export async function write_folder(root, paths, contents, removes) {
+  await allowed(root);
+  const folder = async (parts, create) => {
+    let dir = root;
+    for (const part of parts) dir = await dir.getDirectoryHandle(part, { create });
+    return dir;
+  };
+  for (let i = 0; i < paths.length; i++) {
+    const parts = paths[i].split("/");
+    const dir = await folder(parts.slice(0, -1), true);
+    await write_to(await dir.getFileHandle(parts[parts.length - 1], { create: true }), contents[i]);
+  }
+  for (const path of removes) {
+    const parts = path.split("/");
+    try {
+      await (await folder(parts.slice(0, -1), false)).removeEntry(parts[parts.length - 1]);
+    } catch (e) {
+      if (e.name !== "NotFoundError") throw e;
+    }
+  }
+}
+"#)]
+    extern "C" {
+        pub fn can_pick() -> bool;
+        #[wasm_bindgen(catch)]
+        pub fn pick_file(types: &JsValue) -> Result<js_sys::Promise, JsValue>;
+        #[wasm_bindgen(catch)]
+        pub fn pick_folder(start: &JsValue) -> Result<js_sys::Promise, JsValue>;
+        pub fn read_handle(handle: &JsValue) -> js_sys::Promise;
+        pub fn list_folder(root: &JsValue) -> js_sys::Promise;
+        fn write_file(handle: &JsValue, bytes: &js_sys::Uint8Array) -> js_sys::Promise;
+        fn write_folder(root: &JsValue, paths: &js_sys::Array, contents: &js_sys::Array, removes: &js_sys::Array) -> js_sys::Promise;
+    }
+
+    thread_local! {
+        /// The handles the program was given, by [`Handle`].
+        static HANDLES: RefCell<Vec<JsValue>> = const { RefCell::new(Vec::new()) };
+    }
+
+    pub fn keep(handle: JsValue) -> Handle {
+        HANDLES.with_borrow_mut(|handles| {
+            handles.push(handle);
+            Handle(handles.len() - 1)
+        })
+    }
+
+    pub fn get(handle: Handle) -> Option<JsValue> {
+        HANDLES.with_borrow(|handles| handles.get(handle.0).cloned())
+    }
+
+    pub fn name(handle: &JsValue) -> String {
+        js_sys::Reflect::get(handle, &"name".into()).ok().and_then(|n| n.as_string()).unwrap_or_default()
+    }
+
+    fn text(error: JsValue) -> String {
+        js_sys::Reflect::get(&error, &"message".into()).ok().and_then(|m| m.as_string()).unwrap_or_else(|| format!("{error:?}"))
+    }
+
+    pub async fn write(target: &JsValue, write: Write) -> Result<(), String> {
+        let done = match write {
+            Write::File(bytes) => write_file(target, &js_sys::Uint8Array::from(&bytes[..])),
+            Write::Folder { writes, removes } => {
+                let (paths, contents) = (js_sys::Array::new(), js_sys::Array::new());
+                for (path, bytes) in writes {
+                    paths.push(&path.into());
+                    contents.push(&js_sys::Uint8Array::from(&bytes[..]));
+                }
+                let gone: js_sys::Array = removes.into_iter().map(JsValue::from).collect();
+                write_folder(target, &paths, &contents, &gone)
+            }
+        };
+        JsFuture::from(done).await.map(|_| ()).map_err(text)
+    }
 }
 
 /// The key-value store of [`Store`] in IndexedDB: one object store of byte arrays.

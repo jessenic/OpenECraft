@@ -277,6 +277,12 @@ impl Session {
         self.saved = Some(self.history.state());
     }
 
+    /// A save that finished later (the browser writes in the background) saved the
+    /// project as it was at `state` ([`History::state`]); changes since stay unsaved.
+    pub fn mark_saved_at(&mut self, state: u64) {
+        self.saved = Some(state);
+    }
+
     /// The project has changes no file holds (e.g. restored after the app was closed
     /// with unsaved changes).
     pub fn mark_unsaved(&mut self) {

@@ -93,11 +93,25 @@ pub fn pick(index: &str, paths: &[String]) -> Result<Vec<(usize, String)>, Strin
 
 /// The project of the files of a picked folder (path and content, see [`pick`]).
 pub fn open_picked(index: &str, files: Vec<(String, Vec<u8>)>) -> Result<(Project, Conversion), String> {
+    join(&read_picked(index, files)?.1)
+}
+
+/// The path of the index among the files of a picked folder and the files of its
+/// project (see [`pick`]).
+pub fn read_picked(index: &str, files: Vec<(String, Vec<u8>)>) -> Result<(String, Files), String> {
     let paths: Vec<String> = files.iter().map(|(path, _)| path.clone()).collect();
     let names = pick(index, &paths)?;
+    let found = names.first().map(|(at, _)| paths[*at].clone()).unwrap_or_default();
     let mut contents: Vec<Option<Vec<u8>>> = files.into_iter().map(|(_, content)| Some(content)).collect();
-    let files: Files = names.into_iter().filter_map(|(at, name)| Some((name, contents[at].take()?))).collect();
-    join(&files)
+    Ok((found, names.into_iter().filter_map(|(at, name)| Some((name, contents[at].take()?))).collect()))
+}
+
+/// What a save of the files `new` changes in a folder that holds `old`: the names of
+/// the files to write (new or changed) and of those to remove.
+pub fn changes(old: &Files, new: &Files) -> (Vec<String>, Vec<String>) {
+    let writes = new.iter().filter(|(name, content)| old.get(*name) != Some(content)).map(|(name, _)| name.clone()).collect();
+    let removes = old.keys().filter(|name| !new.contains_key(*name)).cloned().collect();
+    (writes, removes)
 }
 
 /// The files of a project folder as a working copy knows them: as they were when it

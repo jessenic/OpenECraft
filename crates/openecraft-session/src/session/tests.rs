@@ -33,6 +33,20 @@ fn edits_make_the_session_dirty_until_saved_or_undone() {
 }
 
 #[test]
+fn a_save_that_finishes_later_keeps_the_changes_since_it_began() {
+    let mut s = Session::new(demo_project(), None);
+    s.prj.info.name = "Saving".into();
+    s.commit(true);
+    let began = s.history.state();
+    s.prj.info.name = "Edited meanwhile".into();
+    s.commit(true);
+    s.mark_saved_at(began);
+    assert!(s.dirty(), "the edit made while saving is not saved");
+    s.undo();
+    assert!(!s.dirty());
+}
+
+#[test]
 fn a_commit_is_reported_so_the_shell_repaints() {
     let mut s = Session::new(demo_project(), None);
     assert!(!s.commit(true), "nothing changed");

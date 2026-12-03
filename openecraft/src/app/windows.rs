@@ -249,7 +249,7 @@ impl App {
     /// Asks for the folder of a split project whose index was picked in the browser
     /// (a picker opens only on a click).
     fn pick_folder_window(&mut self, ctx: &egui::Context) {
-        let Some(index) = self.pick_folder.clone() else { return };
+        let Some((index, start)) = self.pick_folder.clone() else { return };
         let mut answer = None;
         egui::Modal::new(egui::Id::unique("pick_project_folder")).show(ctx, |ui| {
             ui.set_width(380.0);
@@ -268,7 +268,7 @@ impl App {
             self.pick_folder = None;
             if choose {
                 let name = index.clone();
-                self.io.open_folder(ctx, crate::io::Purpose::Project, &index, move |paths| crate::io::folder_files(&name, paths));
+                self.io.open_folder(ctx, crate::io::Purpose::Project, &index, start, move |paths| crate::io::folder_files(&name, paths));
             }
         }
     }

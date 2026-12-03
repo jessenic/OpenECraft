@@ -7,8 +7,13 @@ its GitHub release ([docs/releasing.md](docs/releasing.md)).
 
 - **Split projects in the web editor**: opening the index file (`.oecp`) of a split
   project asks for its folder, and the browser reads the files of the project from it
-  (other files and hidden folders such as `.git` are not read). Saving downloads a
-  project file; a browser that cannot hand over folders says so as before.
+  (other files and hidden folders such as `.git` are not read); a browser that cannot
+  hand over folders says so as before.
+- **Saving back in the web editor**: in Chromium browsers (Chrome, Edge) *Save* writes a
+  project opened in the browser back where it came from: a project file (`.oec`), an
+  archive (`.oecz`, written anew) or the folder of a split project, where only the
+  changed files are written and those of deleted pages and records removed. The
+  browser asks once for the right to write. Other browsers download a project file.
 - **SolidCraft designs** (#387): the native files of the parametric CAD SolidCraft
   (`.sc`) are read and written wherever 3D files are. A part takes a design as its 3D
   model (part editor, parts manager, Autodesk Vault): the bodies of the model SolidCraft

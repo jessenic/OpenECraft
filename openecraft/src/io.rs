@@ -7,7 +7,8 @@ use openecraft_core::model::Project;
 use openecraft_core::storage::folder::{self, Tracked};
 use openecraft_i18n::tr;
 use std::path::Path;
-use openecraft_ui::io::FileKind;
+use openecraft_ui::io::{FileKind, Handle, Write};
+use openecraft_core::storage::Files;
 use openecraft_ui::part_editor::ModelKind;
 
 /// What a file is opened for.
@@ -87,6 +88,10 @@ pub enum Purpose {
 }
 
 impl FileKind for Purpose {
+    fn writable(self) -> bool {
+        self == Purpose::Project
+    }
+
     fn filter(self) -> (&'static str, &'static [&'static str]) {
         match self {
             Purpose::Project => (tr("OpenECraft project or archive"), &[PROJECT_EXT, "oecz", INDEX_EXT, "json"]),
@@ -161,6 +166,58 @@ pub fn open_project(name: &str, bytes: &[u8]) -> Result<(Project, Conversion, bo
 /// `index` the user chose as a file (see [`folder::pick`]).
 pub fn open_folder(index: &str, files: Vec<(String, Vec<u8>)>) -> Result<(Project, Conversion), String> {
     folder::open_picked(short_name(index), files)
+}
+
+/// [`open_folder`] with the place to save it back to (`handle`: the picked folder).
+pub fn open_folder_target(index: &str, files: Vec<(String, Vec<u8>)>, handle: Handle) -> Result<(Project, Conversion, WebTarget), String> {
+    let (found, files) = folder::read_picked(short_name(index), files)?;
+    let (prj, conv) = openecraft_core::storage::join(&files)?;
+    // Paths begin with the picked folder; writes go below it.
+    let inside = found.split_once('/').map_or("", |(_, rest)| rest);
+    let (dir, name) = inside.rsplit_once('/').map_or((String::new(), inside.to_string()), |(dir, name)| (format!("{dir}/"), name.to_string()));
+    Ok((prj, conv, WebTarget::Folder { handle, dir, index: name, files }))
+}
+
+/// Where Save writes a project the browser opened with a [`Handle`].
+pub enum WebTarget {
+    /// A project file or (`archive`) an archive.
+    File { handle: Handle, archive: bool },
+    /// The folder of a split project: the folder of the index below the picked one
+    /// (`dir`: empty or ending in `/`), the name of the index and the files of the
+    /// project as they were read or last saved.
+    Folder { handle: Handle, dir: String, index: String, files: Files },
+}
+
+impl WebTarget {
+    pub fn handle(&self) -> Handle {
+        match self {
+            WebTarget::File { handle, .. } | WebTarget::Folder { handle, .. } => *handle,
+        }
+    }
+
+    /// What saving `prj` writes (`archive`: the archive of the project) and, for a
+    /// folder, its files after that.
+    pub fn write(&self, prj: &Project, archive: impl FnOnce() -> Vec<u8>) -> Result<(Write, Option<Files>), String> {
+        match self {
+            WebTarget::File { archive: true, .. } => Ok((Write::File(archive()), None)),
+            WebTarget::File { .. } => Ok((Write::File(prj.to_json().into_bytes()), None)),
+            WebTarget::Folder { dir, index, files, .. } => {
+                let new = openecraft_core::storage::split(prj)?;
+                Ok((folder_write(dir, index, files, &new), Some(new)))
+            }
+        }
+    }
+}
+
+/// The files to write and remove when a split project in `dir` (index `index`)
+/// that holds `old` is saved as `new`.
+fn folder_write(dir: &str, index: &str, old: &Files, new: &Files) -> Write {
+    let path = |name: &str| if name == openecraft_core::storage::INDEX { format!("{dir}{index}") } else { format!("{dir}{name}") };
+    let (writes, removes) = folder::changes(old, new);
+    Write::Folder {
+        writes: writes.iter().map(|name| (path(name), new[name].clone())).collect(),
+        removes: removes.iter().map(|name| path(name)).collect(),
+    }
 }
 
 /// The files of a picked folder to read for the split project of `index`; all index

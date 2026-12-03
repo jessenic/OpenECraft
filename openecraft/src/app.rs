@@ -409,7 +409,12 @@ pub struct App {
     /// Page (id) whose deletion waits for the confirmation.
     confirm_delete_page: Option<u64>,
     /// The index of a split project picked in the browser: its folder is asked for.
-    pick_folder: Option<String>,
+    pick_folder: Option<(String, Option<openecraft_ui::io::Handle>)>,
+    /// The file or folder the browser opened the project from: Save writes there.
+    web_target: Option<io::WebTarget>,
+    /// A save to `web_target` in progress: the state of the project it saves and the
+    /// files of a folder after it.
+    web_saving: Option<(u64, Option<openecraft_core::storage::Files>)>,
     /// Saved workspace whose deletion waits for the confirmation.
     confirm_remove_layout: Option<String>,
     /// Example project chosen in a list, opened by `Cmd::OpenExample`.
@@ -741,6 +746,8 @@ impl App {
             shutdown: None,
             confirm_delete_page: None,
             pick_folder: None,
+            web_target: None,
+            web_saving: None,
             confirm_remove_layout: None,
             pending_example: None,
             example: None,
@@ -1067,6 +1074,8 @@ impl App {
         }
         // The files of a split project as they were just read, if this is that project.
         let tracked = self.opened.take();
+        self.web_target = None;
+        self.web_saving = None;
         self.session.replace(prj, file_name, tracked);
         if std::mem::take(&mut self.closed) {
             // Opened from File › Start that stood alone: the project comes to the front.
@@ -1491,6 +1500,7 @@ impl eframe::App for App {
             return;
         }
         self.poll_loaded(&ctx);
+        self.poll_written(&ctx);
         self.poll_jobs(&ctx);
         self.poll_remote(&ctx);
         self.poll_vault(&ctx);
