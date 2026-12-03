@@ -9,7 +9,8 @@ its GitHub release ([docs/releasing.md](docs/releasing.md)).
   parts of several folders (such as a vendor's catalog of a product family next to the
   folders of its products) finds the macros and pictures it names in those folders by
   their path. Before, only the files next to it were found and the parts got the error
-  "Missing EMA" instead of their macro.
+  "Missing EMA" instead of their macro. Only files below the folder of the XML file
+  are taken, and macros of the same name in different folders stay apart.
 - **Large EPLAN catalogs import with little memory** (#408): `parts_import` of an EPLAN
   parts XML file reads the macros, pictures and 3D models of a few parts at a time,
   merges them and uploads them before it reads the next ones, in requests of at most
@@ -19,8 +20,8 @@ its GitHub release ([docs/releasing.md](docs/releasing.md)).
   needs less time for an import:
   it reads only the file lists of a part and its history to see which files are left,
   searches the database for unused files only when a change drops a file, and reads
-  and writes the models of a part at once (the same import now takes 18 s of its
-  processor time instead of 33 s, importing it again 23 s instead of 122 s).
+  and writes the models of a part at once (the same import now takes 15 s of its
+  processor time instead of 31 s, importing it again 24 s instead of 119 s).
 - **Faster start of the parts server**: on start the server deletes files no part
   refers to. On SQLite it now finds the files still in use in one pass over the parts
   and their history instead of one pass per file, so a server with thousands of

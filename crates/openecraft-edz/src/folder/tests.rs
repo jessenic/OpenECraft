@@ -91,7 +91,60 @@ fn a_catalog_above_the_macros_finds_them_by_their_path() {
     names.sort();
     assert_eq!(names, ["CX2033.ema", "cx2033.png"]);
     // A reference out of the folders is not followed.
-    assert_eq!(above(&group, r"$(MD_MACROS)\..\CX2xxx\CX2033.ema", "$(md_macros)/", &["ema"]), None);
-    assert_eq!(above(&group, r"$(MD_MACROS)\Vendor\Embedded PC\CX2xxx\cx2033.png", "$(md_macros)/", &["ema"]), None);
+    assert_eq!(below(&group, r"$(MD_MACROS)\..\CX2xxx\CX2033.ema", "$(md_macros)/", &["ema"]), None);
+    assert_eq!(below(&group, r"$(MD_MACROS)\Vendor\Embedded PC\CX2xxx\cx2033.png", "$(md_macros)/", &["ema"]), None);
+    std::fs::remove_dir_all(root).unwrap();
+}
+
+#[test]
+fn macros_of_the_same_name_in_folders_below_stay_apart() {
+    let root = std::env::temp_dir().join(format!("openecraft-edz-same-name-{}", std::process::id()));
+    let _ = std::fs::remove_dir_all(&root);
+    let group = root.join("Vendor/Group");
+    let ema = |pin: &str| {
+        format!(
+            r#"<EplanPxfRoot Name="Foo" Type="WindowMacro"><MacroVariant MacroFuncType="1" VariantId="0" ReferencePoint="0/0/0"><ESymLib ID="0" Name="SPECIAL"/><O4><O26>
+        <O17 A1261="0" A1262="13" A1263="0" A1381="300" A1382="1" A1383="4" A185="1" A186="{pin}"><S61x183 A1061="1"/><P11 P20405="INT" P20407="Value"/></O17></O26></O4></MacroVariant></EplanPxfRoot>"#
+        )
+    };
+    for (folder, pin) in [("A", "PIN_A"), ("B", "PIN_B")] {
+        std::fs::create_dir_all(group.join(folder)).unwrap();
+        std::fs::write(group.join(folder).join("Foo.ema"), ema(pin)).unwrap();
+    }
+    let path = group.join("Group_Article_Data.xml");
+    std::fs::write(
+        &path,
+        r#"<partsmanagement><part P_ARTICLE_PARTNR="P.A" P_ARTICLE_GROUPSYMBOLMACRO="$(MD_MACROS)\Vendor\Group\A\Foo.ema"/><part P_ARTICLE_PARTNR="P.B" P_ARTICLE_GROUPSYMBOLMACRO="$(MD_MACROS)\Vendor\Group\B\Foo.ema"/></partsmanagement>"#,
+    )
+    .unwrap();
+    let path = std::path::absolute(path).unwrap();
+    let article = Article::new(&path, &std::fs::read(&path).unwrap()).unwrap();
+    let edz = article.load(&[0, 1], &[]).unwrap();
+    for (part, pin) in edz.parts.iter().zip(["PIN_A", "PIN_B"]) {
+        let variants = serde_json::to_string(&part.eplan_variants).unwrap();
+        assert!(variants.contains(pin), "{}: {variants}", part.number);
+    }
+    let data: Vec<_> = edz.files.iter().map(|f| String::from_utf8_lossy(&f.data).contains("PIN_A")).collect();
+    assert_eq!(data, [true, false]);
+    std::fs::remove_dir_all(root).unwrap();
+}
+
+#[test]
+fn a_reference_beside_or_above_the_catalog_is_not_followed() {
+    let root = std::env::temp_dir().join(format!("openecraft-edz-outside-{}", std::process::id()));
+    let _ = std::fs::remove_dir_all(&root);
+    let group = root.join("Vendor/Group");
+    std::fs::create_dir_all(&group).unwrap();
+    std::fs::create_dir_all(root.join("Pictures")).unwrap();
+    std::fs::create_dir_all(root.join("Vendor/Other")).unwrap();
+    std::fs::write(root.join("Pictures/private.png"), b"PNG").unwrap();
+    std::fs::write(root.join("Vendor/Other/x.ema"), b"<EplanPxfRoot/>").unwrap();
+    assert_eq!(below(&group, r"$(MD_IMG)\Pictures\private.png", "$(md_img)/", &["png"]), None);
+    assert_eq!(below(&group, r"$(MD_MACROS)\Vendor\Other\x.ema", "$(md_macros)/", &["ema"]), None);
+    let path = group.join("Group_Article_Data.xml");
+    std::fs::write(&path, r#"<partsmanagement><part P_ARTICLE_PARTNR="P.1" P_ARTICLE_PICTUREFILE="$(MD_IMG)\Pictures\private.png"/></partsmanagement>"#).unwrap();
+    let path = std::path::absolute(path).unwrap();
+    let edz = read_file(&path, &std::fs::read(&path).unwrap()).unwrap();
+    assert!(edz.files.is_empty(), "{:?}", edz.files.iter().map(|f| &f.name).collect::<Vec<_>>());
     std::fs::remove_dir_all(root).unwrap();
 }

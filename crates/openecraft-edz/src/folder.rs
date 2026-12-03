@@ -88,10 +88,11 @@ fn catalog_root(path: &Path) -> Option<&Path> {
     }
 }
 
-/// The file a reference (`$(MD_MACROS)\Vendor\Group\x.ema`) names below `dir` or one of
-/// the directories above it, its path compared without case; only files with one of
-/// the `extensions`.
-fn above(dir: &Path, reference: &str, prefix: &str, extensions: &[&str]) -> Option<PathBuf> {
+/// The file a reference (`$(MD_MACROS)\Vendor\Group\x.ema`) names below `dir`, its path
+/// compared without case; only files with one of the `extensions`. The folders that end
+/// `dir` and begin the reference are skipped (`Vendor/Group` for a catalog in
+/// `…/Vendor/Group`), so the file found is always below `dir`.
+fn below(dir: &Path, reference: &str, prefix: &str, extensions: &[&str]) -> Option<PathBuf> {
     let normalized = reference.replace('\\', "/");
     let relative = normalized.get(..prefix.len()).filter(|p| p.eq_ignore_ascii_case(prefix)).map_or(normalized.as_str(), |_| &normalized[prefix.len()..]);
     let names: Vec<&str> = relative.split('/').collect();
@@ -109,7 +110,36 @@ fn above(dir: &Path, reference: &str, prefix: &str, extensions: &[&str]) -> Opti
         }
         std::fs::read_dir(dir).ok()?.flatten().map(|e| e.path()).find(|p| p.file_name().and_then(|n| n.to_str()).is_some_and(|n| n.eq_ignore_ascii_case(name)))
     };
-    dir.ancestors().find_map(|start| names.iter().try_fold(start.to_path_buf(), |at, name| child(&at, name))).filter(|p| p.is_file())
+    let folders: Vec<&str> = dir
+        .components()
+        .filter_map(|c| match c {
+            std::path::Component::Normal(name) => name.to_str(),
+            _ => None,
+        })
+        .collect();
+    (0..names.len().min(folders.len() + 1))
+        .rev()
+        .filter(|&skip| folders[folders.len() - skip..].iter().zip(&names[..skip]).all(|(f, n)| f.eq_ignore_ascii_case(n)))
+        .find_map(|skip| names[skip..].iter().try_fold(dir.to_path_buf(), |at, name| child(&at, name)).filter(|p| p.is_file()))
+}
+
+/// Whether `path` ends with the lowercase path `relative`.
+fn ends_with(path: &Path, relative: &str) -> bool {
+    path.to_string_lossy().replace('\\', "/").to_lowercase().ends_with(&format!("/{relative}"))
+}
+
+/// Adds the file a reference names [`below`] `dir` to `files`, unless one of them has its
+/// path already. A file of the same name elsewhere doesn't count: `A\x.ema` and
+/// `B\x.ema` are different macros.
+fn add_below(files: &mut Vec<PathBuf>, dir: &Path, reference: &str, prefix: &str, extensions: &[&str]) {
+    let normalized = reference.replace('\\', "/").to_lowercase();
+    let relative = normalized.strip_prefix(prefix).unwrap_or(&normalized);
+    if files.iter().any(|p| ends_with(p, relative)) {
+        return;
+    }
+    if let Some(file) = below(dir, reference, prefix, extensions).filter(|f| !files.contains(f)) {
+        files.push(file);
+    }
 }
 
 /// The picture files the parts of an EPLAN parts XML text name (`P_ARTICLE_PICTUREFILE`):
@@ -218,14 +248,10 @@ impl Article {
                 // A catalog of several folders names files in the folders below it.
                 let macros = parts.iter().map(|p| p.eplan_macro.as_str()).chain(models.iter().map(|(_, r)| r.as_str()));
                 for reference in macros.filter(|r| !r.is_empty()) {
-                    if Folder::pick(&catalog.macros, reference, "$(md_macros)/", path).is_err() {
-                        catalog.macros.extend(above(parent, reference, "$(md_macros)/", &["ema"]));
-                    }
+                    add_below(&mut catalog.macros, parent, reference, "$(md_macros)/", &["ema"]);
                 }
                 for (_, reference) in &pictures {
-                    if Folder::pick(&catalog.pictures, reference, "$(md_img)/", path).is_err() {
-                        catalog.pictures.extend(above(parent, reference, "$(md_img)/", &["png", "jpg", "jpeg"]));
-                    }
+                    add_below(&mut catalog.pictures, parent, reference, "$(md_img)/", &["png", "jpg", "jpeg"]);
                 }
             }
         }
@@ -311,8 +337,7 @@ impl Folder {
         let file = relative.rsplit('/').next().unwrap_or(relative);
         let matching: Vec<_> =
             files.iter().filter(|p| p.file_name().and_then(|n| n.to_str()).is_some_and(|n| n.eq_ignore_ascii_case(file))).collect();
-        let exact: Vec<_> =
-            matching.iter().filter(|p| p.to_string_lossy().replace('\\', "/").to_lowercase().ends_with(&format!("/{relative}"))).collect();
+        let exact: Vec<_> = matching.iter().filter(|p| ends_with(p, relative)).collect();
         if let [p] = exact.as_slice() {
             return Ok(p.as_path());
         }
