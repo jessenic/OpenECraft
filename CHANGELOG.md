@@ -5,6 +5,11 @@ its GitHub release ([docs/releasing.md](docs/releasing.md)).
 
 ## [0.1.5] - unreleased
 
+- **Macros of EPLAN catalogs in folders below**: a parts XML file that lists the
+  parts of several folders (such as a vendor's catalog of a product family next to the
+  folders of its products) finds the macros and pictures it names in those folders by
+  their path. Before, only the files next to it were found and the parts got the error
+  "Missing EMA" instead of their macro.
 - **Large EPLAN catalogs import with little memory** (#408): `parts_import` of an EPLAN
   parts XML file reads the macros, pictures and 3D models of a few parts at a time,
   merges them and uploads them before it reads the next ones, in requests of at most

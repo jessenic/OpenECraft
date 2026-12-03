@@ -88,6 +88,30 @@ fn catalog_root(path: &Path) -> Option<&Path> {
     }
 }
 
+/// The file a reference (`$(MD_MACROS)\Vendor\Group\x.ema`) names below `dir` or one of
+/// the directories above it, its path compared without case; only files with one of
+/// the `extensions`.
+fn above(dir: &Path, reference: &str, prefix: &str, extensions: &[&str]) -> Option<PathBuf> {
+    let normalized = reference.replace('\\', "/");
+    let relative = normalized.get(..prefix.len()).filter(|p| p.eq_ignore_ascii_case(prefix)).map_or(normalized.as_str(), |_| &normalized[prefix.len()..]);
+    let names: Vec<&str> = relative.split('/').collect();
+    if names.iter().any(|n| n.is_empty() || *n == "." || *n == "..") {
+        return None;
+    }
+    let extension = Path::new(names.last()?).extension()?.to_str()?;
+    if !extensions.iter().any(|e| e.eq_ignore_ascii_case(extension)) {
+        return None;
+    }
+    let child = |dir: &Path, name: &str| {
+        let exact = dir.join(name);
+        if exact.exists() {
+            return Some(exact);
+        }
+        std::fs::read_dir(dir).ok()?.flatten().map(|e| e.path()).find(|p| p.file_name().and_then(|n| n.to_str()).is_some_and(|n| n.eq_ignore_ascii_case(name)))
+    };
+    dir.ancestors().find_map(|start| names.iter().try_fold(start.to_path_buf(), |at, name| child(&at, name))).filter(|p| p.is_file())
+}
+
 /// The picture files the parts of an EPLAN parts XML text name (`P_ARTICLE_PICTUREFILE`):
 /// part number and picture reference.
 fn picture_refs(text: &str) -> Vec<(String, String)> {
@@ -189,6 +213,18 @@ impl Article {
                             "png" | "jpg" | "jpeg" => catalog.pictures.push(candidate),
                             _ => (),
                         }
+                    }
+                }
+                // A catalog of several folders names files in the folders below it.
+                let macros = parts.iter().map(|p| p.eplan_macro.as_str()).chain(models.iter().map(|(_, r)| r.as_str()));
+                for reference in macros.filter(|r| !r.is_empty()) {
+                    if Folder::pick(&catalog.macros, reference, "$(md_macros)/", path).is_err() {
+                        catalog.macros.extend(above(parent, reference, "$(md_macros)/", &["ema"]));
+                    }
+                }
+                for (_, reference) in &pictures {
+                    if Folder::pick(&catalog.pictures, reference, "$(md_img)/", path).is_err() {
+                        catalog.pictures.extend(above(parent, reference, "$(md_img)/", &["png", "jpg", "jpeg"]));
                     }
                 }
             }
