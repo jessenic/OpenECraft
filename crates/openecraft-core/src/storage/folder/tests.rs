@@ -599,6 +599,15 @@ fn a_picked_folder_opens_its_split_project() {
 }
 
 #[test]
+fn a_picked_folder_with_a_stopped_save_is_refused() {
+    let mut files = picked_folder("plant/", &with_document());
+    files.push((format!("plant/sub/{JOURNAL}"), b"{}".to_vec()));
+    assert!(open_picked("plant.oecp", files.clone()).is_ok(), "a journal of another folder");
+    files.push((format!("plant/{JOURNAL}"), b"{}".to_vec()));
+    assert_eq!(open_picked("plant.oecp", files).unwrap_err(), save_stopped());
+}
+
+#[test]
 fn a_save_writes_the_changed_files_and_removes_the_gone_ones() {
     let prj = with_document();
     let (index, files) = read_picked("plant.oecp", picked_folder("plant/", &prj)).unwrap();

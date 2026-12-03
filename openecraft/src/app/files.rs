@@ -82,6 +82,9 @@ impl App {
 
     /// A write back of [`App::write_back`] finished.
     pub(super) fn poll_written(&mut self, ctx: &egui::Context) {
+        if let Some(e) = self.io.poll_failed() {
+            self.notify_error(ctx, e);
+        }
         let Some((handle, result)) = self.io.poll_written() else { return };
         if self.web_target.as_ref().map(io::WebTarget::handle) != Some(handle) {
             return;
@@ -97,8 +100,23 @@ impl App {
                 let name = self.session.file_name.clone().unwrap_or_default();
                 self.notify_ok(ctx, tr_fmt!("Saved {}", io::short_name(&name)));
             }
-            Err(e) => self.notify_error(ctx, tr_fmt!("Saving failed: {}", e)),
+            Err(openecraft_ui::io::WriteError::Changed(changed)) => {
+                let dir = match &self.web_target {
+                    Some(io::WebTarget::Folder { dir, .. }) => dir.as_str(),
+                    _ => "",
+                };
+                let message = io::folder_changed(dir, &changed);
+                self.notify_error(ctx, tr_fmt!("Saving failed: {}", message));
+            }
+            Err(openecraft_ui::io::WriteError::Failed(e)) => self.notify_error(ctx, tr_fmt!("Saving failed: {}", e)),
         }
+    }
+
+    /// The files and folders the browser opened that are still needed: the place
+    /// Save writes to and the one a folder picker starts at.
+    pub(super) fn release_handles(&self) {
+        let keep: Vec<_> = self.web_target.as_ref().map(io::WebTarget::handle).into_iter().chain(self.pick_folder.as_ref().and_then(|(_, start)| *start)).collect();
+        openecraft_ui::io::keep_handles(&keep);
     }
 
     /// Saves the project as a split project: a folder of small files for version
@@ -138,6 +156,11 @@ impl App {
                 }
                 self.session.file_name = Some(path.clone());
                 self.session.mark_saved();
+                // Saved as another file (a download in the browser): Save no longer
+                // writes back to the file or folder that was opened.
+                self.web_target = None;
+                self.web_saving = None;
+                self.release_handles();
                 // Saved locally: no longer a copy of the server project.
                 self.recovery = None;
                 if foreign == 0 {
@@ -400,7 +423,11 @@ impl App {
     pub(super) fn poll_loaded(&mut self, ctx: &egui::Context) {
         let Some(loaded) = self.io.poll() else { return };
         match loaded.purpose {
-            Purpose::Project => self.open_loaded_project(ctx, &loaded),
+            Purpose::Project => {
+                let mut loaded = loaded;
+                self.open_loaded_project(ctx, &mut loaded);
+                self.release_handles();
+            }
             Purpose::ProjectTemplate => match io::read_project(&loaded.name, &loaded.bytes) {
                 Ok((t, _, _)) => {
                     let prj = openecraft_core::project_templates::from_template(&t, tr("New project"), &openecraft_ui::io::today());
@@ -643,11 +670,11 @@ impl App {
 
     /// A project file or archive replaces the open project; the file of another
     /// program an importer reads is imported.
-    pub(super) fn open_loaded_project(&mut self, ctx: &egui::Context, loaded: &Loaded) {
+    pub(super) fn open_loaded_project(&mut self, ctx: &egui::Context, loaded: &mut Loaded) {
         if self.plugins.importer_for(io::short_name(&loaded.name)).is_some() {
             return self.import_project(ctx, loaded);
         }
-        if let Some(files) = loaded.folder.clone() {
+        if let Some(files) = loaded.folder.take() {
             let opened = match loaded.handle {
                 Some(handle) => io::open_folder_target(&loaded.name, files, handle).map(|(prj, conv, target)| (prj, conv, Some(target))),
                 // Without a handle the browser cannot write the folder: saving downloads a project file.

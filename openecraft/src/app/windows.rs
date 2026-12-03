@@ -270,6 +270,8 @@ impl App {
                 let name = index.clone();
                 self.io.open_folder(ctx, crate::io::Purpose::Project, &index, start, move |paths| crate::io::folder_files(&name, paths));
             }
+            // The picker took the folder to start at already.
+            self.release_handles();
         }
     }
 

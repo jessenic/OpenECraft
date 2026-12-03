@@ -13,7 +13,11 @@ its GitHub release ([docs/releasing.md](docs/releasing.md)).
   project opened in the browser back where it came from: a project file (`.oec`), an
   archive (`.oecz`, written anew) or the folder of a split project, where only the
   changed files are written and those of deleted pages and records removed. The
-  browser asks once for the right to write. Other browsers download a project file.
+  browser asks for the right to write at the first save. A save into a folder is
+  refused when another program (git) changed a file it would write or remove since
+  the project was opened, and a folder with a stopped save of the desktop program is
+  not opened. After *Save as*, *Save* no longer writes to the file opened before.
+  Other browsers download a project file.
 - **SolidCraft designs** (#387): the native files of the parametric CAD SolidCraft
   (`.sc`) are read and written wherever 3D files are. A part takes a design as its 3D
   model (part editor, parts manager, Autodesk Vault): the bodies of the model SolidCraft

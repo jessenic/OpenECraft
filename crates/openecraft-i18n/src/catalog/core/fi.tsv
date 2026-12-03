@@ -26,6 +26,7 @@ A plot boundary has at least three corners	Tontin rajalla on vähintään kolme 
 A port cannot be connected to itself	Porttia ei voi yhdistää itseensä
 A room goes before or after another room	Tila siirtyy toisen tilan eteen tai taakse
 A room needs at least four walls	Tilassa on oltava vähintään neljä seinää
+A save of this project was stopped before it was finished. Open the project once in the desktop program, which finishes the save, then open it here again.	Projektin tallennus keskeytyi ennen kuin se valmistui. Avaa projekti kerran työpöytäohjelmassa, joka viimeistelee tallennuksen, ja avaa se sitten uudelleen täällä.
 A section number consists of letters and digits and does not start with 0	Osion numero koostuu kirjaimista ja numeroista eikä ala numerolla 0
 A section number must not be empty or contain a dot	Osion numero ei saa olla tyhjä eikä sisältää pistettä
 A three-phase motor in both directions with interlocked contactors: power and control circuit sized from the motor power, optional report pages	Kolmivaihemoottori molempiin pyörimissuuntiin lukituilla kontaktoreilla: pää- ja ohjauspiiri mitoitettuna moottorin tehon mukaan, valinnaiset raporttisivut

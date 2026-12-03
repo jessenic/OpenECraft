@@ -7,7 +7,7 @@ use openecraft_core::model::Project;
 use openecraft_core::storage::folder::{self, Tracked};
 use openecraft_i18n::tr;
 use std::path::Path;
-use openecraft_ui::io::{FileKind, Handle, Write};
+use openecraft_ui::io::{FileKind, Guard, Handle, Write};
 use openecraft_core::storage::Files;
 use openecraft_ui::part_editor::ModelKind;
 
@@ -203,21 +203,49 @@ impl WebTarget {
             WebTarget::File { .. } => Ok((Write::File(prj.to_json().into_bytes()), None)),
             WebTarget::Folder { dir, index, files, .. } => {
                 let new = openecraft_core::storage::split(prj)?;
-                Ok((folder_write(dir, index, files, &new), Some(new)))
+                let (write, after) = folder_write(dir, index, files, new);
+                Ok((write, Some(after)))
             }
         }
     }
 }
 
 /// The files to write and remove when a split project in `dir` (index `index`)
-/// that holds `old` is saved as `new`.
-fn folder_write(dir: &str, index: &str, old: &Files, new: &Files) -> Write {
-    let path = |name: &str| if name == openecraft_core::storage::INDEX { format!("{dir}{index}") } else { format!("{dir}{name}") };
-    let (writes, removes) = folder::changes(old, new);
-    Write::Folder {
-        writes: writes.iter().map(|name| (path(name), new[name].clone())).collect(),
-        removes: removes.iter().map(|name| path(name)).collect(),
+/// that holds `old` is saved as `new`, and the files of the folder after that.
+///
+/// The browser writes file by file, without the journal of the desktop program:
+/// the index comes after the pages and records it lists, files of deleted pages
+/// are removed after it. Embedded files are not removed: a page that another
+/// program added may use them (the desktop program removes those left over). The
+/// write is refused while the journal of a stopped save is there, and when another
+/// program changed a file that it writes or removes since the project was read
+/// (the guards); files others changed and the project did not are left as they are.
+fn folder_write(dir: &str, index: &str, old: &Files, new: Files) -> (Write, Files) {
+    use openecraft_core::storage::{EMBEDDED, INDEX};
+    let path = |name: &str| if name == INDEX { format!("{dir}{index}") } else { format!("{dir}{name}") };
+    let (mut writes, removes) = folder::changes(old, &new);
+    writes.sort_by_key(|name| name == INDEX);
+    let removes: Vec<String> = removes.into_iter().filter(|name| !name.starts_with(EMBEDDED)).collect();
+    let mut guards = vec![Guard { path: format!("{dir}{}", folder::JOURNAL), was: None }];
+    // An embedded file is named by its content: any file of its name is the same.
+    guards.extend(writes.iter().chain(&removes).filter(|name| !name.starts_with(EMBEDDED)).map(|name| Guard { path: path(name), was: old.get(name).cloned() }));
+    let write = Write::Folder { writes: writes.iter().map(|name| (path(name), new[name].clone())).collect(), removes: removes.iter().map(|name| path(name)).collect(), guards };
+    let mut after = new;
+    for (name, content) in old {
+        if name.starts_with(EMBEDDED) && !after.contains_key(name) {
+            after.insert(name.clone(), content.clone());
+        }
     }
+    (write, after)
+}
+
+/// The message of a write back to a folder that another program changed.
+pub fn folder_changed(dir: &str, changed: &[String]) -> String {
+    if changed.iter().any(|path| path.strip_prefix(dir) == Some(folder::JOURNAL)) {
+        return folder::save_stopped();
+    }
+    let names: Vec<&str> = changed.iter().map(|path| path.strip_prefix(dir).unwrap_or(path)).collect();
+    folder::changed_by_both(&names)
 }
 
 /// The files of a picked folder to read for the split project of `index`; all index

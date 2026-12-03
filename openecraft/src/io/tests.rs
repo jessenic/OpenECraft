@@ -132,18 +132,47 @@ fn a_folder_opened_in_the_browser_is_saved_back_file_by_file() {
     assert!(matches!(&target, WebTarget::Folder { dir, index, .. } if dir == "plant/" && index == "plant.oecp"));
     // Unchanged: nothing to write.
     let (write, _) = target.write(&opened, Vec::new).unwrap();
-    assert!(matches!(&write, Write::Folder { writes, removes } if writes.is_empty() && removes.is_empty()));
+    assert!(matches!(&write, Write::Folder { writes, removes, .. } if writes.is_empty() && removes.is_empty()));
     let mut edited = opened.clone();
     edited.info.description = "Saved back".into();
     edited.pages.pop();
     let (write, after) = target.write(&edited, Vec::new).unwrap();
-    let Write::Folder { writes, removes } = write else { panic!("a folder is written file by file") };
-    assert!(writes.iter().any(|(path, _)| path == "plant/plant.oecp"), "the index under its own name");
+    let Write::Folder { writes, removes, guards } = &write else { panic!("a folder is written file by file") };
+    // The index under its own name, after the files it lists.
+    assert_eq!(writes.last().map(|(path, _)| path.as_str()), Some("plant/plant.oecp"));
     assert!(writes.iter().all(|(path, _)| path.starts_with("plant/")) && !removes.is_empty() && removes.iter().all(|path| path.starts_with("plant/pages/")), "{removes:?}");
     assert_eq!(after.unwrap(), openecraft_core::storage::split(&edited).unwrap());
+    // Every file written or removed is checked first, and the journal of a stopped save.
+    assert_eq!(guards[0], openecraft_ui::io::Guard { path: "plant/.oecp-save".into(), was: None });
+    assert!(writes.iter().map(|(path, _)| path).chain(removes).all(|path| guards.iter().any(|g| &g.path == path)));
+    let WebTarget::Folder { files: known, .. } = &target else { unreachable!() };
+    assert!(guards.iter().skip(1).all(|g| g.was.as_ref() == known.get(g.path.trim_start_matches("plant/").replace("plant.oecp", openecraft_core::storage::INDEX).as_str())));
+    // Another program changed a page the project removes, or left a stopped save.
+    let disk: Vec<(String, Option<Vec<u8>>)> = guards.iter().map(|g| (g.path.clone(), g.was.clone())).collect();
+    assert!(openecraft_ui::io::changed_files(&write, &disk).is_empty());
+    let mut pulled = disk.clone();
+    let page = removes[0].clone();
+    pulled.iter_mut().find(|(path, _)| *path == page).unwrap().1 = Some(b"{}".to_vec());
+    let changed = openecraft_ui::io::changed_files(&write, &pulled);
+    assert_eq!(changed, std::slice::from_ref(&page));
+    assert!(folder_changed("plant/", &changed).contains(page.trim_start_matches("plant/")));
+    assert!(!folder_changed("plant/", &changed).contains("plant/pages"), "names below the project folder");
+    assert_eq!(folder_changed("plant/", &["plant/.oecp-save".into()]), openecraft_core::storage::folder::save_stopped());
     // A project file is written whole, an archive as an archive.
     let file = WebTarget::File { handle, archive: false };
     assert!(matches!(file.write(&edited, Vec::new).unwrap(), (Write::File(bytes), None) if bytes == edited.to_json().into_bytes()));
     let archive = WebTarget::File { handle, archive: true };
     assert!(matches!(archive.write(&edited, || b"PK".to_vec()).unwrap(), (Write::File(bytes), None) if bytes == b"PK"));
+}
+
+#[test]
+fn embedded_files_stay_when_a_folder_is_saved_back_from_the_browser() {
+    let old: Files = [("pages/a.json", b"a".to_vec()), ("files/x.pdf", b"x".to_vec())].into_iter().map(|(n, c)| (n.to_string(), c)).collect();
+    let new: Files = [("pages/a.json".to_string(), b"b".to_vec())].into_iter().collect();
+    let (write, after) = folder_write("", "p.oecp", &old, new);
+    let Write::Folder { writes, removes, guards } = write else { unreachable!() };
+    assert_eq!(writes, [("pages/a.json".to_string(), b"b".to_vec())]);
+    // A page another program added may use it.
+    assert!(removes.is_empty() && !guards.iter().any(|g| g.path.starts_with("files/")));
+    assert!(after.contains_key("files/x.pdf"), "known as before, so that the next save leaves it too");
 }

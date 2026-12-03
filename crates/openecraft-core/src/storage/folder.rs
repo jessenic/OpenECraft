@@ -30,7 +30,7 @@ use std::time::SystemTime;
 const FOLDERS: [&str; 3] = ["pages", "data", "files"];
 const TMP: &str = ".tmp";
 /// Names the files of a save that are written but not in their places yet.
-const JOURNAL: &str = ".oecp-save";
+pub const JOURNAL: &str = ".oecp-save";
 /// Written into a project folder that has none: git must not convert line ends (a
 /// saved project would differ from its files, embedded files would be damaged) and
 /// merges the JSON files with the merge driver, once it is set up (`merge`).
@@ -67,6 +67,8 @@ pub fn place(chosen: &Path) -> PathBuf {
 /// hands over a folder as paths below it, separated by `/`): the index named like
 /// `index` nearest to the top (any index if none is), and the files of the format
 /// next to it, each with its name in [`Files`]. Hidden folders (`.git`) are skipped.
+/// A folder with the journal of a stopped save ([`JOURNAL`] next to the index) is
+/// refused: only the desktop program finishes that save.
 pub fn pick(index: &str, paths: &[String]) -> Result<Vec<(usize, String)>, String> {
     let file_name = |path: &str| path.rsplit('/').next().unwrap_or(path).to_string();
     let depth = |at: usize| paths[at].matches('/').count();
@@ -82,6 +84,9 @@ pub fn pick(index: &str, paths: &[String]) -> Result<Vec<(usize, String)>, Strin
     }
     let at = found[0];
     let dir = paths[at].rsplit_once('/').map(|(dir, _)| format!("{dir}/")).unwrap_or_default();
+    if paths.iter().any(|path| path.strip_prefix(&dir) == Some(JOURNAL)) {
+        return Err(save_stopped());
+    }
     let mut picked = vec![(at, INDEX.to_string())];
     for (i, path) in paths.iter().enumerate() {
         if let Some(name) = path.strip_prefix(&dir).filter(|name| i != at && *name != INDEX && confined(name)) {
@@ -104,6 +109,17 @@ pub fn read_picked(index: &str, files: Vec<(String, Vec<u8>)>) -> Result<(String
     let found = names.first().map(|(at, _)| paths[*at].clone()).unwrap_or_default();
     let mut contents: Vec<Option<Vec<u8>>> = files.into_iter().map(|(_, content)| Some(content)).collect();
     Ok((found, names.into_iter().filter_map(|(at, name)| Some((name, contents[at].take()?))).collect()))
+}
+
+/// A save of the project in the folder was stopped and has not been finished.
+pub fn save_stopped() -> String {
+    tr("A save of this project was stopped before it was finished. Open the project once in the desktop program, which finishes the save, then open it here again.").to_string()
+}
+
+/// Files that another program changed in the folder and the open project changed too.
+pub fn changed_by_both(names: &[&str]) -> String {
+    let more = if names.len() > 5 { ", \u{2026}" } else { "" };
+    tr_fmt!("Changed in the project folder by another program and also in the open project: {}{}. Save the project under another name, or open it again and repeat the changes", names.iter().take(5).copied().collect::<Vec<_>>().join(", "), more)
 }
 
 /// What a save of the files `new` changes in a folder that holds `old`: the names of
@@ -276,8 +292,7 @@ pub fn save_tracked(index: &Path, prj: &Project, tracked: &mut Option<Tracked>) 
         }
     }
     if !both.is_empty() {
-        let more = if both.len() > 5 { ", \u{2026}" } else { "" };
-        return Err(tr_fmt!("Changed in the project folder by another program and also in the open project: {}{}. Save the project under another name, or open it again and repeat the changes", both.iter().take(5).copied().collect::<Vec<_>>().join(", "), more));
+        return Err(changed_by_both(&both));
     }
     check_folder(dir, index)?;
     let (mut writes, mut removes) = (Vec::new(), Vec::new());
