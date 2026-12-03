@@ -87,6 +87,7 @@ Collision class	Třída kolize
 Colour	Barva
 Comment	Komentář
 Commercial data	Obchodní údaje
+Compacting the database…	Komprimace databáze…
 Company	Firma
 Component	Jednotlivý díl
 Components (assembly)	Komponenty (sestava)
@@ -558,6 +559,7 @@ Remove the boundary	Odstranit hranici
 Remove the level	Odebrat úroveň
 Remove the lightning protection system	Odstranit ochranu před bleskem
 Remove the reference point	Odstranit referenční bod
+Removed {} history entries and {} files; the database has {} MB instead of {} MB	Odstraněno {} záznamů historie a {} souborů; databáze má {} MB místo {} MB
 Rename the devices whose letters do not fit the scheme	Přejmenovat přístroje, jejichž písmena neodpovídají systému
 Repair	Oprava
 Report	Výkaz

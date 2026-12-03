@@ -137,7 +137,9 @@ async fn administrators_trim_the_history_and_compact_the_database() {
     let path = std::env::temp_dir().join(format!("openecraft-test-{}-{nanos}", std::process::id())).join("compact.sqlite");
     let mut store = Store::with_backend(Box::new(crate::storage::SqliteBackend::open(&path).unwrap()), Vec::new()).unwrap();
     store.set_retention(HistoryRetention { keep: 5, max_age_days: None });
-    let app = router(AppState::new(store, Some(TOKEN.into()), AccessFile::in_memory(default_access())));
+    let state = AppState::new(store, Some(TOKEN.into()), AccessFile::in_memory(default_access()));
+    let compacting = state.compacting.clone();
+    let app = router(state);
     // Text that does not compress, so that the history takes room.
     let mut x: u64 = 0x9e37_79b9_7f4a_7c15;
     let big: String = (0..16 * 1024)
@@ -167,6 +169,11 @@ async fn administrators_trim_the_history_and_compact_the_database() {
     let part: Part = json(&app, "GET", "/api/v1/parts/H.2", None, "").await;
     assert_eq!(part.description, "after");
     assert_eq!(call(&app, "POST", "/api/v1/compact", Some(TOKEN), "{").await.0, StatusCode::BAD_REQUEST);
+    // One compaction at a time; the next one runs once it is done.
+    compacting.store(true, std::sync::atomic::Ordering::Release);
+    assert_eq!(call(&app, "POST", "/api/v1/compact", Some(TOKEN), "").await.0, StatusCode::CONFLICT);
+    compacting.store(false, std::sync::atomic::Ordering::Release);
+    assert!(call(&app, "POST", "/api/v1/compact", Some(TOKEN), "").await.0.is_success());
     drop(app);
     std::fs::remove_dir_all(path.parent().unwrap()).ok();
 }

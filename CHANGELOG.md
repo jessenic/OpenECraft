@@ -31,10 +31,12 @@ its GitHub release ([docs/releasing.md](docs/releasing.md)).
   makes one pass instead of one per file.
 - **History retention of the parts server**: how much history each part keeps is a
   setting now, `--history-keep` (default 20, as before) and `--history-max-age-days`
-  (no limit by default), also as `history_keep` and `history_max_age_days` in the
+  (no limit by default), also as `OPENECRAFT_HISTORY_KEEP` /
+  `OPENECRAFT_HISTORY_MAX_AGE_DAYS` and `history_keep` / `history_max_age_days` in the
   configuration file. The newest entry of a part always stays; lowering the limits trims
   the history at the next start. Administrators trim it and compact the database at
-  once with *Compact database…* in the parts manager (*Users*), the command line tool
+  once with *Compact database* on the web page (*Export and backup*) or in the parts
+  manager (*Users*), the command line tool
   `parts_compact` (optionally with lower limits) or `POST /api/v1/compact`; files only
   the removed versions used are deleted, and SQLite makes the compacted copy while the
   server goes on serving, so that large EPLAN imports no longer leave gigabytes of old
@@ -42,7 +44,10 @@ its GitHub release ([docs/releasing.md](docs/releasing.md)).
 - **Compressed parts database**: the SQLite storage of the parts server keeps the part
   data, models and macros, the history and the files (EPLAN macros, XML, text; images
   and archives as they are) compressed with zstd. Databases of earlier versions are read
-  as they are; *Compact database* compresses their rows.
+  as they are; *Compact database* compresses their rows. **This is one way:** a server of
+  an earlier version cannot read a database (or a `GET /backup` file) this version wrote,
+  and would hand out compressed bytes as files, so take a backup before updating if you
+  may need to go back to an earlier version.
 - **SolidCraft designs** (#387): the native files of the parametric CAD SolidCraft
   (`.sc`) are read and written wherever 3D files are. A part takes a design as its 3D
   model (part editor, parts manager, Autodesk Vault): the bodies of the model SolidCraft

@@ -52,6 +52,8 @@ pub struct AppState {
     pub dashboard: Option<bool>,
     /// The legal notice of the operator, shown by the web page.
     pub legal: Arc<openecraft_parts::legal::LegalNotice>,
+    /// Set while a compaction runs (`POST /compact`): only one at a time.
+    pub compacting: Arc<std::sync::atomic::AtomicBool>,
 }
 
 impl AppState {
@@ -68,6 +70,7 @@ impl AppState {
             registration: None,
             registrations: Arc::default(),
             dashboard: None,
+            compacting: Arc::default(),
             legal: Arc::default(),
         }
     }
@@ -669,8 +672,10 @@ const COMPACT_ATTEMPTS: usize = 3;
 async fn compact(State(state): State<AppState>, headers: HeaderMap, body: axum::body::Bytes) -> Result<Json<Compacted>> {
     let (admin, _) = with_right(&state, &headers, PartsRight::Administer, SERVER)?;
     let request: Compact = if body.iter().all(u8::is_ascii_whitespace) { Compact::default() } else { serde_json::from_slice(&body).map_err(|e| bad(e.to_string()))? };
+    let running = Compacting::start(&state.compacting).ok_or_else(|| AppError(StatusCode::CONFLICT, "a compaction is already running".into()))?;
     let copy = state.clone();
     let result = tokio::task::spawn_blocking(move || -> std::io::Result<Compacted> {
+        let _running = running;
         let lock = || store(&copy);
         let (mut result, mut compaction) = {
             let mut store = lock();
@@ -716,6 +721,22 @@ async fn compact(State(state): State<AppState>, headers: HeaderMap, body: axum::
         admin.name
     );
     Ok(Json(result))
+}
+
+/// Marks a running compaction until it is dropped, also when the request fails.
+struct Compacting(Arc<std::sync::atomic::AtomicBool>);
+
+impl Compacting {
+    fn start(flag: &Arc<std::sync::atomic::AtomicBool>) -> Option<Compacting> {
+        use std::sync::atomic::Ordering;
+        flag.compare_exchange(false, true, Ordering::AcqRel, Ordering::Acquire).ok().map(|_| Compacting(flag.clone()))
+    }
+}
+
+impl Drop for Compacting {
+    fn drop(&mut self) {
+        self.0.store(false, std::sync::atomic::Ordering::Release);
+    }
 }
 
 /// The whole database as a SQLite file ([`Store::backup`]).

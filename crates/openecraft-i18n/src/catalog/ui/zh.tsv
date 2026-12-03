@@ -27,7 +27,6 @@ Clearance front	前部间距
 Clearance left	左侧间距
 Clearance right	右侧间距
 Click a face, edge or corner to look from there; drag to orbit	单击面、边或角从该方向查看；拖动以环绕
-Compacting the database…	正在压缩数据库…
 Compared with {} parts of the server	已与服务器的 {} 个部件比较
 Compares the local parts with the parts server: newer versions, phase-out, discontinued and removed parts	将本地部件与部件服务器进行比较：更新版本、即将停产、已停产和已删除的部件
 Connect to a parts server and search.	请连接到部件服务器并进行搜索。
@@ -112,7 +111,6 @@ Rear	后
 Remove all	全部移除
 Remove picture	删除图片
 Remove screenshot	移除屏幕截图
-Removed {} history entries and {} files; the database has {} MB instead of {} MB	已删除 {} 条历史记录和 {} 个文件；数据库现为 {} MB，之前为 {} MB
 Removing the file…	正在删除文件…
 Replaces the connection points by the IEC convention: odd designations at the top, even ones at the bottom	按 IEC 惯例替换连接点：奇数标识在上，偶数标识在下
 Report copied. Keep it to submit on GitHub when you are online.	报告已复制。请保留它，联网后在 GitHub 上提交。

@@ -87,7 +87,14 @@ impl Compaction {
     /// Copies the database, compresses the rows earlier versions stored plain in the
     /// copy and compacts it.
     pub fn copy(&self) -> io::Result<()> {
-        remove_if_present(&self.target)?;
+        // The copy holds the password hashes: created empty for this user only, before
+        // `VACUUM INTO` fills it (it takes the permissions of the database when it is
+        // put in place).
+        let mut file = std::fs::OpenOptions::new();
+        file.write(true).create_new(true);
+        #[cfg(unix)]
+        std::os::unix::fs::OpenOptionsExt::mode(&mut file, 0o600);
+        file.open(&self.target)?;
         let conn = Connection::open(&self.source).map_err(err)?;
         conn.execute("VACUUM INTO ?1", [self.target.to_string_lossy()]).map_err(err)?;
         drop(conn);
@@ -109,6 +116,21 @@ fn remove_if_present(path: &Path) -> io::Result<()> {
     match std::fs::remove_file(path) {
         Err(e) if e.kind() != io::ErrorKind::NotFound => Err(e),
         _ => Ok(()),
+    }
+}
+
+/// Removes the compacted copies a server stopped while compacting left behind.
+fn remove_copies(path: &Path) {
+    let (Some(dir), Some(name)) = (path.parent(), path.file_name()) else { return };
+    let prefix = format!("{}.compact-", name.to_string_lossy());
+    let dir = if dir.as_os_str().is_empty() { Path::new(".") } else { dir };
+    for entry in std::fs::read_dir(dir).into_iter().flatten().flatten() {
+        if entry.file_name().to_string_lossy().starts_with(&prefix) {
+            match std::fs::remove_file(entry.path()) {
+                Ok(()) => log::info!("removed the unfinished compacted copy {}", entry.path().display()),
+                Err(e) => log::warn!("unfinished compacted copy {} not removed: {e}", entry.path().display()),
+            }
+        }
     }
 }
 
@@ -156,6 +178,7 @@ impl SqliteBackend {
         if let Some(dir) = path.parent().filter(|d| !d.as_os_str().is_empty()) {
             std::fs::create_dir_all(dir)?;
         }
+        remove_copies(path);
         SqliteBackend::init(SqliteBackend::connect(path)?, Some(path.to_path_buf()))
     }
 
@@ -200,7 +223,16 @@ impl SqliteBackend {
         } else {
             remove_if_present(&wal).and_then(|_| remove_if_present(&with_suffix(path, "-shm"))).and_then(|_| std::fs::rename(copy, path))
         };
-        self.conn = SqliteBackend::connect(path)?;
+        self.conn = match SqliteBackend::connect(path) {
+            Ok(conn) => conn,
+            Err(e) => {
+                log::warn!("database {} could not be opened again after the compaction ({e}), trying once more", path.display());
+                std::thread::sleep(std::time::Duration::from_secs(1));
+                SqliteBackend::connect(path).inspect_err(|e| {
+                    log::error!("database {} could not be opened again after the compaction ({e}): restart the server", path.display());
+                })?
+            }
+        };
         moved
     }
 
@@ -443,7 +475,11 @@ impl Backend for SqliteBackend {
 
     fn compaction(&self) -> Option<Compaction> {
         let source = self.path.clone()?;
-        Some(Compaction { target: with_suffix(&source, ".compact"), source, generation: self.generation })
+        // A name of its own: a copy is never written by two compactions.
+        static COUNT: std::sync::atomic::AtomicU64 = std::sync::atomic::AtomicU64::new(0);
+        let n = COUNT.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
+        let target = with_suffix(&source, &format!(".compact-{}-{}-{n}", std::process::id(), crate::storage::now_nanos()));
+        Some(Compaction { target, source, generation: self.generation })
     }
 
     fn finish_compaction(&mut self, compaction: Compaction) -> io::Result<bool> {
@@ -453,6 +489,8 @@ impl Backend for SqliteBackend {
         }
         let result = self.replace_file(&compaction.source, &compaction.target);
         compaction.discard();
+        // Another copy made meanwhile is older than the database now.
+        self.generation += 1;
         result.map(|_| true)
     }
 

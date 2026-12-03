@@ -27,7 +27,6 @@ Clearance front	前のクリアランス
 Clearance left	左のクリアランス
 Clearance right	右のクリアランス
 Click a face, edge or corner to look from there; drag to orbit	面、エッジ、コーナーをクリックするとその方向から表示、ドラッグで回転
-Compacting the database…	データベースを圧縮しています…
 Compared with {} parts of the server	サーバーの部品 {} 個と比較しました
 Compares the local parts with the parts server: newer versions, phase-out, discontinued and removed parts	ローカルの部品を部品サーバーと比較します: 新しいバージョン、生産終了予定、生産終了、削除された部品
 Connect to a parts server and search.	部品サーバーに接続して検索してください。
@@ -113,7 +112,6 @@ Rear	背面
 Remove all	すべて削除
 Remove picture	画像を削除
 Remove screenshot	スクリーンショットを削除
-Removed {} history entries and {} files; the database has {} MB instead of {} MB	履歴 {} 件とファイル {} 件を削除しました。データベースは {} MB になりました (以前は {} MB)
 Removing the file…	ファイルを削除しています…
 Replaces the connection points by the IEC convention: odd designations at the top, even ones at the bottom	IEC の規則で接続ポイントを置き換えます: 奇数の名称を上、偶数の名称を下に配置
 Report copied. Keep it to submit on GitHub when you are online.	報告をコピーしました。オンラインになったら GitHub で送信できるよう保管してください。

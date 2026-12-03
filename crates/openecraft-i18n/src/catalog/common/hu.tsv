@@ -87,6 +87,7 @@ Collision class	Ütközési osztály
 Colour	Szín
 Comment	Megjegyzés
 Commercial data	Kereskedelmi adatok
+Compacting the database…	Az adatbázis tömörítése…
 Company	Cég
 Component	Alkotóelem
 Components (assembly)	Alkotóelemek (szerelvény)
@@ -558,6 +559,7 @@ Remove the boundary	Határ eltávolítása
 Remove the level	Szint eltávolítása
 Remove the lightning protection system	Villámvédelem eltávolítása
 Remove the reference point	Referenciapont eltávolítása
+Removed {} history entries and {} files; the database has {} MB instead of {} MB	{} előzménybejegyzés és {} fájl eltávolítva; az adatbázis {} MB {} MB helyett
 Rename the devices whose letters do not fit the scheme	A sémához nem illeszkedő betűjelű készülékek átnevezése
 Repair	Javítás
 Report	Kimutatás

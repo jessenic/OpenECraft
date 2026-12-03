@@ -27,7 +27,6 @@ Clearance front	앞쪽 이격 거리
 Clearance left	왼쪽 이격 거리
 Clearance right	오른쪽 이격 거리
 Click a face, edge or corner to look from there; drag to orbit	면, 모서리 또는 꼭짓점을 클릭하면 그 방향에서 보고, 드래그하면 회전합니다
-Compacting the database…	데이터베이스를 압축하는 중…
 Compared with {} parts of the server	서버의 부품 {}개와 비교했습니다
 Compares the local parts with the parts server: newer versions, phase-out, discontinued and removed parts	로컬 부품을 부품 서버와 비교합니다: 최신 버전, 단종 예정, 단종 및 제거된 부품
 Connect to a parts server and search.	부품 서버에 연결하여 검색하세요.
@@ -113,7 +112,6 @@ Rear	뒤
 Remove all	모두 제거
 Remove picture	이미지 제거
 Remove screenshot	스크린샷 제거
-Removed {} history entries and {} files; the database has {} MB instead of {} MB	기록 항목 {}개와 파일 {}개를 제거했습니다. 데이터베이스 크기는 {} MB입니다(이전 {} MB)
 Removing the file…	파일을 제거하는 중…
 Replaces the connection points by the IEC convention: odd designations at the top, even ones at the bottom	IEC 규칙에 따라 연결 지점을 교체합니다: 홀수 명칭은 위쪽, 짝수 명칭은 아래쪽
 Report copied. Keep it to submit on GitHub when you are online.	보고서를 복사했습니다. 온라인 상태가 되면 GitHub에서 제출할 수 있도록 보관하세요.

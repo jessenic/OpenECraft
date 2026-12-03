@@ -270,7 +270,8 @@ impl Backend for Counting {
     }
     fn commit(&mut self, change: Change) -> io::Result<()> {
         self.0.commit(change)
-    }    fn trim_history(&mut self, limit: HistoryLimit) -> io::Result<Trimmed> {
+    }
+    fn trim_history(&mut self, limit: HistoryLimit) -> io::Result<Trimmed> {
         self.0.trim_history(limit)
     }
 }

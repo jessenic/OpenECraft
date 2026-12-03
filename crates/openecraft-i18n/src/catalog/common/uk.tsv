@@ -87,6 +87,7 @@ Collision class	Клас колізій
 Colour	Колір
 Comment	Коментар
 Commercial data	Комерційні дані
+Compacting the database…	Стискання бази даних…
 Company	Компанія
 Component	Компонент
 Components (assembly)	Компоненти (збірка)
@@ -558,6 +559,7 @@ Remove the boundary	Видалити межу
 Remove the level	Видалити рівень
 Remove the lightning protection system	Видалити блискавкозахист
 Remove the reference point	Видалити опорну точку
+Removed {} history entries and {} files; the database has {} MB instead of {} MB	Видалено записів журналу: {}, файлів: {}; база даних займає {} МБ замість {} МБ
 Rename the devices whose letters do not fit the scheme	Перейменувати пристрої, літери яких не відповідають системі
 Repair	Ремонт
 Report	Звіт

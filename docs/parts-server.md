@@ -150,17 +150,22 @@ ghcr.io/nilres/openecraft-parts-server` (see [installation](installation.md)).
   data sheet 20000), the catalog a part names must exist, and an import refuses a file
   that has a part number twice.
 - Every change is a new revision; each part keeps its revision, time of change and the
-  last 20 versions (history; `--history-keep <n>`, and `--history-max-age-days <days>`
-  removes older versions, the newest one of a part always stays; lowering them trims
-  the history at the next start). Each version is a full copy of the part with its
-  models and macros, so the history can make up most of the database: an
-  administrator trims it and compacts the database at once with `POST /compact` (the
-  parts manager's *Compact database* under *Users*, or the command line tool
-  `parts_compact`, optionally with lower limits). SQLite compacts a copy while the
-  server goes on and takes it in place afterwards. SQLite stores the part data, models,
-  history and files compressed (zstd; files only when that saves at least an eighth,
-  so images and archives stay as they are); rows of earlier versions are read as they
-  are and compressed by the compaction. Parts have a lifecycle (active, phase-out, discontinued)
+  last 20 versions (history; `--history-keep <n>` or `OPENECRAFT_HISTORY_KEEP`, and
+  `--history-max-age-days <days>` or `OPENECRAFT_HISTORY_MAX_AGE_DAYS` removes older
+  versions, the newest one of a part always stays; lowering them trims the history at
+  the next start). Each version is a full copy of the part with its models and macros,
+  so the history can make up most of the database: an administrator trims it and
+  compacts the database at once with `POST /compact` (*Compact database* in the web
+  page's *Export and backup* or in the parts manager's *Users*, or the command line
+  tool `parts_compact`, optionally with lower limits). SQLite compacts a copy next to
+  the database while the server goes on and takes it in place afterwards, so this needs
+  free disk space of about the size of the compacted database; one compaction runs at a
+  time. SQLite stores the part data, models, history and files compressed (zstd; files
+  only when that saves at least an eighth, so images and archives stay as they are);
+  rows of earlier versions are read as they are and compressed by the compaction.
+  **This is one way:** a server of an earlier version cannot read a database (or a
+  `GET /backup` file) this version wrote, so take a backup before updating if you may
+  need to go back. Parts have a lifecycle (active, phase-out, discontinued)
   and a successor. Files are stored once per content; a file is deleted as soon as
   neither a part nor a version in the history uses it (and at startup).
 - Product groups: the EPLAN generic product groups, product groups and subgroups with

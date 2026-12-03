@@ -57,11 +57,11 @@ pub struct Args {
     dashboard: Option<bool>,
     /// History entries kept per part; lowering it removes the older ones at the next
     /// start [default: 20].
-    #[arg(long, value_parser = clap::value_parser!(u64).range(1..))]
+    #[arg(long, env = "OPENECRAFT_HISTORY_KEEP", value_parser = clap::value_parser!(u64).range(1..))]
     history_keep: Option<u64>,
     /// History entries older than this many days are removed (the newest entry of a
     /// part always stays) [default: no limit].
-    #[arg(long)]
+    #[arg(long, env = "OPENECRAFT_HISTORY_MAX_AGE_DAYS")]
     history_max_age_days: Option<u64>,
 }
 

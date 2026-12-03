@@ -128,7 +128,7 @@ fn trimmed_databases_are_compacted() {
     assert!(store.finish_compaction(compaction).unwrap());
     let after = store.size().unwrap();
     assert!(after * 4 < before, "{after} of {before} bytes");
-    assert!(!with_suffix(&path, ".compact").exists());
+    assert_eq!(copies(&path), 0);
     // The server goes on with the compacted database.
     store.put_parts("u", vec![Part { number: "B".into(), ..Default::default() }]).unwrap();
     assert_eq!(store.history("A").unwrap().len(), 1);
@@ -148,11 +148,59 @@ fn compactions_are_dropped_after_changes() {
     compaction.copy().unwrap();
     store.put_parts("u", vec![Part { number: "A".into(), ..Default::default() }]).unwrap();
     assert!(!store.finish_compaction(compaction).unwrap(), "the copy misses part A");
-    assert!(!with_suffix(&path, ".compact").exists());
+    assert_eq!(copies(&path), 0);
     assert!(store.get("A").unwrap().is_some());
     store.compact().unwrap();
     assert!(store.get("A").unwrap().is_some());
     assert!(SqliteBackend::in_memory().unwrap().compaction().is_none());
+    drop(store);
+    std::fs::remove_dir_all(path.parent().unwrap()).ok();
+}
+
+/// The compacted copies left next to the database.
+fn copies(path: &Path) -> usize {
+    let name = format!("{}.compact", path.file_name().unwrap().to_string_lossy());
+    std::fs::read_dir(path.parent().unwrap()).unwrap().filter(|e| e.as_ref().unwrap().file_name().to_string_lossy().starts_with(&name)).count()
+}
+
+#[test]
+fn two_compactions_write_copies_of_their_own() {
+    let path = temp_file("twice.sqlite");
+    let mut store = Store::with_backend(Box::new(SqliteBackend::open(&path).unwrap()), Vec::new()).unwrap();
+    for i in 0..3 {
+        store.put_parts("u", vec![Part { number: format!("P{i}"), note: "x".repeat(4096), ..Default::default() }]).unwrap();
+    }
+    let (a, b) = (store.compaction().unwrap(), store.compaction().unwrap());
+    assert_ne!(a.target, b.target);
+    a.copy().unwrap();
+    b.copy().unwrap();
+    assert_eq!(copies(&path), 2);
+    // A server stopped while compacting leaves its copy, removed at the next start.
+    std::fs::copy(&b.target, with_suffix(&path, ".compact-1-2-3")).unwrap();
+    assert!(store.finish_compaction(a).unwrap());
+    // The second copy is older than the database that took the first one.
+    assert!(!store.finish_compaction(b).unwrap());
+    assert_eq!(store.count().unwrap(), 3);
+    let rev = store.revision;
+    assert_eq!(copies(&path), 1);
+    drop(store);
+    let again = Store::with_backend(Box::new(SqliteBackend::open(&path).unwrap()), Vec::new()).unwrap();
+    assert_eq!((again.revision, again.count().unwrap()), (rev, 3));
+    assert_eq!(copies(&path), 0);
+    drop(again);
+    std::fs::remove_dir_all(path.parent().unwrap()).ok();
+}
+
+#[cfg(unix)]
+#[test]
+fn compacted_copies_are_private() {
+    use std::os::unix::fs::PermissionsExt;
+    let path = temp_file("private.sqlite");
+    let store = Store::with_backend(Box::new(SqliteBackend::open(&path).unwrap()), Vec::new()).unwrap();
+    let compaction = store.compaction().unwrap();
+    compaction.copy().unwrap();
+    assert_eq!(std::fs::metadata(&compaction.target).unwrap().permissions().mode() & 0o077, 0);
+    compaction.discard();
     drop(store);
     std::fs::remove_dir_all(path.parent().unwrap()).ok();
 }

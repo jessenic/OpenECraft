@@ -164,7 +164,6 @@ pub trait Backend: Send {
     }
 }
 
-
 pub fn open_backend(kind: StorageKind, path: &Path) -> io::Result<Box<dyn Backend>> {
     Ok(match kind {
         StorageKind::Sqlite => Box::new(SqliteBackend::open(path)?),
@@ -172,7 +171,7 @@ pub fn open_backend(kind: StorageKind, path: &Path) -> io::Result<Box<dyn Backen
     })
 }
 
-fn now_nanos() -> u128 {
+pub(crate) fn now_nanos() -> u128 {
     std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map(|d| d.as_nanos()).unwrap_or(0)
 }
 

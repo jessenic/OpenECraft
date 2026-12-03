@@ -28,7 +28,6 @@ Clearance front	Etäisyys edessä
 Clearance left	Etäisyys vasemmalla
 Clearance right	Etäisyys oikealla
 Click a face, edge or corner to look from there; drag to orbit	Napsauta pintaa, särmää tai kulmaa katsoaksesi sieltä; vedä kiertääksesi
-Compacting the database…	Tiivistetään tietokantaa…
 Compared with {} parts of the server	Verrattu palvelimen {} osaan
 Compares the local parts with the parts server: newer versions, phase-out, discontinued and removed parts	Vertaa paikallisia osia osapalvelimeen: uudemmat versiot, poistumassa olevat, valikoimasta poistuneet ja poistetut osat
 Connect to a parts server and search.	Muodosta yhteys osapalvelimeen ja hae.
@@ -118,7 +117,6 @@ Remember token on this computer	Muista tunniste tällä tietokoneella
 Remove all	Poista kaikki
 Remove picture	Poista kuva
 Remove screenshot	Poista kuvakaappaus
-Removed {} history entries and {} files; the database has {} MB instead of {} MB	Poistettiin {} historiamerkintää ja {} tiedostoa; tietokanta on {} Mt eikä {} Mt
 Removing the file…	Poistetaan tiedostoa…
 Replaces the connection points by the IEC convention: odd designations at the top, even ones at the bottom	Korvaa liitäntäpisteet IEC-käytännön mukaan: parittomat merkinnät ylhäällä, parilliset alhaalla
 Report copied. Keep it to submit on GitHub when you are online.	Raportti kopioitu. Säilytä se lähettääksesi sen GitHubissa, kun olet verkossa.

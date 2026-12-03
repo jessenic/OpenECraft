@@ -27,7 +27,6 @@ Clearance front	Відстань спереду
 Clearance left	Відстань ліворуч
 Clearance right	Відстань праворуч
 Click a face, edge or corner to look from there; drag to orbit	Клацніть грань, ребро або кут, щоб дивитися звідти; перетягніть для обертання
-Compacting the database…	Стискання бази даних…
 Compared with {} parts of the server	Порівняно з виробами сервера: {}
 Compares the local parts with the parts server: newer versions, phase-out, discontinued and removed parts	Порівнює локальні вироби із сервером виробів: новіші версії, вироби, що знімаються, зняті з виробництва та вилучені
 Connect to a parts server and search.	Підключіться до сервера виробів і виконайте пошук.
@@ -113,7 +112,6 @@ Rear	Ззаду
 Remove all	Вилучити все
 Remove picture	Вилучити зображення
 Remove screenshot	Вилучити знімок екрана
-Removed {} history entries and {} files; the database has {} MB instead of {} MB	Видалено записів журналу: {}, файлів: {}; база даних займає {} МБ замість {} МБ
 Removing the file…	Вилучення файлу…
 Replaces the connection points by the IEC convention: odd designations at the top, even ones at the bottom	Замінює точки підключення за правилом IEC: непарні позначення вгорі, парні внизу
 Report copied. Keep it to submit on GitHub when you are online.	Звіт скопійовано. Збережіть його, щоб надіслати на GitHub, коли з'явиться мережа.
