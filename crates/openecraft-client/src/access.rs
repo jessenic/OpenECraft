@@ -98,16 +98,18 @@ pub fn is_challenge(response: &ehttp::Result<ehttp::Response>) -> bool {
     matches!(response, Ok(r) if r.status == 401 && r.headers.get("www-authenticate").is_some())
 }
 
-/// The connection of a parts client: the token given, else the saved sign-in with
-/// Cloudflare Access (renewed when needed), else the saved sign-in or PAT.
+/// The connection of a parts client: the saved sign-in with Cloudflare Access
+/// (renewed when needed), else the token given, else the saved sign-in or PAT. A
+/// server behind Access takes only tokens of Access, so the sign-in comes before a
+/// token of the server itself (e.g. one from the environment).
 pub fn connection(kind: PortalKind, url: &str, token: &str, store: &(impl CredentialStore + ?Sized), fetch: Fetch) -> Result<(Connection, Source), String> {
-    if !token.trim().is_empty() {
-        return Ok((Connection::new(kind, url, token), Source::Given));
-    }
     if kind == PortalKind::OpenECraft {
         if let Some((bearer, _)) = saved_bearer(url, store, fetch, now)? {
             return Ok((Connection::new(kind, url, &bearer), Source::Access));
         }
+    }
+    if !token.trim().is_empty() {
+        return Ok((Connection::new(kind, url, token), Source::Given));
     }
     Ok((credentials::connection_with_store(kind, url, token, store)?, Source::Saved))
 }

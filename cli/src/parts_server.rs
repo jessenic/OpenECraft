@@ -45,7 +45,16 @@ impl Server {
     }
 
     fn fetch(&self, request: ehttp::Request) -> ehttp::Result<ehttp::Response> {
-        self.transport.fetch(&request)
+        self.answer(&request)
+    }
+
+    /// The answer of the server; a refusal of Cloudflare Access says how to sign in.
+    fn answer(&self, request: &ehttp::Request) -> ehttp::Result<ehttp::Response> {
+        let response = self.transport.fetch(request);
+        if access::is_challenge(&response) {
+            return Err(openecraft_i18n::tr("The parts server is behind Cloudflare Access and refused the request: sign in with parts_sign_in_access. A token of the server itself does not pass Access.").to_string());
+        }
+        response
     }
 
     /// The connection with the token given, else the sign-in with Cloudflare Access or
@@ -68,7 +77,7 @@ impl Server {
     }
 
     fn call<T: 'static>(&self, call: Call<T>) -> Result<T, String> {
-        call.run(|req| self.transport.fetch(req))
+        call.run(|req| self.answer(req))
     }
 
     /// The parts server for the functions the EPLAN Data Portal does not offer, with

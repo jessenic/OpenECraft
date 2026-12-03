@@ -266,6 +266,7 @@ The catalog needs a name	Luettelo tarvitsee nimen
 The open project has unsaved changes: save it first or pass discard	Avoimessa projektissa on tallentamattomia muutoksia: tallenna se ensin tai anna discard
 The part number must not be empty	Osanumero ei saa olla tyhjä
 The parts server has no form library yet	Osapalvelimella ei ole vielä lomakekirjastoa
+The parts server is behind Cloudflare Access and refused the request: sign in with parts_sign_in_access. A token of the server itself does not pass Access.	Osapalvelin on Cloudflare Accessin takana ja hylkäsi pyynnön: kirjaudu sisään työkalulla parts_sign_in_access. Palvelimen oma tunnus ei pääse Accessin läpi.
 The project has no file yet: pass a path	Projektilla ei ole vielä tiedostoa: anna polku
 The project has no title blocks, report schemes or plot frames of its own	Projektilla ei ole omia nimiöitä, raporttimalleja tai piirustuskehyksiä
 This command needs a project: --project <file>	Tämä komento vaatii projektin: --project <tiedosto>

@@ -169,14 +169,15 @@ fn a_sign_in_renewed_by_another_program_is_used_and_kept() {
 }
 
 #[test]
-fn connections_prefer_the_given_token_then_access_then_the_saved_sign_in() {
+fn connections_prefer_access_then_the_given_token_then_the_saved_sign_in() {
     let store = Store::default();
     let never = |_: &ehttp::Request| -> ehttp::Result<ehttp::Response> { panic!("no request expected") };
     let token = |(c, s): (Connection, Source)| (c.parts_server().unwrap().token.clone(), s);
     assert_eq!(token(connection(PortalKind::OpenECraft, URL, "", &store, &never).unwrap()), ("server-session".into(), Source::Saved));
+    assert_eq!(token(connection(PortalKind::OpenECraft, URL, "typed", &store, &never).unwrap()), ("typed".into(), Source::Given));
     save(URL, &store, &grant(now() + 600)).unwrap();
     assert_eq!(token(connection(PortalKind::OpenECraft, URL, "", &store, &never).unwrap()), ("oauth:old".into(), Source::Access));
-    assert_eq!(token(connection(PortalKind::OpenECraft, URL, "typed", &store, &never).unwrap()), ("typed".into(), Source::Given));
+    assert_eq!(token(connection(PortalKind::OpenECraft, URL, "typed", &store, &never).unwrap()), ("oauth:old".into(), Source::Access), "a token of the server does not pass Access");
     let (eplan, source) = connection(PortalKind::Eplan, URL, "", &store, &never).unwrap();
     assert_eq!((eplan.kind(), source), (PortalKind::Eplan, Source::Saved), "no Access sign-in for the EPLAN Data Portal");
 }

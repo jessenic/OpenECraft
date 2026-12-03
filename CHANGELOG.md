@@ -79,7 +79,8 @@ its GitHub release ([docs/releasing.md](docs/releasing.md)).
   opens the sign-in of the identity provider (e.g. Entra ID),
   and the sign-in is kept in Windows Credential Manager and renewed, one program at a
   time. The command line and MCP sign in with `parts_sign_in_access`
-  (`parts_sign_out_access`) and use it for every request. The sign-in pages must be
+  (`parts_sign_out_access`) and use it for every request, also when a token of the
+  server is given (`OPENECRAFT_TOKEN`); a refusal of Access says to sign in. The sign-in pages must be
   https, and a sign-in is never sent to another server when its address is edited.
 - **Servers and web editor under a path**: `--base-path /parts` (`base_path`) lets the
   parts server and the project server answer under a path, for a reverse proxy that sends
