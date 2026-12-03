@@ -728,7 +728,7 @@ fn import(s: &mut Session, a: &Args) -> Result<Value, String> {
 
 /// What the parts and files of an import held in memory at once come to before they
 /// are uploaded (the JSON of the parts and the bytes of the files).
-const PIECE: usize = openecraft_parts::api::MAX_BODY * 3 / 4;
+const PIECE: usize = openecraft_parts::api::IMPORT_BATCH;
 
 /// Uploads the parts of an EDZ file (see [`import_parts`]).
 fn import_package(s: &mut Session, edz: openecraft_edz::Edz) -> Result<Value, String> {

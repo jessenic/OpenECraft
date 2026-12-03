@@ -69,11 +69,16 @@ pub const API_PREFIX: &str = "/api/v1";
 /// Largest request body the parts server takes (an import, a file).
 pub const MAX_BODY: usize = 32 * 1024 * 1024;
 
-/// Parts to import in batches that each stay well below [`MAX_BODY`] as JSON (the parts
-/// of an EDZ file with their 3D models and EPLAN macros are larger together); a part
-/// larger than that alone goes in a batch of its own.
+/// The JSON of the parts of one import request at most: well below [`MAX_BODY`], and
+/// small enough that the server, which holds the parts of a request as JSON values (an
+/// EPLAN macro takes several times its text there), needs little memory for it.
+pub const IMPORT_BATCH: usize = MAX_BODY / 4;
+
+/// Parts to import in batches of at most [`IMPORT_BATCH`] as JSON (the parts of an EDZ
+/// file with their 3D models and EPLAN macros are larger together); a part larger than
+/// that alone goes in a batch of its own.
 pub fn import_batches(parts: Vec<Part>) -> Vec<Vec<Part>> {
-    let limit = MAX_BODY * 3 / 4;
+    let limit = IMPORT_BATCH;
     let mut out: Vec<Vec<Part>> = Vec::new();
     let mut size = 0;
     for p in parts {
