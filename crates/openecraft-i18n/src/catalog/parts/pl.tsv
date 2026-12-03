@@ -564,7 +564,6 @@ The sign-in in the web browser was not finished in time	Logowanie w przeglądarc
 The sign-in server of Cloudflare Access does not register clients	Serwer logowania Cloudflare Access nie rejestruje klientów
 The sign-in server of Cloudflare Access does not support PKCE (S256)	Serwer logowania Cloudflare Access nie obsługuje PKCE (S256)
 The sign-in server of Cloudflare Access names an address that is not https: {}	Serwer logowania Cloudflare Access podaje adres, który nie jest https: {}
-The sign-in was cancelled	Logowanie zostało anulowane
 The sign-in with Cloudflare Access cannot be saved for this server	Nie można zapisać logowania przez Cloudflare Access dla tego serwera
 The test failed	Test nie powiódł się
 The test succeeded	Test powiódł się

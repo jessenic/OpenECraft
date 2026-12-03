@@ -564,7 +564,6 @@ The sign-in in the web browser was not finished in time	Autentificarea în brows
 The sign-in server of Cloudflare Access does not register clients	Serverul de autentificare Cloudflare Access nu înregistrează clienți
 The sign-in server of Cloudflare Access does not support PKCE (S256)	Serverul de autentificare Cloudflare Access nu acceptă PKCE (S256)
 The sign-in server of Cloudflare Access names an address that is not https: {}	Serverul de autentificare Cloudflare Access indică o adresă care nu este https: {}
-The sign-in was cancelled	Autentificarea a fost anulată
 The sign-in with Cloudflare Access cannot be saved for this server	Autentificarea cu Cloudflare Access nu poate fi salvată pentru acest server
 The test failed	Testul a eșuat
 The test succeeded	Testul a reușit

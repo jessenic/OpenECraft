@@ -92,10 +92,12 @@ pub fn now() -> u64 {
     SystemTime::now().duration_since(UNIX_EPOCH).map_or(0, |d| d.as_secs())
 }
 
-/// The answer asks for a sign-in with Cloudflare Access: `401` with
-/// `WWW-Authenticate` (the parts server itself sends none).
+/// The answer asks for a sign-in with Cloudflare Access: `401` with a `Bearer`
+/// challenge in `WWW-Authenticate` (the parts server itself sends none; `Basic` of an
+/// authenticating proxy is not one of Access).
 pub fn is_challenge(response: &ehttp::Result<ehttp::Response>) -> bool {
-    matches!(response, Ok(r) if r.status == 401 && r.headers.get("www-authenticate").is_some())
+    let bearer = |value: &str| value.split(',').any(|c| c.trim_start().get(..6).is_some_and(|s| s.eq_ignore_ascii_case("bearer")));
+    matches!(response, Ok(r) if r.status == 401 && r.headers.get("www-authenticate").is_some_and(bearer))
 }
 
 /// The connection of a parts client: the saved sign-in with Cloudflare Access

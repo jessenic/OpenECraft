@@ -7,7 +7,8 @@
 //! qualified as `id:group`. The header alone proves nothing: servers reachable
 //! without Access get it from anybody.
 
-use axum::extract::{Request, State};
+use crate::headers::TrustedProxies;
+use axum::extract::{ConnectInfo, Request, State};
 use axum::http::header::{HOST, ORIGIN};
 use axum::http::{HeaderMap, HeaderValue, StatusCode};
 use axum::middleware::Next;
@@ -18,6 +19,7 @@ use openecraft_parts::access::{Identity, Provider};
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
 use std::collections::HashMap;
+use std::net::SocketAddr;
 use std::sync::{Arc, Mutex};
 use std::time::{Duration, Instant};
 
@@ -25,6 +27,7 @@ use std::time::{Duration, Instant};
 pub const ASSERTION_HEADER: &str = "cf-access-jwt-assertion";
 /// Header in which browsers say where a request comes from.
 const SEC_FETCH_SITE: &str = "sec-fetch-site";
+const FORWARDED_HOST: &str = "x-forwarded-host";
 /// Kind of the provider in [`Provider::kind`].
 pub const KIND: &str = "cloudflare_access";
 /// Clock difference to Cloudflare tolerated for `exp` and `nbf`.
@@ -333,7 +336,7 @@ pub async fn check_token(State(verifier): State<Option<Arc<Verifier>>>, mut req:
     let (Some(verifier), Some(token)) = (verifier, token) else {
         return next.run(req).await;
     };
-    if !req.method().is_safe() && cross_site(req.headers()) {
+    if !req.method().is_safe() && cross_site(req.headers(), from_trusted_proxy(&req)) {
         log::warn!("refused a cross-site {} {} with a Cloudflare Access token", req.method(), req.uri().path());
         return (StatusCode::FORBIDDEN, "cross-site request refused").into_response();
     }
@@ -353,19 +356,26 @@ pub async fn check_token(State(verifier): State<Option<Arc<Verifier>>>, mut req:
     next.run(req).await
 }
 
+/// The request came from a [`TrustedProxies`] address (e.g. cloudflared), whose
+/// `X-Forwarded-Host` names the host the browser asked for.
+fn from_trusted_proxy(req: &Request) -> bool {
+    let peer = req.extensions().get::<ConnectInfo<SocketAddr>>().map(|c| c.0.ip());
+    peer.is_some_and(|p| req.extensions().get::<TrustedProxies>().is_some_and(|t| t.0.contains(&p)))
+}
+
 /// A browser sent the request from a page of another origin: the cookie of Access
 /// would make it act as the signed-in user. Clients other than browsers send neither
-/// `Sec-Fetch-Site` nor `Origin`.
-pub fn cross_site(headers: &HeaderMap) -> bool {
+/// `Sec-Fetch-Site` nor `Origin`. Behind a trusted proxy that rewrites `Host` (e.g.
+/// cloudflared's `httpHostHeader`), the `X-Forwarded-Host` it sets counts as well.
+pub fn cross_site(headers: &HeaderMap, trusted_proxy: bool) -> bool {
     let text = |name| headers.get(name).and_then(|v: &HeaderValue| v.to_str().ok());
     if let Some(site) = text(SEC_FETCH_SITE) {
         return !matches!(site, "same-origin" | "none");
     }
-    match (text(ORIGIN.as_str()), text(HOST.as_str())) {
-        (Some(origin), Some(host)) => origin.split_once("://").map(|(_, h)| h) != Some(host),
-        (Some(_), None) => true,
-        (None, _) => false,
-    }
+    let Some(origin) = text(ORIGIN.as_str()) else { return false };
+    let forwarded = text(FORWARDED_HOST).filter(|_| trusted_proxy).and_then(|v| v.split(',').next()).map(str::trim);
+    let origin_host = origin.split_once("://").map(|(_, h)| h);
+    !(origin_host.is_some() && [text(HOST.as_str()), forwarded].into_iter().flatten().any(|host| Some(host) == origin_host))
 }
 
 /// The user [`check_token`] found in the request.

@@ -150,7 +150,10 @@ d'Access, de sorte que le serveur prend l'utilisateur de ce jeton :
   dernière adresse de `X-Forwarded-For`).
 - Les pages web d'autres sites ne peuvent rien modifier pour un utilisateur d'Access :
   leurs requêtes (`Sec-Fetch-Site` ou `Origin` d'une autre origine) sont refusées, afin
-  que le cookie d'Access n'agisse pas pour l'utilisateur. Tant que `cloudflare_access` est
+  que le cookie d'Access n'agisse pas pour l'utilisateur. Un proxy qui réécrit `Host`
+  (`httpHostHeader` de cloudflared, `proxy_set_header Host` de nginx) doit être un proxy
+  de confiance : son `X-Forwarded-Host` nomme alors l'hôte demandé par le navigateur.
+  Tant que `cloudflare_access` est
   défini, personne n'enregistre de nom avec `@` : les adresses e-mail sont réservées aux
   utilisateurs d'Access.
 - Le serveur de projets prend le même `cloudflare_access` dans ses réglages d'accès. Ses

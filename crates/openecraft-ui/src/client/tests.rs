@@ -342,13 +342,38 @@ fn a_challenge_of_cloudflare_access_offers_its_sign_in() {
 #[test]
 fn an_ended_sign_in_with_access_is_reported() {
     let mut client = ServerClient::default();
+    let cancel = Arc::new(AtomicBool::new(false));
+    client.access_sign_in = Some(cancel.clone());
+    assert!(!client.busy() && client.signing_in_access(), "the sign-in in the browser keeps no buttons disabled");
+    client.cancel_access_sign_in();
+    assert!(cancel.load(Ordering::SeqCst), "the wait for the browser ends");
     client.inbox.lock().unwrap().push(Reply::AccessSignedIn(Err("The sign-in was cancelled".into())));
-    client.pending += 1;
     let replies = client.poll();
+    assert!(!client.signing_in_access() && !client.busy());
     assert!(matches!(replies[0], Reply::AccessSignedIn(Err(_))));
     assert!(client.failed() && client.status.contains("cancelled"));
     client.inbox.lock().unwrap().push(Reply::AccessSignedIn(Ok(())));
-    client.pending += 1;
     client.poll();
     assert!(!client.failed());
+}
+
+#[test]
+fn a_saved_sign_in_with_access_wins_over_a_typed_token() {
+    struct Access;
+    impl CredentialStore for Access {
+        fn load(&self, _: &str) -> Result<Option<String>, credentials::CredentialError> { Ok(None) }
+        fn save(&self, _: &str, _: &str) -> Result<bool, credentials::CredentialError> { panic!("must not save") }
+        fn forget(&self, _: &str) -> Result<bool, credentials::CredentialError> { panic!("must not forget") }
+        fn load_access(&self, _: &str) -> Result<Option<String>, credentials::CredentialError> {
+            let grant = access::Grant { client_id: "c".into(), token_endpoint: "https://auth.invalid/token".into(), resource: String::new(), access_token: "oauth-fixture".into(), expires_at: u64::MAX / 2, refresh_token: String::new() };
+            Ok(Some(serde_json::to_string(&grant).unwrap()))
+        }
+    }
+    // The administrator token still typed in would get a challenge of Access again and again.
+    let mut client = ServerClient { url: "https://parts.example.com".into(), token: "admin-fixture".into(), ..Default::default() };
+    let (connection, source) = client.request_credentials().resolve(&Access).unwrap();
+    assert_eq!(source, Source::Access);
+    assert_eq!(connection, Connection::new(PortalKind::OpenECraft, &client.url, "oauth-fixture"));
+    let (connection, source) = client.request_credentials().resolve(&MemoryCredentials::default()).unwrap();
+    assert_eq!((connection, source), (client.connection(), Source::Given), "without a sign-in with Access the typed token");
 }

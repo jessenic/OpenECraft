@@ -562,7 +562,6 @@ The server sent no text	サーバーからテキストが送信されません�
 The sign-in in the web browser was not finished in time	Web ブラウザーでのサインインが時間内に完了しませんでした
 The sign-in server of Cloudflare Access does not register clients	Cloudflare Access のサインイン サーバーはクライアントを登録しません
 The sign-in server of Cloudflare Access does not support PKCE (S256)	Cloudflare Access のサインイン サーバーは PKCE (S256) をサポートしていません
-The sign-in was cancelled	サインインはキャンセルされました
 The sign-in with Cloudflare Access cannot be saved for this server	このサーバーの Cloudflare Access サインインを保存できません
 The test failed	テストに失敗しました
 The test succeeded	テストに成功しました

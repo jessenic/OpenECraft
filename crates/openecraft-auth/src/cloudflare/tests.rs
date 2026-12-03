@@ -202,12 +202,31 @@ fn requests_from_pages_of_other_origins_are_cross_site() {
         }
         h
     };
-    assert!(!cross_site(&headers(&[])), "desktop clients and the command line");
-    assert!(!cross_site(&headers(&[("sec-fetch-site", "same-origin"), ("origin", "https://evil.example")])));
-    assert!(!cross_site(&headers(&[("sec-fetch-site", "none")])));
-    assert!(cross_site(&headers(&[("sec-fetch-site", "same-site")])), "a page of a sibling subdomain");
-    assert!(cross_site(&headers(&[("sec-fetch-site", "cross-site")])));
-    assert!(!cross_site(&headers(&[("origin", "https://parts.example"), ("host", "parts.example")])));
-    assert!(cross_site(&headers(&[("origin", "https://evil.example"), ("host", "parts.example")])));
-    assert!(cross_site(&headers(&[("origin", "null"), ("host", "parts.example")])));
+    assert!(!cross_site(&headers(&[]), false), "desktop clients and the command line");
+    assert!(!cross_site(&headers(&[("sec-fetch-site", "same-origin"), ("origin", "https://evil.example")]), false));
+    assert!(!cross_site(&headers(&[("sec-fetch-site", "none")]), false));
+    assert!(cross_site(&headers(&[("sec-fetch-site", "same-site")]), false), "a page of a sibling subdomain");
+    assert!(cross_site(&headers(&[("sec-fetch-site", "cross-site")]), false));
+    assert!(!cross_site(&headers(&[("origin", "https://parts.example"), ("host", "parts.example")]), false));
+    assert!(cross_site(&headers(&[("origin", "https://evil.example"), ("host", "parts.example")]), false));
+    assert!(cross_site(&headers(&[("origin", "null"), ("host", "parts.example")]), false));
+    // A proxy that rewrites Host (cloudflared's httpHostHeader, nginx proxy_set_header).
+    let proxied = headers(&[("origin", "https://parts.example"), ("host", "localhost:8090"), ("x-forwarded-host", "parts.example")]);
+    assert!(!cross_site(&proxied, true), "the host the browser asked for, named by a trusted proxy");
+    assert!(cross_site(&proxied, false), "anybody else may send X-Forwarded-Host");
+    let evil = headers(&[("origin", "https://evil.example"), ("host", "localhost:8090"), ("x-forwarded-host", "parts.example")]);
+    assert!(cross_site(&evil, true));
+}
+
+#[test]
+fn only_a_trusted_proxy_names_the_host() {
+    let request = |peer: [u8; 4], trusted: &[[u8; 4]]| {
+        let mut req = Request::new(axum::body::Body::empty());
+        req.extensions_mut().insert(ConnectInfo(SocketAddr::from((peer, 4000))));
+        req.extensions_mut().insert(TrustedProxies(trusted.iter().map(|ip| std::net::IpAddr::from(*ip)).collect()));
+        req
+    };
+    assert!(from_trusted_proxy(&request([127, 0, 0, 1], &[[127, 0, 0, 1]])));
+    assert!(!from_trusted_proxy(&request([10, 0, 0, 5], &[[127, 0, 0, 1]])));
+    assert!(!from_trusted_proxy(&Request::new(axum::body::Body::empty())), "without the address of the client");
 }

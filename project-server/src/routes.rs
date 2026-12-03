@@ -263,9 +263,10 @@ pub fn router(state: AppState) -> Router {
             .route(&format!("{project}/pages/{{id}}/svg"), get(page_svg));
     }
     app.layer(DefaultBodyLimit::max(256 * 1024 * 1024))
-        .layer(axum::Extension(state.trusted_proxies.clone()))
         .layer(axum::middleware::from_fn_with_state(state.clone(), known_callers))
         .layer(axum::middleware::from_fn_with_state(state.cloudflare.clone(), openecraft_auth::cloudflare::check_token))
+        // Outside the check of Access, which needs it for X-Forwarded-Host.
+        .layer(axum::Extension(state.trusted_proxies.clone()))
         .layer(axum::middleware::map_response(openecraft_auth::json_errors))
         .layer(axum::middleware::map_response(openecraft_auth::security_headers))
         .layer(cors())

@@ -601,7 +601,7 @@ impl App {
             tracked = stored::get(storage, TRACKED_KEY).flatten();
             parts_db = stored::get_as(storage, "parts_db", PartsDb::from_json);
             let default_parts = openecraft_client::Endpoint::default().url;
-            server_url = site_or_stored(server_url, stored::get(storage, "parts_server_url"), &default_parts);
+            server_url = openecraft_ui::io::site_or_stored(server_url, stored::get(storage, "parts_server_url"), &default_parts);
             eplan_url = stored::get(storage, "eplan_portal_url");
             server_kind = stored::get(storage, "parts_server_kind");
             macro_lib = stored::get_as(storage, "macros", |text| openecraft_core::macros::MacroLibrary::from_json(text).ok());
@@ -629,7 +629,7 @@ impl App {
             assistant = stored::get(storage, crate::assistant::STORAGE_KEY).unwrap_or_default();
             let default_projects = openecraft_client::ProjectEndpoint::default().url;
             let preset = openecraft_ui::io::site_server("projectServer");
-            if let Some(url) = site_or_stored(preset, stored::get(storage, "project_server_url"), &default_projects) {
+            if let Some(url) = openecraft_ui::io::site_or_stored(preset, stored::get(storage, "project_server_url"), &default_projects) {
                 remote.url = url;
             }
             if let Some(user) = stored::get::<String>(storage, "project_server_user").filter(|u| !u.is_empty()) {
@@ -1429,17 +1429,6 @@ pub(super) fn errors_warnings(errors: usize, warnings: usize) -> String {
 
 /// An entry dragged into the page or clicked: the drag source lies over the entry and
 /// takes its clicks, so it senses them as well.
-/// The server a web editor starts with: the address the user chose (stored), else the
-/// one its operator set (config.js). A stored built-in default was never chosen: it was
-/// saved before the operator set one.
-fn site_or_stored(site: Option<String>, stored: Option<String>, default: &str) -> Option<String> {
-    match stored {
-        Some(url) if site.is_some() && url.trim() == default => site,
-        Some(url) => Some(url),
-        None => site,
-    }
-}
-
 fn drag_source<P: std::any::Any + Send + Sync>(ui: &mut egui::Ui, id: egui::Id, payload: P, add: impl FnOnce(&mut egui::Ui) -> egui::Response) -> egui::Response {
     let r = ui.dnd_drag_source(id, payload, add);
     r.inner.union(r.response.interact(egui::Sense::click()))

@@ -161,10 +161,12 @@ pub fn versioned(html: &str, own: &[(&str, &str)]) -> String {
     })
 }
 
-/// How long a file of a page may be kept: a year under its version, else checked at
-/// every visit (a page of an older server).
-pub fn file_cache(uri: &Uri) -> &'static str {
-    if uri.query().is_some_and(|q| q.split('&').any(|p| p.starts_with("v="))) {
+/// How long a file of a page may be kept: a year under the version of the `content`
+/// served, else checked at every visit (a page of an older server, or a version that
+/// is not this one: a cache in front must not keep this content under it).
+pub fn file_cache(uri: &Uri, content: &str) -> &'static str {
+    let current = version(content);
+    if uri.query().is_some_and(|q| q.split('&').any(|p| p.strip_prefix("v=") == Some(current.as_str()))) {
         IMMUTABLE
     } else {
         NO_CACHE
@@ -178,7 +180,7 @@ pub fn page(html: &'static str) -> impl IntoResponse {
 
 /// A script of a page.
 pub fn script(js: &'static str, uri: &Uri) -> impl IntoResponse {
-    ([(header::CONTENT_TYPE, "text/javascript; charset=utf-8"), (header::CACHE_CONTROL, file_cache(uri))], js)
+    ([(header::CONTENT_TYPE, "text/javascript; charset=utf-8"), (header::CACHE_CONTROL, file_cache(uri, js))], js)
 }
 
 /// `/common.js`, `/access.js`, `/web.css` and `/logo.svg`.
@@ -186,8 +188,8 @@ pub fn routes<S: Clone + Send + Sync + 'static>() -> Router<S> {
     Router::new()
         .route("/common.js", get(|uri: Uri| async move { script(COMMON_SCRIPT, &uri) }))
         .route("/access.js", get(|uri: Uri| async move { script(ACCESS_SCRIPT, &uri) }))
-        .route("/web.css", get(|uri: Uri| async move { ([(header::CONTENT_TYPE, "text/css; charset=utf-8"), (header::CACHE_CONTROL, file_cache(&uri))], STYLE) }))
-        .route("/logo.svg", get(|uri: Uri| async move { ([(header::CONTENT_TYPE, "image/svg+xml"), (header::CACHE_CONTROL, file_cache(&uri))], LOGO) }))
+        .route("/web.css", get(|uri: Uri| async move { ([(header::CONTENT_TYPE, "text/css; charset=utf-8"), (header::CACHE_CONTROL, file_cache(&uri, STYLE))], STYLE) }))
+        .route("/logo.svg", get(|uri: Uri| async move { ([(header::CONTENT_TYPE, "image/svg+xml"), (header::CACHE_CONTROL, file_cache(&uri, LOGO))], LOGO) }))
 }
 
 /// `GET /api/v1/legal`: the legal notice of the operator and what they add to the

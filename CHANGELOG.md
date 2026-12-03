@@ -67,8 +67,9 @@ its GitHub release ([docs/releasing.md](docs/releasing.md)).
   through Access, and the desktop editor signs in with *Sign in with Cloudflare Access*
   in the project server settings; a user the server knows needs no user name for
   locks. The servers fetch the keys of Access at the start, refuse changes that
-  pages of other sites send with the cookie of Access, and keep email addresses for the
-  users of Access when users register themselves.
+  pages of other sites send with the cookie of Access (behind a trusted proxy that
+  rewrites `Host`, its `X-Forwarded-Host` names the host asked for), and keep email
+  addresses for the users of Access when users register themselves.
 - **Remembered parts-server sign-ins**: the editor and the parts manager save the sign-in
   of a parts server in Windows Credential Manager (*Remember sign-in*, removed by
   *Sign out*); the command line and the MCP server use it when no token is given.
@@ -78,7 +79,9 @@ its GitHub release ([docs/releasing.md](docs/releasing.md)).
   which also gained the user name and password of the data portal); the web browser
   opens the sign-in of the identity provider (e.g. Entra ID),
   and the sign-in is kept in Windows Credential Manager and renewed, one program at a
-  time. The command line and MCP sign in with `parts_sign_in_access`
+  time. *Cancel* ends the wait for the web browser, and the other functions stay usable
+  meanwhile. The saved sign-in comes before a token typed in, as Access lets no other
+  token through. The command line and MCP sign in with `parts_sign_in_access`
   (`parts_sign_out_access`) and use it for every request, also when a token of the
   server is given (`OPENECRAFT_TOKEN`); a refusal of Access says to sign in. The sign-in pages must be
   https, and a sign-in is never sent to another server when its address is edited.
@@ -90,7 +93,7 @@ its GitHub release ([docs/releasing.md](docs/releasing.md)).
 - **Server pages behind caches**: the web pages of both servers name their scripts,
   styles and logo with the hash of their content (`common.js?v=…`), so browsers and a
   cache in front such as Cloudflare keep them for a year and never mix a new page with
-  old scripts. Behind Cloudflare Access the page shows the user Access signed in
+  old scripts; a version that is not the one of the file served is not kept. Behind Cloudflare Access the page shows the user Access signed in
   instead of its sign-in form; *Sign out* ends the sign-in of Access.
 - **Servers of a hosted web editor**: `partsServer` and `projectServer` in `config.js`
   beside the page (`OPENECRAFT_PARTS_SERVER_URL`, `OPENECRAFT_PROJECT_SERVER_URL` in the

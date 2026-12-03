@@ -564,7 +564,6 @@ The sign-in in the web browser was not finished in time	Login i webbrowseren ble
 The sign-in server of Cloudflare Access does not register clients	Loginserveren for Cloudflare Access registrerer ikke klienter
 The sign-in server of Cloudflare Access does not support PKCE (S256)	Loginserveren for Cloudflare Access understøtter ikke PKCE (S256)
 The sign-in server of Cloudflare Access names an address that is not https: {}	Loginserveren for Cloudflare Access angiver en adresse, der ikke er https: {}
-The sign-in was cancelled	Login blev annulleret
 The sign-in with Cloudflare Access cannot be saved for this server	Login med Cloudflare Access kan ikke gemmes for denne server
 The test failed	Testen mislykkedes
 The test succeeded	Testen lykkedes

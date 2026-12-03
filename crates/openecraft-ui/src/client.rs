@@ -177,7 +177,8 @@ impl CredentialCache {
             Connection::Eplan(e) => (&e.url, &e.token),
             Connection::Parts(e) => (&e.url, &e.token),
         };
-        if !token.trim().is_empty() { return Ok((self.selection.clone(), Source::Given)); }
+        // As on the command line: a server behind Access takes only its tokens, so the
+        // saved sign-in with Access comes before a token typed in.
         let lookup = || access::connection(self.selection.kind(), url, token, store, &crate::io::fetch_blocking);
         match self.resolved.get_or_init(lookup) {
             Ok((_, Source::Access)) => lookup(),
@@ -210,6 +211,9 @@ pub struct ServerClient {
     pub access_offered: bool,
     /// Requests use the sign-in with Cloudflare Access saved on this computer.
     via_access: bool,
+    /// The sign-in with Cloudflare Access in the web browser under way, and the flag
+    /// that ends its wait; not counted in [`ServerClient::busy`].
+    access_sign_in: Option<Arc<AtomicBool>>,
     cached_connection: Option<CredentialCache>,
     check_generation: u64,
     pub info: Option<ServerInfo>,
@@ -237,6 +241,7 @@ impl Default for ServerClient {
             remember_sign_in: true,
             access_offered: false,
             via_access: false,
+            access_sign_in: None,
             cached_connection: None,
             check_generation: 0,
             info: None,
@@ -253,6 +258,19 @@ impl Default for ServerClient {
 impl ServerClient {
     pub fn busy(&self) -> bool {
         self.pending > 0
+    }
+
+    /// The sign-in with Cloudflare Access waits for the web browser.
+    pub fn signing_in_access(&self) -> bool {
+        self.access_sign_in.is_some()
+    }
+
+    /// Ends the wait for the sign-in with Cloudflare Access in the web browser; it is
+    /// answered with [`Reply::AccessSignedIn`] at once.
+    pub fn cancel_access_sign_in(&self) {
+        if let Some(cancel) = &self.access_sign_in {
+            cancel.store(true, Ordering::SeqCst);
+        }
     }
 
     /// True if the last connection check found a server that accepts changes.
@@ -375,7 +393,7 @@ impl ServerClient {
         let deliver = self.begin_request(ctx, status);
         match call {
             // The access token of the sign-in with Cloudflare Access, renewed if needed.
-            Ok(mut call) if self.via_access && self.token.trim().is_empty() => {
+            Ok(mut call) if self.via_access => {
                 let url = self.url.clone();
                 crate::io::background(move || {
                     if let Ok(Some(token)) = access::bearer(&url, &SystemCredentialStore, &crate::io::fetch_blocking, access::now()) {
@@ -507,10 +525,17 @@ impl ServerClient {
     pub fn sign_in_access(&mut self, ctx: &egui::Context) {
         let url = self.url.clone();
         let browser = ctx.clone();
+        if self.access_sign_in.is_some() {
+            return;
+        }
         let deliver = self.begin_request(ctx, tr("Sign in with Cloudflare Access in the web browser…").into());
+        // Other requests go on meanwhile: the sign-in is not counted as pending.
+        self.pending -= 1;
+        let cancel = Arc::new(AtomicBool::new(false));
+        self.access_sign_in = Some(cancel.clone());
         crate::io::background(move || {
             let open = |page: &str| browser.open_url(egui::OpenUrl::new_tab(page));
-            let result = access::sign_in(&url, &SystemCredentialStore, &crate::io::fetch_blocking, &open, &|| false);
+            let result = access::sign_in(&url, &SystemCredentialStore, &crate::io::fetch_blocking, &open, &|| cancel.load(Ordering::SeqCst));
             deliver(Reply::AccessSignedIn(result));
         });
     }
@@ -711,7 +736,11 @@ impl ServerClient {
         let replies: Vec<Reply> = self.inbox.lock().map(|mut i| std::mem::take(&mut *i)).unwrap_or_default();
         let mut current = Vec::with_capacity(replies.len());
         for reply in &replies {
-            self.pending = self.pending.saturating_sub(1);
+            if matches!(reply, Reply::AccessSignedIn(_)) {
+                self.access_sign_in = None;
+            } else {
+                self.pending = self.pending.saturating_sub(1);
+            }
             if let Reply::Checked(check) = reply {
                 // Ignore metadata from checks superseded by endpoint/token edits
                 // or a later check/forget action.

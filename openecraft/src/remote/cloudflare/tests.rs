@@ -34,17 +34,17 @@ fn the_token_of_access_is_sent_only_to_its_server() {
 #[test]
 fn only_challenges_of_access_count() {
     let remote = Remote::default();
-    let watch = remote.cloudflare.watch();
+    let watch = remote.cloudflare.watch(URL);
     watch(&response(401, false));
-    assert!(!remote.cloudflare.challenged.load(Ordering::SeqCst), "the server's own 401");
+    assert!(remote.cloudflare.challenged.lock().unwrap().is_empty(), "the server's own 401");
     watch(&response(401, true));
-    assert!(remote.cloudflare.challenged.load(Ordering::SeqCst));
+    assert_eq!(*remote.cloudflare.challenged.lock().unwrap(), vec![None], "sent without a token of Access");
 }
 
 #[test]
 fn a_refused_valid_token_ends_the_sign_in_and_offers_a_new_one() {
     let mut remote = signed_in(1e9);
-    remote.cloudflare.watch()(&response(401, true));
+    remote.cloudflare.watch(URL)(&response(401, true));
     remote.poll_cloudflare(&egui::Context::default());
     assert!(remote.cloudflare.bearer.is_none());
     assert!(remote.cloudflare.offered);
@@ -55,7 +55,7 @@ fn a_refused_valid_token_ends_the_sign_in_and_offers_a_new_one() {
 #[test]
 fn an_expired_token_is_read_again_to_renew_it() {
     let mut remote = signed_in(0.0);
-    remote.cloudflare.watch()(&response(401, true));
+    remote.cloudflare.watch(URL)(&response(401, true));
     remote.poll_cloudflare(&egui::Context::default());
     assert!(remote.cloudflare.bearer.is_none());
     if SystemCredentialStore::access_available_for(URL) {
@@ -76,4 +76,42 @@ fn a_renewed_token_replaces_the_old_one_and_a_new_sign_in_lists_the_projects() {
     Cloudflare::push(&remote.cloudflare.inbox, &None, Event::Loaded("https://other.invalid".into(), Ok(None)));
     remote.poll_cloudflare(&egui::Context::default());
     assert_eq!(remote.endpoint().token, "oauth:2", "an answer for another address changes nothing");
+}
+
+#[test]
+fn a_late_challenge_of_a_request_sent_before_the_sign_in_was_read_keeps_it() {
+    let mut remote = Remote { url: URL.into(), ..Default::default() };
+    // File › Start lists the projects before the saved sign-in is read.
+    let watch = remote.cloudflare.watch(URL);
+    remote.cloudflare.bearer = Some((URL.into(), "oauth:1".into()));
+    remote.cloudflare.loaded_for = Some(URL.into());
+    remote.cloudflare.next_load = Some(1e9);
+    watch(&response(401, true));
+    remote.poll_cloudflare(&egui::Context::default());
+    assert_eq!(remote.endpoint().token, "oauth:1", "the saved sign-in stays");
+    assert!(remote.cloudflare.offered);
+    assert!(!remote.status.contains("Sign in with Cloudflare Access"), "{}", remote.status);
+    // A challenge of an older token proves nothing about the current one either.
+    let older = remote.cloudflare.watch(URL);
+    remote.cloudflare.bearer = Some((URL.into(), "oauth:2".into()));
+    older(&response(401, true));
+    remote.poll_cloudflare(&egui::Context::default());
+    assert_eq!(remote.endpoint().token, "oauth:2");
+}
+
+#[test]
+fn the_sign_in_in_the_web_browser_can_be_cancelled_and_does_not_block_the_pane() {
+    let mut remote = Remote { url: URL.into(), ..Default::default() };
+    let cancel = Arc::new(AtomicBool::new(false));
+    remote.cloudflare.signing_in = Some(cancel.clone());
+    assert!(!remote.busy(), "the pane stays usable while the browser is open");
+    assert!(remote.cloudflare.signing_in());
+    remote.cancel_cloudflare_sign_in();
+    assert!(cancel.load(Ordering::SeqCst), "the wait for the browser ends");
+    assert!(!remote.cloudflare.signing_in());
+    // The answer of the cancelled sign-in changes nothing.
+    Cloudflare::push(&remote.cloudflare.inbox, &None, Event::SignedIn(cancel, Err("The sign-in was cancelled".into())));
+    remote.status = "Connecting…".into();
+    remote.poll_cloudflare(&egui::Context::default());
+    assert_eq!(remote.status, "Connecting…");
 }

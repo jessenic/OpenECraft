@@ -393,6 +393,14 @@ pub fn access_sign_in(ui: &mut egui::Ui, client: &mut ServerClient) {
     if client.kind != PortalKind::OpenECraft || !client.access_offered || !openecraft_client::credentials::SystemCredentialStore::access_available_for(&client.url) {
         return;
     }
+    if client.signing_in_access() {
+        ui.spinner();
+        ui.label(tr("Sign in with Cloudflare Access in the web browser…"));
+        if ui.button(tr("Cancel")).clicked() {
+            client.cancel_access_sign_in();
+        }
+        return;
+    }
     let button = ui.add_enabled(!client.busy(), egui::Button::new(tr("Sign in with Cloudflare Access")))
         .on_hover_text(tr("Signs in with Cloudflare Access in the web browser and saves the sign-in for this Windows user; OpenECraft, the command line and MCP use it. Signing out removes it."));
     if button.clicked() {

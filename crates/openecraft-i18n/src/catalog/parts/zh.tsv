@@ -562,7 +562,6 @@ The server sent no text	服务器未发送文本
 The sign-in in the web browser was not finished in time	未能及时在网页浏览器中完成登录
 The sign-in server of Cloudflare Access does not register clients	Cloudflare Access 的登录服务器不注册客户端
 The sign-in server of Cloudflare Access does not support PKCE (S256)	Cloudflare Access 的登录服务器不支持 PKCE (S256)
-The sign-in was cancelled	登录已取消
 The sign-in with Cloudflare Access cannot be saved for this server	无法为此服务器保存 Cloudflare Access 登录
 The test failed	测试失败
 The test succeeded	测试成功
