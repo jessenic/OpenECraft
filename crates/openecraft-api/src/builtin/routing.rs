@@ -10,7 +10,6 @@ use super::{add_commands, info, Spec};
 use openecraft_core::analysis::Analysis;
 use openecraft_core::model::{Cable, Project};
 use openecraft_core::parts::Part;
-use openecraft_core::panel::{PLATE_MARGIN, PLATE_Z};
 use openecraft_core::routing3d::{self, Class, InstallationZone, Laying, PathKind, ReserveMode, Reservation, RoutingPath, ShieldEnds, ZoneKind};
 use openecraft_i18n::{tr_const, tr_fmt};
 use serde_json::{json, Value};
@@ -337,8 +336,9 @@ fn add_routing_path(prj: &mut Project, a: &Args) -> Result<Value, String> {
         None => PathKind::Any,
     };
     let classes = classes_arg(a)?;
-    let z = PLATE_Z + a.num("height").unwrap_or(50.0);
-    let points: Vec<[f32; 3]> = a.points("points").into_iter().map(|[x, y]| [PLATE_MARGIN + x, PLATE_MARGIN + y, z]).collect();
+    let height = a.num("height").unwrap_or(50.0);
+    let e = &prj.layout.enclosures[ei];
+    let points: Vec<[f32; 3]> = a.points("points").into_iter().map(|[x, y]| e.plate_point(openecraft_core::geom::p(x, y), height)).collect();
     if points.len() < 2 {
         return Err(tr_fmt!("A routing path needs {} points at least", 2));
     }
@@ -361,7 +361,9 @@ fn add_routing_reservation(prj: &mut Project, a: &Args) -> Result<Value, String>
     let depth = prj.layout.enclosures[ei].depth;
     let id = prj.new_id();
     let name = a.str("name").map(String::from).unwrap_or_else(|| format!("R{}", prj.layout.enclosures[ei].reservations.len() + 1));
-    let r = Reservation { id, name, min: [PLATE_MARGIN + x, PLATE_MARGIN + y, PLATE_Z], max: [PLATE_MARGIN + x + w, PLATE_MARGIN + y + h, depth], mode };
+    let e = &prj.layout.enclosures[ei];
+    let (min, far) = (e.plate_point(openecraft_core::geom::p(x, y), 0.0), e.plate_point(openecraft_core::geom::p(x + w, y + h), 0.0));
+    let r = Reservation { id, name, min, max: [far[0], far[1], depth], mode };
     let out = serde_json::to_value(&r).unwrap_or(Value::Null);
     prj.layout.enclosures[ei].reservations.push(r);
     Ok(out)

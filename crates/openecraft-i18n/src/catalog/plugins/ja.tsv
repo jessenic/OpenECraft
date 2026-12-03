@@ -3,6 +3,7 @@
 1: the upper / left end of the line goes across to the right / lower arm · 2: to the left / upper arm (default 2)	1：線の上 / 左端は横方向に右 / 下の側へ · 2：左 / 上の側へ（既定 2）
 A cable definition needs a start and an end point	ケーブル定義には始点と終点が必要です
 A copper bar needs at least one segment	銅バーには 1 つ以上の区間が必要です
+A mounting plane cannot be parallel to {}	取付面は {} と平行にできません
 A new formula {} needs its formula	新しい数式 {} には式が必要です
 A page named {} already exists	{} という名前のページは既に存在します
 A page needs a name	ページには名前が必要です
@@ -22,6 +23,7 @@ Adds a cable gland of its size for every cable that leaves an enclosure and find
 Adds a cable passage to the right neighbour: round cutouts facing each other in both side walls; wires between the enclosures run through it	右隣へのケーブル貫通口を追加します: 両側板に向かい合う円形の切り欠き。エンクロージャー間の電線はここを通ります
 Adds a configurator rule: insert a page macro when the condition holds	コンフィギュレータールールを追加します: 条件が満たされたときにページマクロを挿入
 Adds a control point to the route of a wire, cable or tube where it runs nearest to the point given: the route is led through its control points, keeping its bend radius and clear of everything	電線、ケーブル、チューブのルートが指定した点に最も近く通る位置に経由点を追加します: ルートは経由点を通り、曲げ半径を保ち、何にも触れません
+Adds a mounting plane to a cabinet: a plate on stand-offs, a partition or a swing frame that carries devices, rails and cable ducts on both sides (faces plane1a, plane1b, ...)	エンクロージャーに取付面を追加します: スペーサー上の板、仕切り板、またはスイングフレーム。両面に機器、レール、配線ダクトを取り付けられます (面 plane1a、plane1b、...)
 Adds a node of the field route network (junction, penetration, where an enclosure or device is reached)	フィールドルートネットワークのノード (分岐点、貫通部、エンクロージャーまたはデバイスへの到達点) を追加します
 Adds a page	ページを追加します
 Adds a planned device to a segment or changes it	セグメントに計画済みデバイスを追加または変更します
@@ -116,6 +118,7 @@ Changes position, face, fastening or anchors of a panel item	盤アイテムの�
 Changes the device, connection and terminal tables	デバイス、接続、端子のテーブルを変更します
 Changes the level of a kind of message (code as shown by check)	メッセージの種類のレベルを変更します (コードは check の表示どおり)
 Changes the name and description of the open project as a template (save_project_template saves it)	開いているプロジェクトのテンプレートとしての名前と説明を変更します (save_project_template で保存)
+Changes the name, place, size, kind or parts of a mounting plane; what is mounted on it moves with it	取付面の名前、位置、サイズ、種類または部品を変更します。取り付けられているものは一緒に移動します
 Changes the properties of a wire	電線のプロパティを変更します
 Changes the system, size and components of an enclosure (plinth, bayed sides, gland plate); anchored items follow	エンクロージャーのシステム、サイズ、構成部品 (台座、連結側、グランドプレート) を変更します。アンカー付きのアイテムは追従します
 Check {} failed: {}	チェック {} が失敗しました: {}
@@ -242,6 +245,7 @@ Distance between power and signal or fluid in mm	動力と信号または流体�
 Distance from devices, rails and busbars in mm	デバイス、レール、ブスバーからの距離 (mm)
 Distance from row to row on a flat roof or freestanding in mm (0: free of shade in winter)	陸屋根または野立てでの列間隔 (mm) (0：冬に影がかからない間隔)
 Distance from the face in mm (rails: standoff height)	面からの距離 (mm、レール: スタンドオフの高さ)
+Distance from the face it is parallel to in mm (the length of the stand-offs)	平行になる面からの距離、mm (スペーサーの長さ)
 Distance in X (mm)	X 方向の距離 (mm)
 Distance in Y (mm)	Y 方向の距離 (mm)
 Distance of devices to cable ducts	デバイスから配線ダクトまでの距離
@@ -269,6 +273,7 @@ Earth electrode: its name	接地極：その名前
 Earth rod: its length, mm (default 3000)	接地棒：長さ、mm (既定 3000)
 Earth rod: x of its place in the floor plan of the building, mm	接地棒：建物の平面図での位置の x、mm
 Earth rod: z of its place in the floor plan of the building, mm	接地棒：建物の平面図での位置の z、mm
+Edge a swing frame is hinged at, seen from the front: left or right	スイングフレームのヒンジがある端、正面から見て: left または right
 Edge length of the routing grid in mm	配線グリッドの辺の長さ (mm)
 Edge the door is hinged at, seen from the front: left or right	正面から見た扉のヒンジ側の端: left または right
 Electrical device tags separated by commas or blanks (empty = remove the links)	電気デバイスのタグ (カンマまたはスペース区切り、空 = リンクを削除)
@@ -295,8 +300,9 @@ Explain a page	ページを説明
 Explains the circuits and devices of a page	ページの回路とデバイスを説明します
 Export name as shown by list_exports	list_exports で表示されるエクスポート名
 Exports the project in a format of list_exports; binary formats (dwg, jt) need an output file	list_exports の形式でプロジェクトをエクスポートします。バイナリ形式 (dwg、jt) には出力ファイルが必要です
+Face the plane is parallel to: plate, left, right, rear, roof or bottom (a swing frame: plate)	取付面が平行になる面: plate、left、right、rear、roof または bottom (スイングフレーム: plate)
 Face: plate, door, left, right, rear, roof or bottom	面: plate、door、left、right、rear、roof または bottom
-Face: plate, door, left, right, rear, roof or bottom; door_left and door_right for the leaves of a double door	面: plate、door、left、right、rear、roof または bottom。両開き扉の扉には door_left と door_right
+Face: plate, door, left, right, rear, roof or bottom; door_left and door_right for the leaves of a double door; plane1, plane2, ... for the sheets of the mounting planes	面: plate、door、left、right、rear、roof または bottom。両開き扉の扉には door_left と door_right。取付面の板には plane1、plane2、...
 Field plan: nodes, segments, outlines, routes, bonds and accessories	フィールド計画: ノード、区間、輪郭、ルート、ボンディング、付属品
 Figure	指標
 File to write (xlsx)	書き込むファイル (xlsx)
@@ -429,6 +435,7 @@ Largest difference between hole and tool, mm	穴と工具の最大差 (mm)
 Leaves of a double door: their widths from the left, e.g. 275 + 525 (with left or right after a width for its hinge), or their number for leaves of equal width; empty or 1 for one leaf	両開き扉の扉板：左からの幅（例：275 + 525、幅の後に left または right でヒンジ）、または同じ幅の扉板の枚数。空または 1 で片開き
 Left edge from the left end of the wall (seen from inside) in mm	壁の左端からの左端位置（内側から見て）、mm
 Left edge in mm	左端（mm）
+Left edge in the coordinates of the face it is parallel to, mm	平行になる面の座標での左端、mm
 Left edge on the face in mm	面上の左端の位置 (mm)
 Left edge on the mounting plate in mm	取付板上の左端の位置 (mm)
 Left side bayed (no side panel)	左側を連結 (側板なし)
@@ -472,6 +479,7 @@ Lists the hoses and pipes (connections between fluid ports) with medium, nominal
 Lists the items of the panel layout in mounting order with place, size, part and mounting state	盤レイアウトのアイテムを取付順に位置、サイズ、部品、取付状況とともに一覧表示します
 Lists the labeling schemes for marking programs (built-in and of the project) and the selected one	マーキングプログラム用のラベリングスキーム (組み込みおよびプロジェクト) と選択中のスキームを一覧表示します
 Lists the letter-code classes with the letters of their symbols and their code in the project's scheme	英字コードのクラスを、シンボルの文字とプロジェクトのスキームでのコードとともに一覧表示します
+Lists the mounting planes of the cabinets with their faces, sheets and stand-offs	エンクロージャーの取付面を、その面、板、スペーサーとともに一覧表示します
 Lists the page templates (built-in and the project's own)	ページテンプレート (組み込みとプロジェクト独自のもの) を一覧表示します
 Lists the pages of the project	プロジェクトのページを一覧表示します
 Lists the placement schemes with their properties and the number of symbols using them	配置スキームをそのプロパティおよび使用しているシンボルの数とともに一覧表示します
@@ -537,6 +545,7 @@ Middle of the PV array in the floor plan of the building (freestanding: in the p
 Milling feed, mm/min	フライス送り速度 (mm/min)
 Mirror the symbol	シンボルを反転
 Mounting height above the floor in mm (default: that of the part)	床からの取付高さ mm（既定：部品の値）
+Mounting plane: its name or its number in the cabinet (1 is the first)	取付面: その名前またはエンクロージャー内の番号 (1 が最初)
 Mounting plate size as width and height; empty object restores the centred plate	取付板のサイズ（幅と高さ）。空のオブジェクトで中央の取付板に戻します
 Mounting size must contain a positive width and height	取付サイズには正の幅と高さが必要です
 Moves a control point of the route of a wire, cable or tube; the routing reports an error where the route cannot be led through it	電線、ケーブル、チューブのルートの経由点を移動します: ルートがそこを通せない場合、配線はエラーを報告します
@@ -558,6 +567,7 @@ Name of the customer rule set to remove	削除する顧客ルールセットの�
 Name of the frame	図枠の名前
 Name of the machine	機械の名前
 Name of the main earthing terminal	主接地端子の名前
+Name of the mounting plane	取付面の名前
 Name of the page	ページの名前
 Name of the placeholder, e.g. POWER_KW for {POWER_KW}: letters, digits and _	プレースホルダーの名前 (例: {POWER_KW} の POWER_KW): 英字、数字、_
 Name of the prompt	プロンプトの名前
@@ -705,6 +715,7 @@ Part number of the carrier (per metre)	支持材の部品番号 (1 m あたり)
 Part number of the conductor (per metre)	導体の部品番号 (1 m あたり)
 Part number of the downstream device	下位デバイスの部品番号
 Part number of the hose / tube / pipe	ホース / チューブ / 配管の部品番号
+Part number of the stand-offs of a plate; empty: the stand-off of the catalog as long as the distance	板のスペーサーの部品番号。空の場合: 距離と同じ長さのカタログのスペーサー
 Part number of the upstream device	上位デバイスの部品番号
 Part number, e.g. GEN.LMP-GN-24	部品番号 (例: GEN.LMP-GN-24)
 Part number, e.g. GEN.SOCKET-F-UP, GEN.SW-ONOFF-UP, GEN.LAMP-CEILING-LED, GEN.JBOX-UP, GEN.SOCKET-CEE-16-5P	部品番号、例：GEN.SOCKET-F-UP、GEN.SW-ONOFF-UP、GEN.LAMP-CEILING-LED、GEN.JBOX-UP、GEN.SOCKET-CEE-16-5P
@@ -811,6 +822,7 @@ Remove the scheme from the project	スキームをプロジェクトから削除
 Remove unused definitions (default: false)	未使用の定義を削除する (既定: false)
 Removes a control point of the route of a wire, cable or tube, or all of them	電線、ケーブル、チューブのルートの経由点を 1 つまたはすべて削除します
 Removes a copper bar	銅バーを削除します
+Removes a mounting plane with everything mounted on it	取付面を、取り付けられているものすべてと一緒に削除します
 Removes a node (with its segments and places), segment, place, outline, bonding conductor or accessory	ノード (区間と配置を含む)、区間、配置、輪郭、ボンディング導体、または付属品を削除します
 Removes a parameter or formula of the template	テンプレートのパラメーターまたは数式を削除します
 Removes a planned device from a segment	計画済みデバイスをセグメントから削除します
@@ -924,6 +936,7 @@ Shows the rules of the 3D routing and changes those given: grid, clearance, free
 Shows the rules of the field cable planning and changes those given	フィールドケーブル計画のルールを表示し、指定されたルールを変更します
 Shows the settings of the project check: checks switched off, changed message levels and accepted messages	プロジェクトチェックの設定 (オフにしたチェック、変更したメッセージレベル、承認したメッセージ) を表示します
 Side of the plug the cable leaves: socket or pin (default: socket)	ケーブルが出るプラグの側: socket または pin (既定: socket)
+Side of the rack the part is mounted from: front (default) or rear (on the rear rails)	部品を取り付けるラックの側: front (既定) または rear (後ろのレール)
 Side the connection comes from: left, right, up or down (default up)	接続が入ってくる側：left、right、up または down（既定 up）
 Single-line diagrams	単線結線図
 Single-line pages and their multi-line counterparts	単線ページと対応する複線ページ
@@ -1036,6 +1049,7 @@ Title block of the pages with this frame that do not choose one; empty: the proj
 Title block to start from when it is new (default: Standard)	新規の場合に元にする表題欄（既定: Standard）
 Tools, e.g. D4.2 T1; M5 T21; F10 T30; R22.5 T101; Q92x92 T120	工具 (例: D4.2 T1; M5 T21; F10 T30; R22.5 T101; Q92x92 T120)
 Top edge in mm	上端（mm）
+Top edge in the coordinates of the face it is parallel to, mm	平行になる面の座標での上端、mm
 Top edge on the face in mm	面上の上端の位置 (mm)
 Top edge on the mounting plate in mm	取付板上の上端の位置 (mm)
 Translated line	翻訳された行
@@ -1072,6 +1086,7 @@ Unknown insulation: {}	不明な絶縁: {}
 Unknown jump style: {}	不明なジャンプスタイル: {}
 Unknown jumper kind: {}	不明なジャンパーの種類: {}
 Unknown jumping wire: {}	不明なジャンプする配線: {}
+Unknown kind of mounting plane: {}	不明な取付面の種類: {}
 Unknown kind: {}	不明な種類: {}
 Unknown labels: {}	不明なラベル: {}
 Unknown level: {}	不明なレベル: {}
@@ -1099,6 +1114,7 @@ Unknown segment: {}	不明な区間: {}
 Unknown separator: {}	不明な区切り文字: {}
 Unknown setting: {}	不明な設定: {}
 Unknown shield ends: {}	不明なシールド端: {}
+Unknown side of a rack: {} (front or rear)	不明なラックの側: {} (front または rear)
 Unknown side {} (socket or pin)	不明な側 {} (socket または pin)
 Unknown side: {}	不明な位置: {}
 Unknown state: {}	不明な状態: {}
@@ -1185,7 +1201,9 @@ node, segment, place, outline, bond or accessory	node、segment、place、outlin
 numbers or letters	numbers または letters
 parallel (on roof hooks), tilted or east_west (flat roofs); freestanding: ground (on posts)	parallel (屋根フック上)、tilted (傾斜) または east_west (東西、陸屋根)。野立て：ground (杭の上)
 per_section (default: a number once per section) or per_designation (&EFS/1 and &EMA/1)	per_section (既定: セクションごとに 1 回番号を付ける) または per_designation (&EFS/1 と &EMA/1)
+plate (on stand-offs), partition or swing_frame	plate (スペーサー上)、partition または swing_frame
 plate, door, left, right, rear, roof or bottom	plate、door、left、right、rear、roof、または bottom
+plate, door, left, right, rear, roof, bottom or a side of a mounting plane (plane1a, plane1b)	plate、door、left、right、rear、roof、bottom または取付面の片側 (plane1a、plane1b)
 plug_in, saddle or wire	plug_in、saddle または wire
 profinet, ethercat, ethernet_ip, profibus_dp, modbus_tcp or canopen	profinet、ethercat、ethernet_ip、profibus_dp、modbus_tcp、または canopen
 project, page, device, function, terminal, plc or cable	project、page、device、function、terminal、plc または cable
@@ -1210,6 +1228,7 @@ z of the foot of the rod in the floor plan of the building, mm	建物の平面�
 {} exists already: pass merge to make both one identifier	{} は既に存在します: 両方を 1 つの識別子にまとめるには merge を指定してください
 {} has no enclosure bayed to its right side	{} の右側に連結されたエンクロージャーはありません
 {} has no enclosure system; give one	{} にはエンクロージャーシステムがありません。指定してください
+{} has no mounting plane {}	{} に取付面 {} はありません
 {} is a built-in frame; give the frame a new name	{} は組み込みの図枠です。図枠に新しい名前を付けてください
 {} is a built-in title block; give the title block a new name	{} は組み込みの表題欄です。表題欄に新しい名前を付けてください
 {} is a room already	{} は既に部屋です

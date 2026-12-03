@@ -8,6 +8,8 @@
 14 · Main low-voltage distribution of an industrial plant	14 · Quadro generale di bassa tensione di uno stabilimento industriale
 15 · Plant with buildings, levels and a shaft	15 · Impianto con edifici, piani e un cavedio
 16 · Office building with roof, stair and installation	16 · Edificio per uffici con tetto, scala e impianto
+18 · Cabinet with a plate on stand-offs	18 · Armadio con una piastra su distanziali
+19-inch parts are mounted from the front or the rear of a rack, not on the {}	I pezzi da 19 pollici si montano dal davanti o dal retro di un rack, non su: {}
 2 · Relay with self-holding contact	2 · Relè con autoritenuta
 3 · Star-delta motor starter	3 · Avviamento stella-triangolo
 3/2 directional valve	Valvola distributrice 3/2
@@ -988,6 +990,7 @@ Mounting diameter	Diametro di montaggio
 Mounting layout	Layout di montaggio
 Mounting layout pages	Pagine del layout di montaggio
 Mounting marks	Contrassegni di montaggio
+Mounting plane	Piano di montaggio
 Mounting position	Posizione di montaggio
 Mounting rails go on the walls and the ceiling	Le guide di montaggio vanno sulle pareti e sul soffitto
 Mounting site	Sito di montaggio
@@ -1227,6 +1230,7 @@ Part note	Nota articolo
 Part numbers	Codici articolo
 Part {} is {} in the PLM system (used by {})	L'articolo {} è {} nel sistema PLM (utilizzato da {})
 Partial	Parziale
+Partition {}	Divisorio {}
 Parts need power-loss data for the temperature-rise verification (IEC 61439-1, 10.10)	Gli articoli richiedono dati di potenza dissipata per la verifica della sovratemperatura (IEC 61439-1, 10.10)
 Passing NO contact, both directions	Contatto NA a impulso, in entrambe le direzioni
 Passing NO contact, on actuation	Contatto NA a impulso, all'azionamento
@@ -1262,6 +1266,7 @@ Plant number	Numero impianto
 Plant structure after IEC 81346 (functions and locations), page sections, single-line diagram, a pump direct on line and one with frequency converter, PLC cards with digital and analog channels, a sensor plug and the PLC assignment.	Struttura dell'impianto secondo IEC 81346 (funzioni e ubicazioni), sezioni di pagine, schema unifilare, una pompa ad avviamento diretto e una con inverter, schede PLC con canali digitali e analogici, un connettore del sensore e l'assegnazione del PLC.
 Plastic	Plastica
 Plastic enclosure	Custodia in plastica
+Plate {}	Piastra {}
 Plug connectors with their parts: a sensor on M12 and a valve on M8, a fan and its thermostat on GX16 and GX12 aviation connectors, a buzzer on a D-sub 9 and an operator panel on a ribbon cable between two IDC sockets; the plugs window shows the pin-out of each plug on its mating faces with the wire and core colours.	Connettori con i loro articoli: un sensore su M12 e una valvola su M8, un ventilatore e il suo termostato su connettori aviazione GX16 e GX12, un cicalino su un D-sub 9 e un pannello operatore su un cavo piatto tra due connettori IDC; la finestra dei connettori mostra la piedinatura di ogni connettore sulle sue facce di accoppiamento con i colori dei fili e dei conduttori.
 Plug data of {} without pins	Dati del connettore di {} senza pin
 Plug female socket	Pin connettore femmina
@@ -1688,6 +1693,7 @@ Surge protection type	Tipo di protezione da sovratensioni
 Surge protection where required	Protezione contro le sovratensioni dove richiesta
 Surge protective device	Limitatore di sovratensione
 Surge suppressor	Limitatore di sovratensione
+Swing frame {}	Telaio girevole {}
 Switch, 1-pole (installation)	Interruttore unipolare (installazione)
 Switch-disconnector (single-line)	Interruttore di manovra-sezionatore (unifilare)
 Switch-disconnector 1-pole	Interruttore di manovra-sezionatore unipolare
@@ -1765,6 +1771,7 @@ The embedded document {} is damaged	Il documento incorporato {} è danneggiato
 The file is damaged or not a project of Elektroplanung	Il file è danneggiato o non è un progetto di Elektroplanung
 The file is empty	Il file è vuoto
 The file was written by a newer version (format {}): data this version does not know is lost when saving	Il file è stato scritto da una versione più recente (formato {}): i dati che questa versione non conosce vanno persi al salvataggio
+The file was written by a newer version of OpenECraft (format {}) that this version cannot read. Update OpenECraft to open it. ({})	Il file è stato scritto da una versione più recente di OpenECraft (formato {}) che questa versione non può leggere. Aggiornare OpenECraft per aprirlo. ({})
 The first column must be Key	La prima colonna deve essere Key
 The folder {} already holds the project {}: a split project needs a folder of its own	La cartella {} contiene già il progetto {}: un progetto suddiviso richiede una cartella propria
 The folder {} holds files that belong to no project ({}): a split project needs a folder of its own	La cartella {} contiene file che non appartengono a nessun progetto ({}): un progetto suddiviso richiede una cartella propria
@@ -1795,6 +1802,7 @@ The project was written by a newer version (file layout {})	Il progetto è stato
 The property needs a name	La proprietà richiede un nome
 The protective measure is SELV, PELV, electrical separation or none, not {}	La misura di protezione è SELV, PELV, separazione elettrica o nessuna, non {}
 The pump station built into two bayed floor-standing enclosures: busbar system, rails and ducts, door devices and handles, filter fan, light, PE bar, cable glands, a cable passage, climate calculation, duct fill and 3D routing.	La stazione di pompaggio montata in due armadi a pavimento affiancati: sistema di sbarre, guide e canaline, apparecchi sulla porta e maniglie, ventilatore con filtro, lampada, barra di terra, pressacavi, un passaggio cavi, calcolo della climatizzazione, riempimento delle canaline e instradamento 3D.
+The relay circuit of level 2 built into a cabinet on two mounting levels: circuit breaker and terminal strip on the mounting plate, the relay on a plate on stand-offs in front of it with its own mounting rail and cable duct, push buttons and lamps in the door; the wires between the two levels are routed in 3D round the plate and give their lengths, the plate has its own drilling pattern and its stand-offs are drilled into the mounting plate.	Il circuito a relè del livello 2 montato in un armadio su due livelli di montaggio: interruttore automatico e morsettiera sulla piastra di montaggio, il relè su una piastra su distanziali davanti ad essa con la propria guida di montaggio e la propria canalina, pulsanti e lampade nella porta; i fili tra i due livelli sono instradati in 3D attorno alla piastra e forniscono le loro lunghezze, la piastra ha il proprio schema di foratura e i suoi distanziali sono forati nella piastra di montaggio.
 The revision is already released	La revisione è già rilasciata
 The revision is not approved	La revisione non è approvata
 The revision is not in review	La revisione non è in riesame
@@ -2037,6 +2045,7 @@ equals	è uguale a
 exhaust	scarico
 file format version added	versione del formato di file aggiunta
 filter fan {} m³/h	ventilatore con filtro {} m³/h
+free on the rear	libero sul retro
 frozen	congelato
 gold	oro
 green	verde
@@ -2110,6 +2119,7 @@ white	bianco
 working	lavoro
 yellow	giallo
 {} (multi-line)	{} (multifilare)
+{} (rear)	{} (retro)
 {} (routed)	{} (instradato)
 {} (set on another wire of this connection)	{} (impostato su un altro conduttore di questo collegamento)
 {} ({}) is not connected to the equipotential bonding	{} ({}) non è collegato al collegamento equipotenziale
@@ -2120,6 +2130,12 @@ yellow	giallo
 {} differences taken over	{} differenze acquisite
 {} duplicate ids renumbered	{} ID duplicati rinumerati
 {} fits none of the parts of {}	{} non è compatibile con nessun articolo di {}
+{} from above	{} visto dall'alto
+{} from behind	{} visto da dietro
+{} from below	{} visto dal basso
+{} from the front	{} visto da davanti
+{} from the left	{} visto da sinistra
+{} from the right	{} visto da destra
 {} frozen routes changed their length	{} percorsi congelati hanno cambiato lunghezza
 {} has no MTTFd, B10d, PL or PFHd	{} non ha né MTTFd, né B10d, né PL, né PFHd
 {} has no door or window {}	{} non ha porta né finestra {}
@@ -2133,6 +2149,7 @@ yellow	giallo
 {} is above the last step	{} è oltre l'ultimo gradino
 {} is defined twice	{} è definito due volte
 {} is neither the protective device nor a device of the circuit of {}	{} non è né il dispositivo di protezione né un apparecchio del circuito di {}
+{} is no cabinet: only cabinets have mounting planes	{} non è un armadio: solo gli armadi hanno piani di montaggio
 {} is no valid name: letters, digits and _, not starting with a digit	{} non è un nome valido: lettere, cifre e _, senza iniziare con una cifra
 {} is not a busbar machine	{} non è una macchina per la lavorazione delle barre
 {} is not a number	{} non è un numero
@@ -2175,6 +2192,7 @@ yellow	giallo
 {} {} cannot be routed: no way that keeps half its thickness clear of everything and bends with its radius of {} mm. Move its ends or make room for it.	{} {} non può essere instradato: nessun percorso che tenga metà del suo spessore libero da tutto e curvi con il suo raggio di {} mm. Spostare le estremità o fare spazio.
 {} {} enters through the bottom: no cable gland in the enclosure	{} {} entra dal fondo: nessun pressacavo nell'armadio
 {} {} enters through the roof: no cable gland on the roof, sides or rear	{} {} entra dal tetto: nessun pressacavo sul tetto, sui lati o sul retro
+{} {} finds no way over the hinge of swing frame {}: it is laid the shortest way and may be torn when the frame swings out. Leave room beside the hinge.	{} {} non trova un percorso sulla cerniera del telaio girevole {}: viene posato per la via più breve e può strapparsi quando il telaio ruota. Lasciare spazio accanto alla cerniera.
 {} {} is routed to the cable entries of its enclosures: they stand in no common room, the way between them is not part of the layout	{} {} è posato fino agli ingressi cavi dei suoi armadi: non si trovano in un locale comune, il percorso tra di essi non fa parte del layout
 {} {} runs into itself through its control points. It is laid without its control points; move them.	{} {} si incrocia con se stesso attraverso i suoi punti di passaggio. Viene posato senza i suoi punti di passaggio; spostarli.
 {} {} runs to the door: it cannot be led through its control points. Remove them.	{} {} va alla porta: non può passare per i suoi punti di passaggio. Rimuoverli.
@@ -2247,6 +2265,9 @@ yellow	giallo
 {}: main function placed {} times	{}: funzione principale posizionata {} volte
 {}: making capacity {} kA below the peak short-circuit current {} kA	{}: potere di chiusura {} kA inferiore alla corrente di cortocircuito di picco {} kA
 {}: member of several device groups ({})	{}: membro di più gruppi di dispositivi ({})
+{}: mounting plane {} blocks the service space in front of {}	{}: il piano di montaggio {} blocca lo spazio di servizio davanti a {}
+{}: mounting plane {} reaches outside the enclosure	{}: il piano di montaggio {} sporge dall'involucro
+{}: mounting planes {} and {} run into each other	{}: i piani di montaggio {} e {} si attraversano
 {}: mounting problem {}: {}	{}: problema di montaggio {}: {}
 {}: no consumption data for {}	{}: nessun dato di consumo per {}
 {}: no jumper part for jumper {} (tech data Jumper of the terminal part)	{}: nessun articolo ponticello per il ponticello {} (dati tecnici Jumper dell'articolo morsetto)
@@ -2282,6 +2303,8 @@ yellow	giallo
 {}: string {} of PV array {} reaches {} V at {} °C, more than the {} V {} takes	{}: la stringa {} del campo fotovoltaico {} raggiunge {} V a {} °C, più dei {} V che {} sopporta
 {}: string {} of PV array {}: {} has only {} MPP trackers	{}: stringa {} del campo fotovoltaico {}: {} ha solo {} inseguitori MPP
 {}: string {} of PV array {}: {} is no device with PV input data	{}: stringa {} del campo fotovoltaico {}: {} non è un dispositivo con dati di ingresso FV
+{}: swing frame {} cannot swing out: its free edge would hit the side of the cabinet	{}: il telaio girevole {} non può ruotare verso l'esterno: il suo bordo libero urterebbe il fianco dell'armadio
+{}: swing frame {} cannot swing out: {} on its back would hit the side of the cabinet	{}: il telaio girevole {} non può ruotare verso l'esterno: {} sul suo retro urterebbe il fianco dell'armadio
 {}: terminal {} exists already; a second symbol on that level would be the same terminal	{}: il morsetto {} esiste già; un secondo simbolo su quel livello sarebbe lo stesso morsetto
 {}: terminal {} has a level in the project file that is not 1 to 9; it counts as no level	{}: il morsetto {} ha nel file del progetto un livello che non è da 1 a 9; conta come nessun livello
 {}: terminal {} has its level from the strip; change it there (set_terminal without id), or set it to 1 first	{}: il morsetto {} prende il livello dalla morsettiera; cambialo lì (set_terminal senza id) o prima mettilo a 1
@@ -2325,6 +2348,7 @@ yellow	giallo
 {}: {} inputs used, the module has {}	{}: {} ingressi utilizzati, il modulo ne ha {}
 {}: {} is a fluid device, not an electrical one	{}: {} è un dispositivo fluidico, non elettrico
 {}: {} is closer than {} mm to a cable duct	{}: {} è a meno di {} mm da una canalina
+{}: {} is closer than {} mm to the edge of mounting plane {}	{}: {} è a meno di {} mm dal bordo del piano di montaggio {}
 {}: {} is closer than {} mm to the edge of the mounting plate	{}: {} è a meno di {} mm dal bordo della piastra di montaggio
 {}: {} is closer to {} than its mounting clearance of {} mm	{}: {} è più vicino a {} della sua distanza di montaggio di {} mm
 {}: {} is higher than the ceiling	{}: {} è più alto del soffitto
@@ -2347,6 +2371,7 @@ yellow	giallo
 {}: {} overhangs the end of its mounting rail	{}: {} sporge oltre l'estremità della sua guida di montaggio
 {}: {} pins used, the plug parts have {}	{}: {} pin utilizzati, gli articoli connettore ne hanno {}
 {}: {} reaches about {} °C at its place, allowed {} °C	{}: {} raggiunge circa {} °C nella sua posizione, consentiti {} °C
+{}: {} reaches into mounting plane {}	{}: {} penetra nel piano di montaggio {}
 {}: {} reaches over the joint between the door leaves	{}: {} supera la fessura tra le ante della porta
 {}: {} reaches {} of the {} bars of its busbar system	{}: {} raggiunge {} delle {} barre del suo sistema di sbarre
 {}: {} rooms, {} doors, {} devices	{}: {} locali, {} porte, {} apparecchi

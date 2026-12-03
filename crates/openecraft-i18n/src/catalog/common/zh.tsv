@@ -453,6 +453,7 @@ Part number	部件编号
 Part number already exists	部件编号已存在
 Part picture	部件图片
 Part {}	部件 {}
+Partition	隔板
 Parts	部件
 Parts (CSV, JSON, BMEcat, EPLAN XML, EDZ, ZIP)	部件 (CSV, JSON, BMEcat, EPLAN XML, EDZ, ZIP)
 Passed	通过
@@ -468,6 +469,8 @@ Pin layout: {}	引脚布局：{}
 Pin side	插针侧
 Place	位置
 Placement scheme	放置方案
+Plate on stand-offs	支座上的板
+Plate standoff	板支座
 Plinth	底座
 Plot	场地
 Plot frame	图框
@@ -632,6 +635,7 @@ Socket side	插孔侧
 Solenoid not linked	电磁线圈未关联
 Sort by	排序方式
 Source	来源
+Stand-offs	支座
 Standard	标准
 Start	开始
 Start page	开始页
@@ -649,6 +653,7 @@ Summary	摘要
 Supplier	供应商
 Supply	供给
 Supply system	供电系统
+Swing frame	旋转框架
 Symbol	符号
 Symbol key	符号键
 Symbolic address	符号地址
@@ -774,6 +779,7 @@ the file exists already	文件已存在
 this is a folder	这是一个文件夹
 yes	是
 {} ({})	{} ({})
+{} already has a mounting plane {}	{} 已有安装平面 {}
 {} circuits	{} 个回路
 {} does not stand on the floor: choose a part marked for floor mounting	{} 不是落地式：请选择标记为落地安装的部件
 {} exists already	{} 已存在

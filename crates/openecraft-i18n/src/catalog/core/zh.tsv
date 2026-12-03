@@ -5,6 +5,8 @@
 10 · Pump room	10 · 泵房
 12 · Connectors, pin-outs and ribbon cables	12 · 连接器、引脚分配和排线
 16 · Office building with roof, stair and installation	16 · 带屋顶、楼梯和安装的办公楼
+18 · Cabinet with a plate on stand-offs	18 · 带支座上的板的机柜
+19-inch parts are mounted from the front or the rear of a rack, not on the {}	19 英寸部件从机架的正面或背面安装，不能安装在：{}
 2 · Relay with self-holding contact	2 · 带自锁触点的继电器
 3 · Star-delta motor starter	3 · 星三角启动器
 3/2 directional valve	3/2 换向阀
@@ -966,6 +968,7 @@ Mounting diameter	安装直径
 Mounting layout	安装布局
 Mounting layout pages	安装布局页
 Mounting marks	安装标记
+Mounting plane	安装平面
 Mounting position	安装方向
 Mounting rails go on the walls and the ceiling	安装导轨只能装在墙面和顶部上
 Mounting site	安装场所
@@ -1196,6 +1199,7 @@ Part note	部件备注
 Part numbers	部件编号
 Part {} is {} in the PLM system (used by {})	部件 {} 在 PLM 系统中为 {}（被 {} 使用）
 Partial	部分
+Partition {}	隔板 {}
 Parts need power-loss data for the temperature-rise verification (IEC 61439-1, 10.10)	部件需要功率损耗数据以进行温升验证 (IEC 61439-1, 10.10)
 Passing NO contact, both directions	瞬时常开触点，双向
 Passing NO contact, on actuation	瞬时常开触点，动作时
@@ -1231,6 +1235,7 @@ Plant number	工厂编号
 Plant structure after IEC 81346 (functions and locations), page sections, single-line diagram, a pump direct on line and one with frequency converter, PLC cards with digital and analog channels, a sensor plug and the PLC assignment.	按 IEC 81346 的工厂结构（功能和位置）、页面分节、单线图、一台直接启动的泵和一台带变频器的泵、带数字和模拟通道的 PLC 卡、一个传感器插头以及 PLC 分配。
 Plastic	塑料
 Plastic enclosure	塑料机柜
+Plate {}	板 {}
 Plug connectors with their parts: a sensor on M12 and a valve on M8, a fan and its thermostat on GX16 and GX12 aviation connectors, a buzzer on a D-sub 9 and an operator panel on a ribbon cable between two IDC sockets; the plugs window shows the pin-out of each plug on its mating faces with the wire and core colours.	带部件的插接连接器：M12 上的传感器和 M8 上的阀，GX16 和 GX12 航空插头上的风扇及其温控器，D-sub 9 上的蜂鸣器，以及两个 IDC 插座之间排线上的操作面板；插头窗口在插合面上显示每个插头的引脚分配及导线和芯线颜色。
 Plug data of {} without pins	{} 的插头数据没有插针
 Plug female socket	插头插孔
@@ -1655,6 +1660,7 @@ Surge protection type	浪涌保护类型
 Surge protection where required	必要时的电涌保护
 Surge protective device	浪涌保护器
 Surge suppressor	浪涌抑制器
+Swing frame {}	旋转框架 {}
 Switch, 1-pole (installation)	单极开关（建筑安装）
 Switch-disconnector (single-line)	负荷隔离开关（单线）
 Switch-disconnector 1-pole	负荷隔离开关，1 极
@@ -1726,6 +1732,7 @@ The embedded document {} is damaged	嵌入的文档 {} 已损坏
 The file is damaged or not a project of Elektroplanung	文件已损坏或不是 Elektroplanung 项目
 The file is empty	文件为空
 The file was written by a newer version (format {}): data this version does not know is lost when saving	该文件由较新版本写入（格式 {}）：保存时将丢失此版本无法识别的数据
+The file was written by a newer version of OpenECraft (format {}) that this version cannot read. Update OpenECraft to open it. ({})	该文件由较新版本的 OpenECraft（格式 {}）写入，此版本无法读取。请更新 OpenECraft 后打开。（{}）
 The first column must be Key	第一列必须是 Key
 The folder {} already holds the project {}: a split project needs a folder of its own	文件夹 {} 已包含项目 {}：拆分项目需要单独的文件夹
 The formula ends too early	公式提前结束
@@ -1749,6 +1756,7 @@ The project has no panel layout	项目没有安装板布局
 The property needs a name	属性需要名称
 The protective measure is SELV, PELV, electrical separation or none, not {}	保护措施应为 SELV、PELV、电气隔离或无，而不是 {}
 The pump station built into two bayed floor-standing enclosures: busbar system, rails and ducts, door devices and handles, filter fan, light, PE bar, cable glands, a cable passage, climate calculation, duct fill and 3D routing.	安装在两台并柜落地柜中的泵站：母线系统、导轨和线槽、柜门设备和把手、过滤风扇、照明灯、PE 排、电缆密封接头、电缆通道、柜内温控计算、线槽填充率和三维布线。
+The relay circuit of level 2 built into a cabinet on two mounting levels: circuit breaker and terminal strip on the mounting plate, the relay on a plate on stand-offs in front of it with its own mounting rail and cable duct, push buttons and lamps in the door; the wires between the two levels are routed in 3D round the plate and give their lengths, the plate has its own drilling pattern and its stand-offs are drilled into the mounting plate.	第 2 级的继电器电路装入有两个安装层的机柜：断路器和端子排在安装板上，继电器在其前方支座上的板上，带有自己的安装导轨和线槽，按钮和指示灯在柜门上；两层之间的导线以 3D 方式绕板敷设并给出长度，该板有自己的钻孔图，其支座钻在安装板上。
 The revision is already released	该修订已发布
 The revision is not approved	该修订未获批准
 The revision is not in review	该修订不在审阅中
@@ -1991,6 +1999,7 @@ equals	等于
 exhaust	排气
 file format version added	已添加文件格式版本
 filter fan {} m³/h	过滤风扇 {} m³/h
+free on the rear	后侧空闲
 frozen	已冻结
 gold	金色
 green	绿色
@@ -2063,6 +2072,7 @@ white	白色
 working	工作
 yellow	黄色
 {} (multi-line)	{}（多线）
+{} (rear)	{}（后侧）
 {} (routed)	{}（已布线）
 {} (set on another wire of this connection)	{}（在此连接的另一条导线上设置）
 {} ({}) is not connected to the equipotential bonding	{} ({}) 未连接到等电位联结
@@ -2073,6 +2083,12 @@ yellow	黄色
 {} differences taken over	已采用 {} 处差异
 {} duplicate ids renumbered	已重新编号 {} 个重复 ID
 {} fits none of the parts of {}	{} 不适配 {} 的任何部件
+{} from above	{}（从上方看）
+{} from behind	{}（背面）
+{} from below	{}（从下方看）
+{} from the front	{}（正面）
+{} from the left	{}（从左侧看）
+{} from the right	{}（从右侧看）
 {} frozen routes changed their length	{} 条冻结布线的长度已更改
 {} has no MTTFd, B10d, PL or PFHd	{} 没有 MTTFd、B10d、PL 或 PFHd
 {} has no door or window {}	{0} 没有门或窗 {1}
@@ -2085,6 +2101,7 @@ yellow	黄色
 {} is above the last step	{} 超出最后一级
 {} is defined twice	{} 被定义了两次
 {} is neither the protective device nor a device of the circuit of {}	{} 既不是保护设备，也不是 {} 回路中的设备
+{} is no cabinet: only cabinets have mounting planes	{} 不是机柜：只有机柜有安装平面
 {} is no valid name: letters, digits and _, not starting with a digit	{} 不是有效名称：只能使用字母、数字和 _，且不能以数字开头
 {} is not a busbar machine	{} 不是母线加工机
 {} is not a number	{} 不是数字
@@ -2126,6 +2143,7 @@ yellow	黄色
 {} {} cannot be routed: no way that keeps half its thickness clear of everything and bends with its radius of {} mm. Move its ends or make room for it.	{} {} 无法布线：没有与一切保持半个厚度间距并以 {} mm 半径弯曲的路径。请移动其端点或留出空间。
 {} {} enters through the bottom: no cable gland in the enclosure	{} {} 从底部进入：机柜中没有电缆密封接头
 {} {} enters through the roof: no cable gland on the roof, sides or rear	{} {} 从柜顶进入：柜顶、侧面或背面没有电缆密封接头
+{} {} finds no way over the hinge of swing frame {}: it is laid the shortest way and may be torn when the frame swings out. Leave room beside the hinge.	{} {} 找不到经过旋转框架 {} 铰链的路径：按最短路径敷设，框架转出时可能被拉断。请在铰链旁留出空间。
 {} {} is routed to the cable entries of its enclosures: they stand in no common room, the way between them is not part of the layout	{} {} 敷设到其机柜的电缆入口：它们不在同一房间内，其间的路径不属于布局
 {} {} runs into itself through its control points. It is laid without its control points; move them.	{} {} 经过其控制点后与自身相交。将不经过其控制点布线；请移动它们。
 {} {} runs to the door: it cannot be led through its control points. Remove them.	{} {} 通往柜门：无法经过其控制点。请删除它们。
@@ -2198,6 +2216,9 @@ yellow	黄色
 {}: main function placed {} times	{}：主功能放置了 {} 次
 {}: making capacity {} kA below the peak short-circuit current {} kA	{}：接通能力 {} kA 低于峰值短路电流 {} kA
 {}: member of several device groups ({})	{}：属于多个设备组（{}）
+{}: mounting plane {} blocks the service space in front of {}	{}：安装平面 {} 挡住了 {} 前方的维护空间
+{}: mounting plane {} reaches outside the enclosure	{}：安装平面 {} 超出机柜
+{}: mounting planes {} and {} run into each other	{}：安装平面 {} 与 {} 相互穿过
 {}: mounting problem {}: {}	{}：安装问题 {}：{}
 {}: no consumption data for {}	{}：没有 {} 的消耗数据
 {}: no jumper part for jumper {} (tech data Jumper of the terminal part)	{}：跳线 {} 没有跳线部件（端子部件的技术数据 Jumper）
@@ -2233,6 +2254,8 @@ yellow	黄色
 {}: string {} of PV array {} reaches {} V at {} °C, more than the {} V {} takes	{0}：光伏阵列 {2} 的组串 {1} 在 {4} °C 时达到 {3} V，超过 {6} 允许的 {5} V
 {}: string {} of PV array {}: {} has only {} MPP trackers	{0}：光伏阵列 {2} 的组串 {1}：{3} 只有 {4} 个 MPP 跟踪器
 {}: string {} of PV array {}: {} is no device with PV input data	{0}：光伏阵列 {2} 的组串 {1}：{3} 不是带光伏输入数据的设备
+{}: swing frame {} cannot swing out: its free edge would hit the side of the cabinet	{}：旋转框架 {} 无法转出：其自由边缘会碰到机柜侧面
+{}: swing frame {} cannot swing out: {} on its back would hit the side of the cabinet	{}：旋转框架 {} 无法转出：其背面的 {} 会碰到机柜侧面
 {}: terminal {} exists already; a second symbol on that level would be the same terminal	{}：端子 {} 已存在；该层上的第二个符号将是同一个端子
 {}: terminal {} has a level in the project file that is not 1 to 9; it counts as no level	{}：端子 {} 在项目文件中的层不在 1 到 9 之间；按无层处理
 {}: terminal {} has its level from the strip; change it there (set_terminal without id), or set it to 1 first	{}：端子 {} 的层来自端子排；请在那里修改（不带 id 的 set_terminal），或先设为 1
@@ -2275,6 +2298,7 @@ yellow	黄色
 {}: {} inputs used, the module has {}	{}：已使用 {} 个输入，模块只有 {} 个
 {}: {} is a fluid device, not an electrical one	{}：{} 是流体设备，而不是电气设备
 {}: {} is closer than {} mm to a cable duct	{}：{} 与线槽的距离小于 {} mm
+{}: {} is closer than {} mm to the edge of mounting plane {}	{0}：{1} 距安装平面 {3} 的边缘不足 {2} mm
 {}: {} is closer than {} mm to the edge of the mounting plate	{}：{} 与安装板边缘的距离小于 {} mm
 {}: {} is closer to {} than its mounting clearance of {} mm	{}：{} 与 {} 的距离小于其安装间距 {} mm
 {}: {} is inside the EMC clearance of {} ({} mm)	{}：{} 位于 {} 的 EMC 间距内 ({} mm)
@@ -2295,6 +2319,7 @@ yellow	黄色
 {}: {} overhangs the end of its mounting rail	{}：{} 超出其安装导轨的末端
 {}: {} pins used, the plug parts have {}	{}：已使用 {} 个插针，插头部件只有 {} 个
 {}: {} reaches about {} °C at its place, allowed {} °C	{}：{} 在其位置处约达 {} °C，允许 {} °C
+{}: {} reaches into mounting plane {}	{}：{} 伸入安装平面 {}
 {}: {} reaches over the joint between the door leaves	{}：{} 跨过了门扇之间的连接处
 {}: {} rooms, {} doors, {} devices	{}：{} 个房间，{} 个门，{} 个设备
 {}: {} solenoid coils linked, the valve has {}	{}：已关联 {} 个电磁线圈，该阀有 {} 个

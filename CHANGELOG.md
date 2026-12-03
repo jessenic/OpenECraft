@@ -21,6 +21,13 @@ its GitHub release ([docs/releasing.md](docs/releasing.md)).
   searches the database for unused files only when a change drops a file, and reads
   and writes the models of a part at once (the same import now takes 18 s of its
   processor time instead of 33 s, importing it again 23 s instead of 122 s).
+- **Faster start of the parts server**: on start the server deletes files no part
+  refers to. On SQLite it now finds the files still in use in one pass over the parts
+  and their history instead of one pass per file, so a server with thousands of
+  attachments (macros of a vendor package) starts in seconds instead of not coming up
+  for many minutes.
+  Imports get faster for the same reason: a change of many parts with attachments
+  makes one pass instead of one per file.
 - **SolidCraft designs** (#387): the native files of the parametric CAD SolidCraft
   (`.sc`) are read and written wherever 3D files are. A part takes a design as its 3D
   model (part editor, parts manager, Autodesk Vault): the bodies of the model SolidCraft
@@ -188,6 +195,33 @@ its GitHub release ([docs/releasing.md](docs/releasing.md)).
   (arrow right or down) refers to the incoming points of the next page with the name,
   an incoming point to the outgoing points of the previous page, instead of every
   other page in a long list. Command: `set_cross_references --interruptions chain`.
+- **Mounting planes in the cabinet** (#297): beside its mounting plate, its door and its
+  walls a cabinet takes plates on stand-offs, partitions and swing frames
+  (*Layout space › View › Mounting planes*, `add_mounting_plane`). Both sides of such a
+  plane carry devices, mounting rails, cable ducts and cutouts in views of their own;
+  the sheet is in the 3D view, the 3D exports, the drilling pattern and the NC data, the
+  stand-offs in the bill of materials (M6 stand-offs of 10 to 200 mm are in the
+  catalog). Wires and cables to a device on a plane are routed in 3D round its sheet or
+  through a cutout in it and through the cable ducts of the plane, so their lengths are
+  those of the real way; a wire from the door runs along the door and over its hinge,
+  then through the space to the plane. Cable ducts on the walls of a cabinet are ways
+  of the 3D routing too. A swing frame is checked for the room it needs to swing out,
+  what leaves it is led past its hinge with a loop, and *Layout space › Show › Swing
+  frames out* swings it out in the 3D view with what is mounted on it. The tools
+  *Layout space › Draw › Plate on stand-offs*, *Partition* and *Swing frame* place a
+  plane with a click on a face of the cabinet in the 3D view; the plane selected there
+  is moved, set to its distance and resized by its grips. 19-inch parts
+  are mounted from the rear of a rack on its rear rails (`mount_in_rack` with `side`
+  `rear`, or *Insert › 19-inch part* with the rear wall shown). The new example
+  *Cabinet with a plate on stand-offs* shows it. A project that uses mounting planes is
+  written in the newest file format; older versions cannot open it, and from this
+  version on a file of a newer format that cannot be read says so
+  ([panel layout](docs/features/panel-layout.md#mounting-planes)).
+- **Wiring follows the mounting plate where it is:** in an enclosure whose mounting
+  plate is not at the usual place (a maker's enclosure with its own mounting origin, an
+  open assembly), the wires along the plate, the ways of the door wires, routing paths
+  and reservations drawn over the plate and the heights above the floor were measured
+  from the usual place of a plate. They now take the plate where it is.
 - **Letters in PDF bookmarks:** the bookmarks of a PDF export, its document title and
   the names of embedded files keep letters outside Western European scripts (`ł`, `ő`,
   `ч`, `Ω`, CJK) and dashes, which readers showed as `?` or other letters; the text

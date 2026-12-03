@@ -55,7 +55,7 @@ impl Phase {
 
     pub fn of(it: &PanelItem) -> Phase {
         match (it.face, it.kind) {
-            (f, _) if f != Face::Plate => Phase::DoorAndWalls,
+            (f, _) if !matches!(f, Face::Plate | Face::Plane(..)) => Phase::DoorAndWalls,
             (_, ItemKind::Cutout) => Phase::Cutouts,
             (_, ItemKind::Rail | ItemKind::Duct | ItemKind::Busbar | ItemKind::MountingPlate) => Phase::Carriers,
             (_, ItemKind::Device) => Phase::Devices,

@@ -8,6 +8,8 @@
 14 · Main low-voltage distribution of an industrial plant	14 · Główna rozdzielnica niskiego napięcia zakładu przemysłowego
 15 · Plant with buildings, levels and a shaft	15 · Instalacja z budynkami, kondygnacjami i szybem
 16 · Office building with roof, stair and installation	16 · Budynek biurowy z dachem, schodami i instalacją
+18 · Cabinet with a plate on stand-offs	18 · Szafa z płytą na kołkach dystansowych
+19-inch parts are mounted from the front or the rear of a rack, not on the {}	Elementy 19-calowe montuje się od przodu lub od tyłu szafy rack, nie na: {}
 2 · Relay with self-holding contact	2 · Przekaźnik z podtrzymaniem
 3 · Star-delta motor starter	3 · Rozrusznik gwiazda-trójkąt
 3/2 directional valve	Zawór rozdzielający 3/2
@@ -989,6 +991,7 @@ Mounting diameter	Średnica montażowa
 Mounting layout	Plan montażu
 Mounting layout pages	Strony planu montażowego
 Mounting marks	Znaczniki montażu
+Mounting plane	Płaszczyzna montażowa
 Mounting position	Położenie montażowe
 Mounting rails go on the walls and the ceiling	Szyny montażowe montuje się na ścianach i suficie
 Mounting site	Miejsce zamocowania
@@ -1228,6 +1231,7 @@ Part note	Uwaga do artykułu
 Part numbers	Numery artykułów
 Part {} is {} in the PLM system (used by {})	Artykuł {} ma w systemie PLM stan {} (używany przez {})
 Partial	Częściowa
+Partition {}	Przegroda {}
 Parts need power-loss data for the temperature-rise verification (IEC 61439-1, 10.10)	Artykuły wymagają danych o stratach mocy do weryfikacji przyrostu temperatury (IEC 61439-1, 10.10)
 Passing NO contact, both directions	Styk zwierny przelotowy, w obu kierunkach
 Passing NO contact, on actuation	Styk zwierny przelotowy, przy zadziałaniu
@@ -1263,6 +1267,7 @@ Plant number	Numer instalacji
 Plant structure after IEC 81346 (functions and locations), page sections, single-line diagram, a pump direct on line and one with frequency converter, PLC cards with digital and analog channels, a sensor plug and the PLC assignment.	Struktura instalacji według IEC 81346 (funkcje i lokalizacje), sekcje stron, schemat jednokreskowy, pompa z rozruchem bezpośrednim i pompa z przemiennikiem częstotliwości, karty PLC z kanałami cyfrowymi i analogowymi, wtyk czujnika i przydział PLC.
 Plastic	Tworzywo sztuczne
 Plastic enclosure	Obudowa z tworzywa sztucznego
+Plate {}	Płyta {}
 Plug connectors with their parts: a sensor on M12 and a valve on M8, a fan and its thermostat on GX16 and GX12 aviation connectors, a buzzer on a D-sub 9 and an operator panel on a ribbon cable between two IDC sockets; the plugs window shows the pin-out of each plug on its mating faces with the wire and core colours.	Złącza z ich częściami: czujnik na M12 i zawór na M8, wentylator i jego termostat na złączach lotniczych GX16 i GX12, brzęczyk na D-sub 9 oraz panel operatora na taśmie między dwoma złączami IDC; okno złączy pokazuje rozkład pinów każdego złącza na jego stronach styku z kolorami przewodów i żył.
 Plug data of {} without pins	Dane wtyku {} bez pinów
 Plug female socket	Gniazdo żeńskie wtyku
@@ -1691,6 +1696,7 @@ Surge protection type	Typ ochrony przeciwprzepięciowej
 Surge protection where required	Ochrona przeciwprzepięciowa tam, gdzie jest wymagana
 Surge protective device	Ogranicznik przepięć
 Surge suppressor	Ogranicznik przepięć
+Swing frame {}	Rama uchylna {}
 Switch, 1-pole (installation)	Łącznik jednobiegunowy (instalacyjny)
 Switch-disconnector (single-line)	Rozłącznik (jednokreskowy)
 Switch-disconnector 1-pole	Rozłącznik 1-biegunowy
@@ -1768,6 +1774,7 @@ The embedded document {} is damaged	Osadzony dokument {} jest uszkodzony
 The file is damaged or not a project of Elektroplanung	Plik jest uszkodzony lub nie jest projektem programu Elektroplanung
 The file is empty	Plik jest pusty
 The file was written by a newer version (format {}): data this version does not know is lost when saving	Plik został zapisany przez nowszą wersję (format {}): dane nieznane tej wersji zostaną utracone podczas zapisywania
+The file was written by a newer version of OpenECraft (format {}) that this version cannot read. Update OpenECraft to open it. ({})	Plik został zapisany przez nowszą wersję OpenECraft (format {}), której ta wersja nie potrafi odczytać. Zaktualizuj OpenECraft, aby go otworzyć. ({})
 The first column must be Key	Pierwsza kolumna musi być Key
 The folder {} already holds the project {}: a split project needs a folder of its own	Folder {} zawiera już projekt {}: projekt podzielony wymaga własnego folderu
 The folder {} holds files that belong to no project ({}): a split project needs a folder of its own	Folder {} zawiera pliki, które nie należą do żadnego projektu ({}): projekt podzielony wymaga własnego folderu
@@ -1798,6 +1805,7 @@ The project was written by a newer version (file layout {})	Projekt został zapi
 The property needs a name	Właściwość wymaga nazwy
 The protective measure is SELV, PELV, electrical separation or none, not {}	Środek ochrony to SELV, PELV, separacja elektryczna lub brak, nie {}
 The pump station built into two bayed floor-standing enclosures: busbar system, rails and ducts, door devices and handles, filter fan, light, PE bar, cable glands, a cable passage, climate calculation, duct fill and 3D routing.	Przepompownia zabudowana w dwóch szeregowanych szafach stojących: system szyn zbiorczych, szyny i korytka, urządzenia na drzwiach i uchwyty, wentylator z filtrem, oświetlenie, szyna PE, dławnice kablowe, przepust kablowy, obliczenia klimatyzacji, zapełnienie korytek i trasowanie 3D.
+The relay circuit of level 2 built into a cabinet on two mounting levels: circuit breaker and terminal strip on the mounting plate, the relay on a plate on stand-offs in front of it with its own mounting rail and cable duct, push buttons and lamps in the door; the wires between the two levels are routed in 3D round the plate and give their lengths, the plate has its own drilling pattern and its stand-offs are drilled into the mounting plate.	Układ przekaźnikowy z poziomu 2 zabudowany w szafie na dwóch poziomach montażowych: wyłącznik nadprądowy i listwa zaciskowa na płycie montażowej, przekaźnik na płycie na kołkach dystansowych przed nią z własną szyną montażową i korytkiem kablowym, przyciski i lampki w drzwiach; przewody między dwoma poziomami są prowadzone w 3D wokół płyty i podają swoje długości, płyta ma własny plan wierceń, a jej kołki dystansowe są wiercone w płycie montażowej.
 The revision is already released	Rewizja jest już wydana
 The revision is not approved	Rewizja nie jest zatwierdzona
 The revision is not in review	Rewizja nie jest w przeglądzie
@@ -2040,6 +2048,7 @@ equals	jest równe
 exhaust	odpowietrzenie
 file format version added	dodano wersję formatu pliku
 filter fan {} m³/h	wentylator z filtrem {} m³/h
+free on the rear	wolne z tyłu
 frozen	zamrożony
 gold	złoty
 green	zielony
@@ -2113,6 +2122,7 @@ white	biały
 working	robocze
 yellow	żółty
 {} (multi-line)	{} (wielokreskowy)
+{} (rear)	{} (tył)
 {} (routed)	{} (poprowadzony)
 {} (set on another wire of this connection)	{} (ustawione na innym przewodzie tego połączenia)
 {} ({}) is not connected to the equipotential bonding	{} ({}) nie jest przyłączone do połączeń wyrównawczych
@@ -2123,6 +2133,12 @@ yellow	żółty
 {} differences taken over	Przejęte różnice: {}
 {} duplicate ids renumbered	Przenumerowano zduplikowane identyfikatory: {}
 {} fits none of the parts of {}	{} nie pasuje do żadnej części {}
+{} from above	{} – widok z góry
+{} from behind	{} – widok z tyłu
+{} from below	{} – widok z dołu
+{} from the front	{} – widok z przodu
+{} from the left	{} – widok z lewej
+{} from the right	{} – widok z prawej
 {} frozen routes changed their length	Zamrożone trasy, które zmieniły długość: {}
 {} has no MTTFd, B10d, PL or PFHd	{} nie ma MTTFd, B10d, PL ani PFHd
 {} has no door or window {}	{} nie ma drzwi ani okna {}
@@ -2136,6 +2152,7 @@ yellow	żółty
 {} is above the last step	{} leży powyżej ostatniego progu
 {} is defined twice	{} zdefiniowano dwukrotnie
 {} is neither the protective device nor a device of the circuit of {}	{} nie jest ani urządzeniem zabezpieczającym, ani urządzeniem obwodu {}
+{} is no cabinet: only cabinets have mounting planes	{} nie jest szafą: tylko szafy mają płaszczyzny montażowe
 {} is no valid name: letters, digits and _, not starting with a digit	{} nie jest prawidłową nazwą: litery, cyfry i _, bez cyfry na początku
 {} is not a busbar machine	{} nie jest maszyną do obróbki szyn
 {} is not a number	{} nie jest liczbą
@@ -2178,6 +2195,7 @@ yellow	żółty
 {} {} cannot be routed: no way that keeps half its thickness clear of everything and bends with its radius of {} mm. Move its ends or make room for it.	{} {} nie może zostać poprowadzony: brak drogi, która zachowuje połowę grubości od wszystkiego i zagina się z promieniem {} mm. Przesuń końce lub zrób miejsce.
 {} {} enters through the bottom: no cable gland in the enclosure	{} {} wchodzi przez dno: brak dławika kablowego w obudowie
 {} {} enters through the roof: no cable gland on the roof, sides or rear	{} {} wchodzi przez dach: brak dławika kablowego na dachu, bokach lub tylnej ścianie
+{} {} finds no way over the hinge of swing frame {}: it is laid the shortest way and may be torn when the frame swings out. Leave room beside the hinge.	{} {} nie znajduje drogi przez zawias ramy uchylnej {}: jest prowadzony najkrótszą drogą i może zostać zerwany, gdy rama się wychyli. Zostaw miejsce obok zawiasu.
 {} {} is routed to the cable entries of its enclosures: they stand in no common room, the way between them is not part of the layout	{} {} jest poprowadzony do wejść kablowych swoich obudów: nie stoją we wspólnym pomieszczeniu, droga między nimi nie należy do układu
 {} {} runs into itself through its control points. It is laid without its control points; move them.	{} {} przecina sam siebie przez swoje punkty pośrednie. Jest prowadzony bez punktów pośrednich; przesuń je.
 {} {} runs to the door: it cannot be led through its control points. Remove them.	{} {} biegnie do drzwi: nie może przechodzić przez swoje punkty pośrednie. Usuń je.
@@ -2250,6 +2268,9 @@ yellow	żółty
 {}: main function placed {} times	{}: funkcja główna umieszczona {} razy
 {}: making capacity {} kA below the peak short-circuit current {} kA	{}: zdolność załączania {} kA poniżej prądu udarowego zwarciowego {} kA
 {}: member of several device groups ({})	{}: członek kilku grup urządzeń ({})
+{}: mounting plane {} blocks the service space in front of {}	{}: płaszczyzna montażowa {} blokuje przestrzeń serwisową przed {}
+{}: mounting plane {} reaches outside the enclosure	{}: płaszczyzna montażowa {} wystaje poza obudowę
+{}: mounting planes {} and {} run into each other	{}: płaszczyzny montażowe {} i {} przenikają się
 {}: mounting problem {}: {}	{}: problem montażowy {}: {}
 {}: no consumption data for {}	{}: brak danych o poborze dla {}
 {}: no jumper part for jumper {} (tech data Jumper of the terminal part)	{}: brak artykułu mostka dla mostka {} (dane techniczne Jumper artykułu zacisku)
@@ -2285,6 +2306,8 @@ yellow	żółty
 {}: string {} of PV array {} reaches {} V at {} °C, more than the {} V {} takes	{}: łańcuch {} instalacji PV {} osiąga {} V przy {} °C, więcej niż {} V, które przyjmuje {}
 {}: string {} of PV array {}: {} has only {} MPP trackers	{}: łańcuch {} instalacji PV {}: {} ma tylko {} trackery MPP
 {}: string {} of PV array {}: {} is no device with PV input data	{}: łańcuch {} instalacji PV {}: {} nie jest urządzeniem z danymi wejścia PV
+{}: swing frame {} cannot swing out: its free edge would hit the side of the cabinet	{}: rama uchylna {} nie może się wychylić: jej swobodna krawędź uderzyłaby w bok szafy
+{}: swing frame {} cannot swing out: {} on its back would hit the side of the cabinet	{}: rama uchylna {} nie może się wychylić: {} na jej tylnej stronie uderzyłby w bok szafy
 {}: terminal {} exists already; a second symbol on that level would be the same terminal	{}: zacisk {} już istnieje; drugi symbol na tym piętrze byłby tym samym zaciskiem
 {}: terminal {} has a level in the project file that is not 1 to 9; it counts as no level	{}: zacisk {} ma w pliku projektu piętro spoza 1 do 9; liczy się jako brak piętra
 {}: terminal {} has its level from the strip; change it there (set_terminal without id), or set it to 1 first	{}: zacisk {} ma piętro z listwy; zmień je tam (set_terminal bez id) albo najpierw ustaw 1
@@ -2328,6 +2351,7 @@ yellow	żółty
 {}: {} inputs used, the module has {}	{}: użyte wejścia: {}, moduł ma {}
 {}: {} is a fluid device, not an electrical one	{}: {} jest urządzeniem płynowym, a nie elektrycznym
 {}: {} is closer than {} mm to a cable duct	{}: {} znajduje się bliżej niż {} mm od kanału kablowego
+{}: {} is closer than {} mm to the edge of mounting plane {}	{}: {} jest bliżej niż {} mm od krawędzi płaszczyzny montażowej {}
 {}: {} is closer than {} mm to the edge of the mounting plate	{}: {} znajduje się bliżej niż {} mm od krawędzi płyty montażowej
 {}: {} is closer to {} than its mounting clearance of {} mm	{}: {} znajduje się bliżej {} niż jego odstęp montażowy {} mm
 {}: {} is higher than the ceiling	{}: {} jest wyższy niż sufit
@@ -2350,6 +2374,7 @@ yellow	żółty
 {}: {} overhangs the end of its mounting rail	{}: {} wystaje poza koniec swojej szyny montażowej
 {}: {} pins used, the plug parts have {}	{}: zajęte piny: {}, artykuły wtyku mają {}
 {}: {} reaches about {} °C at its place, allowed {} °C	{}: {} osiąga w swoim miejscu ok. {} °C, dopuszczalne {} °C
+{}: {} reaches into mounting plane {}	{}: {} wchodzi w płaszczyznę montażową {}
 {}: {} reaches over the joint between the door leaves	{}: {} wystaje poza szczelinę między skrzydłami drzwi
 {}: {} reaches {} of the {} bars of its busbar system	{}: {} sięga {} z {} szyn swojego systemu szyn zbiorczych
 {}: {} rooms, {} doors, {} devices	{}: pomieszczenia: {}, drzwi: {}, urządzenia: {}

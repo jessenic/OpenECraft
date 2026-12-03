@@ -488,6 +488,7 @@ Part number	Artikelnummer	Numéro d'article	Número de artículo
 Part number already exists	Artikelnummer existiert bereits	Le numéro d'article existe déjà	El número de artículo ya existe
 Part picture	Artikelbild	Image de l'article	Imagen del artículo
 Part {}	Artikel {}	Article {}	Artículo {}
+Partition	Trennwand	Séparation	Pared de separación
 Parts	Artikel	Articles	Artículos
 Parts (CSV, JSON, BMEcat, EPLAN XML, EDZ, ZIP)	Artikel (CSV, JSON, BMEcat, EPLAN-XML, EDZ, ZIP)	Articles (CSV, JSON, BMEcat, XML EPLAN, EDZ, ZIP)	Artículos (CSV, JSON, BMEcat, XML de EPLAN, EDZ, ZIP)
 Passed	Bestanden	Conforme	Aprobado
@@ -504,6 +505,8 @@ Pin side	Stiftseite	Côté broche	Lado macho
 Place	Platz	Emplacement	Posición
 Placed wire labels	Platzierte Aderbeschriftungen	Étiquettes de fils placées	Etiquetas de cables colocadas
 Placement scheme	Platzierungsschema	Schéma de placement	Esquema de colocación
+Plate on stand-offs	Platte auf Abstandsbolzen	Plaque sur entretoises	Placa sobre separadores
+Plate standoff	Plattenabstandsbolzen	Entretoise de plaque	Separador de placa
 Plinth	Sockel	Socle	Zócalo
 Plot	Grundstück	Terrain	Parcela
 Plot frame	Plotrahmen	Cadre	Marco
@@ -672,6 +675,7 @@ Socket side	Buchsenseite	Côté douille	Lado hembra
 Solenoid not linked	Magnetspule nicht verknüpft	Bobine non liée	Bobina no vinculada
 Sort by	Sortieren nach	Trier par	Ordenar por
 Source	Quelle	Source	Origen
+Stand-offs	Abstandsbolzen	Entretoises	Separadores
 Standard	Norm	Norme	Norma
 Start	Start	Départ	Inicio
 Start page	Startseite	Page d'accueil	Página de inicio
@@ -690,6 +694,7 @@ Supplier	Lieferant	Fournisseur	Proveedor
 Supply	Versorgung	Approvisionnement	Suministro
 Supply system	Netz	Réseau d'alimentation	Red de alimentación
 Surge arrester	Überspannungsableiter	Parafoudre	Descargador de sobretensiones
+Swing frame	Schwenkrahmen	Cadre pivotant	Bastidor pivotante
 Symbol	Symbol	Symbole	Símbolo
 Symbol key	Symbolschlüssel	Clé du symbole	Clave del símbolo
 Symbolic address	Symbolische Adresse	Adresse symbolique	Dirección simbólica
@@ -824,6 +829,7 @@ the file exists already	die Datei existiert bereits	le fichier existe déjà	el 
 this is a folder	dies ist ein Ordner	c'est un dossier	es una carpeta
 yes	ja	oui	sí
 {} ({})	{} ({})	{} ({})	{} ({})
+{} already has a mounting plane {}	{} hat bereits eine Montageebene {}	{} a déjà un plan de montage {}	{} ya tiene un plano de montaje {}
 {} circuits	{} Stromkreise	{} circuits	{} circuitos
 {} does not stand on the floor: choose a part marked for floor mounting	{} steht nicht auf dem Boden: einen für Bodenmontage gekennzeichneten Artikel wählen	{} ne se pose pas au sol : choisissez un article marqué pour le montage au sol	{} no se apoya en el suelo: elija un artículo marcado para montaje en suelo
 {} exists already	{} existiert bereits	{} existe déjà	{} ya existe

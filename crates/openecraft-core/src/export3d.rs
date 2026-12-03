@@ -85,7 +85,8 @@ fn color(kind: ItemKind) -> [u8; 3] {
 /// Colour of an enclosure component.
 pub fn component_color(role: Role) -> [u8; 3] {
     match role {
-        Role::MountingPlate => [222, 218, 205],
+        Role::MountingPlate | Role::Plane(_) => [222, 218, 205],
+        Role::Standoffs(_) => [140, 144, 150],
         Role::Plinth => [60, 62, 66],
         Role::Body => [150, 155, 162],
         Role::GlandPlate => [175, 178, 184],
@@ -189,6 +190,8 @@ fn kind_role(role: Role) -> &'static str {
         Role::RoomWall(panel::Face::Roof) => "ceiling",
         Role::RoomWall(panel::Face::Inner(..)) => "inner wall",
         Role::RoomWall(_) => "wall",
+        Role::Plane(_) => "mounting plane",
+        Role::Standoffs(_) => "stand-offs",
     }
 }
 

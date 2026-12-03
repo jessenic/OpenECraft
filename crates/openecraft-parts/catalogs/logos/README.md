@@ -19,7 +19,8 @@ was missing, a `<title>` with the manufacturer, comments and metadata removed):
 | `longi` | LONGi | [Longi Silicon Materials logo.png](https://commons.wikimedia.org/wiki/File:Longi_Silicon_Materials_logo.png) | Longi Silicon Materials | Public domain |
 | `loxone` | Loxone | [Loxone.svg](https://commons.wikimedia.org/wiki/File:Loxone.svg) | SofianFadel | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |
 | `phoenix_contact` | Phoenix Contact | [Phoenix Contact Logo.svg](https://commons.wikimedia.org/wiki/File:Phoenix_Contact_Logo.svg) | Unknown authorUnknown author | Public domain |
-| `siemens` | Siemens | [Siemens-logo.svg](https://commons.wikimedia.org/wiki/File:Siemens-logo.svg) | Siemens AG | Public domain |
+| `schneider_electric` | Schneider Electric | [Schneider Electric.svg](https://commons.wikimedia.org/wiki/File:Schneider_Electric_2007.svg) | Siemens AG | Public domain |
+| `siemens` | Siemens | [Siemens-logo.svg](https://commons.wikimedia.org/wiki/File:Siemens-logo.svg) | Unknown authorUnknown author | Public domain |
 | `victron` | Victron Energy | [Victron Energy Logo.svg](https://commons.wikimedia.org/wiki/File:Victron_Energy_Logo.svg) | Lwde | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |
 | `weidmueller` | Weidmüller | [Logo Weidmüller.svg](https://commons.wikimedia.org/wiki/File:Logo_Weidm%C3%BCller.svg) | Unknown authorUnknown author | Public domain |
 

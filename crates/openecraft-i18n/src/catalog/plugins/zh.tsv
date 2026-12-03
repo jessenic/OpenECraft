@@ -3,6 +3,7 @@
 1: the upper / left end of the line goes across to the right / lower arm · 2: to the left / upper arm (default 2)	1：直线的上 / 左端横向通往右 / 下分支 · 2：通往左 / 上分支（默认 2）
 A cable definition needs a start and an end point	电缆定义需要起点和终点
 A copper bar needs at least one segment	铜排至少需要一个段
+A mounting plane cannot be parallel to {}	安装平面不能与 {} 平行
 A new formula {} needs its formula	新公式 {} 需要公式内容
 A page named {} already exists	名为 {} 的页已存在
 A page needs a name	页面需要名称
@@ -22,6 +23,7 @@ Adds a cable gland of its size for every cable that leaves an enclosure and find
 Adds a cable passage to the right neighbour: round cutouts facing each other in both side walls; wires between the enclosures run through it	添加到右侧相邻机柜的电缆过孔：两侧板上相对的圆形开孔；机柜之间的导线从中穿过
 Adds a configurator rule: insert a page macro when the condition holds	添加配置器规则：在条件成立时插入页宏
 Adds a control point to the route of a wire, cable or tube where it runs nearest to the point given: the route is led through its control points, keeping its bend radius and clear of everything	在导线、电缆或管子的布线最接近给定点处添加一个控制点：布线经过其控制点，保持其弯曲半径并避开一切
+Adds a mounting plane to a cabinet: a plate on stand-offs, a partition or a swing frame that carries devices, rails and cable ducts on both sides (faces plane1a, plane1b, ...)	为机柜添加安装平面：支座上的板、隔板或旋转框架，两侧都可安装设备、导轨和线槽（面 plane1a、plane1b、...）
 Adds a node of the field route network (junction, penetration, where an enclosure or device is reached)	添加布线网络的节点（分支点、穿墙点、到达机柜或设备的点）
 Adds a page	添加页
 Adds a planned device to a segment or changes it	向规划段添加或更改已规划设备
@@ -116,6 +118,7 @@ Changes position, face, fastening or anchors of a panel item	更改布局元件�
 Changes the device, connection and terminal tables	更改设备表、连接表和端子表
 Changes the level of a kind of message (code as shown by check)	更改某类消息的级别（代码如 check 所示）
 Changes the name and description of the open project as a template (save_project_template saves it)	更改已打开项目作为模板的名称和描述（由 save_project_template 保存）
+Changes the name, place, size, kind or parts of a mounting plane; what is mounted on it moves with it	更改安装平面的名称、位置、尺寸、类型或部件；安装在其上的内容随之移动
 Changes the properties of a wire	更改导线的属性
 Changes the system, size and components of an enclosure (plinth, bayed sides, gland plate); anchored items follow	更改机柜的系统、尺寸和构件（底座、并柜侧、法兰板）；锚定的元素随之调整
 Check {} failed: {}	检查 {} 失败：{}
@@ -242,6 +245,7 @@ Distance between power and signal or fluid in mm	动力与信号或流体之间�
 Distance from devices, rails and busbars in mm	与设备、导轨和母线的距离 (mm)
 Distance from row to row on a flat roof or freestanding in mm (0: free of shade in winter)	平屋顶或地面安装时的行间距，单位 mm（0：冬季无遮挡）
 Distance from the face in mm (rails: standoff height)	距面的距离 (mm)（导轨：支撑高度）
+Distance from the face it is parallel to in mm (the length of the stand-offs)	与其所平行的面的距离，mm（支座的长度）
 Distance in X (mm)	X 方向距离 (mm)
 Distance in Y (mm)	Y 方向距离 (mm)
 Distance of devices to cable ducts	设备与线槽的距离
@@ -269,6 +273,7 @@ Earth electrode: its name	接地极：其名称
 Earth rod: its length, mm (default 3000)	垂直接地极：长度，mm（默认 3000）
 Earth rod: x of its place in the floor plan of the building, mm	垂直接地极：在建筑物平面图中位置的 x，mm
 Earth rod: z of its place in the floor plan of the building, mm	垂直接地极：在建筑物平面图中位置的 z，mm
+Edge a swing frame is hinged at, seen from the front: left or right	旋转框架的铰链所在边缘，从正面看：left 或 right
 Edge length of the routing grid in mm	布线栅格的边长 (mm)
 Edge the door is hinged at, seen from the front: left or right	从正面看柜门铰链所在的边：left 或 right
 Electrical device tags separated by commas or blanks (empty = remove the links)	电气设备标识符，以逗号或空格分隔（空 = 移除关联）
@@ -295,8 +300,9 @@ Explain a page	解释页
 Explains the circuits and devices of a page	解释页中的回路和设备
 Export name as shown by list_exports	list_exports 显示的导出名称
 Exports the project in a format of list_exports; binary formats (dwg, jt) need an output file	以 list_exports 中的格式导出项目；二进制格式（dwg、jt）需要输出文件
+Face the plane is parallel to: plate, left, right, rear, roof or bottom (a swing frame: plate)	平面所平行的面：plate、left、right、rear、roof 或 bottom（旋转框架：plate）
 Face: plate, door, left, right, rear, roof or bottom	面：plate, door, left, right, rear, roof 或 bottom
-Face: plate, door, left, right, rear, roof or bottom; door_left and door_right for the leaves of a double door	面：plate, door, left, right, rear, roof 或 bottom；双开门的门扇为 door_left 和 door_right
+Face: plate, door, left, right, rear, roof or bottom; door_left and door_right for the leaves of a double door; plane1, plane2, ... for the sheets of the mounting planes	面：plate、door、left、right、rear、roof 或 bottom；双开门的门扇用 door_left 和 door_right；安装平面的板用 plane1、plane2、...
 Field plan: nodes, segments, outlines, routes, bonds and accessories	现场规划：节点、布线段、轮廓、路径、等电位联结和附件
 Figure	指标
 File to write (xlsx)	要写入的文件 (xlsx)
@@ -429,6 +435,7 @@ Largest difference between hole and tool, mm	孔与刀具之间的最大差值�
 Leaves of a double door: their widths from the left, e.g. 275 + 525 (with left or right after a width for its hinge), or their number for leaves of equal width; empty or 1 for one leaf	双开门的门扇：从左起的宽度，例如 275 + 525（宽度后加 left 或 right 指定铰链），或等宽门扇的数量；空或 1 表示单扇
 Left edge from the left end of the wall (seen from inside) in mm	左边缘距墙左端的距离（从内侧看），mm
 Left edge in mm	左边缘（毫米）
+Left edge in the coordinates of the face it is parallel to, mm	左边缘，按其所平行的面的坐标，mm
 Left edge on the face in mm	面上的左边缘 (mm)
 Left edge on the mounting plate in mm	安装板上的左边缘 (mm)
 Left side bayed (no side panel)	左侧并柜（无侧板）
@@ -472,6 +479,7 @@ Lists the hoses and pipes (connections between fluid ports) with medium, nominal
 Lists the items of the panel layout in mounting order with place, size, part and mounting state	按安装顺序列出安装板布局的元件，包括位置、尺寸、部件和安装状态
 Lists the labeling schemes for marking programs (built-in and of the project) and the selected one	列出用于标记程序的标记方案（内置和项目中的）以及所选方案
 Lists the letter-code classes with the letters of their symbols and their code in the project's scheme	列出字母代码类别及其符号的字母和在项目方案中的代码
+Lists the mounting planes of the cabinets with their faces, sheets and stand-offs	列出机柜的安装平面及其面、板和支座
 Lists the page templates (built-in and the project's own)	列出页模板（内置的和项目自己的）
 Lists the pages of the project	列出项目的页
 Lists the placement schemes with their properties and the number of symbols using them	列出放置方案及其属性和使用它们的符号数
@@ -537,6 +545,7 @@ Middle of the PV array in the floor plan of the building (freestanding: in the p
 Milling feed, mm/min	铣削进给，mm/min
 Mirror the symbol	镜像符号
 Mounting height above the floor in mm (default: that of the part)	距地面的安装高度，单位 mm（默认：部件的高度）
+Mounting plane: its name or its number in the cabinet (1 is the first)	安装平面：其名称或在机柜中的编号（1 为第一个）
 Mounting plate size as width and height; empty object restores the centred plate	安装板尺寸（宽度和高度）；空对象恢复居中的安装板
 Mounting size must contain a positive width and height	安装尺寸必须包含正的宽度和高度
 Moves a control point of the route of a wire, cable or tube; the routing reports an error where the route cannot be led through it	移动导线、电缆或管子布线的一个控制点；布线无法经过该点时会报告错误
@@ -558,6 +567,7 @@ Name of the customer rule set to remove	要移除的客户规则集的名称
 Name of the frame	图框名称
 Name of the machine	机器名称
 Name of the main earthing terminal	总接地端子的名称
+Name of the mounting plane	安装平面的名称
 Name of the page	页名称
 Name of the placeholder, e.g. POWER_KW for {POWER_KW}: letters, digits and _	占位符名称，例如 POWER_KW 对应 {POWER_KW}：字母、数字和 _
 Name of the prompt	提示词名称
@@ -705,6 +715,7 @@ Part number of the carrier (per metre)	电缆桥架的部件编号（每米）
 Part number of the conductor (per metre)	导体的部件编号（每米）
 Part number of the downstream device	下级设备的部件编号
 Part number of the hose / tube / pipe	软管 / 管子 / 管道的部件编号
+Part number of the stand-offs of a plate; empty: the stand-off of the catalog as long as the distance	板的支座的部件编号；为空：目录中与距离等长的支座
 Part number of the upstream device	上级设备的部件编号
 Part number, e.g. GEN.LMP-GN-24	部件编号，例如 GEN.LMP-GN-24
 Part number, e.g. GEN.SOCKET-F-UP, GEN.SW-ONOFF-UP, GEN.LAMP-CEILING-LED, GEN.JBOX-UP, GEN.SOCKET-CEE-16-5P	部件编号，例如 GEN.SOCKET-F-UP、GEN.SW-ONOFF-UP、GEN.LAMP-CEILING-LED、GEN.JBOX-UP、GEN.SOCKET-CEE-16-5P
@@ -811,6 +822,7 @@ Remove the scheme from the project	从项目中删除该方案
 Remove unused definitions (default: false)	移除未使用的定义（默认：false）
 Removes a control point of the route of a wire, cable or tube, or all of them	删除导线、电缆或管子布线的一个或所有控制点
 Removes a copper bar	删除铜排
+Removes a mounting plane with everything mounted on it	删除安装平面及其上安装的所有内容
 Removes a node (with its segments and places), segment, place, outline, bonding conductor or accessory	删除节点（连同其布线段和放置）、布线段、放置、轮廓、等电位联结导体或附件
 Removes a parameter or formula of the template	删除模板的参数或公式
 Removes a planned device from a segment	从规划段中删除已规划设备
@@ -924,6 +936,7 @@ Shows the rules of the 3D routing and changes those given: grid, clearance, free
 Shows the rules of the field cable planning and changes those given	显示现场电缆规划规则并更改给定的规则
 Shows the settings of the project check: checks switched off, changed message levels and accepted messages	显示项目检查的设置：已关闭的检查、已更改的消息级别和已接受的消息
 Side of the plug the cable leaves: socket or pin (default: socket)	电缆引出的插头侧：socket 或 pin（默认：socket）
+Side of the rack the part is mounted from: front (default) or rear (on the rear rails)	部件从机架的哪一侧安装：front（默认）或 rear（安装在后导轨上）
 Side the connection comes from: left, right, up or down (default up)	连接进入的一侧：left、right、up 或 down（默认 up）
 Single-line diagrams	单线图
 Single-line pages and their multi-line counterparts	单线页及其对应的多线页
@@ -1036,6 +1049,7 @@ Title block of the pages with this frame that do not choose one; empty: the proj
 Title block to start from when it is new (default: Standard)	新建时作为起点的标题栏（默认：Standard）
 Tools, e.g. D4.2 T1; M5 T21; F10 T30; R22.5 T101; Q92x92 T120	刀具，例如 D4.2 T1; M5 T21; F10 T30; R22.5 T101; Q92x92 T120
 Top edge in mm	上边缘（毫米）
+Top edge in the coordinates of the face it is parallel to, mm	上边缘，按其所平行的面的坐标，mm
 Top edge on the face in mm	面上的上边缘 (mm)
 Top edge on the mounting plate in mm	安装板上的上边缘 (mm)
 Translated line	翻译后的行
@@ -1072,6 +1086,7 @@ Unknown insulation: {}	未知绝缘：{}
 Unknown jump style: {}	未知的跳线样式：{}
 Unknown jumper kind: {}	未知跳线类型：{}
 Unknown jumping wire: {}	未知的跳线导线：{}
+Unknown kind of mounting plane: {}	未知的安装平面类型：{}
 Unknown kind: {}	未知类型：{}
 Unknown labels: {}	未知标签：{}
 Unknown level: {}	未知级别：{}
@@ -1099,6 +1114,7 @@ Unknown segment: {}	未知布线段：{}
 Unknown separator: {}	未知分隔符：{}
 Unknown setting: {}	未知设置：{}
 Unknown shield ends: {}	未知屏蔽端：{}
+Unknown side of a rack: {} (front or rear)	未知的机架侧：{}（front 或 rear）
 Unknown side {} (socket or pin)	未知的侧 {}（socket 或 pin）
 Unknown side: {}	未知方位: {}
 Unknown state: {}	未知状态：{}
@@ -1185,7 +1201,9 @@ node, segment, place, outline, bond or accessory	node, segment, place, outline, 
 numbers or letters	numbers 或 letters
 parallel (on roof hooks), tilted or east_west (flat roofs); freestanding: ground (on posts)	parallel（在屋面挂钩上）、tilted（倾斜）或 east_west（东西向，平屋顶）；地面安装：ground（在立柱上）
 per_section (default: a number once per section) or per_designation (&EFS/1 and &EMA/1)	per_section（默认：每个分节编号一次）或 per_designation (&EFS/1 和 &EMA/1)
+plate (on stand-offs), partition or swing_frame	plate（支座上）、partition 或 swing_frame
 plate, door, left, right, rear, roof or bottom	plate、door、left、right、rear、roof 或 bottom
+plate, door, left, right, rear, roof, bottom or a side of a mounting plane (plane1a, plane1b)	plate、door、left、right、rear、roof、bottom 或安装平面的一侧（plane1a、plane1b）
 plug_in, saddle or wire	plug_in, saddle 或 wire
 profinet, ethercat, ethernet_ip, profibus_dp, modbus_tcp or canopen	profinet、ethercat、ethernet_ip、profibus_dp、modbus_tcp 或 canopen
 project, page, device, function, terminal, plc or cable	project, page, device, function, terminal, plc 或 cable
@@ -1210,6 +1228,7 @@ z of the foot of the rod in the floor plan of the building, mm	接闪杆底部�
 {} exists already: pass merge to make both one identifier	{} 已存在：指定 merge 可将两者合并为一个标识符
 {} has no enclosure bayed to its right side	{} 的右侧没有并柜的机柜
 {} has no enclosure system; give one	{} 没有机柜系统；请指定一个
+{} has no mounting plane {}	{} 没有安装平面 {}
 {} is a built-in frame; give the frame a new name	{} 是内置图框；请为图框指定新名称
 {} is a built-in title block; give the title block a new name	{} 是内置标题栏；请为标题栏指定新名称
 {} is a room already	{} 已经是房间

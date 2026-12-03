@@ -3,6 +3,7 @@
 1: the upper / left end of the line goes across to the right / lower arm · 2: to the left / upper arm (default 2)	1: linjens øverste / venstre ende går på tværs til højre / nederste arm · 2: til venstre / øverste arm (standard 2)
 A cable definition needs a start and an end point	En kabeldefinition kræver et start- og et slutpunkt
 A copper bar needs at least one segment	En kobberskinne skal have mindst ét afsnit
+A mounting plane cannot be parallel to {}	Et monteringsplan kan ikke være parallelt med {}
 A new formula {} needs its formula	En ny formel {} skal have sin formel
 A page named {} already exists	Der findes allerede en side med navnet {}
 A page needs a name	En side skal have et navn
@@ -23,6 +24,7 @@ Adds a cable gland of its size for every cable that leaves an enclosure and find
 Adds a cable passage to the right neighbour: round cutouts facing each other in both side walls; wires between the enclosures run through it	Tilføjer en kabelgennemføring til højre nabo: runde udskæringer over for hinanden i begge sidevægge; ledninger mellem kapslingerne føres igennem den
 Adds a configurator rule: insert a page macro when the condition holds	Tilføjer en konfiguratorregel: Indsæt en sidemakro, når betingelsen er opfyldt
 Adds a control point to the route of a wire, cable or tube where it runs nearest to the point given: the route is led through its control points, keeping its bend radius and clear of everything	Tilføjer et støttepunkt til føringen af en ledning, et kabel eller et rør, hvor den går nærmest det angivne punkt: føringen går gennem sine støttepunkter, holder sin bøjningsradius og holdes fri af alt
+Adds a mounting plane to a cabinet: a plate on stand-offs, a partition or a swing frame that carries devices, rails and cable ducts on both sides (faces plane1a, plane1b, ...)	Føjer et monteringsplan til et skab: en plade på afstandsbolte, en skillevæg eller en svingramme, der bærer apparater, skinner og kabelkanaler på begge sider (flader plane1a, plane1b, ...)
 Adds a node of the field route network (junction, penetration, where an enclosure or device is reached)	Tilføjer en knude i føringsnettet (forgrening, gennemføring, hvor en kapsling eller en enhed nås)
 Adds a page	Tilføjer en side
 Adds a planned device to a segment or changes it	Føjer en planlagt enhed til et segment eller ændrer den
@@ -118,6 +120,7 @@ Changes position, face, fastening or anchors of a panel item	Ændrer position, f
 Changes the device, connection and terminal tables	Ændrer tabellerne over enheder, forbindelser og klemmer
 Changes the level of a kind of message (code as shown by check)	Ændrer niveauet for en type meddelelse (kode som vist af check)
 Changes the name and description of the open project as a template (save_project_template saves it)	Ændrer navn og beskrivelse af det åbne projekt som skabelon (save_project_template gemmer den)
+Changes the name, place, size, kind or parts of a mounting plane; what is mounted on it moves with it	Ændrer navn, plads, størrelse, type eller varer for et monteringsplan; det, der er monteret på det, følger med
 Changes the properties of a wire	Ændrer egenskaberne for en ledning
 Changes the system, size and components of an enclosure (plinth, bayed sides, gland plate); anchored items follow	Ændrer system, størrelse og komponenter for en kapsling (sokkel, sammenbyggede sider, flangeplade); forankrede elementer følger med
 Check {} failed: {}	Kontrol {} mislykkedes: {}
@@ -244,6 +247,7 @@ Distance between power and signal or fluid in mm	Afstand mellem kraft og signal 
 Distance from devices, rails and busbars in mm	Afstand fra enheder, skinner og samleskinner i mm
 Distance from row to row on a flat roof or freestanding in mm (0: free of shade in winter)	Afstand fra række til række på et fladt tag eller jordmonteret i mm (0: skyggefri om vinteren)
 Distance from the face in mm (rails: standoff height)	Afstand fra fladen i mm (skinner: afstandshøjde)
+Distance from the face it is parallel to in mm (the length of the stand-offs)	Afstand fra den flade, det er parallelt med, i mm (afstandsboltenes længde)
 Distance in X (mm)	Afstand i X (mm)
 Distance in Y (mm)	Afstand i Y (mm)
 Distance of devices to cable ducts	Enhedernes afstand til kabelkanaler
@@ -271,6 +275,7 @@ Earth electrode: its name	Jordelektrode: dens navn
 Earth rod: its length, mm (default 3000)	Jordspyd: dets længde, mm (standard 3000)
 Earth rod: x of its place in the floor plan of the building, mm	Jordspyd: x for dets placering i bygningens plan, mm
 Earth rod: z of its place in the floor plan of the building, mm	Jordspyd: z for dets placering i bygningens plan, mm
+Edge a swing frame is hinged at, seen from the front: left or right	Kant, som en svingramme er hængslet i, set forfra: left eller right
 Edge length of the routing grid in mm	Kantlængde for føringsgitteret i mm
 Edge the door is hinged at, seen from the front: left or right	Kanten, døren er hængslet ved, set forfra: left eller right
 Electrical device tags separated by commas or blanks (empty = remove the links)	Elektriske enhedsmærkninger adskilt af kommaer eller mellemrum (tom = fjern tilknytningerne)
@@ -297,8 +302,9 @@ Explain a page	Forklar en side
 Explains the circuits and devices of a page	Forklarer kredsene og enhederne på en side
 Export name as shown by list_exports	Eksportnavn som vist af list_exports
 Exports the project in a format of list_exports; binary formats (dwg, jt) need an output file	Eksporterer projektet i et format fra list_exports; binære formater (dwg, jt) kræver en outputfil
+Face the plane is parallel to: plate, left, right, rear, roof or bottom (a swing frame: plate)	Flade, som planet er parallelt med: plate, left, right, rear, roof eller bottom (en svingramme: plate)
 Face: plate, door, left, right, rear, roof or bottom	Flade: plate, door, left, right, rear, roof eller bottom
-Face: plate, door, left, right, rear, roof or bottom; door_left and door_right for the leaves of a double door	Flade: plate, door, left, right, rear, roof eller bottom; door_left og door_right for fløjene på en dobbeltdør
+Face: plate, door, left, right, rear, roof or bottom; door_left and door_right for the leaves of a double door; plane1, plane2, ... for the sheets of the mounting planes	Flade: plate, door, left, right, rear, roof eller bottom; door_left og door_right for fløjene i en dobbeltdør; plane1, plane2, ... for monteringsplanernes plader
 Field plan: nodes, segments, outlines, routes, bonds and accessories	Feltplan: knuder, afsnit, omrids, føringer, udligning og tilbehør
 Figure	Nøgletal
 File to write (xlsx)	Fil, der skal skrives (xlsx)
@@ -434,6 +440,7 @@ Largest difference between hole and tool, mm	Største forskel mellem hul og vær
 Leaves of a double door: their widths from the left, e.g. 275 + 525 (with left or right after a width for its hinge), or their number for leaves of equal width; empty or 1 for one leaf	Fløje på en dobbeltdør: deres bredder fra venstre, f.eks. 275 + 525 (med left eller right efter en bredde for dens hængsel), eller deres antal for lige brede fløje; tom eller 1 for én fløj
 Left edge from the left end of the wall (seen from inside) in mm	Venstre kant fra væggens venstre ende (set indefra) i mm
 Left edge in mm	Venstre kant i mm
+Left edge in the coordinates of the face it is parallel to, mm	Venstre kant i koordinaterne for den flade, det er parallelt med, mm
 Left edge on the face in mm	Venstre kant på fladen i mm
 Left edge on the mounting plate in mm	Venstre kant på monteringspladen i mm
 Left side bayed (no side panel)	Venstre side sammenbygget (ingen sideplade)
@@ -478,6 +485,7 @@ Lists the hoses and pipes (connections between fluid ports) with medium, nominal
 Lists the items of the panel layout in mounting order with place, size, part and mounting state	Viser elementerne i tavlelayoutet i monteringsrækkefølge med plads, størrelse, artikel og monteringsstatus
 Lists the labeling schemes for marking programs (built-in and of the project) and the selected one	Viser mærkningsskemaerne til mærkningsprogrammer (indbyggede og projektets) og det valgte
 Lists the letter-code classes with the letters of their symbols and their code in the project's scheme	Viser bogstavkodeklasserne med deres symbolers bogstaver og deres kode i projektets skema
+Lists the mounting planes of the cabinets with their faces, sheets and stand-offs	Viser skabenes monteringsplaner med deres flader, plader og afstandsbolte
 Lists the page templates (built-in and the project's own)	Viser sideskabelonerne (indbyggede og projektets egne)
 Lists the pages of the project	Viser projektets sider
 Lists the placement schemes with their properties and the number of symbols using them	Viser placeringsskemaerne med deres egenskaber og antallet af symboler, der bruger dem
@@ -543,6 +551,7 @@ Middle of the PV array in the floor plan of the building (freestanding: in the p
 Milling feed, mm/min	Fræsetilspænding, mm/min
 Mirror the symbol	Spejl symbolet
 Mounting height above the floor in mm (default: that of the part)	Monteringshøjde over gulvet i mm (standard: delens)
+Mounting plane: its name or its number in the cabinet (1 is the first)	Monteringsplan: dets navn eller dets nummer i skabet (1 er det første)
 Mounting plate size as width and height; empty object restores the centred plate	Monteringspladens størrelse som bredde og højde; et tomt objekt gendanner den centrerede plade
 Mounting size must contain a positive width and height	Monteringsstørrelsen skal indeholde en positiv bredde og højde
 Moves a control point of the route of a wire, cable or tube; the routing reports an error where the route cannot be led through it	Flytter et støttepunkt i føringen af en ledning, et kabel eller et rør; føringen melder en fejl, hvor den ikke kan føres gennem det
@@ -564,6 +573,7 @@ Name of the customer rule set to remove	Navn på det kunderegelsæt, der skal fj
 Name of the frame	Rammens navn
 Name of the machine	Maskinens navn
 Name of the main earthing terminal	Navn på hovedjordskinnen
+Name of the mounting plane	Monteringsplanets navn
 Name of the page	Sidens navn
 Name of the placeholder, e.g. POWER_KW for {POWER_KW}: letters, digits and _	Pladsholderens navn, f.eks. POWER_KW for {POWER_KW}: bogstaver, cifre og _
 Name of the prompt	Promptens navn
@@ -712,6 +722,7 @@ Part number of the carrier (per metre)	Kabelbærerens artikelnummer (pr. meter)
 Part number of the conductor (per metre)	Lederens artikelnummer (pr. meter)
 Part number of the downstream device	Artikelnummer for den efterkoblede enhed
 Part number of the hose / tube / pipe	Artikelnummer for slangen / røret / rørledningen
+Part number of the stand-offs of a plate; empty: the stand-off of the catalog as long as the distance	Varenummer for en plades afstandsbolte; tomt: katalogets afstandsbolt i afstandens længde
 Part number of the upstream device	Artikelnummer for den forankoblede enhed
 Part number, e.g. GEN.LMP-GN-24	Artikelnummer, f.eks. GEN.LMP-GN-24
 Part number, e.g. GEN.SOCKET-F-UP, GEN.SW-ONOFF-UP, GEN.LAMP-CEILING-LED, GEN.JBOX-UP, GEN.SOCKET-CEE-16-5P	Varenummer, f.eks. GEN.SOCKET-F-UP, GEN.SW-ONOFF-UP, GEN.LAMP-CEILING-LED, GEN.JBOX-UP, GEN.SOCKET-CEE-16-5P
@@ -818,6 +829,7 @@ Remove the scheme from the project	Fjern skemaet fra projektet
 Remove unused definitions (default: false)	Fjern ubrugte definitioner (standard: false)
 Removes a control point of the route of a wire, cable or tube, or all of them	Fjerner et støttepunkt i føringen af en ledning, et kabel eller et rør, eller dem alle
 Removes a copper bar	Fjerner en kobberskinne
+Removes a mounting plane with everything mounted on it	Fjerner et monteringsplan med alt, hvad der er monteret på det
 Removes a node (with its segments and places), segment, place, outline, bonding conductor or accessory	Fjerner en knude (med dens afsnit og placeringer), et afsnit, en placering, et omrids, en udligningsleder eller tilbehør
 Removes a parameter or formula of the template	Fjerner en parameter eller formel i skabelonen
 Removes a planned device from a segment	Fjerner en planlagt enhed fra et segment
@@ -931,6 +943,7 @@ Shows the rules of the 3D routing and changes those given: grid, clearance, free
 Shows the rules of the field cable planning and changes those given	Viser reglerne for planlægningen af feltkabler og ændrer de angivne
 Shows the settings of the project check: checks switched off, changed message levels and accepted messages	Viser indstillingerne for projektkontrollen: kontroller, der er slået fra, ændrede meddelelsesniveauer og accepterede meddelelser
 Side of the plug the cable leaves: socket or pin (default: socket)	Stikkets side, hvor kablet går ud: socket eller pin (standard: socket)
+Side of the rack the part is mounted from: front (default) or rear (on the rear rails)	Side af racket, som delen monteres fra: front (standard) eller rear (på de bageste profiler)
 Side the connection comes from: left, right, up or down (default up)	Siden forbindelsen kommer fra: left, right, up eller down (standard up)
 Single-line diagrams	Enstregsdiagrammer
 Single-line pages and their multi-line counterparts	Enstregede sider og deres flerstregede modstykker
@@ -1043,6 +1056,7 @@ Title block of the pages with this frame that do not choose one; empty: the proj
 Title block to start from when it is new (default: Standard)	Tegningshoved at tage udgangspunkt i, når det er nyt (standard: Standard)
 Tools, e.g. D4.2 T1; M5 T21; F10 T30; R22.5 T101; Q92x92 T120	Værktøjer, f.eks. D4.2 T1; M5 T21; F10 T30; R22.5 T101; Q92x92 T120
 Top edge in mm	Øverste kant i mm
+Top edge in the coordinates of the face it is parallel to, mm	Øverste kant i koordinaterne for den flade, det er parallelt med, mm
 Top edge on the face in mm	Øverste kant på fladen i mm
 Top edge on the mounting plate in mm	Øverste kant på monteringspladen i mm
 Translated line	Oversat linje
@@ -1079,6 +1093,7 @@ Unknown insulation: {}	Ukendt isolering: {}
 Unknown jump style: {}	Ukendt springstil: {}
 Unknown jumper kind: {}	Ukendt type bro: {}
 Unknown jumping wire: {}	Ukendt springende ledning: {}
+Unknown kind of mounting plane: {}	Ukendt type monteringsplan: {}
 Unknown kind: {}	Ukendt type: {}
 Unknown labels: {}	Ukendte etiketter: {}
 Unknown level: {}	Ukendt niveau: {}
@@ -1106,6 +1121,7 @@ Unknown segment: {}	Ukendt afsnit: {}
 Unknown separator: {}	Ukendt separator: {}
 Unknown setting: {}	Ukendt indstilling: {}
 Unknown shield ends: {}	Ukendte skærmender: {}
+Unknown side of a rack: {} (front or rear)	Ukendt side af et rack: {} (front eller rear)
 Unknown side {} (socket or pin)	Ukendt side {} (socket eller pin)
 Unknown side: {}	Ukendt side: {}
 Unknown state: {}	Ukendt tilstand: {}
@@ -1192,7 +1208,9 @@ node, segment, place, outline, bond or accessory	node, segment, place, outline, 
 numbers or letters	numbers eller letters
 parallel (on roof hooks), tilted or east_west (flat roofs); freestanding: ground (on posts)	parallel (på tagkroge), tilted (skråt) eller east_west (øst-vest, flade tage); jordmonteret: ground (på stolper)
 per_section (default: a number once per section) or per_designation (&EFS/1 and &EMA/1)	per_section (standard: et nummer én gang pr. afsnit) eller per_designation (&EFS/1 og &EMA/1)
+plate (on stand-offs), partition or swing_frame	plate (på afstandsbolte), partition eller swing_frame
 plate, door, left, right, rear, roof or bottom	plate, door, left, right, rear, roof eller bottom
+plate, door, left, right, rear, roof, bottom or a side of a mounting plane (plane1a, plane1b)	plate, door, left, right, rear, roof, bottom eller en side af et monteringsplan (plane1a, plane1b)
 plug_in, saddle or wire	plug_in, saddle eller wire
 profinet, ethercat, ethernet_ip, profibus_dp, modbus_tcp or canopen	profinet, ethercat, ethernet_ip, profibus_dp, modbus_tcp eller canopen
 project, page, device, function, terminal, plc or cable	project, page, device, function, terminal, plc eller cable
@@ -1217,6 +1235,7 @@ z of the foot of the rod in the floor plan of the building, mm	z for stangens fo
 {} exists already: pass merge to make both one identifier	{} findes allerede: angiv merge for at samle begge til én betegnelse
 {} has no enclosure bayed to its right side	{} har ingen kapsling sammenbygget på sin højre side
 {} has no enclosure system; give one	{} har intet kapslingssystem; angiv et
+{} has no mounting plane {}	{} har intet monteringsplan {}
 {} is a built-in frame; give the frame a new name	{} er en indbygget ramme; giv rammen et nyt navn
 {} is a built-in title block; give the title block a new name	{} er et indbygget tegningshoved; giv tegningshovedet et nyt navn
 {} is a room already	{} er allerede et rum

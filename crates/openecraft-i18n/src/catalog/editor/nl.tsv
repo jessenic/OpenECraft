@@ -60,10 +60,12 @@ A drag to the side turns the 3D view the other way round	Slepen opzij draait de 
 A drag up or down tilts the 3D view the other way round	Slepen omhoog of omlaag kantelt de 3D-weergave de andere kant op
 A file of the same name in the folder gets a new version (checked out and in), otherwise the file is added	Een bestand met dezelfde naam in de map krijgt een nieuwe versie (uit- en ingecheckt), anders wordt het bestand toegevoegd
 A folder with one small file per page, device and part instead of one project file, for version control such as git	Een map met één klein bestand per pagina, apparaat en artikel in plaats van één projectbestand, voor versiebeheer zoals git
+A frame behind the door that swings out on its hinges: click the cabinet in the 3D view (or the face shown) to put it in, then drag its grips to move it	Frame achter de deur dat op zijn scharnieren uitzwenkt: klik in de 3D-weergave op de kast (of op het getoonde vlak) om het te plaatsen en sleep daarna de grepen om het te verplaatsen
 A large text across every page, e.g. DRAFT while a revision is being prepared; texts take placeholders, empty: no stamp.	Een grote tekst over elke pagina, bijv. CONCEPT terwijl een revisie wordt voorbereid; teksten nemen plaatshouders, leeg: geen stempel.
 A level on top of the highest one	Een verdieping boven de hoogste
 A local file opens locally, a server project is opened on the project server again	Een lokaal bestand opent lokaal, een serverproject wordt opnieuw op de projectserver geopend
 A local file or a project on the project server	Een lokaal bestand of een project op de projectserver
+A mounting plane on stand-offs: click the mounting plate or a wall of the cabinet in the 3D view (or the face shown) to put it in front of it, then drag its grips to move it	Montagevlak op afstandsbouten: klik in de 3D-weergave op de montageplaat of een wand van de kast (of op het getoonde vlak) om het ervoor te plaatsen en sleep daarna de grepen om het te verplaatsen
 A new enclosure of the same part, bayed at this frame	Een nieuwe behuizing van hetzelfde artikel, aangebouwd bij dit frame
 A new enclosure standing in this room	Een nieuwe behuizing in deze ruimte
 A new project	Een nieuw project
@@ -80,6 +82,7 @@ A reference point at the origin of the plant	Een referentiepunt in de oorsprong 
 A report block generates the pages of a report, e.g. one terminal diagram per strip, and updates them.	Een rapportblok genereert de pagina's van een rapport, bijv. één klemmenplan per klemmenstrook, en werkt ze bij.
 A schematic page 3.1, 3.2, … after the current page, kept as sub-page when renumbering	Een schemapagina 3.1, 3.2, … na de huidige pagina, die bij het opnieuw nummeren een subpagina blijft
 A schematic page per planned device with a page macro that is not in the schematic yet (selected segment, otherwise all)	Een schemapagina per gepland apparaat met een paginamacro dat nog niet in het schema staat (geselecteerd segment, anders alle)
+A sheet that divides the cabinet: click a wall, the roof or the bottom in the 3D view (or the face shown) to put it parallel to it, then drag its grips to move it	Plaat die de kast verdeelt: klik in de 3D-weergave op een wand, het dak of de bodem (of op het getoonde vlak) om ze evenwijdig daaraan te plaatsen en sleep daarna de grepen om ze te verplaatsen
 A split project (.oecp) is a folder with one small file per page, device, part and embedded file, for version control such as git: File › Save as split project.	Een gesplitst project (.oecp) is een map met één klein bestand per pagina, apparaat, artikel en ingesloten bestand, voor versiebeheer zoals git: Bestand › Opslaan als gesplitst project.
 A split project is a folder of files: the browser cannot open it. Convert it to a project file (.oec) or an archive (.oecz) first.	Een gesplitst project is een map met bestanden: de browser kan het niet openen. Converteer het eerst naar een projectbestand (.oec) of een archief (.oecz).
 A template file to pass on; New › From a template file… starts projects from it	Een sjabloonbestand om door te geven; Nieuw › Uit een sjabloonbestand… start er projecten mee
@@ -359,6 +362,7 @@ Choices	Keuzes
 Choices (separated by commas)	Keuzes (gescheiden door komma's)
 Choose	Kiezen
 Choose a baseline, a revision or a project file to compare the project with.	Kies een baseline, een revisie of een projectbestand om het project mee te vergelijken.
+Choose a cabinet first: mounting planes divide its inside.	Kies eerst een kast: montagevlakken verdelen het inwendige ervan.
 Choose a model of the service	Kies een model van de dienst
 Choose a room first: floor-standing parts go on its floor.	Kies eerst een ruimte: vloerstaande artikelen komen op de vloer.
 Choose another project	Ander project kiezen
@@ -389,6 +393,8 @@ Click on a roof of building {}	Klik op een dak van gebouw {}
 Click on a wall	Klik op een wand
 Click on a wire to place the connection definition point	Klik op een draad om het verbindingsdefinitiepunt te plaatsen
 Click on the 4 mm grid	Klik op het raster van 4 mm
+Click on the mounting plate, a wall, the roof or the bottom of the cabinet	Klik op de montageplaat, een wand, het dak of de bodem van de kast
+Click on the mounting plate, a wall, the roof or the bottom: place the mounting plane in front of it · Esc: stop · drag: orbit · wheel: zoom	Klik op de montageplaat, een wand, het dak of de bodem: het montagevlak ervoor plaatsen · Esc: stoppen · slepen: draaien · wiel: zoomen
 Click on the wall: the part goes there at its mounting height	Klik op de wand: het onderdeel komt daar op zijn montagehoogte
 Click or window: add to the selection or take out of it	Klik of venster: aan de selectie toevoegen of eruit halen
 Click start and end point	Klik op begin- en eindpunt
@@ -673,6 +679,7 @@ Distance	Afstand
 Distance from devices, rails and busbars	Afstand tot apparaten, rails en stroomrails
 Distance of signals and fluids from power	Afstand van signalen en fluïda tot vermogen
 Distance of the opening from the left end of the wall, seen from inside the room	Afstand van de opening tot het linkeruiteinde van de wand, gezien vanuit de ruimte
+Distance of the sheet from the face it is parallel to: the length of the stand-offs of a plate	Afstand van de plaat tot het vlak waaraan ze evenwijdig is: de lengte van de afstandsbouten van een plaat
 Distance to cable ducts	Afstand tot kabelgoten
 Distance to the plate edge	Afstand tot de plaatrand
 Distances between classes of items, or classes that may overlap	Afstanden tussen klassen van elementen, of klassen die mogen overlappen
@@ -724,6 +731,7 @@ Drag the contact image of a selected symbol to place it by hand.	Sleep de contac
 Drag the contact image of the selected symbol to place it.	Sleep de contactspiegel van het geselecteerde symbool om deze te plaatsen.
 Drag the core designation or the cable tag of the selected wire to place it.	Sleep de aderaanduiding of de kabelaanduiding van de geselecteerde draad om deze te plaatsen.
 Drag the name or the cross reference of the selected point to place it.	Sleep de naam of de kruisverwijzing van het geselecteerde punt om deze te plaatsen.
+Drag the square: move the mounting plane · the grip in front of it: its distance · the grips on its edges: its size · Del: remove it · click elsewhere: deselect	Het vierkant slepen: het montagevlak verplaatsen · de greep ervoor: de afstand · de grepen op de randen: de grootte · Del: verwijderen · klik ernaast: deselecteren
 Drag the tag of the selected symbol to place it.	Sleep de aanduiding van het geselecteerde symbool om deze te plaatsen.
 Drag: orbit · right/middle or Shift+drag: pan · wheel: zoom at the pointer · double-click: look there · W A S D / arrows, Q E: move · click: select	Slepen: draaien · slepen met rechter-/middelste muisknop of Shift: verschuiven · wiel: zoomen bij de aanwijzer · dubbelklik: daarheen kijken · W A S D / pijltjes, Q E: bewegen · klik: selecteren
 Draw	Tekenen
@@ -781,6 +789,7 @@ Easting, northing	Oostwaarde, noordwaarde
 Eaves	Dakgoot
 Edge length of the routing grid: smaller is finer and slower	Randlengte van het routeringsraster: kleiner is fijner en langzamer
 Edge the door is hinged at, seen from the front: the 3D view opens the door there and the door wires run over it	Rand waaraan de deur scharniert, van voren gezien: de 3D-weergave opent de deur daar en de deurdraden lopen eroverheen
+Edge the swing frame is hinged at, seen from the front: its wires cross to the cabinet there	Rand waaraan het zwenkframe scharniert, van voren gezien: daar gaan de draden over naar de kast
 Edit in table	Bewerken in tabel
 Edit in table…	Bewerken in tabel…
 Edit mode: drag the buildings to their places in the site plan and turn them; a click on a room no longer opens it	Bewerkmodus: sleep de gebouwen naar hun plaats in de situatietekening en draai ze; een klik op een ruimte opent die niet meer
@@ -1008,6 +1017,7 @@ Hide the levels below	De onderliggende niveaus verbergen
 Highest phase unbalance	Hoogste fase-onbalans
 Highest voltage (open circuit at the lowest temperature), mean and lowest voltage (at maximum power at the mean and the highest temperature), current at maximum power, peak power	Hoogste spanning (nullast bij de laagste temperatuur), gemiddelde en laagste spanning (bij maximaal vermogen bij de gemiddelde en de hoogste temperatuur), stroom bij maximaal vermogen, piekvermogen
 Highest: the lowest voltage	Hoogste: de laagste spanning
+Hinge	Scharnier
 Holder distance	Houderafstand
 Holders on the roof	Houders op het dak
 Holders on the walls	Houders aan de muren
@@ -1184,6 +1194,7 @@ Leave out the ceilings of the rooms and the roofs in the 3D view	De plafonds van
 Leave out the covers of all cable ducts in the 3D view: the wires in them are seen	In de 3D-weergave de deksels van alle kabelgoten weglaten: de draden erin zijn zichtbaar
 Leave out the modules of the PV arrays in the 3D view: their rails, roof hooks, mounting bases, earthing and cabling are seen	De modules van de PV-velden in de 3D-weergave weglaten: rails, dakhaken, montagevoeten, aarding en bekabeling worden zichtbaar
 Leave repeated values of the first column blank	Herhaalde waarden van de eerste kolom leeg laten
+Left / top edge	Linker- / bovenrand
 Left button	Linkerknop
 Left edges	Linkerranden
 Left leaf	Linkervleugel
@@ -1319,6 +1330,7 @@ Mounted on	Gemonteerd op
 Mounting assistant: the panel items in mounting order with their place and part	Montageassistent: de elementen van de kastlay-out in montagevolgorde met hun plaats en artikel
 Mounting clearance side by side; parts add theirs (Clearance left / right)	Montageafstand naast elkaar; artikelen voegen hun eigen afstand toe (Clearance left / right)
 Mounting height: {}	Montagehoogte: {}
+Mounting planes	Montagevlakken
 Mounting plate: {} holes, {} cutouts	Montageplaat: {} boringen, {} uitsparingen
 Mounting system	Montagesysteem
 Mouse	Muis
@@ -1390,6 +1402,8 @@ New page after the current one	Nieuwe pagina na de huidige
 New page from template	Nieuwe pagina uit sjabloon
 New page in this section	Nieuwe pagina in deze sectie
 New pages for every group (strip, plug, cable, device …)	Nieuwe pagina's voor elke groep (klemmenstrook, stekker, kabel, apparaat …)
+New partition	Nieuwe scheidingswand
+New plate on stand-offs	Nieuwe plaat op afstandsbouten
 New potential	Nieuwe potentiaal
 New project	Nieuw project
 New project from template	Nieuw project uit sjabloon
@@ -1410,6 +1424,7 @@ New shaft	Nieuwe schacht
 New stair	Nieuwe trap
 New sub-page	Nieuwe subpagina
 New subsection	Nieuwe subsectie
+New swing frame	Nieuw zwenkframe
 New tag for {}	Nieuwe aanduiding voor {}
 New token	Nieuw token
 New zone	Nieuwe zone
@@ -1670,10 +1685,12 @@ Pane menu	Paneelmenu
 Panel wiring report	Rapport kastbedrading
 Panes	Panelen
 Paper	Papier
+Parallel to	Evenwijdig aan
 Parameter	Parameter
 Parameters	Parameters
 Parameters are asked for when a project is started from the template; formulas work out further values. Both fill {NAME} in the texts of the project. A page with a condition (REPORTS=yes) is left out when it does not hold.	Parameters worden gevraagd wanneer een project vanuit de sjabloon wordt gestart; formules berekenen verdere waarden. Beide vullen {NAME} in de teksten van het project. Een pagina met een voorwaarde (REPORTS=yes) wordt weggelaten als de voorwaarde niet geldt.
 Parent section	Bovenliggende sectie
+Part number of the stand-offs for the bill of materials; empty: the stand-off of the catalog as long as the distance	Artikelnummer van de afstandsbouten voor de stuklijst; leeg: de afstandsbout uit de catalogus met de lengte van de afstand
 Part of the device by position	Artikel van het apparaat op positie
 Part of the page designation only (=A1+CAB1&EFS/3): devices do not inherit it. Switching it off removes its codes	Alleen deel van de pagina-aanduiding (=A1+CAB1&EFS/3): apparaten erven het niet. Uitschakelen verwijdert de codes ervan
 Part of the profile: generic types or parts from the parts store	Artikel van het profiel: generieke typen of artikelen uit het artikelbestand
@@ -1748,6 +1765,7 @@ Plant segments with planned devices before the schematic	Installatiesegmenten me
 Plastic cover	Kunststof afdekking
 Plastic covers off	Kunststof afdekkingen eraf
 Plate outline, holes per diameter, cutouts	Plaatcontour, boringen per diameter, uitsparingen
+Plates on stand-offs, partitions and swing frames inside the cabinet: show one of their sides or add a new one	Platen op afstandsbouten, scheidingswanden en zwenkframes in de kast: een van hun zijden tonen of een nieuwe toevoegen
 Plot boundary	Perceelgrens
 Plot boundary drawn: {} m²	Perceelgrens getekend: {} m²
 Plot boundary drawn: {} m²; outside it: {}	Perceelgrens getekend: {} m²; erbuiten: {}
@@ -1891,13 +1909,16 @@ Remove the definition (pages and devices keep the identifier)	De definitie verwi
 Remove the folder from the database	De map uit de database verwijderen
 Remove the language (its translations stay in the dictionary)	De taal verwijderen (de vertalingen blijven in het woordenboek)
 Remove the macro box (its items stay)	Het macrokader verwijderen (de elementen ervan blijven)
+Remove the mounting plane with everything mounted on it	Het montagevlak verwijderen met alles wat erop gemonteerd is
 Remove the value	Waarde verwijderen
 Remove the {} messages no longer reported	De {} niet meer gemelde meldingen verwijderen
 Remove unused	Ongebruikte verwijderen
 Remove unused entries	Ongebruikte items verwijderen
 Remove unused project parts	Ongebruikte projectartikelen verwijderen
+Remove {}	{} verwijderen
 Remove {} old marks	{} oude markeringen verwijderen
 Removes the definitions no page or device uses	Verwijdert de definities die door geen enkele pagina of geen enkel apparaat worden gebruikt
+Removes the mounting plane with everything mounted on it	Verwijdert het montagevlak met alles wat erop gemonteerd is
 Removes the option; its content stays in the project	Verwijdert de optie; de inhoud ervan blijft in het project
 Rename	Naam wijzigen
 Rename device	Apparaat hernoemen
@@ -2293,8 +2314,10 @@ Suggested texts	Voorgestelde teksten
 Sums the column in a row below the last row of the report	Telt de kolom op in een rij onder de laatste rij van het rapport
 Supply and conditions	Voeding en omstandigheden
 Surge protection	Overspanningsbeveiliging
+Swing frames out	Zwenkframes uitgezwenkt
 Swing the enclosure door open or shut (door devices and their wires move with it)	De kastdeur open- of dichtzwaaien (deurapparaten en hun draden zwaaien mee)
 Swing the enclosure door open or shut (door devices and their wires move with it); the angle is in the menu of a right click	De kastdeur open- of dichtzwaaien (deurapparaten en hun draden bewegen mee); de hoek staat in het menu van een rechtsklik
+Swing the swing frames out of the open cabinet or back in: what is mounted on a frame turns with it, its wires up to the hinge	De zwenkframes uit de open kast zwenken of weer terug: wat op een frame gemonteerd is, draait mee, de draden tot aan het scharnier
 Switch off the check \"{}\"	De controle \"{}\" uitschakelen
 Switched off on this computer ({})	Uitgeschakeld op deze computer ({})
 Switches	Schakelaars
@@ -2384,6 +2407,7 @@ The element is drawn only when this text with its placeholders is not empty, e.g
 The enclosure or room shown (its name) and its view: a face, the floor plan or 3D	De getoonde kast of ruimte (de naam) en de weergave ervan: een zijde, de plattegrond of 3D
 The enclosure stands with its left side against the right side of the chosen one; wires run between them through cable passages	De behuizing staat met haar linkerzijde tegen de rechterzijde van de gekozen behuizing; draden lopen ertussen door kabeldoorvoeren
 The endpoint cannot start: {}	Het eindpunt kan niet starten: {}
+The face of the cabinet the sheet is parallel to: its place and its distance are measured on and from that face	Het vlak van de kast waaraan de plaat evenwijdig is: plaats en afstand worden op en vanaf dat vlak gemeten
 The file could not be imported as parts.	Het bestand kon niet als artikelen worden geïmporteerd.
 The file is none of the formats parts are read from: CSV, JSON, BMEcat, EPLAN XML, EDZ or the ZIP package of an enclosure configurator.	Het bestand heeft geen van de formaten waaruit artikelen worden gelezen: CSV, JSON, BMEcat, EPLAN-XML, EDZ of het ZIP-pakket van een behuizingsconfigurator.
 The horizontal wire	De horizontale draad
@@ -2795,8 +2819,10 @@ x y	x y
 {} PLC function texts updated	{} PLC-functieteksten bijgewerkt
 {} Vault items found for the project parts	{} Vault-items gevonden voor de projectartikelen
 {} Vault items found: review the changes in the integration window	{} Vault-items gevonden: beoordeel de wijzigingen in het integratievenster
+{} added	{} toegevoegd
 {} added to building {}	{} toegevoegd aan gebouw {}
 {} added to device {}	{} toegevoegd aan apparaat {}
+{} added: drag its grips to move it	{} toegevoegd: sleep de grepen om het te verplaatsen
 {} addresses changed	{} adressen gewijzigd
 {} air-termination rods	{} opvangstaven
 {} already exists on the project server.	{} bestaat al op de projectserver.
@@ -2933,6 +2959,7 @@ x y	x y
 {} property definitions with {} values including the indexed ones	{} eigenschapsdefinities met {} waarden, inclusief de geïndexeerde
 {} rails	{} rails
 {} records, {} changes, {} conflicts, {} not found in the project	{} records, {} wijzigingen, {} conflicten, {} niet gevonden in het project
+{} removed	{} verwijderd
 {} renamed: {} pages and devices	{} hernoemd: {} pagina's en apparaten
 {} report pages output to {}	{} rapportpagina's uitgevoerd naar {}
 {} routes frozen	{} routes bevroren

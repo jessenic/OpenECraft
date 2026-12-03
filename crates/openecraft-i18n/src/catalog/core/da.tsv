@@ -8,6 +8,8 @@
 14 · Main low-voltage distribution of an industrial plant	14 · Hovedtavle for lavspænding i en industrivirksomhed
 15 · Plant with buildings, levels and a shaft	15 · Anlæg med bygninger, etager og et skakt
 16 · Office building with roof, stair and installation	16 · Kontorbygning med tag, trappe og installation
+18 · Cabinet with a plate on stand-offs	18 · Skab med en plade på afstandsbolte
+19-inch parts are mounted from the front or the rear of a rack, not on the {}	19-tommers dele monteres forfra eller bagfra i et rack, ikke på: {}
 2 · Relay with self-holding contact	2 · Relæ med selvhold
 3 · Star-delta motor starter	3 · Stjerne-trekant-start
 3/2 directional valve	3/2-retningsventil
@@ -988,6 +990,7 @@ Mounting diameter	Monteringsdiameter
 Mounting layout	Monteringslayout
 Mounting layout pages	Sider med monteringslayout
 Mounting marks	Monteringsmarkeringer
+Mounting plane	Monteringsplan
 Mounting position	Monteringsposition
 Mounting rails go on the walls and the ceiling	Monteringsskinner sidder på væggene og loftet
 Mounting site	Monteringssted
@@ -1227,6 +1230,7 @@ Part note	Artikelbemærkning
 Part numbers	Artikelnumre
 Part {} is {} in the PLM system (used by {})	Artikel {} er {} i PLM-systemet (bruges af {})
 Partial	Delvis
+Partition {}	Skillevæg {}
 Parts need power-loss data for the temperature-rise verification (IEC 61439-1, 10.10)	Artikler kræver data for effekttab til verifikation af temperaturstigning (IEC 61439-1, 10.10)
 Passing NO contact, both directions	Impulssluttekontakt, begge retninger
 Passing NO contact, on actuation	Impulssluttekontakt, ved aktivering
@@ -1262,6 +1266,7 @@ Plant number	Anlægsnummer
 Plant structure after IEC 81346 (functions and locations), page sections, single-line diagram, a pump direct on line and one with frequency converter, PLC cards with digital and analog channels, a sensor plug and the PLC assignment.	Anlægsstruktur efter IEC 81346 (funktioner og placeringer), sideafsnit, enstregsdiagram, en pumpe med direkte start og en med frekvensomformer, PLC-kort med digitale og analoge kanaler, et sensorstik og PLC-tildelingen.
 Plastic	Plast
 Plastic enclosure	Plastkapsling
+Plate {}	Plade {}
 Plug connectors with their parts: a sensor on M12 and a valve on M8, a fan and its thermostat on GX16 and GX12 aviation connectors, a buzzer on a D-sub 9 and an operator panel on a ribbon cable between two IDC sockets; the plugs window shows the pin-out of each plug on its mating faces with the wire and core colours.	Stik med deres artikler: en sensor på M12 og en ventil på M8, en ventilator og dens termostat på GX16- og GX12-stik, en summer på et D-sub 9 og et betjeningspanel på et fladkabel mellem to IDC-bøsninger; stikvinduet viser benforbindelsen for hvert stik på dets stiksider med ledernes farver.
 Plug data of {} without pins	Stikdata for {} uden ben
 Plug female socket	Stik hunbøsning
@@ -1688,6 +1693,7 @@ Surge protection type	Type af overspændingsbeskyttelse
 Surge protection where required	Overspændingsbeskyttelse, hvor det kræves
 Surge protective device	Overspændingsbeskyttelse
 Surge suppressor	Overspændingsafleder
+Swing frame {}	Svingramme {}
 Switch, 1-pole (installation)	Afbryder, 1-polet (installation)
 Switch-disconnector (single-line)	Lastadskiller (enstreget)
 Switch-disconnector 1-pole	Lastadskiller 1-polet
@@ -1765,6 +1771,7 @@ The embedded document {} is damaged	Det integrerede dokument {} er beskadiget
 The file is damaged or not a project of Elektroplanung	Filen er beskadiget eller ikke et projekt fra Elektroplanung
 The file is empty	Filen er tom
 The file was written by a newer version (format {}): data this version does not know is lost when saving	Filen er skrevet af en nyere version (format {}): data, som denne version ikke kender, går tabt ved lagring
+The file was written by a newer version of OpenECraft (format {}) that this version cannot read. Update OpenECraft to open it. ({})	Filen er skrevet af en nyere version af OpenECraft (format {}), som denne version ikke kan læse. Opdater OpenECraft for at åbne den. ({})
 The first column must be Key	Den første kolonne skal være Key
 The folder {} already holds the project {}: a split project needs a folder of its own	Mappen {} indeholder allerede projektet {}: et opdelt projekt skal have sin egen mappe
 The folder {} holds files that belong to no project ({}): a split project needs a folder of its own	Mappen {} indeholder filer, der ikke hører til noget projekt ({}): et opdelt projekt skal have sin egen mappe
@@ -1795,6 +1802,7 @@ The project was written by a newer version (file layout {})	Projektet er skrevet
 The property needs a name	Egenskaben skal have et navn
 The protective measure is SELV, PELV, electrical separation or none, not {}	Beskyttelsesforanstaltningen er SELV, PELV, elektrisk adskillelse eller ingen, ikke {}
 The pump station built into two bayed floor-standing enclosures: busbar system, rails and ducts, door devices and handles, filter fan, light, PE bar, cable glands, a cable passage, climate calculation, duct fill and 3D routing.	Pumpestationen bygget ind i to sammenbyggede gulvskabe: skinnesystem, skinner og kabelkanaler, dørkomponenter og greb, filterventilator, lys, PE-skinne, kabelforskruninger, en kabelgennemføring, klimaberegning, kanalfyldning og 3D-føring.
+The relay circuit of level 2 built into a cabinet on two mounting levels: circuit breaker and terminal strip on the mounting plate, the relay on a plate on stand-offs in front of it with its own mounting rail and cable duct, push buttons and lamps in the door; the wires between the two levels are routed in 3D round the plate and give their lengths, the plate has its own drilling pattern and its stand-offs are drilled into the mounting plate.	Relækredsløbet fra niveau 2 indbygget i et skab med to monteringsniveauer: automatsikring og klemrække på monteringspladen, relæet på en plade på afstandsbolte foran den med egen monteringsskinne og kabelkanal, trykknapper og lamper i døren; ledningerne mellem de to niveauer føres i 3D rundt om pladen og giver deres længder, pladen har sit eget boremønster, og dens afstandsbolte bores i monteringspladen.
 The revision is already released	Revisionen er allerede frigivet
 The revision is not approved	Revisionen er ikke godkendt
 The revision is not in review	Revisionen er ikke under gennemsyn
@@ -2036,6 +2044,7 @@ equals	er lig med
 exhaust	udluftning
 file format version added	filformatversion tilføjet
 filter fan {} m³/h	filterventilator {} m³/h
+free on the rear	ledigt bagtil
 frozen	fastlåst
 gold	guld
 green	grøn
@@ -2109,6 +2118,7 @@ white	hvid
 working	arbejds
 yellow	gul
 {} (multi-line)	{} (flerstreget)
+{} (rear)	{} (bag)
 {} (routed)	{} (ført)
 {} (set on another wire of this connection)	{} (angivet på en anden ledning i denne forbindelse)
 {} ({}) is not connected to the equipotential bonding	{} ({}) er ikke tilsluttet potentialudligningen
@@ -2119,6 +2129,12 @@ yellow	gul
 {} differences taken over	{} forskelle overtaget
 {} duplicate ids renumbered	{} dublerede id'er omnummereret
 {} fits none of the parts of {}	{} passer ikke til nogen artikel i {}
+{} from above	{} ovenfra
+{} from behind	{} bagfra
+{} from below	{} nedefra
+{} from the front	{} forfra
+{} from the left	{} fra venstre
+{} from the right	{} fra højre
 {} frozen routes changed their length	{} fastlåste føringer har ændret længde
 {} has no MTTFd, B10d, PL or PFHd	{} har hverken MTTFd, B10d, PL eller PFHd
 {} has no door or window {}	{} har ingen dør eller vindue {}
@@ -2132,6 +2148,7 @@ yellow	gul
 {} is above the last step	{} ligger over det sidste trin
 {} is defined twice	{} er defineret to gange
 {} is neither the protective device nor a device of the circuit of {}	{} er hverken beskyttelsesenheden eller en enhed i gruppen for {}
+{} is no cabinet: only cabinets have mounting planes	{} er ikke et skab: kun skabe har monteringsplaner
 {} is no valid name: letters, digits and _, not starting with a digit	{} er ikke et gyldigt navn: bogstaver, cifre og _, må ikke begynde med et ciffer
 {} is not a busbar machine	{} er ikke en skinnebearbejdningsmaskine
 {} is not a number	{} er ikke et tal
@@ -2174,6 +2191,7 @@ yellow	gul
 {} {} cannot be routed: no way that keeps half its thickness clear of everything and bends with its radius of {} mm. Move its ends or make room for it.	{} {} kan ikke føres: ingen vej, der holder halvdelen af tykkelsen fri af alt og bøjer med radius {} mm. Flyt enderne eller gør plads.
 {} {} enters through the bottom: no cable gland in the enclosure	{} {} føres ind gennem bunden: ingen kabelforskruning i kapslingen
 {} {} enters through the roof: no cable gland on the roof, sides or rear	{} {} føres ind gennem taget: ingen kabelforskruning på tag, sider eller bagside
+{} {} finds no way over the hinge of swing frame {}: it is laid the shortest way and may be torn when the frame swings out. Leave room beside the hinge.	{} {} finder ingen vej over hængslet på svingramme {}: den lægges den korteste vej og kan blive revet over, når rammen svinger ud. Lad der være plads ved siden af hængslet.
 {} {} is routed to the cable entries of its enclosures: they stand in no common room, the way between them is not part of the layout	{} {} er ført til kabelindføringerne i sine kapslinger: de står ikke i et fælles rum, vejen mellem dem er ikke en del af layoutet
 {} {} runs into itself through its control points. It is laid without its control points; move them.	{} {} krydser sig selv gennem sine støttepunkter. Den føres uden sine støttepunkter; flyt dem.
 {} {} runs to the door: it cannot be led through its control points. Remove them.	{} {} går til døren: den kan ikke føres gennem sine støttepunkter. Fjern dem.
@@ -2246,6 +2264,9 @@ yellow	gul
 {}: main function placed {} times	{}: hovedfunktion placeret {} gange
 {}: making capacity {} kA below the peak short-circuit current {} kA	{}: indkoblingsevne {} kA under stødkortslutningsstrømmen {} kA
 {}: member of several device groups ({})	{}: medlem af flere enhedsgrupper ({})
+{}: mounting plane {} blocks the service space in front of {}	{}: monteringsplan {} spærrer servicepladsen foran {}
+{}: mounting plane {} reaches outside the enclosure	{}: monteringsplan {} rager uden for kapslingen
+{}: mounting planes {} and {} run into each other	{}: monteringsplanerne {} og {} går ind i hinanden
 {}: mounting problem {}: {}	{}: monteringsproblem {}: {}
 {}: no consumption data for {}	{}: ingen forbrugsdata for {}
 {}: no jumper part for jumper {} (tech data Jumper of the terminal part)	{}: ingen broartikel til broen {} (tekniske data Jumper for klemmeartiklen)
@@ -2281,6 +2302,8 @@ yellow	gul
 {}: string {} of PV array {} reaches {} V at {} °C, more than the {} V {} takes	{}: streng {} i solcelleanlæg {} når {} V ved {} °C, mere end de {} V, som {} tåler
 {}: string {} of PV array {}: {} has only {} MPP trackers	{}: streng {} i solcelleanlæg {}: {} har kun {} MPP-trackere
 {}: string {} of PV array {}: {} is no device with PV input data	{}: streng {} i solcelleanlæg {}: {} er ingen enhed med PV-indgangsdata
+{}: swing frame {} cannot swing out: its free edge would hit the side of the cabinet	{}: svingramme {} kan ikke svinge ud: dens frie kant ville ramme skabets side
+{}: swing frame {} cannot swing out: {} on its back would hit the side of the cabinet	{}: svingramme {} kan ikke svinge ud: {} på dens bagside ville ramme skabets side
 {}: terminal {} exists already; a second symbol on that level would be the same terminal	{}: klemme {} findes allerede; et andet symbol på den etage ville være den samme klemme
 {}: terminal {} has a level in the project file that is not 1 to 9; it counts as no level	{}: klemme {} har i projektfilen en etage, der ikke er 1 til 9; den regnes som ingen etage
 {}: terminal {} has its level from the strip; change it there (set_terminal without id), or set it to 1 first	{}: klemme {} har sin etage fra rækken; ændr den der (set_terminal uden id) eller sæt den først til 1
@@ -2324,6 +2347,7 @@ yellow	gul
 {}: {} inputs used, the module has {}	{}: {} indgange i brug, modulet har {}
 {}: {} is a fluid device, not an electrical one	{}: {} er en fluidenhed, ikke en elektrisk enhed
 {}: {} is closer than {} mm to a cable duct	{}: {} er tættere end {} mm på en kabelkanal
+{}: {} is closer than {} mm to the edge of mounting plane {}	{}: {} er nærmere end {} mm på kanten af monteringsplan {}
 {}: {} is closer than {} mm to the edge of the mounting plate	{}: {} er tættere end {} mm på kanten af monteringspladen
 {}: {} is closer to {} than its mounting clearance of {} mm	{}: {} er tættere på {} end dennes monteringsafstand på {} mm
 {}: {} is higher than the ceiling	{}: {} er højere end loftet
@@ -2346,6 +2370,7 @@ yellow	gul
 {}: {} overhangs the end of its mounting rail	{}: {} rager ud over enden af sin monteringsskinne
 {}: {} pins used, the plug parts have {}	{}: {} ben i brug, stikartiklerne har {}
 {}: {} reaches about {} °C at its place, allowed {} °C	{}: {} når ca. {} °C på sin plads, tilladt {} °C
+{}: {} reaches into mounting plane {}	{}: {} rager ind i monteringsplan {}
 {}: {} reaches over the joint between the door leaves	{}: {} går hen over fugen mellem dørfløjene
 {}: {} reaches {} of the {} bars of its busbar system	{}: {} når {} af de {} skinner i sit skinnesystem
 {}: {} rooms, {} doors, {} devices	{}: {} rum, {} døre, {} apparater

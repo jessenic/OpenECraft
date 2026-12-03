@@ -329,6 +329,9 @@ fn building_services_route_from_room_to_room() {
     // Batteries and network in the 19-inch rack.
     let rack = l.enclosures.iter().position(crate::panel::is_rack).expect("rack");
     assert_eq!(crate::panel::rack::occupied(&l.enclosures[rack]).len(), 9);
+    // One more from the rear, on the rear rails.
+    let rear = crate::panel::rack::occupied_on(&l.enclosures[rack], crate::panel::Face::Rear);
+    assert_eq!(rear.iter().map(|o| (o.0, o.1)).collect::<Vec<_>>(), vec![(40, 1)]);
     // The BMS cable ends at the CAN port of the battery (a connection point of the
     // part, not the middle of the front); the battery cable carries + and - and parts at
     // both ends: to + and - of the battery, to the fuse F1 and the stud N1 of the
@@ -629,4 +632,43 @@ fn office_installation_plans_draw_both_levels() {
         crate::render::draw_page(&mut t, &prj, &idx, &an, i, &crate::render::Opts::default());
         assert!(t.0.iter().any(|x| x == room) && t.0.iter().any(|x| x == description), "{room} {description} on page {i}");
     }
+}
+
+#[test]
+fn mounting_planes_example_shows_its_wires_and_sheets() {
+    let (prj, an) = checked("mounting_planes");
+    let e = &prj.layout.enclosures[0];
+    let pl = crate::panel::find_plane(e, planes::PLANE).and_then(|id| crate::panel::plane(e, id)).expect("the plate on stand-offs");
+    use crate::panel::Face;
+    let front = Face::Plane(pl.id, 0);
+    // The relay is on the plate; the wires to it are routed in 3D and clear its sheet.
+    let relay = e.items.iter().find(|i| i.tag == "-K1").unwrap();
+    assert_eq!(relay.face, front);
+    let to_relay: Vec<_> = an.wiring.iter().filter(|w| crate::routing3d::on_plane(&prj.layout, w)).collect();
+    assert!(to_relay.len() >= 4, "{}", to_relay.len());
+    for w in &to_relay {
+        assert!(w.length > 100.0 && w.length < 3000.0, "{} {} {}", w.from, w.to, w.length);
+    }
+    // Those from the mounting plate go round the plate: up to its level and none
+    // through its sheet.
+    let sheet = crate::panel::sheet_box(e, pl);
+    let in_3d: Vec<_> = an.routing.items.iter().filter(|i| i.wire.and_then(|wi| an.wiring.get(wi)).is_some_and(|w| crate::routing3d::wire_in_3d(&prj.layout, w))).collect();
+    assert!(in_3d.len() >= 4, "{}", in_3d.len());
+    for it in &in_3d {
+        assert!(it.routed(), "{} {:?}", it.label, it.status);
+        assert!(it.points.iter().any(|q| q[2] > sheet.1[2]), "{}: {:?}", it.label, it.points);
+        let through = it.points.windows(2).any(|s| {
+            (0..=20).any(|k| {
+                let q: Vec<f32> = (0..3).map(|i| s[0][i] + (s[1][i] - s[0][i]) * k as f32 / 20.0).collect();
+                (0..3).all(|i| q[i] > sheet.0[i] + 0.5 && q[i] < sheet.1[i] - 0.5)
+            })
+        });
+        assert!(!through, "{}: {:?}", it.label, it.points);
+    }
+    // The plate is a sheet of its own in the drilling patterns; its stand-offs are in
+    // the mounting plate.
+    let patterns = crate::production::drilling(e, &prj.parts);
+    assert!(patterns.iter().any(|f| f.face == front));
+    assert_eq!(crate::production::holes_on(e, &prj.parts, Face::Plate).iter().filter(|h| h.item == pl.id).count(), 4);
+    assert!(crate::panel::validate(&prj, e).is_empty(), "{:#?}", crate::panel::validate(&prj, e));
 }

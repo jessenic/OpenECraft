@@ -63,3 +63,49 @@ fn file_refs_read_only_the_files_of_the_part_and_its_history() {
     assert!(db.file_refs("B").unwrap().is_empty());
     assert!(db.file_refs("missing").unwrap().is_empty());
 }
+
+#[test]
+fn unused_files_are_found_in_one_pass_over_parts_and_history() {
+    let mut db = SqliteBackend::in_memory().unwrap();
+    let hash = |s: &str| crate::auth::sha256_hex(s.as_bytes());
+    let (in_part, in_history, unused) = (hash("part"), hash("history"), hash("unused"));
+    // Stored as text inside the data, next to other hex digits.
+    let part = Part { number: "A".into(), note: format!("ab{in_part}cd"), ..Default::default() };
+    let old = Part { number: "B".into(), note: in_history.clone(), ..Default::default() };
+    let history = vec![Snapshot { number: "B".into(), entry: HistoryEntry::default(), part: Some(old) }];
+    db.commit(Change { revision: 1, parts: vec![part], history, ..Default::default() }).unwrap();
+    let ids = vec![in_part, in_history, unused.clone(), "plain-id".into(), "A".into()];
+    // Ids other than content hashes are searched for as text ("A" is the part number).
+    assert_eq!(db.unused_files(&ids).unwrap(), vec![unused, "plain-id".to_string()]);
+}
+
+#[test]
+fn attached_files_of_parts_and_their_history_are_kept() {
+    let path = temp_file("attached.sqlite");
+    let mut store = Store::with_backend(Box::new(SqliteBackend::open(&path).unwrap()), Vec::new()).unwrap();
+    store.put_parts("u", vec![Part { number: "A".into(), ..Default::default() }, Part { number: "B".into(), ..Default::default() }]).unwrap();
+    store.attach("u", "A", "a.pdf", None, b"current".to_vec()).unwrap();
+    store.attach("u", "B", "b.pdf", None, b"old".to_vec()).unwrap();
+    let b = store.get("B").unwrap().unwrap();
+    let old = b.attachments[0].id.clone();
+    // B drops its file; only the history snapshot still names it.
+    store.put_parts("u", vec![Part { attachments: Vec::new(), ..b }]).unwrap();
+    let current = store.get("A").unwrap().unwrap().attachments[0].id.clone();
+    drop(store);
+    let db = SqliteBackend::open(&path).unwrap();
+    let unused = crate::auth::sha256_hex(b"unused");
+    assert_eq!(db.unused_files(&[current, old, unused.clone()]).unwrap(), vec![unused]);
+    drop(db);
+    std::fs::remove_dir_all(path.parent().unwrap()).ok();
+}
+
+#[test]
+fn many_files_are_checked_quickly() {
+    let mut db = SqliteBackend::in_memory().unwrap();
+    let ids: Vec<String> = (0..3000).map(|i| crate::auth::sha256_hex(i.to_string().as_bytes())).collect();
+    let parts = (0..3000).map(|i| Part { number: format!("P{i}"), note: ids[i].clone() + &"x".repeat(2000), ..Default::default() }).collect();
+    db.commit(Change { revision: 1, parts, ..Default::default() }).unwrap();
+    let started = std::time::Instant::now();
+    assert!(db.unused_files(&ids).unwrap().is_empty());
+    assert!(started.elapsed() < std::time::Duration::from_secs(10), "{:?}", started.elapsed());
+}

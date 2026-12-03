@@ -60,10 +60,12 @@ A drag to the side turns the 3D view the other way round	Перетаскива�
 A drag up or down tilts the 3D view the other way round	Перетаскивание вверх или вниз наклоняет 3D-вид в обратную сторону
 A file of the same name in the folder gets a new version (checked out and in), otherwise the file is added	Одноимённый файл в папке получает новую версию (извлекается и возвращается), иначе файл добавляется
 A folder with one small file per page, device and part instead of one project file, for version control such as git	Папка с одним небольшим файлом на каждую страницу, устройство и изделие вместо одного файла проекта, для систем контроля версий, таких как git
+A frame behind the door that swings out on its hinges: click the cabinet in the 3D view (or the face shown) to put it in, then drag its grips to move it	Рама за дверью, поворачивающаяся на петлях: щёлкните по шкафу в 3D-виде (или по показанной поверхности), чтобы установить её, затем перетащите маркеры, чтобы переместить
 A large text across every page, e.g. DRAFT while a revision is being prepared; texts take placeholders, empty: no stamp.	Крупный текст поперёк каждого листа, например ЧЕРНОВИК, пока готовится изменение; тексты принимают заполнители, пусто: без штампа.
 A level on top of the highest one	Этаж над самым верхним
 A local file opens locally, a server project is opened on the project server again	Локальный файл открывается локально, проект с сервера снова открывается на сервере проектов
 A local file or a project on the project server	Локальный файл или проект на сервере проектов
+A mounting plane on stand-offs: click the mounting plate or a wall of the cabinet in the 3D view (or the face shown) to put it in front of it, then drag its grips to move it	Монтажная плоскость на стойках: щёлкните в 3D-виде по монтажной панели или стенке шкафа (или по показанной поверхности), чтобы разместить её перед ней, затем перетащите маркеры, чтобы переместить
 A new enclosure of the same part, bayed at this frame	Новый шкаф того же изделия, пристроенный у этой рамки
 A new enclosure standing in this room	Новый корпус в этом помещении
 A new project	Новый проект
@@ -80,6 +82,7 @@ A reference point at the origin of the plant	Опорная точка в нач
 A report block generates the pages of a report, e.g. one terminal diagram per strip, and updates them.	Блок отчёта создаёт листы отчёта, например одну схему клемм на колодку, и обновляет их.
 A schematic page 3.1, 3.2, … after the current page, kept as sub-page when renumbering	Лист схемы 3.1, 3.2, … после текущего листа, при перенумерации остаётся подлистом
 A schematic page per planned device with a page macro that is not in the schematic yet (selected segment, otherwise all)	Лист схемы для каждого запланированного устройства с макросом листа, которого ещё нет на схеме (выбранный сегмент, иначе все)
+A sheet that divides the cabinet: click a wall, the roof or the bottom in the 3D view (or the face shown) to put it parallel to it, then drag its grips to move it	Лист, разделяющий шкаф: щёлкните в 3D-виде по стенке, крыше или дну (или по показанной поверхности), чтобы разместить его параллельно ей, затем перетащите маркеры, чтобы переместить
 A split project (.oecp) is a folder with one small file per page, device, part and embedded file, for version control such as git: File › Save as split project.	Разделённый проект (.oecp) — это папка с одним небольшим файлом на каждую страницу, устройство, изделие и встроенный файл, для систем контроля версий, таких как git: Файл › Сохранить как разделённый проект.
 A split project is a folder of files: the browser cannot open it. Convert it to a project file (.oec) or an archive (.oecz) first.	Разделённый проект — это папка с файлами: браузер не может её открыть. Сначала преобразуйте его в файл проекта (.oec) или архив (.oecz).
 A template file to pass on; New › From a template file… starts projects from it	Файл шаблона для передачи другим; Создать › Из файла шаблона… создаёт из него проекты
@@ -359,6 +362,7 @@ Choices	Варианты выбора
 Choices (separated by commas)	Варианты выбора (через запятую)
 Choose	Выбрать
 Choose a baseline, a revision or a project file to compare the project with.	Выберите базовую версию, ревизию или файл проекта для сравнения с проектом.
+Choose a cabinet first: mounting planes divide its inside.	Сначала выберите шкаф: монтажные плоскости делят его внутреннее пространство.
 Choose a model of the service	Выберите модель службы
 Choose a room first: floor-standing parts go on its floor.	Сначала выберите помещение: напольные изделия ставятся на его пол.
 Choose another project	Выбрать другой проект
@@ -389,6 +393,8 @@ Click on a roof of building {}	Щёлкните по крыше здания {}
 Click on a wall	Щёлкните по стене
 Click on a wire to place the connection definition point	Щёлкните провод, чтобы разместить точку определения соединения
 Click on the 4 mm grid	Щёлкните по сетке 4 мм
+Click on the mounting plate, a wall, the roof or the bottom of the cabinet	Щёлкните по монтажной панели, стенке, крыше или дну шкафа
+Click on the mounting plate, a wall, the roof or the bottom: place the mounting plane in front of it · Esc: stop · drag: orbit · wheel: zoom	Щёлкните по монтажной панели, стенке, крыше или дну: разместить перед ней монтажную плоскость · Esc: завершить · перетаскивание: вращение · колесо: масштаб
 Click on the wall: the part goes there at its mounting height	Щёлкните по стене: изделие встанет там на свою высоту монтажа
 Click or window: add to the selection or take out of it	Щелчок или рамка: добавить к выбору или убрать из него
 Click start and end point	Щёлкните начальную и конечную точки
@@ -672,6 +678,7 @@ Distance	Расстояние
 Distance from devices, rails and busbars	Расстояние от устройств, реек и шин
 Distance of signals and fluids from power	Расстояние сигнальных линий и гидропневматики от силовых
 Distance of the opening from the left end of the wall, seen from inside the room	Расстояние проёма от левого конца стены, если смотреть изнутри помещения
+Distance of the sheet from the face it is parallel to: the length of the stand-offs of a plate	Расстояние от листа до поверхности, которой он параллелен: длина стоек панели
 Distance to cable ducts	Расстояние до кабельных каналов
 Distance to the plate edge	Расстояние до края панели
 Distances between classes of items, or classes that may overlap	Расстояния между классами элементов или классы, которые могут перекрываться
@@ -723,6 +730,7 @@ Drag the contact image of a selected symbol to place it by hand.	Перетащ�
 Drag the contact image of the selected symbol to place it.	Перетащите зеркало контактов выбранного символа, чтобы разместить его.
 Drag the core designation or the cable tag of the selected wire to place it.	Перетащите обозначение жилы или обозначение кабеля выбранного провода, чтобы разместить их.
 Drag the name or the cross reference of the selected point to place it.	Перетащите имя или перекрёстную ссылку выбранной точки, чтобы разместить их.
+Drag the square: move the mounting plane · the grip in front of it: its distance · the grips on its edges: its size · Del: remove it · click elsewhere: deselect	Перетаскивание квадрата: перемещение монтажной плоскости · маркер перед ней: расстояние · маркеры на краях: размер · Del: удалить · щелчок в стороне: снять выбор
 Drag the tag of the selected symbol to place it.	Перетащите обозначение выбранного символа, чтобы разместить его.
 Drag: orbit · right/middle or Shift+drag: pan · wheel: zoom at the pointer · double-click: look there · W A S D / arrows, Q E: move · click: select	Перетаскивание: вращение · перетаскивание правой/средней кнопкой или с Shift: сдвиг · колесо: масштаб у указателя · двойной щелчок: посмотреть туда · W A S D / стрелки, Q E: движение · щелчок: выбор
 Draw	Рисовать
@@ -780,6 +788,7 @@ Easting, northing	Восточная, северная координата
 Eaves	Карниз
 Edge length of the routing grid: smaller is finer and slower	Длина ребра сетки прокладки: чем меньше, тем точнее и медленнее
 Edge the door is hinged at, seen from the front: the 3D view opens the door there and the door wires run over it	Край, на котором навешена дверь, вид спереди: 3D-вид открывает дверь там, и провода двери проходят через него
+Edge the swing frame is hinged at, seen from the front: its wires cross to the cabinet there	Край, на котором навешена поворотная рама, вид спереди: там её провода переходят в шкаф
 Edit in table	Изменить в таблице
 Edit in table…	Изменить в таблице…
 Edit mode: drag the buildings to their places in the site plan and turn them; a click on a room no longer opens it	Режим правки: перетаскивайте здания на их места на ситуационном плане и поворачивайте их; щелчок по помещению больше не открывает его
@@ -1007,6 +1016,7 @@ Hide the levels below	Скрыть нижние уровни
 Highest phase unbalance	Наибольшая несимметрия фаз
 Highest voltage (open circuit at the lowest temperature), mean and lowest voltage (at maximum power at the mean and the highest temperature), current at maximum power, peak power	Наибольшее напряжение (холостого хода при самой низкой температуре), среднее и наименьшее напряжение (при максимальной мощности при средней и самой высокой температуре), ток при максимальной мощности, пиковая мощность
 Highest: the lowest voltage	Наивысшая: наименьшее напряжение
+Hinge	Петля
 Holder distance	Шаг держателей
 Holders on the roof	Держатели на крыше
 Holders on the walls	Держатели на стенах
@@ -1183,6 +1193,7 @@ Leave out the ceilings of the rooms and the roofs in the 3D view	Скрыть п
 Leave out the covers of all cable ducts in the 3D view: the wires in them are seen	В 3D-виде не показывать крышки всех кабельных каналов: провода в них становятся видны
 Leave out the modules of the PV arrays in the 3D view: their rails, roof hooks, mounting bases, earthing and cabling are seen	Не показывать модули фотоэлектрических полей в 3D-виде: видны рейки, кровельные крюки, опоры, заземление и кабели
 Leave repeated values of the first column blank	Не повторять одинаковые значения первого столбца
+Left / top edge	Левый / верхний край
 Left button	Левая кнопка
 Left edges	По левому краю
 Left leaf	Левая створка
@@ -1318,6 +1329,7 @@ Mounted on	Установлено на
 Mounting assistant: the panel items in mounting order with their place and part	Помощник монтажа: элементы компоновки в порядке монтажа с местом и изделием
 Mounting clearance side by side; parts add theirs (Clearance left / right)	Монтажный зазор при установке рядом; изделия добавляют свой (Clearance left / right)
 Mounting height: {}	Высота монтажа: {}
+Mounting planes	Монтажные плоскости
 Mounting plate: {} holes, {} cutouts	Монтажная панель: отверстий – {}, вырезов – {}
 Mounting system	Монтажная система
 Mouse	Мышь
@@ -1389,6 +1401,8 @@ New page after the current one	Новый лист после текущего
 New page from template	Новый лист из шаблона
 New page in this section	Новый лист в этом разделе
 New pages for every group (strip, plug, cable, device …)	Новые листы для каждой группы (колодка, штекер, кабель, устройство …)
+New partition	Новая перегородка
+New plate on stand-offs	Новая панель на стойках
 New potential	Новый потенциал
 New project	Новый проект
 New project from template	Новый проект из шаблона
@@ -1409,6 +1423,7 @@ New shaft	Новая шахта
 New stair	Новая лестница
 New sub-page	Новый подлист
 New subsection	Новый подраздел
+New swing frame	Новая поворотная рама
 New tag for {}	Новое обозначение для {}
 New token	Новый маркер
 New zone	Новая зона
@@ -1669,10 +1684,12 @@ Pane menu	Меню панели
 Panel wiring report	Отчёт о монтаже проводов шкафа
 Panes	Панели
 Paper	Бумага
+Parallel to	Параллельно
 Parameter	Параметр
 Parameters	Параметры
 Parameters are asked for when a project is started from the template; formulas work out further values. Both fill {NAME} in the texts of the project. A page with a condition (REPORTS=yes) is left out when it does not hold.	Параметры запрашиваются при создании проекта из шаблона; формулы вычисляют дальнейшие значения. И те, и другие заполняют {NAME} в текстах проекта. Лист с условием (REPORTS=yes) исключается, если условие не выполняется.
 Parent section	Родительский раздел
+Part number of the stand-offs for the bill of materials; empty: the stand-off of the catalog as long as the distance	Артикул стоек для спецификации; пусто: стойка из каталога длиной, равной расстоянию
 Part of the device by position	Изделие устройства по позиции
 Part of the page designation only (=A1+CAB1&EFS/3): devices do not inherit it. Switching it off removes its codes	Только часть обозначения листа (=A1+CAB1&EFS/3): устройства его не наследуют. Отключение удаляет его коды
 Part of the profile: generic types or parts from the parts store	Изделие профиля: универсальные типы или изделия из базы изделий
@@ -1747,6 +1764,7 @@ Plant segments with planned devices before the schematic	Сегменты уст
 Plastic cover	Пластиковая крышка
 Plastic covers off	Пластиковые крышки сняты
 Plate outline, holes per diameter, cutouts	Контур панели, отверстия по диаметрам, вырезы
+Plates on stand-offs, partitions and swing frames inside the cabinet: show one of their sides or add a new one	Панели на стойках, перегородки и поворотные рамы внутри шкафа: показать одну из их сторон или добавить новую
 Plot boundary	Граница участка
 Plot boundary drawn: {} m²	Граница участка нарисована: {} м²
 Plot boundary drawn: {} m²; outside it: {}	Граница участка нарисована: {} м²; за ней: {}
@@ -1890,13 +1908,16 @@ Remove the definition (pages and devices keep the identifier)	Удалить о�
 Remove the folder from the database	Удалить папку из базы данных
 Remove the language (its translations stay in the dictionary)	Удалить язык (его переводы остаются в словаре)
 Remove the macro box (its items stay)	Удалить рамку макроса (её элементы остаются)
+Remove the mounting plane with everything mounted on it	Удалить монтажную плоскость со всем, что на ней смонтировано
 Remove the value	Удалить значение
 Remove the {} messages no longer reported	Удалить сообщения, которые больше не выдаются ({})
 Remove unused	Удалить неиспользуемые
 Remove unused entries	Удалить неиспользуемые записи
 Remove unused project parts	Удалить неиспользуемые изделия проекта
+Remove {}	Удалить: {}
 Remove {} old marks	Удалить старые отметки ({})
 Removes the definitions no page or device uses	Удаляет определения, которые не используются ни одним листом или устройством
+Removes the mounting plane with everything mounted on it	Удаляет монтажную плоскость со всем, что на ней смонтировано
 Removes the option; its content stays in the project	Удаляет опцию; её содержимое остаётся в проекте
 Rename	Переименовать
 Rename device	Переименовать устройство
@@ -2292,8 +2313,10 @@ Suggested texts	Предлагаемые тексты
 Sums the column in a row below the last row of the report	Суммирует столбец в строке под последней строкой отчёта
 Supply and conditions	Питание и условия
 Surge protection	Защита от перенапряжений
+Swing frames out	Поворотные рамы выдвинуты
 Swing the enclosure door open or shut (door devices and their wires move with it)	Открыть или закрыть дверь корпуса (устройства на двери и их провода поворачиваются вместе с ней)
 Swing the enclosure door open or shut (door devices and their wires move with it); the angle is in the menu of a right click	Открыть или закрыть дверь шкафа (устройства на двери и их провода движутся вместе с ней); угол — в меню правого щелчка
+Swing the swing frames out of the open cabinet or back in: what is mounted on a frame turns with it, its wires up to the hinge	Повернуть поворотные рамы из открытого шкафа или обратно: всё, что смонтировано на раме, поворачивается с ней, её провода — до петли
 Switch off the check \"{}\"	Отключить проверку «{}»
 Switched off on this computer ({})	Отключено на этом компьютере ({})
 Switches	Выключатели
@@ -2383,6 +2406,7 @@ The element is drawn only when this text with its placeholders is not empty, e.g
 The enclosure or room shown (its name) and its view: a face, the floor plan or 3D	Показанный шкаф или помещение (его имя) и его вид: сторона, план или 3D
 The enclosure stands with its left side against the right side of the chosen one; wires run between them through cable passages	Шкаф стоит левой стороной к правой стороне выбранного; провода проходят между ними через кабельные проходы
 The endpoint cannot start: {}	Конечная точка не может запуститься: {}
+The face of the cabinet the sheet is parallel to: its place and its distance are measured on and from that face	Поверхность шкафа, которой параллелен лист: его положение и расстояние измеряются на этой поверхности и от неё
 The file could not be imported as parts.	Не удалось импортировать файл как изделия.
 The file is none of the formats parts are read from: CSV, JSON, BMEcat, EPLAN XML, EDZ or the ZIP package of an enclosure configurator.	Файл не относится ни к одному из форматов, из которых читаются изделия: CSV, JSON, BMEcat, EPLAN XML, EDZ или ZIP-пакет конфигуратора корпусов.
 The horizontal wire	Горизонтальный провод
@@ -2794,8 +2818,10 @@ x y	x y
 {} PLC function texts updated	Обновлено текстов функций ПЛК: {}
 {} Vault items found for the project parts	Найдено элементов Vault для изделий проекта: {}
 {} Vault items found: review the changes in the integration window	Найдено элементов Vault: {}; проверьте изменения в окне интеграции
+{} added	Добавлено: {}
 {} added to building {}	{} добавлен к зданию {}
 {} added to device {}	{} добавлено к устройству {}
+{} added: drag its grips to move it	Добавлено: {}. Перетащите маркеры, чтобы переместить
 {} addresses changed	Изменено адресов: {}
 {} air-termination rods	Молниеприёмных стержней: {}
 {} already exists on the project server.	{} уже существует на сервере проектов.
@@ -2932,6 +2958,7 @@ x y	x y
 {} property definitions with {} values including the indexed ones	Определений свойств: {}, значений (включая индексированные): {}
 {} rails	Рейки: {}
 {} records, {} changes, {} conflicts, {} not found in the project	Записей: {}, изменений: {}, конфликтов: {}, не найдено в проекте: {}
+{} removed	Удалено: {}
 {} renamed: {} pages and devices	{} переименован: листов и устройств – {}
 {} report pages output to {}	Выведено листов отчётов: {} в {}
 {} routes frozen	Зафиксировано трасс: {}

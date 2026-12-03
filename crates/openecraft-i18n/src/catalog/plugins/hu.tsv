@@ -3,6 +3,7 @@
 1: the upper / left end of the line goes across to the right / lower arm · 2: to the left / upper arm (default 2)	1: a vonal felső / bal vége keresztben a jobb / alsó ágba megy · 2: a bal / felső ágba (alapértelmezés 2)
 A cable definition needs a start and an end point	A kábeldefinícióhoz kezdő- és végpont szükséges
 A copper bar needs at least one segment	A rézsínhez legalább egy szakasz szükséges
+A mounting plane cannot be parallel to {}	Szerelősík nem lehet párhuzamos ezzel: {}
 A new formula {} needs its formula	Az új {} képlethez meg kell adni a képletet
 A page named {} already exists	Már létezik {} nevű oldal
 A page needs a name	Az oldalnak nevet kell adni
@@ -23,6 +24,7 @@ Adds a cable gland of its size for every cable that leaves an enclosure and find
 Adds a cable passage to the right neighbour: round cutouts facing each other in both side walls; wires between the enclosures run through it	Kábelátvezetést ad hozzá a jobb oldali szomszédhoz: egymással szemben lévő kerek kivágások mindkét oldalfalban; a szekrények közötti vezetékek ezen át futnak
 Adds a configurator rule: insert a page macro when the condition holds	Konfigurátorszabályt ad hozzá: oldalmakró beszúrása, ha a feltétel teljesül
 Adds a control point to the route of a wire, cable or tube where it runs nearest to the point given: the route is led through its control points, keeping its bend radius and clear of everything	Támpontot ad egy vezeték, kábel vagy cső nyomvonalához ott, ahol az a legközelebb halad a megadott ponthoz: a nyomvonal áthalad a támpontjain, megtartja hajlítási sugarát és mindentől távol marad
+Adds a mounting plane to a cabinet: a plate on stand-offs, a partition or a swing frame that carries devices, rails and cable ducts on both sides (faces plane1a, plane1b, ...)	Szerelősíkot ad a szekrényhez: távtartókon álló lapot, válaszfalat vagy lengőkeretet, amely mindkét oldalán készülékeket, síneket és kábelcsatornákat hordoz (felületek plane1a, plane1b, ...)
 Adds a node of the field route network (junction, penetration, where an enclosure or device is reached)	Csomópontot ad a terepi nyomvonalhálózathoz (elágazás, átvezetés, szekrény vagy készülék elérési pontja)
 Adds a page	Oldalt ad hozzá
 Adds a planned device to a segment or changes it	Tervezett készüléket ad hozzá egy szegmenshez, vagy módosítja
@@ -118,6 +120,7 @@ Changes position, face, fastening or anchors of a panel item	Módosítja egy elr
 Changes the device, connection and terminal tables	Módosítja a készülék-, összeköttetés- és sorkapocstáblázatokat
 Changes the level of a kind of message (code as shown by check)	Módosítja egy üzenettípus szintjét (kód a check szerint)
 Changes the name and description of the open project as a template (save_project_template saves it)	Módosítja a megnyitott projekt nevét és leírását sablonként (a save_project_template menti)
+Changes the name, place, size, kind or parts of a mounting plane; what is mounted on it moves with it	Módosítja a szerelősík nevét, helyét, méretét, fajtáját vagy cikkeit; ami rá van szerelve, vele együtt mozog
 Changes the properties of a wire	Módosítja egy vezeték tulajdonságait
 Changes the system, size and components of an enclosure (plinth, bayed sides, gland plate); anchored items follow	Módosítja egy szekrény rendszerét, méretét és alkotóelemeit (lábazat, sorolt oldalak, kábelbevezető lemez); a horgonyzott elemek követik
 Check {} failed: {}	A(z) {} ellenőrzés sikertelen: {}
@@ -244,6 +247,7 @@ Distance between power and signal or fluid in mm	Távolság az erősáram és a 
 Distance from devices, rails and busbars in mm	Távolság a készülékektől, sínektől és gyűjtősínektől mm-ben
 Distance from row to row on a flat roof or freestanding in mm (0: free of shade in winter)	Sortávolság lapostetőn vagy szabadföldi mezőnél mm-ben (0: télen árnyékmentes)
 Distance from the face in mm (rails: standoff height)	Távolság a felülettől mm-ben (síneknél: távtartó magassága)
+Distance from the face it is parallel to in mm (the length of the stand-offs)	Távolság attól a felülettől, amellyel párhuzamos, mm-ben (a távtartók hossza)
 Distance in X (mm)	Távolság X irányban (mm)
 Distance in Y (mm)	Távolság Y irányban (mm)
 Distance of devices to cable ducts	A készülékek távolsága a kábelcsatornáktól
@@ -271,6 +275,7 @@ Earth electrode: its name	Földelő: a neve
 Earth rod: its length, mm (default 3000)	Rúdföldelő: a hossza, mm (alapértelmezés 3000)
 Earth rod: x of its place in the floor plan of the building, mm	Rúdföldelő: helyének x koordinátája az épület alaprajzán, mm
 Earth rod: z of its place in the floor plan of the building, mm	Rúdföldelő: helyének z koordinátája az épület alaprajzán, mm
+Edge a swing frame is hinged at, seen from the front: left or right	Az él, amelyen a lengőkeret zsanérozva van, elölről nézve: left vagy right
 Edge length of the routing grid in mm	A nyomvonalrács élhossza mm-ben
 Edge the door is hinged at, seen from the front: left or right	Az él, amelyen az ajtó zsanérjai vannak, elölről nézve: left vagy right
 Electrical device tags separated by commas or blanks (empty = remove the links)	Villamos készülékazonosítók vesszővel vagy szóközzel elválasztva (üres = a kapcsolatok eltávolítása)
@@ -297,8 +302,9 @@ Explain a page	Oldal magyarázata
 Explains the circuits and devices of a page	Elmagyarázza egy oldal áramköreit és készülékeit
 Export name as shown by list_exports	Az export neve, ahogy a list_exports megjeleníti
 Exports the project in a format of list_exports; binary formats (dwg, jt) need an output file	A projektet a list_exports egyik formátumában exportálja; a bináris formátumokhoz (dwg, jt) kimeneti fájl szükséges
+Face the plane is parallel to: plate, left, right, rear, roof or bottom (a swing frame: plate)	A felület, amellyel a sík párhuzamos: plate, left, right, rear, roof vagy bottom (lengőkeret: plate)
 Face: plate, door, left, right, rear, roof or bottom	Felület: plate, door, left, right, rear, roof vagy bottom
-Face: plate, door, left, right, rear, roof or bottom; door_left and door_right for the leaves of a double door	Felület: plate, door, left, right, rear, roof vagy bottom; door_left és door_right a kétszárnyú ajtó szárnyaihoz
+Face: plate, door, left, right, rear, roof or bottom; door_left and door_right for the leaves of a double door; plane1, plane2, ... for the sheets of the mounting planes	Felület: plate, door, left, right, rear, roof vagy bottom; door_left és door_right a kétszárnyú ajtó szárnyaihoz; plane1, plane2, ... a szerelősíkok lemezeihez
 Field plan: nodes, segments, outlines, routes, bonds and accessories	Terepi terv: csomópontok, szakaszok, körvonalak, nyomvonalak, potenciálkiegyenlítés és tartozékok
 Figure	Mutató
 File to write (xlsx)	Írandó fájl (xlsx)
@@ -434,6 +440,7 @@ Largest difference between hole and tool, mm	A furat és a szerszám közötti l
 Leaves of a double door: their widths from the left, e.g. 275 + 525 (with left or right after a width for its hinge), or their number for leaves of equal width; empty or 1 for one leaf	Kétszárnyú ajtó szárnyai: szélességük balról, pl. 275 + 525 (egy szélesség után left vagy right a zsanérjához), vagy számuk egyforma széles szárnyakhoz; üres vagy 1 egy szárnyhoz
 Left edge from the left end of the wall (seen from inside) in mm	Bal él a fal bal végétől (belülről nézve), mm
 Left edge in mm	Bal szél mm-ben
+Left edge in the coordinates of the face it is parallel to, mm	Bal él annak a felületnek a koordinátáiban, amellyel párhuzamos, mm
 Left edge on the face in mm	Bal él a felületen, mm-ben
 Left edge on the mounting plate in mm	Bal él a szerelőlapon mm-ben
 Left side bayed (no side panel)	Bal oldal sorolva (nincs oldalfal)
@@ -478,6 +485,7 @@ Lists the hoses and pipes (connections between fluid ports) with medium, nominal
 Lists the items of the panel layout in mounting order with place, size, part and mounting state	Felsorolja a szekrényelrendezés elemeit szerelési sorrendben, hellyel, mérettel, alkatrésszel és szerelési állapottal
 Lists the labeling schemes for marking programs (built-in and of the project) and the selected one	Felsorolja a feliratozóprogramokhoz való feliratozási sémákat (beépítetteket és a projekt sémáit), valamint a kiválasztottat
 Lists the letter-code classes with the letters of their symbols and their code in the project's scheme	Felsorolja a betűkód-osztályokat a szimbólumaik betűivel és a projekt sémájában lévő kódjukkal
+Lists the mounting planes of the cabinets with their faces, sheets and stand-offs	Felsorolja a szekrények szerelősíkjait felületeikkel, lemezeikkel és távtartóikkal
 Lists the page templates (built-in and the project's own)	Felsorolja az oldalsablonokat (a beépítetteket és a projekt sajátjait)
 Lists the pages of the project	Felsorolja a projekt oldalait
 Lists the placement schemes with their properties and the number of symbols using them	Felsorolja az elhelyezési sémákat a tulajdonságaikkal és az őket használó szimbólumok számával
@@ -543,6 +551,7 @@ Middle of the PV array in the floor plan of the building (freestanding: in the p
 Milling feed, mm/min	Marási előtolás, mm/min
 Mirror the symbol	Szimbólum tükrözése
 Mounting height above the floor in mm (default: that of the part)	Szerelési magasság a padló felett mm-ben (alapértelmezett: a cikké)
+Mounting plane: its name or its number in the cabinet (1 is the first)	Szerelősík: a neve vagy a száma a szekrényben (1 az első)
 Mounting plate size as width and height; empty object restores the centred plate	A szerelőlap mérete szélességként és magasságként; üres objektum visszaállítja a középre helyezett lapot
 Mounting size must contain a positive width and height	A szerelési méretnek pozitív szélességet és magasságot kell tartalmaznia
 Moves a control point of the route of a wire, cable or tube; the routing reports an error where the route cannot be led through it	Áthelyezi egy vezeték, kábel vagy cső nyomvonalának egy támpontját; a fektetés hibát jelez, ahol a nyomvonal nem vezethető át rajta
@@ -564,6 +573,7 @@ Name of the customer rule set to remove	Az eltávolítandó ügyfél-szabályké
 Name of the frame	A keret neve
 Name of the machine	A gép neve
 Name of the main earthing terminal	A fő földelősín neve
+Name of the mounting plane	A szerelősík neve
 Name of the page	Az oldal neve
 Name of the placeholder, e.g. POWER_KW for {POWER_KW}: letters, digits and _	A helyőrző neve, pl. POWER_KW a {POWER_KW} esetén: betűk, számjegyek és _
 Name of the prompt	A prompt neve
@@ -712,6 +722,7 @@ Part number of the carrier (per metre)	A kábeltartó cikkszáma (méterenként)
 Part number of the conductor (per metre)	A vezető cikkszáma (méterenként)
 Part number of the downstream device	Az utána kapcsolt készülék cikkszáma
 Part number of the hose / tube / pipe	A tömlő / cső / csővezeték cikkszáma
+Part number of the stand-offs of a plate; empty: the stand-off of the catalog as long as the distance	Egy lap távtartóinak cikkszáma; üres: a katalógus távolsággal megegyező hosszú távtartója
 Part number of the upstream device	Az előtét készülék cikkszáma
 Part number, e.g. GEN.LMP-GN-24	Cikkszám, pl. GEN.LMP-GN-24
 Part number, e.g. GEN.SOCKET-F-UP, GEN.SW-ONOFF-UP, GEN.LAMP-CEILING-LED, GEN.JBOX-UP, GEN.SOCKET-CEE-16-5P	Cikkszám, pl. GEN.SOCKET-F-UP, GEN.SW-ONOFF-UP, GEN.LAMP-CEILING-LED, GEN.JBOX-UP, GEN.SOCKET-CEE-16-5P
@@ -818,6 +829,7 @@ Remove the scheme from the project	A séma eltávolítása a projektből
 Remove unused definitions (default: false)	A nem használt definíciók eltávolítása (alapértelmezés: false)
 Removes a control point of the route of a wire, cable or tube, or all of them	Eltávolítja egy vezeték, kábel vagy cső nyomvonalának egy vagy összes támpontját
 Removes a copper bar	Eltávolít egy rézsínt
+Removes a mounting plane with everything mounted on it	Eltávolít egy szerelősíkot mindennel, ami rá van szerelve
 Removes a node (with its segments and places), segment, place, outline, bonding conductor or accessory	Eltávolít egy csomópontot (szakaszaival és elhelyezéseivel együtt), szakaszt, elhelyezést, körvonalat, potenciálkiegyenlítő vezetőt vagy tartozékot
 Removes a parameter or formula of the template	Eltávolítja a sablon egy paraméterét vagy képletét
 Removes a planned device from a segment	Eltávolít egy tervezett készüléket egy szegmensből
@@ -931,6 +943,7 @@ Shows the rules of the 3D routing and changes those given: grid, clearance, free
 Shows the rules of the field cable planning and changes those given	Megjeleníti a terepi kábeltervezés szabályait, és módosítja a megadottakat
 Shows the settings of the project check: checks switched off, changed message levels and accepted messages	Megjeleníti a projektellenőrzés beállításait: kikapcsolt ellenőrzések, módosított üzenetszintek és elfogadott üzenetek
 Side of the plug the cable leaves: socket or pin (default: socket)	A csatlakozó oldala, ahol a kábel kilép: socket vagy pin (alapértelmezés: socket)
+Side of the rack the part is mounted from: front (default) or rear (on the rear rails)	A rack oldala, ahonnan az alkatrészt szerelik: front (alapértelmezett) vagy rear (a hátsó profilokra)
 Side the connection comes from: left, right, up or down (default up)	Az oldal, ahonnan a kapcsolat érkezik: left, right, up vagy down (alapértelmezés up)
 Single-line diagrams	Egyvonalas rajzok
 Single-line pages and their multi-line counterparts	Egyvonalas oldalak és többvonalas megfelelőik
@@ -1043,6 +1056,7 @@ Title block of the pages with this frame that do not choose one; empty: the proj
 Title block to start from when it is new (default: Standard)	Szövegmező, amelyből új esetén kiindul (alapértelmezés: Standard)
 Tools, e.g. D4.2 T1; M5 T21; F10 T30; R22.5 T101; Q92x92 T120	Szerszámok, pl. D4.2 T1; M5 T21; F10 T30; R22.5 T101; Q92x92 T120
 Top edge in mm	Felső szél mm-ben
+Top edge in the coordinates of the face it is parallel to, mm	Felső él annak a felületnek a koordinátáiban, amellyel párhuzamos, mm
 Top edge on the face in mm	Felső él a felületen, mm-ben
 Top edge on the mounting plate in mm	Felső él a szerelőlapon mm-ben
 Translated line	Lefordított sor
@@ -1079,6 +1093,7 @@ Unknown insulation: {}	Ismeretlen szigetelés: {}
 Unknown jump style: {}	Ismeretlen átugrási stílus: {}
 Unknown jumper kind: {}	Ismeretlen áthidalástípus: {}
 Unknown jumping wire: {}	Ismeretlen átugró vezeték: {}
+Unknown kind of mounting plane: {}	Ismeretlen szerelősíkfajta: {}
 Unknown kind: {}	Ismeretlen típus: {}
 Unknown labels: {}	Ismeretlen feliratok: {}
 Unknown level: {}	Ismeretlen szint: {}
@@ -1106,6 +1121,7 @@ Unknown segment: {}	Ismeretlen szakasz: {}
 Unknown separator: {}	Ismeretlen elválasztó: {}
 Unknown setting: {}	Ismeretlen beállítás: {}
 Unknown shield ends: {}	Ismeretlen árnyékolásvégek: {}
+Unknown side of a rack: {} (front or rear)	Ismeretlen rackoldal: {} (front vagy rear)
 Unknown side {} (socket or pin)	Ismeretlen oldal: {} (socket vagy pin)
 Unknown side: {}	Ismeretlen oldal: {}
 Unknown state: {}	Ismeretlen állapot: {}
@@ -1192,7 +1208,9 @@ node, segment, place, outline, bond or accessory	node, segment, place, outline, 
 numbers or letters	numbers vagy letters
 parallel (on roof hooks), tilted or east_west (flat roofs); freestanding: ground (on posts)	parallel (tetőkampókon), tilted (döntve) vagy east_west (kelet-nyugat, lapostetők); szabadföldi: ground (oszlopokon)
 per_section (default: a number once per section) or per_designation (&EFS/1 and &EMA/1)	per_section (alapértelmezett: szakaszonként egyszer egy szám) vagy per_designation (&EFS/1 és &EMA/1)
+plate (on stand-offs), partition or swing_frame	plate (távtartókon), partition vagy swing_frame
 plate, door, left, right, rear, roof or bottom	plate, door, left, right, rear, roof vagy bottom
+plate, door, left, right, rear, roof, bottom or a side of a mounting plane (plane1a, plane1b)	plate, door, left, right, rear, roof, bottom vagy egy szerelősík egyik oldala (plane1a, plane1b)
 plug_in, saddle or wire	plug_in, saddle vagy wire
 profinet, ethercat, ethernet_ip, profibus_dp, modbus_tcp or canopen	profinet, ethercat, ethernet_ip, profibus_dp, modbus_tcp vagy canopen
 project, page, device, function, terminal, plc or cable	project, page, device, function, terminal, plc vagy cable
@@ -1217,6 +1235,7 @@ z of the foot of the rod in the floor plan of the building, mm	A rúd talppontj�
 {} exists already: pass merge to make both one identifier	A(z) {} már létezik: adja meg a merge paramétert a kettő egyesítéséhez
 {} has no enclosure bayed to its right side	{} jobb oldalához nincs szekrény sorolva
 {} has no enclosure system; give one	{} nem rendelkezik szekrényrendszerrel; adjon meg egyet
+{} has no mounting plane {}	{} nem tartalmaz {} szerelősíkot
 {} is a built-in frame; give the frame a new name	{} beépített keret; adjon a keretnek új nevet
 {} is a built-in title block; give the title block a new name	{} beépített szövegmező; adjon új nevet a szövegmezőnek
 {} is a room already	A(z) {} már helyiség

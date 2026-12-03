@@ -78,10 +78,14 @@ pub(super) fn check(prj: &Project, e: &Enclosure, push: &mut impl FnMut(CheckKin
     let name = |id: u64| item_name(e, id);
     let mm = |v: f32| format!("{v:.1}");
     let m = CheckKind::Manufacturing;
-    for face in Face::ALL {
-        if !e.items.iter().any(|i| i.face == face) {
+    // Every sheet once: a mounting plane with what is on both of its sides.
+    let mut faces: Vec<Face> = crate::production::sheets(e).into_iter().map(|s| s.face).collect();
+    faces.dedup();
+    for face in faces {
+        if !e.items.iter().any(|i| i.face == face || matches!((i.face, face), (Face::Plane(a, _), Face::Plane(b, _)) if a == b)) {
             continue;
         }
+        let title = super::plane_of(e, face).map_or_else(|| face.title().to_string(), |pl| pl.name.clone());
         let (fw, fh) = e.face_size(face);
         let holes = holes_on(e, &prj.parts, face);
         let opens = openings(e, &prj.parts, face);
@@ -94,7 +98,7 @@ pub(super) fn check(prj: &Project, e: &Enclosure, push: &mut impl FnMut(CheckKin
                     m,
                     Severity::Warning,
                     vec![h.item],
-                    tr_fmt!("{}: hole Ø{} of {} on the {} is {} mm from the edge, at least {} mm required", e.name, mm(h.diameter), name(h.item), face.title(), mm(d.max(0.0)), mm(rules.hole_edge)),
+                    tr_fmt!("{}: hole Ø{} of {} on the {} is {} mm from the edge, at least {} mm required", e.name, mm(h.diameter), name(h.item), title, mm(d.max(0.0)), mm(rules.hole_edge)),
                 );
             }
             for g in &holes[i + 1..] {
@@ -113,7 +117,7 @@ pub(super) fn check(prj: &Project, e: &Enclosure, push: &mut impl FnMut(CheckKin
                         m,
                         Severity::Warning,
                         vec![h.item, g.item],
-                        tr_fmt!("{}: holes of {} and {} on the {} are too close ({} mm web, at least {} mm)", e.name, name(h.item), name(g.item), face.title(), mm(web.max(0.0)), mm(rules.hole_web)),
+                        tr_fmt!("{}: holes of {} and {} on the {} are too close ({} mm web, at least {} mm)", e.name, name(h.item), name(g.item), title, mm(web.max(0.0)), mm(rules.hole_web)),
                     );
                 }
             }
@@ -125,7 +129,7 @@ pub(super) fn check(prj: &Project, e: &Enclosure, push: &mut impl FnMut(CheckKin
                         m,
                         Severity::Warning,
                         vec![h.item, o.item],
-                        tr_fmt!("{}: hole of {} is too close to the cutout of {} on the {}", e.name, name(h.item), name(o.item), face.title()),
+                        tr_fmt!("{}: hole of {} is too close to the cutout of {} on the {}", e.name, name(h.item), name(o.item), title),
                     );
                 }
             }
@@ -133,7 +137,7 @@ pub(super) fn check(prj: &Project, e: &Enclosure, push: &mut impl FnMut(CheckKin
         restricted_cutouts(prj, e, face, &opens, &holes, push);
         // The free edge of the door and the walls (frame, reinforcement, hinges) takes no
         // cutout either.
-        let edge_web = if matches!(face, Face::Plate | Face::Bottom | Face::Roof) { rules.cutout_web } else { rules.cutout_web.max(e.flange()) };
+        let edge_web = if matches!(face, Face::Plate | Face::Bottom | Face::Roof | Face::Plane(..)) { rules.cutout_web } else { rules.cutout_web.max(e.flange()) };
         for (i, o) in opens.iter().enumerate() {
             let d = if o.round {
                 edge(o.center) - o.w / 2.0
@@ -146,7 +150,7 @@ pub(super) fn check(prj: &Project, e: &Enclosure, push: &mut impl FnMut(CheckKin
                     m,
                     Severity::Warning,
                     vec![o.item],
-                    tr_fmt!("{}: cutout of {} on the {} is {} mm from the edge, at least {} mm required", e.name, name(o.item), face.title(), mm(d.max(0.0)), mm(edge_web)),
+                    tr_fmt!("{}: cutout of {} on the {} is {} mm from the edge, at least {} mm required", e.name, name(o.item), title, mm(d.max(0.0)), mm(edge_web)),
                 );
             }
             // The front of a device or accessory covers its cutout.
@@ -158,7 +162,7 @@ pub(super) fn check(prj: &Project, e: &Enclosure, push: &mut impl FnMut(CheckKin
                         m,
                         Severity::Warning,
                         vec![o.item],
-                        tr_fmt!("{}: cutout of {} on the {} reaches {} mm beyond its front", e.name, name(o.item), face.title(), mm(beyond)),
+                        tr_fmt!("{}: cutout of {} on the {} reaches {} mm beyond its front", e.name, name(o.item), title, mm(beyond)),
                     );
                 }
             }
@@ -169,7 +173,7 @@ pub(super) fn check(prj: &Project, e: &Enclosure, push: &mut impl FnMut(CheckKin
                         m,
                         Severity::Warning,
                         vec![o.item, q.item],
-                        tr_fmt!("{}: cutouts of {} and {} on the {} are too close ({} mm web, at least {} mm)", e.name, name(o.item), name(q.item), face.title(), mm(web.max(0.0)), mm(rules.cutout_web)),
+                        tr_fmt!("{}: cutouts of {} and {} on the {} are too close ({} mm web, at least {} mm)", e.name, name(o.item), name(q.item), title, mm(web.max(0.0)), mm(rules.cutout_web)),
                     );
                 }
             }

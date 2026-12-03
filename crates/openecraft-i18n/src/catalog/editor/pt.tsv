@@ -60,10 +60,12 @@ A drag to the side turns the 3D view the other way round	Arrastar para o lado gi
 A drag up or down tilts the 3D view the other way round	Arrastar para cima ou para baixo inclina a vista 3D no sentido contrário
 A file of the same name in the folder gets a new version (checked out and in), otherwise the file is added	Um arquivo de mesmo nome na pasta recebe uma nova versão (check-out e check-in), caso contrário o arquivo é adicionado
 A folder with one small file per page, device and part instead of one project file, for version control such as git	Uma pasta com um arquivo pequeno por página, dispositivo e artigo em vez de um único arquivo de projeto, para controle de versão como o git
+A frame behind the door that swings out on its hinges: click the cabinet in the 3D view (or the face shown) to put it in, then drag its grips to move it	Quadro atrás da porta que bascula nas dobradiças: clique no armário na vista 3D (ou na face mostrada) para colocá-lo e depois arraste as alças para movê-lo
 A large text across every page, e.g. DRAFT while a revision is being prepared; texts take placeholders, empty: no stamp.	Um texto grande em cada página, p. ex. RASCUNHO enquanto uma revisão é preparada; os textos aceitam marcadores, vazio: sem carimbo.
 A level on top of the highest one	Um piso acima do mais alto
 A local file opens locally, a server project is opened on the project server again	Um arquivo local abre localmente, um projeto do servidor é reaberto no servidor de projetos
 A local file or a project on the project server	Um arquivo local ou um projeto no servidor de projetos
+A mounting plane on stand-offs: click the mounting plate or a wall of the cabinet in the 3D view (or the face shown) to put it in front of it, then drag its grips to move it	Plano de montagem sobre espaçadores: clique na placa de montagem ou numa parede do armário na vista 3D (ou na face mostrada) para colocá-lo à frente e depois arraste as alças para movê-lo
 A new enclosure of the same part, bayed at this frame	Um novo gabinete da mesma peça, acoplado neste quadro
 A new enclosure standing in this room	Um novo gabinete nesta sala
 A new project	Um novo projeto
@@ -80,6 +82,7 @@ A reference point at the origin of the plant	Um ponto de referência na origem d
 A report block generates the pages of a report, e.g. one terminal diagram per strip, and updates them.	Um bloco de relatório gera as páginas de um relatório, por exemplo, um diagrama de bornes por régua, e as atualiza.
 A schematic page 3.1, 3.2, … after the current page, kept as sub-page when renumbering	Uma página de esquema elétrico 3.1, 3.2, … após a página atual, mantida como subpágina ao renumerar
 A schematic page per planned device with a page macro that is not in the schematic yet (selected segment, otherwise all)	Uma página de esquema elétrico por dispositivo planejado com macro de página que ainda não está no esquema elétrico (segmento selecionado, caso contrário todos)
+A sheet that divides the cabinet: click a wall, the roof or the bottom in the 3D view (or the face shown) to put it parallel to it, then drag its grips to move it	Chapa que divide o armário: clique numa parede, no teto ou no fundo na vista 3D (ou na face mostrada) para colocá-la em paralelo e depois arraste as alças para movê-la
 A split project (.oecp) is a folder with one small file per page, device, part and embedded file, for version control such as git: File › Save as split project.	Um projeto dividido (.oecp) é uma pasta com um arquivo pequeno por página, dispositivo, artigo e arquivo incorporado, para controle de versão como o git: Arquivo › Salvar como projeto dividido.
 A split project is a folder of files: the browser cannot open it. Convert it to a project file (.oec) or an archive (.oecz) first.	Um projeto dividido é uma pasta de arquivos: o navegador não consegue abri-lo. Converta-o primeiro em um arquivo de projeto (.oec) ou em um arquivo compactado (.oecz).
 A template file to pass on; New › From a template file… starts projects from it	Um arquivo de modelo para repassar; Novo › A partir de um arquivo de modelo… inicia projetos a partir dele
@@ -359,6 +362,7 @@ Choices	Opções
 Choices (separated by commas)	Opções (separadas por vírgulas)
 Choose	Escolher
 Choose a baseline, a revision or a project file to compare the project with.	Escolha uma linha de base, uma revisão ou um arquivo de projeto para comparar com o projeto.
+Choose a cabinet first: mounting planes divide its inside.	Escolha primeiro um armário: os planos de montagem dividem seu interior.
 Choose a model of the service	Escolha um modelo do serviço
 Choose a room first: floor-standing parts go on its floor.	Escolha primeiro uma sala: peças apoiadas no piso vão no piso dela.
 Choose another project	Escolher outro projeto
@@ -389,6 +393,8 @@ Click on a roof of building {}	Clique num telhado do edifício {}
 Click on a wall	Clique em uma parede
 Click on a wire to place the connection definition point	Clique em um fio para posicionar o ponto de definição de conexão
 Click on the 4 mm grid	Clique na grade de 4 mm
+Click on the mounting plate, a wall, the roof or the bottom of the cabinet	Clique na placa de montagem, numa parede, no teto ou no fundo do armário
+Click on the mounting plate, a wall, the roof or the bottom: place the mounting plane in front of it · Esc: stop · drag: orbit · wheel: zoom	Clique na placa de montagem, numa parede, no teto ou no fundo: colocar o plano de montagem à frente · Esc: parar · arrastar: orbitar · roda: zoom
 Click on the wall: the part goes there at its mounting height	Clique na parede: a peça fica ali na sua altura de montagem
 Click or window: add to the selection or take out of it	Clique ou janela: adicionar à seleção ou retirar dela
 Click start and end point	Clique no ponto inicial e no ponto final
@@ -673,6 +679,7 @@ Distance	Distância
 Distance from devices, rails and busbars	Distância de dispositivos, trilhos e barramentos
 Distance of signals and fluids from power	Distância dos sinais e fluidos em relação à potência
 Distance of the opening from the left end of the wall, seen from inside the room	Distância da abertura a partir da extremidade esquerda da parede, vista de dentro da sala
+Distance of the sheet from the face it is parallel to: the length of the stand-offs of a plate	Distância da chapa à face à qual é paralela: o comprimento dos espaçadores de uma placa
 Distance to cable ducts	Distância das canaletas
 Distance to the plate edge	Distância da borda da placa
 Distances between classes of items, or classes that may overlap	Distâncias entre classes de itens ou classes que podem se sobrepor
@@ -724,6 +731,7 @@ Drag the contact image of a selected symbol to place it by hand.	Arraste o espel
 Drag the contact image of the selected symbol to place it.	Arraste o espelho de contatos do símbolo selecionado para posicioná-lo.
 Drag the core designation or the cable tag of the selected wire to place it.	Arraste a designação da veia ou o identificador do cabo do fio selecionado para posicioná-los.
 Drag the name or the cross reference of the selected point to place it.	Arraste o nome ou a referência cruzada do ponto selecionado para posicioná-lo.
+Drag the square: move the mounting plane · the grip in front of it: its distance · the grips on its edges: its size · Del: remove it · click elsewhere: deselect	Arrastar o quadrado: mover o plano de montagem · a alça à frente: a distância · as alças nas bordas: o tamanho · Del: remover · clique noutro lugar: desmarcar
 Drag the tag of the selected symbol to place it.	Arraste o identificador do símbolo selecionado para posicioná-lo.
 Drag: orbit · right/middle or Shift+drag: pan · wheel: zoom at the pointer · double-click: look there · W A S D / arrows, Q E: move · click: select	Arrastar: orbitar · arrastar com o botão direito/do meio ou Shift: deslocar · roda: zoom no ponteiro · clique duplo: olhar para lá · W A S D / setas, Q E: mover · clique: selecionar
 Draw	Desenhar
@@ -781,6 +789,7 @@ Easting, northing	Coordenada leste, norte
 Eaves	Beiral
 Edge length of the routing grid: smaller is finer and slower	Comprimento da aresta da grade de roteamento: menor é mais fino e mais lento
 Edge the door is hinged at, seen from the front: the 3D view opens the door there and the door wires run over it	Borda em que a porta é articulada, vista de frente: a vista 3D abre a porta ali e os fios da porta passam por ela
+Edge the swing frame is hinged at, seen from the front: its wires cross to the cabinet there	Borda em que o quadro basculante tem as dobradiças, visto de frente: ali seus fios passam para o armário
 Edit in table	Editar em tabela
 Edit in table…	Editar em tabela…
 Edit mode: drag the buildings to their places in the site plan and turn them; a click on a room no longer opens it	Modo de edição: arraste os edifícios para os seus lugares na planta de situação e gire-os; um clique num ambiente não o abre mais
@@ -1008,6 +1017,7 @@ Hide the levels below	Ocultar os níveis abaixo
 Highest phase unbalance	Maior desequilíbrio de fases
 Highest voltage (open circuit at the lowest temperature), mean and lowest voltage (at maximum power at the mean and the highest temperature), current at maximum power, peak power	Tensão mais alta (circuito aberto à temperatura mais baixa), tensão média e mais baixa (à potência máxima à temperatura média e à mais alta), corrente à potência máxima, potência de pico
 Highest: the lowest voltage	Mais alta: a tensão mais baixa
+Hinge	Dobradiça
 Holder distance	Distância dos suportes
 Holders on the roof	Suportes no telhado
 Holders on the walls	Suportes nas paredes
@@ -1184,6 +1194,7 @@ Leave out the ceilings of the rooms and the roofs in the 3D view	Omitir os tetos
 Leave out the covers of all cable ducts in the 3D view: the wires in them are seen	Na vista 3D, omitir as tampas de todas as canaletas: os fios nelas ficam visíveis
 Leave out the modules of the PV arrays in the 3D view: their rails, roof hooks, mounting bases, earthing and cabling are seen	Omitir os módulos dos arranjos FV na vista 3D: veem-se os trilhos, ganchos de telhado, suportes, o aterramento e o cabeamento
 Leave repeated values of the first column blank	Deixar em branco os valores repetidos da primeira coluna
+Left / top edge	Borda esquerda / superior
 Left button	Botão esquerdo
 Left edges	Bordas esquerdas
 Left leaf	Folha esquerda
@@ -1319,6 +1330,7 @@ Mounted on	Montado em
 Mounting assistant: the panel items in mounting order with their place and part	Assistente de montagem: os itens do painel na ordem de montagem com seu local e peça
 Mounting clearance side by side; parts add theirs (Clearance left / right)	Distância de montagem lado a lado; as peças acrescentam a sua (Clearance left / right)
 Mounting height: {}	Altura de montagem: {}
+Mounting planes	Planos de montagem
 Mounting plate: {} holes, {} cutouts	Placa de montagem: {} furos, {} recortes
 Mounting system	Sistema de montagem
 Mouse	Mouse
@@ -1390,6 +1402,8 @@ New page after the current one	Nova página após a atual
 New page from template	Nova página a partir de modelo
 New page in this section	Nova página nesta seção
 New pages for every group (strip, plug, cable, device …)	Novas páginas para cada grupo (régua, plugue, cabo, dispositivo …)
+New partition	Nova divisória
+New plate on stand-offs	Nova placa sobre espaçadores
 New potential	Novo potencial
 New project	Novo projeto
 New project from template	Novo projeto a partir de modelo
@@ -1410,6 +1424,7 @@ New shaft	Novo shaft
 New stair	Nova escada
 New sub-page	Nova subpágina
 New subsection	Nova subseção
+New swing frame	Novo quadro basculante
 New tag for {}	Novo identificador para {}
 New token	Novo token
 New zone	Nova zona
@@ -1670,10 +1685,12 @@ Pane menu	Menu do painel
 Panel wiring report	Relatório de fiação do painel
 Panes	Painéis
 Paper	Papel
+Parallel to	Paralelo a
 Parameter	Parâmetro
 Parameters	Parâmetros
 Parameters are asked for when a project is started from the template; formulas work out further values. Both fill {NAME} in the texts of the project. A page with a condition (REPORTS=yes) is left out when it does not hold.	Os parâmetros são solicitados quando um projeto é iniciado a partir do modelo; as fórmulas calculam outros valores. Ambos preenchem {NAME} nos textos do projeto. Uma página com uma condição (REPORTS=yes) é omitida quando a condição não é atendida.
 Parent section	Seção superior
+Part number of the stand-offs for the bill of materials; empty: the stand-off of the catalog as long as the distance	Número de artigo dos espaçadores para a lista de materiais; vazio: o espaçador do catálogo com o comprimento da distância
 Part of the device by position	Peça do equipamento pela posição
 Part of the page designation only (=A1+CAB1&EFS/3): devices do not inherit it. Switching it off removes its codes	Somente parte da designação da página (=A1+CAB1&EFS/3): os dispositivos não o herdam. Desativá-lo remove seus códigos
 Part of the profile: generic types or parts from the parts store	Peça do perfil: tipos genéricos ou peças do cadastro de peças
@@ -1748,6 +1765,7 @@ Plant segments with planned devices before the schematic	Segmentos da planta com
 Plastic cover	Tampa plástica
 Plastic covers off	Tampas plásticas retiradas
 Plate outline, holes per diameter, cutouts	Contorno da placa, furos por diâmetro, recortes
+Plates on stand-offs, partitions and swing frames inside the cabinet: show one of their sides or add a new one	Placas sobre espaçadores, divisórias e quadros basculantes dentro do armário: mostrar um de seus lados ou adicionar um novo
 Plot boundary	Limite do terreno
 Plot boundary drawn: {} m²	Limite do terreno desenhado: {} m²
 Plot boundary drawn: {} m²; outside it: {}	Limite do terreno desenhado: {} m²; fora dele: {}
@@ -1891,13 +1909,16 @@ Remove the definition (pages and devices keep the identifier)	Remover a definiç
 Remove the folder from the database	Remover a pasta do banco de dados
 Remove the language (its translations stay in the dictionary)	Remover o idioma (suas traduções permanecem no dicionário)
 Remove the macro box (its items stay)	Remover a caixa de macro (seus itens permanecem)
+Remove the mounting plane with everything mounted on it	Remover o plano de montagem com tudo o que está montado nele
 Remove the value	Remover o valor
 Remove the {} messages no longer reported	Remover as {} mensagens que não são mais relatadas
 Remove unused	Remover não usados
 Remove unused entries	Remover entradas não usadas
 Remove unused project parts	Remover peças do projeto não usadas
+Remove {}	Remover {}
 Remove {} old marks	Remover {} marcas antigas
 Removes the definitions no page or device uses	Remove as definições que nenhuma página ou dispositivo usa
+Removes the mounting plane with everything mounted on it	Remove o plano de montagem com tudo o que está montado nele
 Removes the option; its content stays in the project	Remove a opção; seu conteúdo permanece no projeto
 Rename	Renomear
 Rename device	Renomear dispositivo
@@ -2293,8 +2314,10 @@ Suggested texts	Textos sugeridos
 Sums the column in a row below the last row of the report	Soma a coluna em uma linha abaixo da última linha do relatório
 Supply and conditions	Alimentação e condições
 Surge protection	Proteção contra surtos
+Swing frames out	Quadros basculantes para fora
 Swing the enclosure door open or shut (door devices and their wires move with it)	Abrir ou fechar a porta do gabinete (os dispositivos da porta e seus fios acompanham)
 Swing the enclosure door open or shut (door devices and their wires move with it); the angle is in the menu of a right click	Abrir ou fechar a porta do armário (os dispositivos da porta e os seus fios movem-se com ela); o ângulo está no menu do clique direito
+Swing the swing frames out of the open cabinet or back in: what is mounted on a frame turns with it, its wires up to the hinge	Girar os quadros basculantes para fora do armário aberto ou de volta: o que está montado num quadro gira com ele, seus fios até a dobradiça
 Switch off the check \"{}\"	Desativar a verificação \"{}\"
 Switched off on this computer ({})	Desativado neste computador ({})
 Switches	Interruptores
@@ -2384,6 +2407,7 @@ The element is drawn only when this text with its placeholders is not empty, e.g
 The enclosure or room shown (its name) and its view: a face, the floor plan or 3D	O armário ou a sala mostrados (o seu nome) e a sua vista: uma face, a planta ou 3D
 The enclosure stands with its left side against the right side of the chosen one; wires run between them through cable passages	O gabinete fica com seu lado esquerdo encostado no lado direito do gabinete escolhido; os fios passam entre eles por passagens de cabos
 The endpoint cannot start: {}	O endpoint não pode iniciar: {}
+The face of the cabinet the sheet is parallel to: its place and its distance are measured on and from that face	A face do armário à qual a chapa é paralela: sua posição e sua distância são medidas sobre essa face e a partir dela
 The file could not be imported as parts.	O arquivo não pôde ser importado como peças.
 The file is none of the formats parts are read from: CSV, JSON, BMEcat, EPLAN XML, EDZ or the ZIP package of an enclosure configurator.	O arquivo não está em nenhum dos formatos dos quais as peças são lidas: CSV, JSON, BMEcat, XML do EPLAN, EDZ ou o pacote ZIP de um configurador de gabinetes.
 The horizontal wire	O fio horizontal
@@ -2795,8 +2819,10 @@ x y	x y
 {} PLC function texts updated	{} textos de função de CLP atualizados
 {} Vault items found for the project parts	{} itens do Vault encontrados para as peças do projeto
 {} Vault items found: review the changes in the integration window	{} itens do Vault encontrados: revise as alterações na janela de integração
+{} added	{} adicionado
 {} added to building {}	{} adicionado ao edifício {}
 {} added to device {}	{} adicionado ao dispositivo {}
+{} added: drag its grips to move it	{} adicionado: arraste as alças para mover
 {} addresses changed	{} endereços alterados
 {} air-termination rods	{} captores tipo haste
 {} already exists on the project server.	{} já existe no servidor de projetos.
@@ -2933,6 +2959,7 @@ x y	x y
 {} property definitions with {} values including the indexed ones	{} definições de propriedade com {} valores, incluindo os indexados
 {} rails	{} trilhos
 {} records, {} changes, {} conflicts, {} not found in the project	{} registros, {} alterações, {} conflitos, {} não encontrados no projeto
+{} removed	{} removido
 {} renamed: {} pages and devices	{} renomeado: {} páginas e dispositivos
 {} report pages output to {}	{} páginas de relatório emitidas para {}
 {} routes frozen	{} rotas congeladas

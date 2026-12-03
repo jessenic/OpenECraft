@@ -123,6 +123,13 @@ impl PanelUi {
             self.door_angle += (target - self.door_angle).clamp(-step, step);
             ui.ctx().request_repaint();
         }
+        // The swing frames follow: out of the cabinet only through its open door.
+        let target = if self.frames_open && self.door_open { super::FRAME_OPEN_ANGLE } else { 0.0 };
+        if (self.frame_angle - target).abs() > 1e-3 {
+            let step = dt * 2.5;
+            self.frame_angle += (target - self.frame_angle).clamp(-step, step);
+            ui.ctx().request_repaint();
+        }
         // A camera set elsewhere (fit, focus) ends the glide to a view.
         if self.cam_goal.is_some_and(|(_, left)| self.cam != Some(left)) {
             self.cam_goal = None;
@@ -138,6 +145,13 @@ impl PanelUi {
             let (eye, right, up, fwd) = o.basis();
             solid_depth_at(&scene, &Camera { eye, right, up, fwd, f }, at, opacity, hide_front)
         };
+        // A grip of the selected mounting plane dragged (where it was drawn in the last
+        // frame) moves the plane instead of the camera.
+        if resp.drag_started_by(PointerButton::Primary) && self.control_drag.is_none() {
+            if let Some(origin) = ui.input(|i| i.pointer.press_origin()) {
+                self.start_plane_drag(prj, ei, origin);
+            }
+        }
         let cam = self.cam.get_or_insert(fitted);
         let mut moved = false;
         // Orbit and pan by the gestures chosen (left button; right or middle button or
@@ -155,7 +169,7 @@ impl PanelUi {
                 self.control_drag = Some(ControlDrag { key, index: h.index, at: h.at, from: h.at, view: Some((v, z)) });
             }
         }
-        let drag = if gesture.touch || self.control_drag.is_some() { None } else { gestures.drag_of(&[MouseAction::Pan3d, MouseAction::Orbit3d], &resp, mods) };
+        let drag = if gesture.touch || self.control_drag.is_some() || self.plane_drag.is_some() { None } else { gestures.drag_of(&[MouseAction::Pan3d, MouseAction::Orbit3d], &resp, mods) };
         match drag {
             Some(MouseAction::Pan3d) => nav3d::pan(cam, resp.drag_delta(), f),
             Some(_) => nav3d::orbit(cam, self.prefs_3d.orbit_drag(resp.drag_delta())),
@@ -190,7 +204,7 @@ impl PanelUi {
         }
         let cam = *cam;
         self.cam_goal = goal.map(|g| (g, cam));
-        if delete && !self.selection.is_empty() {
+        if delete && (!self.selection.is_empty() || self.selected_plane.is_some()) {
             self.delete_selected_3d(prj);
             scene = self.scene_3d(ui.ctx(), prj, an, ei, &shown);
         }
@@ -211,11 +225,13 @@ impl PanelUi {
             _ => None,
         };
         let hover = resp.hover_pos().filter(|_| placing.is_some());
+        // The tool that places a mounting plane needs the face under the pointer too.
+        let planning = matches!(self.tool, Tool::Plane(_));
         let prims = if self.gpu_3d && !self.gpu.failed() {
             painter.add(self.gpu.shape(ui.ctx(), rect, scene.clone(), Frame { camera, opacity, hide_front, background }));
             // The faces under the pointer are only needed for a click, or for the part
             // shown where it would go.
-            if picking || focusing || menu_pick || hover.is_some() { project(&scene, &camera, rect, opacity, hide_front) } else { Vec::new() }
+            if picking || focusing || menu_pick || hover.is_some() || planning { project(&scene, &camera, rect, opacity, hide_front) } else { Vec::new() }
         } else {
             let prims = project(&scene, &camera, rect, opacity, hide_front);
             paint(&painter, &prims);
@@ -334,6 +350,17 @@ impl PanelUi {
         if let Some(pose) = shown.iter().find(|s| s.0 == ei).map(|s| s.1) {
             self.accessory_drop_3d(ui, &resp, prj, ei, &pose, &project_view);
         }
+        // The mounting planes of the cabinet shown: the tool that places one in front of
+        // the face under the pointer, and the one selected with its grips.
+        let cabinet = shown.iter().find(|s| s.0 == ei).map(|s| s.1).filter(|_| !prj.layout.enclosures[ei].is_room() && !self.whole_site());
+        let cabinet = cabinet.map(|pose| super::planes_ui::Cabinet3d { pose, height: prj.layout.enclosures[ei].height, camera: &camera, centre: rect.center() });
+        let under = |ptr: Pos2| solid_depth_under(&prims, ptr).map(|z| camera.unproject(ptr - rect.center(), z));
+        if let Some(cab) = &cabinet {
+            if self.place_plane_3d(&painter, prj, ei, cab, resp.hover_pos().and_then(under), picking) {
+                return;
+            }
+            self.plane_3d(ui, &painter, prj, ei, cab);
+        }
         // The control points of the selected wire, cable or tube; one dragged follows the pointer
         // at the depth it had, the route is searched through it where it is dropped.
         let pos = panel::positions(&prj.layout);
@@ -414,6 +441,10 @@ impl PanelUi {
             if self.pick_3d(prj, an, &scene, &prims, &project_view, ptr) {
                 return;
             }
+            // Nothing else was clicked: the sheet of a mounting plane under the pointer.
+            if let (Some(cab), true) = (&cabinet, self.selection.is_empty()) {
+                self.pick_plane_3d(prj, ei, cab, under(ptr));
+            }
         }
         let help = self.help_3d(ui, &resp, placing.is_some());
         painter.text(
@@ -434,8 +465,18 @@ impl PanelUi {
         }
     }
 
-    /// The help line of the 3D view; Esc stops placing a part.
+    /// The help line of the 3D view; Esc stops placing a part or a mounting plane.
     fn help_3d(&mut self, ui: &egui::Ui, resp: &egui::Response, placing: bool) -> &'static str {
+        if matches!(self.tool, Tool::Plane(_)) {
+            if resp.hovered() && ui.input(|i| i.key_pressed(egui::Key::Escape)) {
+                self.set_tool(Tool::Select);
+                self.status.clear();
+            }
+            return tr("Click on the mounting plate, a wall, the roof or the bottom: place the mounting plane in front of it · Esc: stop · drag: orbit · wheel: zoom");
+        }
+        if self.selected_plane.is_some() {
+            return tr("Drag the square: move the mounting plane · the grip in front of it: its distance · the grips on its edges: its size · Del: remove it · click elsewhere: deselect");
+        }
         if !placing {
             return tr("Drag: orbit · right/middle or Shift+drag: pan · wheel: zoom at the pointer · double-click: look there · W A S D / arrows, Q E: move · click: select");
         }
@@ -506,6 +547,11 @@ impl PanelUi {
 
     /// Deletes the items selected in the 3D view (of the current enclosure).
     pub(super) fn delete_selected_3d(&mut self, prj: &mut Project) {
+        // The mounting plane selected by its sheet, with what is mounted on it.
+        if let Some(id) = self.selected_plane.take().filter(|_| self.selection.is_empty()) {
+            self.remove_plane(prj, id);
+            return;
+        }
         // Taken first: finding the current enclosure may switch the face and clear it.
         let ids: Vec<u64> = self.selection.iter().copied().collect();
         if let Some(k) = self.enclosure_index(prj) {
@@ -573,6 +619,8 @@ impl PanelUi {
     /// Selects what was clicked at `ptr`: a device, a wire, a cable or tube, another item.
     /// True when the status shows what was picked.
     fn pick_3d(&mut self, prj: &Project, an: &Analysis, scene: &Scene3d, prims: &[Prim], project_view: &dyn Fn(V3) -> Option<(Pos2, f32)>, ptr: Pos2) -> bool {
+        // The sheet of a mounting plane is picked after everything else.
+        self.selected_plane = None;
         // Faces are in drawing order: the last one under the pointer is visible. A PV array
         // (on the roof, drawn with it) nearer to the eye than that one is in front of it.
         let under = |prim: &Prim| match prim {
@@ -1055,7 +1103,10 @@ fn roof_at(scene: &Scene3d, project_view: &dyn Fn(V3) -> Option<(Pos2, f32)>, pt
     best.map(|b| b.1)
 }
 
+/// Depth of a face at a point of the screen inside it. Across a face seen at an angle
+/// it is the reciprocal of the depth that changes evenly on the screen, not the depth.
 fn depth_at(q: Pos2, pts: &[Pos2], z: &[f32; 4]) -> f32 {
+    let near = z[..pts.len().min(4)].iter().all(|d| *d > 1e-3);
     for i in 1..pts.len().saturating_sub(1) {
         let (a, b, c) = (pts[0], pts[i], pts[i + 1]);
         let det = (b.x - a.x) * (c.y - a.y) - (c.x - a.x) * (b.y - a.y);
@@ -1065,6 +1116,10 @@ fn depth_at(q: Pos2, pts: &[Pos2], z: &[f32; 4]) -> f32 {
         let u = ((q.x - a.x) * (c.y - a.y) - (c.x - a.x) * (q.y - a.y)) / det;
         let v = ((b.x - a.x) * (q.y - a.y) - (q.x - a.x) * (b.y - a.y)) / det;
         if u >= -1e-3 && v >= -1e-3 && u + v <= 1.0 + 1e-3 {
+            if near {
+                let w = |k: usize| 1.0 / z[k];
+                return 1.0 / (w(0) + u * (w(i) - w(0)) + v * (w(i + 1) - w(0)));
+            }
             return z[0] + u * (z[i] - z[0]) + v * (z[i + 1] - z[0]);
         }
     }

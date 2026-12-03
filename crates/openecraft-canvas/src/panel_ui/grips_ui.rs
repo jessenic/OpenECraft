@@ -9,7 +9,7 @@ use egui::{PointerButton, Pos2, Rect};
 use openecraft_core::geom::{p, P};
 use openecraft_core::grips::{panel as panel_grips, Grip};
 use openecraft_core::model::Project;
-use openecraft_core::panel::{self, Face, ItemKind, PanelItem, PLATE_MARGIN};
+use openecraft_core::panel::{self, Face, ItemKind, PanelItem};
 use openecraft_core::routing3d::Reservation;
 
 /// A grip being dragged.
@@ -29,9 +29,6 @@ enum Target {
     Reservation(u64),
     Path(u64),
 }
-
-/// Plate coordinates of reservations and paths: enclosure coordinates less the margin.
-const MARGIN: P = p(PLATE_MARGIN, PLATE_MARGIN);
 
 impl PanelUi {
     /// Screen ↔ face coordinates of the front view in `rect`.
@@ -57,7 +54,8 @@ impl PanelUi {
             return None;
         }
         let e = &prj.layout.enclosures[ei];
-        let over_plate = |q: P| to_screen(q - MARGIN);
+        let margin = e.face_offset(Face::Plate);
+        let over_plate = |q: P| to_screen(q - margin);
         if let Some(id) = self.selected_object.filter(|_| self.face == Face::Plate) {
             if let Some(r) = e.reservations.iter().find(|r| r.id == id) {
                 return Some((Handles::new(panel_grips::reservation_grips(r), None, 0.0, over_plate), Target::Reservation(id)));
@@ -97,6 +95,7 @@ impl PanelUi {
             let q = to_face(s);
             let q = p(panel::snap(q.x), panel::snap(q.y));
             let e = &mut prj.layout.enclosures[ei];
+            let margin = e.face_offset(Face::Plate);
             match drag {
                 GripDrag::Item { from, grip } => {
                     if let Some(it) = e.items.iter_mut().find(|i| i.id == from.id) {
@@ -106,13 +105,13 @@ impl PanelUi {
                 }
                 GripDrag::Reservation { from, grip } => {
                     if let Some(r) = e.reservations.iter_mut().find(|r| r.id == from.id) {
-                        panel_grips::drag_reservation(r, from, *grip, q + MARGIN);
+                        panel_grips::drag_reservation(r, from, *grip, q + margin);
                         self.status = format!("{:.0} × {:.0} mm", r.max[0] - r.min[0], r.max[1] - r.min[1]);
                     }
                 }
                 GripDrag::Path { id, corner } => {
                     if let Some(path) = e.paths.iter_mut().find(|x| x.id == *id) {
-                        panel_grips::drag_path_corner(path, *corner, q + MARGIN);
+                        panel_grips::drag_path_corner(path, *corner, q + margin);
                         self.status = format!("{:.0} mm", path.length());
                     }
                 }

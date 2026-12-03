@@ -456,6 +456,7 @@ Part number	Номер виробу
 Part number already exists	Номер виробу вже існує
 Part picture	Зображення виробу
 Part {}	Виріб {}
+Partition	Розділювальна пластина
 Parts	Вироби
 Parts (CSV, JSON, BMEcat, EPLAN XML, EDZ, ZIP)	Вироби (CSV, JSON, BMEcat, EPLAN XML, EDZ, ZIP)
 Passed	Пройдено
@@ -471,6 +472,8 @@ Pin layout: {}	Розташування контактів: {}
 Pin side	Сторона штирів
 Place	Місце
 Placement scheme	Схема розміщення
+Plate on stand-offs	Панель на стійках
+Plate standoff	Стійка панелі
 Plinth	Цоколь
 Plot	Ділянка
 Plot frame	Рамка аркуша
@@ -636,6 +639,7 @@ Socket side	Сторона гнізд
 Solenoid not linked	Котушку не пов’язано
 Sort by	Сортувати за
 Source	Джерело
+Stand-offs	Дистанційні стійки
 Standard	Стандарт
 Start	Пуск
 Start page	Початкова сторінка
@@ -653,6 +657,7 @@ Summary	Короткий опис
 Supplier	Постачальник
 Supply	Постачання
 Supply system	Мережа живлення
+Swing frame	Поворотна рама
 Symbol	Символ
 Symbol key	Ключ символу
 Symbolic address	Символьна адреса
@@ -779,6 +784,7 @@ the file exists already	файл уже існує
 this is a folder	це папка
 yes	так
 {} ({})	{} ({})
+{} already has a mounting plane {}	{} вже має монтажну площину {}
 {} circuits	Кіл: {}
 {} does not stand on the floor: choose a part marked for floor mounting	{} не встановлюється на підлогу: виберіть виріб із позначкою монтажу на підлогу
 {} exists already	{} вже існує

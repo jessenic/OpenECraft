@@ -1,0 +1,92 @@
+{
+  "catalog": {
+    "id": "schneider_electric",
+    "name": "Schneider electric",
+    "manufacturer": "Schneider electric",
+    "version": "2026.1",
+    "description": "Electric and automation"
+  },
+  "parts": [
+    {
+      "number": "SCH.TM251MESE",
+      "type_number": "TM251MESE",
+      "order_number": "TM251MESE",
+      "manufacturer": "Schneider electric",
+      "description": "Modicon M251, controller, ports Ethernet+serial, 24VCC",
+      "group": "PLC",
+      "subgroup": "CPU",
+      "identifier": "A",
+      "width": 54.0,
+      "height": 90.0,
+      "depth": 95.0,
+      "mounting": "Mounting DIN rail",
+      "functions": [
+        {
+          "kind": "PowerSupply",
+          "pins": "+24 0V"
+        },
+        {
+          "kind": "Generic",
+          "pins": "Ethernet_1.1 Ethernet_1.2 Ethernet_2 Serial USB MiniUSB"
+        }
+      ],
+      "voltage": "20,4…28,8 V",
+      "current": "50 A",
+      "power": "32,6…40,4 W"
+    },
+    {
+      "number": "SCH.TM251MESC",
+      "type_number": "TM251MESC",
+      "order_number": "TM251MESC",
+      "manufacturer": "Schneider electric",
+      "description": "Modicon M251, controller, ports Ethernet+CANopen master+serial, 24VCC",
+      "group": "PLC",
+      "subgroup": "CPU",
+      "identifier": "A",
+      "width": 54.0,
+      "height": 90.0,
+      "depth": 95.0,
+      "mounting": "Mounting DIN rail",
+      "functions": [
+        {
+          "kind": "PowerSupply",
+          "pins": "+24 0V"
+        },
+        {
+          "kind": "Generic",
+          "pins": "Ethernet_1.1 Ethernet_1.2 CANopen Serial USB MiniUSB"
+        }
+      ],
+      "voltage": "20,4…28,8 V",
+      "current": "50 A",
+      "power": "32,6…40,4 W"
+    },
+    {
+      "number": "SCH.TM251MDESE",
+      "type_number": "TM251MDESE",
+      "order_number": "TM251MDESE",
+      "manufacturer": "Schneider electric",
+      "description": "EAE - dPAC - Modicon M251 - Processor - 2+1 Ethernet ports - 1 Serial port",
+      "group": "PLC",
+      "subgroup": "CPU",
+      "identifier": "A",
+      "width": 54.0,
+      "height": 90.0,
+      "depth": 95.0,
+      "mounting": "Mounting DIN rail",
+      "functions": [
+        {
+          "kind": "PowerSupply",
+          "pins": "+24 0V"
+        },
+        {
+          "kind": "Generic",
+          "pins": "Ethernet_1.1 Ethernet_1.2 Ethernet_2 Serial USB MiniUSB"
+        }
+      ],
+      "voltage": "20,4…28,8 V",
+      "current": "50 A",
+      "power": "32,6…40,4 W"
+    }
+  ]
+}

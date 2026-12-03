@@ -217,6 +217,59 @@ pub static COMMANDS: &[Spec] = &[
         run:place_mounting_plate,
     },
     Spec {
+        name: "add_mounting_plane",
+        help: tr_const!("Adds a mounting plane to a cabinet: a plate on stand-offs, a partition or a swing frame that carries devices, rails and cable ducts on both sides (faces plane1a, plane1b, ...)"),
+        params: &[
+            param("enclosure", Kind::Str, ENCLOSURE),
+            optional("kind", Kind::Str, PLANE_KIND),
+            optional("parallel_to", Kind::Str, PLANE_BASE),
+            optional("name", Kind::Str, tr_const!("Name of the mounting plane")),
+            optional("x", Kind::Num, PLANE_X),
+            optional("y", Kind::Num, PLANE_Y),
+            optional("width", Kind::Num, tr_const!("Width in mm")),
+            optional("height", Kind::Num, tr_const!("Height in mm")),
+            optional("distance", Kind::Num, PLANE_DISTANCE),
+            optional("thickness", Kind::Num, tr_const!("Plate thickness in mm")),
+            optional("part", Kind::Str, tr_const!("Part number")),
+            optional("standoff_part", Kind::Str, PLANE_STANDOFF),
+            optional("hinge", Kind::Str, PLANE_HINGE),
+        ],
+        run: add_mounting_plane,
+    },
+    Spec {
+        name: "set_mounting_plane",
+        help: tr_const!("Changes the name, place, size, kind or parts of a mounting plane; what is mounted on it moves with it"),
+        params: &[
+            param("enclosure", Kind::Str, ENCLOSURE),
+            param("plane", Kind::Str, PLANE),
+            optional("kind", Kind::Str, PLANE_KIND),
+            optional("parallel_to", Kind::Str, PLANE_BASE),
+            optional("name", Kind::Str, tr_const!("Name of the mounting plane")),
+            optional("x", Kind::Num, PLANE_X),
+            optional("y", Kind::Num, PLANE_Y),
+            optional("width", Kind::Num, tr_const!("Width in mm")),
+            optional("height", Kind::Num, tr_const!("Height in mm")),
+            optional("distance", Kind::Num, PLANE_DISTANCE),
+            optional("thickness", Kind::Num, tr_const!("Plate thickness in mm")),
+            optional("part", Kind::Str, tr_const!("Part number")),
+            optional("standoff_part", Kind::Str, PLANE_STANDOFF),
+            optional("hinge", Kind::Str, PLANE_HINGE),
+        ],
+        run: set_mounting_plane,
+    },
+    Spec {
+        name: "remove_mounting_plane",
+        help: tr_const!("Removes a mounting plane with everything mounted on it"),
+        params: &[param("enclosure", Kind::Str, ENCLOSURE), param("plane", Kind::Str, PLANE)],
+        run: remove_mounting_plane,
+    },
+    Spec {
+        name: "list_mounting_planes",
+        help: tr_const!("Lists the mounting planes of the cabinets with their faces, sheets and stand-offs"),
+        params: &[optional("enclosure", Kind::Str, ENCLOSURE)],
+        run: list_mounting_planes,
+    },
+    Spec {
         name: "set_panel_item",
         help: tr_const!("Changes position, face, fastening or anchors of a panel item"),
         params: &[
@@ -313,12 +366,143 @@ const ENCLOSURE: &str = tr_const!("Enclosure (location, e.g. +CAB1)");
 
 const IDS: &str = tr_const!("Item ids");
 
-const FACE: &str = tr_const!("plate, door, left, right, rear, roof or bottom");
+const FACE: &str = tr_const!("plate, door, left, right, rear, roof, bottom or a side of a mounting plane (plane1a, plane1b)");
+
+const PLANE: &str = tr_const!("Mounting plane: its name or its number in the cabinet (1 is the first)");
+const PLANE_KIND: &str = tr_const!("plate (on stand-offs), partition or swing_frame");
+const PLANE_BASE: &str = tr_const!("Face the plane is parallel to: plate, left, right, rear, roof or bottom (a swing frame: plate)");
+const PLANE_X: &str = tr_const!("Left edge in the coordinates of the face it is parallel to, mm");
+const PLANE_Y: &str = tr_const!("Top edge in the coordinates of the face it is parallel to, mm");
+const PLANE_DISTANCE: &str = tr_const!("Distance from the face it is parallel to in mm (the length of the stand-offs)");
+const PLANE_STANDOFF: &str = tr_const!("Part number of the stand-offs of a plate; empty: the stand-off of the catalog as long as the distance");
+const PLANE_HINGE: &str = tr_const!("Edge a swing frame is hinged at, seen from the front: left or right");
 
 const ANCHOR: &str = tr_const!("Anchor along the axis: free, start:<mm>, center:<mm>, end:<mm> or stretch:<mm>,<mm>");
 
-fn face_arg(a: &Args, name: &str) -> Result<Option<Face>, String> {
-    a.str(name).map(|f| Face::from_key(f).ok_or_else(|| tr_fmt!("Unknown face: {}", f))).transpose()
+fn face_arg(e: &Enclosure, a: &Args, name: &str) -> Result<Option<Face>, String> {
+    let face = |f: &str| Face::from_key(f).or_else(|| panel::plane_face_from_key(e, f));
+    a.str(name).map(|f| face(f).ok_or_else(|| tr_fmt!("Unknown face: {}", f))).transpose()
+}
+
+/// Key of the face of an item: of a side of a mounting plane its key in its cabinet.
+fn item_face_key(prj: &Project, it: &PanelItem) -> String {
+    match it.face {
+        Face::Plane(..) => prj.layout.enclosures.iter().find(|e| e.items.iter().any(|i| i.id == it.id)).map_or_else(|| it.face.key().to_string(), |e| e.face_key(it.face)),
+        f => f.key().to_string(),
+    }
+}
+
+fn plane_json(e: &Enclosure, pl: &panel::MountingPlane) -> Value {
+    let (lo, hi) = panel::sheet_box(e, pl);
+    let sides = [0, 1].map(|s| Face::Plane(pl.id, s));
+    json!({
+        "id": pl.id,
+        "enclosure": e.name,
+        "name": pl.name,
+        "kind": pl.kind.key(),
+        "parallel_to": pl.base.key(),
+        "x": pl.x, "y": pl.y, "width": pl.w, "height": pl.h,
+        "distance": pl.distance,
+        "thickness": pl.thickness,
+        "part": pl.part,
+        "standoff_part": panel::standoff_part(pl),
+        "standoffs": panel::standoff_points(pl).len(),
+        "hinge": pl.hinge.key(),
+        "sheet_box": [lo, hi],
+        "faces": sides.iter().map(|f| json!({
+            "face": e.face_key(*f),
+            "title": e.face_title(*f),
+            "frame": panel::face_frame(e, *f),
+            "room": e.face_room(*f),
+            "items": e.items.iter().filter(|i| i.face == *f).count(),
+        })).collect::<Vec<_>>(),
+    })
+}
+
+/// The plane of an enclosure named by the parameter `plane`.
+fn plane_arg(e: &Enclosure, a: &Args) -> Result<u64, String> {
+    let what = a.req("plane");
+    panel::find_plane(e, what).ok_or_else(|| tr_fmt!("{} has no mounting plane {}", e.name, what))
+}
+
+/// Takes the parameters of a mounting plane that are given into `pl`.
+fn plane_params(pl: &mut panel::MountingPlane, a: &Args) -> Result<(), String> {
+    if let Some(k) = a.str("kind") {
+        pl.kind = panel::PlaneKind::from_key(k).ok_or_else(|| tr_fmt!("Unknown kind of mounting plane: {}", k))?;
+    }
+    if let Some(b) = a.str("parallel_to") {
+        pl.base = Face::from_key(b).filter(|f| panel::PLANE_BASES.contains(f)).ok_or_else(|| tr_fmt!("A mounting plane cannot be parallel to {}", b))?;
+    }
+    if let Some(h) = a.str("hinge") {
+        pl.hinge = panel::DoorHinge::from_key(h).ok_or_else(|| tr_fmt!("Unknown door hinge: {}", h))?;
+    }
+    if let Some(v) = a.num("x") {pl.x = v;}
+    if let Some(v) = a.num("y") {pl.y = v;}
+    if let Some(v) = num_in(a, "width", 10.0, NO_MAX)? {pl.w = v;}
+    if let Some(v) = num_in(a, "height", 10.0, NO_MAX)? {pl.h = v;}
+    if let Some(v) = num_in(a, "distance", 0.0, NO_MAX)? {pl.distance = v;}
+    if let Some(v) = num_in(a, "thickness", 0.1, NO_MAX)? {pl.thickness = v;}
+    if let Some(v) = a.str("part") {pl.part = v.trim().into();}
+    if let Some(v) = a.str("standoff_part") {pl.standoff = v.trim().into();}
+    Ok(())
+}
+
+fn add_mounting_plane(prj: &mut Project, a: &Args) -> Result<Value, String> {
+    let ei = enclosure_index(prj, a.req("enclosure"))?;
+    let e = &prj.layout.enclosures[ei];
+    // The place and size its kind has in this cabinet, then what is given.
+    let mut given = panel::MountingPlane::default();
+    plane_params(&mut given, a)?;
+    let mut pl = panel::default_plane(e, given.kind, given.base);
+    plane_params(&mut pl, a)?;
+    pl.name = a.str("name").unwrap_or("").trim().into();
+    let id = panel::add_plane(prj, ei, pl)?;
+    let e = &prj.layout.enclosures[ei];
+    Ok(plane_json(e, panel::plane(e, id).ok_or_else(|| tr_fmt!("No enclosure {}", a.req("enclosure")))?))
+}
+
+fn set_mounting_plane(prj: &mut Project, a: &Args) -> Result<Value, String> {
+    let ei = enclosure_index(prj, a.req("enclosure"))?;
+    let e = &prj.layout.enclosures[ei];
+    let id = plane_arg(e, a)?;
+    let mut pl = panel::plane(e, id).cloned().unwrap_or_default();
+    plane_params(&mut pl, a)?;
+    if let Some(name) = a.str("name").map(str::trim).filter(|n| !n.is_empty()) {
+        if e.planes.iter().any(|x| x.id != id && x.name == name) {
+            return Err(tr_fmt!("{} already has a mounting plane {}", e.name, name));
+        }
+        pl.name = name.into();
+    }
+    panel::normalize_plane(&mut pl);
+    let e = &mut prj.layout.enclosures[ei];
+    if let Some(old) = e.planes.iter_mut().find(|x| x.id == id) {
+        *old = pl;
+    }
+    let e = &prj.layout.enclosures[ei];
+    Ok(plane_json(e, panel::plane(e, id).ok_or_else(|| tr_fmt!("No enclosure {}", a.req("enclosure")))?))
+}
+
+fn remove_mounting_plane(prj: &mut Project, a: &Args) -> Result<Value, String> {
+    let ei = enclosure_index(prj, a.req("enclosure"))?;
+    let e = &mut prj.layout.enclosures[ei];
+    let id = plane_arg(e, a)?;
+    let name = panel::plane(e, id).map(|x| x.name.clone()).unwrap_or_default();
+    let before = e.items.len();
+    panel::remove_plane(e, id);
+    Ok(json!({ "removed": name, "items_removed": before - e.items.len() }))
+}
+
+fn list_mounting_planes(prj: &mut Project, a: &Args) -> Result<Value, String> {
+    let only = a.str("enclosure").map(|name| enclosure_index(prj, name)).transpose()?;
+    let list: Vec<Value> = prj
+        .layout
+        .enclosures
+        .iter()
+        .enumerate()
+        .filter(|(i, _)| only.is_none_or(|k| k == *i))
+        .flat_map(|(_, e)| e.planes.iter().map(move |pl| plane_json(e, pl)))
+        .collect();
+    Ok(Value::Array(list))
 }
 
 fn align_arg(a: &Args, name: &str) -> Result<Option<Align>, String> {
@@ -344,7 +528,7 @@ fn item_json(prj: &Project, it: &PanelItem) -> Value {
         "owner_device":it.owner_device,"bom_excluded":it.bom_excluded,
         "mounting_height":prj.layout.enclosures.iter().find(|e|e.items.iter().any(|i|i.id==it.id)).and_then(|e|panel::mounting_height(e,it)),
         "part": it.part,
-        "face": it.face.key(),
+        "face": item_face_key(prj, it),
         "x": it.x, "y": it.y, "w": it.w, "h": it.h, "z": it.z, "d": it.d,
         "rotation":it.rotation,"effective_rotation":panel::device_rotation(prj,it).degrees(),
         "fastening": Fastening::resolve(it, part).key(),
@@ -397,6 +581,7 @@ fn enclosure_json(prj: &Project, e: &Enclosure) -> Value {
         "bayed": [e.build.left_open, e.build.right_open],
         "gland_plate": e.build.gland_plate,
         "components": components,
+        "planes": e.planes.iter().map(|pl| plane_json(e, pl)).collect::<Vec<_>>(),
         "faces": faces,
         "assemblies": e.groups.iter().map(|g| json!({ "id": g.id, "name": g.name, "items": panel::group_members(e, g.id) })).collect::<Vec<_>>(),
         "problems": panel::problem_items(prj, e).into_iter().collect::<Vec<_>>(),
@@ -639,7 +824,7 @@ fn fitting_places(prj: &mut Project, a: &Args) -> Result<Value, String> {
 
 fn place_accessory(prj: &mut Project, a: &Args) -> Result<Value, String> {
     let ei = enclosure_index(prj, a.req("enclosure"))?;
-    let face = face_arg(a, "face")?.unwrap_or_default();
+    let face = face_arg(&prj.layout.enclosures[ei], a, "face")?.unwrap_or_default();
     let part = a.req("part").to_string();
     let pd = accessory_part(prj, &part)?;
     // One of a shipped catalog comes into the project.
@@ -672,7 +857,7 @@ fn place_mounting_plate(prj:&mut Project,a:&Args)->Result<Value,String> {
 
 fn place_panel_device(prj:&mut Project,a:&Args)->Result<Value,String> {
     let ei=enclosure_index(prj,a.req("enclosure"))?;
-    let face=face_arg(a,"face")?.unwrap_or_default();
+    let face=face_arg(&prj.layout.enclosures[ei],a,"face")?.unwrap_or_default();
     if !prj.layout.enclosures[ei].faces().contains(&face) {return Err(tr("Open assemblies support only the mounting face").into());}
     let item=PanelItem {id:prj.new_id(),tag:a.req("tag").into(),terminal:a.str("terminal").unwrap_or("").into(),part:a.str("part").unwrap_or("").into(),
         kind:panel::ItemKind::Device,face,x:a.num("x").unwrap_or(0.),y:a.num("y").unwrap_or(0.),z:a.num("z").unwrap_or(0.),
@@ -709,7 +894,7 @@ fn place_cabinet_device(prj:&mut Project,a:&Args)->Result<Value,String> {
     let tag=a.req("tag").trim().to_string();
     let known=prj.devices.contains_key(&tag)||prj.pages.iter().any(|pg|pg.symbols.iter().any(|s|s.tag==tag));
     if !known {return Err(tr_fmt!("Unknown device or part: {}",tag));}
-    let face=face_arg(a,"face")?.unwrap_or_default();
+    let face=face_arg(&prj.layout.enclosures[ei],a,"face")?.unwrap_or_default();
     if !prj.layout.enclosures[ei].faces().contains(&face) {return Err(tr("Open assemblies support only the mounting face").into());}
     let old=prj.layout.find_device(&tag).map(|(e,it)|(e,it.id));
     let at=openecraft_core::geom::p(a.num("x").unwrap_or(0.),a.num("y").unwrap_or(0.));
@@ -735,7 +920,7 @@ fn get_panel_points(prj:&mut Project,a:&Args)->Result<Value,String> {
 fn set_panel_item(prj: &mut Project, a: &Args) -> Result<Value, String> {
     let ei = enclosure_index(prj, a.req("enclosure"))?;
     let id = a.int("id").unwrap_or(0) as u64;
-    let (face, fastening, ax, ay) = (face_arg(a, "face")?, fastening_arg(a)?, align_arg(a, "anchor_x")?, align_arg(a, "anchor_y")?);
+    let (face, fastening, ax, ay) = (face_arg(&prj.layout.enclosures[ei], a, "face")?, fastening_arg(a)?, align_arg(a, "anchor_x")?, align_arg(a, "anchor_y")?);
     let e = &mut prj.layout.enclosures[ei];
     let idx = e.items.iter().position(|i| i.id == id).ok_or_else(|| tr_fmt!("No item {}", id))?;
     let mut it = e.items[idx].clone();
@@ -834,7 +1019,7 @@ fn copy_panel_items(prj: &mut Project, a: &Args) -> Result<Value, String> {
     if clip.is_empty() {
         return Err(tr("Nothing to copy: devices are placed once").into());
     }
-    let face = face_arg(a, "face")?.unwrap_or(clip.items[0].face);
+    let face = face_arg(&prj.layout.enclosures[to], a, "face")?.unwrap_or(clip.items[0].face);
     let ids = panel::paste_items(prj, to, &clip, face, p(a.num("x").unwrap_or(0.0), a.num("y").unwrap_or(0.0)));
     let e = &prj.layout.enclosures[to];
     Ok(json!({ "items": ids.iter().filter_map(|id| e.item(*id)).map(|i| item_json(prj, i)).collect::<Vec<_>>(), "devices_left_out": clip.devices }))
@@ -886,7 +1071,7 @@ fn insert_panel_macro(prj: &mut Project, a: &Args) -> Result<Value, String> {
     let ei = enclosure_index(prj, a.req("enclosure"))?;
     let name = a.req("macro");
     let m = panel::all_macros(prj).into_iter().find(|m| m.name == name || m.title() == name).ok_or_else(|| tr_fmt!("No macro named {}", name))?;
-    let face = face_arg(a, "face")?.unwrap_or(m.face);
+    let face = face_arg(&prj.layout.enclosures[ei], a, "face")?.unwrap_or(m.face);
     let ids = panel::insert_macro(prj, ei, &m, face, p(a.num("x").unwrap_or(0.0), a.num("y").unwrap_or(0.0)));
     let e = &prj.layout.enclosures[ei];
     Ok(json!({ "items": ids.iter().filter_map(|id| e.item(*id)).map(|i| item_json(prj, i)).collect::<Vec<_>>() }))
