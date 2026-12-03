@@ -80,6 +80,7 @@ Clearance top	Üst mesafe
 Clearances	Mesafeler
 Client	Müşteri
 Close	Kapat
+Cloudflare Access asks for a sign-in: use Sign in with Cloudflare Access	Cloudflare Access oturum açmayı istiyor: Cloudflare Access ile oturum aç düğmesini kullanın
 Code	Kod
 Coding: {}	Kodlama: {}
 Coil voltage	Bobin gerilimi
@@ -617,6 +618,8 @@ Show the logos of the catalogs	Katalogların logolarını göster
 Show the row after the column	Satırı sütundan sonra göster
 Side	Taraf
 Sign in	Oturum aç
+Sign in with Cloudflare Access	Cloudflare Access ile oturum aç
+Sign in with Cloudflare Access in the web browser…	Web tarayıcısında Cloudflare Access ile oturum açılıyor…
 Sign out	Oturumu kapat
 Sign the report	Raporu imzala
 Signal lamp	Sinyal lambası
@@ -625,6 +628,7 @@ Signed	İmzalandı
 Signed by {} on {}	{} tarafından {} tarihinde imzalandı
 Signed in as {}	{} olarak oturum açıldı
 Signed in as {} ({})	{} ({}) olarak oturum açıldı
+Signed in with Cloudflare Access	Cloudflare Access ile oturum açıldı
 Signed out	Oturum kapatıldı
 Signing in…	Oturum açılıyor…
 Single-line / multi-line	Tek hatlı / çok hatlı

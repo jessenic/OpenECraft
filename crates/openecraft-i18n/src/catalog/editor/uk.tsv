@@ -436,6 +436,7 @@ Closed / filled	Замкнений / заповнений
 Closed {} on the project server	{} закрито на сервері проєктів
 Closes OpenECraft, installs the downloaded update and starts it again	Закриває OpenECraft, встановлює завантажене оновлення і знову запускає програму
 Closes the project, asking to save unsaved changes, and shows the start page	Закриває проєкт, пропонуючи зберегти незбережені зміни, і показує початкову сторінку
+Cloudflare Access: {}	Cloudflare Access: {}
 Codes of the classes	Коди класів
 Codes of the structure management	Коди керування структурою
 Collaboration	Співпраця
@@ -2210,8 +2211,11 @@ Shows the window in use full screen; F11 again ends it	Показує вікно
 Side walls, rear wall, roof and bottom seen from the outside: fans, cable glands, cutouts	Бічні стінки, задня стінка, дах і дно ззовні: вентилятори, кабельні вводи, вирізи
 Sign in in the Project server pane; the project opens afterwards	Увійдіть на панелі «Сервер проєктів»; потім проєкт відкриється
 Sign in…	Увійти…
+Sign out of Cloudflare Access	Вийти з Cloudflare Access
 Signed in to {} as {}	Вхід у {} виконано як {}
+Signed out of Cloudflare Access	Виконано вихід із Cloudflare Access
 Signed out of Vault	Ви вийшли з Vault
+Signs in with Cloudflare Access in the web browser and saves the sign-in for this Windows user; signing out removes it.	Виконує вхід через Cloudflare Access у браузері та зберігає вхід для цього користувача Windows; вихід видаляє його.
 Single-line	Однолінійна
 Single-line symbols for the power devices of the schematic that have none yet, on a new overview page	Однолінійні символи для силових пристроїв схеми, які їх ще не мають, на новій оглядовій сторінці
 Site plan, building {}	Ситуаційний план, будівля {}

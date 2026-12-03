@@ -74,12 +74,18 @@ impl<R: Right> AccessConfig<R> {
         check_directories(&self.directories)?;
         if let Some(cf) = &self.cloudflare_access {
             cf.check()?;
-            if self.directories.iter().any(|d| d.id.trim().eq_ignore_ascii_case(cf.id.trim())) {
-                return Err(format!("cloudflare_access: the id '{}' is the id of a directory", cf.id.trim()));
-            }
+            check_access_id(&self.directories, cf)?;
         }
         check_groups(&self.groups)
     }
+}
+
+/// Directory users and Cloudflare Access users never share a provider id.
+fn check_access_id(directories: &[Directory], cf: &CloudflareAccess) -> Result<(), String> {
+    if directories.iter().any(|d| d.id.trim().eq_ignore_ascii_case(cf.id.trim())) {
+        return Err(format!("cloudflare_access: the id '{}' is the id of a directory", cf.id.trim()));
+    }
+    Ok(())
 }
 
 /// Directories are complete and their ids unique.
@@ -159,6 +165,9 @@ impl<R: Right> AccessFile<R> {
     /// Replaces the directories (checked) and stores them.
     pub fn set_directories(&mut self, directories: Vec<Directory>) -> Result<(), String> {
         check_directories(&directories)?;
+        if let Some(cf) = &self.config.cloudflare_access {
+            check_access_id(&directories, cf)?;
+        }
         self.config.directories = directories;
         self.save().map_err(|e| format!("cannot store the access settings: {e}"))
     }

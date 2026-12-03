@@ -45,6 +45,23 @@ fn signing_in_and_out_changes_the_token() {
 }
 
 #[test]
+fn a_sign_in_does_not_follow_the_address_to_another_server() {
+    use openecraft_parts::api::Session;
+    let mut client = ServerClient { pending: 1, url: "http://parts-a:8090".into(), ..Default::default() };
+    client.inbox.lock().unwrap().push(Reply::SignedIn(Ok(Session { token: "session-a".into(), ..Default::default() })));
+    client.poll();
+    client.url = "http://parts-a:8090/api".into();
+    assert_eq!(client.endpoint().token, "session-a", "the same server");
+    client.url = "http://parts-b:8090".into();
+    assert_eq!(client.endpoint().token, "", "not sent to another server");
+    client.poll();
+    assert!(client.token.is_empty(), "nor shown for it");
+    client.token = "typed".into();
+    client.poll();
+    assert_eq!(client.endpoint().token, "typed", "a token typed for the new address is sent");
+}
+
+#[test]
 fn the_public_parts_server_is_preconfigured() {
     let client = ServerClient::default();
     assert_eq!((client.kind, client.url.as_str(), client.token.as_str()), (PortalKind::OpenECraft, openecraft_parts::api::PUBLIC_URL, ""));

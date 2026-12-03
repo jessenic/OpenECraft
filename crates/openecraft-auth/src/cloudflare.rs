@@ -8,6 +8,7 @@
 //! without Access get it from anybody.
 
 use axum::extract::{Request, State};
+use axum::http::header::{HOST, ORIGIN};
 use axum::http::{HeaderMap, HeaderValue, StatusCode};
 use axum::middleware::Next;
 use axum::response::{IntoResponse, Response};
@@ -22,6 +23,8 @@ use std::time::{Duration, Instant};
 
 /// Header with the token of Access (lower case, as `http` keeps header names).
 pub const ASSERTION_HEADER: &str = "cf-access-jwt-assertion";
+/// Header in which browsers say where a request comes from.
+const SEC_FETCH_SITE: &str = "sec-fetch-site";
 /// Kind of the provider in [`Provider::kind`].
 pub const KIND: &str = "cloudflare_access";
 /// Clock difference to Cloudflare tolerated for `exp` and `nbf`.
@@ -29,6 +32,10 @@ const LEEWAY_SECS: u64 = 60;
 /// Unknown key ids fetch the keys again at most this often (Access rotates them every
 /// six weeks; forged tokens must not make the server fetch on every request).
 const REFETCH_AFTER: Duration = Duration::from_secs(30);
+/// A failed fetch is tried again after this time at the earliest.
+const RETRY_AFTER: Duration = Duration::from_secs(5);
+/// Longest wait for the keys.
+const FETCH_TIMEOUT: Duration = Duration::from_secs(10);
 
 /// The Access application of a server (`cloudflare_access` in `access.json`).
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
@@ -219,11 +226,14 @@ fn identity(config: &CloudflareAccess, claims: &Value) -> Result<Identity, Token
 /// Fetches a URL (blocking); the answer's text or why it failed.
 pub type Fetch = Arc<dyn Fn(&str) -> Result<String, String> + Send + Sync>;
 
-/// Checks tokens with the keys of the team, fetched when a token names an unknown key.
+/// Checks tokens with the keys of the team, fetched at the start ([`Verifier::prefetch`])
+/// and again when a token names an unknown key.
 pub struct Verifier {
     config: CloudflareAccess,
     keys: Mutex<KeySet>,
-    fetched: Mutex<Option<Instant>>,
+    /// Held while the keys are fetched, so that other requests wait for them; when the
+    /// last fetch ended and whether it succeeded.
+    fetching: tokio::sync::Mutex<Option<(Instant, bool)>>,
     fetch: Fetch,
 }
 
@@ -233,39 +243,63 @@ impl Verifier {
     }
 
     pub fn with_fetch(config: CloudflareAccess, fetch: Fetch) -> Verifier {
-        Verifier { config, keys: Mutex::default(), fetched: Mutex::new(None), fetch }
+        Verifier { config, keys: Mutex::default(), fetching: tokio::sync::Mutex::new(None), fetch }
     }
 
     pub fn config(&self) -> &CloudflareAccess {
         &self.config
     }
 
-    /// The identity of a token; fetches the keys (at most every 30 seconds) when it was
-    /// signed with an unknown one.
+    /// Fetches the keys before the first token arrives; requests coming meanwhile wait.
+    pub async fn prefetch(&self) {
+        let mut last = self.fetching.lock().await;
+        if last.is_none() {
+            let ok = self.fetch_keys().await.is_ok();
+            *last = Some((Instant::now(), ok));
+        }
+    }
+
+    /// The identity of a token; fetches the keys (at most every 30 seconds, every 5
+    /// after a failure) when it was signed with an unknown one.
     pub async fn identify(&self, token: &str) -> Result<Identity, TokenError> {
         let now = crate::unix_now();
-        let keys = self.keys.lock().unwrap_or_else(|e| e.into_inner()).clone();
-        match verify(&self.config, &keys, token, now) {
-            Err(TokenError::UnknownKey(_)) if self.may_fetch() => {}
+        match self.verify(token, now) {
+            Err(TokenError::UnknownKey(_)) => {}
             other => return other,
         }
+        let mut last = self.fetching.lock().await;
+        let known = self.verify(token, now);
+        if !matches!(known, Err(TokenError::UnknownKey(_))) {
+            return known;
+        }
+        match *last {
+            Some((at, true)) if at.elapsed() < REFETCH_AFTER => return known,
+            Some((at, false)) if at.elapsed() < RETRY_AFTER => return Err(invalid("keys of Cloudflare Access unavailable")),
+            _ => {}
+        }
+        let fetched = self.fetch_keys().await;
+        *last = Some((Instant::now(), fetched.is_ok()));
+        fetched?;
+        self.verify(token, now)
+    }
+
+    fn verify(&self, token: &str, now: u64) -> Result<Identity, TokenError> {
+        verify(&self.config, &self.keys.lock().unwrap_or_else(|e| e.into_inner()), token, now)
+    }
+
+    async fn fetch_keys(&self) -> Result<(), TokenError> {
         let (fetch, url) = (self.fetch.clone(), self.config.certs_url());
-        let answer = tokio::task::spawn_blocking(move || fetch(&url)).await.map_err(|e| invalid(e.to_string()))?;
+        let answer = match tokio::time::timeout(FETCH_TIMEOUT, tokio::task::spawn_blocking(move || fetch(&url))).await {
+            Ok(Ok(answer)) => answer,
+            Ok(Err(e)) => Err(e.to_string()),
+            Err(_) => Err(format!("no answer within {} seconds", FETCH_TIMEOUT.as_secs())),
+        };
         let keys = answer.and_then(|json| KeySet::parse(&json)).map_err(|e| {
             log::warn!("cannot fetch the keys of Cloudflare Access: {e}");
             invalid(format!("keys of Cloudflare Access unavailable: {e}"))
         })?;
-        *self.keys.lock().unwrap_or_else(|e| e.into_inner()) = keys.clone();
-        verify(&self.config, &keys, token, now)
-    }
-
-    fn may_fetch(&self) -> bool {
-        let mut fetched = self.fetched.lock().unwrap_or_else(|e| e.into_inner());
-        if fetched.is_some_and(|t| t.elapsed() < REFETCH_AFTER) {
-            return false;
-        }
-        *fetched = Some(Instant::now());
-        true
+        *self.keys.lock().unwrap_or_else(|e| e.into_inner()) = keys;
+        Ok(())
     }
 }
 
@@ -299,6 +333,10 @@ pub async fn check_token(State(verifier): State<Option<Arc<Verifier>>>, mut req:
     let (Some(verifier), Some(token)) = (verifier, token) else {
         return next.run(req).await;
     };
+    if !req.method().is_safe() && cross_site(req.headers()) {
+        log::warn!("refused a cross-site {} {} with a Cloudflare Access token", req.method(), req.uri().path());
+        return (StatusCode::FORBIDDEN, "cross-site request refused").into_response();
+    }
     let refused = || (StatusCode::UNAUTHORIZED, "invalid Cloudflare Access token").into_response();
     match verifier.identify(&token).await {
         Ok(identity) => match HeaderValue::from_bytes(&serde_json::to_vec(&AccessUser { identity, signed_in: issued_at(&token) }).unwrap_or_default()) {
@@ -313,6 +351,21 @@ pub async fn check_token(State(verifier): State<Option<Arc<Verifier>>>, mut req:
         }
     }
     next.run(req).await
+}
+
+/// A browser sent the request from a page of another origin: the cookie of Access
+/// would make it act as the signed-in user. Clients other than browsers send neither
+/// `Sec-Fetch-Site` nor `Origin`.
+pub fn cross_site(headers: &HeaderMap) -> bool {
+    let text = |name| headers.get(name).and_then(|v: &HeaderValue| v.to_str().ok());
+    if let Some(site) = text(SEC_FETCH_SITE) {
+        return !matches!(site, "same-origin" | "none");
+    }
+    match (text(ORIGIN.as_str()), text(HOST.as_str())) {
+        (Some(origin), Some(host)) => origin.split_once("://").map(|(_, h)| h) != Some(host),
+        (Some(_), None) => true,
+        (None, _) => false,
+    }
 }
 
 /// The user [`check_token`] found in the request.

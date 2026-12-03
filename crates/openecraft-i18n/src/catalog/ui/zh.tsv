@@ -139,9 +139,6 @@ Select a part to see its details.	选择部件以查看其详细信息。
 Select a row, then click into the view to place it.	选择一行，然后在视图中单击以放置。
 Server revision	服务器修订
 Show everything (Home)	显示全部 (Home)
-Sign in with Cloudflare Access	使用 Cloudflare Access 登录
-Sign in with Cloudflare Access in the web browser…	正在网页浏览器中使用 Cloudflare Access 登录…
-Signed in with Cloudflare Access	已使用 Cloudflare Access 登录
 Signing out…	正在注销…
 Signs in with Cloudflare Access in the web browser and saves the sign-in for this Windows user; OpenECraft, the command line and MCP use it. Signing out removes it.	在网页浏览器中使用 Cloudflare Access 登录，并为此 Windows 用户保存登录；OpenECraft、命令行和 MCP 会使用它。注销会将其删除。
 Smallest conductor the clamp takes (0: not known)	端子可接的最小导线（0：未知）

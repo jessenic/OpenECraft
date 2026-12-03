@@ -80,6 +80,7 @@ Clearance top	Distanță sus
 Clearances	Distanțe
 Client	Beneficiar
 Close	Închidere
+Cloudflare Access asks for a sign-in: use Sign in with Cloudflare Access	Cloudflare Access cere autentificarea: folosiți Autentificare cu Cloudflare Access
 Code	Cod
 Coding: {}	Codificare: {}
 Coil voltage	Tensiunea bobinei
@@ -617,6 +618,8 @@ Show the logos of the catalogs	Afișare logouri ale cataloagelor
 Show the row after the column	Afișare rând după coloană
 Side	Parte
 Sign in	Conectare
+Sign in with Cloudflare Access	Autentificare cu Cloudflare Access
+Sign in with Cloudflare Access in the web browser…	Autentificare cu Cloudflare Access în browserul web…
 Sign out	Deconectare
 Sign the report	Semnează raportul
 Signal lamp	Lampă de semnalizare
@@ -625,6 +628,7 @@ Signed	Semnat
 Signed by {} on {}	Semnat de {} la {}
 Signed in as {}	Conectat ca {}
 Signed in as {} ({})	Conectat ca {} ({})
+Signed in with Cloudflare Access	Autentificat cu Cloudflare Access
 Signed out	Deconectat
 Signing in…	Se conectează…
 Single-line / multi-line	Monofilar / multifilar

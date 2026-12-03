@@ -946,6 +946,10 @@ async fn register(State(state): State<AppState>, ClientIp(client): ClientIp, Jso
     if bad_name || name.eq_ignore_ascii_case(ADMIN) {
         return Err(bad(format!("'{name}' cannot be used as a user name")));
     }
+    // Email addresses are the names of the users of Cloudflare Access.
+    if state.cloudflare.is_some() && name.contains('@') {
+        return Err(bad(format!("'{name}' is reserved for a user of Cloudflare Access")));
+    }
     openecraft_auth::check_password(&login.password).map_err(bad)?;
     let throttle = || state.registrations.lock().unwrap_or_else(|e| e.into_inner());
     if let Some(wait) = throttle().wait(REGISTRATIONS, client, Instant::now()) {

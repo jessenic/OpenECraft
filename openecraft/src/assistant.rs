@@ -250,7 +250,7 @@ impl Assistant {
         self.models_loading.insert(id.to_string());
         self.models_error.remove(id);
         let (inbox, ctx, id) = (self.inbox.clone(), ctx.clone(), id.to_string());
-        ehttp::fetch(request(p.models_request(self.key(&p.id))), move |r| {
+        openecraft_client::fetch(request(p.models_request(self.key(&p.id))), move |r| {
             let result = match r {
                 Ok(r) if r.ok => p.parse_models(&r.bytes),
                 Ok(r) => Err(p.error_message(r.status, &r.bytes)),

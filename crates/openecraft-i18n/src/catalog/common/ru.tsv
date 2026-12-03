@@ -80,6 +80,7 @@ Clearance top	Зазор сверху
 Clearances	Зазоры
 Client	Заказчик
 Close	Закрыть
+Cloudflare Access asks for a sign-in: use Sign in with Cloudflare Access	Cloudflare Access требует входа: используйте Войти через Cloudflare Access
 Code	Код
 Coding: {}	Кодировка: {}
 Coil voltage	Напряжение катушки
@@ -617,6 +618,8 @@ Show the logos of the catalogs	Показывать логотипы катал�
 Show the row after the column	Показывать строку после столбца
 Side	Сторона
 Sign in	Войти
+Sign in with Cloudflare Access	Войти через Cloudflare Access
+Sign in with Cloudflare Access in the web browser…	Вход через Cloudflare Access в веб-браузере…
 Sign out	Выйти
 Sign the report	Подписать протокол
 Signal lamp	Сигнальная лампа
@@ -625,6 +628,7 @@ Signed	Подписано
 Signed by {} on {}	Подписал {} {}
 Signed in as {}	Вход выполнен как {}
 Signed in as {} ({})	Вход выполнен как {} ({})
+Signed in with Cloudflare Access	Выполнен вход через Cloudflare Access
 Signed out	Выход выполнен
 Signing in…	Вход…
 Single-line / multi-line	Однолинейная / многолинейная

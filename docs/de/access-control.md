@@ -144,16 +144,24 @@ Benutzer diesem Token:
   Client eines sendet: Im lokalen Netz erreichen Clients den Server direkt und melden
   sich wie bisher an. Ein nur über Access erreichbarer Server lauscht auf `127.0.0.1`,
   damit niemand sonst ihm Token sendet.
-- Hinter cloudflared kommt jede Anfrage von `127.0.0.1`: Den Server mit
+- Hinter cloudflared kommt jede Anfrage von `127.0.0.1`: Beide Server mit
   `--trusted-proxy 127.0.0.1` starten (`trusted_proxies` in der Konfigurationsdatei),
   damit fehlgeschlagene Anmeldungen dem Client in `CF-Connecting-IP` (oder der letzten
   Adresse von `X-Forwarded-For`) angerechnet werden.
+- Webseiten anderer Websites können für einen Benutzer von Access nichts ändern: Ihre
+  Anfragen (`Sec-Fetch-Site` oder `Origin` eines anderen Ursprungs) werden abgewiesen,
+  damit das Cookie von Access nicht für den Benutzer handelt. Solange `cloudflare_access`
+  gesetzt ist, registriert niemand einen Namen mit `@`: E-Mail-Adressen bleiben den
+  Benutzern von Access vorbehalten.
 - Der Projektserver nimmt dasselbe `cloudflare_access` in seinen Zugriffseinstellungen.
   Seine Benutzer von Access erhalten ein Konto ohne eingebaute Rolle, wie Benutzer eines
   Verzeichnisses, sodass ihnen nur Zuweisungen (z. B. an die Gruppe `cf:Engineering`)
   Projekte öffnen. Seine Webseite und ein Web-Editor auf demselben Host nutzen die
-  Anmeldung des Webbrowsers; der Desktop-Editor und die Kommandozeile erreichen einen
-  Projektserver hinter Access im lokalen Netz.
+  Anmeldung des Webbrowsers. Der Desktop-Editor bietet in den Einstellungen des
+  Projektservers *Mit Cloudflare Access anmelden* an, wenn Access danach fragt, und
+  sendet dann mit jeder Anfrage das Token von Access (rechtzeitig erneuert, für diesen
+  Windows-Benutzer gespeichert); im lokalen Netz erreicht er den Server direkt mit
+  dessen eigener Anmeldung.
 - **Anmeldung mit Cloudflare Access** (Editor, Artikelverwaltung,
   `parts_sign_in_access`): OpenECraft liest die OAuth-Metadaten, die Access
   veröffentlicht (`/.well-known/oauth-protected-resource`,

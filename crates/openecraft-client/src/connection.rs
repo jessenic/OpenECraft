@@ -19,11 +19,14 @@ pub struct Call<T> {
     handler: Handler<T>,
 }
 
+/// Which answers are sent again differently ([`Call::or_when`]).
+type Test = Box<dyn Fn(&ehttp::Result<ehttp::Response>) -> bool + Send>;
+
 enum Handler<T> {
     Decode(Decoder<T>),
     Follow(Follow<T>),
-    /// Decode, unless the answer has the status: then the other call.
-    Instead(u16, Decoder<T>, Box<dyn FnOnce() -> Call<T> + Send>),
+    /// Decode, unless the answer is one of the test: then the other call.
+    Instead(Test, Decoder<T>, Box<dyn FnOnce() -> Call<T> + Send>),
 }
 
 impl<T: 'static> Call<T> {
@@ -39,8 +42,14 @@ impl<T: 'static> Call<T> {
     /// Sends `other` instead of decoding when the answer has this status (e.g. `401`
     /// for a saved sign-in that ended). Only for calls that decode their answer.
     pub fn or_on_status(self, status: u16, other: impl FnOnce() -> Call<T> + Send + 'static) -> Call<T> {
+        self.or_when(move |response| has_status(response, status), other)
+    }
+
+    /// Sends `other` instead of decoding when `test` holds for the answer (e.g. a
+    /// challenge of Cloudflare Access). Only for calls that decode their answer.
+    pub fn or_when(self, test: impl Fn(&ehttp::Result<ehttp::Response>) -> bool + Send + 'static, other: impl FnOnce() -> Call<T> + Send + 'static) -> Call<T> {
         match self.handler {
-            Handler::Decode(decode) => Call { request: self.request, handler: Handler::Instead(status, decode, Box::new(other)) },
+            Handler::Decode(decode) => Call { request: self.request, handler: Handler::Instead(Box::new(test), decode, Box::new(other)) },
             handler => Call { request: self.request, handler },
         }
     }
@@ -52,7 +61,7 @@ impl<T: 'static> Call<T> {
             match self.handler {
                 Handler::Decode(decode) => return decode(response),
                 Handler::Follow(follow) => self = follow(response)?,
-                Handler::Instead(status, _, other) if has_status(&response, status) => self = other(),
+                Handler::Instead(test, _, other) if test(&response) => self = other(),
                 Handler::Instead(_, decode, _) => return decode(response),
             }
         }
@@ -60,13 +69,13 @@ impl<T: 'static> Call<T> {
 
     /// Send asynchronously, including any dependent requests, and deliver one result.
     pub fn fetch(self, done: impl FnOnce(Result<T, String>) + Send + 'static) {
-        ehttp::fetch(self.request, move |response| match self.handler {
+        crate::fetch(self.request, move |response| match self.handler {
             Handler::Decode(decode) => done(decode(response)),
             Handler::Follow(follow) => match follow(response) {
                 Ok(next) => next.fetch(done),
                 Err(error) => done(Err(error)),
             },
-            Handler::Instead(status, _, other) if has_status(&response, status) => other().fetch(done),
+            Handler::Instead(test, _, other) if test(&response) => other().fetch(done),
             Handler::Instead(_, decode, _) => done(decode(response)),
         });
     }

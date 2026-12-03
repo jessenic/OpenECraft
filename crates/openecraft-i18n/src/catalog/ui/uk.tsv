@@ -27,7 +27,6 @@ Clearance front	Відстань спереду
 Clearance left	Відстань ліворуч
 Clearance right	Відстань праворуч
 Click a face, edge or corner to look from there; drag to orbit	Клацніть грань, ребро або кут, щоб дивитися звідти; перетягніть для обертання
-Cloudflare Access asks for a sign-in: use Sign in with Cloudflare Access	Cloudflare Access вимагає входу: використайте Увійти через Cloudflare Access
 Compared with {} parts of the server	Порівняно з виробами сервера: {}
 Compares the local parts with the parts server: newer versions, phase-out, discontinued and removed parts	Порівнює локальні вироби із сервером виробів: новіші версії, вироби, що знімаються, зняті з виробництва та вилучені
 Connect to a parts server and search.	Підключіться до сервера виробів і виконайте пошук.
@@ -141,9 +140,6 @@ Select a part to see its details.	Виберіть виріб, щоб перег
 Select a row, then click into the view to place it.	Виберіть рядок, потім клацніть у вигляді, щоб розмістити точку підключення.
 Server revision	Ревізія сервера
 Show everything (Home)	Показати все (Home)
-Sign in with Cloudflare Access	Увійти через Cloudflare Access
-Sign in with Cloudflare Access in the web browser…	Вхід через Cloudflare Access у веббраузері…
-Signed in with Cloudflare Access	Виконано вхід через Cloudflare Access
 Signing out…	Вихід…
 Signs in with Cloudflare Access in the web browser and saves the sign-in for this Windows user; OpenECraft, the command line and MCP use it. Signing out removes it.	Виконує вхід через Cloudflare Access у веббраузері й зберігає вхід для цього користувача Windows; його використовують OpenECraft, командний рядок і MCP. Вихід видаляє його.
 Smallest conductor the clamp takes (0: not known)	Найменший провідник, який приймає клема (0: невідомо)

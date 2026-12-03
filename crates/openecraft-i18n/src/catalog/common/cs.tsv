@@ -80,6 +80,7 @@ Clearance top	Odstup nahoře
 Clearances	Odstupy
 Client	Objednatel
 Close	Zavřít
+Cloudflare Access asks for a sign-in: use Sign in with Cloudflare Access	Cloudflare Access vyžaduje přihlášení: použijte Přihlásit přes Cloudflare Access
 Code	Kód
 Coding: {}	Kódování: {}
 Coil voltage	Napětí cívky
@@ -617,6 +618,8 @@ Show the logos of the catalogs	Zobrazit loga katalogů
 Show the row after the column	Zobrazit řádek za sloupcem
 Side	Strana
 Sign in	Přihlásit se
+Sign in with Cloudflare Access	Přihlásit přes Cloudflare Access
+Sign in with Cloudflare Access in the web browser…	Přihlášení přes Cloudflare Access ve webovém prohlížeči…
 Sign out	Odhlásit se
 Sign the report	Podepsat zprávu
 Signal lamp	Signálka
@@ -625,6 +628,7 @@ Signed	Podepsáno
 Signed by {} on {}	Podepsal {} dne {}
 Signed in as {}	Přihlášen jako {}
 Signed in as {} ({})	Přihlášen jako {} ({})
+Signed in with Cloudflare Access	Přihlášeno přes Cloudflare Access
 Signed out	Odhlášeno
 Signing in…	Přihlašování…
 Single-line / multi-line	Jednopólové / vícepólové

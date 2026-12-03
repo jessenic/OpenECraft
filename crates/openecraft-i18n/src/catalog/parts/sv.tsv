@@ -563,6 +563,7 @@ The server sent no text	Servern skickade ingen text
 The sign-in in the web browser was not finished in time	Inloggningen i webbläsaren slutfördes inte i tid
 The sign-in server of Cloudflare Access does not register clients	Inloggningsservern för Cloudflare Access registrerar inte klienter
 The sign-in server of Cloudflare Access does not support PKCE (S256)	Inloggningsservern för Cloudflare Access stöder inte PKCE (S256)
+The sign-in server of Cloudflare Access names an address that is not https: {}	Inloggningsservern för Cloudflare Access anger en adress som inte är https: {}
 The sign-in was cancelled	Inloggningen avbröts
 The sign-in with Cloudflare Access cannot be saved for this server	Inloggningen med Cloudflare Access kan inte sparas för den här servern
 The test failed	Testet misslyckades

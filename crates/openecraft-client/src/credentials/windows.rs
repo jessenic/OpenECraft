@@ -25,6 +25,14 @@ impl TargetLock {
     }
 }
 
+/// Held while a sign-in with Cloudflare Access is renewed, by every program of the user.
+pub struct RenewalLock { _lock: NativeLock }
+
+pub fn renewal_lock(target: &str) -> Result<RenewalLock, CredentialError> {
+    let name = wide(&format!("Local\\OpenECraft.Renew.{}", crate::update::sha256(target.to_ascii_lowercase().as_bytes())));
+    Ok(RenewalLock { _lock: NativeLock::named(&name, Operation::Save)? })
+}
+
 impl NativeLock {
     fn named(name: &[u16], operation: Operation) -> Result<Self, CredentialError> {
         let handle = unsafe { CreateMutexW(ptr::null(), 0, name.as_ptr()) };

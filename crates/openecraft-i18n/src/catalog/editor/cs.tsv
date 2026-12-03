@@ -436,6 +436,7 @@ Closed / filled	Uzavřené / vyplněné
 Closed {} on the project server	{} na projektovém serveru zavřen
 Closes OpenECraft, installs the downloaded update and starts it again	Zavře OpenECraft, nainstaluje staženou aktualizaci a znovu jej spustí
 Closes the project, asking to save unsaved changes, and shows the start page	Zavře projekt, zeptá se na uložení neuložených změn a zobrazí úvodní stránku
+Cloudflare Access: {}	Cloudflare Access: {}
 Codes of the classes	Kódy tříd
 Codes of the structure management	Kódy správy struktury
 Collaboration	Spolupráce
@@ -2211,8 +2212,11 @@ Shows the window in use full screen; F11 again ends it	Zobrazí používané okn
 Side walls, rear wall, roof and bottom seen from the outside: fans, cable glands, cutouts	Boční stěny, zadní stěna, střecha a dno při pohledu zvenku: ventilátory, kabelové vývodky, výřezy
 Sign in in the Project server pane; the project opens afterwards	Přihlaste se v podokně Server projektů; poté se projekt otevře
 Sign in…	Přihlásit se…
+Sign out of Cloudflare Access	Odhlásit se z Cloudflare Access
 Signed in to {} as {}	Přihlášeno k {} jako {}
+Signed out of Cloudflare Access	Odhlášeno z Cloudflare Access
 Signed out of Vault	Odhlášeno z Vault
+Signs in with Cloudflare Access in the web browser and saves the sign-in for this Windows user; signing out removes it.	Přihlásí se přes Cloudflare Access ve webovém prohlížeči a uloží přihlášení pro tohoto uživatele Windows; odhlášení ho odstraní.
 Single-line	Jednopólové
 Single-line symbols for the power devices of the schematic that have none yet, on a new overview page	Jednopólové symboly pro silové přístroje schématu zapojení, které je ještě nemají, na nové přehledové stránce
 Site plan, building {}	Situační plán, budova {}

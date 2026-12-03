@@ -436,6 +436,7 @@ Closed / filled	Gesloten / gevuld
 Closed {} on the project server	{} gesloten op de projectserver
 Closes OpenECraft, installs the downloaded update and starts it again	Sluit OpenECraft, installeert de gedownloade update en start het opnieuw
 Closes the project, asking to save unsaved changes, and shows the start page	Sluit het project, vraagt om niet-opgeslagen wijzigingen op te slaan en toont de startpagina
+Cloudflare Access: {}	Cloudflare Access: {}
 Codes of the classes	Codes van de klassen
 Codes of the structure management	Codes van het structuurbeheer
 Collaboration	Samenwerking
@@ -2211,8 +2212,11 @@ Shows the window in use full screen; F11 again ends it	Toont het gebruikte venst
 Side walls, rear wall, roof and bottom seen from the outside: fans, cable glands, cutouts	Zijwanden, achterwand, dak en bodem gezien van buiten: ventilatoren, kabelwartels, uitsparingen
 Sign in in the Project server pane; the project opens afterwards	Meld u aan in het deelvenster Projectserver; daarna opent het project
 Sign in…	Aanmelden…
+Sign out of Cloudflare Access	Afmelden bij Cloudflare Access
 Signed in to {} as {}	Aangemeld bij {} als {}
+Signed out of Cloudflare Access	Afgemeld bij Cloudflare Access
 Signed out of Vault	Afgemeld bij Vault
+Signs in with Cloudflare Access in the web browser and saves the sign-in for this Windows user; signing out removes it.	Meldt aan met Cloudflare Access in de webbrowser en bewaart de aanmelding voor deze Windows-gebruiker; afmelden verwijdert haar.
 Single-line	Eenlijnig
 Single-line symbols for the power devices of the schematic that have none yet, on a new overview page	Eenlijnige symbolen voor de vermogensapparaten van het schema die er nog geen hebben, op een nieuwe overzichtspagina
 Site plan, building {}	Situatietekening, gebouw {}

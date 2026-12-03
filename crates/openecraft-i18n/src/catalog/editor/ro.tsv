@@ -436,6 +436,7 @@ Closed / filled	Închis / umplut
 Closed {} on the project server	{} a fost închis pe serverul de proiecte
 Closes OpenECraft, installs the downloaded update and starts it again	Închide OpenECraft, instalează actualizarea descărcată și îl pornește din nou
 Closes the project, asking to save unsaved changes, and shows the start page	Închide proiectul, întreabă dacă se salvează modificările nesalvate și afișează pagina de start
+Cloudflare Access: {}	Cloudflare Access: {}
 Codes of the classes	Codurile claselor
 Codes of the structure management	Codurile gestionării structurii
 Collaboration	Colaborare
@@ -2211,8 +2212,11 @@ Shows the window in use full screen; F11 again ends it	Afișează fereastra folo
 Side walls, rear wall, roof and bottom seen from the outside: fans, cable glands, cutouts	Pereții laterali, peretele din spate, plafonul și baza văzute din exterior: ventilatoare, presetupe, decupaje
 Sign in in the Project server pane; the project opens afterwards	Autentificați-vă în panoul Server de proiecte; apoi proiectul se deschide
 Sign in…	Autentificare…
+Sign out of Cloudflare Access	Deconectare de la Cloudflare Access
 Signed in to {} as {}	Conectat la {} ca {}
+Signed out of Cloudflare Access	Deconectat de la Cloudflare Access
 Signed out of Vault	Deconectat de la Vault
+Signs in with Cloudflare Access in the web browser and saves the sign-in for this Windows user; signing out removes it.	Se autentifică cu Cloudflare Access în browser și salvează autentificarea pentru acest utilizator Windows; deconectarea o elimină.
 Single-line	Monofilar
 Single-line symbols for the power devices of the schematic that have none yet, on a new overview page	Simboluri monofilare pentru dispozitivele de putere din schemă care nu au încă unul, pe o pagină de ansamblu nouă
 Site plan, building {}	Plan de situație, clădirea {}

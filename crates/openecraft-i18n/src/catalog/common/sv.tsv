@@ -80,6 +80,7 @@ Clearance top	Avstånd uppåt
 Clearances	Avstånd
 Client	Beställare
 Close	Stäng
+Cloudflare Access asks for a sign-in: use Sign in with Cloudflare Access	Cloudflare Access kräver inloggning: använd Logga in med Cloudflare Access
 Code	Kod
 Coding: {}	Kodning: {}
 Coil voltage	Spolspänning
@@ -617,6 +618,8 @@ Show the logos of the catalogs	Visa katalogernas logotyper
 Show the row after the column	Visa raden efter kolumnen
 Side	Sida
 Sign in	Logga in
+Sign in with Cloudflare Access	Logga in med Cloudflare Access
+Sign in with Cloudflare Access in the web browser…	Inloggning med Cloudflare Access i webbläsaren…
 Sign out	Logga ut
 Sign the report	Signera protokollet
 Signal lamp	Signallampa
@@ -625,6 +628,7 @@ Signed	Signerad
 Signed by {} on {}	Signerad av {} den {}
 Signed in as {}	Inloggad som {}
 Signed in as {} ({})	Inloggad som {} ({})
+Signed in with Cloudflare Access	Inloggad med Cloudflare Access
 Signed out	Utloggad
 Signing in…	Loggar in…
 Single-line / multi-line	Enlinje / flerlinje

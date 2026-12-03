@@ -80,6 +80,7 @@ Clearance top	Відстань згори
 Clearances	Відстані
 Client	Замовник
 Close	Закрити
+Cloudflare Access asks for a sign-in: use Sign in with Cloudflare Access	Cloudflare Access вимагає входу: використайте Увійти через Cloudflare Access
 Code	Код
 Coding: {}	Кодування: {}
 Coil voltage	Напруга котушки
@@ -617,6 +618,8 @@ Show the logos of the catalogs	Показувати логотипи катал�
 Show the row after the column	Показувати рядок після стовпця
 Side	Сторона
 Sign in	Увійти
+Sign in with Cloudflare Access	Увійти через Cloudflare Access
+Sign in with Cloudflare Access in the web browser…	Вхід через Cloudflare Access у веббраузері…
 Sign out	Вийти
 Sign the report	Підписати протокол
 Signal lamp	Сигнальна лампа
@@ -625,6 +628,7 @@ Signed	Підписано
 Signed by {} on {}	Підписав {} {}
 Signed in as {}	Ви ввійшли як {}
 Signed in as {} ({})	Ви ввійшли як {} ({})
+Signed in with Cloudflare Access	Виконано вхід через Cloudflare Access
 Signed out	Ви вийшли
 Signing in…	Вхід…
 Single-line / multi-line	Однолінійна / багатолінійна

@@ -156,6 +156,7 @@ impl Remote {
         self.token.clear();
         self.password.clear();
         self.role = None;
+        self.identity = None;
         self.rights.clear();
         self.access = None;
         self.projects.clear();
@@ -338,7 +339,7 @@ impl Remote {
             } else {
                 let inbox = self.inbox.clone();
                 let ctx = self.ctx.clone();
-                ehttp::fetch(endpoint.logout(), move |result| {
+                openecraft_client::fetch(endpoint.logout(), move |result| {
                     let reply = Reply::SignedOut(openecraft_client::check(result).map(|_| ()));
                     if let Ok(mut inbox) = inbox.lock() {
                         inbox.push(Answer { generation, counted: false, endpoint, project: None, reply });
@@ -546,12 +547,12 @@ impl Remote {
         match answer.reply {
             Reply::Login(Ok(login)) => {
                 let endpoint = ProjectEndpoint { token: login.token, ..answer.endpoint };
-                ehttp::fetch(endpoint.logout(), |_| {});
+                openecraft_client::fetch(endpoint.logout(), |_| {});
             }
-            Reply::Opened(name, Ok(opened)) | Reply::Copied(name, Ok(opened)) => ehttp::fetch(answer.endpoint.close(&name, &opened.session), |_| {}),
+            Reply::Opened(name, Ok(opened)) | Reply::Copied(name, Ok(opened)) => openecraft_client::fetch(answer.endpoint.close(&name, &opened.session), |_| {}),
             Reply::Reopened(_, Ok(opened)) => {
                 if let Some(name) = answer.project {
-                    ehttp::fetch(answer.endpoint.close(&name, &opened.session), |_| {});
+                    openecraft_client::fetch(answer.endpoint.close(&name, &opened.session), |_| {});
                 }
             }
             Reply::Saved(sent, _) => {
@@ -560,7 +561,7 @@ impl Remote {
                 if let Some(i) = self.closing.iter().position(|(session, _, _, _)| *session == sent.session) {
                     let (_, request, _, close) = self.closing.remove(i);
                     let receive = self.answer_receiver(false);
-                    ehttp::fetch(request, move |_| receive(Reply::Closed(close)));
+                    openecraft_client::fetch(request, move |_| receive(Reply::Closed(close)));
                 }
             }
             _ => {}

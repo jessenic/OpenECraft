@@ -45,11 +45,15 @@ fn state() -> AppState {
     let mut access = AccessFile::in_memory(Default::default());
     access.config.policy.grants.push(Grant::new(Subject::Group("cf:Engineering".into()), "viewer", ""));
     let server = crate::routes::Server { store: Store::in_memory(), sessions: Sessions::default(), users: Users::default(), access, throttle: Throttle::default(), views: Views::default() };
-    AppState { server: Arc::new(Mutex::new(server)), token: None, web: false, legal: Arc::default(), cloudflare: Some(Arc::new(verifier())) }
+    AppState { server: Arc::new(Mutex::new(server)), token: None, web: false, legal: Arc::default(), cloudflare: Some(Arc::new(verifier())), trusted_proxies: Default::default() }
 }
 
 async fn call(app: &Router, uri: &str, headers: &[(&str, &str)]) -> (StatusCode, String) {
-    let mut req = Request::builder().uri(uri);
+    send(app, "GET", uri, headers).await
+}
+
+async fn send(app: &Router, method: &str, uri: &str, headers: &[(&str, &str)]) -> (StatusCode, String) {
+    let mut req = Request::builder().method(method).uri(uri);
     for (k, v) in headers {
         req = req.header(*k, *v);
     }
@@ -95,4 +99,15 @@ async fn an_access_user_cannot_take_the_name_of_a_local_account() {
     let app = router(state);
     let (status, _) = call(&app, "/api/v1/projects", &[(ASSERTION_HEADER, &token("anna@example.com", &[]))]).await;
     assert_eq!(status, StatusCode::UNAUTHORIZED);
+}
+
+#[tokio::test]
+async fn pages_of_other_sites_cannot_lock_pages_as_the_access_user() {
+    let app = router(state());
+    let t = token("anna@example.com", &["Engineering"]);
+    let (status, body) = send(&app, "POST", "/api/v1/projects/demo/lock", &[(ASSERTION_HEADER, &t), ("sec-fetch-site", "cross-site")]).await;
+    assert_eq!(status, StatusCode::FORBIDDEN);
+    assert!(body.contains("cross-site request refused"), "{body}");
+    let (_, body) = send(&app, "POST", "/api/v1/projects/demo/lock", &[(ASSERTION_HEADER, &t), ("sec-fetch-site", "same-origin")]).await;
+    assert!(!body.contains("cross-site"), "the server's own pages: {body}");
 }

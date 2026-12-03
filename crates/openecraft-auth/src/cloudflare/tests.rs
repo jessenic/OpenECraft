@@ -135,6 +135,52 @@ async fn the_verifier_fetches_keys_once_for_unknown_ids() {
     assert_eq!(calls.load(Ordering::SeqCst), 1, "no new fetch within 30 seconds");
 }
 
+fn valid_claims() -> Value {
+    let mut c = claims();
+    c["exp"] = json!(crate::unix_now() + 600);
+    c["nbf"] = json!(crate::unix_now());
+    c
+}
+
+#[tokio::test(flavor = "multi_thread", worker_threads = 4)]
+async fn requests_wait_for_the_keys_being_fetched() {
+    let calls = Arc::new(AtomicUsize::new(0));
+    let counted = calls.clone();
+    let fetch: Fetch = Arc::new(move |_: &str| {
+        counted.fetch_add(1, Ordering::SeqCst);
+        std::thread::sleep(Duration::from_millis(200));
+        Ok(certs("k1"))
+    });
+    let v = Arc::new(Verifier::with_fetch(config(), fetch));
+    let t = token(valid_claims());
+    let tasks: Vec<_> = (0..8)
+        .map(|_| {
+            let (v, t) = (v.clone(), t.clone());
+            tokio::spawn(async move { v.identify(&t).await })
+        })
+        .collect();
+    for task in tasks {
+        assert_eq!(task.await.unwrap().unwrap().name, "anna@example.com", "no request is refused while the keys arrive");
+    }
+    assert_eq!(calls.load(Ordering::SeqCst), 1);
+}
+
+#[tokio::test]
+async fn the_keys_are_fetched_at_the_start() {
+    let calls = Arc::new(AtomicUsize::new(0));
+    let counted = calls.clone();
+    let fetch: Fetch = Arc::new(move |_: &str| {
+        counted.fetch_add(1, Ordering::SeqCst);
+        Ok(certs("k1"))
+    });
+    let v = Verifier::with_fetch(config(), fetch);
+    v.prefetch().await;
+    v.prefetch().await;
+    assert_eq!(calls.load(Ordering::SeqCst), 1);
+    assert_eq!(v.identify(&token(valid_claims())).await.unwrap().name, "anna@example.com");
+    assert_eq!(calls.load(Ordering::SeqCst), 1, "the first token needs no fetch");
+}
+
 #[tokio::test]
 async fn unreachable_keys_refuse_the_token() {
     let v = Verifier::with_fetch(config(), Arc::new(|_: &str| Err("offline".to_string())));
@@ -145,4 +191,23 @@ async fn unreachable_keys_refuse_the_token() {
 fn the_sign_in_time_is_read_from_the_token() {
     assert_eq!(issued_at(&token(claims())), NOW);
     assert_eq!(issued_at("not a token"), 0);
+}
+
+#[test]
+fn requests_from_pages_of_other_origins_are_cross_site() {
+    let headers = |pairs: &[(&'static str, &str)]| {
+        let mut h = HeaderMap::new();
+        for (name, value) in pairs {
+            h.insert(*name, HeaderValue::from_str(value).unwrap());
+        }
+        h
+    };
+    assert!(!cross_site(&headers(&[])), "desktop clients and the command line");
+    assert!(!cross_site(&headers(&[("sec-fetch-site", "same-origin"), ("origin", "https://evil.example")])));
+    assert!(!cross_site(&headers(&[("sec-fetch-site", "none")])));
+    assert!(cross_site(&headers(&[("sec-fetch-site", "same-site")])), "a page of a sibling subdomain");
+    assert!(cross_site(&headers(&[("sec-fetch-site", "cross-site")])));
+    assert!(!cross_site(&headers(&[("origin", "https://parts.example"), ("host", "parts.example")])));
+    assert!(cross_site(&headers(&[("origin", "https://evil.example"), ("host", "parts.example")])));
+    assert!(cross_site(&headers(&[("origin", "null"), ("host", "parts.example")])));
 }

@@ -80,6 +80,7 @@ Clearance top	Distância superior
 Clearances	Distâncias
 Client	Cliente
 Close	Fechar
+Cloudflare Access asks for a sign-in: use Sign in with Cloudflare Access	O Cloudflare Access pede login: use Entrar com Cloudflare Access
 Code	Código
 Coding: {}	Codificação: {}
 Coil voltage	Tensão da bobina
@@ -617,6 +618,8 @@ Show the logos of the catalogs	Mostrar os logotipos dos catálogos
 Show the row after the column	Mostrar a linha após a coluna
 Side	Lado
 Sign in	Entrar
+Sign in with Cloudflare Access	Entrar com Cloudflare Access
+Sign in with Cloudflare Access in the web browser…	Login com Cloudflare Access no navegador…
 Sign out	Sair
 Sign the report	Assinar o relatório
 Signal lamp	Sinaleiro
@@ -625,6 +628,7 @@ Signed	Assinado
 Signed by {} on {}	Assinado por {} em {}
 Signed in as {}	Conectado como {}
 Signed in as {} ({})	Conectado como {} ({})
+Signed in with Cloudflare Access	Login feito com Cloudflare Access
 Signed out	Desconectado
 Signing in…	Entrando…
 Single-line / multi-line	Unifilar / multifilar

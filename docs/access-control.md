@@ -126,15 +126,22 @@ OAuth, so the server takes the user from that token:
   one: on the local network clients reach the server directly and sign in as before.
   A server reached only through Access listens on `127.0.0.1`, so that nobody else
   sends it tokens.
-- Behind cloudflared every request comes from `127.0.0.1`: start the server with
+- Behind cloudflared every request comes from `127.0.0.1`: start either server with
   `--trusted-proxy 127.0.0.1` (`trusted_proxies` in the configuration file) so that
   failed sign-ins are counted for the client in `CF-Connecting-IP` (or the last address
   of `X-Forwarded-For`).
+- Web pages of other sites cannot change anything for a user of Access: their requests
+  (`Sec-Fetch-Site` or `Origin` of another origin) are refused, so that the cookie of
+  Access does not act for the user. While `cloudflare_access` is set, nobody registers a
+  name with `@`: email addresses are kept for the users of Access.
 - The project server takes the same `cloudflare_access` in its access settings. Its
   users of Access get an account without a built-in role, like users of a directory, so
   only grants (e.g. to the group `cf:Engineering`) open projects to them. Its web page
-  and a web editor on the same host use the sign-in of the web browser; the desktop
-  editor and the command line reach a project server behind Access on the local network.
+  and a web editor on the same host use the sign-in of the web browser. The desktop
+  editor offers *Sign in with Cloudflare Access* in the project server settings when
+  Access asks for it and then sends the token of Access with every request (renewed
+  in time, kept for this Windows user); on the local network it reaches the server
+  directly with the server's own sign-in.
 - **Sign-in with Cloudflare Access** (editor, parts manager, `parts_sign_in_access`):
   OpenECraft reads the OAuth metadata Access publishes
   (`/.well-known/oauth-protected-resource`, `/.well-known/oauth-authorization-server`),

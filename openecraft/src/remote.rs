@@ -13,6 +13,7 @@ use openecraft_i18n::{tr, tr_fmt};
 use openecraft_ui::io::Store;
 use std::sync::{Arc, Mutex};
 
+mod cloudflare;
 mod credentials;
 mod draft;
 mod sign_in;
@@ -64,6 +65,8 @@ pub struct Sent {
 /// Answer of a request. Answers for a session that is no longer open are dropped.
 pub enum Reply {
     List(Result<Vec<ProjectSummary>, String>),
+    /// Internal: who the server takes the caller for (listed with the projects).
+    Info(Result<openecraft_core::collab::ServerInfo, String>),
     /// Name on the server and the opened project.
     Opened(String, Result<Box<Opened>, String>),
     /// The open project opened again (for the ended session) in a new session.
@@ -93,7 +96,7 @@ impl Reply {
         match self {
             Reply::Saved(sent, _) => Some(&sent.session),
             Reply::Snapshot(s, _) | Reply::Status(s, _) | Reply::Locked(s, _, _) | Reply::Access(s, _) | Reply::Reopened(s, _) => Some(s),
-            Reply::List(_) | Reply::Opened(..) | Reply::Login(_) | Reply::Restored(..) | Reply::SignedOut(_) | Reply::Closed(_) => None,
+            Reply::List(_) | Reply::Info(_) | Reply::Opened(..) | Reply::Login(_) | Reply::Restored(..) | Reply::SignedOut(_) | Reply::Closed(_) => None,
             Reply::Properties(..) | Reply::PropertiesSaved(..) | Reply::Copied(..) => None,
         }
     }
@@ -105,7 +108,7 @@ impl Reply {
             Reply::Saved(_, r) | Reply::Snapshot(_, r) => Some(r.as_ref().map(|_| ())),
             Reply::Status(_, r) | Reply::Locked(_, _, r) => Some(r.as_ref().map(|_| ())),
             Reply::Access(_, r) => Some(r.as_ref().map(|_| ())),
-            Reply::List(_) | Reply::Opened(..) | Reply::Login(_) | Reply::Restored(..) | Reply::SignedOut(_) | Reply::Closed(_) => None,
+            Reply::List(_) | Reply::Info(_) | Reply::Opened(..) | Reply::Login(_) | Reply::Restored(..) | Reply::SignedOut(_) | Reply::Closed(_) => None,
             Reply::Properties(..) | Reply::PropertiesSaved(..) | Reply::Copied(..) => None,
         }
     }
@@ -129,9 +132,14 @@ pub struct Remote {
     /// Password of a user account (kept until signing in).
     pub password: String,
     pub sign_in: SignIn,
+    /// Sign-in with Cloudflare Access in front of the server.
+    pub cloudflare: cloudflare::Cloudflare,
     /// Role of the signed-in user; None without user account (token or open server)
     /// or without built-in role (rights from grants only).
     pub role: Option<ProjectRole>,
+    /// The name the server knows the caller by (a sign-in with the server or with
+    /// Cloudflare Access in front of it): it names the locks instead of `user`.
+    pub identity: Option<String>,
     /// What the user may do with the open project; empty from older servers.
     pub rights: Vec<ProjectRight>,
     /// Grants on the open project, as edited by a project manager.
@@ -204,7 +212,9 @@ impl Default for Remote {
             user,
             password: String::new(),
             sign_in: SignIn::default(),
+            cloudflare: Default::default(),
             role: None,
+            identity: None,
             rights: Vec::new(),
             access: None,
             projects: Vec::new(),
@@ -250,17 +260,24 @@ impl Remote {
         }
     }
 
+    /// The server and its token: that of the sign-in with Cloudflare Access when one is
+    /// saved for it (Access lets no other token through), else that of the server.
     fn endpoint(&self) -> ProjectEndpoint {
-        ProjectEndpoint { url: self.url.clone(), token: self.token.clone() }
+        let token = self.cloudflare.bearer_for(&self.url).map_or_else(|| self.token.clone(), str::to_string);
+        ProjectEndpoint { url: self.url.clone(), token }
     }
 
     pub fn busy(&self) -> bool {
-        self.pending > 0 || self.sign_in.busy()
+        self.pending > 0 || self.sign_in.busy() || self.cloudflare.busy()
     }
 
     fn send(&mut self, request: ehttp::Request, status: String, wrap: impl 'static + Send + FnOnce(ehttp::Result<ehttp::Response>) -> Reply) {
         let receive = self.receiver(status);
-        ehttp::fetch(request, move |result| receive(wrap(result)));
+        let watch = self.cloudflare.watch();
+        openecraft_client::fetch(request, move |result| {
+            watch(&result);
+            receive(wrap(result))
+        });
     }
 
     fn receiver(&mut self, status: String) -> impl FnOnce(Reply) + Send + 'static {
@@ -496,6 +513,17 @@ impl Remote {
         if self.restore_before(Some(After::List)) { return; }
         let req = self.endpoint().list();
         self.send(req, tr("Connecting…").into(), |r| Reply::List(decode(r)));
+        let receive = self.answer_receiver(false);
+        let watch = self.cloudflare.watch();
+        openecraft_client::fetch(self.endpoint().info(), move |result| {
+            watch(&result);
+            receive(Reply::Info(decode(result)))
+        });
+    }
+
+    /// Locks are named: by the user name, or by the server, which knows the user.
+    pub fn named(&self) -> bool {
+        !self.user.trim().is_empty() || self.identity.is_some()
     }
 
     pub fn open(&mut self, name: &str) {
@@ -805,6 +833,9 @@ impl Remote {
             if let Reply::List(Ok(list)) = &reply {
                 self.projects = list.clone();
             }
+            if let Reply::Info(Ok(info)) = &reply {
+                self.identity = info.user.as_ref().map(|u| u.name.clone());
+            }
             if let Reply::Login(Ok(r)) = &reply {
                 self.accept_login(r, restored);
             }
@@ -828,6 +859,7 @@ impl Remote {
             }
             ctx.request_repaint_after(std::time::Duration::from_secs_f64(openecraft_core::collab::HEARTBEAT_SECS));
         }
+        self.poll_cloudflare(ctx);
         out
     }
 

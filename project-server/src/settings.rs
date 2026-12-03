@@ -7,7 +7,7 @@ use openecraft_auth::server_config;
 use openecraft_core::collab::DEFAULT_PORT;
 use openecraft_parts::legal::LegalNotice;
 use serde::Deserialize;
-use std::net::SocketAddr;
+use std::net::{IpAddr, SocketAddr};
 use std::path::PathBuf;
 
 #[derive(Parser)]
@@ -42,6 +42,11 @@ pub struct Args {
     /// e.g. `/projects` for `https://example.com/projects`; the root keeps working.
     #[arg(long, env = "OPENECRAFT_PROJECT_BASE_PATH")]
     base_path: Option<String>,
+    /// Reverse proxy whose `CF-Connecting-IP` or `X-Forwarded-For` header names the
+    /// client (counted for failed sign-ins), e.g. `127.0.0.1` for cloudflared on this
+    /// machine; repeatable.
+    #[arg(long = "trusted-proxy", value_delimiter = ',')]
+    trusted_proxies: Vec<IpAddr>,
 }
 
 /// The configuration file: the options without `--config`.
@@ -55,6 +60,7 @@ struct File {
     access: Option<PathBuf>,
     web: Option<bool>,
     base_path: Option<String>,
+    trusted_proxies: Vec<IpAddr>,
     /// The legal notice of the operator (`[legal]`; the variables `OPENECRAFT_LEGAL_…` win).
     legal: LegalNotice,
 }
@@ -73,6 +79,8 @@ pub struct Settings {
     pub web: bool,
     /// Path the server is also reached under (`/projects`, no trailing slash).
     pub base_path: Option<String>,
+    /// Reverse proxies whose headers name the client.
+    pub trusted_proxies: Vec<IpAddr>,
     /// The legal notice of the operator, shown by the web page.
     pub legal: LegalNotice,
 }
@@ -108,6 +116,7 @@ impl Settings {
             admin_user: args.admin_user.or(file.admin_user).filter(|n| !n.trim().is_empty()),
             web: args.web.or(file.web).unwrap_or(false),
             base_path: None,
+            trusted_proxies: if args.trusted_proxies.is_empty() { file.trusted_proxies } else { args.trusted_proxies },
             legal: file.legal,
             data,
             access,

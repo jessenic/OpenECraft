@@ -566,6 +566,7 @@ The server sent no text	Palvelin ei lähettänyt tekstiä
 The sign-in in the web browser was not finished in time	Kirjautumista verkkoselaimessa ei saatu valmiiksi ajoissa
 The sign-in server of Cloudflare Access does not register clients	Cloudflare Accessin kirjautumispalvelin ei rekisteröi asiakkaita
 The sign-in server of Cloudflare Access does not support PKCE (S256)	Cloudflare Accessin kirjautumispalvelin ei tue PKCE:tä (S256)
+The sign-in server of Cloudflare Access names an address that is not https: {}	Cloudflare Accessin kirjautumispalvelin ilmoittaa osoitteen, joka ei ole https: {}
 The sign-in was cancelled	Kirjautuminen peruttiin
 The sign-in with Cloudflare Access cannot be saved for this server	Cloudflare Access-kirjautumista ei voi tallentaa tälle palvelimelle
 The test failed	Testi epäonnistui

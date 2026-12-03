@@ -32,6 +32,12 @@ data = "projects"
 # in the clients the server is https://example.com/projects.
 # base_path = "/projects"
 
+# Reverse proxies whose CF-Connecting-IP or X-Forwarded-For header names the client, so
+# that failed sign-ins are counted per client (or --trusted-proxy). For cloudflared on
+# this machine: ["127.0.0.1"]. Sign-in through Cloudflare Access itself is set up in the
+# access settings (cloudflare_access, see docs/access-control.md).
+# trusted_proxies = ["127.0.0.1"]
+
 # The legal notice of who runs the server, shown by the web page (in Germany the
 # Impressum): a link "Legal notice" below the page when a name is set. Lines of the
 # address and of the texts are separated by "|". Each field is also set by a variable:

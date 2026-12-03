@@ -27,7 +27,6 @@ Clearance front	Ön mesafe
 Clearance left	Sol mesafe
 Clearance right	Sağ mesafe
 Click a face, edge or corner to look from there; drag to orbit	Oradan bakmak için bir yüze, kenara veya köşeye tıklayın; döndürmek için sürükleyin
-Cloudflare Access asks for a sign-in: use Sign in with Cloudflare Access	Cloudflare Access oturum açmayı istiyor: Cloudflare Access ile oturum aç düğmesini kullanın
 Compared with {} parts of the server	Sunucunun {} parçasıyla karşılaştırıldı
 Compares the local parts with the parts server: newer versions, phase-out, discontinued and removed parts	Yerel parçaları parça sunucusuyla karşılaştırır: daha yeni sürümler, üretimden kalkan, üretimi durdurulan ve kaldırılan parçalar
 Connect to a parts server and search.	Bir parça sunucusuna bağlanın ve arayın.
@@ -141,9 +140,6 @@ Select a part to see its details.	Ayrıntılarını görmek için bir parça se�
 Select a row, then click into the view to place it.	Bir satır seçin, ardından yerleştirmek için görünüme tıklayın.
 Server revision	Sunucu revizyonu
 Show everything (Home)	Tümünü göster (Home)
-Sign in with Cloudflare Access	Cloudflare Access ile oturum aç
-Sign in with Cloudflare Access in the web browser…	Web tarayıcısında Cloudflare Access ile oturum açılıyor…
-Signed in with Cloudflare Access	Cloudflare Access ile oturum açıldı
 Signing out…	Oturum kapatılıyor…
 Signs in with Cloudflare Access in the web browser and saves the sign-in for this Windows user; OpenECraft, the command line and MCP use it. Signing out removes it.	Web tarayıcısında Cloudflare Access ile oturum açar ve oturumu bu Windows kullanıcısı için kaydeder; OpenECraft, komut satırı ve MCP bunu kullanır. Oturumu kapatmak onu kaldırır.
 Smallest conductor the clamp takes (0: not known)	Klemensin aldığı en küçük iletken (0: bilinmiyor)

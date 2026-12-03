@@ -115,3 +115,15 @@ fn the_access_application_is_read_checked_and_kept() {
     std::fs::write(&path, clash).unwrap();
     assert!(AccessFile::<PartsRight>::open(&path, AccessConfig::default()).unwrap_err().to_string().contains("id of a directory"));
 }
+
+#[test]
+fn a_directory_cannot_take_the_id_of_the_access_application() {
+    let path = dir().join("cloudflare-directory.json");
+    std::fs::write(&path, r#"{ "cloudflare_access": { "team_domain": "team.cloudflareaccess.com", "audience": ["aud1"] } }"#).unwrap();
+    let mut file = AccessFile::<PartsRight>::open(&path, AccessConfig::default()).unwrap();
+    let dir = |id: &str| Directory { id: id.into(), url: "ldaps://dc".into(), bind_dn: "CN=svc".into(), base_dn: "DC=corp".into(), ..Default::default() };
+    assert!(file.set_directories(vec![dir("CF")]).unwrap_err().contains("id of a directory"));
+    assert!(file.config.directories.is_empty(), "nothing changed");
+    file.set_directories(vec![dir("corp")]).unwrap();
+    assert!(AccessFile::<PartsRight>::open(&path, AccessConfig::default()).is_ok(), "the server still starts");
+}

@@ -613,6 +613,8 @@ Show the logos of the catalogs	카탈로그 로고 표시
 Show the row after the column	열 다음에 행 표시
 Side	측
 Sign in	로그인
+Sign in with Cloudflare Access	Cloudflare Access(으)로 로그인
+Sign in with Cloudflare Access in the web browser…	웹 브라우저에서 Cloudflare Access(으)로 로그인 중…
 Sign out	로그아웃
 Sign the report	보고서 서명
 Signal lamp	표시등
@@ -621,6 +623,7 @@ Signed	서명됨
 Signed by {} on {}	{}이(가) {}에 서명
 Signed in as {}	{}(으)로 로그인됨
 Signed in as {} ({})	{}({})(으)로 로그인됨
+Signed in with Cloudflare Access	Cloudflare Access(으)로 로그인했습니다
 Signed out	로그아웃됨
 Signing in…	로그인 중…
 Single-line / multi-line	단선 / 복선

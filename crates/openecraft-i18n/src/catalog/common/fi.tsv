@@ -80,6 +80,7 @@ Clearance top	Etäisyys ylhäällä
 Clearances	Etäisyydet
 Client	Tilaaja
 Close	Sulje
+Cloudflare Access asks for a sign-in: use Sign in with Cloudflare Access	Cloudflare Access vaatii kirjautumisen: käytä Kirjaudu Cloudflare Access-palvelulla
 Code	Koodi
 Coding: {}	Koodaus: {}
 Coil voltage	Kelan jännite
@@ -617,6 +618,8 @@ Show the logos of the catalogs	Näytä luetteloiden logot
 Show the row after the column	Näytä rivi sarakkeen jälkeen
 Side	Puoli
 Sign in	Kirjaudu sisään
+Sign in with Cloudflare Access	Kirjaudu Cloudflare Access-palvelulla
+Sign in with Cloudflare Access in the web browser…	Cloudflare Access-kirjautuminen verkkoselaimessa…
 Sign out	Kirjaudu ulos
 Sign the report	Allekirjoita pöytäkirja
 Signal lamp	Merkkivalo
@@ -625,6 +628,7 @@ Signed	Allekirjoitettu
 Signed by {} on {}	Allekirjoittanut {} {}
 Signed in as {}	Kirjautunut käyttäjänä {}
 Signed in as {} ({})	Kirjautunut käyttäjänä {} ({})
+Signed in with Cloudflare Access	Kirjauduttu Cloudflare Access-palvelulla
 Signed out	Kirjauduttu ulos
 Signing in…	Kirjaudutaan sisään…
 Single-line / multi-line	Yksinapainen / moninapainen
@@ -704,6 +708,7 @@ Underline	Alleviivaus
 Undo	Kumoa
 Unexpected argument: {}	Odottamaton argumentti: {}
 Unit	Yksikkö
+Unknown	Tuntematon
 Unknown column: {}	Tuntematon sarake: {}
 Unknown connector: {}	Tuntematon konnektori: {}
 Unknown enclosure system: {}	Tuntematon kotelojärjestelmä: {}

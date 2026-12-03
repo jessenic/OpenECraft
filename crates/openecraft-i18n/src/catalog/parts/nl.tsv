@@ -563,6 +563,7 @@ The server sent no text	De server heeft geen tekst verzonden
 The sign-in in the web browser was not finished in time	De aanmelding in de webbrowser is niet op tijd voltooid
 The sign-in server of Cloudflare Access does not register clients	De aanmeldserver van Cloudflare Access registreert geen clients
 The sign-in server of Cloudflare Access does not support PKCE (S256)	De aanmeldserver van Cloudflare Access ondersteunt geen PKCE (S256)
+The sign-in server of Cloudflare Access names an address that is not https: {}	De aanmeldserver van Cloudflare Access noemt een adres dat geen https is: {}
 The sign-in was cancelled	De aanmelding is geannuleerd
 The sign-in with Cloudflare Access cannot be saved for this server	De aanmelding met Cloudflare Access kan voor deze server niet worden opgeslagen
 The test failed	De test is mislukt

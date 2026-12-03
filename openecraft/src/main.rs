@@ -70,6 +70,7 @@ fn icon() -> egui::IconData {
 fn main() {
     use wasm_bindgen::JsCast;
     eframe::WebLogger::init(log::LevelFilter::Info).ok();
+    openecraft_ui::io::send_site_cookies();
     // The language chosen before (as `App` stores it), otherwise the one of the browser.
     let stored = web_sys::window()
         .and_then(|w| w.local_storage().ok().flatten())

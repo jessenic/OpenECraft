@@ -19,7 +19,13 @@ pub(crate) mod native {
     pub fn forget(_: &str) -> Result<bool, CredentialError> { Ok(false) }
     pub fn forget_if(_: &str, _: &str) -> Result<bool, CredentialError> { Ok(false) }
     pub fn random(_: &mut [u8]) -> bool { false }
+    pub struct RenewalLock;
+    pub fn renewal_lock(_: &str) -> Result<RenewalLock, CredentialError> { Ok(RenewalLock) }
 }
+
+/// Held while a sign-in with Cloudflare Access is renewed: other programs of the user
+/// (editor, parts manager, command line) wait, as refresh tokens may be used once.
+pub struct RenewalLock(#[allow(dead_code)] native::RenewalLock);
 
 /// Errors deliberately contain no credential, URL or OS-provided error detail.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -58,6 +64,14 @@ pub trait CredentialStore {
     fn load_access(&self, _url: &str) -> Result<Option<String>, CredentialError> { Ok(None) }
     fn save_access(&self, _url: &str, _grant: &str) -> Result<bool, CredentialError> { Ok(false) }
     fn forget_access(&self, _url: &str) -> Result<bool, CredentialError> { Ok(false) }
+    /// Removes the sign-in only while it is still `expected`.
+    fn forget_access_if(&self, url: &str, expected: &str) -> Result<bool, CredentialError> {
+        if self.load_access(url)?.as_deref() != Some(expected) { return Ok(false); }
+        self.forget_access(url)
+    }
+    /// Waits until no other program renews the sign-in of `url`; `None` for stores
+    /// of one program.
+    fn renewing_access(&self, _url: &str) -> Result<Option<RenewalLock>, CredentialError> { Ok(None) }
 }
 
 /// Windows Credential Manager, current user, this computer. Other platforms retain
@@ -108,6 +122,12 @@ impl CredentialStore for SystemCredentialStore {
     }
     fn forget_access(&self, url: &str) -> Result<bool, CredentialError> {
         match access_target(url) { Some(target) => native::forget(&target), None => Ok(false) }
+    }
+    fn forget_access_if(&self, url: &str, expected: &str) -> Result<bool, CredentialError> {
+        match access_target(url) { Some(target) => native::forget_if(&target, expected), None => Ok(false) }
+    }
+    fn renewing_access(&self, url: &str) -> Result<Option<RenewalLock>, CredentialError> {
+        match access_target(url) { Some(target) => Ok(Some(RenewalLock(native::renewal_lock(&target)?))), None => Ok(None) }
     }
 }
 

@@ -162,6 +162,8 @@ pub struct AppState {
     pub legal: Arc<openecraft_parts::legal::LegalNotice>,
     /// Checks the tokens of Cloudflare Access (`cloudflare_access` of the access settings).
     pub cloudflare: Option<Arc<openecraft_auth::cloudflare::Verifier>>,
+    /// Reverse proxies whose headers name the client (`--trusted-proxy`).
+    pub trusted_proxies: openecraft_auth::TrustedProxies,
 }
 
 pub struct AppError(StatusCode, String);
@@ -261,6 +263,7 @@ pub fn router(state: AppState) -> Router {
             .route(&format!("{project}/pages/{{id}}/svg"), get(page_svg));
     }
     app.layer(DefaultBodyLimit::max(256 * 1024 * 1024))
+        .layer(axum::Extension(state.trusted_proxies.clone()))
         .layer(axum::middleware::from_fn_with_state(state.clone(), known_callers))
         .layer(axum::middleware::from_fn_with_state(state.cloudflare.clone(), openecraft_auth::cloudflare::check_token))
         .layer(axum::middleware::map_response(openecraft_auth::json_errors))

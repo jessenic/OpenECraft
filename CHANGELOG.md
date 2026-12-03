@@ -63,7 +63,12 @@ its GitHub release ([docs/releasing.md](docs/releasing.md)).
   `--trusted-proxy` (`trusted_proxies`) counts failed sign-ins
   for the client a reverse proxy such as cloudflared names. See
   [docs/access-control.md](docs/access-control.md). The project server takes the same
-  setting: its web page and a web editor on the same host sign in through Access.
+  setting and `--trusted-proxy`: its web page and a web editor on the same host sign in
+  through Access, and the desktop editor signs in with *Sign in with Cloudflare Access*
+  in the project server settings; a user the server knows needs no user name for
+  locks. The servers fetch the keys of Access at the start, refuse changes that
+  pages of other sites send with the cookie of Access, and keep email addresses for the
+  users of Access when users register themselves.
 - **Remembered parts-server sign-ins**: the editor and the parts manager save the sign-in
   of a parts server in Windows Credential Manager (*Remember sign-in*, removed by
   *Sign out*); the command line and the MCP server use it when no token is given.
@@ -72,9 +77,10 @@ its GitHub release ([docs/releasing.md](docs/releasing.md)).
   a sign-in (in the data portal and in the server settings of the parts management,
   which also gained the user name and password of the data portal); the web browser
   opens the sign-in of the identity provider (e.g. Entra ID),
-  and the sign-in is kept in Windows Credential Manager and renewed. The command line and
-  MCP sign in with `parts_sign_in_access` (`parts_sign_out_access`) and use it for every
-  request.
+  and the sign-in is kept in Windows Credential Manager and renewed, one program at a
+  time. The command line and MCP sign in with `parts_sign_in_access`
+  (`parts_sign_out_access`) and use it for every request. The sign-in pages must be
+  https, and a sign-in is never sent to another server when its address is edited.
 - **Servers and web editor under a path**: `--base-path /parts` (`base_path`) lets the
   parts server and the project server answer under a path, for a reverse proxy that sends
   the whole address on (one Cloudflare Tunnel hostname for all of them), and still at the
@@ -88,7 +94,10 @@ its GitHub release ([docs/releasing.md](docs/releasing.md)).
 - **Servers of a hosted web editor**: `partsServer` and `projectServer` in `config.js`
   beside the page (`OPENECRAFT_PARTS_SERVER_URL`, `OPENECRAFT_PROJECT_SERVER_URL` in the
   Docker image) are the servers the web editor and the web parts manager start with,
-  e.g. `/parts` for a parts server on the same host.
+  e.g. `/parts` for a parts server on the same host. A server address the user never
+  changed gives way to them, and the requests of the web builds send the cookies of
+  their own site, so servers behind the same Cloudflare Access as the page work with
+  its sign-in.
 - **Part pictures in symbols** (#367): the symbol editor's tool *Part picture* draws a
   placeholder for the product picture of a part of the device, as fields are for texts:
   the picture of its main part, of the part at a position of its parts list or of the

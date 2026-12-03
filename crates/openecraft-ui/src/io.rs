@@ -24,6 +24,14 @@ pub fn fetch_blocking(request: &openecraft_client::ehttp::Request) -> openecraft
     }
 }
 
+/// Lets the requests of a web page send the cookies of its own site, as `fetch` of the
+/// browser does (`ehttp` sends none): the sign-in of Cloudflare Access in front of the
+/// servers beside the page. Called once at the start; nothing to do on the desktop.
+pub fn send_site_cookies() {
+    #[cfg(target_arch = "wasm32")]
+    openecraft_client::set_prepare(|request| request.credentials = openecraft_client::ehttp::Credentials::SameOrigin);
+}
+
 /// What a file is opened for; provides the file dialog filter.
 pub trait FileKind: Copy + Send + 'static {
     /// Filter name and extensions.

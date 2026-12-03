@@ -27,7 +27,6 @@ Clearance front	Зазор спереди
 Clearance left	Зазор слева
 Clearance right	Зазор справа
 Click a face, edge or corner to look from there; drag to orbit	Щёлкните грань, ребро или угол, чтобы смотреть оттуда; перетащите для вращения
-Cloudflare Access asks for a sign-in: use Sign in with Cloudflare Access	Cloudflare Access требует входа: используйте Войти через Cloudflare Access
 Compared with {} parts of the server	Сравнено с изделиями сервера: {}
 Compares the local parts with the parts server: newer versions, phase-out, discontinued and removed parts	Сравнивает локальные изделия с сервером изделий: более новые версии, снимаемые, снятые с производства и удалённые изделия
 Connect to a parts server and search.	Подключитесь к серверу изделий и выполните поиск.
@@ -141,9 +140,6 @@ Select a part to see its details.	Выберите изделие, чтобы п
 Select a row, then click into the view to place it.	Выберите строку, затем щёлкните в виде, чтобы разместить её.
 Server revision	Ревизия сервера
 Show everything (Home)	Показать всё (Home)
-Sign in with Cloudflare Access	Войти через Cloudflare Access
-Sign in with Cloudflare Access in the web browser…	Вход через Cloudflare Access в веб-браузере…
-Signed in with Cloudflare Access	Выполнен вход через Cloudflare Access
 Signing out…	Выход…
 Signs in with Cloudflare Access in the web browser and saves the sign-in for this Windows user; OpenECraft, the command line and MCP use it. Signing out removes it.	Выполняет вход через Cloudflare Access в веб-браузере и сохраняет вход для этого пользователя Windows; его используют OpenECraft, командная строка и MCP. Выход удаляет его.
 Smallest conductor the clamp takes (0: not known)	Наименьший проводник, который принимает клемма (0: неизвестно)

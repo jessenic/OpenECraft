@@ -135,7 +135,7 @@ type Wrap<T> = Box<dyn FnOnce(Result<T, String>) -> Reply + Send>;
 
 /// Sends the job's requests one after the other; the result goes to the inbox.
 fn drive<J: Job>(mut job: J, req: ehttp::Request, inbox: Arc<Mutex<Vec<Reply>>>, progress: Arc<Mutex<Option<String>>>, ctx: Option<egui::Context>, wrap: Wrap<J::Output>) {
-    ehttp::fetch(req, move |result| {
+    openecraft_client::fetch(req, move |result| {
         let reply = match job.next(result) {
             Ok(Step::Send(next)) => {
                 if let Ok(mut p) = progress.lock() {
@@ -149,7 +149,7 @@ fn drive<J: Job>(mut job: J, req: ehttp::Request, inbox: Arc<Mutex<Vec<Reply>>>,
             Ok(Step::Done(out)) => wrap(Ok(out)),
             Err(e) => {
                 if let Some(undo) = job.cleanup() {
-                    ehttp::fetch(undo, |_| {});
+                    openecraft_client::fetch(undo, |_| {});
                 }
                 wrap(Err(e))
             }
@@ -187,7 +187,7 @@ impl Vault {
         self.pending += 1;
         let inbox = self.inbox.clone();
         let ctx = self.ctx.clone();
-        ehttp::fetch(request, move |result| {
+        openecraft_client::fetch(request, move |result| {
             if let Ok(mut inbox) = inbox.lock() {
                 inbox.push(wrap(result));
             }

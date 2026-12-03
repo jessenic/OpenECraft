@@ -613,6 +613,8 @@ Show the logos of the catalogs	显示目录的标志
 Show the row after the column	在列后显示行
 Side	侧
 Sign in	登录
+Sign in with Cloudflare Access	使用 Cloudflare Access 登录
+Sign in with Cloudflare Access in the web browser…	正在网页浏览器中使用 Cloudflare Access 登录…
 Sign out	注销
 Sign the report	在报告上签名
 Signal lamp	信号灯
@@ -621,6 +623,7 @@ Signed	已签名
 Signed by {} on {}	由 {} 于 {} 签名
 Signed in as {}	已作为 {} 登录
 Signed in as {} ({})	已作为 {} ({}) 登录
+Signed in with Cloudflare Access	已使用 Cloudflare Access 登录
 Signed out	已注销
 Signing in…	正在登录…
 Single-line / multi-line	单线 / 多线

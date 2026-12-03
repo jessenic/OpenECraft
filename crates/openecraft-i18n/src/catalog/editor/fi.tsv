@@ -319,6 +319,7 @@ Change project properties of the selected projects	Muuta valittujen projektien o
 Change request	Muutospyyntö
 Change requests	Muutospyynnöt
 Change requests (CSV, JSON)	Muutospyynnöt (CSV, JSON)
+Change user…	Vaihda käyttäjää…
 Changed against the frozen routes:	Muuttunut lukittuihin reitteihin verrattuna:
 Changed by another user before you got the lock	Toinen käyttäjä muutti ennen kuin sait lukituksen
 Changed by another user in the meantime: {}. Your version is kept in the Project server pane.	Toinen käyttäjä muutti tätä sillä välin: {}. Versiosi säilyy Projektipalvelin-ruudussa.
@@ -327,6 +328,7 @@ Changed message levels ({})	Muutetut ilmoitustasot ({})
 Changed since mounted: was at X {} mm, Y {} mm with part {}	Muuttunut asennuksen jälkeen: oli kohdassa X {} mm, Y {} mm osalla {}
 Changed since wired: was {} · {} · {}	Muuttunut johdotuksen jälkeen: oli {} · {} · {}
 Changes	Muutokset
+Changes and review	Muutokset ja tarkastus
 Changes not saved on the project server yet: finished changes are saved automatically within {} s	Muutoksia ei ole vielä tallennettu projektipalvelimelle: valmiit muutokset tallennetaan automaattisesti {} s kuluessa
 Changes not saved on the project server: save them when the server answers again.	Muutoksia ei ole tallennettu projektipalvelimelle: tallenna ne, kun palvelin vastaa jälleen.
 Changes not saved on the project server: they are saved as soon as the server answers again.	Muutoksia ei ole tallennettu projektipalvelimelle: ne tallennetaan heti, kun palvelin vastaa jälleen.
@@ -350,6 +352,7 @@ Check settings: checks, message levels, accepted messages	Tarkistusasetukset: ta
 Check settings…	Tarkistusasetukset…
 Checked in {} as version {}	{} kirjattiin sisään versiona {}
 Checked out	Uloskirjattu
+Checking the saved sign-in…	Tarkistetaan tallennettua kirjautumista…
 Checklist	Tarkistuslista
 Checklist with the mounting state	Tarkistuslista asennustiloineen
 Checklist with the wiring state	Tarkistuslista johdotuksen tilan kanssa
@@ -436,6 +439,7 @@ Closed / filled	Suljettu / täytetty
 Closed {} on the project server	{} suljettu projektipalvelimella
 Closes OpenECraft, installs the downloaded update and starts it again	Sulkee OpenECraftin, asentaa ladatun päivityksen ja käynnistää sen uudelleen
 Closes the project, asking to save unsaved changes, and shows the start page	Sulkee projektin, kysyy tallennetaanko tallentamattomat muutokset ja näyttää aloitussivun
+Cloudflare Access: {}	Cloudflare Access: {}
 Codes of the classes	Luokkien tunnukset
 Codes of the structure management	Rakennetunnusten hallinnan koodit
 Collaboration	Yhteistyö
@@ -475,12 +479,16 @@ Connect an AI service in the settings first.	Yhdistä ensin tekoälypalvelu aset
 Connect an AI service…	Yhdistä tekoälypalvelu…
 Connect the AI service of your choice: Anthropic (Claude), OpenAI, Google Gemini, Mistral, OpenRouter, a model on this computer (Ollama, LM Studio) or any service with the OpenAI interface.	Yhdistä valitsemasi tekoälypalvelu: Anthropic (Claude), OpenAI, Google Gemini, Mistral, OpenRouter, tämän tietokoneen malli (Ollama, LM Studio) tai mikä tahansa palvelu, jossa on OpenAI-rajapinta.
 Connected devices	Liitetyt laitteet
+Connected to the project server	Yhdistetty projektipalvelimeen
 Connected to:	Yhdistetty kohteeseen:
 Connection definition point	Yhteyden määrityspiste
 Connection definition point: defines number, colour, cross-section and cable core of a connection	Yhteyden määrityspiste: määrittää yhteyden numeron, värin, poikkipinta-alan ja kaapelin johtimen
+Connection lost: the server does not answer. It is tried again every 15 s; your changes stay here.	Yhteys katkesi: palvelin ei vastaa. Yhteyttä yritetään uudelleen 15 s välein; muutoksesi säilyvät täällä.
 Connection point designations	Liitäntäpisteiden merkinnät
 Connection point {}	Liitäntäpiste {}
 Connection points 1 and 2 are connected inside	Liitäntäpisteet 1 ja 2 on yhdistetty sisäisesti
+Connection to the project server restored	Yhteys projektipalvelimeen palautui
+Connection to the project server restored. The last save failed: save again.	Yhteys projektipalvelimeen palautui. Viimeisin tallennus epäonnistui: tallenna uudelleen.
 Connection:	Yhteys:
 Connections ({})	Yhteydet ({})
 Connections / harness	Yhteydet / johtosarja
@@ -517,6 +525,7 @@ Core designations separated by blanks	Johdinmerkinnät välilyönneillä erotett
 Core labels placed by hand	Johdinmerkinnät sijoitettu käsin
 Cores 1, 2, 3 … for the wires crossed, plus GNYE	Johtimet 1, 2, 3 … ristityille johdoille sekä GNYE
 Corner: two wires at a right angle; with Auto-connect on, connection points facing its arms are wired to it	Kulma: kaksi johdinta suorassa kulmassa; automaattisen kytkennän ollessa päällä sen haaroja vastapäätä olevat liitäntäpisteet johdotetaan siihen
+Could not save the sign-in preference on this device.	Kirjautumisasetusta ei voitu tallentaa tälle laitteelle.
 Counter-clockwise, e.g. 90 for texts running upwards	Vastapäivään, esim. 90 ylöspäin kulkeville teksteille
 Cover sheet, overview, graphics, report, mounting layout or a page template	Kansilehti, yleiskuva, grafiikka, raportti, asennuskuva tai sivumalli
 Covers	Kattaa
@@ -804,6 +813,8 @@ Enclosures and rooms	Kotelot ja tilat
 Enclosures, devices to place and placed devices	Kaapit, sijoitettavat ja sijoitetut laitteet
 End	Loppu
 End brackets and end plates from the tech data of the terminal parts (End bracket, End plate)	Päätypidikkeet ja päätylevyt riviliitinosien teknisistä tiedoista (End bracket, End plate)
+Ends the shared session; the project with your changes stays open as a local recovery copy, Save saves it to a file	Päättää jaetun istunnon; projekti muutoksineen jää auki paikallisena palautuskopiona, Tallenna tallentaa sen tiedostoon
+Enter a user name and a valid HTTP or HTTPS server address to remember this sign-in.	Anna käyttäjänimi ja kelvollinen HTTP- tai HTTPS-palvelinosoite, jotta kirjautuminen voidaan muistaa.
 Enter a user name: other users see it on your locks.	Kirjoita käyttäjänimi: muut käyttäjät näkevät sen lukituksissasi.
 Entry	Merkintä
 Esc	Esc
@@ -1142,10 +1153,12 @@ Junction boxes, device connection boxes for fixed equipment and smoke alarms	Jak
 K, Q, MM …	K, Q, MM …
 Keep	Säilytä
 Keep connections	Säilytä liitännät
+Keep me signed in	Pidä minut kirjautuneena
 Keep sub-pages (3.a, 3.1) with the page before	Pidä alasivut (3.a, 3.1) edellisen sivun yhteydessä
 Keep the degree of protection	Säilytä kotelointiluokka
 Keep the key in the credential store of the system; otherwise it lasts until the editor closes	Säilytä avain järjestelmän tunnistetietojen säilössä; muuten se on voimassa, kunnes editori suljetaan
 Keep this route when recalculating, as long as it is still possible	Säilytä tämä reitti uudelleenlaskennassa niin kauan kuin se on mahdollista
+Keep working on a local copy	Jatka työtä paikallisella kopiolla
 Kept changes	Säilytetyt muutokset
 Key tips of the ribbon	Valintanauhan pikanäppäimet
 Key: {}	Avain: {}
@@ -1468,6 +1481,7 @@ No projects. Add a folder with project files.	Ei projekteja. Lisää projektitie
 No report pages to output	Ei tulostettavia raporttisivuja
 No revision yet. Changes are tracked from the first revision on.	Ei vielä revisiota. Muutoksia seurataan ensimmäisestä revisiosta alkaen.
 No routed wires: place the devices in the panel layout.	Ei reititettyjä johtoja: sijoita laitteet kaappiasennukseen.
+No saved sign-in is available. Sign in with your password.	Tallennettua kirjautumista ei ole. Kirjaudu salasanalla.
 No saved workspaces yet.	Ei vielä tallennettuja työtiloja.
 No segments yet: add one, or import a CSV / Excel file.	Ei vielä segmenttejä: lisää segmentti tai tuo CSV- / Excel-tiedosto.
 No segments yet: draw them in the plant layout.	Ei vielä osuuksia: piirrä ne laitoksen sijoituskuvaan.
@@ -1495,6 +1509,9 @@ Not on a wire	Ei johdolla
 Not placed	Ei sijoitettu
 Not saved yet	Ei vielä tallennettu
 Not saved, locked or changed by another user	Ei tallennettu, toinen käyttäjä on lukinnut tai muuttanut
+Not saved: sign in to the project server again. Your changes are kept.	Ei tallennettu: kirjaudu projektipalvelimelle uudelleen. Muutoksesi säilyvät.
+Not saved: the project server no longer opens this project. Keep working on a local copy to save your changes.	Ei tallennettu: projektipalvelin ei enää avaa tätä projektia. Jatka työtä paikallisella kopiolla tallentaaksesi muutoksesi.
+Not saved: the project session has ended. The project is being opened again with your changes; save again afterwards.	Ei tallennettu: projektin istunto on päättynyt. Projekti avataan uudelleen muutoksinesi; tallenna sen jälkeen uudelleen.
 Not taken: the left button alone selects, draws and moves; hold a modifier or use another button.	Ei otettu: pelkkä vasen painike valitsee, piirtää ja siirtää; pidä muokkausnäppäin painettuna tai käytä toista painiketta.
 Not the shared project: changes are saved locally until it is opened on the project server again	Ei jaettu projekti: muutokset tallennetaan paikallisesti, kunnes se avataan uudelleen projektipalvelimella
 Not this time	Ei tällä kertaa
@@ -1582,6 +1599,7 @@ OpenECraft {} is installed when you close OpenECraft	OpenECraft {} asennetaan, k
 OpenECraft {} is not installed when you close OpenECraft this time	OpenECraft {} ei asennu, kun suljet OpenECraftin tällä kertaa
 OpenECraft {} is skipped	OpenECraft {} ohitetaan
 OpenECraft {} is up to date	OpenECraft {} on ajan tasalla
+Opened the project again on the project server: a new session	Projekti avattiin uudelleen projektipalvelimella: uusi istunto
 Opened {}	Avattu {}
 Opened {} from Vault (version {})	{} avattiin Vaultista (versio {})
 Opened {} from the project server	{} avattu projektipalvelimelta
@@ -1597,6 +1615,7 @@ Opens the project file of another program, such as Elektroplanung (.epr), as a n
 Open…	Avaa…
 Operations / year	Kytkentäkerrat / vuosi
 Option	Vaihtoehto
+Optional on this computer: the sign-in token is protected by Windows Credential Manager. Your password is never saved; the server expiry still applies.	Valinnainen tällä tietokoneella: kirjautumistunnusta suojaa Windowsin Credential Manager. Salasanaasi ei koskaan tallenneta; palvelimen voimassaoloaika on silti voimassa.
 Options	Vaihtoehdot
 Orbit direction	Kiertosuunta
 Orbit the 3D view	Kierrä 3D-näkymää
@@ -1657,6 +1676,7 @@ Page {} ({})	Sivu {} ({})
 Page {} is now page {}	Sivu {} on nyt sivu {}
 Page {} locked	Sivu {} lukittu
 Page {} – {}	Sivu {} – {}
+Pages and structure	Sivut ja rakenne
 Pages and templates using the frame follow	Kehystä käyttävät sivut ja mallit seuraavat
 Pages of revision {}	Revision {} sivut
 Pages of the selected block	Valitun lohkon sivut
@@ -1700,6 +1720,7 @@ Path function text	Polun toimintoteksti
 Pattern	Kuvio
 Pattern…	Kuvio…
 Peak power	Huipputeho
+Persistent sign-in is available on Windows. Browser and other desktop sessions stay signed in only while the app is open.	Pysyvä kirjautuminen on käytettävissä Windowsissa. Selaimessa ja muissa työpöytäympäristöissä kirjautuminen säilyy vain sovelluksen ollessa auki.
 Pick a part in the list.	Valitse osa luettelosta.
 Picture of	Kuva kohteesta
 Pin-out	Nastajärjestys
@@ -1873,6 +1894,7 @@ Released pages keep their name.	Vapautetut sivut säilyttävät nimensä.
 Released revisions, baselines, comments, markup, approvals and change requests of the source. Without them the copy starts as a new project.	Alkuperäisen vapautetut revisiot, lähtötasot, kommentit, merkinnät, hyväksynnät ja muutospyynnöt. Ilman niitä kopio alkaa uutena projektina.
 Releases all locks; the project stays open as a local copy	Vapauttaa kaikki lukitukset; projekti pysyy avoinna paikallisena kopiona
 Releasing…	Vapautetaan…
+Reload	Lataa uudelleen
 Remove all control points	Poista kaikki ohjauspisteet
 Remove control point	Poista ohjauspiste
 Remove from cable	Poista kaapelista
@@ -1899,6 +1921,7 @@ Remove unused project parts	Poista käyttämättömät projektin osat
 Remove {} old marks	Poista {} vanhaa merkintää
 Removes the definitions no page or device uses	Poistaa määritykset, joita mikään sivu tai laite ei käytä
 Removes the option; its content stays in the project	Poistaa vaihtoehdon; sen sisältö jää projektiin
+Removing the saved sign-in…	Poistetaan tallennettua kirjautumista…
 Rename	Nimeä uudelleen
 Rename device	Nimeä laite uudelleen
 Rename devices	Nimeä laitteet uudelleen
@@ -2080,6 +2103,7 @@ Saves your version of the whole project as a project file	Tallentaa versiosi kok
 Saving failed: {}	Tallennus epäonnistui: {}
 Saving the project access…	Tallennetaan projektin käyttöoikeuksia…
 Saving the properties of {}…	Tallennetaan projektin {} ominaisuuksia…
+Saving the sign-in on this device…	Tallennetaan kirjautumista tälle laitteelle…
 Saving to the project server…	Tallennetaan projektipalvelimelle…
 Schematic crosshair	Kaavion ristikkokohdistin
 Scheme	Malli
@@ -2211,8 +2235,16 @@ Shows the window in use full screen; F11 again ends it	Näyttää käytössä ol
 Side walls, rear wall, roof and bottom seen from the outside: fans, cable glands, cutouts	Sivuseinät, takaseinä, katto ja pohja ulkoa katsottuna: tuulettimet, kaapeliläpiviennit, aukot
 Sign in in the Project server pane; the project opens afterwards	Kirjaudu sisään Projektipalvelin-ruudussa; projekti avautuu sen jälkeen
 Sign in…	Kirjaudu sisään…
+Sign out of Cloudflare Access	Kirjaudu ulos Cloudflare Accessista
+Sign-in	Kirjautuminen
+Sign-in saved in Windows Credential Manager. The server expiry still applies.	Kirjautuminen tallennettu Windowsin Credential Manageriin. Palvelimen voimassaoloaika on silti voimassa.
 Signed in to {} as {}	Kirjautunut kohteeseen {} käyttäjänä {}
+Signed out of Cloudflare Access	Kirjauduttu ulos Cloudflare Accessista
 Signed out of Vault	Kirjauduttu ulos Vaultista
+Signed out on the project server.	Kirjauduttu ulos projektipalvelimelta.
+Signed out on this device.	Kirjauduttu ulos tällä laitteella.
+Signed out on this device. The server sign-in could not be ended; check the connection.	Kirjauduttu ulos tällä laitteella. Palvelimen kirjautumista ei voitu päättää; tarkista yhteys.
+Signs in with Cloudflare Access in the web browser and saves the sign-in for this Windows user; signing out removes it.	Kirjautuu Cloudflare Accessilla verkkoselaimessa ja tallentaa kirjautumisen tälle Windows-käyttäjälle; uloskirjautuminen poistaa sen.
 Single-line	Yksinapainen
 Single-line symbols for the power devices of the schematic that have none yet, on a new overview page	Yksinapaiset symbolit niille piirikaavion tehopiirin laitteille, joilla niitä ei vielä ole, uudelle yleiskuvasivulle
 Site plan, building {}	Asemapiirros, rakennus {}
@@ -2350,6 +2382,7 @@ Terminal markers	Riviliitinmerkit
 Terminal number, PLC address, potential name …	Riviliittimen numero, PLC-osoite, potentiaalin nimi …
 Terminal strips, plugs and PLC cards keep their tags	Riviliitinrimat, pistoliittimet ja PLC-kortit säilyttävät tunnuksensa
 Terminals and pins	Riviliittimet ja nastat
+Terminals and plugs	Liittimet ja pistokkeet
 Terminals at least	Riviliittimet vähintään
 Terminals with the same jumper number are bridged (same potential). Spare terminals are counted in the bill of materials.	Riviliittimet, joilla on sama siltanumero, on silloitettu (sama potentiaali). Varariviliittimet lasketaan mukaan osaluetteloon.
 Terms separated by ';': key=value (equal), key~text (contains) or text found anywhere	Ehdot merkillä ';' erotettuina: avain=arvo (yhtä kuin), avain~teksti (sisältää) tai teksti missä tahansa
@@ -2424,9 +2457,14 @@ The project changed since the search.	Projekti on muuttunut haun jälkeen.
 The project check	Projektin tarkistus
 The project data is locked by {}: the properties cannot be changed now.	Projektin tiedot on lukinnut {}: ominaisuuksia ei voi nyt muuttaa.
 The project database needs the desktop version: the browser cannot search folders.	Projektitietokanta vaatii työpöytäversion: selain ei voi hakea kansioista.
+The project is open on the project server again (a new session). Your changes are kept and lock again as needed.	Projekti on taas auki projektipalvelimella (uusi istunto). Muutoksesi säilyvät ja lukitaan tarvittaessa uudelleen.
+The project is open on the project server again. Changed by another user meanwhile: {}. Your version is kept in the Project server pane.	Projekti on taas auki projektipalvelimella. Toinen käyttäjä muutti sillä välin: {}. Oma versiosi säilyy Projektipalvelin-paneelissa.
 The project server does not answer: changes are not saved on it until the connection is back	Projektipalvelin ei vastaa: muutoksia ei tallenneta sinne ennen kuin yhteys palaa
+The project server does not open this project again. Try again, or keep working on a local copy.	Projektipalvelin ei avaa tätä projektia uudelleen. Yritä uudelleen tai jatka työtä paikallisella kopiolla.
 The project server has confirmed no save of this session yet	Projektipalvelin ei ole vielä vahvistanut yhtään tämän istunnon tallennusta
 The project server {} could not open {}.	Projektipalvelin {} ei voinut avata projektia {}.
+The project session has ended (it expired or the server restarted). The project is opened again with your sign-in; your changes are kept.	Projektin istunto on päättynyt (se vanheni tai palvelin käynnistyi uudelleen). Projekti avataan uudelleen kirjautumisellasi; muutoksesi säilyvät.
+The project session has ended: opening the project again…	Projektin istunto on päättynyt: projektia avataan uudelleen…
 The project's own page templates as a file	Projektin omat sivumallit tiedostona
 The project's own title blocks	Projektin omat nimiöt
 The project's own title blocks and report schemes	Projektin omat nimiöt ja raporttimallit
@@ -2439,6 +2477,10 @@ The report Duct and rail totals (stock bars) lists the bars of the busbar system
 The report as tables and report pages	Raportti taulukkoina ja raporttisivuina
 The ribbon with the File tab replaces the menus; Ctrl+Shift+P finds any command.	Valintanauha Tiedosto-välilehtineen korvaa valikot; Ctrl+Shift+P löytää minkä tahansa komennon.
 The rooms of the level side by side; click the level again for all of the plant	Kerroksen tilat vierekkäin; napsauta kerrosta uudelleen koko laitokselle
+The saved sign-in belongs to a different account. Sign in again.	Tallennettu kirjautuminen kuuluu toiselle tilille. Kirjaudu uudelleen.
+The saved sign-in could not be checked. Check the connection or sign in with your password.	Tallennettua kirjautumista ei voitu tarkistaa. Tarkista yhteys tai kirjaudu salasanalla.
+The saved sign-in has expired or was revoked. Sign in again.	Tallennettu kirjautuminen on vanhentunut tai peruttu. Kirjaudu uudelleen.
+The saved sign-in was removed from this device.	Tallennettu kirjautuminen poistettiin tältä laitteelta.
 The second fault is checked at the line-to-earth voltage	Toinen vika tarkistetaan vaihe–maa-jännitteellä
 The selected devices side by side on the selected rail, from its left end	Valitut laitteet vierekkäin valitulla kiskolla sen vasemmasta päästä alkaen
 The service answered with an error ({}): {}	Palvelu vastasi virheellä ({}): {}
@@ -2466,6 +2508,7 @@ This installation is updated by its package manager or by hand: OpenECraft only 
 This page	Tämä sivu
 This page contains schematic content which is not evaluated on non-schematic pages.	Tämä sivu sisältää piirikaaviosisältöä, jota ei arvioida muilla kuin piirikaaviosivuilla.
 This project is subproject {} of {} (taken out {}). Save it and insert it into the main project when the work is done.	Tämä projekti on projektin {1} aliprojekti {0} (irrotettu {2}). Tallenna se ja liitä se pääprojektiin, kun työ on valmis.
+This server cannot validate a saved sign-in. Sign in with your password.	Tämä palvelin ei voi tarkistaa tallennettua kirjautumista. Kirjaudu salasanalla.
 Three fingers	Kolme sormea
 Three wires must meet here: one in its direction and two across. Until then the connection is chained in schematic order.	Tässä on kohdattava kolme johdinta: yksi sen suunnassa ja kaksi poikittain. Siihen asti liitos ketjutetaan kaavion järjestyksessä.
 Three-phase short-circuit current at the supply point	Kolmivaiheinen oikosulkuvirta syöttöpisteessä
@@ -2488,6 +2531,7 @@ Touch screen	Kosketusnäyttö
 Transfer project parts to database	Siirrä projektin osat tietokantaan
 Translate the project texts; documentation per language	Käännä projektin tekstit; dokumentaatio kielittäin
 Try again	Yritä uudelleen
+Try again now	Yritä nyt uudelleen
 Turn about the vertical, counter-clockwise seen from above (90 °: the fronts face to the right)	Kierto pystyakselin ympäri, ylhäältä katsottuna vastapäivään (90 °: etupuolet osoittavat oikealle)
 Turn along a vertical conductor	Käännä pystysuoran johtimen suuntaisesti
 Turn on when the window has a black edge and clicks land beside the mouse pointer: some graphics drivers draw a window without the title bar of the system shifted	Ota käyttöön, kun ikkunassa on musta reuna ja napsautukset osuvat hiiren osoittimen viereen: jotkin näytönohjainten ajurit piirtävät ikkunan ilman järjestelmän otsikkopalkkia siirrettynä
@@ -2524,6 +2568,7 @@ Upstream part	Edeltävä osa
 Use as project default	Käytä projektin oletuksena
 Use for all pages	Käytä kaikille sivuille
 Use key	Käytä avainta
+Use saved sign-in	Käytä tallennettua kirjautumista
 Use the title bar of the system	Käytä järjestelmän otsikkopalkkia
 Used	Käytetty
 Used by {} pages	Käytössä {} sivulla
@@ -2658,6 +2703,7 @@ YYYY-MM-DD	VVVV-KK-PP
 You may only view this project.	Voit vain katsella tätä projektia.
 You may review this project: comments, markup and approvals, no other changes.	Voit tarkastaa tämän projektin: kommentit, merkinnät ja hyväksynnät, ei muita muutoksia.
 You use OpenECraft {}. Each version has a page with its changes.	Käytät OpenECraftia {}. Kullakin versiolla on sivu, jolla on sen muutokset.
+Your sign-in to the project server is no longer valid. Sign in again in the Project server pane; your changes are kept.	Kirjautumisesi projektipalvelimelle ei ole enää voimassa. Kirjaudu uudelleen Projektipalvelin-paneelissa; muutoksesi säilyvät.
 Your unsaved changes of it are taken back	Siihen tekemäsi tallentamattomat muutokset perutaan
 Your version of {}	Versiosi ajalta {}
 Your version taken over: {}. Save to store it on the project server.	Versiosi otettu käyttöön: {}. Tallenna se projektipalvelimelle.

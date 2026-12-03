@@ -436,6 +436,7 @@ Closed / filled	Zárt / kitöltött
 Closed {} on the project server	{} bezárva a projektszerveren
 Closes OpenECraft, installs the downloaded update and starts it again	Bezárja az OpenECraftot, telepíti a letöltött frissítést, és újraindítja
 Closes the project, asking to save unsaved changes, and shows the start page	Bezárja a projektet, megkérdezi, mentse-e a nem mentett módosításokat, és megjeleníti a kezdőlapot
+Cloudflare Access: {}	Cloudflare Access: {}
 Codes of the classes	Az osztályok kódjai
 Codes of the structure management	A struktúrakezelés kódjai
 Collaboration	Együttműködés
@@ -2211,8 +2212,11 @@ Shows the window in use full screen; F11 again ends it	A használt ablakot telje
 Side walls, rear wall, roof and bottom seen from the outside: fans, cable glands, cutouts	Oldalfalak, hátfal, tető és fenék kívülről nézve: ventilátorok, kábeltömszelencék, kivágások
 Sign in in the Project server pane; the project opens afterwards	Jelentkezzen be a Projektkiszolgáló panelen; utána megnyílik a projekt
 Sign in…	Bejelentkezés…
+Sign out of Cloudflare Access	Kijelentkezés a Cloudflare Accessből
 Signed in to {} as {}	Bejelentkezve ide: {}, felhasználó: {}
+Signed out of Cloudflare Access	Kijelentkezve a Cloudflare Accessből
 Signed out of Vault	Kijelentkezve a Vaultból
+Signs in with Cloudflare Access in the web browser and saves the sign-in for this Windows user; signing out removes it.	Bejelentkezik a Cloudflare Accessszel a webböngészőben, és menti a bejelentkezést ehhez a Windows-felhasználóhoz; a kijelentkezés törli.
 Single-line	Egyvonalas
 Single-line symbols for the power devices of the schematic that have none yet, on a new overview page	Egyvonalas szimbólumok a kapcsolási rajz azon erősáramú készülékeihez, amelyeknek még nincs, új áttekintő oldalon
 Site plan, building {}	Helyszínrajz, {} épület

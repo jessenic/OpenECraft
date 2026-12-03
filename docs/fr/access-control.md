@@ -144,16 +144,24 @@ d'Access, de sorte que le serveur prend l'utilisateur de ce jeton :
   envoie un : sur le réseau local, les clients atteignent le serveur directement et se
   connectent comme avant. Un serveur atteint seulement par Access écoute sur `127.0.0.1`,
   de sorte que personne d'autre ne lui envoie de jetons.
-- Derrière cloudflared, chaque requête vient de `127.0.0.1` : démarrez le serveur avec
+- Derrière cloudflared, chaque requête vient de `127.0.0.1` : démarrez chacun des serveurs avec
   `--trusted-proxy 127.0.0.1` (`trusted_proxies` dans le fichier de configuration) pour que
   les connexions échouées soient comptées pour le client de `CF-Connecting-IP` (ou la
   dernière adresse de `X-Forwarded-For`).
+- Les pages web d'autres sites ne peuvent rien modifier pour un utilisateur d'Access :
+  leurs requêtes (`Sec-Fetch-Site` ou `Origin` d'une autre origine) sont refusées, afin
+  que le cookie d'Access n'agisse pas pour l'utilisateur. Tant que `cloudflare_access` est
+  défini, personne n'enregistre de nom avec `@` : les adresses e-mail sont réservées aux
+  utilisateurs d'Access.
 - Le serveur de projets prend le même `cloudflare_access` dans ses réglages d'accès. Ses
   utilisateurs d'Access reçoivent un compte sans rôle intégré, comme les utilisateurs
   d'un annuaire : seules des attributions (p. ex. au groupe `cf:Engineering`) leur
   ouvrent des projets. Sa page web et un éditeur web sur le même hôte utilisent la
-  connexion du navigateur ; l'éditeur de bureau et la ligne de commande atteignent un
-  serveur de projets derrière Access sur le réseau local.
+  connexion du navigateur. L'éditeur de bureau propose *Se connecter avec Cloudflare
+  Access* dans les réglages du serveur de projets quand Access le demande, puis envoie
+  le jeton d'Access avec chaque requête (renouvelé à temps, gardé pour cet utilisateur
+  Windows) ; sur le réseau local, il atteint le serveur directement avec la connexion
+  propre au serveur.
 - **Connexion avec Cloudflare Access** (éditeur, gestionnaire d'articles,
   `parts_sign_in_access`) : OpenECraft lit les métadonnées OAuth publiées par Access
   (`/.well-known/oauth-protected-resource`, `/.well-known/oauth-authorization-server`),

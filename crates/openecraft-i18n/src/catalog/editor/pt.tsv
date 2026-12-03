@@ -436,6 +436,7 @@ Closed / filled	Fechado / preenchido
 Closed {} on the project server	{} fechado no servidor de projetos
 Closes OpenECraft, installs the downloaded update and starts it again	Fecha o OpenECraft, instala a atualização baixada e o inicia novamente
 Closes the project, asking to save unsaved changes, and shows the start page	Fecha o projeto, perguntando se deseja salvar as alterações não salvas, e mostra a página inicial
+Cloudflare Access: {}	Cloudflare Access: {}
 Codes of the classes	Códigos das classes
 Codes of the structure management	Códigos do gerenciamento de estruturas
 Collaboration	Colaboração
@@ -2211,8 +2212,11 @@ Shows the window in use full screen; F11 again ends it	Mostra a janela em uso em
 Side walls, rear wall, roof and bottom seen from the outside: fans, cable glands, cutouts	Paredes laterais, parede traseira, teto e fundo vistos de fora: ventiladores, prensa-cabos, recortes
 Sign in in the Project server pane; the project opens afterwards	Entre no painel Servidor de projetos; o projeto abre em seguida
 Sign in…	Entrar…
+Sign out of Cloudflare Access	Sair do Cloudflare Access
 Signed in to {} as {}	Conectado a {} como {}
+Signed out of Cloudflare Access	Sessão do Cloudflare Access encerrada
 Signed out of Vault	Desconectado do Vault
+Signs in with Cloudflare Access in the web browser and saves the sign-in for this Windows user; signing out removes it.	Faz login com o Cloudflare Access no navegador e salva o login para este usuário do Windows; sair o remove.
 Single-line	Unifilar
 Single-line symbols for the power devices of the schematic that have none yet, on a new overview page	Símbolos unifilares para os dispositivos de potência do esquema elétrico que ainda não têm nenhum, em uma nova página de visão geral
 Site plan, building {}	Planta de situação, edifício {}

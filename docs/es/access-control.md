@@ -145,16 +145,24 @@ gestionado de Access, de modo que el servidor toma el usuario de ese token:
   cliente envía uno: en la red local los clientes llegan directamente al servidor e inician
   sesión como antes. Un servidor al que solo se llega a través de Access escucha en
   `127.0.0.1`, para que nadie más le envíe tokens.
-- Detrás de cloudflared todas las peticiones proceden de `127.0.0.1`: inicie el servidor
+- Detrás de cloudflared todas las peticiones proceden de `127.0.0.1`: inicie cada servidor
   con `--trusted-proxy 127.0.0.1` (`trusted_proxies` en el archivo de configuración) para
   que los inicios de sesión fallidos se cuenten para el cliente de `CF-Connecting-IP` (o la
   última dirección de `X-Forwarded-For`).
+- Las páginas web de otros sitios no pueden cambiar nada para un usuario de Access: sus
+  peticiones (`Sec-Fetch-Site` u `Origin` de otro origen) se rechazan, para que la cookie
+  de Access no actúe por el usuario. Mientras `cloudflare_access` esté definido, nadie
+  registra un nombre con `@`: las direcciones de correo quedan reservadas a los usuarios
+  de Access.
 - El servidor de proyectos toma el mismo `cloudflare_access` en sus ajustes de acceso.
   Sus usuarios de Access reciben una cuenta sin rol integrado, como los usuarios de un
   directorio, así que solo las asignaciones (p. ej. al grupo `cf:Engineering`) les abren
   proyectos. Su página web y un editor web en el mismo host usan el inicio de sesión del
-  navegador; el editor de escritorio y la línea de comandos llegan a un servidor de
-  proyectos detrás de Access en la red local.
+  navegador. El editor de escritorio ofrece *Iniciar sesión con Cloudflare Access* en
+  los ajustes del servidor de proyectos cuando Access lo pide y después envía el token
+  de Access con cada petición (renovado a tiempo, guardado para este usuario de
+  Windows); en la red local llega al servidor directamente con el inicio de sesión
+  propio del servidor.
 - **Inicio de sesión con Cloudflare Access** (editor, gestor de artículos,
   `parts_sign_in_access`): OpenECraft lee los metadatos OAuth que publica Access
   (`/.well-known/oauth-protected-resource`, `/.well-known/oauth-authorization-server`),

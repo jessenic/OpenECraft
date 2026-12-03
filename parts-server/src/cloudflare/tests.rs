@@ -153,3 +153,30 @@ async fn the_last_sign_in_with_access_is_listed_and_only_a_newer_one_is_stored()
     let anna = users.as_array().unwrap().iter().find(|u| u["name"] == "anna@example.com").unwrap();
     assert_eq!(anna["signed_in"], 2_000, "{anna}");
 }
+
+#[tokio::test]
+async fn pages_of_other_sites_cannot_change_anything_as_the_access_user() {
+    let app = router(state());
+    let t = user_token("anna@example.com", &[]);
+    info(&app, &[(ASSERTION_HEADER, &t)]).await;
+    let auth = format!("Bearer {ADMIN_TOKEN}");
+    call(&app, "PUT", "/api/v1/users/anna@example.com", &[("authorization", &auth)], r#"{"role": "editor"}"#).await;
+    let part = r#"{"number": "CF.2", "manufacturer": "ACME"}"#;
+    let (status, body) = call(&app, "PUT", "/api/v1/parts/CF.2", &[(ASSERTION_HEADER, &t), ("sec-fetch-site", "same-site")], part).await;
+    assert_eq!(status, StatusCode::FORBIDDEN);
+    assert!(body.contains("cross-site request refused"), "{body}");
+    assert_eq!(call(&app, "GET", "/api/v1/info", &[(ASSERTION_HEADER, &t), ("sec-fetch-site", "cross-site")], "").await.0, StatusCode::OK, "reading is not refused");
+    let (status, body) = call(&app, "PUT", "/api/v1/parts/CF.2", &[(ASSERTION_HEADER, &t), ("sec-fetch-site", "same-origin")], part).await;
+    assert!(status.is_success(), "the server's own pages: {status} {body}");
+}
+
+#[tokio::test]
+async fn email_names_are_kept_for_the_users_of_access() {
+    let app = router(state().with_registration(Some(true)));
+    let login = |name: &str| format!(r#"{{"name": "{name}", "password": "password-long-enough"}}"#);
+    let (status, body) = call(&app, "POST", "/api/v1/register", &[], &login("ceo@example.com")).await;
+    assert_eq!(status, StatusCode::BAD_REQUEST, "{body}");
+    assert!(body.contains("reserved"), "{body}");
+    let (status, body) = call(&app, "POST", "/api/v1/register", &[], &login("nina")).await;
+    assert!(status.is_success(), "other names: {status} {body}");
+}

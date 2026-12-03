@@ -198,6 +198,9 @@ pub struct ServerClient {
     /// Access token for changes: the administrator token or the token of a session;
     /// for EPLAN an explicit PAT. Empty uses the endpoint's saved system credential.
     pub token: String,
+    /// The address a token of a sign-in (saved or made here) belongs to, and that token:
+    /// it is not sent to another server when the address is edited.
+    signed_in_at: Option<(String, String)>,
     /// Explicit opt-in; never persisted with application settings.
     pub remember_pat: bool,
     /// Sign-ins to a parts server are saved for this Windows user (OpenECraft, the
@@ -229,6 +232,7 @@ impl Default for ServerClient {
             kind: PortalKind::OpenECraft,
             url,
             token,
+            signed_in_at: None,
             remember_pat: false,
             remember_sign_in: true,
             access_offered: false,
@@ -267,11 +271,25 @@ impl ServerClient {
     }
 
     pub fn endpoint(&self) -> Endpoint {
-        Endpoint { url: self.url.clone(), token: self.token.clone() }
+        Endpoint { url: self.url.clone(), token: self.token().to_string() }
     }
 
     pub fn connection(&self) -> Connection {
-        Connection::new(self.kind, &self.url, &self.token)
+        Connection::new(self.kind, &self.url, self.token())
+    }
+
+    /// The token to send: none when it is that of a sign-in to another address.
+    fn token(&self) -> &str {
+        match &self.signed_in_at {
+            Some((url, token)) if *token == self.token && !openecraft_client::same_origin(url, &self.url) => "",
+            _ => &self.token,
+        }
+    }
+
+    /// The token of a sign-in to the current address.
+    fn set_sign_in_token(&mut self, token: String) {
+        self.signed_in_at = Some((self.url.clone(), token.clone()));
+        self.token = token;
     }
 
     fn request_credentials(&mut self) -> CredentialCache {
@@ -421,7 +439,7 @@ impl ServerClient {
         let selection = self.connection();
         let kind = self.kind;
         let url = self.url.clone();
-        let token = self.token.clone();
+        let token = self.token().to_string();
         let remember = self.remember_pat;
         self.check_generation += 1;
         let generation = self.check_generation;
@@ -463,7 +481,12 @@ impl ServerClient {
             match connection {
                 Ok(connection) if saved_sign_in => {
                     let (without, url, ended, again) = plain;
-                    info_call(&connection, challenge).or_on_status(401, move || {
+                    // The sign-in with Access ended only when Access itself asks again;
+                    // a 401 of the server (e.g. a name taken locally) keeps it.
+                    let ended_sign_in = move |response: &ehttp::Result<ehttp::Response>| {
+                        if via_access { access::is_challenge(response) } else { matches!(response, Ok(r) if r.status == 401) }
+                    };
+                    info_call(&connection, challenge).or_when(ended_sign_in, move || {
                         if via_access {
                             let _ = access::forget(&url, &SystemCredentialStore);
                         } else {
@@ -680,6 +703,11 @@ impl ServerClient {
 
     /// Takes the finished requests and updates `status`, `info` and the token.
     pub fn poll(&mut self) -> Vec<Reply> {
+        if self.token().is_empty() && !self.token.is_empty() {
+            // The address moved to another server: its sign-in stays behind.
+            self.token.clear();
+            self.signed_in_at = None;
+        }
         let replies: Vec<Reply> = self.inbox.lock().map(|mut i| std::mem::take(&mut *i)).unwrap_or_default();
         let mut current = Vec::with_capacity(replies.len());
         for reply in &replies {
@@ -694,7 +722,7 @@ impl ServerClient {
                 self.access_offered = check.challenge;
                 self.via_access = check.via_access && check.result.is_ok();
                 if let (Ok(_), Some(token)) = (&check.result, &check.saved_token) {
-                    self.token = token.clone();
+                    self.set_sign_in_token(token.clone());
                     self.cached_connection = None;
                 }
             }
@@ -710,7 +738,7 @@ impl ServerClient {
                 Reply::Info(Ok(info)) => self.info = Some(info.clone()),
                 Reply::Info(Err(_)) => self.info = None,
                 Reply::SignedIn(Ok(session)) => {
-                    self.token = session.token.clone();
+                    self.set_sign_in_token(session.token.clone());
                     if let Some(info) = &mut self.info {
                         info.user = Some(session.user.clone());
                     }

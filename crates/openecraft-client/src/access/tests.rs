@@ -4,8 +4,10 @@ use std::collections::HashMap;
 
 const URL: &str = "https://parts.example.com";
 
+/// The saved sign-ins; the second field is saved by "another program" while this one
+/// waits for the renewal lock.
 #[derive(Default)]
-struct Store(Mutex<HashMap<String, String>>);
+struct Store(Mutex<HashMap<String, String>>, Mutex<Option<String>>);
 
 impl Store {
     fn grant(&self) -> Option<Grant> {
@@ -24,6 +26,12 @@ impl CredentialStore for Store {
         Ok(true)
     }
     fn forget_access(&self, url: &str) -> Result<bool, CredentialError> { Ok(self.0.lock().unwrap().remove(url).is_some()) }
+    fn renewing_access(&self, url: &str) -> Result<Option<crate::credentials::RenewalLock>, CredentialError> {
+        if let Some(other) = self.1.lock().unwrap().take() {
+            self.0.lock().unwrap().insert(url.into(), other);
+        }
+        Ok(None)
+    }
 }
 
 fn respond(status: u16, body: &str) -> ehttp::Result<ehttp::Response> {
@@ -142,6 +150,25 @@ fn a_refused_renewal_removes_the_sign_in_but_a_failed_one_keeps_it() {
 }
 
 #[test]
+fn a_sign_in_renewed_by_another_program_is_used_and_kept() {
+    let renewed_elsewhere = || serde_json::to_string(&Grant { access_token: "oauth:other".into(), expires_at: 2000, refresh_token: "refresh-2".into(), ..grant(2000) }).unwrap();
+    let never = |_: &ehttp::Request| -> ehttp::Result<ehttp::Response> { panic!("no renewal: the other program did it") };
+    let store = Store::default();
+    save(URL, &store, &grant(100)).unwrap();
+    *store.1.lock().unwrap() = Some(renewed_elsewhere());
+    assert_eq!(bearer(URL, &store, &never, 1000).unwrap().as_deref(), Some("oauth:other"), "renewed while this one waited");
+
+    let store = Store::default();
+    save(URL, &store, &grant(100)).unwrap();
+    let refused_after_the_other_won = |_: &ehttp::Request| {
+        store.0.lock().unwrap().insert(URL.into(), renewed_elsewhere());
+        respond(400, r#"{"error":"invalid_grant"}"#)
+    };
+    assert_eq!(bearer(URL, &store, &refused_after_the_other_won, 1000).unwrap().as_deref(), Some("oauth:other"));
+    assert_eq!(store.grant().unwrap().access_token, "oauth:other", "the sign-in of the other program stays");
+}
+
+#[test]
 fn connections_prefer_the_given_token_then_access_then_the_saved_sign_in() {
     let store = Store::default();
     let never = |_: &ehttp::Request| -> ehttp::Result<ehttp::Response> { panic!("no request expected") };
@@ -178,6 +205,10 @@ fn signing_in_registers_the_client_and_exchanges_the_code() {
             let path = &back[back.find("/callback").unwrap()..];
             let mut icon = TcpStream::connect(&address).unwrap();
             icon.write_all(b"GET /favicon.ico HTTP/1.1\r\nHost: x\r\n\r\n").unwrap();
+            // Another page that found the port cannot end the sign-in.
+            let mut forged = TcpStream::connect(&address).unwrap();
+            forged.write_all(b"GET /callback?state=forged&code=evil HTTP/1.1\r\nHost: x\r\n\r\n").unwrap();
+            let _ = forged.read_to_string(&mut String::new());
             let mut stream = TcpStream::connect(&address).unwrap();
             write!(stream, "GET {path} HTTP/1.1\r\nHost: x\r\n\r\n").unwrap();
             let mut page = String::new();
@@ -208,6 +239,36 @@ fn signing_in_registers_the_client_and_exchanges_the_code() {
     let saved = store.grant().unwrap();
     assert_eq!((saved.client_id.as_str(), saved.access_token.as_str(), saved.refresh_token.as_str()), ("client-7", "oauth:first", "refresh-7"));
     assert!(forget(URL, &store).unwrap() && store.grant().is_none());
+}
+
+#[test]
+fn sign_in_pages_must_be_https() {
+    for endpoint in ["file:///C:/Windows/System32/calc.exe", "ms-settings:privacy", "http://parts.example.com/authorize"] {
+        let metadata = METADATA.replace("https://parts.example.com/cdn-cgi/access/oauth/authorize", endpoint);
+        let fetch = |r: &ehttp::Request| match r.url.as_str() {
+            "https://parts.example.com/.well-known/oauth-authorization-server" => respond(200, &metadata),
+            _ => respond(404, ""),
+        };
+        let error = discover(URL, &fetch).unwrap_err();
+        assert!(error.contains("not https"), "{endpoint}: {error}");
+        let parsed: Metadata = serde_json::from_str(&metadata).unwrap();
+        assert!(authorize_url(&parsed, "c", "http://127.0.0.1:1/callback", "x", "s", URL).is_err(), "{endpoint}");
+    }
+    let token = METADATA.replace("https://parts.example.com/cdn-cgi/access/oauth/token", "http://parts.example.com/token");
+    assert!(discover(URL, &|_: &ehttp::Request| respond(200, &token)).unwrap_err().contains("not https"));
+}
+
+#[test]
+fn servers_without_access_keep_working_over_http() {
+    let never = |_: &ehttp::Request| -> ehttp::Result<ehttp::Response> { panic!("no Access request for a plain server") };
+    let (plain, source) = connection(PortalKind::OpenECraft, "http://parts.lan:8090", "", &Store::default(), &never).unwrap();
+    assert_eq!(source, Source::Saved);
+    let _ = plain.info().run(|r: &ehttp::Request| {
+        assert!(r.url.starts_with("http://parts.lan:8090/"), "{}", r.url);
+        respond(500, "")
+    });
+    let (_, source) = connection(PortalKind::OpenECraft, "http://parts.lan:8090", "typed-token", &Store::default(), &never).unwrap();
+    assert_eq!(source, Source::Given);
 }
 
 #[test]

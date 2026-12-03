@@ -563,6 +563,7 @@ The server sent no text	A szerver nem küldött szöveget
 The sign-in in the web browser was not finished in time	A bejelentkezés a webböngészőben nem fejeződött be időben
 The sign-in server of Cloudflare Access does not register clients	A Cloudflare Access bejelentkezési kiszolgálója nem regisztrál klienseket
 The sign-in server of Cloudflare Access does not support PKCE (S256)	A Cloudflare Access bejelentkezési kiszolgálója nem támogatja a PKCE-t (S256)
+The sign-in server of Cloudflare Access names an address that is not https: {}	A Cloudflare Access bejelentkezési kiszolgálója nem https címet ad meg: {}
 The sign-in was cancelled	A bejelentkezés megszakadt
 The sign-in with Cloudflare Access cannot be saved for this server	A Cloudflare Access-bejelentkezés nem menthető ehhez a kiszolgálóhoz
 The test failed	A teszt nem sikerült

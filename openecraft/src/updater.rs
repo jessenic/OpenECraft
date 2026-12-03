@@ -325,7 +325,7 @@ fn staging_dir() -> PathBuf {
 /// Sends a request and waits for the answer (on the thread of the update).
 fn fetch(request: &ehttp::Request) -> ehttp::Result<ehttp::Response> {
     let (tx, rx) = std::sync::mpsc::channel();
-    ehttp::fetch(request.clone(), move |r| {
+    openecraft_client::fetch(request.clone(), move |r| {
         let _ = tx.send(r);
     });
     rx.recv().unwrap_or_else(|_| Err(tr("no answer").to_string()))

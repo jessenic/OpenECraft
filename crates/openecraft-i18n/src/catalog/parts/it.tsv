@@ -563,6 +563,7 @@ The server sent no text	Il server non ha inviato alcun testo
 The sign-in in the web browser was not finished in time	L'accesso nel browser web non è stato completato in tempo
 The sign-in server of Cloudflare Access does not register clients	Il server di accesso di Cloudflare Access non registra client
 The sign-in server of Cloudflare Access does not support PKCE (S256)	Il server di accesso di Cloudflare Access non supporta PKCE (S256)
+The sign-in server of Cloudflare Access names an address that is not https: {}	Il server di accesso di Cloudflare Access indica un indirizzo che non è https: {}
 The sign-in was cancelled	L'accesso è stato annullato
 The sign-in with Cloudflare Access cannot be saved for this server	L'accesso con Cloudflare Access non può essere salvato per questo server
 The test failed	La prova non è riuscita

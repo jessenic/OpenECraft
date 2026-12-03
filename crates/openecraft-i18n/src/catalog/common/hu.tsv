@@ -80,6 +80,7 @@ Clearance top	Szabad tér felül
 Clearances	Szabad terek
 Client	Megrendelő
 Close	Bezárás
+Cloudflare Access asks for a sign-in: use Sign in with Cloudflare Access	A Cloudflare Access bejelentkezést kér: kattintson a Bejelentkezés: Cloudflare Access gombra
 Code	Kód
 Coding: {}	Kódolás: {}
 Coil voltage	Tekercsfeszültség
@@ -617,6 +618,8 @@ Show the logos of the catalogs	A katalógusok logóinak megjelenítése
 Show the row after the column	A sor megjelenítése az oszlop után
 Side	Oldal
 Sign in	Bejelentkezés
+Sign in with Cloudflare Access	Bejelentkezés: Cloudflare Access
+Sign in with Cloudflare Access in the web browser…	Cloudflare Access-bejelentkezés a webböngészőben…
 Sign out	Kijelentkezés
 Sign the report	Jegyzőkönyv aláírása
 Signal lamp	Jelzőlámpa
@@ -625,6 +628,7 @@ Signed	Aláírva
 Signed by {} on {}	Aláírta: {}, {}
 Signed in as {}	Bejelentkezve mint {}
 Signed in as {} ({})	Bejelentkezve mint {} ({})
+Signed in with Cloudflare Access	Bejelentkezve: Cloudflare Access
 Signed out	Kijelentkezve
 Signing in…	Bejelentkezés…
 Single-line / multi-line	Egyvonalas / többvonalas

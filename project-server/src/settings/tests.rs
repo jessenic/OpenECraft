@@ -89,3 +89,13 @@ fn the_base_path_comes_from_the_options_or_the_file() {
 ")).unwrap().base_path.as_deref(), Some("/oec"));
     assert!(Settings::checked(args(&["--base-path", "a b"]), File::default()).is_err());
 }
+
+#[test]
+fn trusted_proxies_come_from_the_options_or_the_file() {
+    let local = || vec![IpAddr::from([127, 0, 0, 1])];
+    assert!(Settings::merge(args(&[]), File::default()).trusted_proxies.is_empty());
+    assert_eq!(Settings::merge(args(&[]), file("trusted_proxies = [\"127.0.0.1\"]
+")).trusted_proxies, local());
+    assert_eq!(Settings::merge(args(&["--trusted-proxy", "127.0.0.1"]), file("trusted_proxies = [\"10.0.0.1\"]
+")).trusted_proxies, local());
+}

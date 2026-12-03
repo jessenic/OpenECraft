@@ -80,6 +80,7 @@ Clearance top	Odstęp górny
 Clearances	Odstępy
 Client	Zleceniodawca
 Close	Zamknij
+Cloudflare Access asks for a sign-in: use Sign in with Cloudflare Access	Cloudflare Access wymaga zalogowania: użyj Zaloguj przez Cloudflare Access
 Code	Kod
 Coding: {}	Kodowanie: {}
 Coil voltage	Napięcie cewki
@@ -617,6 +618,8 @@ Show the logos of the catalogs	Pokaż loga katalogów
 Show the row after the column	Pokaż wiersz po kolumnie
 Side	Strona
 Sign in	Zaloguj się
+Sign in with Cloudflare Access	Zaloguj przez Cloudflare Access
+Sign in with Cloudflare Access in the web browser…	Logowanie przez Cloudflare Access w przeglądarce…
 Sign out	Wyloguj się
 Sign the report	Podpisz protokół
 Signal lamp	Lampka sygnalizacyjna
@@ -625,6 +628,7 @@ Signed	Podpisany
 Signed by {} on {}	Podpisał {} dnia {}
 Signed in as {}	Zalogowano jako {}
 Signed in as {} ({})	Zalogowano jako {} ({})
+Signed in with Cloudflare Access	Zalogowano przez Cloudflare Access
 Signed out	Wylogowano
 Signing in…	Logowanie…
 Single-line / multi-line	Jednokreskowy / wielokreskowy

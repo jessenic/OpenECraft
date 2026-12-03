@@ -80,6 +80,7 @@ Clearance top	Afstand boven
 Clearances	Afstanden
 Client	Opdrachtgever
 Close	Sluiten
+Cloudflare Access asks for a sign-in: use Sign in with Cloudflare Access	Cloudflare Access vraagt om aanmelding: gebruik Aanmelden met Cloudflare Access
 Code	Code
 Coding: {}	Codering: {}
 Coil voltage	Spoelspanning
@@ -617,6 +618,8 @@ Show the logos of the catalogs	De logo's van de catalogi weergeven
 Show the row after the column	De rij na de kolom weergeven
 Side	Zijde
 Sign in	Aanmelden
+Sign in with Cloudflare Access	Aanmelden met Cloudflare Access
+Sign in with Cloudflare Access in the web browser…	Aanmelden met Cloudflare Access in de webbrowser…
 Sign out	Afmelden
 Sign the report	Rapport ondertekenen
 Signal lamp	Signaallamp
@@ -625,6 +628,7 @@ Signed	Ondertekend
 Signed by {} on {}	Ondertekend door {} op {}
 Signed in as {}	Aangemeld als {}
 Signed in as {} ({})	Aangemeld als {} ({})
+Signed in with Cloudflare Access	Aangemeld met Cloudflare Access
 Signed out	Afgemeld
 Signing in…	Aanmelden…
 Single-line / multi-line	Eenlijnig / meerlijnig

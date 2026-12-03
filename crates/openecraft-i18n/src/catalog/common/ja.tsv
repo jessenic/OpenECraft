@@ -613,6 +613,8 @@ Show the logos of the catalogs	カタログのロゴを表示
 Show the row after the column	列の後に行を表示
 Side	側
 Sign in	サインイン
+Sign in with Cloudflare Access	Cloudflare Access でサインイン
+Sign in with Cloudflare Access in the web browser…	Web ブラウザーで Cloudflare Access にサインイン中…
 Sign out	サインアウト
 Sign the report	報告書にサイン
 Signal lamp	表示灯
@@ -621,6 +623,7 @@ Signed	サイン済み
 Signed by {} on {}	{} が {} にサイン
 Signed in as {}	{} としてサインイン中
 Signed in as {} ({})	{} ({}) としてサインイン中
+Signed in with Cloudflare Access	Cloudflare Access でサインインしました
 Signed out	サインアウトしました
 Signing in…	サインインしています…
 Single-line / multi-line	単線 / 複線

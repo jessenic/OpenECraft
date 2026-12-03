@@ -1,8 +1,8 @@
-//! Sign-in to a parts server behind Cloudflare Access with its managed OAuth: the
+//! Sign-in to a parts or project server behind Cloudflare Access with its managed OAuth: the
 //! client registers itself, the user signs in with the identity provider of Access in
 //! the web browser (PKCE, answer to a port of `127.0.0.1`), and the access token goes
 //! with every request as `Authorization: Bearer …`. Access swaps it for its token of
-//! the user, which the parts server checks. The grant (tokens, client) is kept in the
+//! the user, which the server checks. The grant (tokens, client) is kept in the
 //! credential store and renewed with its refresh token before it expires.
 
 use crate::credentials::{self, CredentialStore};
@@ -25,7 +25,8 @@ pub const SIGN_IN_TIMEOUT: Duration = Duration::from_secs(300);
 const EARLY: u64 = 60;
 /// Lifetime of an access token whose answer names none (the default of Access).
 const LIFETIME: u64 = 900;
-/// One renewal at a time: refresh tokens may only be used once.
+/// One renewal at a time in this program (the store makes other programs wait): refresh
+/// tokens may only be used once.
 static RENEW: Mutex<()> = Mutex::new(());
 
 /// What the credential store keeps of a sign-in.
@@ -104,7 +105,7 @@ pub fn connection(kind: PortalKind, url: &str, token: &str, store: &(impl Creden
         return Ok((Connection::new(kind, url, token), Source::Given));
     }
     if kind == PortalKind::OpenECraft {
-        if let Some(bearer) = saved_bearer(url, store, fetch, now)? {
+        if let Some((bearer, _)) = saved_bearer(url, store, fetch, now)? {
             return Ok((Connection::new(kind, url, &bearer), Source::Access));
         }
     }
@@ -114,20 +115,38 @@ pub fn connection(kind: PortalKind, url: &str, token: &str, store: &(impl Creden
 /// The access token of the saved sign-in, renewed shortly before it expires. `None`
 /// without a sign-in, or when Access refuses to renew it (the sign-in is removed).
 pub fn bearer(url: &str, store: &(impl CredentialStore + ?Sized), fetch: Fetch, now: u64) -> Result<Option<String>, String> {
-    saved_bearer(url, store, fetch, || now)
+    Ok(saved_bearer(url, store, fetch, || now)?.map(|(token, _)| token))
 }
 
-/// [`bearer`], reading the clock only for a saved sign-in: the web has neither a store
-/// for it nor a clock of `std`.
-fn saved_bearer(url: &str, store: &(impl CredentialStore + ?Sized), fetch: Fetch, now: impl FnOnce() -> u64) -> Result<Option<String>, String> {
+/// [`bearer`] and the seconds it stays valid, for clients that keep it and renew it in
+/// time (the project server client of the editor). The clock is read only for a saved
+/// sign-in.
+pub fn bearer_lifetime(url: &str, store: &(impl CredentialStore + ?Sized), fetch: Fetch) -> Result<Option<(String, u64)>, String> {
+    let mut read = 0;
+    let found = saved_bearer(url, store, fetch, || {
+        read = now();
+        read
+    })?;
+    Ok(found.map(|(token, expires_at)| (token, expires_at.saturating_sub(read))))
+}
+
+/// [`bearer`] and when it expires, reading the clock only for a saved sign-in: the web
+/// has neither a store for it nor a clock of `std`.
+fn saved_bearer(url: &str, store: &(impl CredentialStore + ?Sized), fetch: Fetch, now: impl FnOnce() -> u64) -> Result<Option<(String, u64)>, String> {
     let _renewing = RENEW.lock().unwrap_or_else(|e| e.into_inner());
-    let Some(grant) = load(url, store)? else { return Ok(None) };
+    let Some((_, grant)) = load(url, store)? else { return Ok(None) };
     let now = now();
     if grant.expires_at > now + EARLY {
-        return Ok(Some(grant.access_token));
+        return Ok(Some((grant.access_token, grant.expires_at)));
+    }
+    // Another program may have renewed it meanwhile.
+    let _others = store.renewing_access(url).map_err(|e| e.to_string())?;
+    let Some((saved, grant)) = load(url, store)? else { return Ok(None) };
+    if grant.expires_at > now + EARLY {
+        return Ok(Some((grant.access_token, grant.expires_at)));
     }
     if grant.refresh_token.is_empty() {
-        forget(url, store)?;
+        store.forget_access_if(url, &saved).map_err(|e| e.to_string())?;
         return Ok(None);
     }
     let mut form = vec![("grant_type", "refresh_token"), ("refresh_token", grant.refresh_token.as_str()), ("client_id", grant.client_id.as_str())];
@@ -143,11 +162,14 @@ fn saved_bearer(url: &str, store: &(impl CredentialStore + ?Sized), fetch: Fetch
                 ..grant
             };
             save(url, store, &renewed)?;
-            Ok(Some(renewed.access_token))
+            Ok(Some((renewed.access_token, renewed.expires_at)))
         }
         Err(TokenError::Refused(_)) => {
-            forget(url, store)?;
-            Ok(None)
+            // Only this sign-in: one saved meanwhile by another program stays.
+            if store.forget_access_if(url, &saved).map_err(|e| e.to_string())? {
+                return Ok(None);
+            }
+            Ok(load(url, store)?.map(|(_, g)| g).filter(|g| g.expires_at > now + EARLY).map(|g| (g.access_token, g.expires_at)))
         }
         Err(TokenError::Failed(e)) => Err(e),
     }
@@ -199,9 +221,10 @@ pub fn forget(url: &str, store: &(impl CredentialStore + ?Sized)) -> Result<bool
     store.forget_access(url).map_err(|e| e.to_string())
 }
 
-fn load(url: &str, store: &(impl CredentialStore + ?Sized)) -> Result<Option<Grant>, String> {
+/// The saved sign-in as stored and read.
+fn load(url: &str, store: &(impl CredentialStore + ?Sized)) -> Result<Option<(String, Grant)>, String> {
     let saved = store.load_access(url).map_err(|e| e.to_string())?;
-    Ok(saved.and_then(|json| serde_json::from_str(&json).ok()))
+    Ok(saved.and_then(|json| serde_json::from_str(&json).ok().map(|grant| (json, grant))))
 }
 
 fn save(url: &str, store: &(impl CredentialStore + ?Sized), grant: &Grant) -> Result<(), String> {
@@ -222,11 +245,21 @@ pub fn discover(url: &str, fetch: Fetch) -> Result<(Metadata, String), String> {
     let issuer = protected.and_then(|p| p.authorization_servers.into_iter().next()).and_then(|s| origin_url(&s)).unwrap_or(base);
     let metadata: Metadata = get_json(&format!("{issuer}/.well-known/oauth-authorization-server"), fetch)
         .map_err(|e| tr_fmt!("The server offers no sign-in with Cloudflare Access ({})", e))?;
+    let endpoints = [Some(&metadata.authorization_endpoint), Some(&metadata.token_endpoint), metadata.registration_endpoint.as_ref()];
+    if let Some(endpoint) = endpoints.into_iter().flatten().find(|e| !is_https(e)) {
+        return Err(tr_fmt!("The sign-in server of Cloudflare Access names an address that is not https: {}", endpoint));
+    }
     let methods = &metadata.code_challenge_methods_supported;
     if !methods.is_empty() && !methods.iter().any(|m| m == "S256") {
         return Err(tr("The sign-in server of Cloudflare Access does not support PKCE (S256)").to_string());
     }
     Ok((metadata, resource))
+}
+
+/// An address of `https` (the web browser opens the sign-in page, which must not be a
+/// program or a file).
+fn is_https(url: &str) -> bool {
+    url::Url::parse(url.trim()).is_ok_and(|u| u.scheme() == "https" && u.host().is_some())
 }
 
 /// `https://host[:port]` of an address.
@@ -262,6 +295,9 @@ fn register(metadata: &Metadata, redirect_uri: &str, fetch: Fetch) -> Result<Str
 /// The address of the sign-in page.
 pub fn authorize_url(metadata: &Metadata, client_id: &str, redirect_uri: &str, challenge: &str, state: &str, resource: &str) -> Result<String, String> {
     let mut url = url::Url::parse(&metadata.authorization_endpoint).map_err(|e| e.to_string())?;
+    if url.scheme() != "https" {
+        return Err(tr_fmt!("The sign-in server of Cloudflare Access names an address that is not https: {}", metadata.authorization_endpoint));
+    }
     url.query_pairs_mut()
         .append_pair("response_type", "code")
         .append_pair("client_id", client_id)
@@ -357,7 +393,8 @@ impl Redirect {
     }
 }
 
-/// Reads one request of the browser; `None` if it is not the answer of the sign-in.
+/// Reads one request of the browser; `None` if it is not the answer of this sign-in
+/// (another page cannot end it with a wrong `state`).
 fn answer(mut stream: TcpStream, state: &str) -> Option<Result<String, String>> {
     stream.set_nonblocking(false).ok()?;
     stream.set_read_timeout(Some(Duration::from_secs(5))).ok()?;
@@ -377,6 +414,7 @@ fn answer(mut stream: TcpStream, state: &str) -> Option<Result<String, String>> 
         return None;
     }
     let result = callback(query, state);
+    let foreign = result.is_err() && !belongs(query, state);
     let message = match &result {
         Ok(_) => tr("Signed in with Cloudflare Access. You can close this window and go back to OpenECraft.").to_string(),
         Err(e) => e.clone(),
@@ -386,14 +424,19 @@ fn answer(mut stream: TcpStream, state: &str) -> Option<Result<String, String>> 
         escape(&message)
     );
     let _ = write!(stream, "HTTP/1.1 200 OK\r\nContent-Type: text/html; charset=utf-8\r\nContent-Length: {}\r\nCache-Control: no-store\r\nConnection: close\r\n\r\n{page}", page.len());
-    Some(result)
+    (!foreign).then_some(result)
+}
+
+/// The answer (a query) carries the `state` of this sign-in.
+fn belongs(query: &str, state: &str) -> bool {
+    url::form_urlencoded::parse(query.as_bytes()).any(|(k, v)| k == "state" && v == state)
 }
 
 /// The code of the answer of the sign-in page (its query), if it belongs to `state`.
 pub fn callback(query: &str, state: &str) -> Result<String, String> {
     let pairs: Vec<(String, String)> = url::form_urlencoded::parse(query.as_bytes()).into_owned().collect();
     let value = |key: &str| pairs.iter().find(|(k, _)| k == key).map(|(_, v)| v.as_str());
-    if value("state") != Some(state) {
+    if !belongs(query, state) {
         return Err(tr("The answer does not belong to this sign-in").to_string());
     }
     if let Some(error) = value("error") {

@@ -28,7 +28,6 @@ Clearance front	Etäisyys edessä
 Clearance left	Etäisyys vasemmalla
 Clearance right	Etäisyys oikealla
 Click a face, edge or corner to look from there; drag to orbit	Napsauta pintaa, särmää tai kulmaa katsoaksesi sieltä; vedä kiertääksesi
-Cloudflare Access asks for a sign-in: use Sign in with Cloudflare Access	Cloudflare Access vaatii kirjautumisen: käytä Kirjaudu Cloudflare Access-palvelulla
 Compared with {} parts of the server	Verrattu palvelimen {} osaan
 Compares the local parts with the parts server: newer versions, phase-out, discontinued and removed parts	Vertaa paikallisia osia osapalvelimeen: uudemmat versiot, poistumassa olevat, valikoimasta poistuneet ja poistetut osat
 Connect to a parts server and search.	Muodosta yhteys osapalvelimeen ja hae.
@@ -147,9 +146,6 @@ Select a part to see its details.	Valitse osa nähdäksesi sen tiedot.
 Select a row, then click into the view to place it.	Valitse rivi ja napsauta sitten näkymää sijoittaaksesi sen.
 Server revision	Palvelimen revisio
 Show everything (Home)	Näytä kaikki (Home)
-Sign in with Cloudflare Access	Kirjaudu Cloudflare Access-palvelulla
-Sign in with Cloudflare Access in the web browser…	Cloudflare Access-kirjautuminen verkkoselaimessa…
-Signed in with Cloudflare Access	Kirjauduttu Cloudflare Access-palvelulla
 Signing out…	Kirjaudutaan ulos…
 Signs in with Cloudflare Access in the web browser and saves the sign-in for this Windows user; OpenECraft, the command line and MCP use it. Signing out removes it.	Kirjautuu Cloudflare Access-palvelulla verkkoselaimessa ja tallentaa kirjautumisen tälle Windows-käyttäjälle; OpenECraft, komentorivi ja MCP käyttävät sitä. Uloskirjautuminen poistaa sen.
 Smallest conductor the clamp takes (0: not known)	Pienin johdin, jonka liitin ottaa (0: ei tiedossa)
