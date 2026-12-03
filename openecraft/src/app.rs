@@ -408,6 +408,8 @@ pub struct App {
     shutdown: Option<crate::shutdown::Shutdown>,
     /// Page (id) whose deletion waits for the confirmation.
     confirm_delete_page: Option<u64>,
+    /// The index of a split project picked in the browser: its folder is asked for.
+    pick_folder: Option<String>,
     /// Saved workspace whose deletion waits for the confirmation.
     confirm_remove_layout: Option<String>,
     /// Example project chosen in a list, opened by `Cmd::OpenExample`.
@@ -738,6 +740,7 @@ impl App {
             closed,
             shutdown: None,
             confirm_delete_page: None,
+            pick_folder: None,
             confirm_remove_layout: None,
             pending_example: None,
             example: None,

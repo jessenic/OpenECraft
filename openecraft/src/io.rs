@@ -157,6 +157,21 @@ pub fn open_project(name: &str, bytes: &[u8]) -> Result<(Project, Conversion, bo
     Ok((prj, conv, false, Some(tracked)))
 }
 
+/// The project of a folder picked in the browser: the split project of the index
+/// `index` the user chose as a file (see [`folder::pick`]).
+pub fn open_folder(index: &str, files: Vec<(String, Vec<u8>)>) -> Result<(Project, Conversion), String> {
+    folder::open_picked(short_name(index), files)
+}
+
+/// The files of a picked folder to read for the split project of `index`; all index
+/// files when there is none to pick, so that opening says why.
+pub fn folder_files(index: &str, paths: &[String]) -> Vec<usize> {
+    match folder::pick(short_name(index), paths) {
+        Ok(picked) => picked.into_iter().map(|(at, _)| at).collect(),
+        Err(_) => (0..paths.len()).filter(|&at| is_split(&paths[at])).collect(),
+    }
+}
+
 /// Writes the project to `path`: a project file, or for an index file the changes
 /// to the folder of a split project (`tracked`: its files as the project was read,
 /// see [`folder::save_tracked`]). Returns the number of files of the folder another

@@ -151,6 +151,7 @@ impl App {
         self.reconnect_window(ctx);
         self.server_project_window(ctx);
         self.delete_page_window(ctx);
+        self.pick_folder_window(ctx);
         self.remove_layout_window(ctx);
         self.export_form_window(ctx);
         self.import_form_window(ctx);
@@ -242,6 +243,33 @@ impl App {
             }
             Some(None) => self.discard.cancel(),
             None => {}
+        }
+    }
+
+    /// Asks for the folder of a split project whose index was picked in the browser
+    /// (a picker opens only on a click).
+    fn pick_folder_window(&mut self, ctx: &egui::Context) {
+        let Some(index) = self.pick_folder.clone() else { return };
+        let mut answer = None;
+        egui::Modal::new(egui::Id::unique("pick_project_folder")).show(ctx, |ui| {
+            ui.set_width(380.0);
+            ui.label(tr_fmt!("{} belongs to a split project, a folder of files. Choose that folder to open the project; the browser asks to read its files.", crate::io::short_name(&index)));
+            ui.add_space(8.0);
+            ui.horizontal(|ui| {
+                if ui.button(tr("Choose folder…")).clicked() {
+                    answer = Some(true);
+                }
+                if ui.button(tr("Cancel")).clicked() || ui.input(|i| i.key_pressed(egui::Key::Escape)) {
+                    answer = Some(false);
+                }
+            });
+        });
+        if let Some(choose) = answer {
+            self.pick_folder = None;
+            if choose {
+                let name = index.clone();
+                self.io.open_folder(ctx, crate::io::Purpose::Project, &index, move |paths| crate::io::folder_files(&name, paths));
+            }
         }
     }
 

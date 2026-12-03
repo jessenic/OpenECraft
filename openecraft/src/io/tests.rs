@@ -102,3 +102,21 @@ fn the_worker_of_the_web_page_searches_with_the_module() {
     // The routings of the examples come with a release build of the page.
     assert!(read("Trunk.toml").contains("command_arguments = [\"run\", \"--release\", \"-p\", \"openecraft-core\", \"--example\", \"routings\"]"));
 }
+
+#[test]
+fn a_folder_picked_in_the_browser_opens_its_split_project() {
+    let prj = openecraft_core::sample::demo_project();
+    let mut files: Vec<(String, Vec<u8>)> = openecraft_core::storage::split(&prj).unwrap().into_iter()
+        .map(|(name, content)| (if name == openecraft_core::storage::INDEX { "plant/plant.oecp".into() } else { format!("plant/{name}") }, content))
+        .collect();
+    files.push(("plant/report.pdf".into(), b"%PDF".to_vec()));
+    let paths: Vec<String> = files.iter().map(|(path, _)| path.clone()).collect();
+    let wanted = folder_files("plant.oecp", &paths);
+    assert!(!wanted.contains(&(paths.len() - 1)), "other files are not read");
+    // Unread files come without content.
+    let read: Vec<(String, Vec<u8>)> = files.into_iter().enumerate().map(|(at, (path, content))| (path, if wanted.contains(&at) { content } else { Vec::new() })).collect();
+    assert_eq!(open_folder("plant.oecp", read).unwrap().0.pages.len(), prj.pages.len());
+    // Without a project only the index files would be read, and opening says why.
+    assert!(folder_files("plant.oecp", &["docs/a.txt".into()]).is_empty());
+    assert!(open_folder("plant.oecp", vec![("docs/a.txt".into(), Vec::new())]).unwrap_err().contains(".oecp"));
+}

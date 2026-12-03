@@ -366,6 +366,7 @@ Choose a model of the service	Valitse palvelun malli
 Choose a room first: floor-standing parts go on its floor.	Valitse ensin huone: lattialle sijoitettavat osat tulevat sen lattialle.
 Choose another project	Valitse toinen projekti
 Choose file…	Valitse tiedosto…
+Choose folder…	Valitse kansio…
 Choose image…	Valitse kuva…
 Choose pages	Valitse sivut
 Choose the building.	Valitse rakennus.
@@ -2847,6 +2848,7 @@ x y	x y
 {} air-termination rods	{} ukkosenjohdatintankoa
 {} already exists on the project server.	{} on jo projektipalvelimella.
 {} attached to {}	{} liitetty koteloon {}
+{} belongs to a split project, a folder of files. Choose that folder to open the project; the browser asks to read its files.	{} kuuluu jaettuun projektiin, joka on tiedostojen kansio. Valitse se kansio avataksesi projektin; selain kysyy luvan lukea sen tiedostot.
 {} bundles, {} branch points	{} nippua, {} haarautumispistettä
 {} bundles, {} branch points, {} cable ties	{} nippua, {} haarautumispistettä, {} nippusidettä
 {} bus cables created	{} väyläkaapelia luotu

@@ -601,6 +601,22 @@ impl App {
         if self.plugins.importer_for(io::short_name(&loaded.name)).is_some() {
             return self.import_project(ctx, loaded);
         }
+        if let Some(files) = loaded.folder.clone() {
+            return match io::open_folder(&loaded.name, files) {
+                Ok((prj, conv)) => {
+                    // The browser cannot write the folder: saving downloads a project file.
+                    self.opened = None;
+                    self.replace_project(prj, None);
+                    let note = conv.message().unwrap_or_else(|| tr_fmt!("Opened {}", io::short_name(&loaded.name)));
+                    self.notify_ok(ctx, note);
+                }
+                Err(e) => self.notify_failure(ctx, tr_fmt!("{} could not be opened as an OpenECraft project.", io::short_name(&loaded.name)), e),
+            };
+        }
+        if io::is_split(&loaded.name) && !openecraft_ui::io::has_file_system() && openecraft_ui::io::can_open_folder() {
+            self.pick_folder = Some(loaded.name.clone());
+            return;
+        }
         match io::open_project(&loaded.name, &loaded.bytes) {
             Ok((prj, conv, is_archive, tracked)) => {
                 self.opened = tracked;

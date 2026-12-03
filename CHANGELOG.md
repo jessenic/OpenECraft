@@ -5,6 +5,10 @@ its GitHub release ([docs/releasing.md](docs/releasing.md)).
 
 ## [0.1.5] - unreleased
 
+- **Split projects in the web editor**: opening the index file (`.oecp`) of a split
+  project asks for its folder, and the browser reads the files of the project from it
+  (other files and hidden folders such as `.git` are not read). Saving downloads a
+  project file; a browser that cannot hand over folders says so as before.
 - **SolidCraft designs** (#387): the native files of the parametric CAD SolidCraft
   (`.sc`) are read and written wherever 3D files are. A part takes a design as its 3D
   model (part editor, parts manager, Autodesk Vault): the bodies of the model SolidCraft

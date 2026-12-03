@@ -15,7 +15,7 @@ fn short_names_and_mime_types() {
 
 #[test]
 fn loaded_text_is_lossy() {
-    let l = Loaded { purpose: (), name: "a".into(), bytes: vec![b'o', b'k', 0xff] };
+    let l = Loaded { purpose: (), name: "a".into(), bytes: vec![b'o', b'k', 0xff], folder: None };
     assert!(l.text().starts_with("ok"));
 }
 

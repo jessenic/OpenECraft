@@ -44,6 +44,9 @@ pub struct Loaded<K> {
     pub name: String,
     /// Raw file content (binary STL files are not text).
     pub bytes: Vec<u8>,
+    /// The files of a folder picked in the browser ([`FileIo::open_folder`]): every
+    /// path below it (separated by `/`) with the content of those it selected.
+    pub folder: Option<Vec<(String, Vec<u8>)>>,
 }
 
 impl<K> Loaded<K> {
@@ -96,11 +99,71 @@ impl<K: FileKind> FileIo<K> {
             };
             let bytes = file.read().await;
             if let Ok(mut inbox) = inbox.lock() {
-                inbox.push(Loaded { purpose, name: file.file_name(), bytes });
+                inbox.push(Loaded { purpose, name: file.file_name(), bytes, folder: None });
             }
             ctx.request_repaint();
         });
     }
+}
+
+impl<K: FileKind> FileIo<K> {
+    /// Asks for a folder in the browser and reads the files `select` picks from the
+    /// paths below it (the others are listed without content); the result comes as a
+    /// [`Loaded`] named `name` with [`Loaded::folder`]. Desktop programs open the
+    /// files of a folder by path, so there it does nothing (see [`can_open_folder`]).
+    #[cfg(target_arch = "wasm32")]
+    pub fn open_folder(&self, ctx: &egui::Context, purpose: K, name: &str, select: impl Fn(&[String]) -> Vec<usize> + 'static) {
+        use wasm_bindgen::JsCast;
+        let Some(document) = web_sys::window().and_then(|w| w.document()) else { return };
+        let Some(input) = document.create_element("input").ok().and_then(|e| e.dyn_into::<web_sys::HtmlInputElement>().ok()) else { return };
+        input.set_type("file");
+        input.set_webkitdirectory(true);
+        let _ = input.set_attribute("style", "display: none");
+        if let Some(body) = document.body() {
+            let _ = body.append_child(&input);
+        }
+        let (inbox, ctx, name, target) = (self.inbox.clone(), ctx.clone(), name.to_string(), input.clone());
+        let on_change = wasm_bindgen::closure::Closure::once(move || {
+            target.remove();
+            let Some(list) = target.files() else { return };
+            let files: Vec<web_sys::File> = (0..list.length()).filter_map(|i| list.get(i)).collect();
+            let paths: Vec<String> = files
+                .iter()
+                .map(|f| js_sys::Reflect::get(f, &"webkitRelativePath".into()).ok().and_then(|v| v.as_string()).filter(|p| !p.is_empty()).unwrap_or_else(|| f.name()))
+                .collect();
+            let wanted = select(&paths);
+            wasm_bindgen_futures::spawn_local(async move {
+                let mut folder: Vec<(String, Vec<u8>)> = paths.into_iter().map(|path| (path, Vec::new())).collect();
+                for at in wanted {
+                    let (Some(file), Some((_, content))) = (files.get(at), folder.get_mut(at)) else { continue };
+                    if let Ok(buffer) = wasm_bindgen_futures::JsFuture::from(file.array_buffer()).await {
+                        *content = js_sys::Uint8Array::new(&buffer).to_vec();
+                    }
+                }
+                if let Ok(mut inbox) = inbox.lock() {
+                    inbox.push(Loaded { purpose, name, bytes: Vec::new(), folder: Some(folder) });
+                }
+                ctx.request_repaint();
+            });
+        });
+        input.set_onchange(Some(on_change.as_ref().unchecked_ref()));
+        on_change.forget();
+        input.click();
+    }
+
+    #[cfg(not(target_arch = "wasm32"))]
+    pub fn open_folder(&self, _ctx: &egui::Context, _purpose: K, _name: &str, _select: impl Fn(&[String]) -> Vec<usize> + 'static) {}
+}
+
+/// The browser can hand over the files of a folder ([`FileIo::open_folder`]).
+pub fn can_open_folder() -> bool {
+    #[cfg(target_arch = "wasm32")]
+    {
+        let input = web_sys::window().and_then(|w| w.document()).and_then(|d| d.create_element("input").ok());
+        input.is_some_and(|input| js_sys::Reflect::has(&input, &"webkitdirectory".into()).unwrap_or(false))
+    }
+    #[cfg(not(target_arch = "wasm32"))]
+    false
 }
 
 impl<K> FileIo<K> {
@@ -114,7 +177,7 @@ impl<K> FileIo<K> {
         match read_file(path) {
             Ok(bytes) => {
                 if let Ok(mut inbox) = self.inbox.lock() {
-                    inbox.push(Loaded { purpose, name: path.to_string(), bytes });
+                    inbox.push(Loaded { purpose, name: path.to_string(), bytes, folder: None });
                 }
             }
             Err(e) => log::error!("Could not read {path}: {e}"),

@@ -565,3 +565,35 @@ fn large_project_timings() {
     time("save, a page added (3 files, journal)", t);
     let _ = std::fs::remove_dir_all(&dir);
 }
+
+/// The files of a split project as a browser lists a picked folder.
+fn picked_folder(prefix: &str, prj: &Project) -> Vec<(String, Vec<u8>)> {
+    split(prj).unwrap().into_iter().map(|(name, content)| (if name == INDEX { format!("{prefix}plant.oecp") } else { format!("{prefix}{name}") }, content)).collect()
+}
+
+#[test]
+fn a_picked_folder_opens_its_split_project() {
+    let prj = with_document();
+    let mut files = picked_folder("plant/", &prj);
+    files.push(("plant/readme.md".into(), b"notes".to_vec()));
+    files.push(("plant/.git/x/y.oecp".into(), b"{}".to_vec()));
+    files.push(("plant/backup/plant.oecp".into(), b"{}".to_vec()));
+    let (opened, _) = open_picked("plant.oecp", files.clone()).unwrap();
+    assert_eq!(opened.pages.len(), prj.pages.len());
+    assert_eq!(opened.to_json(), prj.to_json());
+
+    // Only the files of the project are read.
+    let paths: Vec<String> = files.iter().map(|(path, _)| path.clone()).collect();
+    let picked = pick("plant.oecp", &paths).unwrap();
+    assert_eq!(picked.len(), split(&prj).unwrap().len());
+    assert!(picked.iter().all(|(at, _)| !paths[*at].contains("readme") && !paths[*at].contains(".git") && !paths[*at].contains("backup")));
+
+    // The project picked as a file is the one opened, else any at the top.
+    let mut two = picked_folder("all/a/", &prj);
+    two.extend(picked_folder("all/b/", &demo_project()).into_iter().map(|(path, content)| (path.replace("plant.oecp", "other.oecp"), content)));
+    assert_eq!(open_picked("other.oecp", two.clone()).unwrap().0.pages.len(), demo_project().pages.len());
+    let err = open_picked("third.oecp", two).unwrap_err();
+    assert!(err.contains("several"), "{err}");
+    let err = open_picked("plant.oecp", vec![("docs/readme.md".into(), Vec::new())]).unwrap_err();
+    assert!(err.contains(".oecp"), "{err}");
+}
