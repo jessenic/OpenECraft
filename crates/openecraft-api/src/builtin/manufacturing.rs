@@ -16,7 +16,7 @@ use serde_json::{json, Value};
 
 const ENCLOSURE: &str = tr_const!("Enclosure (location, e.g. +CAB1)");
 const FACE: &str = tr_const!("Face: plate, door, left, right, rear, roof or bottom");
-const SHEET: &str = tr_const!("Face: plate, door, left, right, rear, roof or bottom; door_left and door_right for the leaves of a double door");
+const SHEET: &str = tr_const!("Face: plate, door, left, right, rear, roof or bottom; door_left and door_right for the leaves of a double door; plane1, plane2, ... for the sheets of the mounting planes");
 const MACHINE: &str = tr_const!("Machine id (default: the machine of the face)");
 const DATE: &str = tr_const!("Date (YYYY-MM-DD)");
 

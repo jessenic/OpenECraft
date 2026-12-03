@@ -8,6 +8,8 @@
 14 · Main low-voltage distribution of an industrial plant	14 · Головний розподільний щит НН промислового підприємства
 15 · Plant with buildings, levels and a shaft	15 · Установка з будівлями, поверхами та шахтою
 16 · Office building with roof, stair and installation	16 · Офісна будівля з дахом, сходами та інсталяцією
+18 · Cabinet with a plate on stand-offs	18 · Шафа з панеллю на стійках
+19-inch parts are mounted from the front or the rear of a rack, not on the {}	19-дюймові деталі монтуються спереду або ззаду стійки, а не на: {}
 2 · Relay with self-holding contact	2 · Реле із самоутриманням
 3 · Star-delta motor starter	3 · Пуск зірка-трикутник
 3/2 directional valve	Розподільник 3/2
@@ -989,6 +991,7 @@ Mounting diameter	Монтажний діаметр
 Mounting layout	План монтажу
 Mounting layout pages	Сторінки плану монтажу
 Mounting marks	Позначки встановлення
+Mounting plane	Монтажна площина
 Mounting position	Монтажне положення
 Mounting rails go on the walls and the ceiling	Монтажні рейки кріпляться на стіни та стелю
 Mounting site	Місце встановлення
@@ -1228,6 +1231,7 @@ Part note	Примітка до виробу
 Part numbers	Номери виробів
 Part {} is {} in the PLM system (used by {})	Виріб {} у системі PLM має стан {} (використовується в {})
 Partial	Часткова
+Partition {}	Перегородка {}
 Parts need power-loss data for the temperature-rise verification (IEC 61439-1, 10.10)	Вироби потребують даних про втрати потужності для перевірки перевищення температури (IEC 61439-1, 10.10)
 Passing NO contact, both directions	Імпульсний замикальний контакт, в обох напрямках
 Passing NO contact, on actuation	Імпульсний замикальний контакт, під час спрацьовування
@@ -1263,6 +1267,7 @@ Plant number	Номер установки
 Plant structure after IEC 81346 (functions and locations), page sections, single-line diagram, a pump direct on line and one with frequency converter, PLC cards with digital and analog channels, a sensor plug and the PLC assignment.	Структура установки за IEC 81346 (функції та місця встановлення), розділи сторінок, однолінійна схема, насос із прямим пуском і насос із перетворювачем частоти, модулі ПЛК з дискретними та аналоговими каналами, роз'єм датчика та розподіл ПЛК.
 Plastic	Пластик
 Plastic enclosure	Пластиковий корпус
+Plate {}	Панель {}
 Plug connectors with their parts: a sensor on M12 and a valve on M8, a fan and its thermostat on GX16 and GX12 aviation connectors, a buzzer on a D-sub 9 and an operator panel on a ribbon cable between two IDC sockets; the plugs window shows the pin-out of each plug on its mating faces with the wire and core colours.	Роз'єми з їхніми виробами: датчик на M12 і клапан на M8, вентилятор і його термостат на авіаційних роз'ємах GX16 і GX12, зумер на D-sub 9 і пульт оператора на плоскому шлейфі між двома роз'ємами IDC; вікно роз'ємів показує розпіновку кожного роз'єму на його боках з'єднання з кольорами проводів і жил.
 Plug data of {} without pins	Дані штекера {} без штирів
 Plug female socket	Гніздо штекера
@@ -1689,6 +1694,7 @@ Surge protection type	Тип захисту від перенапруги
 Surge protection where required	Захист від перенапруг, де потрібно
 Surge protective device	Пристрій захисту від перенапруг
 Surge suppressor	Обмежувач перенапруги
+Swing frame {}	Поворотна рама {}
 Switch, 1-pole (installation)	Вимикач, однополюсний (електроустановка)
 Switch-disconnector (single-line)	Вимикач-роз’єднувач (однолінійне зображення)
 Switch-disconnector 1-pole	Вимикач-роз’єднувач, 1-полюсний
@@ -1766,6 +1772,7 @@ The embedded document {} is damaged	Вбудований документ {} п�
 The file is damaged or not a project of Elektroplanung	Файл пошкоджено або це не проєкт Elektroplanung
 The file is empty	Файл порожній
 The file was written by a newer version (format {}): data this version does not know is lost when saving	Файл записано новішою версією (формат {}): дані, невідомі цій версії, буде втрачено під час збереження
+The file was written by a newer version of OpenECraft (format {}) that this version cannot read. Update OpenECraft to open it. ({})	Файл записано новішою версією OpenECraft (формат {}), яку ця версія не може прочитати. Оновіть OpenECraft, щоб відкрити його. ({})
 The first column must be Key	Перший стовпець має бути Key
 The folder {} already holds the project {}: a split project needs a folder of its own	Папка {} уже містить проєкт {}: розділеному проєкту потрібна власна папка
 The folder {} holds files that belong to no project ({}): a split project needs a folder of its own	Папка {} містить файли, що не належать до жодного проєкту ({}): розділеному проєкту потрібна власна папка
@@ -1796,6 +1803,7 @@ The project was written by a newer version (file layout {})	Проєкт зап�
 The property needs a name	Властивості потрібна назва
 The protective measure is SELV, PELV, electrical separation or none, not {}	Захід захисту: БННН, ЗННН, електричне розділення або немає, а не {}
 The pump station built into two bayed floor-standing enclosures: busbar system, rails and ducts, door devices and handles, filter fan, light, PE bar, cable glands, a cable passage, climate calculation, duct fill and 3D routing.	Насосна станція у двох з'єднаних підлогових шафах: система збірних шин, рейки та кабель-канали, пристрої на дверях і ручки, вентилятор із фільтром, світильник, шина PE, кабельні вводи, кабельний прохід, розрахунок клімату, заповнення кабель-каналів і 3D-трасування.
+The relay circuit of level 2 built into a cabinet on two mounting levels: circuit breaker and terminal strip on the mounting plate, the relay on a plate on stand-offs in front of it with its own mounting rail and cable duct, push buttons and lamps in the door; the wires between the two levels are routed in 3D round the plate and give their lengths, the plate has its own drilling pattern and its stand-offs are drilled into the mounting plate.	Релейна схема рівня 2, вбудована в шафу на двох монтажних рівнях: автоматичний вимикач і клемна колодка на монтажній панелі, реле на панелі на стійках перед нею з власною монтажною рейкою та кабельним каналом, кнопки й лампи у дверях; проводи між двома рівнями прокладаються в 3D навколо панелі й дають свої довжини, панель має власне креслення свердління, а її стійки свердляться в монтажній панелі.
 The revision is already released	Ревізію вже затверджено
 The revision is not approved	Ревізію не погоджено
 The revision is not in review	Ревізія не на рецензуванні
@@ -2038,6 +2046,7 @@ equals	дорівнює
 exhaust	випуск
 file format version added	додано версію формату файлу
 filter fan {} m³/h	вентилятор із фільтром {} м³/год
+free on the rear	вільно ззаду
 frozen	зафіксовано
 gold	золотий
 green	зелений
@@ -2111,6 +2120,7 @@ white	білий
 working	робоча
 yellow	жовтий
 {} (multi-line)	{} (багатолінійна)
+{} (rear)	{} (ззаду)
 {} (routed)	{} (прокладено)
 {} (set on another wire of this connection)	{} (задано на іншому проводі цього з’єднання)
 {} ({}) is not connected to the equipotential bonding	{} ({}) не підключено до системи вирівнювання потенціалів
@@ -2121,6 +2131,12 @@ yellow	жовтий
 {} differences taken over	Перенесено відмінностей: {}
 {} duplicate ids renumbered	Перенумеровано дубльованих ідентифікаторів: {}
 {} fits none of the parts of {}	{} не підходить до жодного виробу {}
+{} from above	{} – вигляд зверху
+{} from behind	{} – вигляд ззаду
+{} from below	{} – вигляд знизу
+{} from the front	{} – вигляд спереду
+{} from the left	{} – вигляд зліва
+{} from the right	{} – вигляд справа
 {} frozen routes changed their length	Зафіксованих трас, довжина яких змінилася: {}
 {} has no MTTFd, B10d, PL or PFHd	{} не має MTTFd, B10d, PL або PFHd
 {} has no door or window {}	{} не має дверей чи вікна {}
@@ -2134,6 +2150,7 @@ yellow	жовтий
 {} is above the last step	{} вище останнього ступеня
 {} is defined twice	Назву {} визначено двічі
 {} is neither the protective device nor a device of the circuit of {}	{} не є ні захисним пристроєм, ні пристроєм кола {}
+{} is no cabinet: only cabinets have mounting planes	{} не є шафою: монтажні площини мають лише шафи
 {} is no valid name: letters, digits and _, not starting with a digit	{} – недопустима назва: літери, цифри та _, не може починатися з цифри
 {} is not a busbar machine	{} не є верстатом для обробки шин
 {} is not a number	{} не є числом
@@ -2176,6 +2193,7 @@ yellow	жовтий
 {} {} cannot be routed: no way that keeps half its thickness clear of everything and bends with its radius of {} mm. Move its ends or make room for it.	{} {} неможливо прокласти: немає шляху, який тримає половину товщини від усього і згинається з радіусом {} мм. Перемістіть кінці або звільніть місце.
 {} {} enters through the bottom: no cable gland in the enclosure	{} {} входить через дно: у корпусі немає кабельного вводу
 {} {} enters through the roof: no cable gland on the roof, sides or rear	{} {} входить через дах: немає кабельного вводу на даху, бічних чи задній стінці
+{} {} finds no way over the hinge of swing frame {}: it is laid the shortest way and may be torn when the frame swings out. Leave room beside the hinge.	{} {} не знаходить шляху через петлю поворотної рами {}: прокладається найкоротшим шляхом і може обірватися під час повороту рами. Залиште місце поруч із петлею.
 {} {} is routed to the cable entries of its enclosures: they stand in no common room, the way between them is not part of the layout	{} {} прокладено до кабельних вводів своїх корпусів: вони не стоять у спільному приміщенні, шлях між ними не входить до компонування
 {} {} runs into itself through its control points. It is laid without its control points; move them.	{} {} перетинає сам себе через свої опорні точки. Прокладається без опорних точок; перемістіть їх.
 {} {} runs to the door: it cannot be led through its control points. Remove them.	{} {} іде до дверей: його не можна провести через його опорні точки. Видаліть їх.
@@ -2248,6 +2266,9 @@ yellow	жовтий
 {}: main function placed {} times	{}: головну функцію розміщено {} раз(и)
 {}: making capacity {} kA below the peak short-circuit current {} kA	{}: комутаційна здатність на ввімкнення {} kA нижча за ударний струм короткого замикання {} kA
 {}: member of several device groups ({})	{}: член кількох груп пристроїв ({})
+{}: mounting plane {} blocks the service space in front of {}	{}: монтажна площина {} перекриває сервісний простір перед {}
+{}: mounting plane {} reaches outside the enclosure	{}: монтажна площина {} виходить за межі корпусу
+{}: mounting planes {} and {} run into each other	{}: монтажні площини {} і {} перетинаються
 {}: mounting problem {}: {}	{}: проблема монтажу {}: {}
 {}: no consumption data for {}	{}: немає даних про споживання для {}
 {}: no jumper part for jumper {} (tech data Jumper of the terminal part)	{}: немає виробу перемички для перемички {} (технічні дані Jumper виробу клеми)
@@ -2283,6 +2304,8 @@ yellow	жовтий
 {}: string {} of PV array {} reaches {} V at {} °C, more than the {} V {} takes	{}: ланцюжок {} фотоелектричного поля {} досягає {} В за {} °C, більше за {} В, допустимі для {}
 {}: string {} of PV array {}: {} has only {} MPP trackers	{}: ланцюжок {} фотоелектричного поля {}: {} має лише {} MPP-трекери
 {}: string {} of PV array {}: {} is no device with PV input data	{}: ланцюжок {} фотоелектричного поля {}: {} не є пристроєм з даними входу ФЕ
+{}: swing frame {} cannot swing out: its free edge would hit the side of the cabinet	{}: поворотна рама {} не може повернутися назовні: її вільний край ударився б об бік шафи
+{}: swing frame {} cannot swing out: {} on its back would hit the side of the cabinet	{}: поворотна рама {} не може повернутися назовні: {} на її задній стороні вдарився б об бік шафи
 {}: terminal {} exists already; a second symbol on that level would be the same terminal	{}: клема {} уже є; другий символ на цьому ярусі був би тією самою клемою
 {}: terminal {} has a level in the project file that is not 1 to 9; it counts as no level	{}: у клеми {} у файлі проєкту ярус не від 1 до 9; він вважається відсутнім
 {}: terminal {} has its level from the strip; change it there (set_terminal without id), or set it to 1 first	{}: ярус клеми {} задано колодкою; змініть його там (set_terminal без id) або спершу поставте 1
@@ -2326,6 +2349,7 @@ yellow	жовтий
 {}: {} inputs used, the module has {}	{}: використано входів – {}, модуль має {}
 {}: {} is a fluid device, not an electrical one	{}: {} – гідропневматичний пристрій, а не електричний
 {}: {} is closer than {} mm to a cable duct	{}: {} розташовано ближче ніж {} мм до кабельного каналу
+{}: {} is closer than {} mm to the edge of mounting plane {}	{}: {} ближче ніж {} мм до краю монтажної площини {}
 {}: {} is closer than {} mm to the edge of the mounting plate	{}: {} розташовано ближче ніж {} мм до краю монтажної панелі
 {}: {} is closer to {} than its mounting clearance of {} mm	{}: {} розташовано ближче до {}, ніж його монтажна відстань {} мм
 {}: {} is higher than the ceiling	{}: {} вищий за стелю
@@ -2348,6 +2372,7 @@ yellow	жовтий
 {}: {} overhangs the end of its mounting rail	{}: {} виступає за кінець своєї монтажної рейки
 {}: {} pins used, the plug parts have {}	{}: зайнято штирів – {}, вироби штекера мають {}
 {}: {} reaches about {} °C at its place, allowed {} °C	{}: {} нагрівається у своєму місці приблизно до {} °C, допустимо {} °C
+{}: {} reaches into mounting plane {}	{}: {} заходить у монтажну площину {}
 {}: {} reaches over the joint between the door leaves	{}: {} виходить за стик між стулками дверей
 {}: {} reaches {} of the {} bars of its busbar system	{}: {} досягає {} з {} шин своєї системи збірних шин
 {}: {} rooms, {} doors, {} devices	{}: приміщень: {}, дверей: {}, пристроїв: {}

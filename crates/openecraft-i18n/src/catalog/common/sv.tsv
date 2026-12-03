@@ -457,6 +457,7 @@ Part number	Artikelnummer
 Part number already exists	Artikelnumret finns redan
 Part picture	Artikelbild
 Part {}	Artikel {}
+Partition	Skiljevägg
 Parts	Artiklar
 Parts (CSV, JSON, BMEcat, EPLAN XML, EDZ, ZIP)	Artiklar (CSV, JSON, BMEcat, EPLAN XML, EDZ, ZIP)
 Passed	Godkänd
@@ -472,6 +473,8 @@ Pin layout: {}	Stiftlayout: {}
 Pin side	Stiftsida
 Place	Plats
 Placement scheme	Placeringsschema
+Plate on stand-offs	Plåt på distanser
+Plate standoff	Plåtdistans
 Plinth	Sockel
 Plot	Tomt
 Plot frame	Ritningsram
@@ -640,6 +643,7 @@ Socket side	Hylssida
 Solenoid not linked	Magnetspole inte länkad
 Sort by	Sortera efter
 Source	Källa
+Stand-offs	Distanser
 Standard	Standard
 Start	Start
 Start page	Startsida
@@ -657,6 +661,7 @@ Summary	Sammanfattning
 Supplier	Leverantör
 Supply	Försörjning
 Supply system	Matningsnät
+Swing frame	Svängram
 Symbol	Symbol
 Symbol key	Symbolnyckel
 Symbolic address	Symbolisk adress
@@ -784,6 +789,7 @@ the file exists already	filen finns redan
 this is a folder	detta är en mapp
 yes	ja
 {} ({})	{} ({})
+{} already has a mounting plane {}	{} har redan ett monteringsplan {}
 {} circuits	{} kretsar
 {} does not stand on the floor: choose a part marked for floor mounting	{} står inte på golvet: välj en artikel som är märkt för golvmontage
 {} exists already	{} finns redan

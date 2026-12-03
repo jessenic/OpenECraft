@@ -3,6 +3,7 @@
 1: the upper / left end of the line goes across to the right / lower arm · 2: to the left / upper arm (default 2)	1: capătul superior / stâng al liniei merge transversal spre brațul drept / inferior · 2: spre brațul stâng / superior (implicit 2)
 A cable definition needs a start and an end point	O definire de cablu necesită un punct de start și unul final
 A copper bar needs at least one segment	O bară de cupru necesită cel puțin un segment
+A mounting plane cannot be parallel to {}	Un plan de montaj nu poate fi paralel cu {}
 A new formula {} needs its formula	O formulă nouă {} are nevoie de formula sa
 A page named {} already exists	Există deja o pagină cu numele {}
 A page needs a name	O pagină are nevoie de un nume
@@ -23,6 +24,7 @@ Adds a cable gland of its size for every cable that leaves an enclosure and find
 Adds a cable passage to the right neighbour: round cutouts facing each other in both side walls; wires between the enclosures run through it	Adaugă o trecere de cabluri spre vecinul din dreapta: decupaje rotunde față în față în ambii pereți laterali; conductoarele dintre carcase trec prin ea
 Adds a configurator rule: insert a page macro when the condition holds	Adaugă o regulă de configurator: inserează un macro de pagină când condiția este îndeplinită
 Adds a control point to the route of a wire, cable or tube where it runs nearest to the point given: the route is led through its control points, keeping its bend radius and clear of everything	Adaugă un punct de trecere la traseul unui conductor, cablu sau tub acolo unde trece cel mai aproape de punctul dat: traseul trece prin punctele sale de trecere, își păstrează raza de curbură și rămâne liber de orice
+Adds a mounting plane to a cabinet: a plate on stand-offs, a partition or a swing frame that carries devices, rails and cable ducts on both sides (faces plane1a, plane1b, ...)	Adaugă un plan de montaj la un dulap: o placă pe distanțiere, un perete despărțitor sau un cadru rabatabil care poartă aparate, șine și canale de cablu pe ambele părți (fețe plane1a, plane1b, ...)
 Adds a node of the field route network (junction, penetration, where an enclosure or device is reached)	Adaugă un nod al rețelei de trasee (ramificație, trecere, punctul în care se ajunge la o carcasă sau un dispozitiv)
 Adds a page	Adaugă o pagină
 Adds a planned device to a segment or changes it	Adaugă un dispozitiv planificat într-un segment sau îl modifică
@@ -118,6 +120,7 @@ Changes position, face, fastening or anchors of a panel item	Modifică poziția,
 Changes the device, connection and terminal tables	Modifică tabelele de dispozitive, conexiuni și borne
 Changes the level of a kind of message (code as shown by check)	Modifică nivelul unui tip de mesaj (cod așa cum este afișat de check)
 Changes the name and description of the open project as a template (save_project_template saves it)	Modifică numele și descrierea proiectului deschis ca șablon (save_project_template îl salvează)
+Changes the name, place, size, kind or parts of a mounting plane; what is mounted on it moves with it	Schimbă numele, poziția, dimensiunea, tipul sau articolele unui plan de montaj; ce este montat pe el se mută odată cu el
 Changes the properties of a wire	Modifică proprietățile unui conductor
 Changes the system, size and components of an enclosure (plinth, bayed sides, gland plate); anchored items follow	Modifică sistemul, dimensiunea și componentele unei carcase (soclu, părți alăturate, placă pentru presetupe); elementele ancorate urmează
 Check {} failed: {}	Verificarea {} a eșuat: {}
@@ -244,6 +247,7 @@ Distance between power and signal or fluid in mm	Distanța dintre putere și sem
 Distance from devices, rails and busbars in mm	Distanța față de dispozitive, șine și bare colectoare în mm
 Distance from row to row on a flat roof or freestanding in mm (0: free of shade in winter)	Distanța dintre rânduri pe un acoperiș plat sau la sol în mm (0: fără umbră iarna)
 Distance from the face in mm (rails: standoff height)	Distanța de la față în mm (șine: înălțimea distanțierului)
+Distance from the face it is parallel to in mm (the length of the stand-offs)	Distanța față de fața cu care este paralel, în mm (lungimea distanțierelor)
 Distance in X (mm)	Distanță pe X (mm)
 Distance in Y (mm)	Distanță pe Y (mm)
 Distance of devices to cable ducts	Distanța dispozitivelor față de canalele de cablu
@@ -271,6 +275,7 @@ Earth electrode: its name	Priză de pământ: numele ei
 Earth rod: its length, mm (default 3000)	Electrod vertical: lungimea lui, mm (implicit 3000)
 Earth rod: x of its place in the floor plan of the building, mm	Electrod vertical: x al locului lui în planul clădirii, mm
 Earth rod: z of its place in the floor plan of the building, mm	Electrod vertical: z al locului lui în planul clădirii, mm
+Edge a swing frame is hinged at, seen from the front: left or right	Marginea la care un cadru rabatabil are balamalele, văzut din față: left sau right
 Edge length of the routing grid in mm	Lungimea laturii grilei de pozare în mm
 Edge the door is hinged at, seen from the front: left or right	Marginea pe care este prinsă ușa în balamale, văzută din față: left sau right
 Electrical device tags separated by commas or blanks (empty = remove the links)	Identificatorii dispozitivelor electrice separați prin virgule sau spații (gol = eliminare legături)
@@ -297,8 +302,9 @@ Explain a page	Explică o pagină
 Explains the circuits and devices of a page	Explică circuitele și dispozitivele unei pagini
 Export name as shown by list_exports	Numele exportului, așa cum este afișat de list_exports
 Exports the project in a format of list_exports; binary formats (dwg, jt) need an output file	Exportă proiectul într-un format din list_exports; formatele binare (dwg, jt) necesită un fișier de ieșire
+Face the plane is parallel to: plate, left, right, rear, roof or bottom (a swing frame: plate)	Fața cu care planul este paralel: plate, left, right, rear, roof sau bottom (un cadru rabatabil: plate)
 Face: plate, door, left, right, rear, roof or bottom	Față: plate, door, left, right, rear, roof sau bottom
-Face: plate, door, left, right, rear, roof or bottom; door_left and door_right for the leaves of a double door	Față: plate, door, left, right, rear, roof sau bottom; door_left și door_right pentru canaturile unei uși duble
+Face: plate, door, left, right, rear, roof or bottom; door_left and door_right for the leaves of a double door; plane1, plane2, ... for the sheets of the mounting planes	Față: plate, door, left, right, rear, roof sau bottom; door_left și door_right pentru canaturile unei uși duble; plane1, plane2, ... pentru tablele planurilor de montaj
 Field plan: nodes, segments, outlines, routes, bonds and accessories	Plan de câmp: noduri, segmente, contururi, trasee, legături echipotențiale și accesorii
 Figure	Indicator
 File to write (xlsx)	Fișierul de scris (xlsx)
@@ -434,6 +440,7 @@ Largest difference between hole and tool, mm	Cea mai mare diferență între gau
 Leaves of a double door: their widths from the left, e.g. 275 + 525 (with left or right after a width for its hinge), or their number for leaves of equal width; empty or 1 for one leaf	Canaturile unei uși duble: lățimile lor de la stânga, de ex. 275 + 525 (cu left sau right după o lățime pentru balamaua sa), sau numărul lor pentru canaturi de lățime egală; gol sau 1 pentru un canat
 Left edge from the left end of the wall (seen from inside) in mm	Marginea stângă de la capătul stâng al peretelui (văzut din interior), în mm
 Left edge in mm	Marginea stângă în mm
+Left edge in the coordinates of the face it is parallel to, mm	Marginea stângă în coordonatele feței cu care este paralel, mm
 Left edge on the face in mm	Marginea stângă pe față în mm
 Left edge on the mounting plate in mm	Marginea stângă pe placa de montaj în mm
 Left side bayed (no side panel)	Partea stângă alăturată (fără perete lateral)
@@ -478,6 +485,7 @@ Lists the hoses and pipes (connections between fluid ports) with medium, nominal
 Lists the items of the panel layout in mounting order with place, size, part and mounting state	Listează elementele amplasării în tablou în ordinea de montaj, cu locul, dimensiunea, articolul și stadiul montajului
 Lists the labeling schemes for marking programs (built-in and of the project) and the selected one	Listează schemele de marcare pentru programele de marcare (integrate și ale proiectului) și pe cea selectată
 Lists the letter-code classes with the letters of their symbols and their code in the project's scheme	Listează clasele codurilor de litere cu literele simbolurilor lor și codul lor în schema proiectului
+Lists the mounting planes of the cabinets with their faces, sheets and stand-offs	Listează planurile de montaj ale dulapurilor cu fețele, tablele și distanțierele lor
 Lists the page templates (built-in and the project's own)	Listează șabloanele de pagină (cele integrate și cele proprii ale proiectului)
 Lists the pages of the project	Listează paginile proiectului
 Lists the placement schemes with their properties and the number of symbols using them	Listează schemele de plasare cu proprietățile lor și numărul de simboluri care le folosesc
@@ -543,6 +551,7 @@ Middle of the PV array in the floor plan of the building (freestanding: in the p
 Milling feed, mm/min	Avans de frezare, mm/min
 Mirror the symbol	Oglindire simbol
 Mounting height above the floor in mm (default: that of the part)	Înălțimea de montaj deasupra pardoselii în mm (implicit: cea a articolului)
+Mounting plane: its name or its number in the cabinet (1 is the first)	Plan de montaj: numele său sau numărul său în dulap (1 este primul)
 Mounting plate size as width and height; empty object restores the centred plate	Dimensiunea plăcii de montaj ca lățime și înălțime; un obiect gol restabilește placa centrată
 Mounting size must contain a positive width and height	Dimensiunea de montaj trebuie să conțină o lățime și o înălțime pozitive
 Moves a control point of the route of a wire, cable or tube; the routing reports an error where the route cannot be led through it	Mută un punct de trecere al traseului unui conductor, cablu sau tub; pozarea raportează o eroare acolo unde traseul nu poate trece prin el
@@ -564,6 +573,7 @@ Name of the customer rule set to remove	Numele setului de reguli al clientului d
 Name of the frame	Numele chenarului
 Name of the machine	Numele mașinii
 Name of the main earthing terminal	Numele bornei principale de împământare
+Name of the mounting plane	Numele planului de montaj
 Name of the page	Numele paginii
 Name of the placeholder, e.g. POWER_KW for {POWER_KW}: letters, digits and _	Numele substituentului, de ex. POWER_KW pentru {POWER_KW}: litere, cifre și _
 Name of the prompt	Numele promptului
@@ -712,6 +722,7 @@ Part number of the carrier (per metre)	Numărul de articol al suportului de cabl
 Part number of the conductor (per metre)	Numărul de articol al conductorului (pe metru)
 Part number of the downstream device	Numărul de articol al dispozitivului din aval
 Part number of the hose / tube / pipe	Numărul de articol al furtunului / tubului / conductei
+Part number of the stand-offs of a plate; empty: the stand-off of the catalog as long as the distance	Numărul de articol al distanțierelor unei plăci; gol: distanțierul din catalog cu lungimea distanței
 Part number of the upstream device	Numărul de articol al dispozitivului din amonte
 Part number, e.g. GEN.LMP-GN-24	Număr articol, de ex. GEN.LMP-GN-24
 Part number, e.g. GEN.SOCKET-F-UP, GEN.SW-ONOFF-UP, GEN.LAMP-CEILING-LED, GEN.JBOX-UP, GEN.SOCKET-CEE-16-5P	Număr de articol, de ex. GEN.SOCKET-F-UP, GEN.SW-ONOFF-UP, GEN.LAMP-CEILING-LED, GEN.JBOX-UP, GEN.SOCKET-CEE-16-5P
@@ -818,6 +829,7 @@ Remove the scheme from the project	Eliminarea schemei din proiect
 Remove unused definitions (default: false)	Eliminare definiții neutilizate (implicit: false)
 Removes a control point of the route of a wire, cable or tube, or all of them	Elimină un punct de trecere al traseului unui conductor, cablu sau tub, sau pe toate
 Removes a copper bar	Elimină o bară de cupru
+Removes a mounting plane with everything mounted on it	Elimină un plan de montaj cu tot ce este montat pe el
 Removes a node (with its segments and places), segment, place, outline, bonding conductor or accessory	Elimină un nod (cu segmentele și plasările sale), un segment, o plasare, un contur, un conductor de legătură echipotențială sau un accesoriu
 Removes a parameter or formula of the template	Elimină un parametru sau o formulă a șablonului
 Removes a planned device from a segment	Elimină un dispozitiv planificat dintr-un segment
@@ -931,6 +943,7 @@ Shows the rules of the 3D routing and changes those given: grid, clearance, free
 Shows the rules of the field cable planning and changes those given	Afișează regulile planificării cablurilor de câmp și le modifică pe cele indicate
 Shows the settings of the project check: checks switched off, changed message levels and accepted messages	Afișează setările verificării proiectului: verificări dezactivate, niveluri de mesaj modificate și mesaje acceptate
 Side of the plug the cable leaves: socket or pin (default: socket)	Partea conectorului din care pleacă cablul: socket sau pin (implicit: socket)
+Side of the rack the part is mounted from: front (default) or rear (on the rear rails)	Partea rackului din care se montează piesa: front (implicit) sau rear (pe profilele din spate)
 Side the connection comes from: left, right, up or down (default up)	Latura de pe care vine conexiunea: left, right, up sau down (implicit up)
 Single-line diagrams	Scheme monofilare
 Single-line pages and their multi-line counterparts	Pagini monofilare și corespondentele lor multifilare
@@ -1043,6 +1056,7 @@ Title block of the pages with this frame that do not choose one; empty: the proj
 Title block to start from when it is new (default: Standard)	Cartușul de la care se pornește când este nou (implicit: Standard)
 Tools, e.g. D4.2 T1; M5 T21; F10 T30; R22.5 T101; Q92x92 T120	Scule, de ex. D4.2 T1; M5 T21; F10 T30; R22.5 T101; Q92x92 T120
 Top edge in mm	Marginea de sus în mm
+Top edge in the coordinates of the face it is parallel to, mm	Marginea de sus în coordonatele feței cu care este paralel, mm
 Top edge on the face in mm	Marginea de sus pe față în mm
 Top edge on the mounting plate in mm	Marginea de sus pe placa de montaj în mm
 Translated line	Rând tradus
@@ -1079,6 +1093,7 @@ Unknown insulation: {}	Izolație necunoscută: {}
 Unknown jump style: {}	Stil de salt necunoscut: {}
 Unknown jumper kind: {}	Tip de punte necunoscut: {}
 Unknown jumping wire: {}	Fir care sare necunoscut: {}
+Unknown kind of mounting plane: {}	Tip necunoscut de plan de montaj: {}
 Unknown kind: {}	Tip necunoscut: {}
 Unknown labels: {}	Etichete necunoscute: {}
 Unknown level: {}	Nivel necunoscut: {}
@@ -1106,6 +1121,7 @@ Unknown segment: {}	Segment necunoscut: {}
 Unknown separator: {}	Separator necunoscut: {}
 Unknown setting: {}	Setare necunoscută: {}
 Unknown shield ends: {}	Capete de ecran necunoscute: {}
+Unknown side of a rack: {} (front or rear)	Parte necunoscută a unui rack: {} (front sau rear)
 Unknown side {} (socket or pin)	Parte necunoscută {} (socket sau pin)
 Unknown side: {}	Latură necunoscută: {}
 Unknown state: {}	Stare necunoscută: {}
@@ -1192,7 +1208,9 @@ node, segment, place, outline, bond or accessory	node, segment, place, outline, 
 numbers or letters	numbers sau letters
 parallel (on roof hooks), tilted or east_west (flat roofs); freestanding: ground (on posts)	parallel (pe cârlige de acoperiș), tilted (înclinat) sau east_west (est-vest, acoperișuri plate); la sol: ground (pe stâlpi)
 per_section (default: a number once per section) or per_designation (&EFS/1 and &EMA/1)	per_section (implicit: un număr o dată pe secțiune) sau per_designation (&EFS/1 și &EMA/1)
+plate (on stand-offs), partition or swing_frame	plate (pe distanțiere), partition sau swing_frame
 plate, door, left, right, rear, roof or bottom	plate, door, left, right, rear, roof sau bottom
+plate, door, left, right, rear, roof, bottom or a side of a mounting plane (plane1a, plane1b)	plate, door, left, right, rear, roof, bottom sau o parte a unui plan de montaj (plane1a, plane1b)
 plug_in, saddle or wire	plug_in, saddle sau wire
 profinet, ethercat, ethernet_ip, profibus_dp, modbus_tcp or canopen	profinet, ethercat, ethernet_ip, profibus_dp, modbus_tcp sau canopen
 project, page, device, function, terminal, plc or cable	project, page, device, function, terminal, plc sau cable
@@ -1217,6 +1235,7 @@ z of the foot of the rod in the floor plan of the building, mm	z al bazei tijei 
 {} exists already: pass merge to make both one identifier	{} există deja: indicați merge pentru a le uni într-un singur identificator
 {} has no enclosure bayed to its right side	{} nu are nicio carcasă alăturată în partea dreaptă
 {} has no enclosure system; give one	{} nu are sistem de carcase; indicați unul
+{} has no mounting plane {}	{} nu are niciun plan de montaj {}
 {} is a built-in frame; give the frame a new name	{} este un chenar integrat; dați chenarului un nume nou
 {} is a built-in title block; give the title block a new name	{} este un cartuș încorporat; dați cartușului un nume nou
 {} is a room already	{} este deja o încăpere

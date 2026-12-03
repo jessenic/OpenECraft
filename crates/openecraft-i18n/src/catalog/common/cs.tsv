@@ -457,6 +457,7 @@ Part number	Číslo artiklu
 Part number already exists	Číslo artiklu již existuje
 Part picture	Obrázek artiklu
 Part {}	Artikl {}
+Partition	Přepážka
 Parts	Artikly
 Parts (CSV, JSON, BMEcat, EPLAN XML, EDZ, ZIP)	Artikly (CSV, JSON, BMEcat, EPLAN XML, EDZ, ZIP)
 Passed	Vyhovuje
@@ -472,6 +473,8 @@ Pin layout: {}	Rozložení pinů: {}
 Pin side	Strana kolíků
 Place	Místo
 Placement scheme	Schéma umístění
+Plate on stand-offs	Deska na distančních sloupcích
+Plate standoff	Distanční sloupek desky
 Plinth	Sokl
 Plot	Pozemek
 Plot frame	Rámeček výkresu
@@ -640,6 +643,7 @@ Socket side	Strana zdířek
 Solenoid not linked	Cívka není propojena
 Sort by	Seřadit podle
 Source	Zdroj
+Stand-offs	Distanční sloupky
 Standard	Norma
 Start	Začátek
 Start page	Úvodní stránka
@@ -657,6 +661,7 @@ Summary	Shrnutí
 Supplier	Dodavatel
 Supply	Zásobování
 Supply system	Napájecí síť
+Swing frame	Výklopný rám
 Symbol	Symbol
 Symbol key	Klíč symbolu
 Symbolic address	Symbolická adresa
@@ -784,6 +789,7 @@ the file exists already	soubor již existuje
 this is a folder	toto je složka
 yes	ano
 {} ({})	{} ({})
+{} already has a mounting plane {}	{} už má montážní rovinu {}
 {} circuits	Obvody: {}
 {} does not stand on the floor: choose a part marked for floor mounting	{} nestojí na podlaze: zvolte artikl označený pro montáž na podlahu
 {} exists already	{} již existuje

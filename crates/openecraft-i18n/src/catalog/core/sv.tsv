@@ -8,6 +8,8 @@
 14 · Main low-voltage distribution of an industrial plant	14 · Huvudcentral för lågspänning i en industrianläggning
 15 · Plant with buildings, levels and a shaft	15 · Anläggning med byggnader, våningar och ett schakt
 16 · Office building with roof, stair and installation	16 · Kontorsbyggnad med tak, trappa och installation
+18 · Cabinet with a plate on stand-offs	18 · Skåp med en plåt på distanser
+19-inch parts are mounted from the front or the rear of a rack, not on the {}	19-tumsdelar monteras framifrån eller bakifrån i ett rack, inte på: {}
 2 · Relay with self-holding contact	2 · Relä med självhållning
 3 · Star-delta motor starter	3 · Y/D-start
 3/2 directional valve	3/2-riktningsventil
@@ -989,6 +991,7 @@ Mounting diameter	Monteringsdiameter
 Mounting layout	Monteringslayout
 Mounting layout pages	Monteringslayoutsidor
 Mounting marks	Monteringsmarkeringar
+Mounting plane	Monteringsplan
 Mounting position	Monteringsläge
 Mounting rails go on the walls and the ceiling	Monteringsskenor sitter på väggarna och i taket
 Mounting site	Monteringsplats
@@ -1228,6 +1231,7 @@ Part note	Artikelanmärkning
 Part numbers	Artikelnummer
 Part {} is {} in the PLM system (used by {})	Artikel {} är {} i PLM-systemet (används av {})
 Partial	Delvis
+Partition {}	Skiljevägg {}
 Parts need power-loss data for the temperature-rise verification (IEC 61439-1, 10.10)	Artiklar behöver data om effektförlust för verifieringen av temperaturstegring (IEC 61439-1, 10.10)
 Passing NO contact, both directions	Impulskontakt slutande, i båda riktningarna
 Passing NO contact, on actuation	Impulskontakt slutande, vid manövrering
@@ -1263,6 +1267,7 @@ Plant number	Anläggningsnummer
 Plant structure after IEC 81346 (functions and locations), page sections, single-line diagram, a pump direct on line and one with frequency converter, PLC cards with digital and analog channels, a sensor plug and the PLC assignment.	Anläggningsstruktur enligt IEC 81346 (funktioner och placeringar), sidavsnitt, enlinjeschema, en pump med direktstart och en med frekvensomriktare, PLC-kort med digitala och analoga kanaler, ett givardon och PLC-tilldelningen.
 Plastic	Plast
 Plastic enclosure	Plastkapsling
+Plate {}	Plåt {}
 Plug connectors with their parts: a sensor on M12 and a valve on M8, a fan and its thermostat on GX16 and GX12 aviation connectors, a buzzer on a D-sub 9 and an operator panel on a ribbon cable between two IDC sockets; the plugs window shows the pin-out of each plug on its mating faces with the wire and core colours.	Kontaktdon med sina artiklar: en givare på M12 och en ventil på M8, en fläkt och dess termostat på GX16- och GX12-kontakter, en summer på en D-sub 9 och en manöverpanel på en flatkabel mellan två IDC-hylsor; kontaktfönstret visar stiftbeläggningen för varje kontakt på dess anslutningssidor med ledarnas färger.
 Plug data of {} without pins	Kontaktdonsdata för {} utan stift
 Plug female socket	Kontaktdon honhylsa
@@ -1689,6 +1694,7 @@ Surge protection type	Typ av överspänningsskydd
 Surge protection where required	Överspänningsskydd där det krävs
 Surge protective device	Överspänningsskydd
 Surge suppressor	Överspänningsbegränsare
+Swing frame {}	Svängram {}
 Switch, 1-pole (installation)	Strömställare, 1-polig (installation)
 Switch-disconnector (single-line)	Lastfrånskiljare (enlinje)
 Switch-disconnector 1-pole	Lastfrånskiljare 1-polig
@@ -1766,6 +1772,7 @@ The embedded document {} is damaged	Det inbäddade dokumentet {} är skadat
 The file is damaged or not a project of Elektroplanung	Filen är skadad eller inget projekt från Elektroplanung
 The file is empty	Filen är tom
 The file was written by a newer version (format {}): data this version does not know is lost when saving	Filen skrevs av en nyare version (format {}): data som den här versionen inte känner till går förlorade vid sparande
+The file was written by a newer version of OpenECraft (format {}) that this version cannot read. Update OpenECraft to open it. ({})	Filen har skrivits av en nyare version av OpenECraft (format {}) som den här versionen inte kan läsa. Uppdatera OpenECraft för att öppna den. ({})
 The first column must be Key	Den första kolumnen måste vara Key
 The folder {} already holds the project {}: a split project needs a folder of its own	Mappen {} innehåller redan projektet {}: ett delat projekt behöver en egen mapp
 The folder {} holds files that belong to no project ({}): a split project needs a folder of its own	Mappen {} innehåller filer som inte hör till något projekt ({}): ett delat projekt behöver en egen mapp
@@ -1796,6 +1803,7 @@ The project was written by a newer version (file layout {})	Projektet har skrivi
 The property needs a name	Egenskapen behöver ett namn
 The protective measure is SELV, PELV, electrical separation or none, not {}	Skyddsåtgärden är SELV, PELV, elektrisk separation eller ingen, inte {}
 The pump station built into two bayed floor-standing enclosures: busbar system, rails and ducts, door devices and handles, filter fan, light, PE bar, cable glands, a cable passage, climate calculation, duct fill and 3D routing.	Pumpstationen inbyggd i två sammanbyggda golvskåp: skensystem, skenor och kabelkanaler, dörrapparater och handtag, filterfläkt, belysning, PE-skena, kabelförskruvningar, en kabelgenomföring, klimatberäkning, kanalfyllnad och 3D-dragning.
+The relay circuit of level 2 built into a cabinet on two mounting levels: circuit breaker and terminal strip on the mounting plate, the relay on a plate on stand-offs in front of it with its own mounting rail and cable duct, push buttons and lamps in the door; the wires between the two levels are routed in 3D round the plate and give their lengths, the plate has its own drilling pattern and its stand-offs are drilled into the mounting plate.	Reläkretsen från nivå 2 inbyggd i ett skåp med två monteringsnivåer: dvärgbrytare och plintrad på monteringsplåten, reläet på en plåt på distanser framför den med egen monteringsskena och kabelkanal, tryckknappar och lampor i dörren; ledarna mellan de två nivåerna dras i 3D runt plåten och ger sina längder, plåten har sin egen borrbild och dess distanser borras i monteringsplåten.
 The revision is already released	Revisionen är redan frisläppt
 The revision is not approved	Revisionen är inte godkänd
 The revision is not in review	Revisionen är inte under granskning
@@ -2038,6 +2046,7 @@ equals	är lika med
 exhaust	avluft
 file format version added	filformatsversion tillagd
 filter fan {} m³/h	filterfläkt {} m³/h
+free on the rear	ledigt baktill
 frozen	fryst
 gold	guld
 green	grön
@@ -2111,6 +2120,7 @@ white	vit
 working	arbete
 yellow	gul
 {} (multi-line)	{} (flerlinje)
+{} (rear)	{} (bak)
 {} (routed)	{} (dragen)
 {} (set on another wire of this connection)	{} (angiven på en annan ledning i den här förbindelsen)
 {} ({}) is not connected to the equipotential bonding	{} ({}) är inte ansluten till potentialutjämningen
@@ -2121,6 +2131,12 @@ yellow	gul
 {} differences taken over	{} skillnader överförda
 {} duplicate ids renumbered	{} dubblerade ID:n omnumrerade
 {} fits none of the parts of {}	{} passar inte till någon artikel i {}
+{} from above	{} ovanifrån
+{} from behind	{} bakifrån
+{} from below	{} underifrån
+{} from the front	{} framifrån
+{} from the left	{} från vänster
+{} from the right	{} från höger
 {} frozen routes changed their length	{} frysta dragningar har ändrat längd
 {} has no MTTFd, B10d, PL or PFHd	{} har varken MTTFd, B10d, PL eller PFHd
 {} has no door or window {}	{} har ingen dörr eller fönster {}
@@ -2134,6 +2150,7 @@ yellow	gul
 {} is above the last step	{} ligger över det sista steget
 {} is defined twice	{} är definierad två gånger
 {} is neither the protective device nor a device of the circuit of {}	{} är varken skyddsdonet eller en apparat i gruppen för {}
+{} is no cabinet: only cabinets have mounting planes	{} är inget skåp: bara skåp har monteringsplan
 {} is no valid name: letters, digits and _, not starting with a digit	{} är inget giltigt namn: bokstäver, siffror och _, får inte börja med en siffra
 {} is not a busbar machine	{} är inte en skenbearbetningsmaskin
 {} is not a number	{} är inget tal
@@ -2176,6 +2193,7 @@ yellow	gul
 {} {} cannot be routed: no way that keeps half its thickness clear of everything and bends with its radius of {} mm. Move its ends or make room for it.	{} {} kan inte dras: ingen väg som håller halva tjockleken fri från allt och böjer med radien {} mm. Flytta ändarna eller gör plats.
 {} {} enters through the bottom: no cable gland in the enclosure	{} {} går in genom botten: ingen kabelförskruvning i kapslingen
 {} {} enters through the roof: no cable gland on the roof, sides or rear	{} {} går in genom taket: ingen kabelförskruvning på tak, sidor eller bakstycke
+{} {} finds no way over the hinge of swing frame {}: it is laid the shortest way and may be torn when the frame swings out. Leave room beside the hinge.	{} {} hittar ingen väg över gångjärnet på svängram {}: den läggs kortaste vägen och kan slitas av när ramen svänger ut. Lämna plats bredvid gångjärnet.
 {} {} is routed to the cable entries of its enclosures: they stand in no common room, the way between them is not part of the layout	{} {} är förlagd till kabelinföringarna i sina kapslingar: de står inte i ett gemensamt rum, vägen mellan dem ingår inte i layouten
 {} {} runs into itself through its control points. It is laid without its control points; move them.	{} {} korsar sig själv genom sina stödpunkter. Den dras utan sina stödpunkter; flytta dem.
 {} {} runs to the door: it cannot be led through its control points. Remove them.	{} {} går till dörren: den kan inte dras genom sina stödpunkter. Ta bort dem.
@@ -2248,6 +2266,9 @@ yellow	gul
 {}: main function placed {} times	{}: huvudfunktion placerad {} gånger
 {}: making capacity {} kA below the peak short-circuit current {} kA	{}: inkopplingsförmågan {} kA ligger under stötkortslutningsströmmen {} kA
 {}: member of several device groups ({})	{}: medlem i flera apparatgrupper ({})
+{}: mounting plane {} blocks the service space in front of {}	{}: monteringsplan {} blockerar serviceutrymmet framför {}
+{}: mounting plane {} reaches outside the enclosure	{}: monteringsplan {} sticker ut utanför kapslingen
+{}: mounting planes {} and {} run into each other	{}: monteringsplanen {} och {} går in i varandra
 {}: mounting problem {}: {}	{}: monteringsproblem {}: {}
 {}: no consumption data for {}	{}: inga förbrukningsdata för {}
 {}: no jumper part for jumper {} (tech data Jumper of the terminal part)	{}: ingen bygelartikel för bygel {} (tekniska data Jumper för plintartikeln)
@@ -2283,6 +2304,8 @@ yellow	gul
 {}: string {} of PV array {} reaches {} V at {} °C, more than the {} V {} takes	{}: sträng {} i solcellsfält {} når {} V vid {} °C, mer än de {} V som {} tål
 {}: string {} of PV array {}: {} has only {} MPP trackers	{}: sträng {} i solcellsfält {}: {} har bara {} MPP-spårare
 {}: string {} of PV array {}: {} is no device with PV input data	{}: sträng {} i solcellsfält {}: {} är ingen enhet med PV-ingångsdata
+{}: swing frame {} cannot swing out: its free edge would hit the side of the cabinet	{}: svängram {} kan inte svänga ut: dess fria kant skulle slå i skåpets sida
+{}: swing frame {} cannot swing out: {} on its back would hit the side of the cabinet	{}: svängram {} kan inte svänga ut: {} på dess baksida skulle slå i skåpets sida
 {}: terminal {} exists already; a second symbol on that level would be the same terminal	{}: plint {} finns redan; en andra symbol på den våningen vore samma plint
 {}: terminal {} has a level in the project file that is not 1 to 9; it counts as no level	{}: plint {} har i projektfilen en våning som inte är 1 till 9; den räknas som ingen våning
 {}: terminal {} has its level from the strip; change it there (set_terminal without id), or set it to 1 first	{}: plint {} har sin våning från plintraden; ändra den där (set_terminal utan id) eller sätt den först till 1
@@ -2326,6 +2349,7 @@ yellow	gul
 {}: {} inputs used, the module has {}	{}: {} ingångar används, modulen har {}
 {}: {} is a fluid device, not an electrical one	{}: {} är en fluidapparat, inte en elektrisk
 {}: {} is closer than {} mm to a cable duct	{}: {} är närmare än {} mm till en kabelkanal
+{}: {} is closer than {} mm to the edge of mounting plane {}	{}: {} är närmare än {} mm från kanten på monteringsplan {}
 {}: {} is closer than {} mm to the edge of the mounting plate	{}: {} är närmare än {} mm till monteringsplåtens kant
 {}: {} is closer to {} than its mounting clearance of {} mm	{}: {} ligger närmare {} än dess monteringsavstånd på {} mm
 {}: {} is higher than the ceiling	{}: {} är högre än taket
@@ -2348,6 +2372,7 @@ yellow	gul
 {}: {} overhangs the end of its mounting rail	{}: {} sticker ut över änden av sin monteringsskena
 {}: {} pins used, the plug parts have {}	{}: {} stift använda, kontaktdonsartiklarna har {}
 {}: {} reaches about {} °C at its place, allowed {} °C	{}: {} når cirka {} °C på sin plats, tillåtet {} °C
+{}: {} reaches into mounting plane {}	{}: {} går in i monteringsplan {}
 {}: {} reaches over the joint between the door leaves	{}: {} sträcker sig över fogen mellan dörrbladen
 {}: {} reaches {} of the {} bars of its busbar system	{}: {} når {} av de {} skenorna i sitt skensystem
 {}: {} rooms, {} doors, {} devices	{}: {} rum, {} dörrar, {} apparater

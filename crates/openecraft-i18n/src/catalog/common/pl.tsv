@@ -457,6 +457,7 @@ Part number	Numer artykułu
 Part number already exists	Numer artykułu już istnieje
 Part picture	Obraz artykułu
 Part {}	Artykuł {}
+Partition	Przegroda
 Parts	Artykuły
 Parts (CSV, JSON, BMEcat, EPLAN XML, EDZ, ZIP)	Artykuły (CSV, JSON, BMEcat, EPLAN XML, EDZ, ZIP)
 Passed	Pozytywny
@@ -472,6 +473,8 @@ Pin layout: {}	Układ pinów: {}
 Pin side	Strona pinu
 Place	Miejsce
 Placement scheme	Schemat rozmieszczenia
+Plate on stand-offs	Płyta na kołkach dystansowych
+Plate standoff	Kołek dystansowy płyty
 Plinth	Cokół
 Plot	Działka
 Plot frame	Ramka rysunku
@@ -640,6 +643,7 @@ Socket side	Strona gniazda
 Solenoid not linked	Cewka niepowiązana
 Sort by	Sortuj według
 Source	Źródło
+Stand-offs	Kołki dystansowe
 Standard	Norma
 Start	Początek
 Start page	Strona startowa
@@ -657,6 +661,7 @@ Summary	Podsumowanie
 Supplier	Dostawca
 Supply	Zasilanie mediami
 Supply system	Sieć zasilająca
+Swing frame	Rama uchylna
 Symbol	Symbol
 Symbol key	Klucz symbolu
 Symbolic address	Adres symboliczny
@@ -784,6 +789,7 @@ the file exists already	plik już istnieje
 this is a folder	to jest folder
 yes	tak
 {} ({})	{} ({})
+{} already has a mounting plane {}	{} ma już płaszczyznę montażową {}
 {} circuits	Obwody: {}
 {} does not stand on the floor: choose a part marked for floor mounting	{} nie stoi na podłodze: wybierz artykuł oznaczony do montażu na podłodze
 {} exists already	{} już istnieje

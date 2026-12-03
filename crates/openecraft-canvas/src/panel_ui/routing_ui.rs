@@ -5,7 +5,7 @@
 use super::{PanelUi, PATH_COLOR, RESERVE_COLOR, WIRE_HIGHLIGHT};
 use openecraft_core::geom::{p, P};
 use openecraft_core::model::Project;
-use openecraft_core::panel::{self, Face, PLATE_MARGIN, PLATE_Z};
+use openecraft_core::panel::{self, Face};
 use openecraft_core::parts::vec3::{add, dist, norm, sub};
 use openecraft_core::analysis::Analysis;
 use openecraft_core::routing3d::{self, Class, Laying, PathKind, ReserveMode, Reservation, RouteKind, RoutingPath, ShieldEnds, ZoneKind};
@@ -495,8 +495,8 @@ impl PanelUi {
     pub(super) fn add_routing_path(&mut self, prj: &mut Project, ei: usize) -> u64 {
         let id = prj.new_id();
         let e = &mut prj.layout.enclosures[ei];
-        let z = PLATE_Z + self.path_height;
-        let points = self.path_points.drain(..).map(|q| [PLATE_MARGIN + q.x, PLATE_MARGIN + q.y, z]).collect();
+        let height = self.path_height;
+        let points = self.path_points.drain(..).map(|q| e.plate_point(q, height)).collect();
         let name = format!("P{}", e.paths.len() + 1);
         e.paths.push(RoutingPath { id, name, kind: self.path_kind, points, width: self.path_width, classes: Vec::new(), reserve: 0.0, face: None });
         id
@@ -512,8 +512,8 @@ impl PanelUi {
         e.reservations.push(Reservation {
             id,
             name,
-            min: [PLATE_MARGIN + lo.x, PLATE_MARGIN + lo.y, PLATE_Z],
-            max: [PLATE_MARGIN + hi.x, PLATE_MARGIN + hi.y, e.depth],
+            min: e.plate_point(lo, 0.0),
+            max: [e.plate_point(hi, 0.0)[0], e.plate_point(hi, 0.0)[1], e.depth],
             mode: self.reserve_mode,
         });
         id
@@ -522,7 +522,7 @@ impl PanelUi {
     /// Routing paths, reservations and the routed cables and tubes seen on the plate.
     pub(super) fn draw_routing_2d(&self, painter: &egui::Painter, prj: &Project, ei: usize, to_screen: &dyn Fn(P) -> Pos2) {
         let e = &prj.layout.enclosures[ei];
-        let plate = |q: [f32; 3]| to_screen(p(q[0] - PLATE_MARGIN, q[1] - PLATE_MARGIN));
+        let plate = |q: [f32; 3]| to_screen(e.over_plate(q).0);
         for r in &e.reservations {
             let rect = Rect::from_two_pos(plate(r.min), plate(r.max));
             let color = match r.mode {
@@ -549,7 +549,7 @@ impl PanelUi {
     /// The front view shows the routed cables and tubes on its face: over the mounting
     /// plate of a cabinet, on every face of a room (seen as from the face).
     pub(super) fn routes_on_face(&self, prj: &Project, ei: usize) -> bool {
-        self.face == Face::Plate || prj.layout.enclosures.get(ei).is_some_and(|e| e.is_room())
+        matches!(self.face, Face::Plate | Face::Plane(..)) || prj.layout.enclosures.get(ei).is_some_and(|e| e.is_room())
     }
 
     /// The routed cables and tubes of enclosure `ei` seen on the face shown (on the faces
@@ -577,8 +577,17 @@ impl PanelUi {
                     None if selected => (WIRE_HIGHLIGHT, 3.0),
                     None => (class_color(it.class), (it.diameter * self.zoom * 0.5).clamp(1.5, 6.0)),
                 };
-                // The legs in this line-up or room, not those through another one.
+                // The legs in this line-up or room, not those through another one; on a
+                // side of a mounting plane what runs at that side.
                 for points in it.stretches_in_lineup(&prj.layout, ei) {
+                    if matches!(self.face, Face::Plane(..)) {
+                        let local: Vec<[f32; 3]> = points.iter().map(|q| sub(*q, pos[ei])).collect();
+                        for piece in panel::planes::route_on_side(&prj.layout.enclosures[ei], self.face, &local) {
+                            let pts: Vec<Pos2> = piece.iter().map(|q| to_screen(p(q[0], q[1]))).collect();
+                            painter.add(Shape::line(pts, Stroke::new(width, color.gamma_multiply(0.8))));
+                        }
+                        continue;
+                    }
                     let pts: Vec<Pos2> = points.iter().map(face).collect();
                     painter.add(Shape::line(pts, Stroke::new(width, color.gamma_multiply(0.8))));
                 }
@@ -774,6 +783,57 @@ impl PanelUi {
         nearest_on(segments, |_, v| Some(face_xy(prj, &pos, ei, self.face, v)), q)
     }
 
+    /// The swing frame the end `k` of a route is on, with the enclosure of the frame.
+    fn frame_of_end<'a>(prj: &'a Project, it: &routing3d::RoutedItem, k: usize) -> Option<(usize, &'a panel::MountingPlane)> {
+        let end = &it.ends[k];
+        let ei = end.enclosure?;
+        let e = prj.layout.enclosures.get(ei)?;
+        let pl = panel::plane_of(e, e.item(end.item?)?.face)?;
+        (pl.kind == panel::PlaneKind::SwingFrame).then_some((ei, pl))
+    }
+
+    /// A stretch of a route (`points`, layout coordinates; `ends`: it begins at the
+    /// first end of the route, it stops at its last one) as it lies while the swing
+    /// frames are swung out: from an end on a frame to where the route crosses the
+    /// hinge of that frame it turns with the frame, a route between two devices on one
+    /// frame as a whole. Unchanged while the frames are in.
+    pub(super) fn swung_with_frames(&self, prj: &Project, pos: &[[f32; 3]], it: &routing3d::RoutedItem, points: &[[f32; 3]], ends: (bool, bool)) -> Vec<[f32; 3]> {
+        if self.frame_angle.abs() < 1e-4 || points.is_empty() {
+            return points.to_vec();
+        }
+        let frames = [Self::frame_of_end(prj, it, 0).filter(|_| ends.0), Self::frame_of_end(prj, it, 1).filter(|_| ends.1)];
+        let turn = |(ei, pl): (usize, &panel::MountingPlane), q: [f32; 3]| {
+            let hinge = super::frame_hinge(&prj.layout.enclosures[ei], pl);
+            add(super::frame_swing(hinge, self.frame_angle, sub(q, pos[ei])), pos[ei])
+        };
+        if let [Some(a), Some(b)] = frames {
+            if a.1.id == b.1.id {
+                return points.iter().map(|q| turn(a, *q)).collect();
+            }
+        }
+        let n = points.len();
+        let mut out = points.to_vec();
+        for (k, frame) in frames.into_iter().enumerate() {
+            let Some(frame) = frame else { continue };
+            let e = &prj.layout.enclosures[frame.0];
+            let end = points[if k == 0 { 0 } else { n - 1 }];
+            let hinge = add(panel::planes::hinge_point(e, frame.1, end[1] - pos[frame.0][1]), pos[frame.0]);
+            let at = (0..n).min_by(|&i, &j| dist(points[i], hinge).total_cmp(&dist(points[j], hinge))).unwrap_or(0);
+            for i in if k == 0 { 0..at } else { at + 1..n } {
+                out[i] = turn(frame, points[i]);
+            }
+        }
+        out
+    }
+
+    /// The stretches of a route ([`routing3d::RoutedItem::stretches`]) as they lie while
+    /// the swing frames are swung out ([`Self::swung_with_frames`]).
+    fn swung_stretches(&self, prj: &Project, pos: &[[f32; 3]], it: &routing3d::RoutedItem) -> Vec<(Option<usize>, Vec<[f32; 3]>)> {
+        let stretches = it.stretches();
+        let last = stretches.len().saturating_sub(1);
+        stretches.into_iter().enumerate().map(|(s, (leg, points))| (leg, self.swung_with_frames(prj, pos, it, points, (s == 0, s == last)))).collect()
+    }
+
     /// Lines of the 3D routing in view coordinates (`to_view`: layout to view
     /// coordinates, through a room for points of the room): routing paths and reservations of the enclosures shown, the routed
     /// cables and tubes, and the wires when they are routed in 3D.
@@ -844,7 +904,7 @@ impl PanelUi {
             // Leg by leg; legs through an enclosure not shown are left out, legs shown one
             // after the other are one line through the cable gland or wall penetration
             // between them, bent there with the route's bend radius.
-            let stretches = it.stretches();
+            let stretches = self.swung_stretches(prj, &pos, it);
             let radii = it.stretch_radii();
             let radius = it.radii.iter().copied().fold(0.0, f32::max);
             let last = stretches.len().saturating_sub(1);
@@ -858,7 +918,7 @@ impl PanelUi {
                 // In a cabinet the mounting plate is behind it: how far it lies in front.
                 let in_room = leg.is_some_and(|k| prj.layout.enclosures[k].is_room());
                 let cabinet = |q: &[f32; 3]| it.enclosures.iter().copied().find(|&k| !prj.layout.enclosures[k].is_room() && q[0] >= pos[k][0] && q[0] <= pos[k][0] + prj.layout.enclosures[k].width);
-                let front = points.iter().filter_map(|q| cabinet(q).map(|k| q[2] - pos[k][2] - PLATE_Z)).fold(f32::INFINITY, f32::min);
+                let front = points.iter().filter_map(|q| cabinet(q).map(|k| q[2] - pos[k][2] - prj.layout.enclosures[k].mounting_z())).fold(f32::INFINITY, f32::min);
                 let (rest, below) = match points.first() {
                     Some(q) if !in_room && front.is_finite() => (norm(sub(to_view(leg, [q[0], q[1], q[2] + 1.0]), to_view(leg, *q))), front - it.diameter / 2.0 - PLATE_CLEAR),
                     _ => ([0.0; 3], f32::INFINITY),
@@ -1184,6 +1244,7 @@ impl PanelUi {
         let e = &mut prj.layout.enclosures[ei];
         let mut remove = None;
         let mut select = None;
+        let plate_z = e.mounting_z();
         for path in &mut e.paths {
             let selected = self.selected_object == Some(path.id);
             ui.horizontal(|ui| {
@@ -1216,9 +1277,9 @@ impl PanelUi {
                     ui.add(egui::DragValue::new(&mut path.width).speed(1.0).range(5.0..=500.0).clamp_existing_to_range(false).suffix(" mm"));
                     ui.end_row();
                     ui.label(tr("Height above the plate"));
-                    let mut z = path.points.first().map(|q| q[2] - PLATE_Z).unwrap_or(0.0);
+                    let mut z = path.points.first().map(|q| q[2] - plate_z).unwrap_or(0.0);
                     if ui.add(egui::DragValue::new(&mut z).speed(1.0).range(0.0..=2000.0).clamp_existing_to_range(false).suffix(" mm")).changed() {
-                        path.points.iter_mut().for_each(|q| q[2] = PLATE_Z + z);
+                        path.points.iter_mut().for_each(|q| q[2] = plate_z + z);
                     }
                     ui.end_row();
                     ui.label(tr("Reserve"));

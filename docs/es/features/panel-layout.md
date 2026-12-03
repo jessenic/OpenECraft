@@ -1151,6 +1151,73 @@ postal o localidad), `grid_requirements`, `import_grid_profiles`,
 `plan_meter_cabinet`, `generate_meter_cabinet`; la línea de comandos empieza un proyecto
 con `new_project --wizard`.
 
+## Planos de montaje
+
+Además de su placa de montaje, su puerta y sus paredes, un armario admite **planos de
+montaje**: chapas en su interior que llevan dispositivos, carriles de montaje,
+canaletas, sistemas de barras y recortes por sus dos lados (*Espacio de montaje › Ver
+› Planos de montaje*, la sección *Planos de montaje* en las propiedades de la
+envolvente, los comandos `add_mounting_plane`, `set_mounting_plane`,
+`remove_mounting_plane` y `list_mounting_planes`).
+
+- Una **placa sobre separadores** está delante de la cara a la que es paralela (la placa
+  de montaje, un lateral, la pared trasera, el techo o el fondo), a la distancia de sus
+  separadores. Están cerca de sus esquinas y a lo largo de sus bordes, a 500 mm como
+  máximo entre sí, y figuran en la lista de materiales: el separador M6 del catálogo
+  con la longitud de la distancia (`GEN.STANDOFF-M6X50`, de 10 a 200 mm) mientras no se
+  indique otro artículo. Sus taladros M6 figuran en el patrón de taladrado de la cara
+  que hay debajo y en el de la placa.
+- Una **pared de separación** está fijada a las paredes que la rodean y divide el
+  armario: una chapa paralela a un lateral entre dos compartimentos, o una bandeja
+  paralela al fondo.
+- Un **bastidor pivotante** es paralelo al frente y tiene las bisagras en su borde
+  izquierdo o derecho. La comprobación notifica un bastidor que no puede girar hacia
+  fuera porque su borde libre, o un dispositivo de su parte trasera, chocaría con el
+  lateral del armario. *Espacio de montaje › Mostrar › Bastidores pivotantes fuera*
+  gira los bastidores hacia fuera del armario abierto en la vista 3D, con lo montado en
+  ellos y sus hilos hasta la bisagra.
+- Las herramientas *Espacio de montaje › Dibujar › Placa sobre separadores*, *Pared de
+  separación* y *Bastidor pivotante* colocan un plano con el ratón: en la vista 3D, un
+  clic en la placa de montaje, una pared, el techo o el fondo del armario coloca el
+  plano delante de esa cara (su contorno sigue al puntero); en una vista frontal, un
+  clic lo coloca paralelo a la cara mostrada. Un clic en la chapa de un plano en la
+  vista 3D lo selecciona y muestra sus tiradores: el cuadrado de su centro lo mueve a lo
+  largo de la cara a la que es paralelo, el tirador de delante ajusta su distancia y los
+  tiradores de sus bordes su tamaño, en pasos de la rejilla de ajuste; *Supr* elimina el
+  plano con lo que lleva montado.
+- Cada lado de un plano es una cara propia con su vista frontal, vista sobre la chapa
+  como la placa de montaje (*visto de frente*, *visto desde atrás*, *visto desde la
+  izquierda*, …); en la línea de comandos los lados del primer plano son `plane1a` y
+  `plane1b`. Todo lo que admite la placa de montaje funciona allí: los dispositivos se
+  ajustan a los carriles, las herramientas dibujan carriles, canaletas, sistemas de
+  barras y recortes. Los elementos conservan su sitio en la chapa cuando el plano se
+  mueve o cambia de tamaño y se van con él cuando se quita. La vista de la cara a la que
+  un plano es paralelo muestra su contorno a trazos, con su nombre; la vista de un
+  lado muestra los hilos y cables que discurren por ese lado.
+- La chapa se dibuja en la vista 3D y se exporta con el armario, con sus recortes como
+  aberturas. Es una chapa del patrón de taladrado y de los datos NC (`plane1`): los
+  taladros y recortes de sus dos lados, los de su parte trasera reflejados.
+- La comprobación notifica un plano que sobresale del armario, planos que se
+  atraviesan, un elemento de otra cara que penetra en una chapa, un dispositivo
+  demasiado profundo para el espacio que hay delante de su lado o demasiado cerca del
+  borde de la chapa, y un plano en el espacio de servicio de un dispositivo de la placa
+  de montaje.
+- **Los hilos y los cables** hacia un dispositivo situado en un plano se tienden en 3D
+  de punto de conexión a punto de conexión: alrededor del borde de la chapa o por un
+  recorte en ella, nunca a través de la chapa ni de un separador, y por las canaletas
+  del plano, de la placa de montaje y de las paredes. Sus longitudes son las de esos
+  caminos. Un hilo o cable entre un bastidor pivotante y el armario pasa junto a la
+  bisagra del bastidor y recibe allí un bucle de 150 mm; si no hay sitio junto a la
+  bisagra, el tendido lo indica. Un hilo de la puerta a un plano discurre por la puerta
+  y sobre su bisagra como todo hilo de la puerta, y desde la placa de montaje atraviesa
+  el espacio hasta el plano. Los hilos entre dos dispositivos de la placa de montaje se
+  tienden como antes.
+
+Los planos son paralelos a una cara del armario; las salas y los conjuntos de montaje
+abiertos no tienen ninguno. Un proyecto con planos de montaje se escribe en el formato
+de archivo más reciente, que las versiones anteriores no pueden leer. El ejemplo *Armario con una placa sobre separadores* muestra
+un relé en una placa delante de la placa de montaje, con los hilos entre los dos niveles.
+
 ## Racks de 19 pulgadas
 
 El sistema de envolventes *Rack de 19 pulgadas* (`rack19`, *Espacio de montaje › Nueva
@@ -1174,6 +1241,15 @@ frontal y en la página de distribución de montaje.
   montaje (necesitan una bandeja o una placa de montaje). El informe *Ocupación del rack
   de 19 pulgadas* (y `list_racks`) enumera las piezas de cada rack desde arriba con sus
   unidades y profundidades, y las unidades libres.
+- **Por detrás:** con la pared trasera del rack mostrada (*Espacio de montaje › Ver ›
+  Paredes › Pared trasera*), *Insertar › Pieza de 19 pulgadas* monta la pieza en los
+  perfiles traseros (comando `mount_in_rack` con `side` `rear`): su panel frontal sobre
+  la parte trasera de los perfiles traseros, su cuerpo hacia delante. La vista de la
+  pared trasera muestra los perfiles traseros con las unidades. Las unidades de los dos
+  lados se ocupan por separado; las piezas de ambos lados que se encuentran en la
+  profundidad del rack son colisiones, y la ocupación del rack enumera la parte trasera
+  después de la delantera. Los carriles de montaje y las canaletas para la parte
+  trasera van en la pared trasera, en las paredes laterales o en un plano de montaje.
 - Los racks se acoplan en alineaciones y se sitúan en salas como los demás armarios.
 
 ## Tendido 3D

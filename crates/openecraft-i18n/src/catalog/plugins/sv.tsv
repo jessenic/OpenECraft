@@ -3,6 +3,7 @@
 1: the upper / left end of the line goes across to the right / lower arm · 2: to the left / upper arm (default 2)	1: linjens övre / vänstra ände går tvärs över till höger / nedre arm · 2: till vänster / övre arm (standard 2)
 A cable definition needs a start and an end point	En kabeldefinition kräver en start- och en slutpunkt
 A copper bar needs at least one segment	En kopparskena behöver minst ett avsnitt
+A mounting plane cannot be parallel to {}	Ett monteringsplan kan inte vara parallellt med {}
 A new formula {} needs its formula	En ny formel {} behöver sin formel
 A page named {} already exists	Det finns redan en sida med namnet {}
 A page needs a name	En sida behöver ett namn
@@ -23,6 +24,7 @@ Adds a cable gland of its size for every cable that leaves an enclosure and find
 Adds a cable passage to the right neighbour: round cutouts facing each other in both side walls; wires between the enclosures run through it	Lägger till en kabelgenomföring till grannen till höger: runda urtag mitt emot varandra i båda sidoväggarna; ledningar mellan kapslingarna går genom den
 Adds a configurator rule: insert a page macro when the condition holds	Lägger till en konfiguratorregel: infoga ett sidmakro när villkoret är uppfyllt
 Adds a control point to the route of a wire, cable or tube where it runs nearest to the point given: the route is led through its control points, keeping its bend radius and clear of everything	Lägger till en stödpunkt i dragningen av en ledning, kabel eller ett rör där den går närmast den angivna punkten: dragningen går genom sina stödpunkter, behåller sin böjradie och hålls fri från allt
+Adds a mounting plane to a cabinet: a plate on stand-offs, a partition or a swing frame that carries devices, rails and cable ducts on both sides (faces plane1a, plane1b, ...)	Lägger till ett monteringsplan i ett skåp: en plåt på distanser, en skiljevägg eller en svängram som bär apparater, skenor och kabelkanaler på båda sidor (ytor plane1a, plane1b, ...)
 Adds a node of the field route network (junction, penetration, where an enclosure or device is reached)	Lägger till en nod i kabelvägsnätet (förgrening, genomföring, där en kapsling eller apparat nås)
 Adds a page	Lägger till en sida
 Adds a planned device to a segment or changes it	Lägger till en planerad apparat i ett segment eller ändrar den
@@ -118,6 +120,7 @@ Changes position, face, fastening or anchors of a panel item	Ändrar position, y
 Changes the device, connection and terminal tables	Ändrar apparat-, förbindelse- och plinttabellerna
 Changes the level of a kind of message (code as shown by check)	Ändrar nivån för en meddelandetyp (kod som den visas av check)
 Changes the name and description of the open project as a template (save_project_template saves it)	Ändrar namn och beskrivning för det öppna projektet som mall (save_project_template sparar den)
+Changes the name, place, size, kind or parts of a mounting plane; what is mounted on it moves with it	Ändrar namn, plats, storlek, typ eller artiklar för ett monteringsplan; det som är monterat på det följer med
 Changes the properties of a wire	Ändrar egenskaperna för en ledning
 Changes the system, size and components of an enclosure (plinth, bayed sides, gland plate); anchored items follow	Ändrar system, storlek och komponenter för en kapsling (sockel, sammanbyggda sidor, genomföringsplåt); förankrade objekt följer med
 Check {} failed: {}	Kontrollen {} misslyckades: {}
@@ -244,6 +247,7 @@ Distance between power and signal or fluid in mm	Avstånd mellan kraft och signa
 Distance from devices, rails and busbars in mm	Avstånd från apparater, skenor och samlingsskenor i mm
 Distance from row to row on a flat roof or freestanding in mm (0: free of shade in winter)	Avstånd från rad till rad på ett platt tak eller markmonterat i mm (0: skuggfritt på vintern)
 Distance from the face in mm (rails: standoff height)	Avstånd från ytan i mm (skenor: distanshöjd)
+Distance from the face it is parallel to in mm (the length of the stand-offs)	Avstånd från ytan det är parallellt med, i mm (distansernas längd)
 Distance in X (mm)	Avstånd i X (mm)
 Distance in Y (mm)	Avstånd i Y (mm)
 Distance of devices to cable ducts	Apparaternas avstånd till kabelkanaler
@@ -271,6 +275,7 @@ Earth electrode: its name	Jordtag: dess namn
 Earth rod: its length, mm (default 3000)	Jordspett: dess längd, mm (standard 3000)
 Earth rod: x of its place in the floor plan of the building, mm	Jordspett: x för dess plats i byggnadens planritning, mm
 Earth rod: z of its place in the floor plan of the building, mm	Jordspett: z för dess plats i byggnadens planritning, mm
+Edge a swing frame is hinged at, seen from the front: left or right	Kant där en svängram är gångjärnsupphängd, sett framifrån: left eller right
 Edge length of the routing grid in mm	Kantlängd för dragningsrutnätet i mm
 Edge the door is hinged at, seen from the front: left or right	Kanten där dörren är hängd, sett framifrån: left eller right
 Electrical device tags separated by commas or blanks (empty = remove the links)	Elektriska apparatbeteckningar åtskilda med kommatecken eller blanksteg (tomt = ta bort länkarna)
@@ -297,8 +302,9 @@ Explain a page	Förklara en sida
 Explains the circuits and devices of a page	Förklarar kretsarna och apparaterna på en sida
 Export name as shown by list_exports	Exportnamn som det visas av list_exports
 Exports the project in a format of list_exports; binary formats (dwg, jt) need an output file	Exporterar projektet i ett format från list_exports; binära format (dwg, jt) kräver en utdatafil
+Face the plane is parallel to: plate, left, right, rear, roof or bottom (a swing frame: plate)	Yta som planet är parallellt med: plate, left, right, rear, roof eller bottom (en svängram: plate)
 Face: plate, door, left, right, rear, roof or bottom	Yta: plate, door, left, right, rear, roof eller bottom
-Face: plate, door, left, right, rear, roof or bottom; door_left and door_right for the leaves of a double door	Yta: plate, door, left, right, rear, roof eller bottom; door_left och door_right för bladen på en dubbeldörr
+Face: plate, door, left, right, rear, roof or bottom; door_left and door_right for the leaves of a double door; plane1, plane2, ... for the sheets of the mounting planes	Yta: plate, door, left, right, rear, roof eller bottom; door_left och door_right för bladen i en dubbeldörr; plane1, plane2, ... för monteringsplanens plåtar
 Field plan: nodes, segments, outlines, routes, bonds and accessories	Fältplan: noder, avsnitt, konturer, kabelvägar, potentialutjämning och tillbehör
 Figure	Nyckeltal
 File to write (xlsx)	Fil som ska skrivas (xlsx)
@@ -434,6 +440,7 @@ Largest difference between hole and tool, mm	Största skillnad mellan hål och v
 Leaves of a double door: their widths from the left, e.g. 275 + 525 (with left or right after a width for its hinge), or their number for leaves of equal width; empty or 1 for one leaf	Dörrblad i en pardörr: deras bredder från vänster, t.ex. 275 + 525 (med left eller right efter en bredd för dess gångjärn), eller deras antal för lika breda blad; tomt eller 1 för ett blad
 Left edge from the left end of the wall (seen from inside) in mm	Vänster kant från väggens vänstra ände (sett inifrån) i mm
 Left edge in mm	Vänsterkant i mm
+Left edge in the coordinates of the face it is parallel to, mm	Vänsterkant i koordinaterna för ytan det är parallellt med, mm
 Left edge on the face in mm	Vänsterkant på ytan i mm
 Left edge on the mounting plate in mm	Vänsterkant på monteringsplåten i mm
 Left side bayed (no side panel)	Vänster sida sammanbyggd (ingen sidovägg)
@@ -478,6 +485,7 @@ Lists the hoses and pipes (connections between fluid ports) with medium, nominal
 Lists the items of the panel layout in mounting order with place, size, part and mounting state	Listar skåplayoutens objekt i monteringsordning med plats, storlek, artikel och monteringsstatus
 Lists the labeling schemes for marking programs (built-in and of the project) and the selected one	Listar märkningsschemana för märkningsprogram (inbyggda och projektets) och det valda
 Lists the letter-code classes with the letters of their symbols and their code in the project's scheme	Listar bokstavskodsklasserna med symbolernas bokstäver och deras kod i projektets schema
+Lists the mounting planes of the cabinets with their faces, sheets and stand-offs	Listar skåpens monteringsplan med deras ytor, plåtar och distanser
 Lists the page templates (built-in and the project's own)	Listar sidmallarna (inbyggda och projektets egna)
 Lists the pages of the project	Listar projektets sidor
 Lists the placement schemes with their properties and the number of symbols using them	Listar placeringsschemana med deras egenskaper och antalet symboler som använder dem
@@ -543,6 +551,7 @@ Middle of the PV array in the floor plan of the building (freestanding: in the p
 Milling feed, mm/min	Fräsmatning, mm/min
 Mirror the symbol	Spegelvänd symbolen
 Mounting height above the floor in mm (default: that of the part)	Monteringshöjd över golvet i mm (standard: artikelns)
+Mounting plane: its name or its number in the cabinet (1 is the first)	Monteringsplan: dess namn eller dess nummer i skåpet (1 är det första)
 Mounting plate size as width and height; empty object restores the centred plate	Monteringsplåtens storlek som bredd och höjd; ett tomt objekt återställer den centrerade plåten
 Mounting size must contain a positive width and height	Monteringsstorleken måste innehålla en positiv bredd och höjd
 Moves a control point of the route of a wire, cable or tube; the routing reports an error where the route cannot be led through it	Flyttar en stödpunkt i dragningen av en ledning, kabel eller ett rör; dragningen rapporterar ett fel där den inte kan dras genom den
@@ -564,6 +573,7 @@ Name of the customer rule set to remove	Namn på kundregelverket som ska tas bor
 Name of the frame	Ramens namn
 Name of the machine	Maskinens namn
 Name of the main earthing terminal	Huvudjordningsskenans namn
+Name of the mounting plane	Monteringsplanets namn
 Name of the page	Sidans namn
 Name of the placeholder, e.g. POWER_KW for {POWER_KW}: letters, digits and _	Platshållarens namn, t.ex. POWER_KW för {POWER_KW}: bokstäver, siffror och _
 Name of the prompt	Promptens namn
@@ -712,6 +722,7 @@ Part number of the carrier (per metre)	Kabelbärarens artikelnummer (per meter)
 Part number of the conductor (per metre)	Ledarens artikelnummer (per meter)
 Part number of the downstream device	Artikelnummer för den underordnade apparaten
 Part number of the hose / tube / pipe	Artikelnummer för slangen / röret / rörledningen
+Part number of the stand-offs of a plate; empty: the stand-off of the catalog as long as the distance	Artikelnummer för en plåts distanser; tomt: katalogens distans med avståndets längd
 Part number of the upstream device	Artikelnummer för den överordnade apparaten
 Part number, e.g. GEN.LMP-GN-24	Artikelnummer, t.ex. GEN.LMP-GN-24
 Part number, e.g. GEN.SOCKET-F-UP, GEN.SW-ONOFF-UP, GEN.LAMP-CEILING-LED, GEN.JBOX-UP, GEN.SOCKET-CEE-16-5P	Artikelnummer, t.ex. GEN.SOCKET-F-UP, GEN.SW-ONOFF-UP, GEN.LAMP-CEILING-LED, GEN.JBOX-UP, GEN.SOCKET-CEE-16-5P
@@ -818,6 +829,7 @@ Remove the scheme from the project	Ta bort schemat från projektet
 Remove unused definitions (default: false)	Ta bort oanvända definitioner (standard: false)
 Removes a control point of the route of a wire, cable or tube, or all of them	Tar bort en stödpunkt i dragningen av en ledning, kabel eller ett rör, eller alla
 Removes a copper bar	Tar bort en kopparskena
+Removes a mounting plane with everything mounted on it	Tar bort ett monteringsplan med allt som är monterat på det
 Removes a node (with its segments and places), segment, place, outline, bonding conductor or accessory	Tar bort en nod (med dess avsnitt och placeringar), ett avsnitt, en placering, en kontur, en potentialutjämningsledare eller ett tillbehör
 Removes a parameter or formula of the template	Tar bort en parameter eller formel i mallen
 Removes a planned device from a segment	Tar bort en planerad apparat från ett segment
@@ -931,6 +943,7 @@ Shows the rules of the 3D routing and changes those given: grid, clearance, free
 Shows the rules of the field cable planning and changes those given	Visar reglerna för fältkabelplaneringen och ändrar de angivna
 Shows the settings of the project check: checks switched off, changed message levels and accepted messages	Visar inställningarna för projektkontrollen: avstängda kontroller, ändrade meddelandenivåer och godkända meddelanden
 Side of the plug the cable leaves: socket or pin (default: socket)	Kontaktens sida där kabeln går ut: socket eller pin (standard: socket)
+Side of the rack the part is mounted from: front (default) or rear (on the rear rails)	Sida av racket som delen monteras från: front (standard) eller rear (på de bakre profilerna)
 Side the connection comes from: left, right, up or down (default up)	Sidan förbindelsen kommer från: left, right, up eller down (standard up)
 Single-line diagrams	Enlinjescheman
 Single-line pages and their multi-line counterparts	Enlinjesidor och deras motsvarigheter i flerlinjeutförande
@@ -1043,6 +1056,7 @@ Title block of the pages with this frame that do not choose one; empty: the proj
 Title block to start from when it is new (default: Standard)	Namnruta att utgå från när den är ny (standard: Standard)
 Tools, e.g. D4.2 T1; M5 T21; F10 T30; R22.5 T101; Q92x92 T120	Verktyg, t.ex. D4.2 T1; M5 T21; F10 T30; R22.5 T101; Q92x92 T120
 Top edge in mm	Överkant i mm
+Top edge in the coordinates of the face it is parallel to, mm	Överkant i koordinaterna för ytan det är parallellt med, mm
 Top edge on the face in mm	Överkant på ytan i mm
 Top edge on the mounting plate in mm	Överkant på monteringsplåten i mm
 Translated line	Översatt rad
@@ -1079,6 +1093,7 @@ Unknown insulation: {}	Okänd isolering: {}
 Unknown jump style: {}	Okänd hoppstil: {}
 Unknown jumper kind: {}	Okänd bygeltyp: {}
 Unknown jumping wire: {}	Okänd hoppande ledning: {}
+Unknown kind of mounting plane: {}	Okänd typ av monteringsplan: {}
 Unknown kind: {}	Okänd typ: {}
 Unknown labels: {}	Okända etiketter: {}
 Unknown level: {}	Okänd nivå: {}
@@ -1106,6 +1121,7 @@ Unknown segment: {}	Okänt avsnitt: {}
 Unknown separator: {}	Okänd avgränsare: {}
 Unknown setting: {}	Okänd inställning: {}
 Unknown shield ends: {}	Okända skärmändar: {}
+Unknown side of a rack: {} (front or rear)	Okänd sida av ett rack: {} (front eller rear)
 Unknown side {} (socket or pin)	Okänd sida {} (socket eller pin)
 Unknown side: {}	Okänd sida: {}
 Unknown state: {}	Okänd status: {}
@@ -1192,7 +1208,9 @@ node, segment, place, outline, bond or accessory	node, segment, place, outline, 
 numbers or letters	numbers eller letters
 parallel (on roof hooks), tilted or east_west (flat roofs); freestanding: ground (on posts)	parallel (på takkrokar), tilted (lutat) eller east_west (öst-väst, platta tak); markmonterat: ground (på stolpar)
 per_section (default: a number once per section) or per_designation (&EFS/1 and &EMA/1)	per_section (standard: ett nummer en gång per avsnitt) eller per_designation (&EFS/1 och &EMA/1)
+plate (on stand-offs), partition or swing_frame	plate (på distanser), partition eller swing_frame
 plate, door, left, right, rear, roof or bottom	plate, door, left, right, rear, roof eller bottom
+plate, door, left, right, rear, roof, bottom or a side of a mounting plane (plane1a, plane1b)	plate, door, left, right, rear, roof, bottom eller en sida av ett monteringsplan (plane1a, plane1b)
 plug_in, saddle or wire	plug_in, saddle eller wire
 profinet, ethercat, ethernet_ip, profibus_dp, modbus_tcp or canopen	profinet, ethercat, ethernet_ip, profibus_dp, modbus_tcp eller canopen
 project, page, device, function, terminal, plc or cable	project, page, device, function, terminal, plc eller cable
@@ -1217,6 +1235,7 @@ z of the foot of the rod in the floor plan of the building, mm	z för stavens fo
 {} exists already: pass merge to make both one identifier	{} finns redan: ange merge för att slå ihop båda till en beteckning
 {} has no enclosure bayed to its right side	{} har ingen kapsling sammanbyggd på sin högra sida
 {} has no enclosure system; give one	{} har inget kapslingssystem; ange ett
+{} has no mounting plane {}	{} har inget monteringsplan {}
 {} is a built-in frame; give the frame a new name	{} är en inbyggd ram; ge ramen ett nytt namn
 {} is a built-in title block; give the title block a new name	{} är en inbyggd namnruta; ge namnrutan ett nytt namn
 {} is a room already	{} är redan ett rum

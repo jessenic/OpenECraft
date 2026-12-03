@@ -1011,6 +1011,66 @@ operator without a profile), `grid_operators` (also by postcode or town),
 `parts_company_forms --library grid_operators`, `plan_meter_cabinet`,
 `generate_meter_cabinet`; the command line starts a project with `new_project --wizard`.
 
+## Mounting planes
+
+Beside its mounting plate, its door and its walls a cabinet takes **mounting planes**:
+sheets inside it that carry devices, mounting rails, cable ducts, busbars and cutouts on
+both of their sides (*Layout space › View › Mounting planes*, the section *Mounting
+planes* in the properties of the enclosure, commands `add_mounting_plane`,
+`set_mounting_plane`, `remove_mounting_plane` and `list_mounting_planes`).
+
+- A **plate on stand-offs** stands in front of the face it is parallel to (the mounting
+  plate, a side, the rear wall, the roof or the bottom) at the distance of its
+  stand-offs. They stand near its corners and along its edges no more than 500 mm
+  apart and are in the bill of materials: the M6 stand-off of the catalog as long as
+  the distance (`GEN.STANDOFF-M6X50`, 10 to 200 mm) unless another part is set. Their
+  M6 holes are in the drilling pattern of the face under them and in that of the plate.
+- A **partition** is fixed to the walls around it and divides the cabinet: a sheet
+  parallel to a side between two compartments, or a shelf parallel to the bottom.
+- A **swing frame** is parallel to the front and hinged at its left or its right edge.
+  The check reports a frame that cannot swing out because its free edge, or a device on
+  its back, would hit the side of the cabinet. *Layout space › Show › Swing frames out*
+  swings the frames out of the open cabinet in the 3D view, with what is mounted on
+  them and their wires up to the hinge.
+- The tools *Layout space › Draw › Plate on stand-offs*, *Partition* and *Swing frame*
+  place a plane with the mouse: in the 3D view a click on the mounting plate, a wall,
+  the roof or the bottom of the cabinet puts the plane in front of that face (its
+  outline follows the pointer), in a front view a click puts it parallel to the face
+  shown. A click on the sheet of a plane in the 3D view selects it and shows its
+  grips: the square in its middle moves it along the face it is parallel to, the grip
+  in front of it sets its distance and the grips on its edges its size, in steps of
+  the snap grid; *Del* removes the plane with what is mounted on it.
+- Each side of a plane is a face of its own with its front view, seen onto the sheet
+  like the mounting plate (*from the front*, *from behind*, *from the left*, …); on the
+  command line the sides of the first plane are `plane1a` and `plane1b`. Everything the
+  mounting plate takes works there: devices snap onto rails, the tools draw rails,
+  ducts, busbars and cutouts. The items keep their place on the sheet when the plane is
+  moved or resized and go with it when it is removed. The view of the face a plane is
+  parallel to shows its outline dashed, with its name; the view of a side shows the
+  wires and cables that run at that side.
+- The sheet is drawn in the 3D view and exported with the cabinet, its cutouts as
+  openings. It is one sheet of the drilling pattern and of the NC data (`plane1`): the
+  holes and cutouts of both of its sides, those of its back mirrored.
+- The check reports a plane that reaches outside the cabinet, planes that run into each
+  other, an item of another face that reaches into a sheet, a device too deep for the
+  room in front of its side or too close to the edge of the sheet, and a plane in the
+  service space of a device on the mounting plate.
+- **Wires and cables** to a device on a plane are routed in 3D from connection point to
+  connection point: round the edge of the sheet or through a cutout in it, never through
+  the sheet or a stand-off, and in the cable ducts of the plane, the mounting plate and
+  the walls. Their lengths are those of these ways. A wire or cable between a swing
+  frame and the cabinet is led past the hinge of the frame and gets a loop of 150 mm
+  there; where there is no room beside the hinge the routing says so. A wire from the
+  door to a plane runs along the door and over its hinge like every wire of the door,
+  and from the mounting plate on through the space to the plane. Wires between two
+  devices on the mounting plate are laid as before.
+
+Planes are parallel to a face of the cabinet; rooms and open mounting assemblies have
+none. A project with mounting planes is written in the newest file format, which
+versions before them cannot read. The example
+*Cabinet with a plate on stand-offs* shows a relay on a plate in front of the mounting
+plate with the wires between the two levels.
+
 ## 19-inch racks
 
 The enclosure system *19-inch rack* (`rack19`, *Layout space › New enclosure*, command
@@ -1031,6 +1091,14 @@ bottom beside the rails in the front view and on the mounting layout page.
   and, as a hint, other parts on the mounting level (they need a shelf or a mounting
   plate). Report *19-inch rack elevation* (and `list_racks`) lists the parts of every
   rack from the top with their units and depths, and the free units.
+- **From the rear:** with the rear wall of the rack shown (*Layout space › View › Walls
+  › Rear wall*), *Insert › 19-inch part* mounts the part on the rear rails (command
+  `mount_in_rack` with `side` `rear`): its panel on the rear of the rear rails, its body
+  towards the front. The view of the rear wall shows the rear rails with the rack units.
+  The units of the two sides are taken apart; parts of both sides that meet in the
+  depth of the rack are collisions, and the rack elevation lists the rear after the
+  front. Mounting rails and cable ducts for the rear go on the rear wall, on the side
+  walls or on a mounting plane.
 - Racks bay into line-ups and stand in rooms like other cabinets.
 
 ## 3D routing

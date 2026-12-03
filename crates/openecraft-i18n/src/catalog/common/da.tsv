@@ -457,6 +457,7 @@ Part number	Artikelnummer
 Part number already exists	Artikelnummeret findes allerede
 Part picture	Artikelbillede
 Part {}	Artikel {}
+Partition	Skillevæg
 Parts	Artikler
 Parts (CSV, JSON, BMEcat, EPLAN XML, EDZ, ZIP)	Artikler (CSV, JSON, BMEcat, EPLAN XML, EDZ, ZIP)
 Passed	Godkendt
@@ -472,6 +473,8 @@ Pin layout: {}	Benplacering: {}
 Pin side	Benside
 Place	Plads
 Placement scheme	Placeringsskema
+Plate on stand-offs	Plade på afstandsbolte
+Plate standoff	Pladeafstandsbolt
 Plinth	Sokkel
 Plot	Grund
 Plot frame	Plotramme
@@ -640,6 +643,7 @@ Socket side	Bøsningsside
 Solenoid not linked	Magnetspole ikke tilknyttet
 Sort by	Sortér efter
 Source	Kilde
+Stand-offs	Afstandsbolte
 Standard	Standard
 Start	Start
 Start page	Startside
@@ -657,6 +661,7 @@ Summary	Resumé
 Supplier	Leverandør
 Supply	Forsyning
 Supply system	Forsyningsnet
+Swing frame	Svingramme
 Symbol	Symbol
 Symbol key	Symbolnøgle
 Symbolic address	Symbolsk adresse
@@ -783,6 +788,7 @@ the file exists already	filen findes allerede
 this is a folder	dette er en mappe
 yes	ja
 {} ({})	{} ({})
+{} already has a mounting plane {}	{} har allerede et monteringsplan {}
 {} circuits	{} kredse
 {} does not stand on the floor: choose a part marked for floor mounting	{} står ikke på gulvet: vælg en artikel, der er markeret til gulvmontage
 {} exists already	{} findes allerede

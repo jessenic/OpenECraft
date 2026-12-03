@@ -43,6 +43,7 @@ pub static COMMANDS: &[Spec] = &[
             param("rack", Kind::Str, RACK),
             param("device", Kind::Str, tr_const!("Device tag, or a part number for a part without device tag")),
             optional("unit", Kind::Int, tr_const!("Lowest rack unit the part takes, from 1 at the bottom")),
+            optional("side", Kind::Str, tr_const!("Side of the rack the part is mounted from: front (default) or rear (on the rear rails)")),
         ],
         run: mount_in_rack,
     },
@@ -72,20 +73,25 @@ fn rack_index(prj: &Project, name: &str) -> Result<usize, String> {
 
 fn rack_json(prj: &Project, ri: usize) -> Value {
     let e = &prj.layout.enclosures[ri];
-    let parts: Vec<Value> = rack::occupied(e)
-        .into_iter()
-        .filter_map(|(first, n, id)| {
-            let it = e.item(id)?;
-            Some(json!({ "id": id, "unit": first, "units": n, "tag": it.tag, "part": it.part, "depth": it.d }))
-        })
-        .collect();
-    let used: u32 = parts.iter().filter_map(|p| p["units"].as_u64()).sum::<u64>() as u32;
+    let on = |face: panel::Face, side: &str| -> Vec<Value> {
+        rack::occupied_on(e, face)
+            .into_iter()
+            .filter_map(|(first, n, id)| {
+                let it = e.item(id)?;
+                Some(json!({ "id": id, "unit": first, "units": n, "tag": it.tag, "part": it.part, "depth": it.d, "side": side }))
+            })
+            .collect()
+    };
+    let (parts, rear) = (on(panel::Face::Plate, "front"), on(panel::Face::Rear, "rear"));
+    let used = |parts: &[Value]| parts.iter().filter_map(|p| p["units"].as_u64()).sum::<u64>() as u32;
     json!({
         "name": e.name,
         "size": { "width": e.width, "height": e.height, "depth": e.depth },
         "units": panel::rack_units(e),
-        "free": panel::rack_units(e).saturating_sub(used),
+        "free": panel::rack_units(e).saturating_sub(used(&parts)),
+        "free_rear": panel::rack_units(e).saturating_sub(used(&rear)),
         "parts": parts,
+        "rear_parts": rear,
         "problems": panel::validate(prj, e).into_iter().map(|f| f.message).collect::<Vec<_>>(),
     })
 }
@@ -115,10 +121,16 @@ fn add_rack(prj: &mut Project, a: &Args) -> Result<Value, String> {
 fn mount_in_rack(prj: &mut Project, a: &Args) -> Result<Value, String> {
     let ri = rack_index(prj, a.req("rack"))?;
     let unit = int_in(a, "unit", 1, 100)?.map(|u| u as u32);
-    let id = panel::mount_in_rack(prj, ri, a.req("device"), unit)?;
+    let face = match a.str("side").map(|s| s.trim().to_lowercase()).as_deref() {
+        None | Some("front") => panel::Face::Plate,
+        Some("rear") => panel::Face::Rear,
+        Some(other) => return Err(tr_fmt!("Unknown side of a rack: {} (front or rear)", other)),
+    };
+    let id = panel::mount_in_rack_on(prj, ri, a.req("device"), unit, face)?;
     let e = &prj.layout.enclosures[ri];
     let (first, n) = e.item(id).and_then(|it| rack::slot(e, it)).unwrap_or_default();
-    Ok(json!({ "id": id, "unit": first, "units": n, "rack": rack_json(prj, ri) }))
+    let side = if face == panel::Face::Rear { "rear" } else { "front" };
+    Ok(json!({ "id": id, "unit": first, "units": n, "side": side, "rack": rack_json(prj, ri) }))
 }
 
 fn list_racks(prj: &mut Project, a: &Args) -> Result<Value, String> {

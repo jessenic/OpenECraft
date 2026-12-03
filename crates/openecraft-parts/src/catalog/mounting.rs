@@ -288,7 +288,7 @@ pub(super) fn model(p: &Part) -> Option<(Model2d, Mesh3d)> {
             m.face(0.0, 0.0, w, ph, false);
             m.line(w * 0.35, ph, w * 0.65, ph);
         }
-        "Rail standoff" => {
+        "Rail standoff" | "Plate standoff" => {
             m.solid([0.0, 0.0, 0.0], [w, h, d]);
             m.circle(w / 2.0, h / 2.0, w.min(h) * 0.15, false);
         }

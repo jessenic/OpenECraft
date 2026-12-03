@@ -59,10 +59,12 @@ A drag to the side turns the 3D view the other way round	横にドラッグす�
 A drag up or down tilts the 3D view the other way round	上下にドラッグすると 3D ビューが逆向きに傾きます
 A file of the same name in the folder gets a new version (checked out and in), otherwise the file is added	フォルダー内に同名のファイルがある場合は新しいバージョンになり (チェックアウトとチェックイン)、ない場合はファイルが追加されます
 A folder with one small file per page, device and part instead of one project file, for version control such as git	1 つのプロジェクトファイルの代わりに、ページ、機器、部品ごとに小さなファイルを持つフォルダー。git などのバージョン管理用
+A frame behind the door that swings out on its hinges: click the cabinet in the 3D view (or the face shown) to put it in, then drag its grips to move it	扉の後ろでヒンジを軸に開くフレーム: 3D ビューでキャビネット（または表示中の面）をクリックして取り付け、グリップをドラッグして移動します
 A large text across every page, e.g. DRAFT while a revision is being prepared; texts take placeholders, empty: no stamp.	各ページに大きく表示する文字（例: リビジョン準備中の「ドラフト」）。プレースホルダーを使えます。空 = なし。
 A level on top of the highest one	最上階の上の階
 A local file opens locally, a server project is opened on the project server again	ローカルファイルはローカルで開き、サーバープロジェクトはプロジェクトサーバーで再度開きます
 A local file or a project on the project server	ローカルファイルまたはプロジェクトサーバー上のプロジェクト
+A mounting plane on stand-offs: click the mounting plate or a wall of the cabinet in the 3D view (or the face shown) to put it in front of it, then drag its grips to move it	スペーサー上の取付面: 3D ビューでキャビネットの取付板または壁（または表示中の面）をクリックしてその前に配置し、グリップをドラッグして移動します
 A new enclosure of the same part, bayed at this frame	同じ部品の新しい筐体をこのフレームに連結します
 A new enclosure standing in this room	この部屋に置く新しいエンクロージャー
 A new project	新しいプロジェクト
@@ -79,6 +81,7 @@ A reference point at the origin of the plant	設備の原点にある基準点
 A report block generates the pages of a report, e.g. one terminal diagram per strip, and updates them.	レポートブロックはレポートのページ (例: 端子台ごとに 1 つの端子図) を生成し、更新します。
 A schematic page 3.1, 3.2, … after the current page, kept as sub-page when renumbering	現在のページの後に作成される回路図ページ 3.1、3.2、…。再番号付け時もサブページとして維持されます
 A schematic page per planned device with a page macro that is not in the schematic yet (selected segment, otherwise all)	ページマクロを持ち、まだ回路図にない計画済みデバイスごとの回路図ページ (選択したセグメント、選択がない場合はすべて)
+A sheet that divides the cabinet: click a wall, the roof or the bottom in the 3D view (or the face shown) to put it parallel to it, then drag its grips to move it	キャビネットを仕切る板: 3D ビューで壁、天板または底板（または表示中の面）をクリックして平行に配置し、グリップをドラッグして移動します
 A split project (.oecp) is a folder with one small file per page, device, part and embedded file, for version control such as git: File › Save as split project.	分割プロジェクト（.oecp）は、ページ、機器、部品、埋め込みファイルごとに小さなファイルを持つフォルダーで、git などのバージョン管理用です: ファイル › 分割プロジェクトとして保存。
 A split project is a folder of files: the browser cannot open it. Convert it to a project file (.oec) or an archive (.oecz) first.	分割プロジェクトはファイルのフォルダーです。ブラウザーでは開けません。先にプロジェクトファイル（.oec）またはアーカイブ（.oecz）に変換してください。
 A template file to pass on; New › From a template file… starts projects from it	受け渡し用のテンプレートファイル。「新規 › テンプレートファイルから…」でそこからプロジェクトを開始できます
@@ -354,6 +357,7 @@ Choices	選択肢
 Choices (separated by commas)	選択肢 (カンマ区切り)
 Choose	選択
 Choose a baseline, a revision or a project file to compare the project with.	プロジェクトの比較対象として、ベースライン、リビジョン、またはプロジェクトファイルを選択してください。
+Choose a cabinet first: mounting planes divide its inside.	先にエンクロージャーを選択してください: 取付面はその内部を仕切ります。
 Choose a model of the service	サービスのモデルを選択
 Choose a room first: floor-standing parts go on its floor.	まず部屋を選択してください: 床置き部品はその床に設置します。
 Choose another project	別のプロジェクトを選択
@@ -384,6 +388,8 @@ Click on a roof of building {}	建物 {} の屋根をクリックしてくださ
 Click on a wall	壁をクリック
 Click on a wire to place the connection definition point	電線をクリックして接続定義ポイントを配置します
 Click on the 4 mm grid	4 mm グリッド上をクリックします
+Click on the mounting plate, a wall, the roof or the bottom of the cabinet	キャビネットの取付板、壁、天板または底板をクリックします
+Click on the mounting plate, a wall, the roof or the bottom: place the mounting plane in front of it · Esc: stop · drag: orbit · wheel: zoom	取付板、壁、天板または底板をクリック: その前に取付面を配置 · Esc: 終了 · ドラッグ: 回転 · ホイール: ズーム
 Click on the wall: the part goes there at its mounting height	壁をクリック: 部品はその取付高さに置かれます
 Click or window: add to the selection or take out of it	クリックまたは窓：選択に追加または選択から除外
 Click start and end point	始点と終点をクリックします
@@ -663,6 +669,7 @@ Distance	距離
 Distance from devices, rails and busbars	デバイス、レール、ブスバーからの距離
 Distance of signals and fluids from power	信号と流体の動力からの距離
 Distance of the opening from the left end of the wall, seen from inside the room	部屋の内側から見た、壁の左端から開口部までの距離
+Distance of the sheet from the face it is parallel to: the length of the stand-offs of a plate	板と、それが平行になる面との距離: 板のスペーサーの長さ
 Distance to cable ducts	配線ダクトまでの距離
 Distance to the plate edge	取付板の端までの距離
 Distances between classes of items, or classes that may overlap	アイテムのクラス間の距離、または重なってもよいクラス
@@ -714,6 +721,7 @@ Drag the contact image of a selected symbol to place it by hand.	選択したシ
 Drag the contact image of the selected symbol to place it.	選択したシンボルの接点イメージをドラッグして配置します。
 Drag the core designation or the cable tag of the selected wire to place it.	選択した電線の心線記号またはケーブルタグをドラッグして配置します。
 Drag the name or the cross reference of the selected point to place it.	選択したポイントの名前または相互参照をドラッグして配置します。
+Drag the square: move the mounting plane · the grip in front of it: its distance · the grips on its edges: its size · Del: remove it · click elsewhere: deselect	四角をドラッグ: 取付面を移動 · 手前のグリップ: 距離 · 辺のグリップ: サイズ · Del: 削除 · ほかをクリック: 選択解除
 Drag the tag of the selected symbol to place it.	選択したシンボルのタグをドラッグして配置します。
 Drag: orbit · right/middle or Shift+drag: pan · wheel: zoom at the pointer · double-click: look there · W A S D / arrows, Q E: move · click: select	ドラッグ: 回転 · 右/中ボタンまたは Shift でドラッグ: パン · ホイール: ポインター位置でズーム · ダブルクリック: そこを見る · W A S D / 矢印キー、Q E: 移動 · クリック: 選択
 Draw	作図
@@ -771,6 +779,7 @@ Easting, northing	東座標、北座標
 Eaves	軒
 Edge length of the routing grid: smaller is finer and slower	配線グリッドの辺の長さ: 小さいほど精細になり、処理は遅くなります
 Edge the door is hinged at, seen from the front: the 3D view opens the door there and the door wires run over it	正面から見た扉のヒンジ側の端: 3D ビューはそこで扉を開き、扉の配線はそこを通ります
+Edge the swing frame is hinged at, seen from the front: its wires cross to the cabinet there	スイングフレームのヒンジがある端、正面から見て: 電線はそこでエンクロージャーへ渡ります
 Edit in table	表で編集
 Edit in table…	表で編集…
 Edit mode: drag the buildings to their places in the site plan and turn them; a click on a room no longer opens it	編集モード：配置図で建物をその位置へドラッグして回転します。部屋をクリックしても開かなくなります
@@ -995,6 +1004,7 @@ Hide the levels below	下位の階層を隠す
 Highest phase unbalance	最大相不平衡
 Highest voltage (open circuit at the lowest temperature), mean and lowest voltage (at maximum power at the mean and the highest temperature), current at maximum power, peak power	最高電圧（最低温度での開放電圧）、平均・最低電圧（平均・最高温度での最大出力時）、最大出力時の電流、ピーク出力
 Highest: the lowest voltage	最高：最低電圧
+Hinge	ヒンジ
 Holder distance	支持金具の間隔
 Holders on the roof	屋根の支持金具
 Holders on the walls	壁の支持金具
@@ -1165,6 +1175,7 @@ Leave out the ceilings of the rooms and the roofs in the 3D view	3D ビューで
 Leave out the covers of all cable ducts in the 3D view: the wires in them are seen	3D ビューですべての配線ダクトのふたを省略します：中の電線が見えます
 Leave out the modules of the PV arrays in the 3D view: their rails, roof hooks, mounting bases, earthing and cabling are seen	3D ビューで PVアレイのモジュールを非表示にします。レール、屋根フック、架台、接地、配線が見えます
 Leave repeated values of the first column blank	最初の列で繰り返される値を空白にする
+Left / top edge	左 / 上の端
 Left button	左ボタン
 Left edges	左端
 Left leaf	左扉
@@ -1297,6 +1308,7 @@ Mounted on	取付先
 Mounting assistant: the panel items in mounting order with their place and part	取付アシスタント: 盤アイテムを取付順に位置と部品とともに表示
 Mounting clearance side by side; parts add theirs (Clearance left / right)	横方向の取付クリアランス。部品は独自の値を加算します (Clearance left / right)
 Mounting height: {}	取付高さ: {}
+Mounting planes	取付面
 Mounting plate: {} holes, {} cutouts	取付板: 穴 {} 個、切り欠き {} 個
 Mounting system	架台システム
 Mouse	マウス
@@ -1367,6 +1379,8 @@ New page after the current one	現在のページの後に新しいページ
 New page from template	テンプレートから新しいページ
 New page in this section	このセクションに新しいページ
 New pages for every group (strip, plug, cable, device …)	グループ (端子台、プラグ、ケーブル、デバイス …) ごとに新しいページ
+New partition	仕切り板を新規作成
+New plate on stand-offs	スペーサー上の板を新規作成
 New potential	新しい電位
 New project	新しいプロジェクト
 New project from template	テンプレートから新規プロジェクト
@@ -1386,6 +1400,7 @@ New section	新しいセクション
 New stair	新しい階段
 New sub-page	新しいサブページ
 New subsection	新しいサブセクション
+New swing frame	スイングフレームを新規作成
 New tag for {}	{} の新しいタグ
 New token	新しいトークン
 New zone	新しいゾーン
@@ -1644,10 +1659,12 @@ Pane menu	ペインメニュー
 Panel wiring report	盤配線レポート
 Panes	ペイン
 Paper	用紙
+Parallel to	平行にする面
 Parameter	パラメーター
 Parameters	パラメーター
 Parameters are asked for when a project is started from the template; formulas work out further values. Both fill {NAME} in the texts of the project. A page with a condition (REPORTS=yes) is left out when it does not hold.	パラメーターはテンプレートからプロジェクトを開始するときに入力を求められ、数式はさらに値を計算します。どちらもプロジェクトのテキスト内の {NAME} を置き換えます。条件 (REPORTS=yes) のあるページは、条件が成り立たないときに除外されます。
 Parent section	親セクション
+Part number of the stand-offs for the bill of materials; empty: the stand-off of the catalog as long as the distance	部品表用のスペーサーの部品番号。空の場合: 距離と同じ長さのカタログのスペーサー
 Part of the device by position	位置で指定する機器の部品
 Part of the page designation only (=A1+CAB1&EFS/3): devices do not inherit it. Switching it off removes its codes	ページ識別子の一部のみ (=A1+CAB1&EFS/3): デバイスには継承されません。オフにするとそのコードが削除されます
 Part of the profile: generic types or parts from the parts store	プロファイルの部品: 汎用タイプまたは部品ストアの部品
@@ -1721,6 +1738,7 @@ Plant segments with planned devices before the schematic	回路図作成前の�
 Plastic cover	樹脂カバー
 Plastic covers off	樹脂カバーを外す
 Plate outline, holes per diameter, cutouts	板の外形、直径ごとの穴、切り欠き
+Plates on stand-offs, partitions and swing frames inside the cabinet: show one of their sides or add a new one	エンクロージャー内のスペーサー上の板、仕切り板、スイングフレーム: いずれかの側を表示するか、新しく追加します
 Plot boundary	敷地境界
 Plot boundary drawn: {} m²	敷地境界を描きました：{} m²
 Plot boundary drawn: {} m²; outside it: {}	敷地境界を描きました：{} m²。外側：{}
@@ -1860,13 +1878,16 @@ Remove the definition (pages and devices keep the identifier)	定義を削除 (�
 Remove the folder from the database	フォルダーをデータベースから削除
 Remove the language (its translations stay in the dictionary)	言語を削除 (その翻訳は辞書に残ります)
 Remove the macro box (its items stay)	マクロボックスを削除 (アイテムは残ります)
+Remove the mounting plane with everything mounted on it	取付面を、取り付けられているものすべてと一緒に削除
 Remove the value	値を削除
 Remove the {} messages no longer reported	報告されなくなった {} 件のメッセージを削除
 Remove unused	未使用のものを削除
 Remove unused entries	未使用のエントリを削除
 Remove unused project parts	未使用のプロジェクト部品を削除
+Remove {}	{} を削除
 Remove {} old marks	{} 個の古いマークを削除
 Removes the definitions no page or device uses	どのページやデバイスでも使用されていない定義を削除します
+Removes the mounting plane with everything mounted on it	取付面を、取り付けられているものすべてと一緒に削除します
 Removes the option; its content stays in the project	オプションを削除します。その内容はプロジェクトに残ります
 Rename	名前の変更
 Rename device	デバイス名を変更
@@ -2258,8 +2279,10 @@ Suggested texts	推奨テキスト
 Sums the column in a row below the last row of the report	レポートの最終行の下の行で列を合計します
 Supply and conditions	電源供給と条件
 Surge protection	サージ保護
+Swing frames out	スイングフレームを開く
 Swing the enclosure door open or shut (door devices and their wires move with it)	エンクロージャーの扉を開閉します (扉取付機器とその電線も一緒に動きます)
 Swing the enclosure door open or shut (door devices and their wires move with it); the angle is in the menu of a right click	盤の扉を開閉します（扉の機器とその電線も一緒に動きます）。角度は右クリックのメニューにあります
+Swing the swing frames out of the open cabinet or back in: what is mounted on a frame turns with it, its wires up to the hinge	スイングフレームを開いたエンクロージャーから外へ出すか戻します: フレームに取り付けたものは一緒に回り、電線はヒンジまで回ります
 Switch off the check \"{}\"	チェック「{}」をオフにする
 Switched off on this computer ({})	このコンピューターではオフになっています（{}）
 Switches	スイッチ
@@ -2348,6 +2371,7 @@ The element is drawn only when this text with its placeholders is not empty, e.g
 The enclosure or room shown (its name) and its view: a face, the floor plan or 3D	表示中の盤または部屋（その名前）とビュー：面、平面図、または 3D
 The enclosure stands with its left side against the right side of the chosen one; wires run between them through cable passages	エンクロージャーの左側を選択したエンクロージャーの右側に接して設置します。電線はケーブル貫通口を通って両者の間を通ります
 The endpoint cannot start: {}	エンドポイントを開始できません: {}
+The face of the cabinet the sheet is parallel to: its place and its distance are measured on and from that face	板が平行になるエンクロージャーの面: 位置と距離はその面の上で、その面から測ります
 The file could not be imported as parts.	ファイルを部品としてインポートできませんでした。
 The file is none of the formats parts are read from: CSV, JSON, BMEcat, EPLAN XML, EDZ or the ZIP package of an enclosure configurator.	このファイルは、部品を読み込める形式（CSV、JSON、BMEcat、EPLAN XML、EDZ、エンクロージャーコンフィギュレーターの ZIP パッケージ）のいずれでもありません。
 The horizontal wire	水平の配線
@@ -2752,8 +2776,10 @@ x y	x y
 {} PLC function texts updated	{} 件の PLC 機能テキストを更新しました
 {} Vault items found for the project parts	プロジェクト部品の Vault アイテムが {} 件見つかりました
 {} Vault items found: review the changes in the integration window	Vault アイテムが {} 件見つかりました: 統合ウィンドウで変更を確認してください
+{} added	{} を追加しました
 {} added to building {}	{0} を建物 {1} に追加しました
 {} added to device {}	{0} をデバイス {1} に追加しました
+{} added: drag its grips to move it	{} を追加しました: グリップをドラッグして移動します
 {} addresses changed	{} 個のアドレスを変更しました
 {} air-termination rods	突針 {} 本
 {} already exists on the project server.	{} はプロジェクトサーバーに既に存在します。
@@ -2888,6 +2914,7 @@ x y	x y
 {} property definitions with {} values including the indexed ones	プロパティ定義 {} 件、値 {} 件 (インデックス付きの値を含む)
 {} rails	レール {}
 {} records, {} changes, {} conflicts, {} not found in the project	レコード {} 件、変更 {} 件、競合 {} 件、プロジェクトに見つからないもの {} 件
+{} removed	{} を削除しました
 {} renamed: {} pages and devices	{} の名前を変更しました: {} 個のページとデバイス
 {} report pages output to {}	{} ページのレポートページを {} に出力しました
 {} routes frozen	{} 件のルートを固定しました

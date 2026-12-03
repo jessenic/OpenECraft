@@ -213,7 +213,7 @@ pub fn macro_text(prj: &Project) -> String {
                     ("OEC_Tag", text(&it.tag)),
                     ("OEC_Part", text(&it.part)),
                     ("OEC_Enclosure", text(&e.name)),
-                    ("OEC_Face", text(it.face.key())),
+                    ("OEC_Face", text(&e.face_key(it.face))),
                     ("OEC_X", float(it.x)),
                     ("OEC_Y", float(it.y)),
                     ("OEC_Z", float(it.z)),

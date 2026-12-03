@@ -3,6 +3,7 @@
 1: the upper / left end of the line goes across to the right / lower arm · 2: to the left / upper arm (default 2)	1: çizginin üst / sol ucu enine sağ / alt kola gider · 2: sol / üst kola (varsayılan 2)
 A cable definition needs a start and an end point	Kablo tanımı bir başlangıç ve bir bitiş noktası gerektirir
 A copper bar needs at least one segment	Bir bakır bara için en az bir segment gerekli
+A mounting plane cannot be parallel to {}	Bir montaj düzlemi şuna paralel olamaz: {}
 A new formula {} needs its formula	Yeni {} formülünün bir ifadesi olmalıdır
 A page named {} already exists	{} adlı bir sayfa zaten var
 A page needs a name	Bir sayfanın adı olmalı
@@ -23,6 +24,7 @@ Adds a cable gland of its size for every cable that leaves an enclosure and find
 Adds a cable passage to the right neighbour: round cutouts facing each other in both side walls; wires between the enclosures run through it	Sağ komşuya bir kablo geçişi ekler: her iki yan duvarda karşılıklı yuvarlak kesimler; panolar arasındaki teller buradan geçer
 Adds a configurator rule: insert a page macro when the condition holds	Bir yapılandırıcı kuralı ekler: koşul sağlandığında bir sayfa makrosu ekle
 Adds a control point to the route of a wire, cable or tube where it runs nearest to the point given: the route is led through its control points, keeping its bend radius and clear of everything	Bir telin, kablonun veya tüpün güzergâhına, verilen noktaya en yakın geçtiği yerde bir ara nokta ekler: güzergâh ara noktalarından geçer, bükme yarıçapını korur ve her şeyden uzak kalır
+Adds a mounting plane to a cabinet: a plate on stand-offs, a partition or a swing frame that carries devices, rails and cable ducts on both sides (faces plane1a, plane1b, ...)	Bir panoya montaj düzlemi ekler: her iki tarafında cihaz, ray ve kablo kanalı taşıyan mesafe parçalı bir plaka, bir bölme veya bir döner çerçeve (yüzeyler plane1a, plane1b, ...)
 Adds a node of the field route network (junction, penetration, where an enclosure or device is reached)	Saha güzergâh ağına bir düğüm ekler (kavşak, geçiş, bir panoya veya cihaza ulaşılan nokta)
 Adds a page	Bir sayfa ekler
 Adds a planned device to a segment or changes it	Bir segmente planlanmış bir cihaz ekler veya değiştirir
@@ -118,6 +120,7 @@ Changes position, face, fastening or anchors of a panel item	Bir pano öğesinin
 Changes the device, connection and terminal tables	Cihaz, bağlantı ve klemens tablolarını değiştirir
 Changes the level of a kind of message (code as shown by check)	Bir mesaj türünün seviyesini değiştirir (kod check tarafından gösterildiği gibi)
 Changes the name and description of the open project as a template (save_project_template saves it)	Açık projenin şablon olarak adını ve açıklamasını değiştirir (save_project_template onu kaydeder)
+Changes the name, place, size, kind or parts of a mounting plane; what is mounted on it moves with it	Bir montaj düzleminin adını, yerini, boyutunu, türünü veya parçalarını değiştirir; üzerine monte edilenler onunla birlikte taşınır
 Changes the properties of a wire	Bir telin özelliklerini değiştirir
 Changes the system, size and components of an enclosure (plinth, bayed sides, gland plate); anchored items follow	Bir panonun sistemini, boyutunu ve bileşenlerini (kaide, yan yana bağlı taraflar, rakor plakası) değiştirir; ankrajlı öğeler izler
 Check {} failed: {}	{} kontrolü başarısız oldu: {}
@@ -244,6 +247,7 @@ Distance between power and signal or fluid in mm	mm cinsinden güç ile sinyal v
 Distance from devices, rails and busbars in mm	mm cinsinden cihazlara, raylara ve baralara olan mesafe
 Distance from row to row on a flat roof or freestanding in mm (0: free of shade in winter)	Düz çatıda veya arazi tipinde sıradan sıraya mesafe, mm (0: kışın gölgesiz)
 Distance from the face in mm (rails: standoff height)	mm cinsinden yüzeyden uzaklık (raylar: mesafe tutucu yüksekliği)
+Distance from the face it is parallel to in mm (the length of the stand-offs)	Paralel olduğu yüzeye uzaklık, mm (mesafe parçalarının uzunluğu)
 Distance in X (mm)	X yönünde mesafe (mm)
 Distance in Y (mm)	Y yönünde mesafe (mm)
 Distance of devices to cable ducts	Cihazların kablo kanallarına mesafesi
@@ -271,6 +275,7 @@ Earth electrode: its name	Topraklama elektrodu: adı
 Earth rod: its length, mm (default 3000)	Topraklama kazığı: uzunluğu, mm (varsayılan 3000)
 Earth rod: x of its place in the floor plan of the building, mm	Topraklama kazığı: binanın planındaki yerinin x'i, mm
 Earth rod: z of its place in the floor plan of the building, mm	Topraklama kazığı: binanın planındaki yerinin z'si, mm
+Edge a swing frame is hinged at, seen from the front: left or right	Döner çerçevenin menteşelendiği kenar, önden bakışta: left veya right
 Edge length of the routing grid in mm	mm cinsinden yönlendirme ızgarasının kenar uzunluğu
 Edge the door is hinged at, seen from the front: left or right	Kapının menteşeli olduğu kenar, önden bakıldığında: left veya right
 Electrical device tags separated by commas or blanks (empty = remove the links)	Virgül veya boşlukla ayrılmış elektrik cihazı etiketleri (boş = ilişkileri kaldır)
@@ -297,8 +302,9 @@ Explain a page	Sayfayı açıkla
 Explains the circuits and devices of a page	Bir sayfanın devrelerini ve cihazlarını açıklar
 Export name as shown by list_exports	list_exports tarafından gösterilen dışa aktarım adı
 Exports the project in a format of list_exports; binary formats (dwg, jt) need an output file	Projeyi list_exports formatlarından birinde dışa aktarır; ikili formatlar (dwg, jt) için çıktı dosyası gerekir
+Face the plane is parallel to: plate, left, right, rear, roof or bottom (a swing frame: plate)	Düzlemin paralel olduğu yüzey: plate, left, right, rear, roof veya bottom (döner çerçeve: plate)
 Face: plate, door, left, right, rear, roof or bottom	Yüzey: plate, door, left, right, rear, roof veya bottom
-Face: plate, door, left, right, rear, roof or bottom; door_left and door_right for the leaves of a double door	Yüzey: plate, door, left, right, rear, roof veya bottom; çift kanatlı kapının kanatları için door_left ve door_right
+Face: plate, door, left, right, rear, roof or bottom; door_left and door_right for the leaves of a double door; plane1, plane2, ... for the sheets of the mounting planes	Yüzey: plate, door, left, right, rear, roof veya bottom; çift kanatlı kapının kanatları için door_left ve door_right; montaj düzlemlerinin sacları için plane1, plane2, ...
 Field plan: nodes, segments, outlines, routes, bonds and accessories	Saha planı: düğümler, segmentler, dış hatlar, güzergâhlar, kuşaklamalar ve aksesuarlar
 Figure	Gösterge
 File to write (xlsx)	Yazılacak dosya (xlsx)
@@ -434,6 +440,7 @@ Largest difference between hole and tool, mm	Delik ile takım arasındaki en bü
 Leaves of a double door: their widths from the left, e.g. 275 + 525 (with left or right after a width for its hinge), or their number for leaves of equal width; empty or 1 for one leaf	Çift kanatlı kapının kanatları: soldan genişlikleri, ör. 275 + 525 (menteşesi için genişlikten sonra left veya right), ya da eşit genişlikteki kanatların sayısı; tek kanat için boş veya 1
 Left edge from the left end of the wall (seen from inside) in mm	Duvarın sol ucundan sol kenar (içeriden bakıldığında), mm
 Left edge in mm	mm cinsinden sol kenar
+Left edge in the coordinates of the face it is parallel to, mm	Paralel olduğu yüzeyin koordinatlarında sol kenar, mm
 Left edge on the face in mm	mm cinsinden yüzey üzerindeki sol kenar
 Left edge on the mounting plate in mm	mm cinsinden montaj plakası üzerindeki sol kenar
 Left side bayed (no side panel)	Sol taraf yan yana bağlı (yan panel yok)
@@ -478,6 +485,7 @@ Lists the hoses and pipes (connections between fluid ports) with medium, nominal
 Lists the items of the panel layout in mounting order with place, size, part and mounting state	Pano yerleşimindeki öğeleri montaj sırasına göre yer, boyut, parça ve montaj durumuyla birlikte listeler
 Lists the labeling schemes for marking programs (built-in and of the project) and the selected one	Etiketleme programları için etiketleme şemalarını (yerleşik ve projeye ait) ve seçili olanı listeler
 Lists the letter-code classes with the letters of their symbols and their code in the project's scheme	Harf kodu sınıflarını sembollerinin harfleri ve projenin düzenindeki kodlarıyla listeler
+Lists the mounting planes of the cabinets with their faces, sheets and stand-offs	Panoların montaj düzlemlerini yüzeyleri, sacları ve mesafe parçalarıyla listeler
 Lists the page templates (built-in and the project's own)	Sayfa şablonlarını listeler (yerleşik ve projenin kendi şablonları)
 Lists the pages of the project	Projenin sayfalarını listeler
 Lists the placement schemes with their properties and the number of symbols using them	Yerleştirme şemalarını özellikleri ve bunları kullanan sembol sayısıyla birlikte listeler
@@ -543,6 +551,7 @@ Middle of the PV array in the floor plan of the building (freestanding: in the p
 Milling feed, mm/min	Frezeleme ilerlemesi, mm/dk
 Mirror the symbol	Sembolü yansıt
 Mounting height above the floor in mm (default: that of the part)	Zeminden mm cinsinden montaj yüksekliği (varsayılan: parçanınki)
+Mounting plane: its name or its number in the cabinet (1 is the first)	Montaj düzlemi: adı veya panodaki numarası (1 ilkidir)
 Mounting plate size as width and height; empty object restores the centred plate	Montaj plakası boyutu genişlik ve yükseklik olarak; boş nesne ortalanmış plakayı geri getirir
 Mounting size must contain a positive width and height	Montaj boyutu pozitif bir genişlik ve yükseklik içermelidir
 Moves a control point of the route of a wire, cable or tube; the routing reports an error where the route cannot be led through it	Bir telin, kablonun veya tüpün güzergâhındaki bir ara noktayı taşır; güzergâh ondan geçirilemiyorsa yönlendirme hata bildirir
@@ -564,6 +573,7 @@ Name of the customer rule set to remove	Kaldırılacak müşteri kural setinin a
 Name of the frame	Çerçevenin adı
 Name of the machine	Makinenin adı
 Name of the main earthing terminal	Ana topraklama barasının adı
+Name of the mounting plane	Montaj düzleminin adı
 Name of the page	Sayfanın adı
 Name of the placeholder, e.g. POWER_KW for {POWER_KW}: letters, digits and _	Yer tutucunun adı, ör. {POWER_KW} için POWER_KW: harfler, rakamlar ve _
 Name of the prompt	İstemin adı
@@ -712,6 +722,7 @@ Part number of the carrier (per metre)	Taşıyıcının parça numarası (metre 
 Part number of the conductor (per metre)	İletkenin parça numarası (metre başına)
 Part number of the downstream device	Alt taraftaki cihazın parça numarası
 Part number of the hose / tube / pipe	Hortumun / tüpün / borunun parça numarası
+Part number of the stand-offs of a plate; empty: the stand-off of the catalog as long as the distance	Bir plakanın mesafe parçalarının parça numarası; boş: uzaklık kadar uzun katalog mesafe parçası
 Part number of the upstream device	Üst taraftaki cihazın parça numarası
 Part number, e.g. GEN.LMP-GN-24	Parça numarası, ör. GEN.LMP-GN-24
 Part number, e.g. GEN.SOCKET-F-UP, GEN.SW-ONOFF-UP, GEN.LAMP-CEILING-LED, GEN.JBOX-UP, GEN.SOCKET-CEE-16-5P	Parça numarası, örn. GEN.SOCKET-F-UP, GEN.SW-ONOFF-UP, GEN.LAMP-CEILING-LED, GEN.JBOX-UP, GEN.SOCKET-CEE-16-5P
@@ -818,6 +829,7 @@ Remove the scheme from the project	Şemayı projeden kaldır
 Remove unused definitions (default: false)	Kullanılmayan tanımları kaldır (varsayılan: false)
 Removes a control point of the route of a wire, cable or tube, or all of them	Bir telin, kablonun veya tüpün güzergâhındaki bir ara noktayı ya da tümünü kaldırır
 Removes a copper bar	Bir bakır barayı kaldırır
+Removes a mounting plane with everything mounted on it	Bir montaj düzlemini üzerine monte edilen her şeyle birlikte kaldırır
 Removes a node (with its segments and places), segment, place, outline, bonding conductor or accessory	Bir düğümü (segmentleri ve yerleşimleriyle birlikte), segmenti, yerleşimi, dış hattı, kuşaklama iletkenini veya aksesuarı kaldırır
 Removes a parameter or formula of the template	Şablonun bir parametresini veya formülünü kaldırır
 Removes a planned device from a segment	Bir segmentten planlanmış bir cihazı kaldırır
@@ -931,6 +943,7 @@ Shows the rules of the 3D routing and changes those given: grid, clearance, free
 Shows the rules of the field cable planning and changes those given	Saha kablosu planlamasının kurallarını gösterir ve verilenleri değiştirir
 Shows the settings of the project check: checks switched off, changed message levels and accepted messages	Proje kontrolünün ayarlarını gösterir: kapatılan kontroller, değiştirilen mesaj seviyeleri ve kabul edilen mesajlar
 Side of the plug the cable leaves: socket or pin (default: socket)	Kablonun çıktığı konnektör tarafı: socket veya pin (varsayılan: socket)
+Side of the rack the part is mounted from: front (default) or rear (on the rear rails)	Parçanın monte edildiği rack tarafı: front (varsayılan) veya rear (arka profillere)
 Side the connection comes from: left, right, up or down (default up)	Bağlantının geldiği taraf: left, right, up veya down (varsayılan up)
 Single-line diagrams	Tek hat şemaları
 Single-line pages and their multi-line counterparts	Tek hat sayfaları ve bunların çok hatlı karşılıkları
@@ -1043,6 +1056,7 @@ Title block of the pages with this frame that do not choose one; empty: the proj
 Title block to start from when it is new (default: Standard)	Yeniyse başlangıç alınacak antet (varsayılan: Standard)
 Tools, e.g. D4.2 T1; M5 T21; F10 T30; R22.5 T101; Q92x92 T120	Takımlar, ör. D4.2 T1; M5 T21; F10 T30; R22.5 T101; Q92x92 T120
 Top edge in mm	mm cinsinden üst kenar
+Top edge in the coordinates of the face it is parallel to, mm	Paralel olduğu yüzeyin koordinatlarında üst kenar, mm
 Top edge on the face in mm	mm cinsinden yüzey üzerindeki üst kenar
 Top edge on the mounting plate in mm	mm cinsinden montaj plakası üzerindeki üst kenar
 Translated line	Çevrilmiş satır
@@ -1079,6 +1093,7 @@ Unknown insulation: {}	Bilinmeyen yalıtım: {}
 Unknown jump style: {}	Bilinmeyen atlama stili: {}
 Unknown jumper kind: {}	Bilinmeyen köprü türü: {}
 Unknown jumping wire: {}	Bilinmeyen atlayan tel: {}
+Unknown kind of mounting plane: {}	Bilinmeyen montaj düzlemi türü: {}
 Unknown kind: {}	Bilinmeyen tür: {}
 Unknown labels: {}	Bilinmeyen yazı türü: {}
 Unknown level: {}	Bilinmeyen seviye: {}
@@ -1106,6 +1121,7 @@ Unknown segment: {}	Bilinmeyen segment: {}
 Unknown separator: {}	Bilinmeyen ayırıcı: {}
 Unknown setting: {}	Bilinmeyen ayar: {}
 Unknown shield ends: {}	Bilinmeyen ekran uçları: {}
+Unknown side of a rack: {} (front or rear)	Bilinmeyen rack tarafı: {} (front veya rear)
 Unknown side {} (socket or pin)	Bilinmeyen taraf {} (socket veya pin)
 Unknown side: {}	Bilinmeyen taraf: {}
 Unknown state: {}	Bilinmeyen durum: {}
@@ -1192,7 +1208,9 @@ node, segment, place, outline, bond or accessory	node, segment, place, outline, 
 numbers or letters	numbers veya letters
 parallel (on roof hooks), tilted or east_west (flat roofs); freestanding: ground (on posts)	parallel (çatı kancaları üzerinde), tilted (eğimli) veya east_west (doğu-batı, düz çatılar); arazi tipi: ground (direkler üzerinde)
 per_section (default: a number once per section) or per_designation (&EFS/1 and &EMA/1)	per_section (varsayılan: bölüm başına bir kez numara) veya per_designation (&EFS/1 ve &EMA/1)
+plate (on stand-offs), partition or swing_frame	plate (mesafe parçalı), partition veya swing_frame
 plate, door, left, right, rear, roof or bottom	plate, door, left, right, rear, roof veya bottom
+plate, door, left, right, rear, roof, bottom or a side of a mounting plane (plane1a, plane1b)	plate, door, left, right, rear, roof, bottom veya bir montaj düzleminin bir tarafı (plane1a, plane1b)
 plug_in, saddle or wire	plug_in, saddle veya wire
 profinet, ethercat, ethernet_ip, profibus_dp, modbus_tcp or canopen	profinet, ethercat, ethernet_ip, profibus_dp, modbus_tcp veya canopen
 project, page, device, function, terminal, plc or cable	project, page, device, function, terminal, plc veya cable
@@ -1217,6 +1235,7 @@ z of the foot of the rod in the floor plan of the building, mm	Çubuğun ayağı
 {} exists already: pass merge to make both one identifier	{} zaten var: ikisini tek tanımlayıcıda birleştirmek için merge belirtin
 {} has no enclosure bayed to its right side	{} panosunun sağ tarafına yan yana bağlı pano yok
 {} has no enclosure system; give one	{} için pano sistemi yok; bir tane belirtin
+{} has no mounting plane {}	{} içinde {} montaj düzlemi yok
 {} is a built-in frame; give the frame a new name	{} yerleşik bir çerçevedir; çerçeveye yeni bir ad verin
 {} is a built-in title block; give the title block a new name	{} yerleşik bir antettir; antede yeni bir ad verin
 {} is a room already	{} zaten bir oda

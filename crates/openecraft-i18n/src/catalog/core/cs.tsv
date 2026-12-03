@@ -8,6 +8,8 @@
 14 · Main low-voltage distribution of an industrial plant	14 · Hlavní rozvaděč nízkého napětí průmyslového závodu
 15 · Plant with buildings, levels and a shaft	15 · Zařízení s budovami, podlažími a šachtou
 16 · Office building with roof, stair and installation	16 · Kancelářská budova se střechou, schodištěm a instalací
+18 · Cabinet with a plate on stand-offs	18 · Rozváděč s deskou na distančních sloupcích
+19-inch parts are mounted from the front or the rear of a rack, not on the {}	19palcové díly se montují zepředu nebo zezadu racku, ne na: {}
 2 · Relay with self-holding contact	2 · Relé s přídržným kontaktem
 3 · Star-delta motor starter	3 · Spouštění hvězda-trojúhelník
 3/2 directional valve	Rozváděcí ventil 3/2
@@ -989,6 +991,7 @@ Mounting diameter	Montážní průměr
 Mounting layout	Montážní plán
 Mounting layout pages	Stránky montážního plánu
 Mounting marks	Značky montáže
+Mounting plane	Montážní rovina
 Mounting position	Montážní poloha
 Mounting rails go on the walls and the ceiling	Montážní lišty patří na stěny a strop
 Mounting site	Místo montáže
@@ -1228,6 +1231,7 @@ Part note	Poznámka k artiklu
 Part numbers	Čísla artiklů
 Part {} is {} in the PLM system (used by {})	Artikl {} je v systému PLM ve stavu {} (používá {})
 Partial	Částečně
+Partition {}	Přepážka {}
 Parts need power-loss data for the temperature-rise verification (IEC 61439-1, 10.10)	Artikly potřebují údaje o ztrátovém výkonu pro ověření oteplení (IEC 61439-1, 10.10)
 Passing NO contact, both directions	Průchozí spínací kontakt, v obou směrech
 Passing NO contact, on actuation	Průchozí spínací kontakt, při ovládání
@@ -1263,6 +1267,7 @@ Plant number	Číslo zařízení
 Plant structure after IEC 81346 (functions and locations), page sections, single-line diagram, a pump direct on line and one with frequency converter, PLC cards with digital and analog channels, a sensor plug and the PLC assignment.	Struktura zařízení podle IEC 81346 (funkce a umístění), oddíly stránek, jednopólové schéma, čerpadlo s přímým spouštěním a čerpadlo s frekvenčním měničem, karty PLC s digitálními a analogovými kanály, konektor snímače a přiřazení PLC.
 Plastic	Plast
 Plastic enclosure	Plastová skříň
+Plate {}	Deska {}
 Plug connectors with their parts: a sensor on M12 and a valve on M8, a fan and its thermostat on GX16 and GX12 aviation connectors, a buzzer on a D-sub 9 and an operator panel on a ribbon cable between two IDC sockets; the plugs window shows the pin-out of each plug on its mating faces with the wire and core colours.	Konektory s jejich díly: senzor na M12 a ventil na M8, ventilátor a jeho termostat na leteckých konektorech GX16 a GX12, bzučák na D-sub 9 a ovládací panel na plochém kabelu mezi dvěma konektory IDC; okno konektorů ukazuje zapojení každého konektoru na jeho čelních stranách s barvami vodičů a žil.
 Plug data of {} without pins	Data konektoru {} bez kolíků
 Plug female socket	Zdířka konektoru
@@ -1689,6 +1694,7 @@ Surge protection type	Typ přepěťové ochrany
 Surge protection where required	Přepěťová ochrana, kde je požadována
 Surge protective device	Přepěťová ochrana
 Surge suppressor	Omezovač přepětí
+Swing frame {}	Výklopný rám {}
 Switch, 1-pole (installation)	Vypínač, jednopólový (instalace)
 Switch-disconnector (single-line)	Odpínač (jednopólový)
 Switch-disconnector 1-pole	Odpínač 1pólový
@@ -1766,6 +1772,7 @@ The embedded document {} is damaged	Vložený dokument {} je poškozen
 The file is damaged or not a project of Elektroplanung	Soubor je poškozený nebo to není projekt programu Elektroplanung
 The file is empty	Soubor je prázdný
 The file was written by a newer version (format {}): data this version does not know is lost when saving	Soubor byl zapsán novější verzí (formát {}): data, která tato verze nezná, se při uložení ztratí
+The file was written by a newer version of OpenECraft (format {}) that this version cannot read. Update OpenECraft to open it. ({})	Soubor byl zapsán novější verzí OpenECraft (formát {}), kterou tato verze neumí přečíst. Aktualizujte OpenECraft, abyste jej otevřeli. ({})
 The first column must be Key	První sloupec musí být Key
 The folder {} already holds the project {}: a split project needs a folder of its own	Složka {} již obsahuje projekt {}: rozdělený projekt potřebuje vlastní složku
 The folder {} holds files that belong to no project ({}): a split project needs a folder of its own	Složka {} obsahuje soubory, které nepatří k žádnému projektu ({}): rozdělený projekt potřebuje vlastní složku
@@ -1796,6 +1803,7 @@ The project was written by a newer version (file layout {})	Projekt byl zapsán 
 The property needs a name	Vlastnost potřebuje název
 The protective measure is SELV, PELV, electrical separation or none, not {}	Ochranné opatření je SELV, PELV, elektrické oddělení nebo žádné, ne {}
 The pump station built into two bayed floor-standing enclosures: busbar system, rails and ducts, door devices and handles, filter fan, light, PE bar, cable glands, a cable passage, climate calculation, duct fill and 3D routing.	Čerpací stanice vestavěná do dvou řazených stojanových skříní: přípojnicový systém, lišty a kabelové žlaby, přístroje ve dveřích a rukojeti, ventilátor s filtrem, osvětlení, přípojnice PE, kabelové vývodky, kabelová průchodka, výpočet klimatizace, zaplnění žlabů a 3D trasování.
+The relay circuit of level 2 built into a cabinet on two mounting levels: circuit breaker and terminal strip on the mounting plate, the relay on a plate on stand-offs in front of it with its own mounting rail and cable duct, push buttons and lamps in the door; the wires between the two levels are routed in 3D round the plate and give their lengths, the plate has its own drilling pattern and its stand-offs are drilled into the mounting plate.	Reléový obvod z úrovně 2 zabudovaný do rozváděče na dvou montážních úrovních: jistič a svorkovnice na montážní desce, relé na desce na distančních sloupcích před ní s vlastní montážní lištou a kabelovým žlabem, tlačítka a signálky ve dveřích; vodiče mezi oběma úrovněmi se vedou ve 3D kolem desky a udávají své délky, deska má vlastní vrtací plán a její distanční sloupky se vrtají do montážní desky.
 The revision is already released	Revize je již uvolněna
 The revision is not approved	Revize není schválena
 The revision is not in review	Revize není v kontrole
@@ -2038,6 +2046,7 @@ equals	rovná se
 exhaust	odfuk
 file format version added	doplněna verze formátu souboru
 filter fan {} m³/h	filtrační ventilátor {} m³/h
+free on the rear	volné vzadu
 frozen	zmrazeno
 gold	zlatá
 green	zelená
@@ -2111,6 +2120,7 @@ white	bílá
 working	pracovní
 yellow	žlutá
 {} (multi-line)	{} (vícepólové)
+{} (rear)	{} (vzadu)
 {} (routed)	{} (vedeno)
 {} (set on another wire of this connection)	{} (nastaveno na jiném vodiči tohoto spojení)
 {} ({}) is not connected to the equipotential bonding	{} ({}) není připojeno k ochrannému pospojování
@@ -2121,6 +2131,12 @@ yellow	žlutá
 {} differences taken over	Převzato rozdílů: {}
 {} duplicate ids renumbered	Přečíslováno {} duplicitních ID
 {} fits none of the parts of {}	{} se nehodí k žádnému dílu {}
+{} from above	{} – pohled shora
+{} from behind	{} – pohled zezadu
+{} from below	{} – pohled zdola
+{} from the front	{} – pohled zepředu
+{} from the left	{} – pohled zleva
+{} from the right	{} – pohled zprava
 {} frozen routes changed their length	Zmrazené trasy se změněnou délkou: {}
 {} has no MTTFd, B10d, PL or PFHd	{} nemá MTTFd, B10d, PL ani PFHd
 {} has no door or window {}	{} nemá dveře ani okno {}
@@ -2134,6 +2150,7 @@ yellow	žlutá
 {} is above the last step	{} je nad posledním stupněm
 {} is defined twice	Název {} je definován dvakrát
 {} is neither the protective device nor a device of the circuit of {}	{} není ani ochranný přístroj, ani přístroj obvodu {}
+{} is no cabinet: only cabinets have mounting planes	{} není rozváděč: montážní roviny mají jen rozváděče
 {} is no valid name: letters, digits and _, not starting with a digit	{} není platný název: písmena, číslice a _, nesmí začínat číslicí
 {} is not a busbar machine	{} není stroj na zpracování přípojnic
 {} is not a number	{} není číslo
@@ -2176,6 +2193,7 @@ yellow	žlutá
 {} {} cannot be routed: no way that keeps half its thickness clear of everything and bends with its radius of {} mm. Move its ends or make room for it.	{} {} nelze vést: žádná cesta, která drží polovinu tloušťky od všeho a ohýbá se s poloměrem {} mm. Přesuňte konce nebo udělejte místo.
 {} {} enters through the bottom: no cable gland in the enclosure	{} {} vstupuje dnem: ve skříni není kabelová vývodka
 {} {} enters through the roof: no cable gland on the roof, sides or rear	{} {} vstupuje střechou: na střeše, bocích ani zadní stěně není kabelová vývodka
+{} {} finds no way over the hinge of swing frame {}: it is laid the shortest way and may be torn when the frame swings out. Leave room beside the hinge.	{} {} nenachází cestu přes závěs výklopného rámu {}: vede se nejkratší cestou a při vyklopení rámu se může utrhnout. Nechte místo vedle závěsu.
 {} {} is routed to the cable entries of its enclosures: they stand in no common room, the way between them is not part of the layout	{} {} je veden ke kabelovým vstupům svých skříní: nestojí ve společné místnosti, cesta mezi nimi není součástí rozvržení
 {} {} runs into itself through its control points. It is laid without its control points; move them.	{} {} se přes své průchozí body kříží sám se sebou. Vede se bez průchozích bodů; přesuňte je.
 {} {} runs to the door: it cannot be led through its control points. Remove them.	{} {} vede ke dveřím: nelze jej vést přes jeho průchozí body. Odstraňte je.
@@ -2248,6 +2266,9 @@ yellow	žlutá
 {}: main function placed {} times	{}: hlavní funkce umístěna {}krát
 {}: making capacity {} kA below the peak short-circuit current {} kA	{}: zapínací schopnost {} kA je nižší než nárazový zkratový proud {} kA
 {}: member of several device groups ({})	{}: člen několika skupin přístrojů ({})
+{}: mounting plane {} blocks the service space in front of {}	{}: montážní rovina {} blokuje servisní prostor před {}
+{}: mounting plane {} reaches outside the enclosure	{}: montážní rovina {} přesahuje ven ze skříně
+{}: mounting planes {} and {} run into each other	{}: montážní roviny {} a {} se prolínají
 {}: mounting problem {}: {}	{}: problém s montáží {}: {}
 {}: no consumption data for {}	{}: žádné údaje o spotřebě pro {}
 {}: no jumper part for jumper {} (tech data Jumper of the terminal part)	{}: žádný artikl propojky pro propojku {} (technické údaje Jumper artiklu svorky)
@@ -2283,6 +2304,8 @@ yellow	žlutá
 {}: string {} of PV array {} reaches {} V at {} °C, more than the {} V {} takes	{}: string {} FV pole {} dosahuje {} V při {} °C, více než {} V, které snese {}
 {}: string {} of PV array {}: {} has only {} MPP trackers	{}: string {} FV pole {}: {} má jen {} MPP trackery
 {}: string {} of PV array {}: {} is no device with PV input data	{}: string {} FV pole {}: {} není zařízení s daty FV vstupu
+{}: swing frame {} cannot swing out: its free edge would hit the side of the cabinet	{}: výklopný rám {} se nemůže vyklopit: jeho volný okraj by narazil do boku rozváděče
+{}: swing frame {} cannot swing out: {} on its back would hit the side of the cabinet	{}: výklopný rám {} se nemůže vyklopit: {} na jeho zadní straně by narazil do boku rozváděče
 {}: terminal {} exists already; a second symbol on that level would be the same terminal	{}: svorka {} už existuje; druhý symbol na tomto patře by byl tatáž svorka
 {}: terminal {} has a level in the project file that is not 1 to 9; it counts as no level	{}: svorka {} má v souboru projektu patro mimo 1 až 9; platí jako žádné patro
 {}: terminal {} has its level from the strip; change it there (set_terminal without id), or set it to 1 first	{}: svorka {} má patro z lišty; změňte ho tam (set_terminal bez id) nebo ho nejdřív nastavte na 1
@@ -2326,6 +2349,7 @@ yellow	žlutá
 {}: {} inputs used, the module has {}	{}: použito vstupů: {}, modul jich má {}
 {}: {} is a fluid device, not an electrical one	{}: {} je tekutinový přístroj, ne elektrický
 {}: {} is closer than {} mm to a cable duct	{}: {} je blíže než {} mm ke kabelovému kanálu
+{}: {} is closer than {} mm to the edge of mounting plane {}	{}: {} je blíž než {} mm od okraje montážní roviny {}
 {}: {} is closer than {} mm to the edge of the mounting plate	{}: {} je blíže než {} mm k okraji montážní desky
 {}: {} is closer to {} than its mounting clearance of {} mm	{}: {} je blíže k {} než jeho montážní odstup {} mm
 {}: {} is higher than the ceiling	{}: {} je vyšší než strop
@@ -2348,6 +2372,7 @@ yellow	žlutá
 {}: {} overhangs the end of its mounting rail	{}: {} přesahuje konec své montážní lišty
 {}: {} pins used, the plug parts have {}	{}: obsazeno kolíků: {}, artikly konektoru mají {}
 {}: {} reaches about {} °C at its place, allowed {} °C	{}: {} dosahuje na svém místě asi {} °C, povoleno {} °C
+{}: {} reaches into mounting plane {}	{}: {} zasahuje do montážní roviny {}
 {}: {} reaches over the joint between the door leaves	{}: {} přesahuje spáru mezi křídly dveří
 {}: {} reaches {} of the {} bars of its busbar system	{}: {} dosahuje na {} z {} přípojnic svého přípojnicového systému
 {}: {} rooms, {} doors, {} devices	{}: místnosti: {}, dveře: {}, přístroje: {}

@@ -457,6 +457,7 @@ Part number	Parça numarası
 Part number already exists	Parça numarası zaten var
 Part picture	Parça resmi
 Part {}	Parça {}
+Partition	Ayırma plakası
 Parts	Parçalar
 Parts (CSV, JSON, BMEcat, EPLAN XML, EDZ, ZIP)	Parçalar (CSV, JSON, BMEcat, EPLAN XML, EDZ, ZIP)
 Passed	Geçti
@@ -472,6 +473,8 @@ Pin layout: {}	Pin düzeni: {}
 Pin side	Pin tarafı
 Place	Yer
 Placement scheme	Yerleştirme şeması
+Plate on stand-offs	Mesafe parçalı plaka
+Plate standoff	Plaka mesafe parçası
 Plinth	Kaide
 Plot	Arsa
 Plot frame	Çizim çerçevesi
@@ -640,6 +643,7 @@ Socket side	Soket tarafı
 Solenoid not linked	Solenoid ilişkilendirilmemiş
 Sort by	Sıralama ölçütü
 Source	Kaynak
+Stand-offs	Mesafe parçaları
 Standard	Standart
 Start	Başlat
 Start page	Başlangıç sayfası
@@ -657,6 +661,7 @@ Summary	Özet
 Supplier	Tedarikçi
 Supply	Besleme
 Supply system	Besleme şebekesi
+Swing frame	Döner çerçeve
 Symbol	Sembol
 Symbol key	Sembol anahtarı
 Symbolic address	Sembolik adres
@@ -784,6 +789,7 @@ the file exists already	dosya zaten var
 this is a folder	bu bir klasör
 yes	evet
 {} ({})	{} ({})
+{} already has a mounting plane {}	{} içinde zaten bir {} montaj düzlemi var
 {} circuits	{} devre
 {} does not stand on the floor: choose a part marked for floor mounting	{} zemine konmaz: zemine montaj için işaretlenmiş bir parça seçin
 {} exists already	{} zaten var

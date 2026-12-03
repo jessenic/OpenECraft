@@ -3,6 +3,7 @@
 1: the upper / left end of the line goes across to the right / lower arm · 2: to the left / upper arm (default 2)	1: верхній / лівий кінець лінії йде впоперек до правого / нижнього плеча · 2: до лівого / верхнього плеча (типово 2)
 A cable definition needs a start and an end point	Визначення кабелю потребує початкової та кінцевої точки
 A copper bar needs at least one segment	Мідній шині потрібна щонайменше одна ділянка
+A mounting plane cannot be parallel to {}	Монтажна площина не може бути паралельна до {}
 A new formula {} needs its formula	Новій формулі {} потрібен вираз
 A page named {} already exists	Сторінка з назвою {} вже існує
 A page needs a name	Сторінці потрібна назва
@@ -23,6 +24,7 @@ Adds a cable gland of its size for every cable that leaves an enclosure and find
 Adds a cable passage to the right neighbour: round cutouts facing each other in both side walls; wires between the enclosures run through it	Додає кабельний прохід до сусіда праворуч: круглі вирізи один навпроти одного в обох бічних стінках; проводи між корпусами проходять крізь нього
 Adds a configurator rule: insert a page macro when the condition holds	Додає правило конфігуратора: вставити макрос сторінки, коли умова виконується
 Adds a control point to the route of a wire, cable or tube where it runs nearest to the point given: the route is led through its control points, keeping its bend radius and clear of everything	Додає опорну точку до траси проводу, кабелю або трубки там, де вона проходить найближче до заданої точки: траса проходить через опорні точки, зберігає радіус згину й оминає все
+Adds a mounting plane to a cabinet: a plate on stand-offs, a partition or a swing frame that carries devices, rails and cable ducts on both sides (faces plane1a, plane1b, ...)	Додає до шафи монтажну площину: панель на стійках, перегородку або поворотну раму, що несе з обох боків пристрої, рейки та кабельні канали (поверхні plane1a, plane1b, ...)
 Adds a node of the field route network (junction, penetration, where an enclosure or device is reached)	Додає вузол мережі трас (відгалуження, прохід, точка підходу до шафи чи пристрою)
 Adds a page	Додає сторінку
 Adds a planned device to a segment or changes it	Додає запланований пристрій до сегмента або змінює його
@@ -118,6 +120,7 @@ Changes position, face, fastening or anchors of a panel item	Змінює пол
 Changes the device, connection and terminal tables	Змінює таблиці пристроїв, з’єднань і клем
 Changes the level of a kind of message (code as shown by check)	Змінює рівень типу повідомлення (код, як його показує check)
 Changes the name and description of the open project as a template (save_project_template saves it)	Змінює назву та опис відкритого проєкту як шаблону (save_project_template зберігає його)
+Changes the name, place, size, kind or parts of a mounting plane; what is mounted on it moves with it	Змінює назву, положення, розмір, вид або артикули монтажної площини; усе, що на ній змонтовано, переміщується разом із нею
 Changes the properties of a wire	Змінює властивості проводу
 Changes the system, size and components of an enclosure (plinth, bayed sides, gland plate); anchored items follow	Змінює систему, розмір і компоненти корпусу (цоколь, приєднані сторони, фланцева панель); прив’язані елементи слідують за ними
 Check {} failed: {}	Помилка перевірки {}: {}
@@ -244,6 +247,7 @@ Distance between power and signal or fluid in mm	Відстань між сил�
 Distance from devices, rails and busbars in mm	Відстань від пристроїв, рейок і збірних шин у мм
 Distance from row to row on a flat roof or freestanding in mm (0: free of shade in winter)	Відстань між рядами на плоскому даху або для наземного поля в мм (0: без затінення взимку)
 Distance from the face in mm (rails: standoff height)	Відстань від грані в мм (рейки: висота дистанційних стійок)
+Distance from the face it is parallel to in mm (the length of the stand-offs)	Відстань від поверхні, до якої вона паралельна, у мм (довжина стійок)
 Distance in X (mm)	Відстань по X (мм)
 Distance in Y (mm)	Відстань по Y (мм)
 Distance of devices to cable ducts	Відстань від пристроїв до кабельних каналів
@@ -271,6 +275,7 @@ Earth electrode: its name	Заземлювач: його назва
 Earth rod: its length, mm (default 3000)	Вертикальний заземлювач: його довжина, мм (типово 3000)
 Earth rod: x of its place in the floor plan of the building, mm	Вертикальний заземлювач: x його місця на плані будівлі, мм
 Earth rod: z of its place in the floor plan of the building, mm	Вертикальний заземлювач: z його місця на плані будівлі, мм
+Edge a swing frame is hinged at, seen from the front: left or right	Край, на якому навішено поворотну раму, вигляд спереду: left або right
 Edge length of the routing grid in mm	Довжина ребра сітки прокладання в мм
 Edge the door is hinged at, seen from the front: left or right	Край, на якому навішені двері, вигляд спереду: left або right
 Electrical device tags separated by commas or blanks (empty = remove the links)	Позначення електричних пристроїв, розділені комами або пробілами (порожньо = вилучити зв’язки)
@@ -297,8 +302,9 @@ Explain a page	Пояснити сторінку
 Explains the circuits and devices of a page	Пояснює кола та пристрої сторінки
 Export name as shown by list_exports	Назва експорту, як її показує list_exports
 Exports the project in a format of list_exports; binary formats (dwg, jt) need an output file	Експортує проєкт в одному з форматів list_exports; для двійкових форматів (dwg, jt) потрібен вихідний файл
+Face the plane is parallel to: plate, left, right, rear, roof or bottom (a swing frame: plate)	Поверхня, до якої площина паралельна: plate, left, right, rear, roof або bottom (поворотна рама: plate)
 Face: plate, door, left, right, rear, roof or bottom	Грань: plate, door, left, right, rear, roof або bottom
-Face: plate, door, left, right, rear, roof or bottom; door_left and door_right for the leaves of a double door	Грань: plate, door, left, right, rear, roof або bottom; door_left і door_right для стулок двостулкових дверей
+Face: plate, door, left, right, rear, roof or bottom; door_left and door_right for the leaves of a double door; plane1, plane2, ... for the sheets of the mounting planes	Поверхня: plate, door, left, right, rear, roof або bottom; door_left і door_right для стулок двостулкових дверей; plane1, plane2, ... для листів монтажних площин
 Field plan: nodes, segments, outlines, routes, bonds and accessories	Польовий план: вузли, ділянки, контури, траси, вирівнювання потенціалів і аксесуари
 Figure	Показник
 File to write (xlsx)	Файл для запису (xlsx)
@@ -434,6 +440,7 @@ Largest difference between hole and tool, mm	Найбільша різниця �
 Leaves of a double door: their widths from the left, e.g. 275 + 525 (with left or right after a width for its hinge), or their number for leaves of equal width; empty or 1 for one leaf	Стулки двостулкових дверей: їхні ширини зліва, напр. 275 + 525 (з left або right після ширини для її завіси), або їх кількість для стулок однакової ширини; порожньо або 1 для однієї стулки
 Left edge from the left end of the wall (seen from inside) in mm	Лівий край від лівого кінця стіни (вигляд зсередини), мм
 Left edge in mm	Лівий край у мм
+Left edge in the coordinates of the face it is parallel to, mm	Лівий край у координатах поверхні, до якої вона паралельна, мм
 Left edge on the face in mm	Лівий край на грані в мм
 Left edge on the mounting plate in mm	Лівий край на монтажній панелі в мм
 Left side bayed (no side panel)	Ліва сторона приєднана (без бічної стінки)
@@ -478,6 +485,7 @@ Lists the hoses and pipes (connections between fluid ports) with medium, nominal
 Lists the items of the panel layout in mounting order with place, size, part and mounting state	Перелічує елементи компонування шафи в порядку монтажу з місцем, розміром, виробом і станом монтажу
 Lists the labeling schemes for marking programs (built-in and of the project) and the selected one	Перелічує схеми маркування для програм маркування (вбудовані та проєкту) і вибрану схему
 Lists the letter-code classes with the letters of their symbols and their code in the project's scheme	Виводить класи літерних кодів з літерами їхніх символів і їхнім кодом у системі проєкту
+Lists the mounting planes of the cabinets with their faces, sheets and stand-offs	Перелічує монтажні площини шаф з їхніми поверхнями, листами та стійками
 Lists the page templates (built-in and the project's own)	Перелічує шаблони сторінок (вбудовані та власні шаблони проєкту)
 Lists the pages of the project	Перелічує сторінки проєкту
 Lists the placement schemes with their properties and the number of symbols using them	Перелічує схеми розміщення з їхніми властивостями та кількістю символів, що їх використовують
@@ -543,6 +551,7 @@ Middle of the PV array in the floor plan of the building (freestanding: in the p
 Milling feed, mm/min	Подача фрезерування, мм/хв
 Mirror the symbol	Віддзеркалити символ
 Mounting height above the floor in mm (default: that of the part)	Висота монтажу над підлогою в mm (за замовчуванням: з виробу)
+Mounting plane: its name or its number in the cabinet (1 is the first)	Монтажна площина: її назва або номер у шафі (1 — перша)
 Mounting plate size as width and height; empty object restores the centred plate	Розмір монтажної панелі як ширина й висота; порожній об'єкт відновлює панель по центру
 Mounting size must contain a positive width and height	Монтажний розмір має містити додатні ширину й висоту
 Moves a control point of the route of a wire, cable or tube; the routing reports an error where the route cannot be led through it	Переміщує опорну точку траси проводу, кабелю або трубки; прокладання повідомляє про помилку, якщо трасу не можна провести через неї
@@ -564,6 +573,7 @@ Name of the customer rule set to remove	Назва набору правил з�
 Name of the frame	Назва рамки
 Name of the machine	Назва верстата
 Name of the main earthing terminal	Назва головної заземлювальної шини
+Name of the mounting plane	Назва монтажної площини
 Name of the page	Назва сторінки
 Name of the placeholder, e.g. POWER_KW for {POWER_KW}: letters, digits and _	Назва заповнювача, наприклад POWER_KW для {POWER_KW}: літери, цифри та _
 Name of the prompt	Назва промпту
@@ -712,6 +722,7 @@ Part number of the carrier (per metre)	Номер виробу кабельно�
 Part number of the conductor (per metre)	Номер виробу провідника (на метр)
 Part number of the downstream device	Номер виробу наступного пристрою
 Part number of the hose / tube / pipe	Номер виробу шланга / трубки / трубопроводу
+Part number of the stand-offs of a plate; empty: the stand-off of the catalog as long as the distance	Артикул стійок панелі; порожньо: стійка з каталогу завдовжки як відстань
 Part number of the upstream device	Номер виробу попереднього пристрою
 Part number, e.g. GEN.LMP-GN-24	Номер виробу, наприклад GEN.LMP-GN-24
 Part number, e.g. GEN.SOCKET-F-UP, GEN.SW-ONOFF-UP, GEN.LAMP-CEILING-LED, GEN.JBOX-UP, GEN.SOCKET-CEE-16-5P	Номер виробу, напр. GEN.SOCKET-F-UP, GEN.SW-ONOFF-UP, GEN.LAMP-CEILING-LED, GEN.JBOX-UP, GEN.SOCKET-CEE-16-5P
@@ -818,6 +829,7 @@ Remove the scheme from the project	Вилучити схему з проєкту
 Remove unused definitions (default: false)	Вилучити невикористані визначення (за замовчуванням: false)
 Removes a control point of the route of a wire, cable or tube, or all of them	Видаляє опорну точку траси проводу, кабелю або трубки або всі
 Removes a copper bar	Вилучає мідну шину
+Removes a mounting plane with everything mounted on it	Вилучає монтажну площину з усім, що на ній змонтовано
 Removes a node (with its segments and places), segment, place, outline, bonding conductor or accessory	Вилучає вузол (з його ділянками та розміщеннями), ділянку, розміщення, контур, провідник вирівнювання потенціалів або аксесуар
 Removes a parameter or formula of the template	Вилучає параметр або формулу шаблону
 Removes a planned device from a segment	Вилучає запланований пристрій із сегмента
@@ -931,6 +943,7 @@ Shows the rules of the 3D routing and changes those given: grid, clearance, free
 Shows the rules of the field cable planning and changes those given	Показує правила планування польових кабелів і змінює задані
 Shows the settings of the project check: checks switched off, changed message levels and accepted messages	Показує параметри перевірки проєкту: вимкнені перевірки, змінені рівні повідомлень і прийняті повідомлення
 Side of the plug the cable leaves: socket or pin (default: socket)	Бік роз'єму, з якого виходить кабель: socket або pin (типово: socket)
+Side of the rack the part is mounted from: front (default) or rear (on the rear rails)	Сторона стійки, з якої монтується деталь: front (типово) або rear (на задніх профілях)
 Side the connection comes from: left, right, up or down (default up)	Бік, з якого надходить з'єднання: left, right, up або down (типово up)
 Single-line diagrams	Однолінійні схеми
 Single-line pages and their multi-line counterparts	Однолінійні сторінки та їхні багатолінійні відповідники
@@ -1043,6 +1056,7 @@ Title block of the pages with this frame that do not choose one; empty: the proj
 Title block to start from when it is new (default: Standard)	Основний напис, з якого почати, якщо він новий (типово: Standard)
 Tools, e.g. D4.2 T1; M5 T21; F10 T30; R22.5 T101; Q92x92 T120	Інструменти, напр. D4.2 T1; M5 T21; F10 T30; R22.5 T101; Q92x92 T120
 Top edge in mm	Верхній край у мм
+Top edge in the coordinates of the face it is parallel to, mm	Верхній край у координатах поверхні, до якої вона паралельна, мм
 Top edge on the face in mm	Верхній край на грані в мм
 Top edge on the mounting plate in mm	Верхній край на монтажній панелі в мм
 Translated line	Перекладений рядок
@@ -1079,6 +1093,7 @@ Unknown insulation: {}	Невідома ізоляція: {}
 Unknown jump style: {}	Невідомий стиль перескоку: {}
 Unknown jumper kind: {}	Невідомий тип перемички: {}
 Unknown jumping wire: {}	Невідомий провід, що перескакує: {}
+Unknown kind of mounting plane: {}	Невідомий вид монтажної площини: {}
 Unknown kind: {}	Невідомий тип: {}
 Unknown labels: {}	Невідомі позначення: {}
 Unknown level: {}	Невідомий рівень: {}
@@ -1106,6 +1121,7 @@ Unknown segment: {}	Невідома ділянка: {}
 Unknown separator: {}	Невідомий роздільник: {}
 Unknown setting: {}	Невідомий параметр: {}
 Unknown shield ends: {}	Невідомі кінці екрана: {}
+Unknown side of a rack: {} (front or rear)	Невідома сторона стійки: {} (front або rear)
 Unknown side {} (socket or pin)	Невідомий бік {} (socket або pin)
 Unknown side: {}	Невідома сторона: {}
 Unknown state: {}	Невідомий стан: {}
@@ -1192,7 +1208,9 @@ node, segment, place, outline, bond or accessory	node, segment, place, outline, 
 numbers or letters	numbers або letters
 parallel (on roof hooks), tilted or east_west (flat roofs); freestanding: ground (on posts)	parallel (на покрівельних гаках), tilted (з нахилом) або east_west (схід-захід, пласкі дахи); наземне поле: ground (на стійках)
 per_section (default: a number once per section) or per_designation (&EFS/1 and &EMA/1)	per_section (за замовчуванням: номер один раз на розділ) або per_designation (&EFS/1 і &EMA/1)
+plate (on stand-offs), partition or swing_frame	plate (на стійках), partition або swing_frame
 plate, door, left, right, rear, roof or bottom	plate, door, left, right, rear, roof або bottom
+plate, door, left, right, rear, roof, bottom or a side of a mounting plane (plane1a, plane1b)	plate, door, left, right, rear, roof, bottom або сторона монтажної площини (plane1a, plane1b)
 plug_in, saddle or wire	plug_in, saddle або wire
 profinet, ethercat, ethernet_ip, profibus_dp, modbus_tcp or canopen	profinet, ethercat, ethernet_ip, profibus_dp, modbus_tcp або canopen
 project, page, device, function, terminal, plc or cable	project, page, device, function, terminal, plc або cable
@@ -1217,6 +1235,7 @@ z of the foot of the rod in the floor plan of the building, mm	z основи с
 {} exists already: pass merge to make both one identifier	{} вже існує: вкажіть merge, щоб об’єднати обидва в одне позначення
 {} has no enclosure bayed to its right side	До {} праворуч не приєднано жодного корпусу
 {} has no enclosure system; give one	{} не має системи корпусів; укажіть її
+{} has no mounting plane {}	{} не має монтажної площини {}
 {} is a built-in frame; give the frame a new name	{} – вбудована рамка; дайте рамці нову назву
 {} is a built-in title block; give the title block a new name	{} — вбудований основний напис; дайте напису нову назву
 {} is a room already	{} уже є приміщенням

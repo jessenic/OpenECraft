@@ -186,11 +186,23 @@ struct DuctBox {
     lo: V3,
     hi: V3,
     axis: usize,
+    /// The axis its base and its cover are across (z on the mounting plate; on a
+    /// mounting plane the axis its side faces along), and whether its base is at the
+    /// high end of the box along it (the duct opens towards the low end).
+    depth: usize,
+    down: bool,
     /// Heights above the bottom of the box: of the top of its base, of the rim of its
     /// walls and of the underside of its cover.
     base: f32,
     rim: f32,
     top: f32,
+}
+
+impl DuctBox {
+    /// Height of a point above the bottom of the duct (the outside of its base).
+    fn height(&self, q: V3) -> f32 {
+        if self.down { self.hi[self.depth] - q[self.depth] } else { q[self.depth] - self.lo[self.depth] }
+    }
 }
 
 /// An end of a request ([`Request::at`]) that is a control point the route passes
@@ -587,8 +599,10 @@ impl Space {
     /// Adds what is in enclosure `k` (at `o`, enclosure coordinates + `o` = grid
     /// coordinates) to the free space: its items (those of `parts` as their parts,
     /// each a solid of its own: [`item_parts`]), reservations and routing paths.
-    /// Cable ducts are channels on the mounting plate, in a room on every face, filled
-    /// up to `limit` percent of their inside.
+    /// Cable ducts are channels on the mounting plate, the mounting planes and the walls
+    /// of a cabinet, in a room on every face, filled up to `limit` percent of their inside. The sheets of
+    /// the mounting planes and their stand-offs block the way; a cutout in a sheet is a
+    /// way through it.
     pub(super) fn add_enclosure(&mut self, e: &Enclosure, k: usize, o: V3, rules: &RoutingRules, limit: f32, parts: &HashMap<u64, Vec<PanelItem>>) {
         let shift = |(a, b): (V3, V3), m: f32| ([a[0] + o[0] - m, a[1] + o[1] - m, a[2] + o[2] - m], [b[0] + o[0] + m, b[1] + o[1] + m, b[2] + o[2] + m]);
         for it in &e.items {
@@ -615,7 +629,7 @@ impl Space {
                         self.solids.push(Solid::Box { lo: around.0, hi: around.1, owner });
                     }
                 }
-                ItemKind::Duct if it.face == panel::Face::Plate || e.is_room() => {
+                ItemKind::Duct if e.routes_in_ducts_of(it.face) => {
                     // Its inside: across and as deep as it is, less its walls.
                     let size = (it.w.min(it.h).min(it.d) - 4.0).max(1.0);
                     let cells = self.cells_in(self.widened(bx));
@@ -623,7 +637,10 @@ impl Space {
                     // Its stretches along it, one cell long, for the fill limit (the cells
                     // inside it, not those beside it that reach into it).
                     let inner = self.cells_in(bx);
-                    let axis = (0..3).max_by(|&a, &b| (bx.1[a] - bx.0[a]).total_cmp(&(bx.1[b] - bx.0[b]))).unwrap_or(0);
+                    // Along the duct: its longer side on its face.
+                    let frame = panel::face_frame(e, it.face);
+                    let across = |v: V3| (0..3).find(|&k| v[k].abs() > 0.5).unwrap_or(0);
+                    let axis = if e.is_room() { (0..3).max_by(|&a, &b| (bx.1[a] - bx.0[a]).total_cmp(&(bx.1[b] - bx.0[b]))).unwrap_or(0) } else { across(frame[if it.w < it.h { 2 } else { 1 }]) };
                     let first = inner.iter().map(|&i| self.coords(i)[axis]).min().unwrap_or(0);
                     let last = inner.iter().map(|&i| self.coords(i)[axis]).max().unwrap_or(0);
                     let base = self.sections.len();
@@ -636,12 +653,21 @@ impl Space {
                     // into it (a tray in a room is open).
                     if !e.is_room() {
                         let (rim, top, base) = panel::duct_walls(it);
-                        self.ducts.push(DuctBox { lo: bx.0, hi: bx.1, axis: usize::from(it.w < it.h), base, rim, top });
+                        let depth = across(frame[3]);
+                        self.ducts.push(DuctBox { lo: bx.0, hi: bx.1, axis, depth, down: frame[3][depth] < 0.0, base, rim, top });
                         let mark = self.ducts.len() as u16;
                         cells.iter().for_each(|&idx| self.duct_of[idx] = mark);
                     }
                 }
                 _ => {}
+            }
+        }
+        for pl in &e.planes {
+            for piece in panel::planes::sheet_pieces(e, pl) {
+                self.block_box(shift(piece, 0.0));
+            }
+            for post in panel::standoff_boxes(e, pl) {
+                self.block_box(shift(post, 0.0));
             }
         }
         for r in &e.reservations {
@@ -1239,9 +1265,8 @@ impl Space {
         }
         let d = &self.ducts[da.max(db) as usize - 1];
         let outside = if da == 0 { p } else { q };
-        let over = (0..2).all(|k| outside[k] > d.lo[k] + 1e-3 && outside[k] < d.hi[k] - 1e-3);
-        let z = outside[2] - d.lo[2];
-        !over && self.in_band(z, d.rim, d.top, req.half)
+        let over = (0..3).filter(|k| *k != d.depth).all(|k| outside[k] > d.lo[k] + 1e-3 && outside[k] < d.hi[k] - 1e-3);
+        !over && self.in_band(d.height(outside), d.rim, d.top, req.half)
     }
 
     /// Blocks the cells whose centre lies in a box (walls, cabinets, door swings,
@@ -1427,7 +1452,7 @@ impl Space {
         }
         if req.kind != RouteKind::Wire && self.duct_of[idx] != 0 {
             let d = &self.ducts[self.duct_of[idx] as usize - 1];
-            if !self.in_band(self.centre(idx)[2] - d.lo[2], d.base, d.top, req.half) {
+            if !self.in_band(d.height(self.centre(idx)), d.base, d.top, req.half) {
                 return NO;
             }
         }
@@ -1548,11 +1573,11 @@ impl Space {
     fn duct_step(&self, a: usize, b: usize, dir: usize, req: &Request) -> bool {
         let (da, db) = (self.duct_of[a], self.duct_of[b]);
         if da != db && (da == 0 || db == 0) {
-            if dir / 2 == 2 {
+            let d = &self.ducts[da.max(db) as usize - 1];
+            if dir / 2 == d.depth {
                 return false;
             }
-            let d = &self.ducts[da.max(db) as usize - 1];
-            let z = self.centre(if da != 0 { a } else { b })[2] - d.lo[2];
+            let z = d.height(self.centre(if da != 0 { a } else { b }));
             return self.in_band(z, d.rim, d.top, req.half);
         }
         let Some(&(room, k)) = self.duct_room.get(b).filter(|_| db == 0) else { return true };
@@ -1561,8 +1586,8 @@ impl Space {
         }
         // Beside the duct (not over its cover) heading at its wall or away from it.
         let d = &self.ducts[k as usize - 1];
-        let z = self.centre(b)[2];
-        dir / 2 != d.axis && dir / 2 != 2 && z >= d.lo[2] && z <= d.hi[2]
+        let z = self.centre(b)[d.depth];
+        dir / 2 != d.axis && dir / 2 != d.depth && z >= d.lo[d.depth] && z <= d.hi[d.depth]
     }
 
     /// Crossing between the cells `a` and `b` (neighbours along x) is allowed: in the

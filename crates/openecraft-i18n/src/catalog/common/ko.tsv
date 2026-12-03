@@ -453,6 +453,7 @@ Part number	부품 번호
 Part number already exists	부품 번호가 이미 있습니다
 Part picture	부품 이미지
 Part {}	부품 {}
+Partition	격벽
 Parts	부품
 Parts (CSV, JSON, BMEcat, EPLAN XML, EDZ, ZIP)	부품(CSV, JSON, BMEcat, EPLAN XML, EDZ, ZIP)
 Passed	합격
@@ -468,6 +469,8 @@ Pin layout: {}	핀 배치: {}
 Pin side	핀 측
 Place	자리
 Placement scheme	배치 스키마
+Plate on stand-offs	스페이서 위의 판
+Plate standoff	판 스페이서
 Plinth	받침대
 Plot	부지
 Plot frame	플롯 프레임
@@ -635,6 +638,7 @@ Socket side	소켓 측
 Solenoid not linked	솔레노이드 연결되지 않음
 Sort by	정렬 기준
 Source	원본
+Stand-offs	스페이서
 Standard	표준
 Start	시작
 Start page	시작 페이지
@@ -652,6 +656,7 @@ Summary	요약
 Supplier	공급업체
 Supply	공급
 Supply system	전원 계통
+Swing frame	회전 프레임
 Symbol	심볼
 Symbol key	심볼 키
 Symbolic address	심볼릭 주소
@@ -778,6 +783,7 @@ the file exists already	파일이 이미 있습니다
 this is a folder	폴더입니다
 yes	예
 {} ({})	{}({})
+{} already has a mounting plane {}	{}에 이미 장착면 {}이(가) 있음
 {} circuits	회로 {}개
 {} does not stand on the floor: choose a part marked for floor mounting	{}은(는) 바닥 설치형이 아닙니다: 바닥 설치로 표시된 부품을 선택하십시오
 {} exists already	{}이(가) 이미 있습니다

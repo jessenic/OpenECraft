@@ -8,6 +8,8 @@
 14 · Main low-voltage distribution of an industrial plant	14 · Tablou general de joasă tensiune al unei fabrici
 15 · Plant with buildings, levels and a shaft	15 · Instalație cu clădiri, niveluri și un puț
 16 · Office building with roof, stair and installation	16 · Clădire de birouri cu acoperiș, scară și instalație
+18 · Cabinet with a plate on stand-offs	18 · Dulap cu o placă pe distanțiere
+19-inch parts are mounted from the front or the rear of a rack, not on the {}	Piesele de 19 inchi se montează din fața sau din spatele unui rack, nu pe: {}
 2 · Relay with self-holding contact	2 · Releu cu automenținere
 3 · Star-delta motor starter	3 · Pornire stea-triunghi
 3/2 directional valve	Distribuitor 3/2
@@ -989,6 +991,7 @@ Mounting diameter	Diametru de montare
 Mounting layout	Plan de montaj
 Mounting layout pages	Pagini ale planului de montaj
 Mounting marks	Marcaje de montaj
+Mounting plane	Plan de montaj
 Mounting position	Poziție de montare
 Mounting rails go on the walls and the ceiling	Șinele de montaj se pun pe pereți și pe tavan
 Mounting site	Locul montării
@@ -1228,6 +1231,7 @@ Part note	Notă articol
 Part numbers	Numere de articol
 Part {} is {} in the PLM system (used by {})	Articolul {} este {} în sistemul PLM (folosit de {})
 Partial	Parțial
+Partition {}	Perete despărțitor {}
 Parts need power-loss data for the temperature-rise verification (IEC 61439-1, 10.10)	Articolele necesită date de putere disipată pentru verificarea încălzirii (IEC 61439-1, 10.10)
 Passing NO contact, both directions	Contact ND de trecere, în ambele sensuri
 Passing NO contact, on actuation	Contact ND de trecere, la acționare
@@ -1263,6 +1267,7 @@ Plant number	Număr instalație
 Plant structure after IEC 81346 (functions and locations), page sections, single-line diagram, a pump direct on line and one with frequency converter, PLC cards with digital and analog channels, a sensor plug and the PLC assignment.	Structura instalației conform IEC 81346 (funcții și amplasamente), secțiuni de pagini, schemă monofilară, o pompă cu pornire directă și una cu convertizor de frecvență, carduri PLC cu canale digitale și analogice, un conector de senzor și alocarea PLC.
 Plastic	Plastic
 Plastic enclosure	Carcasă din plastic
+Plate {}	Placă {}
 Plug connectors with their parts: a sensor on M12 and a valve on M8, a fan and its thermostat on GX16 and GX12 aviation connectors, a buzzer on a D-sub 9 and an operator panel on a ribbon cable between two IDC sockets; the plugs window shows the pin-out of each plug on its mating faces with the wire and core colours.	Conectori cu piesele lor: un senzor pe M12 și o supapă pe M8, un ventilator și termostatul său pe conectori GX16 și GX12, un buzzer pe un D-sub 9 și un panou de operare pe un cablu panglică între două mufe IDC; fereastra conectorilor arată configurația pinilor fiecărui conector pe fețele de cuplare cu culorile firelor și conductorilor.
 Plug data of {} without pins	Date de conector pentru {} fără pini
 Plug female socket	Mufă mamă de conector
@@ -1689,6 +1694,7 @@ Surge protection type	Tip de protecție la supratensiune
 Surge protection where required	Protecție la supratensiuni unde este cerută
 Surge protective device	Dispozitiv de protecție la supratensiune
 Surge suppressor	Limitator de supratensiune
+Swing frame {}	Cadru rabatabil {}
 Switch, 1-pole (installation)	Întrerupător, monopolar (instalații)
 Switch-disconnector (single-line)	Separator de sarcină (monofilar)
 Switch-disconnector 1-pole	Separator de sarcină monopolar
@@ -1766,6 +1772,7 @@ The embedded document {} is damaged	Documentul încorporat {} este deteriorat
 The file is damaged or not a project of Elektroplanung	Fișierul este deteriorat sau nu este un proiect Elektroplanung
 The file is empty	Fișierul este gol
 The file was written by a newer version (format {}): data this version does not know is lost when saving	Fișierul a fost scris de o versiune mai nouă (format {}): datele pe care această versiune nu le cunoaște se pierd la salvare
+The file was written by a newer version of OpenECraft (format {}) that this version cannot read. Update OpenECraft to open it. ({})	Fișierul a fost scris de o versiune mai nouă de OpenECraft (format {}) pe care această versiune nu o poate citi. Actualizați OpenECraft pentru a-l deschide. ({})
 The first column must be Key	Prima coloană trebuie să fie Key
 The folder {} already holds the project {}: a split project needs a folder of its own	Dosarul {} conține deja proiectul {}: un proiect divizat are nevoie de un dosar propriu
 The folder {} holds files that belong to no project ({}): a split project needs a folder of its own	Dosarul {} conține fișiere care nu aparțin niciunui proiect ({}): un proiect divizat are nevoie de un dosar propriu
@@ -1796,6 +1803,7 @@ The project was written by a newer version (file layout {})	Proiectul a fost scr
 The property needs a name	Proprietatea necesită un nume
 The protective measure is SELV, PELV, electrical separation or none, not {}	Măsura de protecție este SELV, PELV, separare electrică sau niciuna, nu {}
 The pump station built into two bayed floor-standing enclosures: busbar system, rails and ducts, door devices and handles, filter fan, light, PE bar, cable glands, a cable passage, climate calculation, duct fill and 3D routing.	Stația de pompare montată în două dulapuri de podea alăturate: sistem de bare, șine și canale de cablu, aparate pe ușă și mânere, ventilator cu filtru, iluminat, bară PE, presetupe, o trecere de cabluri, calculul climatizării, gradul de umplere al canalelor și rutare 3D.
+The relay circuit of level 2 built into a cabinet on two mounting levels: circuit breaker and terminal strip on the mounting plate, the relay on a plate on stand-offs in front of it with its own mounting rail and cable duct, push buttons and lamps in the door; the wires between the two levels are routed in 3D round the plate and give their lengths, the plate has its own drilling pattern and its stand-offs are drilled into the mounting plate.	Circuitul cu releu de la nivelul 2 montat într-un dulap pe două niveluri de montaj: întrerupător automat și șir de cleme pe placa de montaj, releul pe o placă pe distanțiere în fața ei, cu propria șină de montaj și propriul canal de cablu, butoane și lămpi în ușă; firele dintre cele două niveluri sunt rutate în 3D în jurul plăcii și își dau lungimile, placa are propriul plan de găurire, iar distanțierele ei sunt găurite în placa de montaj.
 The revision is already released	Revizia este deja aprobată
 The revision is not approved	Revizia nu este avizată
 The revision is not in review	Revizia nu este în examinare
@@ -2038,6 +2046,7 @@ equals	este egal cu
 exhaust	evacuare
 file format version added	versiune a formatului de fișier adăugată
 filter fan {} m³/h	ventilator cu filtru {} m³/h
+free on the rear	liber în spate
 frozen	fixat
 gold	auriu
 green	verde
@@ -2111,6 +2120,7 @@ white	alb
 working	lucru
 yellow	galben
 {} (multi-line)	{} (multifilar)
+{} (rear)	{} (spate)
 {} (routed)	{} (pozat)
 {} (set on another wire of this connection)	{} (setat pe alt conductor al acestei conexiuni)
 {} ({}) is not connected to the equipotential bonding	{} ({}) nu este conectat la legătura echipotențială
@@ -2121,6 +2131,12 @@ yellow	galben
 {} differences taken over	{} diferențe preluate
 {} duplicate ids renumbered	{} ID-uri duplicate renumerotate
 {} fits none of the parts of {}	{} nu se potrivește cu niciun articol al {}
+{} from above	{} văzut de sus
+{} from behind	{} văzut din spate
+{} from below	{} văzut de jos
+{} from the front	{} văzut din față
+{} from the left	{} văzut din stânga
+{} from the right	{} văzut din dreapta
 {} frozen routes changed their length	{} trasee fixate și-au modificat lungimea
 {} has no MTTFd, B10d, PL or PFHd	{} nu are MTTFd, B10d, PL sau PFHd
 {} has no door or window {}	{} nu are ușa sau fereastra {}
@@ -2134,6 +2150,7 @@ yellow	galben
 {} is above the last step	{} este peste ultima treaptă
 {} is defined twice	{} este definit de două ori
 {} is neither the protective device nor a device of the circuit of {}	{} nu este nici dispozitivul de protecție, nici un aparat al circuitului lui {}
+{} is no cabinet: only cabinets have mounting planes	{} nu este un dulap: numai dulapurile au planuri de montaj
 {} is no valid name: letters, digits and _, not starting with a digit	{} nu este un nume valid: litere, cifre și _, fără a începe cu o cifră
 {} is not a busbar machine	{} nu este o mașină de prelucrare a barelor
 {} is not a number	{} nu este un număr
@@ -2176,6 +2193,7 @@ yellow	galben
 {} {} cannot be routed: no way that keeps half its thickness clear of everything and bends with its radius of {} mm. Move its ends or make room for it.	{} {} nu poate fi pozat: nicio cale care păstrează jumătate din grosime liberă de tot și se curbează cu raza de {} mm. Mutați capetele sau faceți loc.
 {} {} enters through the bottom: no cable gland in the enclosure	{} {} intră prin bază: nicio presetupă în carcasă
 {} {} enters through the roof: no cable gland on the roof, sides or rear	{} {} intră prin acoperiș: nicio presetupă pe acoperiș, laterale sau spate
+{} {} finds no way over the hinge of swing frame {}: it is laid the shortest way and may be torn when the frame swings out. Leave room beside the hinge.	{} {} nu găsește drum peste balamaua cadrului rabatabil {}: este pozat pe drumul cel mai scurt și se poate rupe când cadrul se rabatează. Lăsați loc lângă balama.
 {} {} is routed to the cable entries of its enclosures: they stand in no common room, the way between them is not part of the layout	{} {} este pozat până la intrările de cabluri ale carcaselor sale: acestea nu se află într-o încăpere comună, traseul dintre ele nu face parte din amplasare
 {} {} runs into itself through its control points. It is laid without its control points; move them.	{} {} se intersectează cu sine prin punctele sale de trecere. Este pozat fără punctele de trecere; mutați-le.
 {} {} runs to the door: it cannot be led through its control points. Remove them.	{} {} merge la ușă: nu poate fi condus prin punctele sale de trecere. Eliminați-le.
@@ -2248,6 +2266,9 @@ yellow	galben
 {}: main function placed {} times	{}: funcția principală este plasată de {} ori
 {}: making capacity {} kA below the peak short-circuit current {} kA	{}: capacitatea de închidere {} kA este sub curentul de scurtcircuit de vârf {} kA
 {}: member of several device groups ({})	{}: membru al mai multor grupuri de dispozitive ({})
+{}: mounting plane {} blocks the service space in front of {}	{}: planul de montaj {} blochează spațiul de service din fața {}
+{}: mounting plane {} reaches outside the enclosure	{}: planul de montaj {} iese în afara carcasei
+{}: mounting planes {} and {} run into each other	{}: planurile de montaj {} și {} se intersectează
 {}: mounting problem {}: {}	{}: problemă de montaj {}: {}
 {}: no consumption data for {}	{}: nu există date de consum pentru {}
 {}: no jumper part for jumper {} (tech data Jumper of the terminal part)	{}: niciun articol de punte pentru puntea {} (date tehnice Jumper ale articolului de bornă)
@@ -2283,6 +2304,8 @@ yellow	galben
 {}: string {} of PV array {} reaches {} V at {} °C, more than the {} V {} takes	{}: șirul {} al câmpului fotovoltaic {} atinge {} V la {} °C, mai mult decât cei {} V pe care îi suportă {}
 {}: string {} of PV array {}: {} has only {} MPP trackers	{}: șirul {} al câmpului fotovoltaic {}: {} are doar {} urmăritoare MPP
 {}: string {} of PV array {}: {} is no device with PV input data	{}: șirul {} al câmpului fotovoltaic {}: {} nu este un dispozitiv cu date de intrare fotovoltaică
+{}: swing frame {} cannot swing out: its free edge would hit the side of the cabinet	{}: cadrul rabatabil {} nu se poate rabata în afară: marginea lui liberă ar lovi partea laterală a dulapului
+{}: swing frame {} cannot swing out: {} on its back would hit the side of the cabinet	{}: cadrul rabatabil {} nu se poate rabata în afară: {} de pe spatele lui ar lovi partea laterală a dulapului
 {}: terminal {} exists already; a second symbol on that level would be the same terminal	{}: borna {} există deja; un al doilea simbol pe acel nivel ar fi aceeași bornă
 {}: terminal {} has a level in the project file that is not 1 to 9; it counts as no level	{}: borna {} are în fișierul proiectului un nivel care nu este de la 1 la 9; contează ca niciun nivel
 {}: terminal {} has its level from the strip; change it there (set_terminal without id), or set it to 1 first	{}: borna {} are nivelul de la șir; schimbați-l acolo (set_terminal fără id) sau setați-l întâi la 1
@@ -2326,6 +2349,7 @@ yellow	galben
 {}: {} inputs used, the module has {}	{}: {} intrări utilizate, modulul are {}
 {}: {} is a fluid device, not an electrical one	{}: {} este un dispozitiv de fluid, nu unul electric
 {}: {} is closer than {} mm to a cable duct	{}: {} este la mai puțin de {} mm de un canal de cablu
+{}: {} is closer than {} mm to the edge of mounting plane {}	{}: {} este la mai puțin de {} mm de marginea planului de montaj {}
 {}: {} is closer than {} mm to the edge of the mounting plate	{}: {} este la mai puțin de {} mm de marginea plăcii de montaj
 {}: {} is closer to {} than its mounting clearance of {} mm	{}: {} este mai aproape de {} decât distanța sa de montaj de {} mm
 {}: {} is higher than the ceiling	{}: {} este mai înalt decât tavanul
@@ -2348,6 +2372,7 @@ yellow	galben
 {}: {} overhangs the end of its mounting rail	{}: {} depășește capătul șinei sale de montaj
 {}: {} pins used, the plug parts have {}	{}: {} pini utilizați, articolele de conector au {}
 {}: {} reaches about {} °C at its place, allowed {} °C	{}: {} atinge aproximativ {} °C la locul său, permis {} °C
+{}: {} reaches into mounting plane {}	{}: {} pătrunde în planul de montaj {}
 {}: {} reaches over the joint between the door leaves	{}: {} trece peste îmbinarea dintre canaturile ușii
 {}: {} reaches {} of the {} bars of its busbar system	{}: {} ajunge la {} din cele {} bare ale sistemului său de bare
 {}: {} rooms, {} doors, {} devices	{}: {} încăperi, {} uși, {} aparate

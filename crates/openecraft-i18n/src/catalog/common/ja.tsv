@@ -453,6 +453,7 @@ Part number	部品番号
 Part number already exists	部品番号は既に存在します
 Part picture	部品画像
 Part {}	部品 {}
+Partition	仕切り板
 Parts	部品
 Parts (CSV, JSON, BMEcat, EPLAN XML, EDZ, ZIP)	部品 (CSV、JSON、BMEcat、EPLAN XML、EDZ、ZIP)
 Passed	合格
@@ -468,6 +469,8 @@ Pin layout: {}	ピン配置: {}
 Pin side	ピン側
 Place	位置
 Placement scheme	配置スキーム
+Plate on stand-offs	スペーサー上の板
+Plate standoff	板用スペーサー
 Plinth	台座
 Plot	敷地
 Plot frame	図枠
@@ -635,6 +638,7 @@ Socket side	ソケット側
 Solenoid not linked	ソレノイド未リンク
 Sort by	並べ替え
 Source	ソース
+Stand-offs	スペーサー
 Standard	規格
 Start	開始
 Start page	スタートページ
@@ -652,6 +656,7 @@ Summary	概要
 Supplier	仕入先
 Supply	供給
 Supply system	電源系統
+Swing frame	スイングフレーム
 Symbol	シンボル
 Symbol key	シンボルキー
 Symbolic address	シンボリックアドレス
@@ -777,6 +782,7 @@ the file exists already	ファイルは既に存在します
 this is a folder	これはフォルダーです
 yes	はい
 {} ({})	{} ({})
+{} already has a mounting plane {}	{} にはすでに取付面 {} があります
 {} circuits	{} 回路
 {} does not stand on the floor: choose a part marked for floor mounting	{} は床置きではありません: 床置きとしてマークされた部品を選択してください
 {} exists already	{} は既に存在します

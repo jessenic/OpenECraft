@@ -5,6 +5,8 @@
 10 · Pump room	10 · 펌프실
 12 · Connectors, pin-outs and ribbon cables	12 · 커넥터, 핀 배치와 리본 케이블
 16 · Office building with roof, stair and installation	16 · 지붕, 계단, 설비가 있는 사무실 건물
+18 · Cabinet with a plate on stand-offs	18 · 스페이서 위의 판이 있는 외함
+19-inch parts are mounted from the front or the rear of a rack, not on the {}	19인치 부품은 랙의 앞 또는 뒤에서 장착합니다. 다음 면에는 장착할 수 없습니다: {}
 2 · Relay with self-holding contact	2 · 자기 유지 접점 릴레이
 3 · Star-delta motor starter	3 · 스타-델타 기동기
 3/2 directional valve	3/2 방향 제어 밸브
@@ -969,6 +971,7 @@ Mounting diameter	장착 직경
 Mounting layout	장착 레이아웃
 Mounting layout pages	패널 레이아웃 페이지
 Mounting marks	장착 표시
+Mounting plane	장착면
 Mounting position	장착 위치
 Mounting rails go on the walls and the ceiling	장착 레일은 벽과 천장에 설치합니다
 Mounting site	장착 장소
@@ -1199,6 +1202,7 @@ Part note	부품 메모
 Part numbers	부품 번호
 Part {} is {} in the PLM system (used by {})	부품 {}은(는) PLM 시스템에서 {} 상태입니다({}에서 사용)
 Partial	부분
+Partition {}	격벽 {}
 Parts need power-loss data for the temperature-rise verification (IEC 61439-1, 10.10)	온도 상승 검증을 위해 부품에 전력 손실 데이터가 필요합니다(IEC 61439-1, 10.10)
 Passing NO contact, both directions	순간 a접점, 양방향
 Passing NO contact, on actuation	순간 a접점, 작동 시
@@ -1234,6 +1238,7 @@ Plant number	플랜트 번호
 Plant structure after IEC 81346 (functions and locations), page sections, single-line diagram, a pump direct on line and one with frequency converter, PLC cards with digital and analog channels, a sensor plug and the PLC assignment.	IEC 81346에 따른 플랜트 구조(기능 및 위치), 페이지 구역, 단선도, 직입 기동 펌프와 주파수 변환기 펌프, 디지털 및 아날로그 채널이 있는 PLC 카드, 센서 플러그 및 PLC 할당.
 Plastic	플라스틱
 Plastic enclosure	플라스틱 외함
+Plate {}	판 {}
 Plug connectors with their parts: a sensor on M12 and a valve on M8, a fan and its thermostat on GX16 and GX12 aviation connectors, a buzzer on a D-sub 9 and an operator panel on a ribbon cable between two IDC sockets; the plugs window shows the pin-out of each plug on its mating faces with the wire and core colours.	부품이 지정된 커넥터: M12의 센서와 M8의 밸브, GX16 및 GX12 항공 커넥터의 팬과 온도 스위치, D-sub 9의 부저, 두 IDC 소켓 사이 리본 케이블의 조작 패널; 플러그 창은 각 플러그의 핀 배치를 결합면에 전선과 심선 색상으로 표시합니다.
 Plug data of {} without pins	핀이 없는 {}의 플러그 데이터
 Plug female socket	플러그 암 소켓
@@ -1658,6 +1663,7 @@ Surge protection type	서지 보호 유형
 Surge protection where required	필요한 곳의 서지 보호
 Surge protective device	서지 보호 장치
 Surge suppressor	서지 억제기
+Swing frame {}	회전 프레임 {}
 Switch, 1-pole (installation)	스위치, 단극(옥내 배선)
 Switch-disconnector (single-line)	부하 개폐기(단선)
 Switch-disconnector 1-pole	부하 개폐기 1극
@@ -1729,6 +1735,7 @@ The embedded document {} is damaged	포함된 문서 {}이(가) 손상되었습�
 The file is damaged or not a project of Elektroplanung	파일이 손상되었거나 Elektroplanung 프로젝트가 아닙니다
 The file is empty	파일이 비어 있습니다
 The file was written by a newer version (format {}): data this version does not know is lost when saving	이 파일은 최신 버전(형식 {})에서 작성되었습니다. 이 버전에서 알 수 없는 데이터는 저장할 때 손실됩니다
+The file was written by a newer version of OpenECraft (format {}) that this version cannot read. Update OpenECraft to open it. ({})	이 파일은 이 버전에서 읽을 수 없는 최신 버전의 OpenECraft(형식 {})로 작성되었습니다. 열려면 OpenECraft를 업데이트하십시오. ({})
 The first column must be Key	첫 번째 열은 Key여야 합니다
 The folder {} already holds the project {}: a split project needs a folder of its own	폴더 {}에 이미 프로젝트 {}이(가) 있습니다. 분할 프로젝트에는 전용 폴더가 필요합니다
 The formula ends too early	수식이 너무 일찍 끝납니다
@@ -1752,6 +1759,7 @@ The project has no panel layout	프로젝트에 패널 레이아웃이 없습니
 The property needs a name	속성에는 이름이 필요합니다
 The protective measure is SELV, PELV, electrical separation or none, not {}	보호 조치는 SELV, PELV, 전기적 분리 또는 없음이어야 합니다. {}은(는) 아닙니다
 The pump station built into two bayed floor-standing enclosures: busbar system, rails and ducts, door devices and handles, filter fan, light, PE bar, cable glands, a cable passage, climate calculation, duct fill and 3D routing.	나란히 연결된 두 개의 자립형 외함에 설치된 펌프장: 부스바 시스템, 레일과 덕트, 도어 장치와 손잡이, 필터 팬, 조명, PE 바, 케이블 글랜드, 케이블 통로, 외함 기후 계산, 덕트 충전율 및 3D 라우팅.
+The relay circuit of level 2 built into a cabinet on two mounting levels: circuit breaker and terminal strip on the mounting plate, the relay on a plate on stand-offs in front of it with its own mounting rail and cable duct, push buttons and lamps in the door; the wires between the two levels are routed in 3D round the plate and give their lengths, the plate has its own drilling pattern and its stand-offs are drilled into the mounting plate.	레벨 2의 릴레이 회로를 장착 레벨이 두 개인 외함에 넣은 예: 장착 플레이트에 차단기와 단자대, 그 앞 스페이서 위의 판에 릴레이와 전용 장착 레일 및 케이블 덕트, 도어에 누름 버튼과 램프. 두 레벨 사이의 전선은 판을 돌아 3D로 배선되어 길이를 제공하고, 판에는 전용 드릴링 패턴이 있으며 스페이서는 장착 플레이트에 드릴링됩니다.
 The revision is already released	개정이 이미 릴리스되었습니다
 The revision is not approved	개정이 승인되지 않았습니다
 The revision is not in review	개정이 검토 중이 아닙니다
@@ -1994,6 +2002,7 @@ equals	같음
 exhaust	배기
 file format version added	파일 형식 버전 추가됨
 filter fan {} m³/h	필터 팬 {} m³/h
+free on the rear	후면 여유
 frozen	고정됨
 gold	금색
 green	초록
@@ -2066,6 +2075,7 @@ white	흰색
 working	작동
 yellow	노랑
 {} (multi-line)	{}(복선)
+{} (rear)	{}(후면)
 {} (routed)	{}(배선 경로)
 {} (set on another wire of this connection)	{}(이 연결의 다른 전선에 설정됨)
 {} ({}) is not connected to the equipotential bonding	{}({})이(가) 등전위 본딩에 연결되어 있지 않습니다
@@ -2076,6 +2086,12 @@ yellow	노랑
 {} differences taken over	차이점 {}개 가져옴
 {} duplicate ids renumbered	중복 ID {}개의 번호를 다시 매겼습니다
 {} fits none of the parts of {}	{0}은(는) {1}의 어떤 부품에도 맞지 않습니다
+{} from above	{}(위에서)
+{} from behind	{}(후면에서)
+{} from below	{}(아래에서)
+{} from the front	{}(정면에서)
+{} from the left	{}(왼쪽에서)
+{} from the right	{}(오른쪽에서)
 {} frozen routes changed their length	고정된 경로 {}개의 길이가 변경됨
 {} has no MTTFd, B10d, PL or PFHd	{}에 MTTFd, B10d, PL 또는 PFHd가 없습니다
 {} has no door or window {}	{0}에 문 또는 창 {1}이(가) 없습니다
@@ -2088,6 +2104,7 @@ yellow	노랑
 {} is above the last step	{}이(가) 마지막 단계보다 큽니다
 {} is defined twice	{}이(가) 두 번 정의됨
 {} is neither the protective device nor a device of the circuit of {}	{}은(는) 보호 장치도 아니고 {} 회로의 장치도 아닙니다
+{} is no cabinet: only cabinets have mounting planes	{}은(는) 외함이 아님: 외함에만 장착면이 있음
 {} is no valid name: letters, digits and _, not starting with a digit	{}은(는) 올바른 이름이 아닙니다: 문자, 숫자 및 _만 사용할 수 있으며 숫자로 시작할 수 없습니다
 {} is not a busbar machine	{}은(는) 부스바 가공기가 아닙니다
 {} is not a number	{}은(는) 숫자가 아닙니다
@@ -2129,6 +2146,7 @@ yellow	노랑
 {} {} cannot be routed: no way that keeps half its thickness clear of everything and bends with its radius of {} mm. Move its ends or make room for it.	{} {}의 배선 경로를 지정할 수 없음: 모든 것에서 두께의 절반 간격을 유지하며 반경 {} mm로 굽는 경로 없음. 끝을 이동하거나 공간을 확보하십시오.
 {} {} enters through the bottom: no cable gland in the enclosure	{} {}이(가) 바닥을 통해 인입됨: 외함에 케이블 글랜드 없음
 {} {} enters through the roof: no cable gland on the roof, sides or rear	{} {}이(가) 지붕을 통해 인입됨: 지붕, 측면 또는 후면에 케이블 글랜드 없음
+{} {} finds no way over the hinge of swing frame {}: it is laid the shortest way and may be torn when the frame swings out. Leave room beside the hinge.	{} {}이(가) 회전 프레임 {}의 힌지를 지나는 경로를 찾지 못함: 가장 짧은 경로로 배선되며 프레임을 열 때 손상될 수 있습니다. 힌지 옆에 공간을 두십시오.
 {} {} is routed to the cable entries of its enclosures: they stand in no common room, the way between them is not part of the layout	{} {}은(는) 각 외함의 케이블 인입구까지 배선됨: 공통된 방에 있지 않아 그 사이의 경로는 배치에 포함되지 않음
 {} {} runs into itself through its control points. It is laid without its control points; move them.	{} {}이(가) 경유점 때문에 자기 자신과 교차함. 경유점 없이 배선됩니다. 경유점을 이동하십시오.
 {} {} runs to the door: it cannot be led through its control points. Remove them.	{} {}은(는) 도어로 연결됨: 경유점을 지나도록 배선할 수 없습니다. 경유점을 제거하십시오.
@@ -2201,6 +2219,9 @@ yellow	노랑
 {}: main function placed {} times	{}: 주 기능이 {}번 배치됨
 {}: making capacity {} kA below the peak short-circuit current {} kA	{}: 투입 용량 {} kA가 최대 단락 전류 {} kA보다 낮습니다
 {}: member of several device groups ({})	{}: 여러 장치 그룹의 구성원({})
+{}: mounting plane {} blocks the service space in front of {}	{}: 장착면 {}이(가) {} 앞의 서비스 공간을 막음
+{}: mounting plane {} reaches outside the enclosure	{}: 장착면 {}이(가) 외함 밖으로 나옴
+{}: mounting planes {} and {} run into each other	{}: 장착면 {}와(과) {}이(가) 서로 교차함
 {}: mounting problem {}: {}	{}: 장착 문제 {}: {}
 {}: no consumption data for {}	{0}: {1}의 소비 데이터 없음
 {}: no jumper part for jumper {} (tech data Jumper of the terminal part)	{0}: 점퍼 {1}에 대한 점퍼 부품 없음(단자 부품의 기술 데이터 Jumper)
@@ -2236,6 +2257,8 @@ yellow	노랑
 {}: string {} of PV array {} reaches {} V at {} °C, more than the {} V {} takes	{0}: 태양광 어레이 {2}의 스트링 {1}이(가) {4} °C에서 {3} V에 도달하여 {6}의 허용치 {5} V를 초과합니다
 {}: string {} of PV array {}: {} has only {} MPP trackers	{0}: 태양광 어레이 {2}의 스트링 {1}: {3}의 MPP 트래커는 {4}개뿐입니다
 {}: string {} of PV array {}: {} is no device with PV input data	{0}: 태양광 어레이 {2}의 스트링 {1}: {3}은(는) 태양광 입력 데이터가 있는 장치가 아닙니다
+{}: swing frame {} cannot swing out: its free edge would hit the side of the cabinet	{}: 회전 프레임 {}을(를) 열 수 없음: 자유 가장자리가 외함의 측면과 충돌함
+{}: swing frame {} cannot swing out: {} on its back would hit the side of the cabinet	{}: 회전 프레임 {}을(를) 열 수 없음: 후면의 {}이(가) 외함의 측면과 충돌함
 {}: terminal {} exists already; a second symbol on that level would be the same terminal	{}: 단자 {}이(가) 이미 있습니다. 그 단의 두 번째 기호는 같은 단자가 됩니다
 {}: terminal {} has a level in the project file that is not 1 to 9; it counts as no level	{}: 단자 {}의 프로젝트 파일 단이 1에서 9가 아닙니다. 단이 없는 것으로 봅니다
 {}: terminal {} has its level from the strip; change it there (set_terminal without id), or set it to 1 first	{}: 단자 {}의 단은 단자대에서 옵니다. 그곳에서 바꾸거나(id 없는 set_terminal) 먼저 1로 하십시오
@@ -2278,6 +2301,7 @@ yellow	노랑
 {}: {} inputs used, the module has {}	{0}: 입력 {1}개 사용됨, 모듈의 입력은 {2}개
 {}: {} is a fluid device, not an electrical one	{0}: {1}은(는) 전기 장치가 아니라 유체 장치입니다
 {}: {} is closer than {} mm to a cable duct	{}: {}이(가) 케이블 덕트에 {} mm보다 가깝게 있습니다
+{}: {} is closer than {} mm to the edge of mounting plane {}	{0}: {1}이(가) 장착면 {3}의 가장자리에서 {2} mm보다 가까움
 {}: {} is closer than {} mm to the edge of the mounting plate	{}: {}이(가) 장착 플레이트 가장자리에 {} mm보다 가깝게 있습니다
 {}: {} is closer to {} than its mounting clearance of {} mm	{}: {}이(가) {}에 장착 이격 거리 {} mm보다 가깝게 있습니다
 {}: {} is higher than the ceiling	{}: {}이(가) 천장보다 높습니다
@@ -2298,6 +2322,7 @@ yellow	노랑
 {}: {} overhangs the end of its mounting rail	{}: {}이(가) 장착 레일의 끝을 벗어납니다
 {}: {} pins used, the plug parts have {}	{0}: 핀 {1}개 사용됨, 플러그 부품의 핀 수는 {2}개
 {}: {} reaches about {} °C at its place, allowed {} °C	{}: {}이(가) 해당 위치에서 약 {} °C에 도달합니다(허용 {} °C)
+{}: {} reaches into mounting plane {}	{}: {}이(가) 장착면 {} 안으로 들어감
 {}: {} reaches over the joint between the door leaves	{}: {}이(가) 도어 날개 사이의 이음새에 걸쳐 있습니다
 {}: {} rooms, {} doors, {} devices	{}: 방 {}개, 문 {}개, 장치 {}개
 {}: {} solenoid coils linked, the valve has {}	{0}: 솔레노이드 코일 {1}개 연결됨, 밸브의 솔레노이드는 {2}개

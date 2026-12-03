@@ -60,10 +60,12 @@ A drag to the side turns the 3D view the other way round	Tažení do strany otá
 A drag up or down tilts the 3D view the other way round	Tažení nahoru nebo dolů naklání 3D pohled opačně
 A file of the same name in the folder gets a new version (checked out and in), otherwise the file is added	Soubor se stejným názvem ve složce dostane novou verzi (rezervace a vrácení se změnami), jinak se soubor přidá
 A folder with one small file per page, device and part instead of one project file, for version control such as git	Složka s jedním malým souborem pro každou stránku, přístroj a artikl místo jednoho souboru projektu, pro správu verzí jako git
+A frame behind the door that swings out on its hinges: click the cabinet in the 3D view (or the face shown) to put it in, then drag its grips to move it	Rám za dveřmi, který se vyklápí na závěsech: klikněte ve 3D pohledu na skříň (nebo na zobrazenou plochu), tím jej vložíte; pak jej přesunete tažením za úchyty
 A large text across every page, e.g. DRAFT while a revision is being prepared; texts take placeholders, empty: no stamp.	Velký text přes každou stránku, např. NÁVRH, když se připravuje revize; texty přijímají zástupné symboly, prázdné: žádné razítko.
 A level on top of the highest one	Podlaží nad nejvyšším
 A local file opens locally, a server project is opened on the project server again	Místní soubor se otevře místně, projekt ze serveru se znovu otevře na serveru projektů
 A local file or a project on the project server	Místní soubor nebo projekt na serveru projektů
+A mounting plane on stand-offs: click the mounting plate or a wall of the cabinet in the 3D view (or the face shown) to put it in front of it, then drag its grips to move it	Montážní rovina na distančních sloupcích: klikněte ve 3D pohledu na montážní desku nebo stěnu skříně (nebo na zobrazenou plochu), tím ji umístíte před ni; pak ji přesunete tažením za úchyty
 A new enclosure of the same part, bayed at this frame	Nová skříň stejného dílu, připojená u tohoto rámečku
 A new enclosure standing in this room	Nová skříň v této místnosti
 A new project	Nový projekt
@@ -80,6 +82,7 @@ A reference point at the origin of the plant	Referenční bod v počátku zaří
 A report block generates the pages of a report, e.g. one terminal diagram per strip, and updates them.	Blok výkazů vytváří stránky výkazu, např. jedno schéma svorkovnice na každou svorkovnici, a aktualizuje je.
 A schematic page 3.1, 3.2, … after the current page, kept as sub-page when renumbering	Stránka schématu 3.1, 3.2, … za aktuální stránkou, která při přečíslování zůstane podstránkou
 A schematic page per planned device with a page macro that is not in the schematic yet (selected segment, otherwise all)	Stránka schématu pro každý plánovaný přístroj s makrem stránky, který ještě není ve schématu (vybraný segment, jinak všechny)
+A sheet that divides the cabinet: click a wall, the roof or the bottom in the 3D view (or the face shown) to put it parallel to it, then drag its grips to move it	Plech, který dělí skříň: klikněte ve 3D pohledu na stěnu, střechu nebo dno (nebo na zobrazenou plochu), tím jej umístíte rovnoběžně s ní; pak jej přesunete tažením za úchyty
 A split project (.oecp) is a folder with one small file per page, device, part and embedded file, for version control such as git: File › Save as split project.	Rozdělený projekt (.oecp) je složka s jedním malým souborem pro každou stránku, přístroj, artikl a vložený soubor, pro správu verzí jako git: Soubor › Uložit jako rozdělený projekt.
 A split project is a folder of files: the browser cannot open it. Convert it to a project file (.oec) or an archive (.oecz) first.	Rozdělený projekt je složka souborů: prohlížeč ji nemůže otevřít. Nejprve jej převeďte na soubor projektu (.oec) nebo archiv (.oecz).
 A template file to pass on; New › From a template file… starts projects from it	Soubor šablony k předání dál; Nový › Ze souboru šablony… z něj zakládá projekty
@@ -359,6 +362,7 @@ Choices	Možnosti výběru
 Choices (separated by commas)	Možnosti výběru (oddělené čárkami)
 Choose	Vybrat
 Choose a baseline, a revision or a project file to compare the project with.	Vyberte základní verzi, revizi nebo soubor projektu, se kterým se projekt porovná.
+Choose a cabinet first: mounting planes divide its inside.	Nejprve vyberte rozváděč: montážní roviny dělí jeho vnitřek.
 Choose a model of the service	Vyberte model služby
 Choose a room first: floor-standing parts go on its floor.	Nejprve zvolte místnost: artikly stojící na podlaze patří na její podlahu.
 Choose another project	Vybrat jiný projekt
@@ -389,6 +393,8 @@ Click on a roof of building {}	Klikněte na střechu budovy {}
 Click on a wall	Klikněte na stěnu
 Click on a wire to place the connection definition point	Kliknutím na vodič umístíte bod definice spojení
 Click on the 4 mm grid	Klikněte na rastr 4 mm
+Click on the mounting plate, a wall, the roof or the bottom of the cabinet	Klikněte na montážní desku, stěnu, střechu nebo dno skříně
+Click on the mounting plate, a wall, the roof or the bottom: place the mounting plane in front of it · Esc: stop · drag: orbit · wheel: zoom	Klikněte na montážní desku, stěnu, střechu nebo dno: umístit před ně montážní rovinu · Esc: ukončit · tažení: otáčení · kolečko: zoom
 Click on the wall: the part goes there at its mounting height	Klepněte na stěnu: díl se tam umístí ve své montážní výšce
 Click or window: add to the selection or take out of it	Klepnutí nebo okno: přidat do výběru nebo z něj odebrat
 Click start and end point	Klikněte na počáteční a koncový bod
@@ -674,6 +680,7 @@ Distance	Vzdálenost
 Distance from devices, rails and busbars	Vzdálenost od přístrojů, lišt a přípojnic
 Distance of signals and fluids from power	Vzdálenost signálů a tekutin od silových obvodů
 Distance of the opening from the left end of the wall, seen from inside the room	Vzdálenost otvoru od levého konce stěny při pohledu z místnosti
+Distance of the sheet from the face it is parallel to: the length of the stand-offs of a plate	Vzdálenost plechu od plochy, se kterou je rovnoběžný: délka distančních sloupků desky
 Distance to cable ducts	Vzdálenost od kabelových kanálů
 Distance to the plate edge	Vzdálenost od okraje desky
 Distances between classes of items, or classes that may overlap	Vzdálenosti mezi třídami prvků nebo třídy, které se smějí překrývat
@@ -725,6 +732,7 @@ Drag the contact image of a selected symbol to place it by hand.	Přetažením z
 Drag the contact image of the selected symbol to place it.	Přetažením zrcadla kontaktů vybraného symbolu jej umístíte.
 Drag the core designation or the cable tag of the selected wire to place it.	Přetažením označení žíly nebo označení kabelu vybraného vodiče je umístíte.
 Drag the name or the cross reference of the selected point to place it.	Přetažením názvu nebo křížového odkazu vybraného bodu jej umístíte.
+Drag the square: move the mounting plane · the grip in front of it: its distance · the grips on its edges: its size · Del: remove it · click elsewhere: deselect	Tažení čtverce: přesun montážní roviny · úchyt před ní: vzdálenost · úchyty na hranách: velikost · Del: odstranit · klik jinam: zrušit výběr
 Drag the tag of the selected symbol to place it.	Přetažením označení vybraného symbolu jej umístíte.
 Drag: orbit · right/middle or Shift+drag: pan · wheel: zoom at the pointer · double-click: look there · W A S D / arrows, Q E: move · click: select	Tažení: otáčení · tažení pravým/prostředním tlačítkem nebo se Shift: posun · kolečko: zoom u ukazatele · dvojklik: podívat se tam · W A S D / šipky, Q E: pohyb · klik: výběr
 Draw	Kreslit
@@ -782,6 +790,7 @@ Easting, northing	Východní, severní souřadnice
 Eaves	Okap
 Edge length of the routing grid: smaller is finer and slower	Délka hrany rastru vedení: menší je jemnější a pomalejší
 Edge the door is hinged at, seen from the front: the 3D view opens the door there and the door wires run over it	Hrana, na které jsou dveře zavěšeny, při pohledu zepředu: 3D pohled tam dveře otevírá a vodiče dveří vedou přes ni
+Edge the swing frame is hinged at, seen from the front: its wires cross to the cabinet there	Okraj, na kterém je výklopný rám zavěšen, při pohledu zepředu: tam jeho vodiče přecházejí do rozváděče
 Edit in table	Upravit v tabulce
 Edit in table…	Upravit v tabulce…
 Edit mode: drag the buildings to their places in the site plan and turn them; a click on a room no longer opens it	Režim úprav: přetáhněte budovy na jejich místa v situačním plánu a otočte je; kliknutí na místnost ji už neotevře
@@ -1009,6 +1018,7 @@ Hide the levels below	Skrýt nižší úrovně
 Highest phase unbalance	Nejvyšší nesymetrie fází
 Highest voltage (open circuit at the lowest temperature), mean and lowest voltage (at maximum power at the mean and the highest temperature), current at maximum power, peak power	Nejvyšší napětí (naprázdno při nejnižší teplotě), střední a nejnižší napětí (při maximálním výkonu při střední a nejvyšší teplotě), proud při maximálním výkonu, špičkový výkon
 Highest: the lowest voltage	Nejvyšší: nejnižší napětí
+Hinge	Závěs
 Holder distance	Vzdálenost podpěr
 Holders on the roof	Podpěry na střeše
 Holders on the walls	Podpěry na stěnách
@@ -1185,6 +1195,7 @@ Leave out the ceilings of the rooms and the roofs in the 3D view	Vynechat stropy
 Leave out the covers of all cable ducts in the 3D view: the wires in them are seen	Ve 3D zobrazení vynechá víka všech kabelových kanálů: vodiče v nich jsou vidět
 Leave out the modules of the PV arrays in the 3D view: their rails, roof hooks, mounting bases, earthing and cabling are seen	Vynechat moduly FV polí ve 3D pohledu: jsou vidět lišty, střešní háky, podpěry, uzemnění a kabeláž
 Leave repeated values of the first column blank	Opakované hodnoty prvního sloupce ponechat prázdné
+Left / top edge	Levý / horní okraj
 Left button	Levé tlačítko
 Left edges	Levé hrany
 Left leaf	Levé křídlo
@@ -1320,6 +1331,7 @@ Mounted on	Namontováno na
 Mounting assistant: the panel items in mounting order with their place and part	Asistent montáže: prvky rozváděče v pořadí montáže s místem a artiklem
 Mounting clearance side by side; parts add theirs (Clearance left / right)	Montážní odstup vedle sebe; artikly přidávají svůj vlastní (Clearance left / right)
 Mounting height: {}	Montážní výška: {}
+Mounting planes	Montážní roviny
 Mounting plate: {} holes, {} cutouts	Montážní deska: {} otvorů, {} výřezů
 Mounting system	Montážní systém
 Mouse	Myš
@@ -1391,6 +1403,8 @@ New page after the current one	Nová stránka za aktuální
 New page from template	Nová stránka ze šablony
 New page in this section	Nová stránka v tomto oddílu
 New pages for every group (strip, plug, cable, device …)	Nové stránky pro každou skupinu (svorkovnice, konektor, kabel, přístroj …)
+New partition	Nová přepážka
+New plate on stand-offs	Nová deska na distančních sloupcích
 New potential	Nový potenciál
 New project	Nový projekt
 New project from template	Nový projekt ze šablony
@@ -1411,6 +1425,7 @@ New shaft	Nová šachta
 New stair	Nové schodiště
 New sub-page	Nová podstránka
 New subsection	Nový pododdíl
+New swing frame	Nový výklopný rám
 New tag for {}	Nové označení pro {}
 New token	Nový token
 New zone	Nová zóna
@@ -1671,10 +1686,12 @@ Pane menu	Nabídka panelu
 Panel wiring report	Výkaz zapojení rozváděče
 Panes	Panely
 Paper	Papír
+Parallel to	Rovnoběžně s
 Parameter	Parametr
 Parameters	Parametry
 Parameters are asked for when a project is started from the template; formulas work out further values. Both fill {NAME} in the texts of the project. A page with a condition (REPORTS=yes) is left out when it does not hold.	Parametry se zadávají při zakládání projektu ze šablony; vzorce z nich vypočítají další hodnoty. Obojí vyplňuje {NAME} v textech projektu. Stránka s podmínkou (REPORTS=yes) se vynechá, pokud podmínka neplatí.
 Parent section	Nadřazený oddíl
+Part number of the stand-offs for the bill of materials; empty: the stand-off of the catalog as long as the distance	Číslo artiklu distančních sloupků pro kusovník; prázdné: distanční sloupek z katalogu dlouhý jako vzdálenost
 Part of the device by position	Artikl zařízení podle pozice
 Part of the page designation only (=A1+CAB1&EFS/3): devices do not inherit it. Switching it off removes its codes	Pouze součást označení stránky (=A1+CAB1&EFS/3): přístroje jej nedědí. Vypnutí odstraní jeho kódy
 Part of the profile: generic types or parts from the parts store	Artikl profilu: obecné typy nebo artikly z kmene artiklů
@@ -1749,6 +1766,7 @@ Plant segments with planned devices before the schematic	Segmenty zařízení s 
 Plastic cover	Plastový kryt
 Plastic covers off	Plastové kryty sejmuté
 Plate outline, holes per diameter, cutouts	Obrys desky, otvory podle průměru, výřezy
+Plates on stand-offs, partitions and swing frames inside the cabinet: show one of their sides or add a new one	Desky na distančních sloupcích, přepážky a výklopné rámy uvnitř rozváděče: zobrazit jednu z jejich stran nebo přidat novou
 Plot boundary	Hranice pozemku
 Plot boundary drawn: {} m²	Hranice pozemku nakreslena: {} m²
 Plot boundary drawn: {} m²; outside it: {}	Hranice pozemku nakreslena: {} m²; mimo ni: {}
@@ -1892,13 +1910,16 @@ Remove the definition (pages and devices keep the identifier)	Odebrat definici (
 Remove the folder from the database	Odebrat složku z databáze
 Remove the language (its translations stay in the dictionary)	Odebrat jazyk (jeho překlady zůstanou ve slovníku)
 Remove the macro box (its items stay)	Odebrat rámeček makra (jeho prvky zůstanou)
+Remove the mounting plane with everything mounted on it	Odebrat montážní rovinu se vším, co je na ní namontováno
 Remove the value	Odebrat hodnotu
 Remove the {} messages no longer reported	Odebrat {} hlášení, která se již nehlásí
 Remove unused	Odebrat nepoužívané
 Remove unused entries	Odebrat nepoužívané položky
 Remove unused project parts	Odebrat nepoužité artikly projektu
+Remove {}	Odebrat: {}
 Remove {} old marks	Odebrat staré značky ({})
 Removes the definitions no page or device uses	Odebere definice, které nepoužívá žádná stránka ani přístroj
+Removes the mounting plane with everything mounted on it	Odebere montážní rovinu se vším, co je na ní namontováno
 Removes the option; its content stays in the project	Odebere volbu; její obsah zůstane v projektu
 Rename	Přejmenovat
 Rename device	Přejmenovat přístroj
@@ -2297,8 +2318,10 @@ Suggested texts	Navržené texty
 Sums the column in a row below the last row of the report	Sečte sloupec v řádku pod posledním řádkem sestavy
 Supply and conditions	Napájení a podmínky
 Surge protection	Přepěťová ochrana
+Swing frames out	Výklopné rámy vyklopené
 Swing the enclosure door open or shut (door devices and their wires move with it)	Otevřít nebo zavřít dveře skříně (přístroje ve dveřích a jejich vodiče se otáčejí s nimi)
 Swing the enclosure door open or shut (door devices and their wires move with it); the angle is in the menu of a right click	Otevřít nebo zavřít dveře rozvaděče (přístroje na dveřích a jejich vodiče se pohybují s nimi); úhel je v nabídce pravého kliknutí
+Swing the swing frames out of the open cabinet or back in: what is mounted on a frame turns with it, its wires up to the hinge	Vyklopit výklopné rámy z otevřeného rozváděče nebo zpět: co je na rámu namontováno, otáčí se s ním, jeho vodiče až k závěsu
 Switch off the check \"{}\"	Vypnout kontrolu \"{}\"
 Switched off on this computer ({})	Vypnuto na tomto počítači ({})
 Switches	Spínače
@@ -2388,6 +2411,7 @@ The element is drawn only when this text with its placeholders is not empty, e.g
 The enclosure or room shown (its name) and its view: a face, the floor plan or 3D	Zobrazený rozvaděč nebo místnost (název) a pohled: strana, půdorys nebo 3D
 The enclosure stands with its left side against the right side of the chosen one; wires run between them through cable passages	Skříň stojí levou stranou u pravé strany zvolené skříně; vodiče mezi nimi vedou kabelovými průchodkami
 The endpoint cannot start: {}	Koncový bod nelze spustit: {}
+The face of the cabinet the sheet is parallel to: its place and its distance are measured on and from that face	Plocha rozváděče, se kterou je plech rovnoběžný: jeho poloha a vzdálenost se měří na této ploše a od ní
 The file could not be imported as parts.	Soubor se nepodařilo importovat jako artikly.
 The file is none of the formats parts are read from: CSV, JSON, BMEcat, EPLAN XML, EDZ or the ZIP package of an enclosure configurator.	Soubor nemá žádný z formátů, ze kterých se artikly načítají: CSV, JSON, BMEcat, EPLAN XML, EDZ nebo balíček ZIP konfigurátoru skříní.
 The horizontal wire	Vodorovný vodič
@@ -2799,8 +2823,10 @@ x y	x y
 {} PLC function texts updated	Aktualizováno textů funkcí PLC: {}
 {} Vault items found for the project parts	Nalezené položky Vault pro artikly projektu: {}
 {} Vault items found: review the changes in the integration window	Nalezené položky Vault: {}; zkontrolujte změny v okně integrace
+{} added	Přidáno: {}
 {} added to building {}	{} přidán k budově {}
 {} added to device {}	{} přidáno k přístroji {}
+{} added: drag its grips to move it	Přidáno: {}. Tažením za úchyty rovinu přesunete
 {} addresses changed	Změněno adres: {}
 {} air-termination rods	{} jímacích tyčí
 {} already exists on the project server.	{} na projektovém serveru již existuje.
@@ -2937,6 +2963,7 @@ x y	x y
 {} property definitions with {} values including the indexed ones	{} definic vlastností s {} hodnotami včetně indexovaných
 {} rails	Lišty: {}
 {} records, {} changes, {} conflicts, {} not found in the project	Záznamy: {}, změny: {}, konflikty: {}, nenalezeno v projektu: {}
+{} removed	Odebráno: {}
 {} renamed: {} pages and devices	{} přejmenováno: stránky a přístroje: {}
 {} report pages output to {}	Stránky výkazů ({}) vydány do {}
 {} routes frozen	Zmrazeno tras: {}

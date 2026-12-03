@@ -8,6 +8,8 @@
 14 · Main low-voltage distribution of an industrial plant	14 · Главный распределительный щит НН промышленного предприятия
 15 · Plant with buildings, levels and a shaft	15 · Установка со зданиями, уровнями и шахтой
 16 · Office building with roof, stair and installation	16 · Офисное здание с крышей, лестницей и инсталляцией
+18 · Cabinet with a plate on stand-offs	18 · Шкаф с панелью на стойках
+19-inch parts are mounted from the front or the rear of a rack, not on the {}	19-дюймовые детали монтируются спереди или сзади стойки, а не на: {}
 2 · Relay with self-holding contact	2 · Реле с самоподхватом
 3 · Star-delta motor starter	3 · Пуск звезда-треугольник
 3/2 directional valve	Распределитель 3/2
@@ -989,6 +991,7 @@ Mounting diameter	Монтажный диаметр
 Mounting layout	Монтажный план
 Mounting layout pages	Листы монтажного плана
 Mounting marks	Отметки монтажа
+Mounting plane	Монтажная плоскость
 Mounting position	Монтажное положение
 Mounting rails go on the walls and the ceiling	Монтажные рейки крепятся на стены и потолок
 Mounting site	Место монтажа
@@ -1228,6 +1231,7 @@ Part note	Примечание к изделию
 Part numbers	Номера изделий
 Part {} is {} in the PLM system (used by {})	Изделие {} в системе PLM имеет состояние {} (используется: {})
 Partial	Частично
+Partition {}	Перегородка {}
 Parts need power-loss data for the temperature-rise verification (IEC 61439-1, 10.10)	Изделиям нужны данные о потерях мощности для проверки превышения температуры (IEC 61439-1, 10.10)
 Passing NO contact, both directions	Кратковременно замыкающий контакт, в обоих направлениях
 Passing NO contact, on actuation	Кратковременно замыкающий контакт, при срабатывании
@@ -1263,6 +1267,7 @@ Plant number	Номер установки
 Plant structure after IEC 81346 (functions and locations), page sections, single-line diagram, a pump direct on line and one with frequency converter, PLC cards with digital and analog channels, a sensor plug and the PLC assignment.	Структура установки по IEC 81346 (функции и места установки), разделы страниц, однолинейная схема, насос с прямым пуском и насос с преобразователем частоты, модули ПЛК с дискретными и аналоговыми каналами, разъём датчика и распределение ПЛК.
 Plastic	Пластик
 Plastic enclosure	Пластиковый корпус
+Plate {}	Панель {}
 Plug connectors with their parts: a sensor on M12 and a valve on M8, a fan and its thermostat on GX16 and GX12 aviation connectors, a buzzer on a D-sub 9 and an operator panel on a ribbon cable between two IDC sockets; the plugs window shows the pin-out of each plug on its mating faces with the wire and core colours.	Разъёмы с их изделиями: датчик на M12 и клапан на M8, вентилятор и его термостат на авиационных разъёмах GX16 и GX12, зуммер на D-sub 9 и пульт оператора на плоском шлейфе между двумя разъёмами IDC; окно разъёмов показывает распиновку каждого разъёма на его сторонах сочленения с цветами проводов и жил.
 Plug data of {} without pins	Данные штекера {} без контактов
 Plug female socket	Гнездо штекера
@@ -1689,6 +1694,7 @@ Surge protection type	Тип защиты от перенапряжений
 Surge protection where required	Защита от перенапряжений, где требуется
 Surge protective device	Устройство защиты от импульсных перенапряжений
 Surge suppressor	Ограничитель перенапряжений
+Swing frame {}	Поворотная рама {}
 Switch, 1-pole (installation)	Выключатель однополюсный (электроустановочный)
 Switch-disconnector (single-line)	Выключатель-разъединитель (однолинейный)
 Switch-disconnector 1-pole	Выключатель-разъединитель 1-полюсный
@@ -1766,6 +1772,7 @@ The embedded document {} is damaged	Встроенный документ {} п�
 The file is damaged or not a project of Elektroplanung	Файл повреждён или не является проектом Elektroplanung
 The file is empty	Файл пуст
 The file was written by a newer version (format {}): data this version does not know is lost when saving	Файл записан более новой версией (формат {}): данные, неизвестные этой версии, будут потеряны при сохранении
+The file was written by a newer version of OpenECraft (format {}) that this version cannot read. Update OpenECraft to open it. ({})	Файл записан более новой версией OpenECraft (формат {}), которую эта версия не может прочитать. Обновите OpenECraft, чтобы открыть его. ({})
 The first column must be Key	Первый столбец должен быть Key
 The folder {} already holds the project {}: a split project needs a folder of its own	Папка {} уже содержит проект {}: разделённому проекту нужна собственная папка
 The folder {} holds files that belong to no project ({}): a split project needs a folder of its own	Папка {} содержит файлы, не относящиеся ни к одному проекту ({}): разделённому проекту нужна собственная папка
@@ -1796,6 +1803,7 @@ The project was written by a newer version (file layout {})	Проект зап�
 The property needs a name	Для свойства требуется имя
 The protective measure is SELV, PELV, electrical separation or none, not {}	Мера защиты: БСНН, ЗСНН, электрическое разделение или нет, а не {}
 The pump station built into two bayed floor-standing enclosures: busbar system, rails and ducts, door devices and handles, filter fan, light, PE bar, cable glands, a cable passage, climate calculation, duct fill and 3D routing.	Насосная станция в двух соединённых напольных шкафах: система сборных шин, рейки и кабель-каналы, устройства на двери и ручки, вентилятор с фильтром, светильник, шина PE, кабельные вводы, кабельный проход, расчёт климата, заполнение кабель-каналов и 3D-трассировка.
+The relay circuit of level 2 built into a cabinet on two mounting levels: circuit breaker and terminal strip on the mounting plate, the relay on a plate on stand-offs in front of it with its own mounting rail and cable duct, push buttons and lamps in the door; the wires between the two levels are routed in 3D round the plate and give their lengths, the plate has its own drilling pattern and its stand-offs are drilled into the mounting plate.	Релейная схема уровня 2, встроенная в шкаф на двух монтажных уровнях: автоматический выключатель и клеммная колодка на монтажной панели, реле на панели на стойках перед ней с собственной монтажной рейкой и кабельным каналом, кнопки и лампы в двери; провода между двумя уровнями прокладываются в 3D вокруг панели и дают свои длины, у панели свой чертёж сверления, а её стойки сверлятся в монтажной панели.
 The revision is already released	Ревизия уже выпущена
 The revision is not approved	Ревизия не утверждена
 The revision is not in review	Ревизия не находится на рецензировании
@@ -2038,6 +2046,7 @@ equals	равно
 exhaust	выпуск
 file format version added	добавлена версия формата файла
 filter fan {} m³/h	фильтрующий вентилятор {} m³/h
+free on the rear	свободно сзади
 frozen	зафиксировано
 gold	золотой
 green	зелёный
@@ -2111,6 +2120,7 @@ white	белый
 working	рабочий
 yellow	жёлтый
 {} (multi-line)	{} (многолинейная)
+{} (rear)	{} (сзади)
 {} (routed)	{} (проложено)
 {} (set on another wire of this connection)	{} (задано на другом проводе этого соединения)
 {} ({}) is not connected to the equipotential bonding	{} ({}) не подключён к системе уравнивания потенциалов
@@ -2121,6 +2131,12 @@ yellow	жёлтый
 {} differences taken over	Перенесено различий: {}
 {} duplicate ids renumbered	Перенумеровано повторяющихся идентификаторов: {}
 {} fits none of the parts of {}	{} не подходит ни к одному изделию {}
+{} from above	{} – вид сверху
+{} from behind	{} – вид сзади
+{} from below	{} – вид снизу
+{} from the front	{} – вид спереди
+{} from the left	{} – вид слева
+{} from the right	{} – вид справа
 {} frozen routes changed their length	Зафиксированных трасс, изменивших длину: {}
 {} has no MTTFd, B10d, PL or PFHd	У {} нет MTTFd, B10d, PL или PFHd
 {} has no door or window {}	У {} нет двери или окна {}
@@ -2134,6 +2150,7 @@ yellow	жёлтый
 {} is above the last step	{} выше последней ступени
 {} is defined twice	Имя {} определено дважды
 {} is neither the protective device nor a device of the circuit of {}	{} не является ни защитным устройством, ни устройством цепи {}
+{} is no cabinet: only cabinets have mounting planes	{} не является шкафом: монтажные плоскости есть только у шкафов
 {} is no valid name: letters, digits and _, not starting with a digit	{} – недопустимое имя: буквы, цифры и _, не начиная с цифры
 {} is not a busbar machine	{} не является станком для обработки шин
 {} is not a number	{} не является числом
@@ -2176,6 +2193,7 @@ yellow	жёлтый
 {} {} cannot be routed: no way that keeps half its thickness clear of everything and bends with its radius of {} mm. Move its ends or make room for it.	{} {} невозможно проложить: нет пути, который держит половину толщины от всего и изгибается с радиусом {} мм. Переместите концы или освободите место.
 {} {} enters through the bottom: no cable gland in the enclosure	{} {} вводится через дно: в шкафу нет кабельного ввода
 {} {} enters through the roof: no cable gland on the roof, sides or rear	{} {} вводится через крышу: нет кабельного ввода на крыше, боковых или задней стенке
+{} {} finds no way over the hinge of swing frame {}: it is laid the shortest way and may be torn when the frame swings out. Leave room beside the hinge.	{} {} не находит пути через петлю поворотной рамы {}: прокладывается кратчайшим путём и может оборваться при повороте рамы. Оставьте место рядом с петлёй.
 {} {} is routed to the cable entries of its enclosures: they stand in no common room, the way between them is not part of the layout	{} {} проложен до кабельных вводов своих шкафов: они не стоят в общем помещении, путь между ними не входит в компоновку
 {} {} runs into itself through its control points. It is laid without its control points; move them.	{} {} пересекает сам себя через свои опорные точки. Прокладывается без опорных точек; переместите их.
 {} {} runs to the door: it cannot be led through its control points. Remove them.	{} {} идёт к двери: его нельзя провести через его опорные точки. Удалите их.
@@ -2248,6 +2266,9 @@ yellow	жёлтый
 {}: main function placed {} times	{}: главная функция размещена {} раз
 {}: making capacity {} kA below the peak short-circuit current {} kA	{}: включающая способность {} kA ниже ударного тока короткого замыкания {} kA
 {}: member of several device groups ({})	{}: входит в несколько групп устройств ({})
+{}: mounting plane {} blocks the service space in front of {}	{}: монтажная плоскость {} перекрывает сервисное пространство перед {}
+{}: mounting plane {} reaches outside the enclosure	{}: монтажная плоскость {} выходит за пределы корпуса
+{}: mounting planes {} and {} run into each other	{}: монтажные плоскости {} и {} пересекаются
 {}: mounting problem {}: {}	{}: проблема монтажа {}: {}
 {}: no consumption data for {}	{}: нет данных о потреблении для {}
 {}: no jumper part for jumper {} (tech data Jumper of the terminal part)	{}: нет изделия перемычки для перемычки {} (технические данные Jumper изделия клеммы)
@@ -2283,6 +2304,8 @@ yellow	жёлтый
 {}: string {} of PV array {} reaches {} V at {} °C, more than the {} V {} takes	{}: цепочка {} фотоэлектрического поля {} достигает {} В при {} °C, больше {} В, допустимых для {}
 {}: string {} of PV array {}: {} has only {} MPP trackers	{}: цепочка {} фотоэлектрического поля {}: у {} только {} MPP-трекера
 {}: string {} of PV array {}: {} is no device with PV input data	{}: цепочка {} фотоэлектрического поля {}: {} не является устройством с данными входа ФЭ
+{}: swing frame {} cannot swing out: its free edge would hit the side of the cabinet	{}: поворотная рама {} не может повернуться наружу: её свободный край ударился бы о бок шкафа
+{}: swing frame {} cannot swing out: {} on its back would hit the side of the cabinet	{}: поворотная рама {} не может повернуться наружу: {} на её задней стороне ударился бы о бок шкафа
 {}: terminal {} exists already; a second symbol on that level would be the same terminal	{}: клемма {} уже есть; второй символ на этом ярусе был бы той же клеммой
 {}: terminal {} has a level in the project file that is not 1 to 9; it counts as no level	{}: у клеммы {} в файле проекта ярус не от 1 до 9; он считается отсутствующим
 {}: terminal {} has its level from the strip; change it there (set_terminal without id), or set it to 1 first	{}: ярус клеммы {} задан колодкой; измените его там (set_terminal без id) или сначала поставьте 1
@@ -2326,6 +2349,7 @@ yellow	жёлтый
 {}: {} inputs used, the module has {}	{}: используется входов – {}, у модуля – {}
 {}: {} is a fluid device, not an electrical one	{}: {} – устройство гидропневматики, а не электрическое
 {}: {} is closer than {} mm to a cable duct	{}: {} ближе {} мм к кабельному каналу
+{}: {} is closer than {} mm to the edge of mounting plane {}	{}: {} ближе {} мм к краю монтажной плоскости {}
 {}: {} is closer than {} mm to the edge of the mounting plate	{}: {} ближе {} мм к краю монтажной панели
 {}: {} is closer to {} than its mounting clearance of {} mm	{}: {} расположен ближе к {}, чем его монтажный зазор {} мм
 {}: {} is higher than the ceiling	{}: {} выше потолка
@@ -2348,6 +2372,7 @@ yellow	жёлтый
 {}: {} overhangs the end of its mounting rail	{}: {} выступает за конец своей монтажной рейки
 {}: {} pins used, the plug parts have {}	{}: занято контактов – {}, у изделий штекера – {}
 {}: {} reaches about {} °C at its place, allowed {} °C	{}: {} нагревается на своем месте примерно до {} °C, допустимо {} °C
+{}: {} reaches into mounting plane {}	{}: {} входит в монтажную плоскость {}
 {}: {} reaches over the joint between the door leaves	{}: {} выходит за стык между створками двери
 {}: {} reaches {} of the {} bars of its busbar system	{}: {} достает до {} из {} шин своей системы сборных шин
 {}: {} rooms, {} doors, {} devices	{}: помещений: {}, дверей: {}, устройств: {}

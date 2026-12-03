@@ -339,6 +339,8 @@ fn enclosures(prj: &mut Project, db: &PartsDb) -> [usize; 6] {
     for (what, unit) in [("GEN.RK-BLANK-1U", 17), ("=ESS+RACK-X3", 30), ("GEN.RK-CABLE-1U", 39), ("=ESS+RACK-K2", 40), ("GEN.RK-PATCH-24P", 41)] {
         panel::mount_in_rack(prj, rack, what, Some(unit)).expect("19-inch part");
     }
+    // From the rear, on the rear rails behind the network devices: cable management.
+    panel::mount_in_rack_on(prj, rack, "GEN.RK-CABLE-1U", Some(40), Face::Rear).expect("19-inch part on the rear rails");
     // Each cable its own gland in the roof: the battery cables, the supply of the PDU
     // and the patch cables.
     for (i, part) in ["GEN.GLAND-M32", "GEN.GLAND-M32", "GEN.GLAND-M32", "GEN.GLAND-M32", "GEN.GLAND-M20"].into_iter().enumerate() {

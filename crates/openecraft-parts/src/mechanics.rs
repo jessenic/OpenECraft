@@ -205,6 +205,15 @@ pub const BAYING_KIT: &str = "GEN.TS-BAY";
 /// Standoff raising a mounting rail above the plate (one per fixing point).
 pub const RAIL_STANDOFF: &str = "GEN.RAIL-STANDOFF";
 
+/// Lengths of the M6 stand-offs for mounting plates in the catalog, mm.
+pub const PLATE_STANDOFFS: [u32; 15] = [10, 15, 20, 25, 30, 40, 50, 60, 70, 80, 90, 100, 120, 150, 200];
+
+/// The M6 stand-off that holds a plate `length` mm in front of the face under it: the
+/// catalog part of that length, none for a length the catalog does not have.
+pub fn plate_standoff_number(length: f32) -> Option<String> {
+    PLATE_STANDOFFS.iter().find(|l| (**l as f32 - length).abs() < 0.5).map(|l| format!("GEN.STANDOFF-M6X{l}"))
+}
+
 /// The profile of a mounting rail (EN 60715).
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum RailProfile {

@@ -8,6 +8,8 @@
 14 · Main low-voltage distribution of an industrial plant	14 · Teollisuuslaitoksen pienjännitepääkeskus
 15 · Plant with buildings, levels and a shaft	15 · Laitos, jossa rakennuksia, kerroksia ja kuilu
 16 · Office building with roof, stair and installation	16 · Toimistorakennus katolla, portailla ja asennuksilla
+18 · Cabinet with a plate on stand-offs	18 · Kaappi, jossa levy välitapeilla
+19-inch parts are mounted from the front or the rear of a rack, not on the {}	19 tuuman osat asennetaan räkkiin edestä tai takaa, ei tähän: {}
 2 · Relay with self-holding contact	2 · Itsepitävä rele
 3 · Star-delta motor starter	3 · Tähti-kolmiokäynnistin
 3/2 directional valve	3/2-suuntaventtiili
@@ -989,6 +991,7 @@ Mounting diameter	Asennushalkaisija
 Mounting layout	Asennuskuva
 Mounting layout pages	Asennuskuvan sivut
 Mounting marks	Asennusmerkinnät
+Mounting plane	Asennustaso
 Mounting position	Asennusasento
 Mounting rails go on the walls and the ceiling	Asennuskiskot kuuluvat seiniin ja kattoon
 Mounting site	Kiinnityspaikka
@@ -1228,6 +1231,7 @@ Part note	Osan huomautus
 Part numbers	Osanumerot
 Part {} is {} in the PLM system (used by {})	Osa {} on PLM-järjestelmässä tilassa {} (käyttäjä: {})
 Partial	Osittainen
+Partition {}	Väliseinä {}
 Parts need power-loss data for the temperature-rise verification (IEC 61439-1, 10.10)	Osat tarvitsevat häviötehotiedot lämpenemän todentamista varten (IEC 61439-1, 10.10)
 Passing NO contact, both directions	Pyyhkäisevä sulkeutuva kosketin, molempiin suuntiin
 Passing NO contact, on actuation	Pyyhkäisevä sulkeutuva kosketin, ohjattaessa
@@ -1263,6 +1267,7 @@ Plant number	Laitoksen numero
 Plant structure after IEC 81346 (functions and locations), page sections, single-line diagram, a pump direct on line and one with frequency converter, PLC cards with digital and analog channels, a sensor plug and the PLC assignment.	Laitosrakenne IEC 81346:n mukaan (toiminnot ja sijainnit), sivuosiot, yksiviivakaavio, suoraan käynnistetty pumppu ja taajuusmuuttajalla ohjattu pumppu, logiikan kortit digitaali- ja analogiakanavineen, anturin liitin ja logiikan osoitteistus.
 Plastic	Muovi
 Plastic enclosure	Muovikotelo
+Plate {}	Levy {}
 Plug connectors with their parts: a sensor on M12 and a valve on M8, a fan and its thermostat on GX16 and GX12 aviation connectors, a buzzer on a D-sub 9 and an operator panel on a ribbon cable between two IDC sockets; the plugs window shows the pin-out of each plug on its mating faces with the wire and core colours.	Liittimet osineen: anturi M12-liittimessä ja venttiili M8-liittimessä, tuuletin ja sen termostaatti GX16- ja GX12-liittimissä, summeri D-sub 9 -liittimessä ja ohjauspaneeli lattakaapelissa kahden IDC-liittimen välissä; liitinikkuna näyttää kunkin liittimen nastajärjestyksen liitinpinnoilla johtimien väreineen.
 Plug data of {} without pins	Pistoliittimen {} tiedot ilman nastoja
 Plug female socket	Pistoliittimen naarasholkki
@@ -1689,6 +1694,7 @@ Surge protection type	Ylijännitesuojan tyyppi
 Surge protection where required	Ylijännitesuojaus, missä vaaditaan
 Surge protective device	Ylijännitesuoja
 Surge suppressor	Ylijännitesuoja
+Swing frame {}	Kääntökehys {}
 Switch, 1-pole (installation)	Kytkin, 1-napainen (asennus)
 Switch-disconnector (single-line)	Kuormanerotin (yksinapainen)
 Switch-disconnector 1-pole	Kuormanerotin, 1-napainen
@@ -1766,6 +1772,7 @@ The embedded document {} is damaged	Upotettu dokumentti {} on vahingoittunut
 The file is damaged or not a project of Elektroplanung	Tiedosto on vioittunut tai se ei ole Elektroplanung-projekti
 The file is empty	Tiedosto on tyhjä
 The file was written by a newer version (format {}): data this version does not know is lost when saving	Tiedoston on kirjoittanut uudempi versio (muoto {}): tiedot, joita tämä versio ei tunne, menetetään tallennettaessa
+The file was written by a newer version of OpenECraft (format {}) that this version cannot read. Update OpenECraft to open it. ({})	Tiedosto on kirjoitettu uudemmalla OpenECraft-versiolla (muoto {}), jota tämä versio ei osaa lukea. Päivitä OpenECraft avataksesi sen. ({})
 The first column must be Key	Ensimmäisen sarakkeen on oltava Key
 The folder holds no split project (.oecp file).	Kansiossa ei ole jaettua projektia (.oecp-tiedostoa).
 The folder holds several split projects: choose the folder of one of them.	Kansiossa on useita jaettuja projekteja: valitse niistä yhden kansio.
@@ -1798,6 +1805,7 @@ The project was written by a newer version (file layout {})	Projektin on kirjoit
 The property needs a name	Ominaisuus tarvitsee nimen
 The protective measure is SELV, PELV, electrical separation or none, not {}	Suojaus on SELV, PELV, sähköinen erotus tai ei mitään, ei {}
 The pump station built into two bayed floor-standing enclosures: busbar system, rails and ducts, door devices and handles, filter fan, light, PE bar, cable glands, a cable passage, climate calculation, duct fill and 3D routing.	Pumppaamo kahteen rinnakkain liitettyyn lattiakaappiin rakennettuna: kiskojärjestelmä, kiskot ja johtokanavat, ovilaitteet ja kahvat, suodatintuuletin, valaisin, PE-kisko, kaapeliläpiviennit, kaapeliläpivienti kaappien välillä, ilmastointilaskenta, kanavien täyttöaste ja 3D-reititys.
+The relay circuit of level 2 built into a cabinet on two mounting levels: circuit breaker and terminal strip on the mounting plate, the relay on a plate on stand-offs in front of it with its own mounting rail and cable duct, push buttons and lamps in the door; the wires between the two levels are routed in 3D round the plate and give their lengths, the plate has its own drilling pattern and its stand-offs are drilled into the mounting plate.	Tason 2 relekytkentä rakennettuna kaappiin kahdelle asennustasolle: johdonsuojakatkaisija ja riviliitinrivi asennuslevyllä, rele sen edessä välitapeilla olevalla levyllä omalla asennuskiskollaan ja johtokourullaan, painikkeet ja merkkilamput ovessa; kahden tason väliset johtimet reititetään 3D:nä levyn ympäri ja antavat pituutensa, levyllä on oma porauskuvansa ja sen välitapit porataan asennuslevyyn.
 The revision is already released	Revisio on jo vapautettu
 The revision is not approved	Revisiota ei ole hyväksytty
 The revision is not in review	Revisio ei ole katselmoinnissa
@@ -2040,6 +2048,7 @@ equals	on yhtä kuin
 exhaust	poisto
 file format version added	tiedostomuodon versio lisätty
 filter fan {} m³/h	suodatintuuletin {} m³/h
+free on the rear	vapaana takana
 frozen	lukittu
 gold	kulta
 green	vihreä
@@ -2113,6 +2122,7 @@ white	valkoinen
 working	työ
 yellow	keltainen
 {} (multi-line)	{} (moninapainen)
+{} (rear)	{} (takana)
 {} (routed)	{} (reititetty)
 {} (set on another wire of this connection)	{} (asetettu tämän yhteyden toiseen johtoon)
 {} ({}) is not connected to the equipotential bonding	{} ({}) ei ole liitetty potentiaalintasaukseen
@@ -2123,6 +2133,12 @@ yellow	keltainen
 {} differences taken over	{} eroa otettu käyttöön
 {} duplicate ids renumbered	{} päällekkäistä tunnusta numeroitiin uudelleen
 {} fits none of the parts of {}	{} ei sovi mihinkään laitteen {} osaan
+{} from above	{} ylhäältä
+{} from behind	{} takaa
+{} from below	{} alhaalta
+{} from the front	{} edestä
+{} from the left	{} vasemmalta
+{} from the right	{} oikealta
 {} frozen routes changed their length	{} lukittua reittiä muutti pituuttaan
 {} has no MTTFd, B10d, PL or PFHd	Kohteella {} ei ole MTTFd-, B10d-, PL- eikä PFHd-arvoa
 {} has no door or window {}	Kohteessa {} ei ole ovea tai ikkunaa {}
@@ -2136,6 +2152,7 @@ yellow	keltainen
 {} is above the last step	{} on viimeisen portaan yläpuolella
 {} is defined twice	{} on määritetty kahdesti
 {} is neither the protective device nor a device of the circuit of {}	{} ei ole suojalaite eikä kohteen {} ryhmän laite
+{} is no cabinet: only cabinets have mounting planes	{} ei ole kaappi: vain kaapeilla on asennustasoja
 {} is no valid name: letters, digits and _, not starting with a digit	{} ei ole kelvollinen nimi: kirjaimet, numerot ja _, ei saa alkaa numerolla
 {} is not a busbar machine	{} ei ole kiskontyöstökone
 {} is not a number	{} ei ole luku
@@ -2178,6 +2195,7 @@ yellow	keltainen
 {} {} cannot be routed: no way that keeps half its thickness clear of everything and bends with its radius of {} mm. Move its ends or make room for it.	{} {} ei voi reitittää: ei reittiä, joka pitää puolet paksuudesta vapaana kaikesta ja taipuu säteellä {} mm. Siirrä päitä tai tee tilaa.
 {} {} enters through the bottom: no cable gland in the enclosure	{} {} tulee sisään pohjan kautta: kotelossa ei ole kaapeliläpivientiä
 {} {} enters through the roof: no cable gland on the roof, sides or rear	{} {} tulee sisään katon kautta: katossa, sivuissa tai takaseinässä ei ole kaapeliläpivientiä
+{} {} finds no way over the hinge of swing frame {}: it is laid the shortest way and may be torn when the frame swings out. Leave room beside the hinge.	{} {} ei löydä reittiä kääntökehyksen {} saranan yli: se vedetään lyhintä tietä ja voi katketa, kun kehys kääntyy ulos. Jätä tilaa saranan viereen.
 {} {} is routed to the cable entries of its enclosures: they stand in no common room, the way between them is not part of the layout	{} {} on reititetty koteloidensa kaapeliläpivienteihin: ne eivät ole samassa huoneessa, niiden välinen reitti ei kuulu sijoitteluun
 {} {} runs into itself through its control points. It is laid without its control points; move them.	{} {} leikkaa itsensä ohjauspisteidensä kautta. Se reititetään ilman ohjauspisteitään; siirrä niitä.
 {} {} runs to the door: it cannot be led through its control points. Remove them.	{} {} kulkee oveen: sitä ei voi reitittää ohjauspisteidensä kautta. Poista ne.
@@ -2250,6 +2268,9 @@ yellow	keltainen
 {}: main function placed {} times	{}: päätoiminto sijoitettu {} kertaa
 {}: making capacity {} kA below the peak short-circuit current {} kA	{}: sulkemiskyky {} kA on pienempi kuin sysäysoikosulkuvirta {} kA
 {}: member of several device groups ({})	{}: useiden laiteryhmien jäsen ({})
+{}: mounting plane {} blocks the service space in front of {}	{}: asennustaso {} peittää huoltotilan kohteen {} edessä
+{}: mounting plane {} reaches outside the enclosure	{}: asennustaso {} ulottuu kotelon ulkopuolelle
+{}: mounting planes {} and {} run into each other	{}: asennustasot {} ja {} menevät toistensa läpi
 {}: mounting problem {}: {}	{}: asennusongelma {}: {}
 {}: no consumption data for {}	{}: ei kulutustietoja kohteelle {}
 {}: no jumper part for jumper {} (tech data Jumper of the terminal part)	{}: sillalle {} ei ole siltaosaa (riviliitinosan tekninen tieto Jumper)
@@ -2285,6 +2306,8 @@ yellow	keltainen
 {}: string {} of PV array {} reaches {} V at {} °C, more than the {} V {} takes	{0}: aurinkopaneelikentän {2} merkkijono {1} saavuttaa {4} °C:ssa {3} V, enemmän kuin laitteen {6} kestämät {5} V
 {}: string {} of PV array {}: {} has only {} MPP trackers	{0}: aurinkopaneelikentän {2} merkkijono {1}: laitteessa {3} on vain {4} MPP-seurainta
 {}: string {} of PV array {}: {} is no device with PV input data	{0}: aurinkopaneelikentän {2} merkkijono {1}: {3} ei ole laite, jolla on aurinkosähkötulon tiedot
+{}: swing frame {} cannot swing out: its free edge would hit the side of the cabinet	{}: kääntökehys {} ei voi kääntyä ulos: sen vapaa reuna osuisi kaapin sivuun
+{}: swing frame {} cannot swing out: {} on its back would hit the side of the cabinet	{}: kääntökehys {} ei voi kääntyä ulos: {} sen takapuolella osuisi kaapin sivuun
 {}: terminal {} exists already; a second symbol on that level would be the same terminal	{}: riviliitin {} on jo olemassa; toinen symboli tässä kerroksessa olisi sama riviliitin
 {}: terminal {} has a level in the project file that is not 1 to 9; it counts as no level	{}: riviliittimellä {} on projektitiedostossa kerros, joka ei ole 1–9; sitä pidetään kerroksettomana
 {}: terminal {} has its level from the strip; change it there (set_terminal without id), or set it to 1 first	{}: riviliitin {} saa kerroksensa riviltä; muuta se siellä (set_terminal ilman id:tä) tai aseta ensin 1
@@ -2328,6 +2351,7 @@ yellow	keltainen
 {}: {} inputs used, the module has {}	{}: {} tuloa käytössä, moduulissa on {}
 {}: {} is a fluid device, not an electrical one	{}: {} on fluidilaite, ei sähkölaite
 {}: {} is closer than {} mm to a cable duct	{}: {} on alle {} mm:n päässä johtokourusta
+{}: {} is closer than {} mm to the edge of mounting plane {}	{}: {} on alle {} mm:n päässä asennustason {} reunasta
 {}: {} is closer than {} mm to the edge of the mounting plate	{}: {} on alle {} mm:n päässä asennuslevyn reunasta
 {}: {} is closer to {} than its mounting clearance of {} mm	{}: {} on lähempänä kohdetta {} kuin sen asennusetäisyys {} mm
 {}: {} is higher than the ceiling	{}: {} on kattoa korkeampi
@@ -2350,6 +2374,7 @@ yellow	keltainen
 {}: {} overhangs the end of its mounting rail	{}: {} ulottuu asennuskiskonsa pään yli
 {}: {} pins used, the plug parts have {}	{}: {} nastaa käytössä, pistoliitinosissa on {}
 {}: {} reaches about {} °C at its place, allowed {} °C	{}: {} saavuttaa paikallaan noin {} °C, sallittu {} °C
+{}: {} reaches into mounting plane {}	{}: {} ulottuu asennustasoon {}
 {}: {} reaches over the joint between the door leaves	{}: {} ulottuu ovilehtien välisen raon yli
 {}: {} reaches {} of the {} bars of its busbar system	{}: {} ulottuu {} kiskoon kiskojärjestelmänsä {} kiskosta
 {}: {} rooms, {} doors, {} devices	{}: tiloja {}, ovia {}, laitteita {}

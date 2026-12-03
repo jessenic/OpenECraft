@@ -55,7 +55,7 @@ step.
 
 ## Example projects
 
-The start page and *File › New* list seventeen example projects; each builds on the one
+The start page and *File › New* list eighteen example projects; each builds on the one
 before and shows more of the features (command line: `list_examples`,
 `new_project --example <name>`). All of them pass the project check without errors or
 warnings.
@@ -79,6 +79,7 @@ warnings.
 | 15 | `plant_buildings` | The pump room in a plant of two buildings: main building with the electrical room on its ground level and the control room above, joined by a shaft; pump house with pump motor 2, linked by a cable trench between the building entries through which the motor cable is routed; façade lights on the outside walls and a weather station on the roof |
 | 16 | `office_building` | The plant of level 15 with an office building: office on the ground level, attic under a gable roof whose slopes cut its ceiling down to the knee wall, a stair turned at a quarter landing, roof windows, a PV array of LONGi modules on rails and roof hooks, its string cabled down to the inverter and its mounting earthed to a bonding busbar in the attic, foundation and ring earth electrodes and a lightning protection system of class III; Gira socket outlets, network outlet and switch, MDT KNX push button and room temperature controller at their mounting heights, a COSMO heating circuit manifold and a single-room control box |
 | 17 | `office_installation_plans` | The office building on installation plan pages: per level the walls, doors and windows, the rooms with identifier and description, the devices with their plan symbols turned towards their walls; the ground level fitted onto the page, the attic at 1:50 with larger room names, smaller symbols and the legend at the bottom |
+| 18 | `mounting_planes` | The relay circuit of level 2 in a cabinet on two mounting levels: circuit breaker and terminal strip on the mounting plate, the relay on a plate on stand-offs in front of it (a mounting plane with its own rail and cable duct), push buttons and lamps in the door; the wires between the two levels routed in 3D round the plate, the plate with its own drilling pattern |
 
 The projects are built in code (`crates/openecraft-core/src/sample/`), so they always
 match the current file format; *Save as…* writes one as an `.oec` file.

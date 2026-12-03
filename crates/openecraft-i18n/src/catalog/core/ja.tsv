@@ -5,6 +5,8 @@
 10 · Pump room	10 · ポンプ室
 12 · Connectors, pin-outs and ribbon cables	12 · コネクタ、ピン配置、フラットケーブル
 16 · Office building with roof, stair and installation	16 · 屋根、階段、設備のあるオフィスビル
+18 · Cabinet with a plate on stand-offs	18 · スペーサー上の板があるエンクロージャー
+19-inch parts are mounted from the front or the rear of a rack, not on the {}	19 インチ部品はラックの前または後ろから取り付けます。次の面には取り付けられません: {}
 2 · Relay with self-holding contact	2 · 保持回路付きリレー
 3 · Star-delta motor starter	3 · スターデルタ始動器
 3/2 directional valve	3/2 方向制御弁
@@ -968,6 +970,7 @@ Mounting diameter	取付穴径
 Mounting layout	取付図
 Mounting layout pages	取付図ページ
 Mounting marks	取付マーク
+Mounting plane	取付面
 Mounting position	取付姿勢
 Mounting rails go on the walls and the ceiling	取付レールは壁と天井に取り付けます
 Mounting site	取付位置
@@ -1198,6 +1201,7 @@ Part note	部品の備考
 Part numbers	部品番号
 Part {} is {} in the PLM system (used by {})	部品 {} は PLM システムで {} です ({} で使用)
 Partial	部分的
+Partition {}	仕切り板 {}
 Parts need power-loss data for the temperature-rise verification (IEC 61439-1, 10.10)	温度上昇の検証には部品の損失電力データが必要です (IEC 61439-1、10.10)
 Passing NO contact, both directions	パッシング a接点 (両方向)
 Passing NO contact, on actuation	パッシング a接点 (動作時)
@@ -1233,6 +1237,7 @@ Plant number	プラント番号
 Plant structure after IEC 81346 (functions and locations), page sections, single-line diagram, a pump direct on line and one with frequency converter, PLC cards with digital and analog channels, a sensor plug and the PLC assignment.	IEC 81346 に基づくプラント構造（機能と場所）、ページセクション、単線結線図、直入れ始動のポンプとインバータ付きのポンプ、デジタルおよびアナログチャンネルを持つ PLC カード、センサプラグ、PLC 割り付け。
 Plastic	樹脂
 Plastic enclosure	樹脂製エンクロージャー
+Plate {}	板 {}
 Plug connectors with their parts: a sensor on M12 and a valve on M8, a fan and its thermostat on GX16 and GX12 aviation connectors, a buzzer on a D-sub 9 and an operator panel on a ribbon cable between two IDC sockets; the plugs window shows the pin-out of each plug on its mating faces with the wire and core colours.	部品付きのコネクタ: M12 のセンサと M8 のバルブ、GX16 と GX12 の航空コネクタのファンとサーモスタット、D-sub 9 のブザー、2 つの IDC ソケット間のフラットケーブルの操作パネル。プラグウィンドウは各プラグのピン配置を嵌合面に電線と心線の色で示します。
 Plug data of {} without pins	ピンのない {} のプラグデータ
 Plug female socket	プラグ メスソケット
@@ -1657,6 +1662,7 @@ Surge protection type	サージ保護タイプ
 Surge protection where required	必要な箇所のサージ保護
 Surge protective device	サージ防護デバイス
 Surge suppressor	サージサプレッサー
+Swing frame {}	スイングフレーム {}
 Switch, 1-pole (installation)	片切スイッチ (屋内配線)
 Switch-disconnector (single-line)	負荷開閉器 (単線)
 Switch-disconnector 1-pole	負荷開閉器 1 極
@@ -1728,6 +1734,7 @@ The embedded document {} is damaged	埋め込みドキュメント {} が破損�
 The file is damaged or not a project of Elektroplanung	ファイルが破損しているか、Elektroplanung のプロジェクトではありません
 The file is empty	ファイルが空です
 The file was written by a newer version (format {}): data this version does not know is lost when saving	このファイルは新しいバージョン (形式 {}) で書き込まれています。このバージョンが認識しないデータは保存時に失われます
+The file was written by a newer version of OpenECraft (format {}) that this version cannot read. Update OpenECraft to open it. ({})	このファイルは、このバージョンでは読み込めない新しいバージョンの OpenECraft (形式 {}) で書き込まれています。開くには OpenECraft を更新してください。({})
 The first column must be Key	最初の列は Key である必要があります
 The folder {} already holds the project {}: a split project needs a folder of its own	フォルダー {} には既にプロジェクト {} があります。分割プロジェクトには専用のフォルダーが必要です
 The formula ends too early	数式が不完全です
@@ -1751,6 +1758,7 @@ The project has no panel layout	プロジェクトに盤レイアウトがあり
 The property needs a name	プロパティには名前が必要です
 The protective measure is SELV, PELV, electrical separation or none, not {}	保護方式は SELV、PELV、電気的分離、なしのいずれかです（{} ではありません）
 The pump station built into two bayed floor-standing enclosures: busbar system, rails and ducts, door devices and handles, filter fan, light, PE bar, cable glands, a cable passage, climate calculation, duct fill and 3D routing.	2 台の列盤自立盤に組み込んだポンプ場：ブスバーシステム、レールと配線ダクト、扉機器とハンドル、フィルタファン、照明、PE バー、ケーブルグランド、ケーブル通路、盤内温度計算、ダクト占有率、3D 配線。
+The relay circuit of level 2 built into a cabinet on two mounting levels: circuit breaker and terminal strip on the mounting plate, the relay on a plate on stand-offs in front of it with its own mounting rail and cable duct, push buttons and lamps in the door; the wires between the two levels are routed in 3D round the plate and give their lengths, the plate has its own drilling pattern and its stand-offs are drilled into the mounting plate.	レベル 2 のリレー回路を、取付レベルが 2 つあるエンクロージャーに組み込んだ例: 取付板に遮断器と端子台、その前のスペーサー上の板にリレーと専用の取付レールおよび配線ダクト、扉に押しボタンとランプ。2 つのレベルの間の電線は板を回って 3D で配線され長さが得られ、板には専用の穴あけ図があり、スペーサーは取付板に穴あけされます。
 The revision is already released	このリビジョンは既にリリースされています
 The revision is not approved	このリビジョンは承認されていません
 The revision is not in review	このリビジョンはレビュー中ではありません
@@ -1993,6 +2001,7 @@ equals	と等しい
 exhaust	排気
 file format version added	ファイル形式のバージョンを追加しました
 filter fan {} m³/h	フィルターファン {} m³/h
+free on the rear	後ろ側の空き
 frozen	固定済み
 gold	金
 green	緑
@@ -2065,6 +2074,7 @@ white	白
 working	作動
 yellow	黄
 {} (multi-line)	{} (複線)
+{} (rear)	{} (後ろ)
 {} (routed)	{} (配線ルート)
 {} (set on another wire of this connection)	{} (この接続の別の電線で設定)
 {} ({}) is not connected to the equipotential bonding	{} ({}) は等電位ボンディングに接続されていません
@@ -2075,6 +2085,12 @@ yellow	黄
 {} differences taken over	{} 件の相違点を反映しました
 {} duplicate ids renumbered	重複した ID {} 件を再番号付けしました
 {} fits none of the parts of {}	{0} は {1} のどの部品にも適合しません
+{} from above	{} (上から)
+{} from behind	{} (背面から)
+{} from below	{} (下から)
+{} from the front	{} (正面から)
+{} from the left	{} (左から)
+{} from the right	{} (右から)
 {} frozen routes changed their length	{} 件の固定されたルートの長さが変わりました
 {} has no MTTFd, B10d, PL or PFHd	{} には MTTFd、B10d、PL、PFHd のいずれもありません
 {} has no door or window {}	{0} にドアまたは窓 {1} はありません
@@ -2087,6 +2103,7 @@ yellow	黄
 {} is above the last step	{} が最後の段階を超えています
 {} is defined twice	{} が 2 回定義されています
 {} is neither the protective device nor a device of the circuit of {}	{} は保護機器でも {} の回路の機器でもありません
+{} is no cabinet: only cabinets have mounting planes	{} はエンクロージャーではありません: 取付面があるのはエンクロージャーだけです
 {} is no valid name: letters, digits and _, not starting with a digit	{} は有効な名前ではありません: 英字、数字、_ のみ使用でき、数字で始めることはできません
 {} is not a busbar machine	{} はブスバー加工機ではありません
 {} is not a number	{} は数値ではありません
@@ -2128,6 +2145,7 @@ yellow	黄
 {} {} cannot be routed: no way that keeps half its thickness clear of everything and bends with its radius of {} mm. Move its ends or make room for it.	{} {} を配線できません: すべてから厚さの半分の間隔を保ち、半径 {} mm で曲がる経路がありません。端を移動するか、空間を確保してください。
 {} {} enters through the bottom: no cable gland in the enclosure	{} {} が底面から引き込まれていますが、エンクロージャーにケーブルグランドがありません
 {} {} enters through the roof: no cable gland on the roof, sides or rear	{} {} が天板から引き込まれていますが、天板、側面、背面にケーブルグランドがありません
+{} {} finds no way over the hinge of swing frame {}: it is laid the shortest way and may be torn when the frame swings out. Leave room beside the hinge.	{} {} はスイングフレーム {} のヒンジを通る経路が見つかりません: 最短経路で配線され、フレームを開くと切れるおそれがあります。ヒンジの横にスペースを空けてください。
 {} {} is routed to the cable entries of its enclosures: they stand in no common room, the way between them is not part of the layout	{} {} は各エンクロージャーのケーブル引込口まで配線されています。共通の部屋にないため、その間の経路はレイアウトに含まれません
 {} {} runs into itself through its control points. It is laid without its control points; move them.	{} {} は経由点によって自分自身と交差します。経由点なしで配線されます。経由点を移動してください。
 {} {} runs to the door: it cannot be led through its control points. Remove them.	{} {} は扉へ配線されます: 経由点を通せません。経由点を削除してください。
@@ -2200,6 +2218,9 @@ yellow	黄
 {}: main function placed {} times	{}: 主機能が {} 回配置されています
 {}: making capacity {} kA below the peak short-circuit current {} kA	{}: 投入容量 {} kA が短絡ピーク電流 {} kA を下回っています
 {}: member of several device groups ({})	{}: 複数のデバイスグループのメンバーです ({})
+{}: mounting plane {} blocks the service space in front of {}	{}: 取付面 {} が {} の前のサービススペースをふさいでいます
+{}: mounting plane {} reaches outside the enclosure	{}: 取付面 {} がエンクロージャーの外に出ています
+{}: mounting planes {} and {} run into each other	{}: 取付面 {} と {} が互いに交差しています
 {}: mounting problem {}: {}	{}: 取付の問題 {}: {}
 {}: no consumption data for {}	{}: {} の消費データがありません
 {}: no jumper part for jumper {} (tech data Jumper of the terminal part)	{}: ジャンパー {} のジャンパー部品がありません (端子部品の技術データ Jumper)
@@ -2235,6 +2256,8 @@ yellow	黄
 {}: string {} of PV array {} reaches {} V at {} °C, more than the {} V {} takes	{0}：PVアレイ {2} のストリング {1} は {4} °C で {3} V に達し、{6} の許容値 {5} V を超えます
 {}: string {} of PV array {}: {} has only {} MPP trackers	{0}：PVアレイ {2} のストリング {1}：{3} のMPPトラッカーは {4} 個だけです
 {}: string {} of PV array {}: {} is no device with PV input data	{0}：PVアレイ {2} のストリング {1}：{3} はPV入力データのある機器ではありません
+{}: swing frame {} cannot swing out: its free edge would hit the side of the cabinet	{}: スイングフレーム {} を開けません: 空いている端がエンクロージャーの側面に当たります
+{}: swing frame {} cannot swing out: {} on its back would hit the side of the cabinet	{}: スイングフレーム {} を開けません: 背面の {} がエンクロージャーの側面に当たります
 {}: terminal {} exists already; a second symbol on that level would be the same terminal	{}: 端子 {} はすでにあります。その段の2つ目の記号は同じ端子になります
 {}: terminal {} has a level in the project file that is not 1 to 9; it counts as no level	{}: 端子 {} のプロジェクトファイルの段は 1 から 9 ではありません。段なしになります
 {}: terminal {} has its level from the strip; change it there (set_terminal without id), or set it to 1 first	{}: 端子 {} の段は端子台から来ます。そこで変更する（id なしの set_terminal）か、先に 1 にしてください
@@ -2277,6 +2300,7 @@ yellow	黄
 {}: {} inputs used, the module has {}	{}: {} 点の入力を使用していますが、モジュールの入力は {} 点です
 {}: {} is a fluid device, not an electrical one	{}: {} は電気デバイスではなく流体デバイスです
 {}: {} is closer than {} mm to a cable duct	{}: {} と配線ダクトの距離が {} mm 未満です
+{}: {} is closer than {} mm to the edge of mounting plane {}	{0}: {1} は取付面 {3} の端から {2} mm 未満です
 {}: {} is closer than {} mm to the edge of the mounting plate	{}: {} と取付板の端の距離が {} mm 未満です
 {}: {} is closer to {} than its mounting clearance of {} mm	{}: {} と {} の距離が取付クリアランス {} mm 未満です
 {}: {} is higher than the ceiling	{}: {} は天井より高いです
@@ -2298,6 +2322,7 @@ yellow	黄
 {}: {} overhangs the end of its mounting rail	{}: {} が取付レールの端からはみ出しています
 {}: {} pins used, the plug parts have {}	{}: {} ピンを使用していますが、プラグ部品のピン数は {} です
 {}: {} reaches about {} °C at its place, allowed {} °C	{}: {} の設置位置の温度は約 {} °C です (許容値 {} °C)
+{}: {} reaches into mounting plane {}	{}: {} が取付面 {} に入り込んでいます
 {}: {} reaches over the joint between the door leaves	{}: {} が扉の左右の合わせ目にまたがっています
 {}: {} rooms, {} doors, {} devices	{}: 部屋 {}、ドア {}、機器 {}
 {}: {} solenoid coils linked, the valve has {}	{}: {} 個のソレノイドコイルがリンクされていますが、バルブのソレノイドは {} 個です
