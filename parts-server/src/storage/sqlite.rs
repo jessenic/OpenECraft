@@ -7,7 +7,7 @@ use openecraft_parts::portal::{Catalog, HistoryEntry};
 use openecraft_parts::Part;
 use rusqlite::{params, params_from_iter, Connection, OptionalExtension};
 use serde::de::DeserializeOwned;
-use std::collections::HashMap;
+use std::collections::{HashMap, HashSet};
 use std::io;
 use std::path::Path;
 
@@ -191,21 +191,19 @@ impl Backend for SqliteBackend {
         ids.map_err(err)
     }
 
-    /// The attachments are part of the stored part data, so the (content hash) id is
-    /// looked up as text in the parts and the history.
+    /// The attachments are part of the stored part data, so the (content hash) ids
+    /// are looked up as text in the parts and the history: one pass over both, not
+    /// one per id, which made the start of a server with many files very slow.
     fn unused_files(&self, ids: &[String]) -> io::Result<Vec<String>> {
-        let mut stmt = self
-            .conn
-            .prepare("SELECT EXISTS (SELECT 1 FROM parts WHERE instr(data, ?1) > 0) OR EXISTS (SELECT 1 FROM history WHERE instr(part, ?1) > 0)")
-            .map_err(err)?;
-        let mut out = Vec::new();
-        for id in ids {
-            let used: bool = stmt.query_row([id], |r| r.get(0)).map_err(err)?;
-            if !used {
-                out.push(id.clone());
+        let mut found = Found::new(ids);
+        for sql in ["SELECT data FROM parts", "SELECT part FROM history WHERE part IS NOT NULL"] {
+            let mut stmt = self.conn.prepare(sql).map_err(err)?;
+            let mut rows = stmt.query([]).map_err(err)?;
+            while let Some(row) = rows.next().map_err(err)? {
+                found.scan(row.get_ref(0).map_err(err)?.as_str().map_err(err)?);
             }
         }
-        Ok(out)
+        Ok(ids.iter().filter(|id| !found.used.contains(id.as_str())).cloned().collect())
     }
 
     fn commit(&mut self, change: Change) -> io::Result<()> {
@@ -260,6 +258,47 @@ impl Backend for SqliteBackend {
         tx.commit().map_err(err)?;
         self.revision = change.revision;
         Ok(())
+    }
+}
+
+/// File ids found in texts: content hashes (64 lowercase hex digits) are picked
+/// from the hex runs of the text, other ids searched for as they are.
+struct Found<'a> {
+    hashes: HashSet<&'a str>,
+    others: Vec<&'a str>,
+    used: HashSet<&'a str>,
+}
+
+const HASH_LEN: usize = 64;
+
+impl<'a> Found<'a> {
+    fn new(ids: &'a [String]) -> Self {
+        let is_hash = |id: &str| id.len() == HASH_LEN && id.bytes().all(|b| matches!(b, b'0'..=b'9' | b'a'..=b'f'));
+        let (hashes, others): (Vec<&str>, Vec<&str>) = ids.iter().map(String::as_str).partition(|id| is_hash(id));
+        Found { hashes: hashes.into_iter().collect(), others, used: HashSet::new() }
+    }
+
+    fn scan(&mut self, text: &str) {
+        let bytes = text.as_bytes();
+        let mut start = 0;
+        while start < bytes.len() {
+            let hex = |b: &u8| matches!(b, b'0'..=b'9' | b'a'..=b'f');
+            let Some(begin) = bytes[start..].iter().position(hex).map(|i| start + i) else { break };
+            let end = bytes[begin..].iter().position(|b| !hex(b)).map_or(bytes.len(), |i| begin + i);
+            if end - begin >= HASH_LEN {
+                for at in begin..=end - HASH_LEN {
+                    if let Some(id) = self.hashes.get(&text[at..at + HASH_LEN]) {
+                        self.used.insert(id);
+                    }
+                }
+            }
+            start = end;
+        }
+        for id in &self.others {
+            if text.contains(id) {
+                self.used.insert(id);
+            }
+        }
     }
 }
 

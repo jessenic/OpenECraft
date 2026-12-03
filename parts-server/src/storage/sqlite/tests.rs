@@ -41,3 +41,29 @@ fn failed_commits_change_nothing() {
 fn like_patterns_are_literal() {
     assert_eq!(like("a%b_c\\"), "%a\\%b\\_c\\\\%");
 }
+
+#[test]
+fn unused_files_are_found_in_one_pass_over_parts_and_history() {
+    let mut db = SqliteBackend::in_memory().unwrap();
+    let hash = |s: &str| crate::auth::sha256_hex(s.as_bytes());
+    let (in_part, in_history, unused) = (hash("part"), hash("history"), hash("unused"));
+    // Stored as text inside the data, next to other hex digits.
+    let part = Part { number: "A".into(), note: format!("ab{in_part}cd"), ..Default::default() };
+    let old = Part { number: "B".into(), note: in_history.clone(), ..Default::default() };
+    let history = vec![Snapshot { number: "B".into(), entry: HistoryEntry::default(), part: Some(old) }];
+    db.commit(Change { revision: 1, parts: vec![part], history, ..Default::default() }).unwrap();
+    let ids = vec![in_part, in_history, unused.clone(), "plain-id".into(), "A".into()];
+    // Ids other than content hashes are searched for as text ("A" is the part number).
+    assert_eq!(db.unused_files(&ids).unwrap(), vec![unused, "plain-id".to_string()]);
+}
+
+#[test]
+fn many_files_are_checked_quickly() {
+    let mut db = SqliteBackend::in_memory().unwrap();
+    let ids: Vec<String> = (0..3000).map(|i| crate::auth::sha256_hex(i.to_string().as_bytes())).collect();
+    let parts = (0..3000).map(|i| Part { number: format!("P{i}"), note: ids[i].clone() + &"x".repeat(2000), ..Default::default() }).collect();
+    db.commit(Change { revision: 1, parts, ..Default::default() }).unwrap();
+    let started = std::time::Instant::now();
+    assert!(db.unused_files(&ids).unwrap().is_empty());
+    assert!(started.elapsed() < std::time::Duration::from_secs(10), "{:?}", started.elapsed());
+}

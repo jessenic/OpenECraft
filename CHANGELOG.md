@@ -5,6 +5,11 @@ its GitHub release ([docs/releasing.md](docs/releasing.md)).
 
 ## [0.1.5] - unreleased
 
+- **Faster start of the parts server**: on start the server deletes files no part
+  refers to. On SQLite it now finds the files still in use in one pass over the parts
+  and their history instead of one pass per file, so a server with thousands of
+  attachments (macros of a vendor package) starts in seconds instead of not coming up
+  for many minutes.
 - **SolidCraft designs** (#387): the native files of the parametric CAD SolidCraft
   (`.sc`) are read and written wherever 3D files are. A part takes a design as its 3D
   model (part editor, parts manager, Autodesk Vault): the bodies of the model SolidCraft
