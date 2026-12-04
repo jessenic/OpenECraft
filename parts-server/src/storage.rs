@@ -9,6 +9,7 @@ pub mod sqlite;
 use crate::auth::{sha256_hex, Account};
 use crate::bundled::{self, Bundle};
 use openecraft_parts::api::{ExportInfo, HistoryRetention, Installed, PartQuery};
+use openecraft_parts::dashboard::{Dashboard, Tally};
 use openecraft_parts::portal::{brief, content, Attachment, AttachmentKind, Catalog, ChangeKind, HistoryEntry, SearchResult};
 use openecraft_parts::{default_catalog, ConnectionPoint, Mesh3d, Model2d, Part, Shared};
 use std::collections::{HashMap, HashSet};
@@ -119,6 +120,11 @@ pub trait Backend: Send {
     /// (any number if empty). The models are left out if `brief`.
     fn candidates(&self, words: &[String], numbers: &[String], brief: bool) -> io::Result<Vec<Part>>;
     fn part(&self, number: &str) -> io::Result<Option<Part>>;
+    /// Calls `f` with every part (with its models), one at a time.
+    fn each_part(&self, f: &mut dyn FnMut(&Part)) -> io::Result<()> {
+        self.candidates(&[], &[], false)?.iter().for_each(f);
+        Ok(())
+    }
     /// Number of parts per catalog id.
     fn catalog_counts(&self) -> io::Result<HashMap<String, usize>>;
     fn catalogs(&self) -> io::Result<Vec<Catalog>>;
@@ -296,9 +302,12 @@ impl Store {
         Ok(q.search(&self.candidates(q)?, self.revision))
     }
 
-    /// All parts with their models.
-    pub fn all(&self) -> io::Result<Vec<Part>> {
-        self.list(&PartQuery::default()).map(|(_, parts)| parts)
+    /// The dashboard of all parts, read one at a time (the models of all parts
+    /// together may not fit into memory).
+    pub fn dashboard(&self, now: u64) -> io::Result<Dashboard> {
+        let mut tally = Tally::new(now);
+        self.backend.each_part(&mut |p| tally.add(p))?;
+        Ok(tally.finish())
     }
 
     /// Saves a change as the next revision (if it changes parts or catalogs), then

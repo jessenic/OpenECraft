@@ -294,6 +294,15 @@ impl Backend for SqliteBackend {
         rows.next().map_err(err)?.map(read_part).transpose()
     }
 
+    fn each_part(&self, f: &mut dyn FnMut(&Part)) -> io::Result<()> {
+        let mut stmt = self.conn.prepare("SELECT data, models FROM parts").map_err(err)?;
+        let mut rows = stmt.query([]).map_err(err)?;
+        while let Some(r) = rows.next().map_err(err)? {
+            f(&read_part(r)?);
+        }
+        Ok(())
+    }
+
     fn catalog_counts(&self) -> io::Result<HashMap<String, usize>> {
         let mut stmt = self.conn.prepare("SELECT lower(catalog), COUNT(*) FROM parts WHERE catalog <> '' GROUP BY lower(catalog)").map_err(err)?;
         let rows = stmt.query_map([], |r| Ok((r.get::<_, String>(0)?, r.get::<_, i64>(1)? as usize))).map_err(err)?;

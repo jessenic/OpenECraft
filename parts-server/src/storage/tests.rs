@@ -24,7 +24,7 @@ fn new_stores_are_seeded() {
     for store in stores() {
         assert_eq!(store.revision, 1);
         assert_eq!(store.count().unwrap(), default_catalog().len());
-        assert!(store.all().unwrap().iter().all(|p| p.revision == 1 && p.modified > 0));
+        assert!(store.list(&PartQuery::default()).unwrap().1.iter().all(|p| p.revision == 1 && p.modified > 0));
     }
 }
 
@@ -106,6 +106,20 @@ fn models_are_kept_with_the_part() {
         assert_eq!(content(&listed[0]), content(&full));
         store.put_parts("u", vec![Part { model_3d: None, model_2d: None, ..full.clone() }]).unwrap();
         assert!(store.get(&full.number).unwrap().unwrap().model_3d.is_none());
+    }
+}
+
+#[test]
+fn dashboard_reads_the_parts_one_at_a_time() {
+    for mut store in stores() {
+        store.put_parts("u", vec![Part { manufacturer: "ACME".into(), ..part("TEST.1") }]).unwrap();
+        let all = store.list(&PartQuery::default()).unwrap().1;
+        assert!(all.iter().any(|p| p.model_2d.as_ref().is_some_and(|m| !m.prims.is_empty())));
+        let now = 1_794_268_800;
+        let d = store.dashboard(now).unwrap();
+        assert_eq!(d, openecraft_parts::dashboard::dashboard(&all, now));
+        assert!(d.coverage.model_2d > 0);
+        assert_eq!(d.recent[0].number, "TEST.1");
     }
 }
 

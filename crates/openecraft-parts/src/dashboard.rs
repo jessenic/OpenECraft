@@ -97,26 +97,58 @@ pub fn last_months(now: u64) -> Vec<String> {
 
 /// The dashboard of `parts` at the time `now` (Unix time).
 pub fn dashboard(parts: &[Part], now: u64) -> Dashboard {
-    let mut d = Dashboard { parts: parts.len(), ..Default::default() };
-    let count = |map: &mut BTreeMap<String, usize>, key: &str| *map.entry(key.trim().to_string()).or_default() += 1;
-    let (mut makers, mut tops, mut groups, mut catalogs, mut life) = (BTreeMap::new(), BTreeMap::new(), BTreeMap::new(), BTreeMap::new(), BTreeMap::new());
-    for l in Lifecycle::ALL {
-        life.insert(format!("{l:?}"), 0);
+    let mut tally = Tally::new(now);
+    parts.iter().for_each(|p| tally.add(p));
+    tally.finish()
+}
+
+/// Builds the [`Dashboard`] one part at a time, so that the parts need not be in
+/// memory together (the parts server reads them one by one from its database).
+pub struct Tally {
+    d: Dashboard,
+    months: Vec<String>,
+    makers: BTreeMap<String, usize>,
+    tops: BTreeMap<String, usize>,
+    groups: BTreeMap<String, usize>,
+    catalogs: BTreeMap<String, usize>,
+    life: BTreeMap<String, usize>,
+    changes: BTreeMap<String, usize>,
+    /// The parts changed last (without models), newest first, at most [`RECENT`].
+    recent: Vec<Part>,
+}
+
+impl Tally {
+    /// An empty dashboard at the time `now` (Unix time).
+    pub fn new(now: u64) -> Tally {
+        let months = last_months(now);
+        Tally {
+            d: Dashboard::default(),
+            changes: months.iter().map(|m| (m.clone(), 0)).collect(),
+            months,
+            makers: BTreeMap::new(),
+            tops: BTreeMap::new(),
+            groups: BTreeMap::new(),
+            catalogs: BTreeMap::new(),
+            life: Lifecycle::ALL.iter().map(|l| (format!("{l:?}"), 0)).collect(),
+            recent: Vec::new(),
+        }
     }
-    let months = last_months(now);
-    let mut changes: BTreeMap<String, usize> = months.iter().map(|m| (m.clone(), 0)).collect();
-    for p in parts {
+
+    pub fn add(&mut self, p: &Part) {
+        let count = |map: &mut BTreeMap<String, usize>, key: &str| *map.entry(key.trim().to_string()).or_default() += 1;
+        let d = &mut self.d;
+        d.parts += 1;
         if !p.manufacturer.trim().is_empty() {
-            count(&mut makers, &p.manufacturer);
+            count(&mut self.makers, &p.manufacturer);
         }
-        count(&mut tops, &format!("{:?}", p.top_group));
+        count(&mut self.tops, &format!("{:?}", p.top_group));
         if !p.group.trim().is_empty() {
-            count(&mut groups, &p.group);
+            count(&mut self.groups, &p.group);
         }
-        count(&mut catalogs, &p.catalog);
-        count(&mut life, &format!("{:?}", p.lifecycle));
+        count(&mut self.catalogs, &p.catalog);
+        count(&mut self.life, &format!("{:?}", p.lifecycle));
         if p.modified > 0 {
-            if let Some(n) = changes.get_mut(&month(p.modified)) {
+            if let Some(n) = self.changes.get_mut(&month(p.modified)) {
                 *n += 1;
             }
         }
@@ -130,18 +162,30 @@ pub fn dashboard(parts: &[Part], now: u64) -> Dashboard {
         c.datasheet += usize::from(!p.datasheet.trim().is_empty() || p.attachments.iter().any(|a| a.kind == crate::portal::AttachmentKind::Datasheet));
         d.files += p.attachments.len();
         d.file_size += p.attachments.iter().map(|a| a.size).sum::<u64>();
+        if p.modified > 0 {
+            let newer = |q: &Part| (q.modified, q.revision) >= (p.modified, p.revision);
+            let at = self.recent.iter().take_while(|q| newer(q)).count();
+            if at < RECENT {
+                self.recent.insert(at, crate::portal::brief(p));
+                self.recent.truncate(RECENT);
+            }
+        }
     }
-    d.manufacturers = makers.len();
-    d.by_manufacturer = ranked(makers);
-    d.by_top_group = ranked(tops);
-    d.by_group = ranked(groups);
-    d.by_catalog = ranked(catalogs);
-    d.by_lifecycle = Lifecycle::ALL.iter().map(|l| format!("{l:?}")).map(|k| FacetValue { count: life[&k], value: k }).collect();
-    d.changes = months.into_iter().map(|m| FacetValue { count: changes[&m], value: m }).collect();
-    let mut recent: Vec<&Part> = parts.iter().filter(|p| p.modified > 0).collect();
-    recent.sort_by(|a, b| b.modified.cmp(&a.modified).then_with(|| b.revision.cmp(&a.revision)));
-    d.recent = recent.into_iter().take(RECENT).map(crate::portal::brief).collect();
-    d
+
+    pub fn finish(self) -> Dashboard {
+        let mut d = self.d;
+        d.manufacturers = self.makers.len();
+        d.by_manufacturer = ranked(self.makers);
+        d.by_top_group = ranked(self.tops);
+        d.by_group = ranked(self.groups);
+        d.by_catalog = ranked(self.catalogs);
+        let life = self.life;
+        d.by_lifecycle = Lifecycle::ALL.iter().map(|l| format!("{l:?}")).map(|k| FacetValue { count: life[&k], value: k }).collect();
+        let changes = self.changes;
+        d.changes = self.months.into_iter().map(|m| FacetValue { count: changes[&m], value: m }).collect();
+        d.recent = self.recent;
+        d
+    }
 }
 
 #[cfg(test)]

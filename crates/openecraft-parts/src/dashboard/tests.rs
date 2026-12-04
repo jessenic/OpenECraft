@@ -49,3 +49,13 @@ fn parts_are_counted() {
     // Parts never changed on the server are not among the latest changes.
     assert_eq!(d.recent.iter().map(|p| p.number.as_str()).collect::<Vec<_>>(), ["A", "B"]);
 }
+
+#[test]
+fn only_the_latest_changes_are_kept() {
+    let parts: Vec<Part> = (1..=20).map(|i| Part { revision: i, ..part(&format!("P{i}"), "ABB", NOV_2026 - (i % 5) * 86_400) }).collect();
+    let mut expected: Vec<&Part> = parts.iter().collect();
+    expected.sort_by(|a, b| b.modified.cmp(&a.modified).then_with(|| b.revision.cmp(&a.revision)));
+    let d = dashboard(&parts, NOV_2026);
+    assert_eq!(d.recent.len(), RECENT);
+    assert_eq!(d.recent.iter().map(|p| p.number.as_str()).collect::<Vec<_>>(), expected.iter().take(RECENT).map(|p| p.number.as_str()).collect::<Vec<_>>());
+}

@@ -1416,7 +1416,7 @@ async fn dashboard(State(state): State<AppState>, headers: HeaderMap) -> Result<
     }
     let admin = caller(&state, &headers).access.allows(SERVER, PartsRight::Administer);
     let store = store(&state);
-    let mut d = openecraft_parts::dashboard::dashboard(&store.all()?, now());
+    let mut d = store.dashboard(now())?;
     d.catalogs = store.catalogs()?.len();
     d.revision = store.revision;
     if admin {

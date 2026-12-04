@@ -190,6 +190,11 @@ impl Backend for JsonBackend {
         Ok(self.db.parts.iter().find(|p| p.number == number).cloned())
     }
 
+    fn each_part(&self, f: &mut dyn FnMut(&Part)) -> io::Result<()> {
+        self.db.parts.iter().for_each(f);
+        Ok(())
+    }
+
     fn catalog_counts(&self) -> io::Result<HashMap<String, usize>> {
         let mut counts = HashMap::new();
         for p in self.db.parts.iter().filter(|p| !p.catalog.is_empty()) {
