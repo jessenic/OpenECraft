@@ -88,6 +88,12 @@ fn catalog_root(path: &Path) -> Option<&Path> {
     }
 }
 
+/// Whether `name` is one plain folder or file name: not empty, `.` or `..`, and no drive
+/// or root (on Windows `C:` replaces the whole path in `join`).
+fn plain(name: &str) -> bool {
+    matches!(Path::new(name).components().collect::<Vec<_>>().as_slice(), [std::path::Component::Normal(c)] if *c == name)
+}
+
 /// The file a reference (`$(MD_MACROS)\Vendor\Group\x.ema`) names below `dir`, its path
 /// compared without case; only files with one of the `extensions`. The folders that end
 /// `dir` and begin the reference are skipped (`Vendor/Group` for a catalog in
@@ -96,7 +102,7 @@ fn below(dir: &Path, reference: &str, prefix: &str, extensions: &[&str]) -> Opti
     let normalized = reference.replace('\\', "/");
     let relative = normalized.get(..prefix.len()).filter(|p| p.eq_ignore_ascii_case(prefix)).map_or(normalized.as_str(), |_| &normalized[prefix.len()..]);
     let names: Vec<&str> = relative.split('/').collect();
-    if names.iter().any(|n| n.is_empty() || *n == "." || *n == "..") {
+    if !names.iter().all(|n| plain(n)) {
         return None;
     }
     let extension = Path::new(names.last()?).extension()?.to_str()?;

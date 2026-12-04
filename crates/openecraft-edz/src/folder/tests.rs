@@ -141,8 +141,26 @@ fn a_reference_beside_or_above_the_catalog_is_not_followed() {
     std::fs::write(root.join("Vendor/Other/x.ema"), b"<EplanPxfRoot/>").unwrap();
     assert_eq!(below(&group, r"$(MD_IMG)\Pictures\private.png", "$(md_img)/", &["png"]), None);
     assert_eq!(below(&group, r"$(MD_MACROS)\Vendor\Other\x.ema", "$(md_macros)/", &["ema"]), None);
+    // An absolute path in the reference, with a drive letter on Windows.
+    let absolute = std::path::absolute(root.join("Pictures/private.png")).unwrap().to_string_lossy().replace('/', r"\");
+    let reference = format!(r"$(MD_IMG)\{}", absolute.trim_start_matches('\\'));
+    assert_eq!(below(&group, &reference, "$(md_img)/", &["png"]), None, "{reference}");
+    // Whether a drive escapes depends on the current folder of the drive, so the rule is
+    // checked by itself too.
+    for name in ["", ".", "..", "/"] {
+        assert!(!plain(name), "{name:?}");
+    }
+    if cfg!(windows) {
+        for name in ["C:", "c:", r"\\?\C:", "C:Users"] {
+            assert!(!plain(name), "{name:?}");
+        }
+    }
+    assert!(plain("CX2xxx") && plain("Embedded PC") && plain("CX2033.ema"));
     let path = group.join("Group_Article_Data.xml");
-    std::fs::write(&path, r#"<partsmanagement><part P_ARTICLE_PARTNR="P.1" P_ARTICLE_PICTUREFILE="$(MD_IMG)\Pictures\private.png"/></partsmanagement>"#).unwrap();
+    let xml = format!(
+        r#"<partsmanagement><part P_ARTICLE_PARTNR="P.1" P_ARTICLE_PICTUREFILE="$(MD_IMG)\Pictures\private.png"/><part P_ARTICLE_PARTNR="P.2" P_ARTICLE_PICTUREFILE="{reference}"/></partsmanagement>"#
+    );
+    std::fs::write(&path, xml).unwrap();
     let path = std::path::absolute(path).unwrap();
     let edz = read_file(&path, &std::fs::read(&path).unwrap()).unwrap();
     assert!(edz.files.is_empty(), "{:?}", edz.files.iter().map(|f| &f.name).collect::<Vec<_>>());
