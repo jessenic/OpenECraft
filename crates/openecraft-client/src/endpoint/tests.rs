@@ -72,6 +72,10 @@ fn portal_requests() {
     let access = e.save_access(&Policy { anonymous: "reader".into(), ..Default::default() });
     assert_eq!((access.method, access.headers.get("Authorization")), (ehttp::Method::PUT, Some("Bearer secret")));
     assert_eq!(serde_json::from_slice::<Policy<PartsRight>>(&access.body).unwrap().anonymous, "reader");
+    let compact = e.compact(&api::Compact { keep: Some(3), max_age_days: None });
+    assert_eq!((compact.method, compact.url.as_str()), (ehttp::Method::POST, "http://host:8090/api/v1/compact"));
+    assert_eq!(compact.headers.get("Authorization"), Some("Bearer secret"));
+    assert_eq!(serde_json::from_slice::<api::Compact>(&compact.body).unwrap().keep, Some(3));
 }
 
 #[test]

@@ -60,10 +60,12 @@ A drag to the side turns the 3D view the other way round	En dragning åt sidan v
 A drag up or down tilts the 3D view the other way round	En dragning uppåt eller nedåt lutar 3D-vyn åt andra hållet
 A file of the same name in the folder gets a new version (checked out and in), otherwise the file is added	En fil med samma namn i mappen får en ny version (utcheckad och incheckad), annars läggs filen till
 A folder with one small file per page, device and part instead of one project file, for version control such as git	En mapp med en liten fil per sida, apparat och artikel i stället för en projektfil, för versionshantering som git
+A frame behind the door that swings out on its hinges: click the cabinet in the 3D view (or the face shown) to put it in, then drag its grips to move it	Ram bakom dörren som svängs ut på sina gångjärn: klicka på skåpet i 3D-vyn (eller på den visade ytan) för att sätta in den och dra sedan i greppen för att flytta den
 A large text across every page, e.g. DRAFT while a revision is being prepared; texts take placeholders, empty: no stamp.	En stor text över varje sida, t.ex. UTKAST medan en revision förbereds; texterna tar platshållare, tomt: ingen stämpel.
 A level on top of the highest one	En våning ovanför den högsta
 A local file opens locally, a server project is opened on the project server again	En lokal fil öppnas lokalt, ett serverprojekt öppnas igen på projektservern
 A local file or a project on the project server	En lokal fil eller ett projekt på projektservern
+A mounting plane on stand-offs: click the mounting plate or a wall of the cabinet in the 3D view (or the face shown) to put it in front of it, then drag its grips to move it	Monteringsplan på distanser: klicka på monteringsplåten eller en vägg i skåpet i 3D-vyn (eller på den visade ytan) för att placera det framför och dra sedan i greppen för att flytta det
 A new enclosure of the same part, bayed at this frame	En ny kapsling av samma artikel, ihopbyggd vid denna ram
 A new enclosure standing in this room	En ny kapsling i det här rummet
 A new project	Ett nytt projekt
@@ -80,6 +82,7 @@ A reference point at the origin of the plant	En referenspunkt i anläggningens o
 A report block generates the pages of a report, e.g. one terminal diagram per strip, and updates them.	Ett rapportblock genererar sidorna i en rapport, t.ex. ett plintschema per plintrad, och uppdaterar dem.
 A schematic page 3.1, 3.2, … after the current page, kept as sub-page when renumbering	En schemasida 3.1, 3.2, … efter den aktuella sidan, som förblir undersida vid omnumrering
 A schematic page per planned device with a page macro that is not in the schematic yet (selected segment, otherwise all)	En schemasida för varje planerad apparat med ett sidmakro som ännu inte finns i kretsschemat (markerat segment, annars alla)
+A sheet that divides the cabinet: click a wall, the roof or the bottom in the 3D view (or the face shown) to put it parallel to it, then drag its grips to move it	Plåt som delar skåpet: klicka på en vägg, taket eller botten i 3D-vyn (eller på den visade ytan) för att placera den parallellt med den och dra sedan i greppen för att flytta den
 A split project (.oecp) is a folder with one small file per page, device, part and embedded file, for version control such as git: File › Save as split project.	Ett delat projekt (.oecp) är en mapp med en liten fil per sida, apparat, artikel och inbäddad fil, för versionshantering som git: Arkiv › Spara som delat projekt.
 A split project is a folder of files: the browser cannot open it. Convert it to a project file (.oec) or an archive (.oecz) first.	Ett delat projekt är en mapp med filer: webbläsaren kan inte öppna det. Konvertera det först till en projektfil (.oec) eller ett arkiv (.oecz).
 A template file to pass on; New › From a template file… starts projects from it	En mallfil att lämna vidare; Ny › Från en mallfil… startar projekt från den
@@ -359,6 +362,7 @@ Choices	Val
 Choices (separated by commas)	Val (åtskilda med kommatecken)
 Choose	Välj
 Choose a baseline, a revision or a project file to compare the project with.	Välj en baslinje, en revision eller en projektfil att jämföra projektet med.
+Choose a cabinet first: mounting planes divide its inside.	Välj först ett skåp: monteringsplan delar dess inre.
 Choose a model of the service	Välj en modell från tjänsten
 Choose a room first: floor-standing parts go on its floor.	Välj först ett rum: golvstående artiklar ställs på dess golv.
 Choose another project	Välj ett annat projekt
@@ -389,6 +393,8 @@ Click on a roof of building {}	Klicka på ett tak på byggnad {}
 Click on a wall	Klicka på en vägg
 Click on a wire to place the connection definition point	Klicka på en ledning för att placera förbindelsedefinitionspunkten
 Click on the 4 mm grid	Klicka på 4 mm-rutnätet
+Click on the mounting plate, a wall, the roof or the bottom of the cabinet	Klicka på monteringsplåten, en vägg, taket eller botten i skåpet
+Click on the mounting plate, a wall, the roof or the bottom: place the mounting plane in front of it · Esc: stop · drag: orbit · wheel: zoom	Klicka på monteringsplåten, en vägg, taket eller botten: placera monteringsplanet framför · Esc: avsluta · dra: rotera · hjul: zooma
 Click on the wall: the part goes there at its mounting height	Klicka på väggen: delen hamnar där på sin monteringshöjd
 Click or window: add to the selection or take out of it	Klick eller fönster: lägg till i markeringen eller ta bort ur den
 Click start and end point	Klicka på start- och slutpunkt
@@ -674,6 +680,7 @@ Distance	Avstånd
 Distance from devices, rails and busbars	Avstånd från apparater, skenor och samlingsskenor
 Distance of signals and fluids from power	Avstånd för signaler och fluider från kraft
 Distance of the opening from the left end of the wall, seen from inside the room	Öppningens avstånd från väggens vänstra ände, sett inifrån rummet
+Distance of the sheet from the face it is parallel to: the length of the stand-offs of a plate	Plåtens avstånd från ytan den är parallell med: längden på en plåts distanser
 Distance to cable ducts	Avstånd till kabelkanaler
 Distance to the plate edge	Avstånd till plåtkanten
 Distances between classes of items, or classes that may overlap	Avstånd mellan klasser av objekt, eller klasser som får överlappa
@@ -725,6 +732,7 @@ Drag the contact image of a selected symbol to place it by hand.	Dra kontaktavbi
 Drag the contact image of the selected symbol to place it.	Dra kontaktavbildningen för den markerade symbolen för att placera den.
 Drag the core designation or the cable tag of the selected wire to place it.	Dra ledarbeteckningen eller kabelbeteckningen för den markerade ledningen för att placera den.
 Drag the name or the cross reference of the selected point to place it.	Dra namnet eller korsreferensen för den markerade punkten för att placera den.
+Drag the square: move the mounting plane · the grip in front of it: its distance · the grips on its edges: its size · Del: remove it · click elsewhere: deselect	Dra i kvadraten: flytta monteringsplanet · greppet framför: avståndet · greppen på kanterna: storleken · Del: ta bort · klick bredvid: avmarkera
 Drag the tag of the selected symbol to place it.	Dra beteckningen för den markerade symbolen för att placera den.
 Drag: orbit · right/middle or Shift+drag: pan · wheel: zoom at the pointer · double-click: look there · W A S D / arrows, Q E: move · click: select	Dra: rotera · dra med höger-/mittknappen eller Skift: panorera · hjul: zooma vid pekaren · dubbelklick: titta dit · W A S D / pilar, Q E: förflytta · klick: markera
 Draw	Rita
@@ -782,6 +790,7 @@ Easting, northing	Östkoordinat, nordkoordinat
 Eaves	Takfot
 Edge length of the routing grid: smaller is finer and slower	Kantlängd för dragningsrutnätet: mindre är finare och långsammare
 Edge the door is hinged at, seen from the front: the 3D view opens the door there and the door wires run over it	Kanten där dörren är hängd, sett framifrån: 3D-vyn öppnar dörren där och dörrens ledningar går över den
+Edge the swing frame is hinged at, seen from the front: its wires cross to the cabinet there	Kant där svängramen är gångjärnsupphängd, sett framifrån: där går dess ledare över till skåpet
 Edit in table	Redigera i tabell
 Edit in table…	Redigera i tabell…
 Edit mode: drag the buildings to their places in the site plan and turn them; a click on a room no longer opens it	Redigeringsläge: dra byggnaderna till sina platser i situationsplanen och vrid dem; ett klick på ett rum öppnar det inte längre
@@ -1009,6 +1018,7 @@ Hide the levels below	Dölj nivåerna under
 Highest phase unbalance	Högsta fasobalans
 Highest voltage (open circuit at the lowest temperature), mean and lowest voltage (at maximum power at the mean and the highest temperature), current at maximum power, peak power	Högsta spänning (tomgång vid lägsta temperatur), medel- och lägsta spänning (vid maximal effekt vid medel- och högsta temperatur), ström vid maximal effekt, toppeffekt
 Highest: the lowest voltage	Högsta: den lägsta spänningen
+Hinge	Gångjärn
 Holder distance	Hållaravstånd
 Holders on the roof	Hållare på taket
 Holders on the walls	Hållare på väggarna
@@ -1185,6 +1195,7 @@ Leave out the ceilings of the rooms and the roofs in the 3D view	Utelämna rumme
 Leave out the covers of all cable ducts in the 3D view: the wires in them are seen	Utelämna locken på alla kabelkanaler i 3D-vyn: ledarna i dem syns
 Leave out the modules of the PV arrays in the 3D view: their rails, roof hooks, mounting bases, earthing and cabling are seen	Utelämna solcellsfältens moduler i 3D-vyn: skenor, takkrokar, stativ, jordning och kablage syns
 Leave repeated values of the first column blank	Lämna upprepade värden i den första kolumnen tomma
+Left / top edge	Vänster / övre kant
 Left button	Vänster knapp
 Left edges	Vänsterkanter
 Left leaf	Vänster blad
@@ -1320,6 +1331,7 @@ Mounted on	Monterad på
 Mounting assistant: the panel items in mounting order with their place and part	Monteringsassistent: skåplayoutens objekt i monteringsordning med deras plats och artikel
 Mounting clearance side by side; parts add theirs (Clearance left / right)	Monteringsavstånd sida vid sida; artiklar lägger till sitt eget (Clearance left / right)
 Mounting height: {}	Monteringshöjd: {}
+Mounting planes	Monteringsplan
 Mounting plate: {} holes, {} cutouts	Monteringsplåt: {} hål, {} urtag
 Mounting system	Monteringssystem
 Mouse	Mus
@@ -1391,6 +1403,8 @@ New page after the current one	Ny sida efter den aktuella
 New page from template	Ny sida från mall
 New page in this section	Ny sida i detta avsnitt
 New pages for every group (strip, plug, cable, device …)	Nya sidor för varje grupp (plintrad, kontaktdon, kabel, apparat …)
+New partition	Ny skiljevägg
+New plate on stand-offs	Ny plåt på distanser
 New potential	Ny potential
 New project	Nytt projekt
 New project from template	Nytt projekt från mall
@@ -1411,6 +1425,7 @@ New shaft	Nytt schakt
 New stair	Ny trappa
 New sub-page	Ny undersida
 New subsection	Nytt underavsnitt
+New swing frame	Ny svängram
 New tag for {}	Ny beteckning för {}
 New token	Ny token
 New zone	Ny zon
@@ -1671,10 +1686,12 @@ Pane menu	Panelmeny
 Panel wiring report	Rapport skåpinkoppling
 Panes	Paneler
 Paper	Papper
+Parallel to	Parallell med
 Parameter	Parameter
 Parameters	Parametrar
 Parameters are asked for when a project is started from the template; formulas work out further values. Both fill {NAME} in the texts of the project. A page with a condition (REPORTS=yes) is left out when it does not hold.	Parametrar efterfrågas när ett projekt startas från mallen; formler beräknar ytterligare värden. Båda fyller i {NAME} i projektets texter. En sida med ett villkor (REPORTS=yes) utelämnas när villkoret inte är uppfyllt.
 Parent section	Överordnat avsnitt
+Part number of the stand-offs for the bill of materials; empty: the stand-off of the catalog as long as the distance	Artikelnummer för distanserna till stycklistan; tomt: katalogens distans med avståndets längd
 Part of the device by position	Enhetens artikel efter position
 Part of the page designation only (=A1+CAB1&EFS/3): devices do not inherit it. Switching it off removes its codes	Endast en del av sidbeteckningen (=A1+CAB1&EFS/3): apparater ärver den inte. Att stänga av den tar bort dess koder
 Part of the profile: generic types or parts from the parts store	Profilens artikel: generiska typer eller artiklar från artikellagret
@@ -1749,6 +1766,7 @@ Plant segments with planned devices before the schematic	Anläggningssegment med
 Plastic cover	Plastkåpa
 Plastic covers off	Plastkåpor av
 Plate outline, holes per diameter, cutouts	Plåtkontur, hål per diameter, urtag
+Plates on stand-offs, partitions and swing frames inside the cabinet: show one of their sides or add a new one	Plåtar på distanser, skiljeväggar och svängramar inne i skåpet: visa en av deras sidor eller lägg till en ny
 Plot boundary	Tomtgräns
 Plot boundary drawn: {} m²	Tomtgräns ritad: {} m²
 Plot boundary drawn: {} m²; outside it: {}	Tomtgräns ritad: {} m²; utanför: {}
@@ -1892,13 +1910,16 @@ Remove the definition (pages and devices keep the identifier)	Ta bort definition
 Remove the folder from the database	Ta bort mappen från databasen
 Remove the language (its translations stay in the dictionary)	Ta bort språket (dess översättningar finns kvar i ordlistan)
 Remove the macro box (its items stay)	Ta bort makrorutan (dess objekt behålls)
+Remove the mounting plane with everything mounted on it	Ta bort monteringsplanet med allt som är monterat på det
 Remove the value	Ta bort värdet
 Remove the {} messages no longer reported	Ta bort de {} meddelanden som inte längre rapporteras
 Remove unused	Ta bort oanvända
 Remove unused entries	Ta bort oanvända poster
 Remove unused project parts	Ta bort oanvända projektartiklar
+Remove {}	Ta bort {}
 Remove {} old marks	Ta bort {} gamla markeringar
 Removes the definitions no page or device uses	Tar bort de definitioner som ingen sida eller apparat använder
+Removes the mounting plane with everything mounted on it	Tar bort monteringsplanet med allt som är monterat på det
 Removes the option; its content stays in the project	Tar bort alternativet; dess innehåll stannar i projektet
 Rename	Byt namn
 Rename device	Byt namn på apparat
@@ -2297,8 +2318,10 @@ Suggested texts	Föreslagna texter
 Sums the column in a row below the last row of the report	Summerar kolumnen i en rad under rapportens sista rad
 Supply and conditions	Matning och förhållanden
 Surge protection	Överspänningsskydd
+Swing frames out	Svängramar utsvängda
 Swing the enclosure door open or shut (door devices and their wires move with it)	Sväng upp eller stäng kapslingsdörren (dörrapparater och deras ledningar följer med)
 Swing the enclosure door open or shut (door devices and their wires move with it); the angle is in the menu of a right click	Sväng skåpsdörren öppen eller stängd (dörrapparater och deras ledare följer med); vinkeln finns i högerklicksmenyn
+Swing the swing frames out of the open cabinet or back in: what is mounted on a frame turns with it, its wires up to the hinge	Sväng ut svängramarna ur det öppna skåpet eller in igen: det som är monterat på en ram vrids med den, dess ledare fram till gångjärnet
 Switch off the check \"{}\"	Stäng av kontrollen \"{}\"
 Switched off on this computer ({})	Avstängt på den här datorn ({})
 Switches	Strömbrytare
@@ -2388,6 +2411,7 @@ The element is drawn only when this text with its placeholders is not empty, e.g
 The enclosure or room shown (its name) and its view: a face, the floor plan or 3D	Skåpet eller rummet som visas (dess namn) och vyn: en sida, planritningen eller 3D
 The enclosure stands with its left side against the right side of the chosen one; wires run between them through cable passages	Kapslingen står med sin vänstra sida mot den valdas högra sida; ledningar går mellan dem genom kabelgenomföringar
 The endpoint cannot start: {}	Slutpunkten kan inte starta: {}
+The face of the cabinet the sheet is parallel to: its place and its distance are measured on and from that face	Den yta på skåpet som plåten är parallell med: dess plats och avstånd mäts på och från den ytan
 The file could not be imported as parts.	Filen kunde inte importeras som artiklar.
 The file is none of the formats parts are read from: CSV, JSON, BMEcat, EPLAN XML, EDZ or the ZIP package of an enclosure configurator.	Filen har inget av de format som artiklar läses från: CSV, JSON, BMEcat, EPLAN XML, EDZ eller ZIP-paketet från en kapslingskonfigurator.
 The horizontal wire	Den vågräta ledningen
@@ -2799,8 +2823,10 @@ x y	x y
 {} PLC function texts updated	{} PLC-funktionstexter uppdaterade
 {} Vault items found for the project parts	{} Vault-objekt hittades för projektartiklarna
 {} Vault items found: review the changes in the integration window	{} Vault-objekt hittades: granska ändringarna i integrationsfönstret
+{} added	{} tillagd
 {} added to building {}	{} tillagd i byggnad {}
 {} added to device {}	{} tillagd i enhet {}
+{} added: drag its grips to move it	{} har lagts till: dra i greppen för att flytta
 {} addresses changed	{} adresser ändrade
 {} air-termination rods	{} spetsledare
 {} already exists on the project server.	{} finns redan på projektservern.
@@ -2937,6 +2963,7 @@ x y	x y
 {} property definitions with {} values including the indexed ones	{} egenskapsdefinitioner med {} värden inklusive de indexerade
 {} rails	{} skenor
 {} records, {} changes, {} conflicts, {} not found in the project	{} poster, {} ändringar, {} konflikter, {} hittades inte i projektet
+{} removed	{} borttagen
 {} renamed: {} pages and devices	{} har bytt namn: {} sidor och apparater
 {} report pages output to {}	{} rapportsidor utmatade till {}
 {} routes frozen	{} dragningar frysta

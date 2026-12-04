@@ -167,7 +167,7 @@ fn drilling_pattern(prj: &Project) -> Table {
             let face = panel::Sheet { face: f.face, leaf: f.leaf }.front_title(e);
             for (k, kind) in f.kinds.iter().enumerate() {
                 for x in f.features.iter().filter(|x| x.kind == k) {
-                    let item = e.item(x.item).map(|i| if i.tag.is_empty() { i.kind.title().to_string() } else { i.tag.clone() }).unwrap_or_default();
+                    let item = e.item(x.item).map(|i| if i.tag.is_empty() { i.kind.title().to_string() } else { i.tag.clone() }).or_else(|| panel::plane(e, x.item).map(|pl| pl.name.clone())).unwrap_or_default();
                     let row = vec![e.name.clone(), face.clone(), kind.label.clone(), crate::production::dim(x.x), crate::production::dim(x.y), kind.size(), kind.thread(), kind.operation().to_string(), item];
                     t.push(row, page.map(|pg| (pg, x.item)));
                 }
@@ -285,16 +285,25 @@ fn rack_elevation(prj: &Project) -> Table {
         (tr_const!("Depth (mm)"), 0.6),
     ]);
     for e in prj.layout.enclosures.iter().filter(|e| panel::is_rack(e)) {
-        let taken = panel::rack::occupied(e);
-        for &(first, n, id) in &taken {
-            let Some(it) = e.item(id) else { continue };
-            let units = if n > 1 { format!("{} – {}", first + n - 1, first) } else { first.to_string() };
-            let desc = panel::part_by_number(prj, &it.part).map(|p| p.description.clone()).unwrap_or_default();
-            t.push(vec![e.name.clone(), units, it.tag.clone(), it.part.clone(), desc, format!("{:.0}", it.d)], None);
+        // The front of the rack, then what is mounted from its rear (if anything).
+        for face in panel::RACK_FACES {
+            let taken = panel::rack::occupied_on(e, face);
+            let rear = face == panel::Face::Rear;
+            if rear && taken.is_empty() {
+                continue;
+            }
+            for &(first, n, id) in &taken {
+                let Some(it) = e.item(id) else { continue };
+                let units = if n > 1 { format!("{} – {}", first + n - 1, first) } else { first.to_string() };
+                let units = if rear { tr_fmt!("{} (rear)", units) } else { units };
+                let desc = panel::part_by_number(prj, &it.part).map(|p| p.description.clone()).unwrap_or_default();
+                t.push(vec![e.name.clone(), units, it.tag.clone(), it.part.clone(), desc, format!("{:.0}", it.d)], None);
+            }
+            let used: u32 = taken.iter().map(|o| o.1).sum();
+            let total = panel::rack_units(e);
+            let free = if rear { tr("free on the rear") } else { tr("free") };
+            t.push(vec![e.name.clone(), format!("{} / {} U", total.saturating_sub(used), total), String::new(), String::new(), free.to_string(), String::new()], None);
         }
-        let used: u32 = taken.iter().map(|o| o.1).sum();
-        let total = panel::rack_units(e);
-        t.push(vec![e.name.clone(), format!("{} / {} U", total.saturating_sub(used), total), String::new(), String::new(), tr("free").to_string(), String::new()], None);
     }
     t
 }

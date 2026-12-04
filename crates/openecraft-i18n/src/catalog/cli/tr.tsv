@@ -92,6 +92,7 @@ Give either template or path	template veya path parametrelerinden birini verin
 Gives a user or group a role on a manufacturer (scope) of the parts server, with deny takes its rights away, with revoke removes grants (administrators only)	Bir kullanıcıya veya gruba parça sunucusunun bir üreticisi (kapsam) için bir rol verir, deny ile haklarını geri alır, revoke ile yetki atamalarını kaldırır (yalnızca yöneticiler)
 Groups to generate, wildcards allowed (-X*, -W1); empty: all	Oluşturulacak gruplar, joker karakterlere izin verilir (-X*, -W1); boş: tümü
 Height in mm; the image keeps its aspect ratio inside	mm cinsinden yükseklik; görüntü içinde en boy oranını korur
+History entries kept per part (default: the setting of the server)	Parça başına tutulan geçmiş kaydı sayısı (varsayılan: sunucunun ayarı)
 Id of a file (file_id of vault_browse) that gets a new version	Yeni sürüm alan bir dosyanın kimliği (vault_browse çıktısındaki file_id)
 Id of the file version (version_id of vault_browse)	Dosya sürümünün kimliği (vault_browse çıktısındaki version_id)
 Id of the knowledge vault (taken from the session if not given)	Bilgi kasasının kimliği (verilmezse oturumdan alınır)
@@ -204,6 +205,7 @@ Reads a file of another system (CSV, JSON, a KiCad netlist or a FreeCAD document
 Reads the project files and archives of a folder (and its subfolders) into the project database	Bir klasörün (ve alt klasörlerinin) proje dosyalarını ve arşivlerini proje veritabanına okur
 Reads translations from CSV: first column the source line, one column per language code	Çevirileri CSV'den okur: ilk sütun kaynak satır, dil kodu başına bir sütun
 Redoes the last undone change	Son geri alınan değişikliği yineler
+Remove history entries older than this many days; the newest entry of a part stays (default: the setting of the server)	Bu kadar günden eski geçmiş kayıtlarını kaldır; bir parçanın en yeni kaydı kalır (varsayılan: sunucunun ayarı)
 Remove the grants of the user or group (only of this role and scope, if given)	Kullanıcının veya grubun yetki atamalarını kaldır (belirtilmişse yalnızca bu rol ve kapsama ait olanları)
 Remove the parts assigned so far	Şimdiye kadar atanan parçaları kaldır
 Removes a file from a part on the parts server	Parça sunucusundaki bir parçadan dosyayı kaldırır
@@ -271,6 +273,7 @@ The project has no title blocks, report schemes or plot frames of its own	Projen
 This command needs a project: --project <file>	Bu komut bir proje gerektirir: --project <dosya>
 Title block of the project (list_title_blocks)	Projenin antedi (list_title_blocks)
 Top edge in mm from the top of the title block area	Antet alanının üstünden mm cinsinden üst kenar
+Trims the history of all parts on the parts server, removes the files nothing uses any more and compacts the database (administrators only)	Parça sunucusundaki tüm parçaların geçmişini kısaltır, artık kullanılmayan dosyaları kaldırır ve veritabanını sıkıştırır (yalnızca yöneticiler)
 Undoes the last change	Son değişikliği geri alır
 Unknown command: {}. Run openecraft-cli help for a list.	Bilinmeyen komut: {}. Liste için openecraft-cli help komutunu çalıştırın.
 Unknown example {}: see list_examples	Bilinmeyen örnek {}: bkz. list_examples

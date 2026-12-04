@@ -85,6 +85,9 @@ Closed	닫힘
 Cloudflare Access did not issue a token ({})	Cloudflare Access에서 토큰을 발급하지 않았습니다 ({})
 Cloudflare Access did not register OpenECraft ({})	Cloudflare Access에서 OpenECraft를 등록하지 않았습니다 ({})
 Cloudflare Access refused the sign-in: {}	Cloudflare Access에서 로그인을 거부했습니다: {}
+Compact	압축
+Compact database	데이터베이스 압축
+Compact database…	데이터베이스 압축…
 Complete power units	완성형 동력 장치
 Components: {}	구성 요소: {}
 Compressed air filters	압축 공기 필터
@@ -356,7 +359,6 @@ Part (target)	부품(대상)
 Part files (documents, images, models, macros)	부품 파일(문서, 이미지, 모델, 매크로)
 Part {} exists already	부품 {}이(가) 이미 있습니다
 Part {} not found	부품 {}을(를) 찾을 수 없습니다
-Partition	격벽
 Parts import failed: {}	부품 가져오기 실패: {}
 Parts per catalog	카탈로그별 부품
 Parts per manufacturer	제조업체별 부품
@@ -418,8 +420,10 @@ Registration	가입
 Reject the registration of {}? The account is deleted.	{}의 가입을 거부하시겠습니까? 계정이 삭제됩니다.
 Remove logo	로고 제거
 Remove the file from the part	부품에서 파일 제거
+Remove the history entries beyond the limits of the server and compact the database? The removed versions cannot be restored; with a large database this takes a few minutes.	서버 한도를 넘는 기록 항목을 제거하고 데이터베이스를 압축할까요? 제거한 버전은 복원할 수 없습니다. 데이터베이스가 크면 몇 분 걸립니다.
 Remove the logo	로고 제거
 Removed from the server	서버에서 제거됨
+Removes the history entries beyond the limits of the server and the files nothing uses any more, and gives the free space back	서버 한도를 넘는 기록 항목과 더 이상 사용하지 않는 파일을 제거하고 여유 공간을 반환합니다
 Repeat password	암호 확인
 Replace the roles and grants with those of the file?	역할과 권한 부여를 파일의 내용으로 바꾸시겠습니까?
 Replaced by {}	{}(으)로 대체됨

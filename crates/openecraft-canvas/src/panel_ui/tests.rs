@@ -1,5 +1,6 @@
 use super::*;
 use openecraft_core::panel::buildings as bld;
+use openecraft_core::panel::{PLATE_MARGIN, PLATE_Z};
 use openecraft_core::parts::vec3;
 use openecraft_ui::view_cube::ViewCube;
 
@@ -3028,4 +3029,234 @@ fn the_view_bar_switches_the_settings_of_the_show_group() {
     assert!(!ui.toggle_view_setting(Cmd::LayoutFit));
     let old: Prefs3d = serde_json::from_str(r#"{"door_angle":120.0}"#).unwrap();
     assert!(old.view_bar, "kept settings of before get the row");
+}
+
+#[test]
+fn mounting_planes_are_added_shown_and_removed_in_the_layout() {
+    let mut prj = Project::default();
+    prj.layout.enclosures.push(Enclosure { id: 1, ..Default::default() });
+    let mut ui = PanelUi::default();
+    // A plate parallel to the face shown, its front shown at once.
+    let plate = ui.add_plane(&mut prj, panel::PlaneKind::Plate).unwrap();
+    assert_eq!((ui.face, ui.view), (Face::Plane(plate, 0), View::Front));
+    assert_eq!(panel::plane(&prj.layout.enclosures[0], plate).unwrap().base, Face::Plate);
+    // Every tool of the mounting plate works on a plane; routes are drawn on it.
+    assert!([Tool::Rail, Tool::Duct, Tool::Busbar, Tool::Cutout].iter().all(|t| ui.tool_allowed(t)));
+    assert!(ui.routes_on_face(&prj, 0));
+    // A partition parallel to the wall shown, otherwise to the left side.
+    let middle = ui.add_plane(&mut prj, panel::PlaneKind::Partition).unwrap();
+    assert_eq!(panel::plane(&prj.layout.enclosures[0], middle).unwrap().base, Face::Left);
+    ui.front_face(Face::Roof, false);
+    let shelf = ui.add_plane(&mut prj, panel::PlaneKind::Partition).unwrap();
+    assert_eq!(panel::plane(&prj.layout.enclosures[0], shelf).unwrap().base, Face::Roof);
+    ui.front_face(Face::Left, false);
+    let frame = ui.add_plane(&mut prj, panel::PlaneKind::SwingFrame).unwrap();
+    assert_eq!(panel::plane(&prj.layout.enclosures[0], frame).unwrap().base, Face::Plate);
+    // What is on a removed plane goes with it; the mounting plate is shown again.
+    let id = prj.new_id();
+    prj.layout.enclosures[0].items.push(PanelItem { id, face: Face::Plane(frame, 1), w: 40.0, h: 40.0, d: 20.0, ..Default::default() });
+    ui.select_item(id);
+    ui.remove_plane(&mut prj, frame);
+    assert_eq!(ui.face, Face::Plate);
+    assert!(ui.selection.is_empty() && prj.layout.enclosures[0].items.is_empty());
+    assert_eq!(prj.layout.enclosures[0].planes.len(), 3);
+    // A room has no planes: nothing is added.
+    let room = bld::add_room(&mut prj, "+ROOM1", None).unwrap();
+    ui.enclosure = room;
+    assert!(ui.add_plane(&mut prj, panel::PlaneKind::Plate).is_none());
+}
+
+#[test]
+fn swing_frames_swing_out_with_what_is_on_them() {
+    // A cabinet 600 x 800 x 300 with a swing frame hinged on the left 150 mm behind the
+    // door, a device on its front and one on the mounting plate.
+    let mut prj = Project::default();
+    prj.layout.enclosures.push(Enclosure { id: 1, depth: 300.0, ..Default::default() });
+    let frame = panel::MountingPlane { kind: panel::PlaneKind::SwingFrame, x: 50.0, y: 100.0, w: 400.0, h: 500.0, distance: 127.0, thickness: 3.0, ..Default::default() };
+    let id = panel::add_plane(&mut prj, 0, frame).unwrap();
+    prj.layout.enclosures[0].items.push(PanelItem { id: 11, kind: ItemKind::Device, tag: "-K1".into(), x: 300.0, y: 200.0, w: 40.0, h: 60.0, d: 50.0, face: Face::Plane(id, 0), ..Default::default() });
+    prj.layout.enclosures[0].items.push(PanelItem { id: 12, kind: ItemKind::Device, tag: "-K2".into(), x: 100.0, y: 600.0, w: 40.0, h: 60.0, d: 50.0, ..Default::default() });
+    let an = Analysis::build(&prj);
+    let mut ui = PanelUi::default();
+    let shown = ui.shown_3d(&prj, 0);
+    let centre = |ui: &mut PanelUi, id: u64| -> [f32; 3] {
+        let scene = ui.scene_3d(&egui::Context::default(), &prj, &an, 0, &shown);
+        let pts: Vec<[f32; 3]> = scene.faces.iter().filter(|f| f.item == Some((0, id))).flat_map(|f| f.pts).collect();
+        [0, 1, 2].map(|k| pts.iter().map(|q| q[k]).sum::<f32>() / pts.len() as f32)
+    };
+    let around = |pts: &[[f32; 3]]| -> ([f32; 3], [f32; 3]) {
+        ([0, 1, 2].map(|k| pts.iter().map(|q| q[k]).fold(f32::INFINITY, f32::min)), [0, 1, 2].map(|k| pts.iter().map(|q| q[k]).fold(f32::NEG_INFINITY, f32::max)))
+    };
+    let sheet = |ui: &mut PanelUi| -> ([f32; 3], [f32; 3]) {
+        let scene = ui.scene_3d(&egui::Context::default(), &prj, &an, 0, &shown);
+        // The faces as large as the sheet: 400 x 500.
+        let pts: Vec<[f32; 3]> = scene.faces.iter().filter(|f| f.item.is_none() && f.n == 4).filter(|f| {
+            let (lo, hi) = around(&f.pts);
+            (hi[1] - lo[1] - 500.0).abs() < 0.5 && ((hi[0] - lo[0] - 400.0).abs() < 0.5 || (hi[2] - lo[2] - 400.0).abs() < 0.5)
+        }).flat_map(|f| f.pts).collect();
+        around(&pts)
+    };
+    // In: the device 350 mm right of the hinge edge of the frame (x 75), in front of it.
+    let (at, plate) = (centre(&mut ui, 11), centre(&mut ui, 12));
+    assert!((at[0] - 395.0).abs() < 1.0 && at[2] > 150.0 && at[2] < 210.0, "{at:?}");
+    let (lo, hi) = sheet(&mut ui);
+    assert!((lo[0] - 75.0).abs() < 0.5 && (hi[0] - 475.0).abs() < 0.5 && (hi[2] - 150.0).abs() < 0.5, "{lo:?} {hi:?}");
+    // Out by a quarter turn about its hinge edge at x 75, z 150: the sheet stands out of
+    // the cabinet, the device at its end 320 mm in front of the hinge and left of it.
+    ui.frame_angle = FRAME_OPEN_ANGLE;
+    let out = centre(&mut ui, 11);
+    assert!(out[0] < 75.0 && (out[2] - 470.0).abs() < 1.0 && (out[1] - at[1]).abs() < 0.01, "{out:?}");
+    let (lo, hi) = sheet(&mut ui);
+    assert!((lo[0] - 75.0).abs() < 0.5 && (hi[0] - 78.0).abs() < 0.5 && (lo[2] - 150.0).abs() < 0.5 && (hi[2] - 550.0).abs() < 0.5, "{lo:?} {hi:?}");
+    // What is on the mounting plate stays where it is.
+    assert_eq!(centre(&mut ui, 12), plate);
+    // The command of the 3D view: frames come out only through the open door.
+    assert_eq!(ui.view_setting(Cmd::LayoutFramesOpen), Some(false));
+    assert!(ui.view_bar_commands().contains(&Cmd::LayoutFramesOpen));
+}
+
+#[test]
+fn routes_turn_with_a_swing_frame_up_to_its_hinge() {
+    let mut prj = Project::default();
+    prj.layout.enclosures.push(Enclosure { id: 1, depth: 300.0, ..Default::default() });
+    let frame = panel::MountingPlane { kind: panel::PlaneKind::SwingFrame, x: 50.0, y: 100.0, w: 400.0, h: 500.0, distance: 127.0, thickness: 3.0, ..Default::default() };
+    let id = panel::add_plane(&mut prj, 0, frame).unwrap();
+    prj.layout.enclosures[0].items.push(PanelItem { id: 11, kind: ItemKind::Device, face: Face::Plane(id, 0), ..Default::default() });
+    prj.layout.enclosures[0].items.push(PanelItem { id: 12, kind: ItemKind::Device, ..Default::default() });
+    let pos = panel::positions(&prj.layout);
+    let end = |item: u64| openecraft_core::routing3d::End { enclosure: Some(0), item: Some(item), ..Default::default() };
+    // From the device on the frame along it to the point beside its hinge, then to the plate.
+    let e = &prj.layout.enclosures[0];
+    let hinge = panel::planes::hinge_point(e, panel::plane(e, id).unwrap(), 300.0);
+    let points = vec![[400.0, 300.0, 200.0], [100.0, 300.0, 200.0], hinge, [38.5, 300.0, 40.0], [150.0, 300.0, 40.0]];
+    // A routed item to put the ends and the points into: any one of an example.
+    let any = Analysis::build(&openecraft_core::sample::example("mounting_planes").unwrap()).routing.items[0].clone();
+    let it = openecraft_core::routing3d::RoutedItem { ends: [end(11), end(12)], points: points.clone(), ..any.clone() };
+    let mut ui = PanelUi::default();
+    assert_eq!(ui.swung_with_frames(&prj, &pos, &it, &points, (true, true)), points);
+    ui.frame_angle = FRAME_OPEN_ANGLE;
+    let out = ui.swung_with_frames(&prj, &pos, &it, &points, (true, true));
+    // The hinge line is at x 75, z 150: 325 right of it and 50 in front becomes 50 left and 325 in front.
+    assert!((out[0][0] - 25.0).abs() < 0.01 && (out[0][2] - 475.0).abs() < 0.01 && out[0][1] == 300.0, "{:?}", out[0]);
+    assert!((out[1][0] - 25.0).abs() < 0.01 && (out[1][2] - 175.0).abs() < 0.01, "{:?}", out[1]);
+    assert_eq!(&out[2..], &points[2..]);
+    // The other way round the same points turn; a stretch that does not reach the frame stays.
+    let back = openecraft_core::routing3d::RoutedItem { ends: [end(12), end(11)], points: points.iter().rev().copied().collect(), ..any };
+    let turned = ui.swung_with_frames(&prj, &pos, &back, &back.points, (true, true));
+    assert_eq!(turned.iter().rev().copied().collect::<Vec<_>>(), out);
+    assert_eq!(ui.swung_with_frames(&prj, &pos, &back, &back.points, (true, false)), back.points);
+    // Between two devices on the frame everything turns.
+    prj.layout.enclosures[0].items[1].face = Face::Plane(id, 1);
+    let all = ui.swung_with_frames(&prj, &pos, &it, &points, (true, true));
+    assert!(all.iter().zip(&points).all(|(a, b)| a != b));
+}
+
+#[test]
+fn mounting_planes_are_placed_in_the_3d_view_and_moved_by_their_grips() {
+    use openecraft_core::panel::{PlaneGrip, PlaneKind};
+    let mut prj = Project::default();
+    prj.layout.enclosures.push(Enclosure { id: 1, ..Default::default() });
+    let mut ui = PanelUi { view: View::ThreeD, ..Default::default() };
+    // The tool stays in the 3D view; a room has no planes.
+    ui.choose_tool(Tool::Plane(PlaneKind::Partition));
+    assert_eq!((ui.view, ui.tool.clone()), (View::ThreeD, Tool::Plane(PlaneKind::Partition)));
+    assert!(!PanelUi { in_room: true, ..Default::default() }.tool_allowed(&Tool::Plane(PlaneKind::Plate)));
+    // The cabinet 600 x 800 x 250 seen from the front, 2 m away.
+    let pose = ui.shown_3d(&prj, 0)[0].1;
+    let camera = gpu3d::Camera { eye: pose.apply([300.0, 400.0, 2000.0]), right: pose.turn([1.0, 0.0, 0.0]), up: [0.0, 1.0, 0.0], fwd: pose.turn([0.0, 0.0, -1.0]), f: 1000.0 };
+    let cab = planes_ui::Cabinet3d { pose, height: 800.0, camera: &camera, centre: Pos2::new(500.0, 400.0) };
+    let view = |q: [f32; 3]| pose.apply([q[0], 800.0 - q[1], q[2]]);
+    assert_eq!(cab.enclosure(view([20.0, 30.0, 40.0])).map(f32::round), [20.0, 30.0, 40.0]);
+    let ctx = egui::Context::default();
+    let painter = ctx.layer_painter(egui::LayerId::background());
+    // Over the left wall the plane is only shown; a click there puts a partition
+    // parallel to that wall and selects it.
+    let wall = view([2.0, 400.0, 150.0]);
+    assert!(!ui.place_plane_3d(&painter, &mut prj, 0, &cab, Some(wall), false));
+    assert!(prj.layout.enclosures[0].planes.is_empty());
+    assert!(ui.place_plane_3d(&painter, &mut prj, 0, &cab, Some(wall), true));
+    let pl = prj.layout.enclosures[0].planes[0].clone();
+    assert_eq!((pl.kind, pl.base, ui.selected_plane, ui.tool.clone()), (PlaneKind::Partition, Face::Left, Some(pl.id), Tool::Select));
+    // A click beside the cabinet places nothing.
+    ui.set_tool(Tool::Plane(PlaneKind::Plate));
+    assert!(ui.place_plane_3d(&painter, &mut prj, 0, &cab, None, true));
+    assert_eq!(prj.layout.enclosures[0].planes.len(), 1);
+    ui.set_tool(Tool::Select);
+    // A click on its sheet selects the plane, one beside it none.
+    let (lo, hi) = panel::sheet_box(&prj.layout.enclosures[0], &pl);
+    let middle = view(std::array::from_fn(|k| (lo[k] + hi[k]) / 2.0));
+    ui.deselect();
+    ui.pick_plane_3d(&prj, 0, &cab, Some(middle));
+    assert_eq!(ui.selected_plane, Some(pl.id));
+    ui.pick_plane_3d(&prj, 0, &cab, Some(view([lo[0] + 100.0, 400.0, 150.0])));
+    assert_eq!(ui.selected_plane, None);
+    ui.selected_plane = Some(pl.id);
+    // Its grips are drawn; the one in front of the sheet dragged to the right moves
+    // the sheet away from the left wall, in steps of the grid.
+    let frame = |ui: &mut PanelUi, prj: &mut Project, events: Vec<egui::Event>| {
+        let input = egui::RawInput { screen_rect: Some(Rect::from_min_size(Pos2::ZERO, vec2(1000.0, 800.0))), events, ..Default::default() };
+        ctx.run_ui(input, |area| ui.plane_3d(area, &area.painter().clone(), prj, 0, &cab)).drop_without_applying_deltas();
+    };
+    frame(&mut ui, &mut prj, Vec::new());
+    assert_eq!(ui.plane_grips_3d.len(), 6);
+    let grip = ui.plane_grips_3d.iter().find(|g| g.1 == PlaneGrip::Distance).unwrap().0;
+    assert!(!ui.start_plane_drag(&prj, 0, grip + vec2(40.0, 40.0)), "nothing near the pointer");
+    assert!(ui.start_plane_drag(&prj, 0, grip + vec2(2.0, -2.0)) && ui.busy());
+    let to = grip + vec2(60.0, 0.0);
+    let press = egui::Event::PointerButton { pos: to, button: PointerButton::Primary, pressed: true, modifiers: Default::default() };
+    frame(&mut ui, &mut prj, vec![egui::Event::PointerMoved(to), press]);
+    let moved = prj.layout.enclosures[0].planes[0].clone();
+    assert!(moved.distance > pl.distance + 50.0 && moved.distance % 5.0 == 0.0, "{} -> {}", pl.distance, moved.distance);
+    assert_eq!((moved.x, moved.y, moved.w, moved.h), (pl.x, pl.y, pl.w, pl.h));
+    // Released: the drag ends, the plane stays selected with its grips.
+    let release = egui::Event::PointerButton { pos: to, button: PointerButton::Primary, pressed: false, modifiers: Default::default() };
+    frame(&mut ui, &mut prj, vec![release]);
+    assert!(ui.plane_drag.is_none() && !ui.busy() && ui.plane_grips_3d.len() == 6);
+    // Del removes it.
+    ui.delete_selected_3d(&mut prj);
+    assert!(prj.layout.enclosures[0].planes.is_empty() && ui.selected_plane.is_none());
+}
+
+#[test]
+fn the_tool_of_a_mounting_plane_outlines_it_under_the_pointer_and_a_click_places_it() {
+    use openecraft_core::panel::PlaneKind;
+    let mut prj = Project::default();
+    prj.layout.enclosures.push(Enclosure { id: 1, ..Default::default() });
+    let an = openecraft_core::analysis::Analysis::build(&prj);
+    let mut ui = PanelUi { view: View::ThreeD, ..Default::default() };
+    ui.choose_tool(Tool::Plane(PlaneKind::Plate));
+    let ctx = egui::Context::default();
+    // The lines of one frame of the 3D view in the colour of the planes.
+    let frame = |ui: &mut PanelUi, prj: &mut Project, events: Vec<egui::Event>| {
+        let input = egui::RawInput { screen_rect: Some(Rect::from_min_size(Pos2::ZERO, vec2(1200.0, 800.0))), predicted_dt: 1.0 / 60.0, events, ..Default::default() };
+        let mut out = ctx.run_ui(input, |ui_| ui.view_3d(ui_, prj, 0, &an));
+        out.textures_delta.clear();
+        out.shapes.iter().filter(|s| matches!(&s.shape, egui::Shape::LineSegment { stroke, .. } if stroke.color == Color32::from_rgb(255, 150, 40))).count()
+    };
+    // The cabinet fills the middle of the view.
+    let at = Pos2::new(600.0, 400.0);
+    assert_eq!(frame(&mut ui, &mut prj, vec![]), 0);
+    frame(&mut ui, &mut prj, vec![egui::Event::PointerMoved(at)]);
+    assert_eq!(frame(&mut ui, &mut prj, vec![]), 12, "the edges of the sheet where it would go");
+    assert!(prj.layout.enclosures[0].planes.is_empty());
+    let click = |ui: &mut PanelUi, prj: &mut Project, pos: Pos2| {
+        let press = |pressed| egui::Event::PointerButton { pos, button: PointerButton::Primary, pressed, modifiers: Default::default() };
+        frame(ui, prj, vec![egui::Event::PointerMoved(pos)]);
+        frame(ui, prj, vec![press(true)]);
+        frame(ui, prj, vec![press(false)]);
+    };
+    click(&mut ui, &mut prj, at);
+    let id = prj.layout.enclosures[0].planes[0].id;
+    let pl = &prj.layout.enclosures[0].planes[0];
+    assert_eq!((prj.layout.enclosures[0].planes.len(), ui.tool.clone()), (1, Tool::Select));
+    assert_eq!((pl.kind, pl.base, ui.selected_plane), (PlaneKind::Plate, Face::Plate, Some(id)));
+    // Selected: its edges and the stalk of its distance grip.
+    assert_eq!(frame(&mut ui, &mut prj, vec![]), 13);
+    assert_eq!(ui.plane_grips_3d.len(), 6);
+    // A click beside the cabinet deselects it, one on its sheet selects it again.
+    click(&mut ui, &mut prj, Pos2::new(30.0, 760.0));
+    assert_eq!((ui.selected_plane, frame(&mut ui, &mut prj, vec![])), (None, 0));
+    click(&mut ui, &mut prj, at);
+    assert_eq!((ui.selected_plane, frame(&mut ui, &mut prj, vec![])), (Some(id), 13));
+    assert_eq!(prj.layout.enclosures[0].planes.len(), 1);
 }

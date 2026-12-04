@@ -4,7 +4,7 @@
 //! between configurable collision classes and the hot spots of the thermal simulation
 //! ([`super::thermal`]). Manufacturability: [`super::manufacturing`].
 
-use super::{collisions, item_box, outside, part_by_number, Enclosure, Face, ItemKind, PanelItem, PLATE_MARGIN};
+use super::{collisions, item_box, outside, part_by_number, Enclosure, Face, ItemKind, PanelItem};
 use crate::geom::R;
 use crate::model::Project;
 use crate::parts::{kind_of_symbol, FnKind, Part};
@@ -230,7 +230,7 @@ pub struct Finding {
     pub message: String,
 }
 
-/// Device tag or what the item is.
+/// Device tag or what the item is (of the id of a mounting plane: its name).
 pub fn item_name(e: &Enclosure, id: u64) -> String {
     e.item(id)
         .map(|i| match i.kind {
@@ -238,6 +238,8 @@ pub fn item_name(e: &Enclosure, id: u64) -> String {
             ItemKind::Cutout if !i.opening.is_cutout() => i.opening.title().to_string(),
             k => k.title().to_string(),
         })
+        // The stand-offs of a mounting plane are drilled under its id.
+        .or_else(|| super::plane(e, id).map(|pl| pl.name.clone()))
         .unwrap_or_default()
 }
 
@@ -284,9 +286,17 @@ pub fn floor_height(e: &Enclosure) -> Option<f32> {
 pub fn heights(e: &Enclosure, it: &PanelItem) -> Option<(f32, f32)> {
     let base = floor_height(e)?;
     let top = match it.face {
-        Face::Plate => e.height - PLATE_MARGIN,
+        Face::Plate => e.height - e.face_offset(Face::Plate).y,
         Face::Door | Face::Left | Face::Right | Face::Rear | Face::Wall(_) | Face::Inner(..) | Face::Outside(_) => e.height,
         Face::Roof | Face::Bottom | Face::RoofTop => return None,
+        // An upright mounting plane: from the top edge of its sheet.
+        Face::Plane(..) => {
+            let [o, _, down, _] = super::face_frame(e, it.face);
+            if down[1] < 0.5 {
+                return None;
+            }
+            e.height - o[1]
+        }
     };
     Some((base + top - it.y - it.h, base + top - it.y))
 }
@@ -388,22 +398,30 @@ pub fn validate(prj: &Project, e: &Enclosure) -> Vec<Finding> {
                 }
             }
         }
-        if a.kind == ItemKind::Device && a.face == Face::Plate && rules.edge_distance > 0.0 {
-            let plate = e.plate_rect();
+        if a.kind == ItemKind::Device && e.is_plate_face(a.face) && rules.edge_distance > 0.0 {
+            let (pw, ph) = e.face_size(a.face);
+            let plate = R::from_points(crate::geom::p(0.0, 0.0), crate::geom::p(pw, ph));
             let inside = plate.expand(0.01).contains_rect(&a.rect());
             let margin = (a.x).min(a.y).min(plate.max.x - a.x - a.w).min(plate.max.y - a.y - a.h);
             if inside && margin < rules.edge_distance - 0.01 {
-                push(CheckKind::Mounting, Severity::Warning, vec![a.id], tr_fmt!("{}: {} is closer than {} mm to the edge of the mounting plate", e.name, name(a.id), mm(rules.edge_distance)));
+                match super::plane_of(e, a.face) {
+                    Some(pl) => push(CheckKind::Mounting, Severity::Warning, vec![a.id], tr_fmt!("{}: {} is closer than {} mm to the edge of mounting plane {}", e.name, name(a.id), mm(rules.edge_distance), pl.name)),
+                    None => push(CheckKind::Mounting, Severity::Warning, vec![a.id], tr_fmt!("{}: {} is closer than {} mm to the edge of the mounting plate", e.name, name(a.id), mm(rules.edge_distance))),
+                }
             }
         }
-        // Service space in front of devices on the plate: up to the door, free of items.
+        // Service space in front of devices on the plate: up to the door, free of items
+        // and of the sheets of the mounting planes.
         let service = if a.kind == ItemKind::Device && a.face == Face::Plate { c.service.max(rules.service_space) } else { 0.0 };
         if service > 0.0 {
             let zone = zone_box(e, a, [a.x, a.y, a.w, a.h], (a.z + a.d, service));
             let door = e.depth - e.wall();
             let blocker = e.items.iter().enumerate().find(|(bi, b)| *bi != ai && !same_group(a, b) && b.kind != ItemKind::Cutout && boxes_overlap(&zone, &boxes[*bi]));
+            let sheet = e.planes.iter().find(|pl| boxes_overlap(&zone, &super::sheet_box(e, pl)));
             if let Some((_, b)) = blocker {
                 push(CheckKind::Service, Severity::Warning, vec![a.id, b.id], tr_fmt!("{}: {} blocks the service space in front of {}", e.name, name(b.id), name(a.id)));
+            } else if let Some(pl) = sheet.filter(|pl| pl.kind != super::PlaneKind::SwingFrame) {
+                push(CheckKind::Service, Severity::Warning, vec![a.id], tr_fmt!("{}: mounting plane {} blocks the service space in front of {}", e.name, pl.name, name(a.id)));
             } else if zone.1[2] > door + 0.01 {
                 push(CheckKind::Service, Severity::Warning, vec![a.id], tr_fmt!("{}: no service space of {} mm in front of {} (the door is too close)", e.name, mm(service), name(a.id)));
             }
@@ -442,6 +460,7 @@ pub fn validate(prj: &Project, e: &Enclosure) -> Vec<Finding> {
         return out;
     }
     super::rack::check(e, &mut push);
+    super::planes::check(e, &mut push);
     height_checks(e, &kinds, rules, &mut push);
     let map = super::thermal::heat_map(prj, e);
     for t in super::thermal::device_temperatures(prj, e, &map) {

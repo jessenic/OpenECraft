@@ -7,7 +7,7 @@ use crate::session::Session;
 use openecraft_client::{Endpoint, PortalKind};
 use openecraft_i18n::{tr, tr_const, tr_fmt};
 use openecraft_parts::access::{Grant, Policy, Right, Role as DefinedRole, Subject, SERVER};
-use openecraft_parts::api::{PartQuery, UserUpdate};
+use openecraft_parts::api::{Compact, PartQuery, UserUpdate};
 use openecraft_parts::portal::{self, catalog_id, AttachmentKind, Catalog, Facet, Lifecycle, PartsRight, Role, Sort};
 use openecraft_parts::{Part, TopGroup};
 use serde_json::{json, Value};
@@ -196,6 +196,16 @@ pub static TOOLS: &[Tool] = &[
         ],
         needs_project: false,
         run: registration,
+    },
+    Tool {
+        name: "parts_compact",
+        help: tr_const!("Trims the history of all parts on the parts server, removes the files nothing uses any more and compacts the database (administrators only)"),
+        params: &[
+            optional("keep", Kind::Int, tr_const!("History entries kept per part (default: the setting of the server)")),
+            optional("max_age_days", Kind::Int, tr_const!("Remove history entries older than this many days; the newest entry of a part stays (default: the setting of the server)")),
+        ],
+        needs_project: false,
+        run: compact,
     },
     Tool {
         name: "parts_grant",
@@ -592,6 +602,11 @@ fn registration(s: &mut Session, a: &Args) -> Result<Value, String> {
     Ok(serde_json::to_value(r).unwrap_or_default())
 }
 
+fn compact(s: &mut Session, a: &Args) -> Result<Value, String> {
+    let request = Compact { keep: a.int("keep").map(|n| n.max(1) as usize), max_age_days: a.int("max_age_days").map(|d| d.max(0) as u64) };
+    Ok(serde_json::to_value(s.server.compact(&request)?).unwrap_or_default())
+}
+
 fn user_approve(s: &mut Session, a: &Args) -> Result<Value, String> {
     Ok(serde_json::to_value(s.server.approve_user(a.req("name"))?).unwrap_or_default())
 }
@@ -764,7 +779,8 @@ fn import(s: &mut Session, a: &Args) -> Result<Value, String> {
     let content = std::fs::read(path).map_err(|e| tr_fmt!("Cannot read {}: {}", path, openecraft_i18n::io_error(&e)))?;
     if std::path::Path::new(path).extension().is_some_and(|s| s.eq_ignore_ascii_case("xml")) && openecraft_parts::is_eplan_xml(&String::from_utf8_lossy(&content)) {
         let path = std::path::absolute(path).map_err(|e| e.to_string())?;
-        return import_package(s,openecraft_edz::folder::read_file(&path,&content)?);
+        let article = openecraft_edz::folder::Article::new(&path, &content)?;
+        return import_article(s, article, PIECE);
     }
     if openecraft_edz::package::is_zip(&content) {
         // The command line has no STEP reader: the model is attached as a file.
@@ -777,42 +793,148 @@ fn import(s: &mut Session, a: &Args) -> Result<Value, String> {
     import_package(s, openecraft_edz::read(&content)?)
 }
 
-/// Uploads the parts of an EDZ file merged into the parts of the server and of the
-/// shipped catalogs they are ([`openecraft_parts::merge`]), then their files.
+/// What the parts and files of an import held in memory at once come to before they
+/// are uploaded (the JSON of the parts and the bytes of the files).
+const PIECE: usize = openecraft_parts::api::IMPORT_BATCH;
+
+/// Part numbers asked for in one search for the server's copies of imported parts.
+const NUMBERS_PER_SEARCH: usize = 500;
+
+/// Uploads the parts of an EDZ file (see [`import_parts`]).
 fn import_package(s: &mut Session, edz: openecraft_edz::Edz) -> Result<Value, String> {
+    let openecraft_edz::Edz { parts, mut files } = edz;
+    import_parts(s, parts, PIECE, |indices, parts| {
+        let numbers: Vec<&str> = indices.iter().map(|&i| parts[i].number.as_str()).collect();
+        // The files of no part come with the last call (no indices).
+        let (mine, rest) = files.drain(..).partition(|f| indices.is_empty() || numbers.contains(&f.part.as_str()));
+        files = rest;
+        Ok(openecraft_edz::Edz { parts: indices.iter().map(|&i| parts[i].clone()).collect(), files: mine })
+    })
+}
+
+/// Uploads the parts of an EPLAN parts XML file, loading the macros, pictures and models
+/// of a few parts at a time (see [`import_parts`]).
+fn import_article(s: &mut Session, article: openecraft_edz::folder::Article, piece: usize) -> Result<Value, String> {
+    let parts = article.parts.clone();
+    import_parts(s, parts, piece, |indices, _| article.load(indices, &[]))
+}
+
+/// The part without what is not needed to tell which known part an imported one is
+/// ([`openecraft_parts::merge::find_known`]): the data of its files.
+fn without_files(mut part: Part) -> Part {
+    part.eplan_variants.clear();
+    part.model_3d = None;
+    part.model_2d = None;
+    part.source_data = None;
+    part.picture.clear();
+    part
+}
+
+/// Uploads imported parts merged into the parts of the server and of the shipped catalogs
+/// they are ([`openecraft_parts::merge`]), then their files. `parts` are the imported
+/// parts without the data of their files: `load` gives the parts of some of their
+/// indices with it (and the files of no part for no indices). The parts of one number
+/// after the merge are loaded, merged and uploaded together, the others in pieces of
+/// about `piece` bytes, so that the macros and models of a large catalog are never in
+/// memory at once.
+fn import_parts(
+    s: &mut Session,
+    parts: Vec<Part>,
+    piece: usize,
+    mut load: impl FnMut(&[usize], &[Part]) -> Result<openecraft_edz::Edz, String>,
+) -> Result<Value, String> {
     use openecraft_parts::merge;
     let shipped: Vec<Part> = openecraft_parts::bundled::all().unwrap_or_default().into_iter().flat_map(|b| b.parts).collect();
     let shipped_refs: Vec<&Part> = shipped.iter().collect();
     // The server's copy of each part, by its own number or the number it has in a
-    // shipped catalog.
-    let mut on_server = Vec::new();
-    for p in &edz.parts {
+    // shipped catalog: without its models, in the order of the imported parts.
+    let mut wanted: Vec<String> = Vec::new();
+    for p in &parts {
         let number = merge::find_known(p, &shipped_refs).map_or(p.number.as_str(), |k| k.number.as_str());
-        if let Some(found) = s.server.get(number)? {
-            on_server.push(found);
+        if !wanted.iter().any(|n| n == number) {
+            wanted.push(number.to_string());
         }
     }
-    let merged = merge::merge_imported(edz.parts, on_server.iter().chain(&shipped));
-    let (merged_count, renamed) = (merged.merged, merged.renamed.clone());
+    let mut found = Vec::new();
+    for numbers in wanted.chunks(NUMBERS_PER_SEARCH) {
+        let query = PartQuery { numbers: numbers.to_vec(), brief: true, ..Default::default() };
+        found.extend(s.server.search(&query)?.parts.into_iter().map(without_files));
+    }
+    let on_server: Vec<Part> = wanted.iter().filter_map(|n| found.iter().position(|p| &p.number == n).map(|i| found.swap_remove(i))).collect();
+    let known: Vec<&Part> = on_server.iter().chain(&shipped).collect();
+    // The known part of each imported part (as merge::merge_imported finds it), and the
+    // imported parts by their number after the merge.
+    let (mut matches, mut renamed, mut merged_count) = (Vec::new(), Vec::new(), 0);
+    let mut groups: Vec<(String, Vec<usize>)> = Vec::new();
+    for (i, p) in parts.iter().enumerate() {
+        let k = merge::find_known(p, &known).and_then(|k| known.iter().position(|q| std::ptr::eq(*q, k)));
+        let number = match k {
+            Some(k) => {
+                if known[k].number != p.number {
+                    renamed.push((p.number.clone(), known[k].number.clone()));
+                }
+                merged_count += 1;
+                &known[k].number
+            }
+            None => &p.number,
+        };
+        match groups.iter_mut().find(|(n, _)| n == number) {
+            Some((_, indices)) => indices.push(i),
+            None => groups.push((number.clone(), vec![i])),
+        }
+        matches.push(k);
+    }
     let numbers = |n: &str| renamed.iter().find(|(from, _)| from == n).map_or(n.to_string(), |(_, to)| to.clone());
-    // In batches below the server's limit: the models of an EDZ file make it large.
     let mut result = openecraft_parts::api::ImportResult::default();
-    for batch in openecraft_parts::api::import_batches(merged.parts) {
-        let r = s.server.import(serde_json::to_vec(&batch).map_err(|e| e.to_string())?)?;
-        result.imported += r.imported;
-        result.revision = r.revision;
-    }
     let (mut attached, mut skipped) = (Vec::new(), Vec::new());
-    for f in edz.files {
-        let number = numbers(&f.part);
-        // More than the server takes (a 3D macro of 40 MB): the part has its model.
-        if f.data.len() > openecraft_parts::api::MAX_BODY {
-            skipped.push(json!({ "number": number, "file": f.name, "bytes": f.data.len() }));
-            continue;
+    // The JSON of the parts to upload (each part is serialized once) and their files.
+    let (mut pending, mut files, mut size): (Vec<Vec<u8>>, _, _) = (Vec::new(), Vec::new(), 0);
+    let mut upload = |s: &mut Session, pending: Vec<Vec<u8>>, files: Vec<openecraft_edz::EdzFile>| -> Result<(), String> {
+        // In batches below the server's limit: the models of an EDZ file make it large.
+        for body in openecraft_parts::api::import_bodies(pending) {
+            let r = s.server.import(body)?;
+            result.imported += r.imported;
+            result.revision = r.revision;
         }
-        s.server.attach(&number, &f.name, Some(f.kind), f.data)?;
-        attached.push(json!({ "number": number, "file": f.name }));
+        for f in files {
+            let number = numbers(&f.part);
+            // More than the server takes (a 3D macro of 40 MB): the part has its model.
+            if f.data.len() > openecraft_parts::api::MAX_BODY {
+                skipped.push(json!({ "number": number, "file": f.name, "bytes": f.data.len() }));
+                continue;
+            }
+            s.server.attach(&number, &f.name, Some(f.kind), f.data)?;
+            attached.push(json!({ "number": number, "file": f.name }));
+        }
+        Ok(())
+    };
+    for (_, indices) in &groups {
+        let edz = load(indices, &parts)?;
+        let mut group = merge::Merged::default();
+        // The whole server part, downloaded once for the parts of the group it is.
+        let mut full: Option<(usize, Option<Part>)> = None;
+        for (p, &i) in edz.parts.into_iter().zip(indices) {
+            if let Some(k) = matches[i].filter(|&k| k < on_server.len() && full.as_ref().is_none_or(|(f, _)| *f != k)) {
+                full = Some((k, s.server.get(&known[k].number)?));
+            }
+            let server = full.as_ref().filter(|(f, _)| Some(*f) == matches[i]).and_then(|(_, p)| p.as_ref());
+            group.add(p, matches[i].map(|k| server.unwrap_or(known[k])));
+        }
+        merge::rename_references(&mut group.parts, &renamed);
+        for p in &group.parts {
+            let json = serde_json::to_vec(p).map_err(|e| e.to_string())?;
+            size += json.len();
+            pending.push(json);
+        }
+        size += edz.files.iter().map(|f| f.data.len()).sum::<usize>();
+        files.extend(edz.files);
+        if size >= piece {
+            upload(s, std::mem::take(&mut pending), std::mem::take(&mut files))?;
+            size = 0;
+        }
     }
+    files.extend(load(&[], &parts)?.files);
+    upload(s, pending, files)?;
     let renamed: Vec<Value> = renamed.iter().map(|(from, to)| json!({ "imported": from, "number": to })).collect();
     Ok(json!({ "imported": result.imported, "merged": merged_count, "renamed": renamed, "revision": result.revision, "attached": attached, "skipped": skipped }))
 }

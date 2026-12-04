@@ -85,6 +85,7 @@ Collision class	충돌 클래스
 Colour	색상
 Comment	주석
 Commercial data	상업 데이터
+Compacting the database…	데이터베이스를 압축하는 중…
 Company	회사
 Component	구성품
 Components (assembly)	구성 요소(어셈블리)
@@ -453,6 +454,7 @@ Part number	부품 번호
 Part number already exists	부품 번호가 이미 있습니다
 Part picture	부품 이미지
 Part {}	부품 {}
+Partition	격벽
 Parts	부품
 Parts (CSV, JSON, BMEcat, EPLAN XML, EDZ, ZIP)	부품(CSV, JSON, BMEcat, EPLAN XML, EDZ, ZIP)
 Passed	합격
@@ -468,6 +470,8 @@ Pin layout: {}	핀 배치: {}
 Pin side	핀 측
 Place	자리
 Placement scheme	배치 스키마
+Plate on stand-offs	스페이서 위의 판
+Plate standoff	판 스페이서
 Plinth	받침대
 Plot	부지
 Plot frame	플롯 프레임
@@ -551,6 +555,7 @@ Remove the boundary	경계 제거
 Remove the level	레벨 제거
 Remove the lightning protection system	피뢰 시스템 삭제
 Remove the reference point	기준점 제거
+Removed {} history entries and {} files; the database has {} MB instead of {} MB	기록 항목 {}개와 파일 {}개를 제거했습니다. 데이터베이스 크기는 {} MB입니다(이전 {} MB)
 Rename the devices whose letters do not fit the scheme	문자가 스키마에 맞지 않는 장치 이름 바꾸기
 Repair	수리
 Report	보고서
@@ -635,6 +640,7 @@ Socket side	소켓 측
 Solenoid not linked	솔레노이드 연결되지 않음
 Sort by	정렬 기준
 Source	원본
+Stand-offs	스페이서
 Standard	표준
 Start	시작
 Start page	시작 페이지
@@ -652,6 +658,7 @@ Summary	요약
 Supplier	공급업체
 Supply	공급
 Supply system	전원 계통
+Swing frame	회전 프레임
 Symbol	심볼
 Symbol key	심볼 키
 Symbolic address	심볼릭 주소
@@ -778,6 +785,7 @@ the file exists already	파일이 이미 있습니다
 this is a folder	폴더입니다
 yes	예
 {} ({})	{}({})
+{} already has a mounting plane {}	{}에 이미 장착면 {}이(가) 있음
 {} circuits	회로 {}개
 {} does not stand on the floor: choose a part marked for floor mounting	{}은(는) 바닥 설치형이 아닙니다: 바닥 설치로 표시된 부품을 선택하십시오
 {} exists already	{}이(가) 이미 있습니다

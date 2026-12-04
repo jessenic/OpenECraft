@@ -91,9 +91,14 @@ impl Plan {
     }
 }
 
-/// Sheet thickness of a face: the mounting plate or the enclosure's walls.
+/// Sheet thickness of a face: the mounting plate, a mounting plane or the enclosure's
+/// walls.
 pub fn thickness(e: &crate::panel::Enclosure, face: Face) -> f32 {
-    if face == Face::Plate { PLATE_THICKNESS } else { e.wall() }
+    match crate::panel::plane_of(e, face) {
+        Some(pl) => pl.thickness,
+        None if face == Face::Plate => PLATE_THICKNESS,
+        None => e.wall(),
+    }
 }
 
 /// Hits of a tool of size `a` along the contour of a w × h rectangle (inside).

@@ -88,6 +88,7 @@ Collision class	Класс коллизий
 Colour	Цвет
 Comment	Комментарий
 Commercial data	Коммерческие данные
+Compacting the database…	Сжатие базы данных…
 Company	Организация
 Component	Деталь
 Components (assembly)	Компоненты (сборка)
@@ -457,6 +458,7 @@ Part number	Номер изделия
 Part number already exists	Номер изделия уже существует
 Part picture	Изображение изделия
 Part {}	Изделие {}
+Partition	Разделительная пластина
 Parts	Изделия
 Parts (CSV, JSON, BMEcat, EPLAN XML, EDZ, ZIP)	Изделия (CSV, JSON, BMEcat, EPLAN XML, EDZ, ZIP)
 Passed	Пройдено
@@ -472,6 +474,8 @@ Pin layout: {}	Расположение контактов: {}
 Pin side	Сторона штырей
 Place	Место
 Placement scheme	Схема размещения
+Plate on stand-offs	Панель на стойках
+Plate standoff	Стойка панели
 Plinth	Цоколь
 Plot	Участок
 Plot frame	Рамка листа
@@ -556,6 +560,7 @@ Remove the boundary	Удалить границу
 Remove the level	Удалить уровень
 Remove the lightning protection system	Удалить молниезащиту
 Remove the reference point	Удалить опорную точку
+Removed {} history entries and {} files; the database has {} MB instead of {} MB	Удалено записей истории: {}, файлов: {}; база данных занимает {} МБ вместо {} МБ
 Rename the devices whose letters do not fit the scheme	Переименовать устройства, буквы которых не соответствуют системе
 Repair	Ремонт
 Report	Отчёт
@@ -640,6 +645,7 @@ Socket side	Сторона гнёзд
 Solenoid not linked	Катушка не связана
 Sort by	Сортировать по
 Source	Источник
+Stand-offs	Дистанционные стойки
 Standard	Стандарт
 Start	Начало
 Start page	Начальная страница
@@ -657,6 +663,7 @@ Summary	Краткое описание
 Supplier	Поставщик
 Supply	Снабжение
 Supply system	Питающая сеть
+Swing frame	Поворотная рама
 Symbol	Символ
 Symbol key	Ключ символа
 Symbolic address	Символьный адрес
@@ -784,6 +791,7 @@ the file exists already	файл уже существует
 this is a folder	это папка
 yes	да
 {} ({})	{} ({})
+{} already has a mounting plane {}	У {} уже есть монтажная плоскость {}
 {} circuits	Цепей: {}
 {} does not stand on the floor: choose a part marked for floor mounting	{} не устанавливается на пол: выберите изделие с отметкой напольного монтажа
 {} exists already	{} уже существует

@@ -86,6 +86,9 @@ Closed	Lukket
 Cloudflare Access did not issue a token ({})	Cloudflare Access udstedte ikke et token ({})
 Cloudflare Access did not register OpenECraft ({})	Cloudflare Access registrerede ikke OpenECraft ({})
 Cloudflare Access refused the sign-in: {}	Cloudflare Access afviste login: {}
+Compact	Komprimer
+Compact database	Komprimer database
+Compact database…	Komprimer database…
 Complete power units	Komplette aggregater
 Components: {}	Komponenter: {}
 Compressed air filters	Trykluftfiltre
@@ -357,7 +360,6 @@ Part (target)	Artikel (mål)
 Part files (documents, images, models, macros)	Artikelfiler (dokumenter, billeder, modeller, makroer)
 Part {} exists already	Artiklen {} findes allerede
 Part {} not found	Varen {} blev ikke fundet
-Partition	Skillevæg
 Parts import failed: {}	Artikelimporten mislykkedes: {}
 Parts per catalog	Artikler pr. katalog
 Parts per manufacturer	Artikler pr. producent
@@ -419,8 +421,10 @@ Registration	Registrering
 Reject the registration of {}? The account is deleted.	Vil du afvise registreringen af {}? Kontoen slettes.
 Remove logo	Fjern logo
 Remove the file from the part	Fjern filen fra artiklen
+Remove the history entries beyond the limits of the server and compact the database? The removed versions cannot be restored; with a large database this takes a few minutes.	Fjern historikposterne ud over serverens grænser og komprimer databasen? De fjernede versioner kan ikke gendannes; med en stor database tager det nogle minutter.
 Remove the logo	Fjern logoet
 Removed from the server	Fjernet fra serveren
+Removes the history entries beyond the limits of the server and the files nothing uses any more, and gives the free space back	Fjerner historikposterne ud over serverens grænser og filer, som ikke længere bruges, og frigiver pladsen
 Repeat password	Gentag adgangskoden
 Replace the roles and grants with those of the file?	Vil du erstatte rollerne og tildelingerne med dem fra filen?
 Replaced by {}	Erstattet af {}

@@ -88,6 +88,7 @@ Collision class	Clasă de coliziune
 Colour	Culoare
 Comment	Comentariu
 Commercial data	Date comerciale
+Compacting the database…	Se compactează baza de date…
 Company	Companie
 Component	Componentă individuală
 Components (assembly)	Componente (ansamblu)
@@ -457,6 +458,7 @@ Part number	Număr de articol
 Part number already exists	Numărul de articol există deja
 Part picture	Imaginea articolului
 Part {}	Articolul {}
+Partition	Perete despărțitor
 Parts	Articole
 Parts (CSV, JSON, BMEcat, EPLAN XML, EDZ, ZIP)	Articole (CSV, JSON, BMEcat, XML EPLAN, EDZ, ZIP)
 Passed	Admis
@@ -472,6 +474,8 @@ Pin layout: {}	Dispunerea pinilor: {}
 Pin side	Partea pinului
 Place	Loc
 Placement scheme	Schemă de plasare
+Plate on stand-offs	Placă pe distanțiere
+Plate standoff	Distanțier de placă
 Plinth	Soclu
 Plot	Teren
 Plot frame	Chenar
@@ -556,6 +560,7 @@ Remove the boundary	Eliminați limita
 Remove the level	Elimină nivelul
 Remove the lightning protection system	Elimină protecția contra trăsnetului
 Remove the reference point	Eliminați punctul de referință
+Removed {} history entries and {} files; the database has {} MB instead of {} MB	Au fost eliminate {} intrări de istoric și {} fișiere; baza de date are {} MB în loc de {} MB
 Rename the devices whose letters do not fit the scheme	Redenumirea dispozitivelor ale căror litere nu corespund schemei
 Repair	Reparație
 Report	Raport
@@ -640,6 +645,7 @@ Socket side	Partea mufei
 Solenoid not linked	Bobină nelegată
 Sort by	Sortare după
 Source	Sursă
+Stand-offs	Distanțiere
 Standard	Standard
 Start	Start
 Start page	Pagina de start
@@ -657,6 +663,7 @@ Summary	Rezumat
 Supplier	Furnizor
 Supply	Alimentare
 Supply system	Rețea de alimentare
+Swing frame	Cadru rabatabil
 Symbol	Simbol
 Symbol key	Cheie simbol
 Symbolic address	Adresă simbolică
@@ -784,6 +791,7 @@ the file exists already	fișierul există deja
 this is a folder	acesta este un folder
 yes	da
 {} ({})	{} ({})
+{} already has a mounting plane {}	{} are deja un plan de montaj {}
 {} circuits	{} circuite
 {} does not stand on the floor: choose a part marked for floor mounting	{} nu stă pe pardoseală: alegeți un articol marcat pentru montaj pe pardoseală
 {} exists already	{} există deja

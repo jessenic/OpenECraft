@@ -8,6 +8,8 @@
 14 · Main low-voltage distribution of an industrial plant	14 · Bir sanayi tesisinin alçak gerilim ana dağıtım panosu
 15 · Plant with buildings, levels and a shaft	15 · Binalar, katlar ve şaftlı tesis
 16 · Office building with roof, stair and installation	16 · Çatılı, merdivenli ve tesisatlı ofis binası
+18 · Cabinet with a plate on stand-offs	18 · Mesafe parçalı plakası olan pano
+19-inch parts are mounted from the front or the rear of a rack, not on the {}	19 inç parçalar bir rack'e önden veya arkadan monte edilir, şuraya değil: {}
 2 · Relay with self-holding contact	2 · Mühürleme kontaklı röle
 3 · Star-delta motor starter	3 · Yıldız-üçgen yol verici
 3/2 directional valve	3/2 yön kontrol valfi
@@ -988,6 +990,7 @@ Mounting diameter	Montaj çapı
 Mounting layout	Montaj planı
 Mounting layout pages	Montaj yerleşimi sayfaları
 Mounting marks	Montaj işaretleri
+Mounting plane	Montaj düzlemi
 Mounting position	Montaj konumu
 Mounting rails go on the walls and the ceiling	Montaj rayları duvarlara ve tavana takılır
 Mounting site	Montaj alanı
@@ -1227,6 +1230,7 @@ Part note	Parça notu
 Part numbers	Parça numaraları
 Part {} is {} in the PLM system (used by {})	{0} parçası PLM sisteminde {1} durumunda ({2} tarafından kullanılıyor)
 Partial	Kısmi
+Partition {}	Bölme {}
 Parts need power-loss data for the temperature-rise verification (IEC 61439-1, 10.10)	Parçalar sıcaklık artışı doğrulaması için güç kaybı verisine ihtiyaç duyar (IEC 61439-1, 10.10)
 Passing NO contact, both directions	Darbeli NA kontak, her iki yönde
 Passing NO contact, on actuation	Darbeli NA kontak, çalıştırmada
@@ -1262,6 +1266,7 @@ Plant number	Tesis numarası
 Plant structure after IEC 81346 (functions and locations), page sections, single-line diagram, a pump direct on line and one with frequency converter, PLC cards with digital and analog channels, a sensor plug and the PLC assignment.	IEC 81346'ya göre tesis yapısı (fonksiyonlar ve konumlar), sayfa bölümleri, tek hat şeması, direkt yol verilen bir pompa ve frekans çeviricili bir pompa, dijital ve analog kanallı PLC kartları, bir sensör konnektörü ve PLC ataması.
 Plastic	Plastik
 Plastic enclosure	Plastik pano
+Plate {}	Plaka {}
 Plug connectors with their parts: a sensor on M12 and a valve on M8, a fan and its thermostat on GX16 and GX12 aviation connectors, a buzzer on a D-sub 9 and an operator panel on a ribbon cable between two IDC sockets; the plugs window shows the pin-out of each plug on its mating faces with the wire and core colours.	Parçalarıyla konnektörler: M12 üzerinde bir sensör ve M8 üzerinde bir valf, GX16 ve GX12 havacılık konnektörlerinde bir fan ve termostatı, D-sub 9 üzerinde bir buzzer ve iki IDC soket arasındaki şerit kablo üzerinde bir operatör paneli; konnektör penceresi her konnektörün pin dizilimini eşleşme yüzlerinde tel ve damar renkleriyle gösterir.
 Plug data of {} without pins	Pini olmayan {} fiş verileri
 Plug female socket	Fiş dişi soketi
@@ -1687,6 +1692,7 @@ Surge protection type	Aşırı gerilim koruma tipi
 Surge protection where required	Gerekli yerlerde aşırı gerilim koruması
 Surge protective device	Aşırı gerilim koruma cihazı
 Surge suppressor	Aşırı gerilim sınırlayıcı
+Swing frame {}	Döner çerçeve {}
 Switch, 1-pole (installation)	Anahtar, tek kutuplu (tesisat)
 Switch-disconnector (single-line)	Yük ayırıcı (tek hatlı)
 Switch-disconnector 1-pole	Yük ayırıcı 1 kutuplu
@@ -1764,6 +1770,7 @@ The embedded document {} is damaged	Gömülü belge {} hasarlı
 The file is damaged or not a project of Elektroplanung	Dosya bozuk veya bir Elektroplanung projesi değil
 The file is empty	Dosya boş
 The file was written by a newer version (format {}): data this version does not know is lost when saving	Dosya daha yeni bir sürümle yazılmış (format {}): bu sürümün tanımadığı veriler kaydederken kaybolur
+The file was written by a newer version of OpenECraft (format {}) that this version cannot read. Update OpenECraft to open it. ({})	Dosya, bu sürümün okuyamadığı daha yeni bir OpenECraft sürümüyle (biçim {}) yazılmış. Açmak için OpenECraft'ı güncelleyin. ({})
 The first column must be Key	İlk sütun Key olmalıdır
 The folder {} already holds the project {}: a split project needs a folder of its own	{} klasörü zaten {} projesini içeriyor: bölünmüş bir proje kendi klasörüne ihtiyaç duyar
 The folder {} holds files that belong to no project ({}): a split project needs a folder of its own	{} klasörü hiçbir projeye ait olmayan dosyalar içeriyor ({}): bölünmüş bir proje kendi klasörüne ihtiyaç duyar
@@ -1794,6 +1801,7 @@ The project was written by a newer version (file layout {})	Proje daha yeni bir 
 The property needs a name	Özellik için bir ad gerekli
 The protective measure is SELV, PELV, electrical separation or none, not {}	Koruma önlemi SELV, PELV, elektriksel ayırma veya yok olmalı, {} değil
 The pump station built into two bayed floor-standing enclosures: busbar system, rails and ducts, door devices and handles, filter fan, light, PE bar, cable glands, a cable passage, climate calculation, duct fill and 3D routing.	İki yan yana zemin panosuna kurulmuş pompa istasyonu: bara sistemi, raylar ve kablo kanalları, kapı cihazları ve kollar, filtreli fan, aydınlatma, PE barası, kablo rakorları, bir kablo geçişi, iklimlendirme hesabı, kanal doluluğu ve 3D yönlendirme.
+The relay circuit of level 2 built into a cabinet on two mounting levels: circuit breaker and terminal strip on the mounting plate, the relay on a plate on stand-offs in front of it with its own mounting rail and cable duct, push buttons and lamps in the door; the wires between the two levels are routed in 3D round the plate and give their lengths, the plate has its own drilling pattern and its stand-offs are drilled into the mounting plate.	2. seviyenin röle devresi, iki montaj seviyeli bir panoya yerleştirilmiş: montaj plakasında sigorta ve klemens dizisi, önündeki mesafe parçalı plakada kendi montaj rayı ve kablo kanalıyla röle, kapıda butonlar ve lambalar; iki seviye arasındaki teller plakanın çevresinden 3B olarak döşenir ve uzunluklarını verir, plakanın kendi delme şeması vardır ve mesafe parçaları montaj plakasına delinir.
 The revision is already released	Revizyon zaten yayımlandı
 The revision is not approved	Revizyon onaylanmadı
 The revision is not in review	Revizyon incelemede değil
@@ -2036,6 +2044,7 @@ equals	eşittir
 exhaust	egzoz
 file format version added	dosya formatı sürümü eklendi
 filter fan {} m³/h	filtreli fan {} m³/h
+free on the rear	arkada boş
 frozen	donduruldu
 gold	altın
 green	yeşil
@@ -2109,6 +2118,7 @@ white	beyaz
 working	çalışma
 yellow	sarı
 {} (multi-line)	{} (çok hatlı)
+{} (rear)	{} (arka)
 {} (routed)	{} (yönlendirilmiş)
 {} (set on another wire of this connection)	{} (bu bağlantının başka bir telinde ayarlanmış)
 {} ({}) is not connected to the equipotential bonding	{} ({}) eş potansiyel kuşaklamaya bağlı değil
@@ -2119,6 +2129,12 @@ yellow	sarı
 {} differences taken over	{} fark aktarıldı
 {} duplicate ids renumbered	Yinelenen {} kimlik yeniden numaralandırıldı
 {} fits none of the parts of {}	{0}, {1} cihazının hiçbir parçasına uymuyor
+{} from above	{} – üstten
+{} from behind	{} – arkadan
+{} from below	{} – alttan
+{} from the front	{} – önden
+{} from the left	{} – soldan
+{} from the right	{} – sağdan
 {} frozen routes changed their length	{} dondurulmuş güzergâhın uzunluğu değişti
 {} has no MTTFd, B10d, PL or PFHd	{} için MTTFd, B10d, PL veya PFHd yok
 {} has no door or window {}	{0} içinde {1} kapısı veya penceresi yok
@@ -2132,6 +2148,7 @@ yellow	sarı
 {} is above the last step	{} son kademenin üzerinde
 {} is defined twice	{} iki kez tanımlandı
 {} is neither the protective device nor a device of the circuit of {}	{} ne koruma cihazı ne de {} devresinin bir cihazıdır
+{} is no cabinet: only cabinets have mounting planes	{} bir pano değil: yalnızca panoların montaj düzlemleri vardır
 {} is no valid name: letters, digits and _, not starting with a digit	{} geçerli bir ad değil: harfler, rakamlar ve _, rakamla başlamamalı
 {} is not a busbar machine	{} bir bara işleme makinesi değil
 {} is not a number	{} bir sayı değil
@@ -2174,6 +2191,7 @@ yellow	sarı
 {} {} cannot be routed: no way that keeps half its thickness clear of everything and bends with its radius of {} mm. Move its ends or make room for it.	{} {} yönlendirilemiyor: her şeyden yarı kalınlığı kadar uzak kalan ve {} mm yarıçapla bükülen yol yok. Uçları taşıyın veya yer açın.
 {} {} enters through the bottom: no cable gland in the enclosure	{} {} tabandan giriyor: panoda kablo rakoru yok
 {} {} enters through the roof: no cable gland on the roof, sides or rear	{} {} tavandan giriyor: tavanda, yanlarda veya arkada kablo rakoru yok
+{} {} finds no way over the hinge of swing frame {}: it is laid the shortest way and may be torn when the frame swings out. Leave room beside the hinge.	{} {}, {} döner çerçevesinin menteşesi üzerinden yol bulamıyor: en kısa yoldan döşenir ve çerçeve dışarı döndüğünde kopabilir. Menteşenin yanında yer bırakın.
 {} {} is routed to the cable entries of its enclosures: they stand in no common room, the way between them is not part of the layout	{} {} panolarının kablo girişlerine kadar döşendi: ortak bir odada durmuyorlar, aralarındaki yol yerleşimin parçası değil
 {} {} runs into itself through its control points. It is laid without its control points; move them.	{} {}, ara noktaları nedeniyle kendisiyle kesişiyor. Ara noktaları olmadan döşenir; onları taşıyın.
 {} {} runs to the door: it cannot be led through its control points. Remove them.	{} {} kapıya gidiyor: ara noktalarından geçirilemez. Onları kaldırın.
@@ -2246,6 +2264,9 @@ yellow	sarı
 {}: main function placed {} times	{}: ana fonksiyon {} kez yerleştirildi
 {}: making capacity {} kA below the peak short-circuit current {} kA	{}: kapama kapasitesi {} kA, tepe kısa devre akımı {} kA'nın altında
 {}: member of several device groups ({})	{}: birden fazla cihaz grubunun üyesi ({})
+{}: mounting plane {} blocks the service space in front of {}	{}: {} montaj düzlemi, {} önündeki servis alanını kapatıyor
+{}: mounting plane {} reaches outside the enclosure	{}: {} montaj düzlemi gövdenin dışına taşıyor
+{}: mounting planes {} and {} run into each other	{}: {} ve {} montaj düzlemleri birbirinin içinden geçiyor
 {}: mounting problem {}: {}	{}: montaj sorunu {}: {}
 {}: no consumption data for {}	{}: {} için tüketim verisi yok
 {}: no jumper part for jumper {} (tech data Jumper of the terminal part)	{}: {} köprüsü için köprü parçası yok (klemens parçasının Jumper teknik verisi)
@@ -2281,6 +2302,8 @@ yellow	sarı
 {}: string {} of PV array {} reaches {} V at {} °C, more than the {} V {} takes	{0}: PV dizisi {2} içindeki {1} dizisi {4} °C'de {3} V'a ulaşıyor, {6} cihazının kaldırabildiği {5} V'tan fazla
 {}: string {} of PV array {}: {} has only {} MPP trackers	{0}: PV dizisi {2} içindeki {1} dizisi: {3} yalnızca {4} MPP izleyiciye sahip
 {}: string {} of PV array {}: {} is no device with PV input data	{0}: PV dizisi {2} içindeki {1} dizisi: {3} PV giriş verisi olan bir cihaz değil
+{}: swing frame {} cannot swing out: its free edge would hit the side of the cabinet	{}: {} döner çerçevesi dışarı dönemiyor: serbest kenarı panonun yanına çarpardı
+{}: swing frame {} cannot swing out: {} on its back would hit the side of the cabinet	{}: {} döner çerçevesi dışarı dönemiyor: arkasındaki {} panonun yanına çarpardı
 {}: terminal {} exists already; a second symbol on that level would be the same terminal	{}: {} klemensi zaten var; o kattaki ikinci bir sembol aynı klemens olurdu
 {}: terminal {} has a level in the project file that is not 1 to 9; it counts as no level	{}: {} klemensinin proje dosyasındaki katı 1 ile 9 arasında değil; kat yok sayılır
 {}: terminal {} has its level from the strip; change it there (set_terminal without id), or set it to 1 first	{}: {} klemensinin katı klemens dizisinden gelir; orada değiştirin (id olmadan set_terminal) ya da önce 1 yapın
@@ -2324,6 +2347,7 @@ yellow	sarı
 {}: {} inputs used, the module has {}	{}: {} giriş kullanılıyor, modülde {} var
 {}: {} is a fluid device, not an electrical one	{}: {} bir akışkan cihazıdır, elektrik cihazı değil
 {}: {} is closer than {} mm to a cable duct	{0}: {1} bir kablo kanalına {2} mm'den daha yakın
+{}: {} is closer than {} mm to the edge of mounting plane {}	{}: {}, {} mm'den daha yakın, montaj düzleminin kenarına: {}
 {}: {} is closer than {} mm to the edge of the mounting plate	{0}: {1} montaj plakasının kenarına {2} mm'den daha yakın
 {}: {} is closer to {} than its mounting clearance of {} mm	{0}: {1}, {2} öğesine {3} mm montaj mesafesinden daha yakın
 {}: {} is higher than the ceiling	{}: {} tavandan yüksek
@@ -2346,6 +2370,7 @@ yellow	sarı
 {}: {} overhangs the end of its mounting rail	{}: {} montaj rayının ucundan taşıyor
 {}: {} pins used, the plug parts have {}	{}: {} pin kullanılıyor, fiş parçalarında {} pin var
 {}: {} reaches about {} °C at its place, allowed {} °C	{0}: {1} bulunduğu yerde yaklaşık {2} °C'ye ulaşıyor, izin verilen {3} °C
+{}: {} reaches into mounting plane {}	{}: {}, {} montaj düzleminin içine giriyor
 {}: {} reaches over the joint between the door leaves	{}: {} kapı kanatları arasındaki ek yerinin üzerine taşıyor
 {}: {} reaches {} of the {} bars of its busbar system	{}: {}, bara sisteminin baralarından {} tanesine ulaşıyor (toplam {})
 {}: {} rooms, {} doors, {} devices	{}: {} oda, {} kapı, {} cihaz

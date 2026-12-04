@@ -88,6 +88,7 @@ Collision class	Botsingsklasse
 Colour	Kleur
 Comment	Commentaar
 Commercial data	Commerciële gegevens
+Compacting the database…	Database wordt gecomprimeerd…
 Company	Bedrijf
 Component	Onderdeel
 Components (assembly)	Componenten (samenstel)
@@ -457,6 +458,7 @@ Part number	Artikelnummer
 Part number already exists	Artikelnummer bestaat al
 Part picture	Artikelafbeelding
 Part {}	Artikel {}
+Partition	Scheidingswand
 Parts	Artikelen
 Parts (CSV, JSON, BMEcat, EPLAN XML, EDZ, ZIP)	Artikelen (CSV, JSON, BMEcat, EPLAN XML, EDZ, ZIP)
 Passed	Goedgekeurd
@@ -472,6 +474,8 @@ Pin layout: {}	Pinindeling: {}
 Pin side	Penzijde
 Place	Plaats
 Placement scheme	Plaatsingsschema
+Plate on stand-offs	Plaat op afstandsbouten
+Plate standoff	Afstandsbout voor plaat
 Plinth	Sokkel
 Plot	Perceel
 Plot frame	Plotkader
@@ -556,6 +560,7 @@ Remove the boundary	Grens verwijderen
 Remove the level	Niveau verwijderen
 Remove the lightning protection system	De bliksembeveiliging verwijderen
 Remove the reference point	Referentiepunt verwijderen
+Removed {} history entries and {} files; the database has {} MB instead of {} MB	{} geschiedenisitems en {} bestanden verwijderd; de database is {} MB in plaats van {} MB
 Rename the devices whose letters do not fit the scheme	De apparaten hernoemen waarvan de letters niet bij het schema passen
 Repair	Reparatie
 Report	Rapport
@@ -640,6 +645,7 @@ Socket side	Buszijde
 Solenoid not linked	Magneetspoel niet gekoppeld
 Sort by	Sorteren op
 Source	Bron
+Stand-offs	Afstandsbouten
 Standard	Norm
 Start	Begin
 Start page	Startpagina
@@ -657,6 +663,7 @@ Summary	Samenvatting
 Supplier	Leverancier
 Supply	Voorziening
 Supply system	Voedingsnet
+Swing frame	Zwenkframe
 Symbol	Symbool
 Symbol key	Symboolsleutel
 Symbolic address	Symbolisch adres
@@ -783,6 +790,7 @@ the file exists already	het bestand bestaat al
 this is a folder	dit is een map
 yes	ja
 {} ({})	{} ({})
+{} already has a mounting plane {}	{} heeft al een montagevlak {}
 {} circuits	{} stroomkringen
 {} does not stand on the floor: choose a part marked for floor mounting	{} staat niet op de vloer: kies een artikel dat voor vloermontage is gemarkeerd
 {} exists already	{} bestaat al

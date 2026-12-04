@@ -1176,6 +1176,72 @@ sans profil), `grid_operators` (aussi par code postal ou ville), `grid_requireme
 --library grid_operators`, `plan_meter_cabinet`, `generate_meter_cabinet` ; la ligne de
 commande démarre un projet avec `new_project --wizard`.
 
+## Plans de montage
+
+En plus de sa plaque de montage, de sa porte et de ses parois, une armoire reçoit des
+**plans de montage** : des tôles à l'intérieur qui portent des appareils, des rails de
+montage, des goulottes, des jeux de barres et des découpes sur leurs deux côtés (*Espace de
+montage › Affichage › Plans de montage*, la section *Plans de montage* dans les
+propriétés de l'enveloppe, les commandes `add_mounting_plane`, `set_mounting_plane`,
+`remove_mounting_plane` et `list_mounting_planes`).
+
+- Une **plaque sur entretoises** se trouve devant la face à laquelle elle est parallèle
+  (la plaque de montage, un côté, la paroi arrière, le toit ou le fond), à la distance de
+  ses entretoises. Elles se trouvent près de ses coins et le long de ses bords, à 500 mm
+  au plus l'une de l'autre, et figurent dans la nomenclature : l'entretoise M6 du
+  catalogue de la longueur de la distance (`GEN.STANDOFF-M6X50`, de 10 à 200 mm) tant
+  qu'aucun autre article n'est défini. Leurs perçages M6 figurent dans le plan de perçage
+  de la face située dessous et dans celui de la plaque.
+- Une **séparation** est fixée aux parois qui l'entourent et divise l'armoire : une tôle
+  parallèle à un côté entre deux compartiments, ou une tablette parallèle au fond.
+- Un **cadre pivotant** est parallèle à la face avant et monté sur charnières à son bord
+  gauche ou droit. Le contrôle signale un cadre qui ne peut pas pivoter parce que son
+  bord libre, ou un appareil sur sa face arrière, heurterait le côté de l'armoire.
+  *Espace de montage › Afficher › Cadres pivotants sortis* fait pivoter les cadres hors
+  de l'armoire ouverte dans la vue 3D, avec ce qui y est monté et leurs fils jusqu'à la
+  charnière.
+- Les outils *Espace de montage › Dessiner › Plaque sur entretoises*, *Séparation* et
+  *Cadre pivotant* placent un plan à la souris : dans la vue 3D, un clic sur la plaque
+  de montage, une paroi, le toit ou le fond de l'armoire place le plan devant cette face
+  (son contour suit le pointeur) ; dans une vue de face, un clic le place parallèlement
+  à la face affichée. Un clic sur la tôle d'un plan dans la vue 3D le sélectionne et
+  affiche ses poignées : le carré en son milieu le déplace le long de la face à laquelle
+  il est parallèle, la poignée devant lui règle sa distance et les poignées sur ses
+  bords sa taille, par pas de la grille d'accrochage ; *Suppr* supprime le plan avec ce
+  qui est monté dessus.
+- Chaque côté d'un plan est une face à part entière avec sa vue de face, vue sur la tôle
+  comme la plaque de montage (*vu de face*, *vu de l'arrière*, *vu de la gauche*, …) ; en
+  ligne de commande, les côtés du premier plan sont `plane1a` et `plane1b`. Tout ce que
+  reçoit la plaque de montage y fonctionne : les appareils s'accrochent sur les rails,
+  les outils dessinent des rails, des goulottes, des jeux de barres et des découpes. Les
+  éléments gardent leur place sur la tôle quand le plan est déplacé ou redimensionné et
+  partent avec lui quand il est retiré. La vue de la face à laquelle un plan est
+  parallèle montre son contour en pointillés, avec son nom ; la vue d'un côté montre
+  les fils et les câbles qui passent de ce côté.
+- La tôle est dessinée dans la vue 3D et exportée avec l'armoire, ses découpes comme
+  ouvertures. C'est une tôle du plan de perçage et des données CN (`plane1`) : les
+  perçages et les découpes de ses deux côtés, ceux de sa face arrière en miroir.
+- Le contrôle signale un plan qui dépasse de l'armoire, des plans qui se traversent, un
+  élément d'une autre face qui pénètre dans une tôle, un appareil trop profond pour
+  l'espace devant son côté ou trop près du bord de la tôle, et un plan dans l'espace de
+  service d'un appareil de la plaque de montage.
+- **Les fils et les câbles** vers un appareil situé sur un plan sont routés en 3D de
+  point de connexion à point de connexion : autour du bord de la tôle ou par une découpe
+  dans celle-ci, jamais à travers la tôle ou une entretoise, et dans les goulottes du
+  plan, de la plaque de montage et des parois. Leurs longueurs sont celles de ces
+  chemins. Un fil ou un câble entre un cadre pivotant et l'armoire passe à côté de la
+  charnière du cadre et y reçoit une boucle de 150 mm ; s'il n'y a pas de place à côté de
+  la charnière, le routage le signale. Un fil de la porte vers un plan longe la porte
+  et passe par sa charnière comme tout fil de porte, puis traverse l'espace de la plaque
+  de montage jusqu'au plan. Les fils entre deux appareils de la plaque de montage sont
+  posés comme avant.
+
+Les plans sont parallèles à une face de l'armoire ; les salles et les ensembles de
+montage ouverts n'en ont pas. Un projet avec des plans de montage est écrit dans le
+format de fichier le plus récent, que les versions antérieures ne peuvent pas lire.
+L'exemple *Armoire avec une plaque sur entretoises* montre un relais sur une
+plaque devant la plaque de montage, avec les fils entre les deux niveaux.
+
 ## Baies 19 pouces
 
 Le système d'armoire *Baie 19 pouces* (`rack19`, *Espace de montage › Nouvelle
@@ -1200,6 +1266,15 @@ dans la vue de face et sur la page d'implantation.
   montage (ils ont besoin d'une étagère ou d'une plaque de montage). Le rapport *Plan
   d'occupation de baie 19 pouces* (et `list_racks`) liste les pièces de chaque baie à
   partir du haut avec leurs unités et leurs profondeurs, ainsi que les unités libres.
+- **Par l'arrière :** quand la paroi arrière de la baie est affichée (*Espace de
+  montage › Affichage › Parois › Paroi arrière*), *Insertion › Pièce 19 pouces*
+  monte la pièce sur les montants arrière (commande `mount_in_rack` avec `side`
+  `rear`) : sa face avant sur l'arrière des montants arrière, son corps vers l'avant. La
+  vue de la paroi arrière montre les montants arrière avec les unités. Les unités des
+  deux côtés sont occupées séparément ; les pièces des deux côtés qui se rencontrent
+  dans la profondeur de la baie sont des collisions, et le plan d'occupation liste
+  l'arrière après l'avant. Les rails de montage et les goulottes pour l'arrière se
+  placent sur la paroi arrière, sur les parois latérales ou sur un plan de montage.
 - Les baies se juxtaposent en rangées et se placent dans des salles comme les autres
   armoires.
 

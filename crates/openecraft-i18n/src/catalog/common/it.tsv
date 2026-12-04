@@ -88,6 +88,7 @@ Collision class	Classe di collisione
 Colour	Colore
 Comment	Commento
 Commercial data	Dati commerciali
+Compacting the database…	Compattazione del database…
 Company	Azienda
 Component	Componente
 Components (assembly)	Componenti (assieme)
@@ -457,6 +458,7 @@ Part number	Codice articolo
 Part number already exists	Il codice articolo esiste già
 Part picture	Immagine dell'articolo
 Part {}	Articolo {}
+Partition	Parete divisoria
 Parts	Articoli
 Parts (CSV, JSON, BMEcat, EPLAN XML, EDZ, ZIP)	Articoli (CSV, JSON, BMEcat, EPLAN XML, EDZ, ZIP)
 Passed	Superato
@@ -472,6 +474,8 @@ Pin layout: {}	Disposizione dei pin: {}
 Pin side	Lato maschio
 Place	Posto
 Placement scheme	Schema di posizionamento
+Plate on stand-offs	Piastra su distanziali
+Plate standoff	Distanziale per piastra
 Plinth	Zoccolo
 Plot	Lotto
 Plot frame	Cornice di stampa
@@ -556,6 +560,7 @@ Remove the boundary	Rimuovi il confine
 Remove the level	Rimuovi il livello
 Remove the lightning protection system	Rimuovi il sistema di protezione contro i fulmini
 Remove the reference point	Rimuovi il punto di riferimento
+Removed {} history entries and {} files; the database has {} MB instead of {} MB	Rimosse {} voci di cronologia e {} file; il database occupa {} MB invece di {} MB
 Rename the devices whose letters do not fit the scheme	Rinomina i dispositivi le cui lettere non sono conformi allo schema
 Repair	Riparazione
 Report	Report
@@ -640,6 +645,7 @@ Socket side	Lato femmina
 Solenoid not linked	Bobina non collegata
 Sort by	Ordina per
 Source	Fonte
+Stand-offs	Distanziali
 Standard	Norma
 Start	Inizio
 Start page	Pagina iniziale
@@ -657,6 +663,7 @@ Summary	Riepilogo
 Supplier	Fornitore
 Supply	Approvvigionamento
 Supply system	Sistema di alimentazione
+Swing frame	Telaio girevole
 Symbol	Simbolo
 Symbol key	Chiave del simbolo
 Symbolic address	Indirizzo simbolico
@@ -784,6 +791,7 @@ the file exists already	il file esiste già
 this is a folder	è una cartella
 yes	sì
 {} ({})	{} ({})
+{} already has a mounting plane {}	{} ha già un piano di montaggio {}
 {} circuits	{} circuiti
 {} does not stand on the floor: choose a part marked for floor mounting	{} non poggia sul pavimento: scegli un articolo contrassegnato per il montaggio a pavimento
 {} exists already	{} esiste già

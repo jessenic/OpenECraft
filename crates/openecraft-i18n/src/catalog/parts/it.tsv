@@ -86,6 +86,9 @@ Closed	Chiusa
 Cloudflare Access did not issue a token ({})	Cloudflare Access non ha emesso un token ({})
 Cloudflare Access did not register OpenECraft ({})	Cloudflare Access non ha registrato OpenECraft ({})
 Cloudflare Access refused the sign-in: {}	Cloudflare Access ha rifiutato l'accesso: {}
+Compact	Compatta
+Compact database	Compatta database
+Compact database…	Compatta database…
 Complete power units	Centraline complete
 Components: {}	Componenti: {}
 Compressed air filters	Filtri per aria compressa
@@ -357,7 +360,6 @@ Part (target)	Articolo (destinazione)
 Part files (documents, images, models, macros)	File degli articoli (documenti, immagini, modelli, macro)
 Part {} exists already	L'articolo {} esiste già
 Part {} not found	Articolo {} non trovato
-Partition	Parete divisoria
 Parts import failed: {}	Importazione articoli non riuscita: {}
 Parts per catalog	Articoli per catalogo
 Parts per manufacturer	Articoli per produttore
@@ -419,8 +421,10 @@ Registration	Registrazione
 Reject the registration of {}? The account is deleted.	Rifiutare la registrazione di {}? L'account viene eliminato.
 Remove logo	Rimuovi logo
 Remove the file from the part	Rimuovi il file dall'articolo
+Remove the history entries beyond the limits of the server and compact the database? The removed versions cannot be restored; with a large database this takes a few minutes.	Rimuovere le voci di cronologia oltre i limiti del server e compattare il database? Le versioni rimosse non si possono ripristinare; con un database grande richiede alcuni minuti.
 Remove the logo	Rimuovi il logo
 Removed from the server	Rimosso dal server
+Removes the history entries beyond the limits of the server and the files nothing uses any more, and gives the free space back	Rimuove le voci di cronologia oltre i limiti del server e i file non più usati, e libera lo spazio
 Repeat password	Ripeti password
 Replace the roles and grants with those of the file?	Sostituire i ruoli e le assegnazioni con quelli del file?
 Replaced by {}	Sostituito da {}

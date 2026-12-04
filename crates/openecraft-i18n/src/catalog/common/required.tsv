@@ -93,6 +93,7 @@ Collision class	Kollisionsklasse	Classe de collision	Clase de colisión
 Colour	Farbe	Couleur	Color
 Comment	Kommentar	Commentaire	Comentario
 Commercial data	Kaufmännische Daten	Données commerciales	Datos comerciales
+Compacting the database…	Datenbank wird komprimiert…	Compactage de la base de données…	Compactando la base de datos…
 Company	Firma	Société	Empresa
 Component	Einzelteil	Pièce détachée	Componente
 Components (assembly)	Komponenten (Baugruppe)	Composants (ensemble)	Componentes (conjunto)
@@ -489,6 +490,7 @@ Part number	Artikelnummer	Numéro d'article	Número de artículo
 Part number already exists	Artikelnummer existiert bereits	Le numéro d'article existe déjà	El número de artículo ya existe
 Part picture	Artikelbild	Image de l'article	Imagen del artículo
 Part {}	Artikel {}	Article {}	Artículo {}
+Partition	Trennwand	Séparation	Pared de separación
 Parts	Artikel	Articles	Artículos
 Parts (CSV, JSON, BMEcat, EPLAN XML, EDZ, ZIP)	Artikel (CSV, JSON, BMEcat, EPLAN-XML, EDZ, ZIP)	Articles (CSV, JSON, BMEcat, XML EPLAN, EDZ, ZIP)	Artículos (CSV, JSON, BMEcat, XML de EPLAN, EDZ, ZIP)
 Passed	Bestanden	Conforme	Aprobado
@@ -505,6 +507,8 @@ Pin side	Stiftseite	Côté broche	Lado macho
 Place	Platz	Emplacement	Posición
 Placed wire labels	Platzierte Aderbeschriftungen	Étiquettes de fils placées	Etiquetas de cables colocadas
 Placement scheme	Platzierungsschema	Schéma de placement	Esquema de colocación
+Plate on stand-offs	Platte auf Abstandsbolzen	Plaque sur entretoises	Placa sobre separadores
+Plate standoff	Plattenabstandsbolzen	Entretoise de plaque	Separador de placa
 Plinth	Sockel	Socle	Zócalo
 Plot	Grundstück	Terrain	Parcela
 Plot frame	Plotrahmen	Cadre	Marco
@@ -589,6 +593,7 @@ Remove the boundary	Grenze entfernen	Supprimer la limite	Eliminar el límite
 Remove the level	Ebene entfernen	Supprimer le niveau	Eliminar el nivel
 Remove the lightning protection system	Blitzschutzsystem entfernen	Supprimer le système de protection contre la foudre	Eliminar el sistema de protección contra el rayo
 Remove the reference point	Bezugspunkt entfernen	Supprimer le point de référence	Eliminar el punto de referencia
+Removed {} history entries and {} files; the database has {} MB instead of {} MB	{} Historieneinträge und {} Dateien entfernt; die Datenbank hat {} MB statt {} MB	{} entrées d'historique et {} fichiers supprimés ; la base de données fait {} Mo au lieu de {} Mo	Se eliminaron {} entradas de historial y {} archivos; la base de datos ocupa {} MB en lugar de {} MB
 Rename the devices whose letters do not fit the scheme	Die Betriebsmittel umbenennen, deren Buchstaben nicht zum Schema passen	Renommer les appareils dont les lettres ne conviennent pas au schéma	Renombrar los dispositivos cuyas letras no encajan con el esquema
 Repair	Instandsetzung	Réparation	Reparación
 Report	Bericht	Rapport	Informe
@@ -676,6 +681,7 @@ Socket side	Buchsenseite	Côté douille	Lado hembra
 Solenoid not linked	Magnetspule nicht verknüpft	Bobine non liée	Bobina no vinculada
 Sort by	Sortieren nach	Trier par	Ordenar por
 Source	Quelle	Source	Origen
+Stand-offs	Abstandsbolzen	Entretoises	Separadores
 Standard	Norm	Norme	Norma
 Start	Start	Départ	Inicio
 Start page	Startseite	Page d'accueil	Página de inicio
@@ -694,6 +700,7 @@ Supplier	Lieferant	Fournisseur	Proveedor
 Supply	Versorgung	Approvisionnement	Suministro
 Supply system	Netz	Réseau d'alimentation	Red de alimentación
 Surge arrester	Überspannungsableiter	Parafoudre	Descargador de sobretensiones
+Swing frame	Schwenkrahmen	Cadre pivotant	Bastidor pivotante
 Symbol	Symbol	Symbole	Símbolo
 Symbol key	Symbolschlüssel	Clé du symbole	Clave del símbolo
 Symbolic address	Symbolische Adresse	Adresse symbolique	Dirección simbólica
@@ -829,6 +836,7 @@ the file exists already	die Datei existiert bereits	le fichier existe déjà	el 
 this is a folder	dies ist ein Ordner	c'est un dossier	es una carpeta
 yes	ja	oui	sí
 {} ({})	{} ({})	{} ({})	{} ({})
+{} already has a mounting plane {}	{} hat bereits eine Montageebene {}	{} a déjà un plan de montage {}	{} ya tiene un plano de montaje {}
 {} circuits	{} Stromkreise	{} circuits	{} circuitos
 {} does not stand on the floor: choose a part marked for floor mounting	{} steht nicht auf dem Boden: einen für Bodenmontage gekennzeichneten Artikel wählen	{} ne se pose pas au sol : choisissez un article marqué pour le montage au sol	{} no se apoya en el suelo: elija un artículo marcado para montaje en suelo
 {} exists already	{} existiert bereits	{} existe déjà	{} ya existe

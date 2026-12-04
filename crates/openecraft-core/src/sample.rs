@@ -13,6 +13,7 @@ mod lamp;
 mod metering;
 mod house;
 mod nshv;
+mod planes;
 mod plans;
 mod plant;
 mod press;
@@ -36,7 +37,7 @@ pub struct Example {
 }
 
 /// The example projects, simple ones first.
-pub const EXAMPLES: [Example; 17] = [
+pub const EXAMPLES: [Example; 18] = [
     Example {
         key: "lamp_circuit",
         level: 1,
@@ -155,6 +156,13 @@ pub const EXAMPLES: [Example; 17] = [
         title: tr_const!("17 · Installation plans of the office building"),
         description: tr_const!("The office building of level 16 on installation plan pages: one page per level with the walls, doors and windows, the rooms with their identifier and description, the devices with their plan symbols from the symbol library turned towards their walls; the ground level fitted onto the page, the attic at 1:50 with larger room names, smaller symbols and the legend at the bottom."),
         build: plans::project,
+    },
+    Example {
+        key: "mounting_planes",
+        level: 18,
+        title: tr_const!("18 · Cabinet with a plate on stand-offs"),
+        description: tr_const!("The relay circuit of level 2 built into a cabinet on two mounting levels: circuit breaker and terminal strip on the mounting plate, the relay on a plate on stand-offs in front of it with its own mounting rail and cable duct, push buttons and lamps in the door; the wires between the two levels are routed in 3D round the plate and give their lengths, the plate has its own drilling pattern and its stand-offs are drilled into the mounting plate."),
+        build: planes::project,
     },
 ];
 

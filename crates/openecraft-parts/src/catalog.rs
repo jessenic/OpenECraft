@@ -1160,6 +1160,12 @@ fn enclosure_systems(c: &mut C) {
     p.mounting.clear();
     let p = c.add(RAIL_STANDOFF, "Mounting rail standoff 40 mm, M5", "Mounting", "Rail standoff", "", 1.2, (20.0, 20.0, 40.0, 0.02), &[]);
     p.mounting.clear();
+    for l in PLATE_STANDOFFS {
+        let (number, len) = (plate_standoff_number(l as f32).unwrap_or_default(), l as f32);
+        let desc = format!("Stand-off M6 x {l} mm for mounting plates, hexagonal, internal thread at both ends");
+        let p = c.add(&number, &desc, "Mounting", "Plate standoff", "", ((0.6 + 0.012 * len) * 100.0).round() / 100.0, (12.0, 12.0, len, 0.006 + 0.0006 * len), &[]);
+        p.mounting.clear();
+    }
 }
 
 /// Parts for 19-inch racks, as wide as a 19-inch panel and a whole number of rack

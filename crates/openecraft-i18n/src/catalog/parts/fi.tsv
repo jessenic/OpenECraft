@@ -86,6 +86,9 @@ Closed	Suljettu
 Cloudflare Access did not issue a token ({})	Cloudflare Access ei myöntänyt tunnusta ({})
 Cloudflare Access did not register OpenECraft ({})	Cloudflare Access ei rekisteröinyt OpenECraftia ({})
 Cloudflare Access refused the sign-in: {}	Cloudflare Access hylkäsi kirjautumisen: {}
+Compact	Tiivistä
+Compact database	Tiivistä tietokanta
+Compact database…	Tiivistä tietokanta…
 Complete power units	Täydelliset koneikot
 Components: {}	Komponentit: {}
 Compressed air filters	Paineilmasuodattimet
@@ -360,7 +363,6 @@ Part (target)	Osa (kohde)
 Part files (documents, images, models, macros)	Osan tiedostot (asiakirjat, kuvat, mallit, makrot)
 Part {} exists already	Osa {} on jo olemassa
 Part {} not found	Nimikettä {} ei löytynyt
-Partition	Väliseinä
 Parts import failed: {}	Osien tuonti epäonnistui: {}
 Parts per catalog	Osat luetteloittain
 Parts per manufacturer	Osat valmistajittain
@@ -422,8 +424,10 @@ Registration	Rekisteröityminen
 Reject the registration of {}? The account is deleted.	Hylätäänkö käyttäjän {} rekisteröityminen? Tili poistetaan.
 Remove logo	Poista logo
 Remove the file from the part	Poista tiedosto osasta
+Remove the history entries beyond the limits of the server and compact the database? The removed versions cannot be restored; with a large database this takes a few minutes.	Poistetaanko palvelimen rajat ylittävät historiamerkinnät ja tiivistetäänkö tietokanta? Poistettuja versioita ei voi palauttaa; suuressa tietokannassa tämä kestää muutaman minuutin.
 Remove the logo	Poista logo
 Removed from the server	Poistettu palvelimelta
+Removes the history entries beyond the limits of the server and the files nothing uses any more, and gives the free space back	Poistaa palvelimen rajat ylittävät historiamerkinnät ja tiedostot, joita mikään ei enää käytä, ja vapauttaa tilan
 Repeat password	Toista salasana
 Replace the roles and grants with those of the file?	Korvataanko roolit ja myönnöt tiedoston rooleilla ja myönnöillä?
 Replaced by {}	Korvattu osalla {}

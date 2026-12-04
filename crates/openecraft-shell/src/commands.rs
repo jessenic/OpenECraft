@@ -242,6 +242,9 @@ pub enum Cmd {
     LayoutDuct,
     LayoutBusbar,
     LayoutCutout,
+    LayoutPlatePlane,
+    LayoutPartition,
+    LayoutSwingFrame,
     LayoutRoutingPath,
     LayoutReservation,
     LayoutAccessory,
@@ -262,12 +265,14 @@ pub enum Cmd {
     LayoutDoor,
     LayoutDoorInside,
     LayoutWalls,
+    LayoutPlanes,
     Layout3d,
     LayoutWires,
     LayoutDuctFill,
     LayoutHeat,
     LayoutLineup,
     LayoutDoorOpen,
+    LayoutFramesOpen,
     LayoutSite,
     LayoutBuilding,
     LayoutPlotBoundary,
@@ -807,6 +812,15 @@ pub static ALL: &[Def] = &[
     d(C::LayoutCutout, "layout_cutout", tr_const!("Cutout"), I::Cutout)
         .toggle()
         .tip(tr_const!("Opening in the mounting plate / door: click two corners (round: in the properties)")),
+    d(C::LayoutPlatePlane, "layout_plate_plane", tr_const!("Plate on stand-offs"), I::PlatePlane)
+        .toggle()
+        .tip(tr_const!("A mounting plane on stand-offs: click the mounting plate or a wall of the cabinet in the 3D view (or the face shown) to put it in front of it, then drag its grips to move it")),
+    d(C::LayoutPartition, "layout_partition", tr_const!("Partition"), I::Partition)
+        .toggle()
+        .tip(tr_const!("A sheet that divides the cabinet: click a wall, the roof or the bottom in the 3D view (or the face shown) to put it parallel to it, then drag its grips to move it")),
+    d(C::LayoutSwingFrame, "layout_swing_frame", tr_const!("Swing frame"), I::SwingFrame)
+        .toggle()
+        .tip(tr_const!("A frame behind the door that swings out on its hinges: click the cabinet in the 3D view (or the face shown) to put it in, then drag its grips to move it")),
     d(C::LayoutRoutingPath, "layout_routing_path", tr_const!("Routing path"), I::RoutingPath)
         .toggle()
         .tip(tr_const!("Path for cables, tubes or wires over the plate: click the corners, double-click or Enter to finish")),
@@ -878,6 +892,9 @@ pub static ALL: &[Def] = &[
     d(C::LayoutWalls, "layout_walls", tr_const!("Walls"), I::Wall)
         .menu()
         .tip(tr_const!("Side walls, rear wall, roof and bottom seen from the outside: fans, cable glands, cutouts")),
+    d(C::LayoutPlanes, "layout_planes", tr_const!("Mounting planes"), I::Planes)
+        .menu()
+        .tip(tr_const!("Plates on stand-offs, partitions and swing frames inside the cabinet: show one of their sides or add a new one")),
     d(C::Layout3d, "layout_3d", tr_const!("3D view"), I::Cube).toggle(),
     d(C::LayoutWires, "layout_wires", tr_const!("Wires"), I::Wire).toggle(),
     d(C::LayoutDuctFill, "layout_duct_fill", tr_const!("Duct fill"), I::Duct).toggle().tip(tr_const!("Colour the cable ducts by their fill level")),
@@ -888,6 +905,9 @@ pub static ALL: &[Def] = &[
     d(C::LayoutDoorOpen, "layout_door_open", tr_const!("Door open"), I::Door)
         .toggle()
         .tip(tr_const!("Swing the enclosure door open or shut (door devices and their wires move with it); the angle is in the menu of a right click")),
+    d(C::LayoutFramesOpen, "layout_frames_open", tr_const!("Swing frames out"), I::Planes)
+        .toggle()
+        .tip(tr_const!("Swing the swing frames out of the open cabinet or back in: what is mounted on a frame turns with it, its wires up to the hinge")),
     d(C::LayoutSite, "layout_all_enclosures", tr_const!("All enclosures"), I::Eye)
         .toggle()
         .tip(tr_const!("Show all enclosures side by side at their places in the room")),
@@ -941,6 +961,9 @@ pub fn acts_in_layout_view(cmd: Cmd) -> bool {
             | C::LayoutDuct
             | C::LayoutBusbar
             | C::LayoutCutout
+            | C::LayoutPlatePlane
+            | C::LayoutPartition
+            | C::LayoutSwingFrame
             | C::LayoutRoutingPath
             | C::LayoutReservation
             | C::LayoutFloorPlan
@@ -960,6 +983,7 @@ pub fn acts_in_layout_view(cmd: Cmd) -> bool {
             | C::LayoutHeat
             | C::LayoutLineup
             | C::LayoutDoorOpen
+            | C::LayoutFramesOpen
             | C::LayoutSite
             | C::LayoutBuilding
             | C::LayoutHideFrontWalls

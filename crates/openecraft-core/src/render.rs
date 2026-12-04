@@ -1968,6 +1968,28 @@ pub fn draw_enclosure(
                 }
             }
         }
+        Face::Plane(id, _) => {
+            // The sheet of a mounting plane, the heads of its stand-offs and the hinges
+            // of a swing frame at its hinge edge.
+            d.rect(origin, origin + p(vw * k, vh * k), 0.0, Ink::Plate, true);
+            d.rect(origin, origin + p(vw * k, vh * k), 0.25, Ink::Frame, false);
+            if let Some(pl) = panel::plane(e, id) {
+                for q in panel::standoff_points(pl) {
+                    let at = panel::point_on_face(e, face, panel::face_point(e, pl.base, [q.x, q.y, pl.distance]));
+                    d.circle(tf(at[0], at[1]), panel::planes::STANDOFF_SIZE / 2.0 * k, 0.15, Ink::Frame, false);
+                }
+                if pl.kind == panel::PlaneKind::SwingFrame {
+                    // Where the hinge edge is on this side: the frame's x across the sheet.
+                    let [_, u, _, _] = panel::face_frame(e, face);
+                    let right = (pl.hinge == panel::DoorHinge::Right) == (u[0] > 0.0);
+                    let x = if right { vw } else { 0.0 };
+                    for y in [0.15, 0.85] {
+                        let hy = vh * y;
+                        d.rect(tf(x - 3.0, hy - 25.0), tf(x + 3.0, hy + 25.0), 0.25, Ink::Frame, false);
+                    }
+                }
+            }
+        }
         wall => {
             // The sheet, its mounting area inside the flanges (dashed) and, for walls
             // that are a separate component, the outline of that part.
@@ -1990,6 +2012,24 @@ pub fn draw_enclosure(
                 d.line(origin + p(0.0, vh * k), origin + p(vw * k, 0.0), 0.15, Ink::Frame, false);
                 d.text(origin + p(vw * k / 2.0, vh * k / 2.0), tr("bayed (open)"), 3.0 * k.max(0.2), Anchor::Center, VAnchor::Middle, Ink::Text);
             }
+            if wall == Face::Rear && panel::is_rack(e) {
+                // The rear rails of a rack with its units, as on its front.
+                use panel::rack::{panel_left_on, unit_top_on, RACK_OPENING, RACK_UNIT, RACK_WIDTH};
+                let n = panel::rack_units(e);
+                let (l, rail) = (panel_left_on(e, wall), (RACK_WIDTH - RACK_OPENING) / 2.0);
+                let (top, bottom) = (unit_top_on(e, wall, n, 1), unit_top_on(e, wall, 1, 1) + RACK_UNIT);
+                for x in [l, l + RACK_WIDTH - rail] {
+                    d.rect(tf(x, top), tf(x + rail, bottom), 0.25, Ink::Frame, false);
+                    for u in 1..n {
+                        let y = unit_top_on(e, wall, u, 1);
+                        d.line(tf(x, y), tf(x + rail, y), 0.1, Ink::Frame, false);
+                    }
+                }
+                for u in 1..=n {
+                    let y = unit_top_on(e, wall, u, 1) + RACK_UNIT / 2.0;
+                    d.text(tf(l - 4.0, y), &u.to_string(), RACK_UNIT * 0.4 * k, Anchor::Right, VAnchor::Middle, Ink::Text);
+                }
+            }
             if wall == Face::Bottom && e.build.gland_plate {
                 let g = 3.0 * e.flange();
                 if vw > 2.0 * g && vh > 2.0 * g {
@@ -1997,6 +2037,14 @@ pub fn draw_enclosure(
                 }
             }
         }
+    }
+    // The mounting planes in front of this face: their outlines (dashed) and names.
+    for pl in e.planes.iter().filter(|pl| pl.base == face) {
+        let (s, t) = (tf(pl.x, pl.y), tf(pl.x + pl.w, pl.y + pl.h));
+        for (u, v) in [(s, p(t.x, s.y)), (p(t.x, s.y), t), (t, p(s.x, t.y)), (p(s.x, t.y), s)] {
+            d.line(u, v, 0.25, Ink::Frame, true);
+        }
+        d.text(s + p(2.0 * k.max(0.2), 2.0 * k.max(0.2)), &pl.name, 3.0 * k.max(0.2), Anchor::Left, VAnchor::Top, Ink::Text);
     }
     // The restricted areas of the enclosure (its maker's data): placing areas hatched
     // rising, cut-out areas falling.
@@ -2426,7 +2474,7 @@ fn draw_mounting_page(d: &mut dyn Draw, prj: &Project, id: u64, frame: &crate::f
     let (x0, y0, x1, y1) = (a.min.x + 25.0, a.min.y + 12.0, a.max.x - 15.0, a.max.y - 22.0);
     // The mounting plate, then every other face that carries items (door, walls, roof,
     // bottom) side by side at one scale.
-    let faces: Vec<Face> = std::iter::once(Face::Plate).chain(Face::ALL.into_iter().filter(|f| *f != Face::Plate && e.items.iter().any(|i| i.face == *f))).collect();
+    let faces: Vec<Face> = std::iter::once(Face::Plate).chain(Face::ALL.into_iter().chain(panel::plane_faces(e)).filter(|f| *f != Face::Plate && e.items.iter().any(|i| i.face == *f))).collect();
     let gap = e.width * 0.25;
     let sizes: Vec<(f32, f32)> = faces.iter().map(|f| e.view_size(*f)).collect();
     let total_w = sizes.iter().map(|s| s.0).sum::<f32>() + gap * (faces.len() - 1) as f32;
@@ -2440,8 +2488,8 @@ fn draw_mounting_page(d: &mut dyn Draw, prj: &Project, id: u64, frame: &crate::f
         let o = p(x, origin.y);
         draw_enclosure(d, e, *f, false, o, k, &BTreeSet::new(), &BTreeSet::new(), prj);
         if faces.len() > 1 {
-            let title = if *f == Face::Door { tr("Door (front view)") } else { f.title() };
-            d.text(p(o.x + fw * k / 2.0, o.y - 3.0), title, 3.0, Anchor::Center, VAnchor::Bottom, Ink::Text);
+            let title = if *f == Face::Door { tr("Door (front view)").to_string() } else { e.face_title(*f) };
+            d.text(p(o.x + fw * k / 2.0, o.y - 3.0), &title, 3.0, Anchor::Center, VAnchor::Bottom, Ink::Text);
         }
         x += (fw + gap) * k;
     }

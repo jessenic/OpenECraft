@@ -13,7 +13,7 @@ use openecraft_core::model::Project;
 use openecraft_core::panel::roofs::{self, Ceiling, Lin, RoofFaceKind};
 use openecraft_core::panel::lightning::{self, LpsKind};
 use openecraft_core::panel::solar::{self, cabling::Lead};
-use openecraft_core::panel::{self, buildings as bld, stairs, Face, ItemKind, Opening, Role, SitePose, PLATE_MARGIN, PLATE_Z};
+use openecraft_core::panel::{self, buildings as bld, stairs, Face, ItemKind, Opening, Role, SitePose, PLATE_Z};
 use openecraft_core::parts::vec3::{self, add, cross, dot, norm, sub, V3};
 use openecraft_core::production::{self, EndPiece, EndShape};
 use openecraft_core::routing3d::bundles::{self, Channel, Way};
@@ -1146,7 +1146,7 @@ impl PanelUi {
         }
         self.selection.hash(&mut h);
         self.wire_index(an).hash(&mut h);
-        (self.show_wires, self.hide_ceiling, self.open_ducts, self.door_angle.to_bits()).hash(&mut h);
+        (self.show_wires, self.hide_ceiling, self.open_ducts, self.door_angle.to_bits(), self.frame_angle.to_bits()).hash(&mut h);
         (self.whole_site(), self.level_3d(), self.show_building, self.show_zones, self.open_walls).hash(&mut h);
         (self.hide_pv_modules, self.see_through_pv, self.selected_array, self.selected_earthing).hash(&mut h);
         self.selected_roof.map(|t| (t.building, t.roof)).hash(&mut h);
@@ -1240,8 +1240,22 @@ impl PanelUi {
             // under its middle.
             let leaves = panel::doors::leaves(e);
             let leaf_at = |x: f32| panel::doors::leaf_index(e, x);
-            let swing_dir = |li: usize, v: V3| door_swing_dir(&leaves[li], self.door_angle, v);
-            let swing = |li: usize, q: V3| door_swing(e, &leaves[li], self.door_angle, q);
+            // The swing frames of a cabinet turn like leaves about their own hinge edges,
+            // with what is mounted on them: a frame is counted after the leaves.
+            let frames: Vec<(u64, super::FrameHinge)> = e.planes.iter().filter(|pl| pl.kind == panel::PlaneKind::SwingFrame).map(|pl| (pl.id, super::frame_hinge(e, pl))).collect();
+            let frame_of = |face: Face| match face {
+                Face::Plane(id, _) => frames.iter().position(|f| f.0 == id).map(|i| leaves.len() + i),
+                _ => None,
+            };
+            // The hinge line of a frame in the view (y up): x and z as in the enclosure.
+            let swing_dir = |li: usize, v: V3| match li.checked_sub(leaves.len()) {
+                Some(f) => super::frame_swing_dir(frames[f].1, self.frame_angle, v),
+                None => door_swing_dir(&leaves[li], self.door_angle, v),
+            };
+            let swing = |li: usize, q: V3| match li.checked_sub(leaves.len()) {
+                Some(f) => super::frame_swing(frames[f].1, self.frame_angle, q),
+                None => door_swing(e, &leaves[li], self.door_angle, q),
+            };
             // The wires on the door, laid out with it open: the hinges of the leaves in the
             // view.
             let open = |li: usize, q: V3| door_swing(e, &leaves[li], DOOR_OPEN_ANGLE, q);
@@ -1379,7 +1393,9 @@ impl PanelUi {
                             let side = wall_side(&mut s, Face::Bottom, bx, false, false);
                             add_box(&mut s, 0, side, None, min, max, color, None, None, false);
                         }
-                        Role::MountingPlate | Role::Body | Role::RackRails => add_box(&mut s, 1, None, None, min, max, color, None, None, false),
+                        // The sheet of a swing frame turns with it.
+                        Role::Plane(id) => add_box(&mut s, 1, None, None, min, max, color, None, frame_of(Face::Plane(id, 0)), false),
+                        Role::MountingPlate | Role::Body | Role::RackRails | Role::Standoffs(_) => add_box(&mut s, 1, None, None, min, max, color, None, None, false),
                         Role::Plinth | Role::BayingKit => add_box(&mut s, 0, None, None, min, max, color, None, None, false),
                     }
                 }
@@ -1445,7 +1461,9 @@ impl PanelUi {
                     }
                 }
             }
-            let to3 = |x: f32, y: f32, z: f32| [PLATE_MARGIN + x, h - PLATE_MARGIN - y, PLATE_Z + z];
+            // Plate coordinates (y down, height above the plate) in the 3D view (y up).
+            let plate_z = e.mounting_z();
+            let to3 = |x: f32, y: f32, z: f32| up(e.plate_point(openecraft_core::geom::p(x, y), z));
             // A box (up coordinates) as seen in the view.
             let seen = |(lo, hi): (V3, V3)| bounds(&(0..8).map(|c| pose.apply([[lo[0], hi[0]][c & 1], [lo[1], hi[1]][c >> 1 & 1], [lo[2], hi[2]][c >> 2]])).collect::<Vec<V3>>());
             if !e.is_room() {
@@ -1459,7 +1477,7 @@ impl PanelUi {
             // (not the 19-inch parts of a rack: the cables run behind their panels).
             for it in e.items.iter().filter(|i| i.face == Face::Plate && matches!(i.kind, ItemKind::Device | ItemKind::Busbar | ItemKind::Accessory | ItemKind::Rail) && !panel::rack::is_rack_part(i)) {
                 let (lo, hi) = panel::item_box(e, it);
-                on_plates.push(seen(up_box(([lo[0], lo[1], lo[2].min(PLATE_Z)], hi))));
+                on_plates.push(seen(up_box(([lo[0], lo[1], lo[2].min(plate_z)], hi))));
             }
             for it in &e.items {
                 // Selected, at the end of the selected wire, with a problem or mounted:
@@ -1492,7 +1510,9 @@ impl PanelUi {
                     },
                 };
                 let on_door = it.face == Face::Door;
-                let door_leaf = on_door.then(|| panel::doors::leaf_of(e, it));
+                // What it turns with: its leaf of the door, or the swing frame it is on.
+                let door_leaf = if on_door { Some(panel::doors::leaf_of(e, it)) } else { frame_of(it.face) };
+                let turns = door_leaf.is_some();
                 let leaf = door_leaf.unwrap_or(0);
                 // A rail, duct or busbar over the joint between two leaves is cut there:
                 // each piece opens with its own leaf.
@@ -1507,6 +1527,9 @@ impl PanelUi {
                     xs.push(max[0]);
                     xs.windows(2).map(|w| ([w[0], min[1], min[2]], [w[1], max[1], max[2]], Some(leaf_at((w[0] + w[1]) / 2.0)))).collect()
                 };
+                // On a frame that is swung out: the openings of its connection points are
+                // left out (they are drawn where the frame is when it is in).
+                let swung = turns && !on_door && self.frame_angle.abs() > 1e-4;
                 let (b0, b1) = panel::item_box(e, it);
                 let (min, max) = if it.kind == ItemKind::Cutout && it.face == Face::Plate {
                     // Dark patch just in front of the plate.
@@ -1523,7 +1546,7 @@ impl PanelUi {
                     let corners: Vec<V3> = (0..8)
                         .map(|c| {
                             let q = [if c & 1 == 0 { min[0] } else { max[0] }, if c & 2 == 0 { min[1] } else { max[1] }, if c & 4 == 0 { min[2] } else { max[2] }];
-                            pose.apply(if on_door { swing(leaf_of_x(q[0]), q) } else { q })
+                            pose.apply(if turns { swing(leaf_of_x(q[0]), q) } else { q })
                         })
                         .collect();
                     s.objects.push(bounds(&corners));
@@ -1531,7 +1554,7 @@ impl PanelUi {
                     // A panel of the field grid is hollow (wires run behind its cover), so
                     // is a frame joining two enclosures.
                     let hollow = panel::fit::is_insert(prj, it) || panel::fit::at_opening(prj, e, it);
-                    exact.push(!on_door && (pose.angle.sin() * pose.angle.cos()).abs() < 1e-4 && !hollow);
+                    exact.push(!turns && (pose.angle.sin() * pose.angle.cos()).abs() < 1e-4 && !hollow);
                     s.objects.len() - 1
                 });
                 // Devices with a 3D model in their part are drawn with it instead of a box,
@@ -1552,7 +1575,7 @@ impl PanelUi {
                             (None, Some([r, g, b])) => Color32::from_rgb(r, g, b),
                             _ => base,
                         };
-                        let w = tri.map(up).map(|q| if on_door { swing(leaf, q) } else { q });
+                        let w = tri.map(up).map(|q| if turns { swing(leaf, q) } else { q });
                         let n = norm(cross(sub(w[1], w[0]), sub(w[2], w[0])));
                         if n == [0.0; 3] {
                             continue; // no area
@@ -1567,7 +1590,9 @@ impl PanelUi {
                         let pts: Vec<V3> = s.faces[first..].iter().flat_map(|f| f.pts).collect();
                         s.objects[o] = bounds(&pts);
                     }
-                    openings(&mut s, prj, e, it, &pose, obj, k, &lit);
+                    if !swung {
+                        openings(&mut s, prj, e, it, &pose, obj, k, &lit);
+                    }
                     continue;
                 }
                 // Cable ducts of a cabinet: slotted walls and the cover.
@@ -1609,7 +1634,7 @@ impl PanelUi {
                         for (min, max, door_leaf) in pieces(min, max) {
                             add_box(&mut s, EQUIPMENT, None, obj, min, max, highlight.unwrap_or(Color32::from_rgb(r, g, b)), Some(it.id), door_leaf, false);
                         }
-                        if let (true, false, Some(duct)) = (finger, on_door, obj) {
+                        if let (true, false, Some(duct)) = (finger, turns, obj) {
                             let corners: Vec<V3> = (0..8).map(|c| pose.apply([[min[0], max[0]][c & 1], [min[1], max[1]][c >> 1 & 1], [min[2], max[2]][c >> 2]])).collect();
                             fingers.push((duct, first..s.faces.len(), bounds(&corners)));
                         }
@@ -1627,7 +1652,9 @@ impl PanelUi {
                 for (min, max, door_leaf) in pieces(min, max) {
                     add_box(&mut s, layer, side, obj, min, max, base, Some(it.id), door_leaf, decal);
                 }
-                openings(&mut s, prj, e, it, &pose, obj, k, &lit);
+                if !swung {
+                    openings(&mut s, prj, e, it, &pose, obj, k, &lit);
+                }
             }
             // The drives on the floor: shafts and couplings, pulleys and belts, gear
             // cases; picked as their machine.
@@ -1662,7 +1689,7 @@ impl PanelUi {
                 .filter(|i| i.face == Face::Plate && matches!(i.kind, ItemKind::Device | ItemKind::Busbar | ItemKind::Accessory | ItemKind::Rail))
                 .map(|i| {
                     let (lo, hi) = up_box(panel::item_box(e, i));
-                    (i.id, ([lo[0], lo[1], lo[2].min(PLATE_Z)], hi))
+                    (i.id, ([lo[0], lo[1], lo[2].min(plate_z)], hi))
                 })
                 .collect();
             let in_cable = |w: &panel::RoutedWire| !w.cable.is_empty() && an.routing.item(&w.cable).is_some_and(|c| c.routed());
@@ -1682,7 +1709,7 @@ impl PanelUi {
                 // door swings with it (and how far each point turns with the door).
                 let door_end = |at: V3, route: &Option<panel::Route>, plate: Option<&openecraft_core::geom::P>, z: f32| -> (Vec<V3>, Vec<(f32, usize)>) {
                     let (Some(q), Some(route)) = (plate, route) else { return (Vec::new(), Vec::new()) };
-                    let (path, n) = panel::door_path(e, at, route, [PLATE_MARGIN + q.x, PLATE_MARGIN + q.y, PLATE_Z + z]);
+                    let (path, n) = panel::door_path(e, at, route, e.plate_point(*q, z));
                     let leaf = leaf_at(at[0]);
                     path.into_iter().enumerate().map(|(i, v)| if i < n { (open(leaf, up(v)), (1.0, leaf)) } else { (up(v), (0.0, leaf)) }).unzip()
                 };
@@ -1694,6 +1721,13 @@ impl PanelUi {
                     let at = passage(q);
                     [at, [at[0] + inward * lead, at[1], at[2]]]
                 };
+                // From the door to a mounting plane: its way in the cabinet as it was routed
+                // through the space (from where it comes onto the mounting plate).
+                let in_space: Option<Vec<V3>> = openecraft_core::routing3d::door_to_plane(&prj.layout, wire)
+                    .then(|| an.routing.item(&openecraft_core::routing3d::wire_key(wire)))
+                    .flatten()
+                    .filter(|it| it.routed() && it.points.len() >= 2)
+                    .map(|it| self.swung_with_frames(prj, &pos, it, &it.points, (true, true)).iter().map(|q| up(vec3::sub(*q, pos[k]))).collect());
                 // Each stretch with the axes of the openings it leaves (zero: none) and whether
                 // it starts and ends at a connection point.
                 let paths: Vec<WireStretch> = match wire.door {
@@ -1712,10 +1746,31 @@ impl PanelUi {
                         .enumerate()
                         .filter(|(_, s)| s.0 == k)
                         .map(|(i, (_, route, entry, exit))| {
+                            // Along the door and over its hinge to the mounting plate, then
+                            // as routed to the plane (or the other way round).
+                            if let Some(space) = &in_space {
+                                let (mut v, mut shares) = match a {
+                                    Some(a) => door_end(a, &wire.door_routes.0, route.points.first(), 5.0),
+                                    None => (Vec::new(), Vec::new()),
+                                };
+                                match (a, b) {
+                                    (Some(_), _) => v.extend(space.iter().skip(1).copied()),
+                                    (None, Some(b)) => {
+                                        v.extend(space.iter().skip(1).rev().copied());
+                                        let (end, end_shares) = door_end(b, &wire.door_routes.1, route.points.last(), 5.0);
+                                        shares.resize(v.len(), (0.0, 0));
+                                        v.extend(end.into_iter().rev());
+                                        shares.extend(end_shares.into_iter().rev());
+                                    }
+                                    (None, None) => {}
+                                }
+                                shares.resize(v.len(), (0.0, 0));
+                                return (i, v, shares, [[0.0; 3]; 2], [true; 2]);
+                            }
                             // In the ducts at half their depth; without them on the plate, a short
                             // jumper between two connection points at their height.
                             let jumper = match (entry, exit, a, b, wire.terminals) {
-                                (None, None, None, None, (Some(s), Some(t))) if !route.via_ducts && route.plate_length < JUMPER => Some(s[2].min(t[2]) - PLATE_Z),
+                                (None, None, None, None, (Some(s), Some(t))) if !route.via_ducts && route.plate_length < JUMPER => Some(s[2].min(t[2]) - plate_z),
                                 _ => None,
                             };
                             // A jumper on the plate runs over the rails.
@@ -1800,7 +1855,7 @@ impl PanelUi {
                         false => Vec::new(),
                     };
                     let (rest, below) = match on_plate {
-                        true => (pose.turn([0.0, 0.0, 1.0]), path.iter().map(|q| q[2] - PLATE_Z).fold(f32::INFINITY, f32::min) - diameter / 2.0 - super::routing_ui::PLATE_CLEAR),
+                        true => (pose.turn([0.0, 0.0, 1.0]), path.iter().map(|q| q[2] - plate_z).fold(f32::INFINITY, f32::min) - diameter / 2.0 - super::routing_ui::PLATE_CLEAR),
                         false => ([0.0; 3], f32::INFINITY),
                     };
                     let ends = [0, 1].map(|k| if connected[k] { end[k].clone() } else { EndLook::default() });
@@ -1866,10 +1921,13 @@ impl PanelUi {
                     let leaf = panel::doors::leaf_of(e, it);
                     (swing(leaf, up([(b0[0] + b1[0]) / 2.0, (b0[1] + b1[1]) / 2.0, b1[2] + 2.5])), swing_dir(leaf, [0.0, 0.0, 1.0]))
                 } else {
-                    // The side facing into the enclosure.
+                    // The side facing into the enclosure; on a swing frame where the frame is.
                     let n = panel::face_frame(e, it.face)[3];
                     let q = panel::face_point(e, it.face, [it.x + it.w / 2.0, it.y + it.h / 2.0, it.z + it.d]);
-                    (up(q), [n[0], -n[1], n[2]])
+                    match frame_of(it.face) {
+                        Some(f) => (swing(f, up(q)), swing_dir(f, [n[0], -n[1], n[2]])),
+                        None => (up(q), [n[0], -n[1], n[2]]),
+                    }
                 };
                 s.labels.push(SceneLabel { at: pose.apply(front), normal: pose.turn(normal), size: it.w.min(it.h), tag: it.tag.clone(), warning: false });
             }

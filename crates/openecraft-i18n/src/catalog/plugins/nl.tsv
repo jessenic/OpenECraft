@@ -3,6 +3,7 @@
 1: the upper / left end of the line goes across to the right / lower arm · 2: to the left / upper arm (default 2)	1: het bovenste / linker uiteinde van de lijn gaat dwars naar de rechter / onderste arm · 2: naar de linker / bovenste arm (standaard 2)
 A cable definition needs a start and an end point	Een kabeldefinitie heeft een begin- en een eindpunt nodig
 A copper bar needs at least one segment	Een koperrail heeft minimaal één segment nodig
+A mounting plane cannot be parallel to {}	Een montagevlak kan niet evenwijdig zijn aan {}
 A new formula {} needs its formula	Een nieuwe formule {} heeft een formule nodig
 A page named {} already exists	Er bestaat al een pagina met de naam {}
 A page needs a name	Een pagina heeft een naam nodig
@@ -23,6 +24,7 @@ Adds a cable gland of its size for every cable that leaves an enclosure and find
 Adds a cable passage to the right neighbour: round cutouts facing each other in both side walls; wires between the enclosures run through it	Voegt een kabeldoorvoer naar de rechterbuur toe: ronde uitsparingen tegenover elkaar in beide zijwanden; draden tussen de behuizingen lopen erdoorheen
 Adds a configurator rule: insert a page macro when the condition holds	Voegt een configuratorregel toe: een paginamacro invoegen als aan de voorwaarde is voldaan
 Adds a control point to the route of a wire, cable or tube where it runs nearest to the point given: the route is led through its control points, keeping its bend radius and clear of everything	Voegt een steunpunt toe aan de route van een draad, kabel of buis waar die het dichtst bij het opgegeven punt loopt: de route loopt via zijn steunpunten, houdt zijn buigradius en blijft vrij van alles
+Adds a mounting plane to a cabinet: a plate on stand-offs, a partition or a swing frame that carries devices, rails and cable ducts on both sides (faces plane1a, plane1b, ...)	Voegt een montagevlak toe aan een kast: een plaat op afstandsbouten, een scheidingswand of een zwenkframe dat aan beide zijden apparaten, rails en kabelgoten draagt (vlakken plane1a, plane1b, ...)
 Adds a node of the field route network (junction, penetration, where an enclosure or device is reached)	Voegt een knooppunt van het tracénetwerk toe (aftakking, doorvoer, punt waar een behuizing of apparaat wordt bereikt)
 Adds a page	Voegt een pagina toe
 Adds a planned device to a segment or changes it	Voegt een gepland apparaat aan een segment toe of wijzigt het
@@ -118,6 +120,7 @@ Changes position, face, fastening or anchors of a panel item	Wijzigt positie, vl
 Changes the device, connection and terminal tables	Wijzigt de apparaat-, verbindings- en klemtabellen
 Changes the level of a kind of message (code as shown by check)	Wijzigt het niveau van een soort melding (code zoals weergegeven door check)
 Changes the name and description of the open project as a template (save_project_template saves it)	Wijzigt de naam en beschrijving van het geopende project als sjabloon (save_project_template slaat hem op)
+Changes the name, place, size, kind or parts of a mounting plane; what is mounted on it moves with it	Wijzigt de naam, plaats, grootte, soort of artikelen van een montagevlak; wat erop gemonteerd is, gaat mee
 Changes the properties of a wire	Wijzigt de eigenschappen van een draad
 Changes the system, size and components of an enclosure (plinth, bayed sides, gland plate); anchored items follow	Wijzigt het systeem, het formaat en de componenten van een behuizing (sokkel, gekoppelde zijden, wartelplaat); verankerde elementen volgen
 Check {} failed: {}	Controle {} mislukt: {}
@@ -244,6 +247,7 @@ Distance between power and signal or fluid in mm	Afstand tussen vermogen en sign
 Distance from devices, rails and busbars in mm	Afstand tot apparaten, rails en stroomrails in mm
 Distance from row to row on a flat roof or freestanding in mm (0: free of shade in winter)	Afstand van rij tot rij op een plat dak of vrijstaand in mm (0: in de winter schaduwvrij)
 Distance from the face in mm (rails: standoff height)	Afstand tot het vlak in mm (rails: afstandshoogte)
+Distance from the face it is parallel to in mm (the length of the stand-offs)	Afstand tot het vlak waaraan het evenwijdig is, in mm (de lengte van de afstandsbouten)
 Distance in X (mm)	Afstand in X (mm)
 Distance in Y (mm)	Afstand in Y (mm)
 Distance of devices to cable ducts	Afstand van apparaten tot kabelgoten
@@ -271,6 +275,7 @@ Earth electrode: its name	Aardelektrode: de naam
 Earth rod: its length, mm (default 3000)	Aardpen: de lengte, mm (standaard 3000)
 Earth rod: x of its place in the floor plan of the building, mm	Aardpen: x van de plaats in de plattegrond van het gebouw, mm
 Earth rod: z of its place in the floor plan of the building, mm	Aardpen: z van de plaats in de plattegrond van het gebouw, mm
+Edge a swing frame is hinged at, seen from the front: left or right	Rand waaraan een zwenkframe scharniert, van voren gezien: left of right
 Edge length of the routing grid in mm	Randlengte van het routeringsraster in mm
 Edge the door is hinged at, seen from the front: left or right	Rand waaraan de deur scharniert, van voren gezien: left of right
 Electrical device tags separated by commas or blanks (empty = remove the links)	Aanduidingen van elektrische apparaten, gescheiden door komma's of spaties (leeg = koppelingen verwijderen)
@@ -297,8 +302,9 @@ Explain a page	Pagina uitleggen
 Explains the circuits and devices of a page	Legt de stroomkringen en apparaten van een pagina uit
 Export name as shown by list_exports	Exportnaam zoals weergegeven door list_exports
 Exports the project in a format of list_exports; binary formats (dwg, jt) need an output file	Exporteert het project in een indeling van list_exports; binaire indelingen (dwg, jt) vereisen een uitvoerbestand
+Face the plane is parallel to: plate, left, right, rear, roof or bottom (a swing frame: plate)	Vlak waaraan het montagevlak evenwijdig is: plate, left, right, rear, roof of bottom (een zwenkframe: plate)
 Face: plate, door, left, right, rear, roof or bottom	Vlak: plate, door, left, right, rear, roof of bottom
-Face: plate, door, left, right, rear, roof or bottom; door_left and door_right for the leaves of a double door	Vlak: plate, door, left, right, rear, roof of bottom; door_left en door_right voor de vleugels van een dubbele deur
+Face: plate, door, left, right, rear, roof or bottom; door_left and door_right for the leaves of a double door; plane1, plane2, ... for the sheets of the mounting planes	Vlak: plate, door, left, right, rear, roof of bottom; door_left en door_right voor de vleugels van een dubbele deur; plane1, plane2, ... voor de platen van de montagevlakken
 Field plan: nodes, segments, outlines, routes, bonds and accessories	Veldplan: knooppunten, segmenten, contouren, tracés, potentiaalvereffening en toebehoren
 Figure	Kengetal
 File to write (xlsx)	Te schrijven bestand (xlsx)
@@ -434,6 +440,7 @@ Largest difference between hole and tool, mm	Grootste verschil tussen gat en ger
 Leaves of a double door: their widths from the left, e.g. 275 + 525 (with left or right after a width for its hinge), or their number for leaves of equal width; empty or 1 for one leaf	Vleugels van een dubbele deur: hun breedtes van links, bijv. 275 + 525 (met left of right na een breedte voor zijn scharnier), of hun aantal voor even brede vleugels; leeg of 1 voor één vleugel
 Left edge from the left end of the wall (seen from inside) in mm	Linkerrand vanaf het linkereinde van de wand (gezien van binnen) in mm
 Left edge in mm	Linkerrand in mm
+Left edge in the coordinates of the face it is parallel to, mm	Linkerrand in de coördinaten van het vlak waaraan het evenwijdig is, mm
 Left edge on the face in mm	Linkerrand op het vlak in mm
 Left edge on the mounting plate in mm	Linkerrand op de montageplaat in mm
 Left side bayed (no side panel)	Linkerzijde gekoppeld (geen zijwand)
@@ -478,6 +485,7 @@ Lists the hoses and pipes (connections between fluid ports) with medium, nominal
 Lists the items of the panel layout in mounting order with place, size, part and mounting state	Toont de elementen van de kastlay-out in montagevolgorde met plaats, afmeting, artikel en montagestatus
 Lists the labeling schemes for marking programs (built-in and of the project) and the selected one	Toont de markeringsschema's voor markeringsprogramma's (ingebouwd en van het project) en het geselecteerde schema
 Lists the letter-code classes with the letters of their symbols and their code in the project's scheme	Toont de lettercodeklassen met de letters van hun symbolen en hun code in het schema van het project
+Lists the mounting planes of the cabinets with their faces, sheets and stand-offs	Toont de montagevlakken van de kasten met hun vlakken, platen en afstandsbouten
 Lists the page templates (built-in and the project's own)	Geeft een lijst van de paginasjablonen (ingebouwd en die van het project)
 Lists the pages of the project	Geeft een lijst van de pagina's van het project
 Lists the placement schemes with their properties and the number of symbols using them	Toont de plaatsingsschema's met hun eigenschappen en het aantal symbolen dat ze gebruikt
@@ -543,6 +551,7 @@ Middle of the PV array in the floor plan of the building (freestanding: in the p
 Milling feed, mm/min	Freesvoeding, mm/min
 Mirror the symbol	Het symbool spiegelen
 Mounting height above the floor in mm (default: that of the part)	Montagehoogte boven de vloer in mm (standaard: die van het artikel)
+Mounting plane: its name or its number in the cabinet (1 is the first)	Montagevlak: de naam of het nummer in de kast (1 is het eerste)
 Mounting plate size as width and height; empty object restores the centred plate	Grootte van de montageplaat als breedte en hoogte; een leeg object herstelt de gecentreerde plaat
 Mounting size must contain a positive width and height	De montagegrootte moet een positieve breedte en hoogte bevatten
 Moves a control point of the route of a wire, cable or tube; the routing reports an error where the route cannot be led through it	Verplaatst een steunpunt van de route van een draad, kabel of buis; de routering meldt een fout waar de route er niet doorheen kan
@@ -564,6 +573,7 @@ Name of the customer rule set to remove	Naam van de te verwijderen klantspecifie
 Name of the frame	Naam van het kader
 Name of the machine	Naam van de machine
 Name of the main earthing terminal	Naam van de hoofdaardrail
+Name of the mounting plane	Naam van het montagevlak
 Name of the page	Naam van de pagina
 Name of the placeholder, e.g. POWER_KW for {POWER_KW}: letters, digits and _	Naam van de tijdelijke aanduiding, bijv. POWER_KW voor {POWER_KW}: letters, cijfers en _
 Name of the prompt	Naam van de prompt
@@ -712,6 +722,7 @@ Part number of the carrier (per metre)	Artikelnummer van de kabeldrager (per met
 Part number of the conductor (per metre)	Artikelnummer van de geleider (per meter)
 Part number of the downstream device	Artikelnummer van het nageschakelde apparaat
 Part number of the hose / tube / pipe	Artikelnummer van de slang / buis / pijpleiding
+Part number of the stand-offs of a plate; empty: the stand-off of the catalog as long as the distance	Artikelnummer van de afstandsbouten van een plaat; leeg: de afstandsbout uit de catalogus met de lengte van de afstand
 Part number of the upstream device	Artikelnummer van het voorgeschakelde apparaat
 Part number, e.g. GEN.LMP-GN-24	Artikelnummer, bijv. GEN.LMP-GN-24
 Part number, e.g. GEN.SOCKET-F-UP, GEN.SW-ONOFF-UP, GEN.LAMP-CEILING-LED, GEN.JBOX-UP, GEN.SOCKET-CEE-16-5P	Artikelnummer, bijv. GEN.SOCKET-F-UP, GEN.SW-ONOFF-UP, GEN.LAMP-CEILING-LED, GEN.JBOX-UP, GEN.SOCKET-CEE-16-5P
@@ -818,6 +829,7 @@ Remove the scheme from the project	Het schema uit het project verwijderen
 Remove unused definitions (default: false)	Ongebruikte definities verwijderen (standaard: false)
 Removes a control point of the route of a wire, cable or tube, or all of them	Verwijdert een steunpunt van de route van een draad, kabel of buis, of alle
 Removes a copper bar	Verwijdert een koperrail
+Removes a mounting plane with everything mounted on it	Verwijdert een montagevlak met alles wat erop gemonteerd is
 Removes a node (with its segments and places), segment, place, outline, bonding conductor or accessory	Verwijdert een knooppunt (met zijn segmenten en plaatsingen), segment, plaatsing, contour, vereffeningsleider of toebehoren
 Removes a parameter or formula of the template	Verwijdert een parameter of formule van de sjabloon
 Removes a planned device from a segment	Verwijdert een gepland apparaat uit een segment
@@ -931,6 +943,7 @@ Shows the rules of the 3D routing and changes those given: grid, clearance, free
 Shows the rules of the field cable planning and changes those given	Toont de regels van de veldkabelplanning en wijzigt de opgegeven regels
 Shows the settings of the project check: checks switched off, changed message levels and accepted messages	Toont de instellingen van de projectcontrole: uitgeschakelde controles, gewijzigde meldingsniveaus en geaccepteerde meldingen
 Side of the plug the cable leaves: socket or pin (default: socket)	Zijde van de connector waar de kabel vertrekt: socket of pin (standaard: socket)
+Side of the rack the part is mounted from: front (default) or rear (on the rear rails)	Zijde van het rack van waaruit het onderdeel wordt gemonteerd: front (standaard) of rear (op de achterste profielen)
 Side the connection comes from: left, right, up or down (default up)	Zijde waar de verbinding vandaan komt: left, right, up of down (standaard up)
 Single-line diagrams	Eenlijnschema's
 Single-line pages and their multi-line counterparts	Eenlijnige pagina's en hun meerlijnige tegenhangers
@@ -1043,6 +1056,7 @@ Title block of the pages with this frame that do not choose one; empty: the proj
 Title block to start from when it is new (default: Standard)	Titelblok om van uit te gaan als het nieuw is (standaard: Standard)
 Tools, e.g. D4.2 T1; M5 T21; F10 T30; R22.5 T101; Q92x92 T120	Gereedschappen, bijv. D4.2 T1; M5 T21; F10 T30; R22.5 T101; Q92x92 T120
 Top edge in mm	Bovenrand in mm
+Top edge in the coordinates of the face it is parallel to, mm	Bovenrand in de coördinaten van het vlak waaraan het evenwijdig is, mm
 Top edge on the face in mm	Bovenrand op het vlak in mm
 Top edge on the mounting plate in mm	Bovenrand op de montageplaat in mm
 Translated line	Vertaalde regel
@@ -1079,6 +1093,7 @@ Unknown insulation: {}	Onbekende isolatie: {}
 Unknown jump style: {}	Onbekende sprongstijl: {}
 Unknown jumper kind: {}	Onbekende brugsoort: {}
 Unknown jumping wire: {}	Onbekende springende draad: {}
+Unknown kind of mounting plane: {}	Onbekende soort montagevlak: {}
 Unknown kind: {}	Onbekende soort: {}
 Unknown labels: {}	Onbekende labels: {}
 Unknown level: {}	Onbekend niveau: {}
@@ -1106,6 +1121,7 @@ Unknown segment: {}	Onbekend segment: {}
 Unknown separator: {}	Onbekend scheidingsteken: {}
 Unknown setting: {}	Onbekende instelling: {}
 Unknown shield ends: {}	Onbekende afschermingsuiteinden: {}
+Unknown side of a rack: {} (front or rear)	Onbekende zijde van een rack: {} (front of rear)
 Unknown side {} (socket or pin)	Onbekende zijde {} (socket of pin)
 Unknown side: {}	Onbekende zijde: {}
 Unknown state: {}	Onbekende status: {}
@@ -1192,7 +1208,9 @@ node, segment, place, outline, bond or accessory	node, segment, place, outline, 
 numbers or letters	numbers of letters
 parallel (on roof hooks), tilted or east_west (flat roofs); freestanding: ground (on posts)	parallel (op dakhaken), tilted (schuin) of east_west (oost-west, platte daken); vrijstaand: ground (op palen)
 per_section (default: a number once per section) or per_designation (&EFS/1 and &EMA/1)	per_section (standaard: een nummer eenmaal per sectie) of per_designation (&EFS/1 en &EMA/1)
+plate (on stand-offs), partition or swing_frame	plate (op afstandsbouten), partition of swing_frame
 plate, door, left, right, rear, roof or bottom	plate, door, left, right, rear, roof of bottom
+plate, door, left, right, rear, roof, bottom or a side of a mounting plane (plane1a, plane1b)	plate, door, left, right, rear, roof, bottom of een zijde van een montagevlak (plane1a, plane1b)
 plug_in, saddle or wire	plug_in, saddle of wire
 profinet, ethercat, ethernet_ip, profibus_dp, modbus_tcp or canopen	profinet, ethercat, ethernet_ip, profibus_dp, modbus_tcp of canopen
 project, page, device, function, terminal, plc or cable	project, page, device, function, terminal, plc of cable
@@ -1217,6 +1235,7 @@ z of the foot of the rod in the floor plan of the building, mm	z van de voet van
 {} exists already: pass merge to make both one identifier	{} bestaat al: geef merge op om beide tot één aanduiding samen te voegen
 {} has no enclosure bayed to its right side	Aan de rechterzijde van {} is geen behuizing gekoppeld
 {} has no enclosure system; give one	{} heeft geen behuizingssysteem; geef er een op
+{} has no mounting plane {}	{} heeft geen montagevlak {}
 {} is a built-in frame; give the frame a new name	{} is een ingebouwd kader; geef het kader een nieuwe naam
 {} is a built-in title block; give the title block a new name	{} is een ingebouwd titelblok; geef het titelblok een nieuwe naam
 {} is a room already	{} is al een ruimte

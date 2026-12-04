@@ -86,6 +86,9 @@ Closed	Закрыт
 Cloudflare Access did not issue a token ({})	Cloudflare Access не выдал токен ({})
 Cloudflare Access did not register OpenECraft ({})	Cloudflare Access не зарегистрировал OpenECraft ({})
 Cloudflare Access refused the sign-in: {}	Cloudflare Access отклонил вход: {}
+Compact	Сжать
+Compact database	Сжать базу данных
+Compact database…	Сжать базу данных…
 Complete power units	Комплектные агрегаты
 Components: {}	Компоненты: {}
 Compressed air filters	Фильтры сжатого воздуха
@@ -357,7 +360,6 @@ Part (target)	Изделие (цель)
 Part files (documents, images, models, macros)	Файлы изделия (документы, изображения, модели, макросы)
 Part {} exists already	Изделие {} уже существует
 Part {} not found	Артикул {} не найден
-Partition	Разделительная пластина
 Parts import failed: {}	Ошибка импорта изделий: {}
 Parts per catalog	Изделия по каталогам
 Parts per manufacturer	Изделия по производителям
@@ -419,8 +421,10 @@ Registration	Регистрация
 Reject the registration of {}? The account is deleted.	Отклонить регистрацию {}? Учётная запись будет удалена.
 Remove logo	Удалить логотип
 Remove the file from the part	Удалить файл из изделия
+Remove the history entries beyond the limits of the server and compact the database? The removed versions cannot be restored; with a large database this takes a few minutes.	Удалить записи истории сверх ограничений сервера и сжать базу данных? Удалённые версии нельзя восстановить; для большой базы данных это займёт несколько минут.
 Remove the logo	Удалить логотип
 Removed from the server	Удалено с сервера
+Removes the history entries beyond the limits of the server and the files nothing uses any more, and gives the free space back	Удаляет записи истории сверх ограничений сервера и больше не используемые файлы и освобождает место
 Repeat password	Повторите пароль
 Replace the roles and grants with those of the file?	Заменить роли и назначения данными из файла?
 Replaced by {}	Заменено на {}

@@ -88,6 +88,7 @@ Collision class	Kollisionsklass
 Colour	Färg
 Comment	Kommentar
 Commercial data	Kommersiella data
+Compacting the database…	Komprimerar databasen…
 Company	Företag
 Component	Enskild del
 Components (assembly)	Komponenter (byggrupp)
@@ -457,6 +458,7 @@ Part number	Artikelnummer
 Part number already exists	Artikelnumret finns redan
 Part picture	Artikelbild
 Part {}	Artikel {}
+Partition	Skiljevägg
 Parts	Artiklar
 Parts (CSV, JSON, BMEcat, EPLAN XML, EDZ, ZIP)	Artiklar (CSV, JSON, BMEcat, EPLAN XML, EDZ, ZIP)
 Passed	Godkänd
@@ -472,6 +474,8 @@ Pin layout: {}	Stiftlayout: {}
 Pin side	Stiftsida
 Place	Plats
 Placement scheme	Placeringsschema
+Plate on stand-offs	Plåt på distanser
+Plate standoff	Plåtdistans
 Plinth	Sockel
 Plot	Tomt
 Plot frame	Ritningsram
@@ -556,6 +560,7 @@ Remove the boundary	Ta bort gränsen
 Remove the level	Ta bort nivån
 Remove the lightning protection system	Ta bort åskskyddet
 Remove the reference point	Ta bort referenspunkten
+Removed {} history entries and {} files; the database has {} MB instead of {} MB	Tog bort {} historikposter och {} filer; databasen är {} MB i stället för {} MB
 Rename the devices whose letters do not fit the scheme	Döp om apparaterna vars bokstäver inte passar schemat
 Repair	Reparation
 Report	Rapport
@@ -640,6 +645,7 @@ Socket side	Hylssida
 Solenoid not linked	Magnetspole inte länkad
 Sort by	Sortera efter
 Source	Källa
+Stand-offs	Distanser
 Standard	Standard
 Start	Start
 Start page	Startsida
@@ -657,6 +663,7 @@ Summary	Sammanfattning
 Supplier	Leverantör
 Supply	Försörjning
 Supply system	Matningsnät
+Swing frame	Svängram
 Symbol	Symbol
 Symbol key	Symbolnyckel
 Symbolic address	Symbolisk adress
@@ -784,6 +791,7 @@ the file exists already	filen finns redan
 this is a folder	detta är en mapp
 yes	ja
 {} ({})	{} ({})
+{} already has a mounting plane {}	{} har redan ett monteringsplan {}
 {} circuits	{} kretsar
 {} does not stand on the floor: choose a part marked for floor mounting	{} står inte på golvet: välj en artikel som är märkt för golvmontage
 {} exists already	{} finns redan

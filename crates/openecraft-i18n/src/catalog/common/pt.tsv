@@ -88,6 +88,7 @@ Collision class	Classe de colisão
 Colour	Cor
 Comment	Comentário
 Commercial data	Dados comerciais
+Compacting the database…	Compactando o banco de dados…
 Company	Empresa
 Component	Componente
 Components (assembly)	Componentes (conjunto)
@@ -457,6 +458,7 @@ Part number	Número da peça
 Part number already exists	O número da peça já existe
 Part picture	Imagem da peça
 Part {}	Peça {}
+Partition	Divisória
 Parts	Peças
 Parts (CSV, JSON, BMEcat, EPLAN XML, EDZ, ZIP)	Peças (CSV, JSON, BMEcat, EPLAN XML, EDZ, ZIP)
 Passed	Aprovado
@@ -472,6 +474,8 @@ Pin layout: {}	Disposição dos pinos: {}
 Pin side	Lado do pino
 Place	Posição
 Placement scheme	Esquema de posicionamento
+Plate on stand-offs	Placa sobre espaçadores
+Plate standoff	Espaçador de placa
 Plinth	Base
 Plot	Terreno
 Plot frame	Moldura de plotagem
@@ -556,6 +560,7 @@ Remove the boundary	Remover o limite
 Remove the level	Remover o nível
 Remove the lightning protection system	Remover o SPDA
 Remove the reference point	Remover o ponto de referência
+Removed {} history entries and {} files; the database has {} MB instead of {} MB	{} entradas de histórico e {} arquivos removidos; o banco de dados tem {} MB em vez de {} MB
 Rename the devices whose letters do not fit the scheme	Renomear os dispositivos cujas letras não estão de acordo com o esquema
 Repair	Reparo
 Report	Relatório
@@ -640,6 +645,7 @@ Socket side	Lado do soquete
 Solenoid not linked	Solenoide não vinculado
 Sort by	Classificar por
 Source	Origem
+Stand-offs	Espaçadores
 Standard	Norma
 Start	Início
 Start page	Página inicial
@@ -657,6 +663,7 @@ Summary	Resumo
 Supplier	Fornecedor
 Supply	Abastecimento
 Supply system	Rede de alimentação
+Swing frame	Quadro basculante
 Symbol	Símbolo
 Symbol key	Chave do símbolo
 Symbolic address	Endereço simbólico
@@ -784,6 +791,7 @@ the file exists already	o arquivo já existe
 this is a folder	isto é uma pasta
 yes	sim
 {} ({})	{} ({})
+{} already has a mounting plane {}	{} já tem um plano de montagem {}
 {} circuits	{} circuitos
 {} does not stand on the floor: choose a part marked for floor mounting	{} não fica no piso: escolha uma peça marcada para montagem no piso
 {} exists already	{} já existe

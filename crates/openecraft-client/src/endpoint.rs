@@ -189,6 +189,12 @@ impl Endpoint {
         self.json(ehttp::Method::PUT, &format!("{API_PREFIX}/registration"), registration)
     }
 
+    /// POST /api/v1/compact: trims the history, removes unused files and compacts the
+    /// database (administrator)
+    pub fn compact(&self, compact: &api::Compact) -> ehttp::Request {
+        self.json(ehttp::Method::POST, &format!("{API_PREFIX}/compact"), compact)
+    }
+
     /// PUT /api/v1/access: replaces roles and grants (administrator)
     pub fn save_access(&self, policy: &Policy<PartsRight>) -> ehttp::Request {
         self.json(ehttp::Method::PUT, &format!("{API_PREFIX}/access"), policy)

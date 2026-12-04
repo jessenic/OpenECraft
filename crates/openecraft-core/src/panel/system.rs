@@ -79,6 +79,10 @@ pub enum Role {
     RackRails,
     /// A wall or the ceiling (`Roof`) of a room.
     RoomWall(Face),
+    /// The sheet of the mounting plane with this id.
+    Plane(u64),
+    /// The stand-offs of the mounting plane with this id.
+    Standoffs(u64),
 }
 
 impl Role {
@@ -99,6 +103,8 @@ impl Role {
             Role::RoomWall(Face::Roof) => tr("Ceiling"),
             Role::RoomWall(Face::Inner(..)) => tr("Inner wall"),
             Role::RoomWall(_) => tr("Wall"),
+            Role::Plane(_) => tr("Mounting plane"),
+            Role::Standoffs(_) => tr("Stand-offs"),
         }
     }
 }
@@ -126,6 +132,7 @@ pub fn wall_box(e: &Enclosure, face: Face) -> (V3, V3) {
         Face::Bottom => ([0.0, h - t, 0.0], [w, h, d]),
         Face::Door => ([0.0, 0.0, d], [w, h, d + t]),
         Face::Rear | Face::Plate | Face::Wall(_) | Face::Inner(..) | Face::Outside(_) => ([0.0, 0.0, 0.0], [w, h, t]),
+        Face::Plane(..) => super::plane_of(e, face).map_or(([0.0; 3], [0.0; 3]), |pl| super::sheet_box(e, pl)),
     }
 }
 
@@ -211,6 +218,13 @@ pub fn components(e: &Enclosure) -> Vec<Component> {
         let offset=e.face_offset(Face::Plate);let z=e.mounting_z();
         let plate = ([offset.x,offset.y,z-PLATE_THICKNESS], [offset.x+pw,offset.y+ph,z]);
         v.push(one(Role::MountingPlate, String::new(), vec![plate]));
+    }
+    for pl in &e.planes {
+        v.push(one(Role::Plane(pl.id), pl.part.clone(), super::planes::sheet_pieces(e, pl)));
+        let boxes = super::standoff_boxes(e, pl);
+        if !boxes.is_empty() {
+            v.push(Component { role: Role::Standoffs(pl.id), part: super::standoff_part(pl), count: boxes.len() as u32, boxes });
+        }
     }
     let p = e.build.plinth;
     if p > 0.0 {

@@ -2705,7 +2705,9 @@ impl Project {
         let newer = |dt: &structure::Dt| !dt.assignment.is_empty() || !dt.other.is_empty();
         let pages = self.pages.iter().any(|p| !p.designation.is_empty() || !p.assignment.is_empty() || !p.other.is_empty() || p.structure_boxes.iter().any(|b| newer(&b.structure)));
         let classes = self.symbols.iter().any(|u| !u.class.is_empty());
-        if pages || classes || !self.structures.page_aspects.is_empty() || self.structures.uses_newer_data() { FORMAT } else { BASE_FORMAT }
+        // Mounting planes too: versions before them cannot read the faces of their items.
+        let planes = self.layout.enclosures.iter().any(|e| !e.planes.is_empty());
+        if pages || classes || planes || !self.structures.page_aspects.is_empty() || self.structures.uses_newer_data() { FORMAT } else { BASE_FORMAT }
     }
 
     pub fn normalize(&mut self) {
@@ -2752,6 +2754,7 @@ impl Project {
             max = max.max(e.id);
             max = e.items.iter().map(|i| i.id).fold(max, u64::max);
             max = e.inner_walls.iter().map(|w| w.id).chain(e.paths.iter().map(|p| p.id)).fold(max, u64::max);
+            max = e.planes.iter().map(|p| p.id).fold(max, u64::max);
         }
         for b in &self.layout.buildings {
             max = [b.id].into_iter().chain(b.levels.iter().map(|l| l.id)).chain(b.shafts.iter().map(|s| s.id)).fold(max, u64::max);

@@ -3,6 +3,7 @@
 1: the upper / left end of the line goes across to the right / lower arm · 2: to the left / upper arm (default 2)	1: l'estremità superiore / sinistra della linea va trasversalmente al braccio destro / inferiore · 2: al braccio sinistro / superiore (predefinito 2)
 A cable definition needs a start and an end point	Una definizione cavo richiede un punto iniziale e un punto finale
 A copper bar needs at least one segment	Una barra di rame richiede almeno un tratto
+A mounting plane cannot be parallel to {}	Un piano di montaggio non può essere parallelo a {}
 A new formula {} needs its formula	Una nuova formula {} richiede la sua formula
 A page named {} already exists	Esiste già una pagina denominata {}
 A page needs a name	Una pagina ha bisogno di un nome
@@ -23,6 +24,7 @@ Adds a cable gland of its size for every cable that leaves an enclosure and find
 Adds a cable passage to the right neighbour: round cutouts facing each other in both side walls; wires between the enclosures run through it	Aggiunge un passaggio cavi verso il vicino a destra: aperture rotonde affacciate in entrambe le pareti laterali; i conduttori tra gli armadi passano attraverso di esso
 Adds a configurator rule: insert a page macro when the condition holds	Aggiunge una regola del configuratore: inserisce una macro di pagina quando la condizione è soddisfatta
 Adds a control point to the route of a wire, cable or tube where it runs nearest to the point given: the route is led through its control points, keeping its bend radius and clear of everything	Aggiunge un punto di passaggio al percorso di un conduttore, cavo o tubo dove passa più vicino al punto dato: il percorso passa per i suoi punti di passaggio, mantiene il raggio di curvatura ed è libero da tutto
+Adds a mounting plane to a cabinet: a plate on stand-offs, a partition or a swing frame that carries devices, rails and cable ducts on both sides (faces plane1a, plane1b, ...)	Aggiunge un piano di montaggio a un armadio: una piastra su distanziali, un divisorio o un telaio girevole che porta dispositivi, guide e canaline su entrambi i lati (facce plane1a, plane1b, ...)
 Adds a node of the field route network (junction, penetration, where an enclosure or device is reached)	Aggiunge un nodo della rete dei percorsi cavi (diramazione, attraversamento, punto in cui si raggiunge un armadio o un dispositivo)
 Adds a page	Aggiunge una pagina
 Adds a planned device to a segment or changes it	Aggiunge un dispositivo pianificato a un segmento o lo modifica
@@ -118,6 +120,7 @@ Changes position, face, fastening or anchors of a panel item	Modifica posizione,
 Changes the device, connection and terminal tables	Modifica le tabelle di dispositivi, collegamenti e morsetti
 Changes the level of a kind of message (code as shown by check)	Modifica il livello di un tipo di messaggio (codice come mostrato da check)
 Changes the name and description of the open project as a template (save_project_template saves it)	Modifica il nome e la descrizione del progetto aperto come modello (save_project_template lo salva)
+Changes the name, place, size, kind or parts of a mounting plane; what is mounted on it moves with it	Modifica il nome, la posizione, le dimensioni, il tipo o gli articoli di un piano di montaggio; ciò che vi è montato si sposta con esso
 Changes the properties of a wire	Modifica le proprietà di un conduttore
 Changes the system, size and components of an enclosure (plinth, bayed sides, gland plate); anchored items follow	Modifica sistema, dimensioni e componenti di un armadio (zoccolo, lati affiancati, piastra passacavi); gli elementi ancorati lo seguono
 Check {} failed: {}	Verifica {} non riuscita: {}
@@ -244,6 +247,7 @@ Distance between power and signal or fluid in mm	Distanza tra potenza e segnale 
 Distance from devices, rails and busbars in mm	Distanza da dispositivi, guide e sbarre in mm
 Distance from row to row on a flat roof or freestanding in mm (0: free of shade in winter)	Distanza tra le file su un tetto piano o a terra in mm (0: senza ombre in inverno)
 Distance from the face in mm (rails: standoff height)	Distanza dalla faccia in mm (guide: altezza distanziali)
+Distance from the face it is parallel to in mm (the length of the stand-offs)	Distanza dalla faccia a cui è parallelo, in mm (la lunghezza dei distanziali)
 Distance in X (mm)	Distanza in X (mm)
 Distance in Y (mm)	Distanza in Y (mm)
 Distance of devices to cable ducts	Distanza dei dispositivi dalle canaline
@@ -271,6 +275,7 @@ Earth electrode: its name	Dispersore: il suo nome
 Earth rod: its length, mm (default 3000)	Picchetto: la sua lunghezza, mm (predefinita 3000)
 Earth rod: x of its place in the floor plan of the building, mm	Picchetto: x della sua posizione nella pianta dell'edificio, mm
 Earth rod: z of its place in the floor plan of the building, mm	Picchetto: z della sua posizione nella pianta dell'edificio, mm
+Edge a swing frame is hinged at, seen from the front: left or right	Bordo su cui un telaio girevole è incernierato, visto da davanti: left o right
 Edge length of the routing grid in mm	Lato della griglia di instradamento in mm
 Edge the door is hinged at, seen from the front: left or right	Bordo su cui è incernierata la porta, visto dal davanti: left o right
 Electrical device tags separated by commas or blanks (empty = remove the links)	Sigle dei dispositivi elettrici separate da virgole o spazi (vuoto = rimuovi i collegamenti)
@@ -297,8 +302,9 @@ Explain a page	Spiega una pagina
 Explains the circuits and devices of a page	Spiega i circuiti e i dispositivi di una pagina
 Export name as shown by list_exports	Nome dell'esportazione come mostrato da list_exports
 Exports the project in a format of list_exports; binary formats (dwg, jt) need an output file	Esporta il progetto in un formato di list_exports; i formati binari (dwg, jt) richiedono un file di output
+Face the plane is parallel to: plate, left, right, rear, roof or bottom (a swing frame: plate)	Faccia a cui il piano è parallelo: plate, left, right, rear, roof o bottom (un telaio girevole: plate)
 Face: plate, door, left, right, rear, roof or bottom	Faccia: plate, door, left, right, rear, roof o bottom
-Face: plate, door, left, right, rear, roof or bottom; door_left and door_right for the leaves of a double door	Faccia: plate, door, left, right, rear, roof o bottom; door_left e door_right per le ante di una porta a due ante
+Face: plate, door, left, right, rear, roof or bottom; door_left and door_right for the leaves of a double door; plane1, plane2, ... for the sheets of the mounting planes	Faccia: plate, door, left, right, rear, roof o bottom; door_left e door_right per le ante di una porta doppia; plane1, plane2, ... per le lamiere dei piani di montaggio
 Field plan: nodes, segments, outlines, routes, bonds and accessories	Piano di campo: nodi, tratti, contorni, percorsi, collegamenti equipotenziali e accessori
 Figure	Indicatore
 File to write (xlsx)	File da scrivere (xlsx)
@@ -434,6 +440,7 @@ Largest difference between hole and tool, mm	Differenza massima tra foro e utens
 Leaves of a double door: their widths from the left, e.g. 275 + 525 (with left or right after a width for its hinge), or their number for leaves of equal width; empty or 1 for one leaf	Ante di una porta a due ante: le loro larghezze da sinistra, ad es. 275 + 525 (con left o right dopo una larghezza per la sua cerniera), o il loro numero per ante di uguale larghezza; vuoto o 1 per un'anta
 Left edge from the left end of the wall (seen from inside) in mm	Bordo sinistro dall'estremità sinistra della parete (visto dall'interno) in mm
 Left edge in mm	Bordo sinistro in mm
+Left edge in the coordinates of the face it is parallel to, mm	Bordo sinistro nelle coordinate della faccia a cui è parallelo, mm
 Left edge on the face in mm	Bordo sinistro sulla faccia in mm
 Left edge on the mounting plate in mm	Bordo sinistro sulla piastra di montaggio in mm
 Left side bayed (no side panel)	Lato sinistro affiancato (senza parete laterale)
@@ -478,6 +485,7 @@ Lists the hoses and pipes (connections between fluid ports) with medium, nominal
 Lists the items of the panel layout in mounting order with place, size, part and mounting state	Elenca gli elementi del layout del quadro nell'ordine di montaggio con posizione, dimensioni, articolo e stato di montaggio
 Lists the labeling schemes for marking programs (built-in and of the project) and the selected one	Elenca gli schemi di marcatura per i programmi di marcatura (predefiniti e del progetto) e quello selezionato
 Lists the letter-code classes with the letters of their symbols and their code in the project's scheme	Elenca le classi dei codici letterali con le lettere dei loro simboli e il loro codice nello schema del progetto
+Lists the mounting planes of the cabinets with their faces, sheets and stand-offs	Elenca i piani di montaggio degli armadi con le loro facce, lamiere e distanziali
 Lists the page templates (built-in and the project's own)	Elenca i modelli di pagina (integrati e quelli del progetto)
 Lists the pages of the project	Elenca le pagine del progetto
 Lists the placement schemes with their properties and the number of symbols using them	Elenca gli schemi di posizionamento con le relative proprietà e il numero di simboli che li utilizzano
@@ -543,6 +551,7 @@ Middle of the PV array in the floor plan of the building (freestanding: in the p
 Milling feed, mm/min	Avanzamento di fresatura, mm/min
 Mirror the symbol	Specchia il simbolo
 Mounting height above the floor in mm (default: that of the part)	Altezza di montaggio dal pavimento in mm (predefinita: quella dell'articolo)
+Mounting plane: its name or its number in the cabinet (1 is the first)	Piano di montaggio: il suo nome o il suo numero nell'armadio (1 è il primo)
 Mounting plate size as width and height; empty object restores the centred plate	Dimensioni della piastra di montaggio come larghezza e altezza; un oggetto vuoto ripristina la piastra centrata
 Mounting size must contain a positive width and height	Le dimensioni di montaggio devono contenere larghezza e altezza positive
 Moves a control point of the route of a wire, cable or tube; the routing reports an error where the route cannot be led through it	Sposta un punto di passaggio del percorso di un conduttore, cavo o tubo; l'instradamento segnala un errore dove il percorso non può passarvi
@@ -564,6 +573,7 @@ Name of the customer rule set to remove	Nome del set di regole del cliente da ri
 Name of the frame	Nome della cornice
 Name of the machine	Nome della macchina
 Name of the main earthing terminal	Nome del collettore principale di terra
+Name of the mounting plane	Nome del piano di montaggio
 Name of the page	Nome della pagina
 Name of the placeholder, e.g. POWER_KW for {POWER_KW}: letters, digits and _	Nome del segnaposto, ad es. POWER_KW per {POWER_KW}: lettere, cifre e _
 Name of the prompt	Nome del prompt
@@ -712,6 +722,7 @@ Part number of the carrier (per metre)	Codice articolo del supporto portacavi (a
 Part number of the conductor (per metre)	Codice articolo del conduttore (al metro)
 Part number of the downstream device	Codice articolo del dispositivo a valle
 Part number of the hose / tube / pipe	Codice articolo del tubo flessibile / tubo / tubazione
+Part number of the stand-offs of a plate; empty: the stand-off of the catalog as long as the distance	Codice articolo dei distanziali di una piastra; vuoto: il distanziale del catalogo lungo quanto la distanza
 Part number of the upstream device	Codice articolo del dispositivo a monte
 Part number, e.g. GEN.LMP-GN-24	Codice articolo, ad es. GEN.LMP-GN-24
 Part number, e.g. GEN.SOCKET-F-UP, GEN.SW-ONOFF-UP, GEN.LAMP-CEILING-LED, GEN.JBOX-UP, GEN.SOCKET-CEE-16-5P	Codice articolo, ad es. GEN.SOCKET-F-UP, GEN.SW-ONOFF-UP, GEN.LAMP-CEILING-LED, GEN.JBOX-UP, GEN.SOCKET-CEE-16-5P
@@ -818,6 +829,7 @@ Remove the scheme from the project	Rimuovi lo schema dal progetto
 Remove unused definitions (default: false)	Rimuovi le definizioni non utilizzate (predefinito: false)
 Removes a control point of the route of a wire, cable or tube, or all of them	Rimuove un punto di passaggio del percorso di un conduttore, cavo o tubo, o tutti
 Removes a copper bar	Rimuove una barra di rame
+Removes a mounting plane with everything mounted on it	Rimuove un piano di montaggio con tutto ciò che vi è montato
 Removes a node (with its segments and places), segment, place, outline, bonding conductor or accessory	Rimuove un nodo (con i suoi tratti e posizionamenti), un tratto, un posizionamento, un contorno, un conduttore equipotenziale o un accessorio
 Removes a parameter or formula of the template	Rimuove un parametro o una formula del modello
 Removes a planned device from a segment	Rimuove un dispositivo pianificato da un segmento
@@ -931,6 +943,7 @@ Shows the rules of the 3D routing and changes those given: grid, clearance, free
 Shows the rules of the field cable planning and changes those given	Mostra le regole della pianificazione dei cavi di campo e modifica quelle indicate
 Shows the settings of the project check: checks switched off, changed message levels and accepted messages	Mostra le impostazioni della verifica del progetto: verifiche disattivate, livelli dei messaggi modificati e messaggi accettati
 Side of the plug the cable leaves: socket or pin (default: socket)	Lato del connettore da cui esce il cavo: socket o pin (predefinito: socket)
+Side of the rack the part is mounted from: front (default) or rear (on the rear rails)	Lato del rack da cui si monta il pezzo: front (predefinito) o rear (sui montanti posteriori)
 Side the connection comes from: left, right, up or down (default up)	Lato da cui arriva il collegamento: left, right, up o down (predefinito up)
 Single-line diagrams	Schemi unifilari
 Single-line pages and their multi-line counterparts	Pagine unifilari e le loro controparti multifilari
@@ -1043,6 +1056,7 @@ Title block of the pages with this frame that do not choose one; empty: the proj
 Title block to start from when it is new (default: Standard)	Cartiglio da cui partire se è nuovo (predefinito: Standard)
 Tools, e.g. D4.2 T1; M5 T21; F10 T30; R22.5 T101; Q92x92 T120	Utensili, ad es. D4.2 T1; M5 T21; F10 T30; R22.5 T101; Q92x92 T120
 Top edge in mm	Bordo superiore in mm
+Top edge in the coordinates of the face it is parallel to, mm	Bordo superiore nelle coordinate della faccia a cui è parallelo, mm
 Top edge on the face in mm	Bordo superiore sulla faccia in mm
 Top edge on the mounting plate in mm	Bordo superiore sulla piastra di montaggio in mm
 Translated line	Riga tradotta
@@ -1079,6 +1093,7 @@ Unknown insulation: {}	Isolamento sconosciuto: {}
 Unknown jump style: {}	Stile di salto sconosciuto: {}
 Unknown jumper kind: {}	Tipo di ponticello sconosciuto: {}
 Unknown jumping wire: {}	Filo che salta sconosciuto: {}
+Unknown kind of mounting plane: {}	Tipo di piano di montaggio sconosciuto: {}
 Unknown kind: {}	Tipo sconosciuto: {}
 Unknown labels: {}	Etichette sconosciute: {}
 Unknown level: {}	Livello sconosciuto: {}
@@ -1106,6 +1121,7 @@ Unknown segment: {}	Tratto sconosciuto: {}
 Unknown separator: {}	Separatore sconosciuto: {}
 Unknown setting: {}	Impostazione sconosciuta: {}
 Unknown shield ends: {}	Estremità dello schermo sconosciute: {}
+Unknown side of a rack: {} (front or rear)	Lato del rack sconosciuto: {} (front o rear)
 Unknown side {} (socket or pin)	Lato sconosciuto {} (socket o pin)
 Unknown side: {}	Lato sconosciuto: {}
 Unknown state: {}	Stato sconosciuto: {}
@@ -1192,7 +1208,9 @@ node, segment, place, outline, bond or accessory	node, segment, place, outline, 
 numbers or letters	numbers o letters
 parallel (on roof hooks), tilted or east_west (flat roofs); freestanding: ground (on posts)	parallel (su ganci da tetto), tilted (inclinato) o east_west (est-ovest, tetti piani); a terra: ground (su pali)
 per_section (default: a number once per section) or per_designation (&EFS/1 and &EMA/1)	per_section (predefinito: un numero una volta per sezione) o per_designation (&EFS/1 e &EMA/1)
+plate (on stand-offs), partition or swing_frame	plate (su distanziali), partition o swing_frame
 plate, door, left, right, rear, roof or bottom	plate, door, left, right, rear, roof o bottom
+plate, door, left, right, rear, roof, bottom or a side of a mounting plane (plane1a, plane1b)	plate, door, left, right, rear, roof, bottom o un lato di un piano di montaggio (plane1a, plane1b)
 plug_in, saddle or wire	plug_in, saddle o wire
 profinet, ethercat, ethernet_ip, profibus_dp, modbus_tcp or canopen	profinet, ethercat, ethernet_ip, profibus_dp, modbus_tcp o canopen
 project, page, device, function, terminal, plc or cable	project, page, device, function, terminal, plc o cable
@@ -1217,6 +1235,7 @@ z of the foot of the rod in the floor plan of the building, mm	z del piede dell'
 {} exists already: pass merge to make both one identifier	{} esiste già: indica merge per unire i due in un solo identificatore
 {} has no enclosure bayed to its right side	{} non ha alcun armadio affiancato sul lato destro
 {} has no enclosure system; give one	{} non ha un sistema di armadi; indicane uno
+{} has no mounting plane {}	{} non ha alcun piano di montaggio {}
 {} is a built-in frame; give the frame a new name	{} è una cornice integrata; assegna alla cornice un nuovo nome
 {} is a built-in title block; give the title block a new name	{} è un cartiglio integrato; assegna un nuovo nome al cartiglio
 {} is a room already	{} è già un locale

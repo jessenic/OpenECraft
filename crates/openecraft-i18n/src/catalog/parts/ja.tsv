@@ -85,6 +85,9 @@ Closed	クローズ済み
 Cloudflare Access did not issue a token ({})	Cloudflare Access はトークンを発行しませんでした ({})
 Cloudflare Access did not register OpenECraft ({})	Cloudflare Access は OpenECraft を登録しませんでした ({})
 Cloudflare Access refused the sign-in: {}	Cloudflare Access がサインインを拒否しました: {}
+Compact	圧縮
+Compact database	データベースを圧縮
+Compact database…	データベースを圧縮…
 Complete power units	パワーユニット (完成品)
 Components: {}	構成部品: {}
 Compressed air filters	圧縮空気フィルター
@@ -356,7 +359,6 @@ Part (target)	部品 (ターゲット)
 Part files (documents, images, models, macros)	部品ファイル (ドキュメント、画像、モデル、マクロ)
 Part {} exists already	部品 {} は既に存在します
 Part {} not found	部品 {} が見つかりません
-Partition	仕切り板
 Parts import failed: {}	部品のインポートに失敗しました: {}
 Parts per catalog	カタログ別の部品
 Parts per manufacturer	メーカー別の部品
@@ -418,8 +420,10 @@ Registration	登録
 Reject the registration of {}? The account is deleted.	{} の登録を却下しますか? アカウントは削除されます。
 Remove logo	ロゴを削除
 Remove the file from the part	ファイルを部品から削除
+Remove the history entries beyond the limits of the server and compact the database? The removed versions cannot be restored; with a large database this takes a few minutes.	サーバーの上限を超える履歴を削除して、データベースを圧縮しますか? 削除したバージョンは復元できません。大きなデータベースでは数分かかります。
 Remove the logo	ロゴを削除
 Removed from the server	サーバーから削除済み
+Removes the history entries beyond the limits of the server and the files nothing uses any more, and gives the free space back	サーバーの上限を超える履歴と使われなくなったファイルを削除し、空き領域を解放します
 Repeat password	パスワードの再入力
 Replace the roles and grants with those of the file?	ロールと付与をファイルの内容で置き換えますか?
 Replaced by {}	{} に置き換え済み

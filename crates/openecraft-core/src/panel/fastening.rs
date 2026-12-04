@@ -65,10 +65,10 @@ impl Fastening {
         }
         match (it.kind, it.face) {
             (ItemKind::Cutout, _) => Fastening::Clip,
-            (ItemKind::Device, Face::Plate) if it.seated_on_rail || it.z > 0.01 => Fastening::Clip,
+            (ItemKind::Device, Face::Plate | Face::Plane(..)) if it.seated_on_rail || it.z > 0.01 => Fastening::Clip,
             (ItemKind::Device, Face::Door) => Fastening::Clip,
             (ItemKind::Duct, Face::Door) => Fastening::Adhesive,
-            (_, Face::Plate) => Fastening::Tapped,
+            (_, Face::Plate | Face::Plane(..)) => Fastening::Tapped,
             _ => Fastening::Through,
         }
     }
@@ -151,7 +151,8 @@ impl Fastening {
 pub fn fastening_material(prj: &Project) -> Vec<(String, u32, Vec<String>)> {
     let mut out: Vec<(String, u32, Vec<String>)> = Vec::new();
     for e in &prj.layout.enclosures {
-        for face in Face::ALL {
+        // Every sheet once: a mounting plane with the holes of both of its sides.
+        for face in Face::ALL.into_iter().chain(e.planes.iter().map(|pl| Face::Plane(pl.id, 0))) {
             for h in crate::production::holes_on(e, &prj.parts, face) {
                 for (part, n) in h.fastening.hardware(&h.thread_size) {
                     match out.iter_mut().find(|x| x.0 == part) {

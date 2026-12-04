@@ -755,3 +755,189 @@ fn wires_and_cables_without_cable_ducts_are_tied_into_bundles_along_the_back() {
     assert!(!an.routing.bundles.is_empty() && an.routing.bundles.iter().all(|b| b.ties.is_empty()));
     assert!(prj.layout.enclosures.iter().all(|e| !runs_freely(e)));
 }
+
+/// A cabinet with -K1 on the mounting plate and -K2 on side `side` of a plate 250 x 400
+/// that stands 120 mm in front of the mounting plate, -K1:2 wired to -K2:1. With the
+/// project the id of the plane.
+fn plane_project(side: u8) -> (Project, u64) {
+    let mut k = crate::testkit::Kit::new();
+    let a = k.sym("cb1", 100.0, 60.0, "-K1", "");
+    let b = k.sym("cb1", 140.0, 60.0, "-K2", "");
+    k.wire((a, "2"), (b, "1"));
+    for tag in ["-K1", "-K2"] {
+        k.part(tag, crate::parts::FnKind::Generic, "1 2", |p| (p.width, p.height, p.depth) = (45.0, 80.0, 60.0));
+    }
+    let mut prj = k.prj;
+    prj.layout.enclosures.push(panel::Enclosure { id: 1, width: 600.0, height: 800.0, depth: 300.0, ..Default::default() });
+    let pl = panel::MountingPlane { base: Face::Plate, x: 250.0, y: 100.0, w: 250.0, h: 400.0, distance: 120.0, thickness: 3.0, ..Default::default() };
+    let id = panel::add_plane(&mut prj, 0, pl).unwrap();
+    panel::place_device_on(&mut prj, 0, "-K1", crate::geom::p(50.0, 300.0), Face::Plate).unwrap();
+    panel::place_device_on(&mut prj, 0, "-K2", crate::geom::p(100.0, 150.0), Face::Plane(id, side)).unwrap();
+    (prj, id)
+}
+
+/// The route of the only wire of a project, with its analysis.
+fn wire_route(prj: &Project) -> (Analysis, RoutedItem) {
+    let an = Analysis::build(prj);
+    assert_eq!(an.wiring.len(), 1, "{:?}", an.open_wires);
+    let it = an.routing.items.iter().find(|i| i.kind == RouteKind::Wire).cloned().expect("the wire is routed in 3D");
+    (an, it)
+}
+
+/// True where the polyline runs through the box (sampled every 5 mm).
+fn runs_through(points: &[V3], (lo, hi): (V3, V3)) -> bool {
+    points.windows(2).any(|s| {
+        let n = (dist(s[0], s[1]) / 5.0).ceil().max(1.0) as usize;
+        (0..=n).any(|k| {
+            let q = add(s[0], scale(sub(s[1], s[0]), k as f32 / n as f32));
+            (0..3).all(|i| q[i] > lo[i] + 0.5 && q[i] < hi[i] - 0.5)
+        })
+    })
+}
+
+#[test]
+fn a_wire_to_a_mounting_plane_runs_through_the_space_round_its_sheet() {
+    for side in [0, 1] {
+        let (prj, id) = plane_project(side);
+        let e = &prj.layout.enclosures[0];
+        let (an, it) = wire_route(&prj);
+        assert!(on_plane(&prj.layout, &an.wiring[0]) && wire_in_3d(&prj.layout, &an.wiring[0]));
+        assert!(it.routed(), "side {side}: {:?} {:?}", it.status, an.routing.problems);
+        assert!(!an.routing.problems.iter().any(|p| p.level == Level::Error), "{:?}", an.routing.problems);
+        // From connection point to connection point, not through the sheet or a stand-off.
+        let sheet = panel::sheet_box(e, panel::plane(e, id).unwrap());
+        assert!(!runs_through(&it.points, sheet), "side {side}: {:?}", it.points);
+        for post in panel::standoff_boxes(e, panel::plane(e, id).unwrap()) {
+            assert!(!runs_through(&it.points, post), "side {side}: {:?}", it.points);
+        }
+        let (a, b) = (it.points[0], *it.points.last().unwrap());
+        let on_sheet = if a[2] > b[2] { a } else { b };
+        // The end on the plane lies off the mounting plate: in front of the sheet, or
+        // between the sheet and the mounting plate.
+        assert_eq!(on_sheet[2] > sheet.1[2], side == 0, "side {side}: {on_sheet:?}");
+        // Its length is that of its way with the reserve: longer than straight across.
+        let w = &an.wiring[0];
+        assert!(w.length >= dist(a, b) + prj.layout.wire_reserve - 1.0, "{} {}", w.length, dist(a, b));
+        assert!(w.length < 2500.0, "{}", w.length);
+        assert!((w.length - it.length).abs() < 1.0, "{} {}", w.length, it.length);
+    }
+}
+
+#[test]
+fn a_cutout_in_a_mounting_plane_is_a_way_through_its_sheet() {
+    // A sheet from wall to wall between the two devices: no way round it.
+    let (mut prj, id) = plane_project(0);
+    {
+        let pl = prj.layout.enclosures[0].planes.iter_mut().find(|x| x.id == id).unwrap();
+        (pl.kind, pl.x, pl.y, pl.w, pl.h) = (panel::PlaneKind::Partition, -23.0, -23.0, 596.0, 796.0);
+    }
+    let an = Analysis::build(&prj);
+    let closed = an.routing.items.iter().find(|i| i.kind == RouteKind::Wire).unwrap();
+    assert!(!closed.routed(), "{:?}", closed.points);
+    assert!(an.routing.problems.iter().any(|p| p.level == Level::Error));
+    // A cutout in the sheet: the wire goes through it.
+    let cut = panel::PanelItem { id: prj.new_id(), kind: ItemKind::Cutout, x: 300.0, y: 300.0, w: 150.0, h: 150.0, z: -3.0, d: 3.0, face: Face::Plane(id, 0), ..Default::default() };
+    prj.layout.enclosures[0].items.push(cut);
+    let e = &prj.layout.enclosures[0];
+    let pieces = panel::planes::sheet_pieces(e, panel::plane(e, id).unwrap());
+    assert_eq!(pieces.len(), 4);
+    let (an, through) = wire_route(&prj);
+    assert!(through.routed(), "{:?} {:?}", through.status, an.routing.problems);
+    assert!(!an.routing.problems.iter().any(|p| p.level == Level::Error), "{:?}", an.routing.problems);
+    assert!(pieces.iter().all(|piece| !runs_through(&through.points, *piece)), "{:?}", through.points);
+    // Through the opening: at the level of the sheet it is inside the cutout.
+    let (lo, hi) = panel::item_box(e, e.items.last().unwrap());
+    let z = (lo[2] + hi[2]) / 2.0;
+    let at = through.points.windows(2).find(|s| (s[0][2] - z) * (s[1][2] - z) <= 0.0 && s[0][2] != s[1][2]).map(|s| s[0]).expect("the wire passes the sheet");
+    assert!(at[0] > lo[0] && at[0] < hi[0] && at[1] > lo[1] && at[1] < hi[1], "{at:?} {lo:?} {hi:?}");
+}
+
+#[test]
+fn cable_ducts_on_a_mounting_plane_are_channels_of_the_routing() {
+    let (mut prj, id) = plane_project(0);
+    // A duct along the plane under the device on it, and one on the mounting plate.
+    for (face, y) in [(Face::Plane(id, 0), 260.0), (Face::Plate, 420.0)] {
+        let duct = panel::PanelItem { face, ..panel::new_profile(&mut prj, ItemKind::Duct, panel::DUCT_PART, crate::geom::p(0.0, y), crate::geom::p(250.0, y)) };
+        prj.layout.enclosures[0].items.push(duct);
+    }
+    let e = &prj.layout.enclosures[0];
+    assert!(!runs_freely(e));
+    let on_plane_duct = e.items.iter().find(|i| i.kind == ItemKind::Duct && i.face != Face::Plate).unwrap();
+    let (lo, hi) = panel::item_box(e, on_plane_duct);
+    // A stretch through the duct on the plane counts as a run in it.
+    let z = (lo[2] + hi[2]) / 2.0;
+    let runs = duct_runs(e, &[[lo[0] + 20.0, (lo[1] + hi[1]) / 2.0, z], [hi[0] - 20.0, (lo[1] + hi[1]) / 2.0, z]]);
+    assert_eq!(runs.len(), 1);
+    assert_eq!(runs[0].duct, on_plane_duct.id);
+    assert!((runs[0].to - runs[0].from - (hi[0] - lo[0] - 40.0)).abs() < 1.0, "{runs:?}");
+    let (an, it) = wire_route(&prj);
+    assert!(it.routed(), "{:?} {:?}", it.status, an.routing.problems);
+    assert!(!an.routing.problems.iter().any(|p| p.level == Level::Error), "{:?}", an.routing.problems);
+}
+
+#[test]
+fn a_wire_from_a_swing_frame_crosses_at_its_hinge_with_a_loop() {
+    for hinge in [panel::DoorHinge::Left, panel::DoorHinge::Right] {
+        let (mut prj, id) = plane_project(0);
+        {
+            let pl = prj.layout.enclosures[0].planes.iter_mut().find(|x| x.id == id).unwrap();
+            (pl.kind, pl.hinge) = (panel::PlaneKind::SwingFrame, hinge);
+        }
+        let e = &prj.layout.enclosures[0];
+        let pl = panel::plane(e, id).unwrap();
+        let (an, it) = wire_route(&prj);
+        assert!(it.routed(), "{hinge:?}: {:?} {:?}", it.status, an.routing.problems);
+        assert!(an.routing.problems.is_empty(), "{hinge:?}: {:?}", an.routing.problems);
+        // Past the point beside the hinge edge of the frame, at the height of the end on it.
+        let on_frame = if it.points[0][2] > it.points.last().unwrap()[2] { it.points[0] } else { *it.points.last().unwrap() };
+        let at = panel::planes::hinge_point(e, pl, on_frame[1]);
+        let nearest = it.points.windows(2).map(|s| {
+            let ab = sub(s[1], s[0]);
+            let t = (dot(sub(at, s[0]), ab) / dot(ab, ab).max(1e-6)).clamp(0.0, 1.0);
+            dist(at, add(s[0], scale(ab, t)))
+        }).fold(f32::INFINITY, f32::min);
+        assert!(nearest < 30.0, "{hinge:?}: {nearest} {at:?} {:?}", it.points);
+        // The loop over the hinge is part of its length.
+        let w = &an.wiring[0];
+        let laid = crate::parts::vec3::path_length(&it.points);
+        assert!((w.length - laid - prj.layout.wire_reserve - panel::planes::SWING_LOOP).abs() < 1.0, "{} {laid}", w.length);
+    }
+    // Between two devices on the frame nothing crosses the hinge.
+    let (mut prj, id) = plane_project(0);
+    prj.layout.enclosures[0].planes[0].kind = panel::PlaneKind::SwingFrame;
+    let k1 = prj.layout.enclosures[0].items.iter_mut().find(|i| i.tag == "-K1").unwrap();
+    (k1.face, k1.x, k1.y, k1.z) = (Face::Plane(id, 1), 20.0, 250.0, 0.0);
+    let (an, it) = wire_route(&prj);
+    let w = &an.wiring[0];
+    assert!(it.routed(), "{:?} {:?}", it.status, an.routing.problems);
+    assert!((w.length - crate::parts::vec3::path_length(&it.points) - prj.layout.wire_reserve).abs() < 1.0, "{}", w.length);
+}
+
+#[test]
+fn a_wire_from_the_door_to_a_mounting_plane_is_routed_from_the_mounting_plate_on() {
+    let (mut prj, id) = plane_project(0);
+    // -K1 into the door: its wire runs along the door, over the hinge on the left and
+    // from the edge of the mounting plate there through the space to -K2 on the plane.
+    prj.layout.enclosures[0].items.retain(|i| i.tag != "-K1");
+    panel::place_device_on(&mut prj, 0, "-K1", crate::geom::p(100.0, 400.0), Face::Door).unwrap();
+    let an = Analysis::build(&prj);
+    assert_eq!(an.wiring.len(), 1, "{:?}", an.open_wires);
+    let w = &an.wiring[0];
+    assert!(door_to_plane(&prj.layout, w) && !wire_in_3d(&prj.layout, w));
+    let it = an.routing.item(&wire_key(w)).expect("its way in the cabinet is routed");
+    assert!(it.routed(), "{:?} {:?}", it.status, an.routing.problems);
+    assert!(!an.routing.problems.iter().any(|p| p.level == Level::Error), "{:?}", an.routing.problems);
+    let e = &prj.layout.enclosures[0];
+    let sheet = panel::sheet_box(e, panel::plane(e, id).unwrap());
+    let (first, last) = (it.points[0], *it.points.last().unwrap());
+    assert!((first[0] - 25.0).abs() < 1.0 && first[2] < 40.0, "{first:?}");
+    assert!(last[2] > sheet.1[2], "{last:?}");
+    assert!(!runs_through(&it.points, sheet), "{:?}", it.points);
+    // Its length: along the door with the loop over the hinge, the routed way, the reserve.
+    let routed = crate::parts::vec3::path_length(&it.points);
+    assert!(w.length > routed + prj.layout.wire_reserve + panel::DOOR_LOOP, "{} {routed}", w.length);
+    assert!(w.length < routed + prj.layout.wire_reserve + panel::DOOR_LOOP + 1200.0, "{} {routed}", w.length);
+    assert!((w.length - it.length).abs() < 1.0);
+    // The mounting plate shows it as far as it runs in the cabinet, the door its part there.
+    assert!(!w.paths_in(0, Face::Plate).is_empty() && !w.paths_in(0, Face::Door).is_empty());
+}

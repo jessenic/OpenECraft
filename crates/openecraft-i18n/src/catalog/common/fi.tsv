@@ -88,6 +88,7 @@ Collision class	Törmäysluokka
 Colour	Väri
 Comment	Kommentti
 Commercial data	Kaupalliset tiedot
+Compacting the database…	Tiivistetään tietokantaa…
 Company	Yritys
 Component	Yksittäisosa
 Components (assembly)	Komponentit (kokoonpano)
@@ -457,6 +458,7 @@ Part number	Osanumero
 Part number already exists	Osanumero on jo olemassa
 Part picture	Osan kuva
 Part {}	Osa {}
+Partition	Väliseinä
 Parts	Osat
 Parts (CSV, JSON, BMEcat, EPLAN XML, EDZ, ZIP)	Osat (CSV, JSON, BMEcat, EPLAN XML, EDZ, ZIP)
 Passed	Hyväksytty
@@ -472,6 +474,8 @@ Pin layout: {}	Nastajärjestys: {}
 Pin side	Nastapuoli
 Place	Paikka
 Placement scheme	Sijoitteluskeema
+Plate on stand-offs	Levy välitapeilla
+Plate standoff	Levyn välitappi
 Plinth	Sokkeli
 Plot	Tontti
 Plot frame	Piirustuskehys
@@ -556,6 +560,7 @@ Remove the boundary	Poista raja
 Remove the level	Poista taso
 Remove the lightning protection system	Poista ukkossuojaus
 Remove the reference point	Poista vertailupiste
+Removed {} history entries and {} files; the database has {} MB instead of {} MB	Poistettiin {} historiamerkintää ja {} tiedostoa; tietokanta on {} Mt eikä {} Mt
 Rename the devices whose letters do not fit the scheme	Nimeä uudelleen laitteet, joiden kirjaimet eivät sovi skeemaan
 Repair	Korjaus
 Report	Raportti
@@ -640,6 +645,7 @@ Socket side	Holkkipuoli
 Solenoid not linked	Magneettikelaa ei linkitetty
 Sort by	Lajitteluperuste
 Source	Lähde
+Stand-offs	Välitapit
 Standard	Standardi
 Start	Aloitus
 Start page	Aloitussivu
@@ -657,6 +663,7 @@ Summary	Yhteenveto
 Supplier	Toimittaja
 Supply	Syöttö
 Supply system	Syöttöverkko
+Swing frame	Kääntökehys
 Symbol	Symboli
 Symbol key	Symbolin avain
 Symbolic address	Symbolinen osoite
@@ -785,6 +792,7 @@ the file exists already	tiedosto on jo olemassa
 this is a folder	tämä on kansio
 yes	kyllä
 {} ({})	{} ({})
+{} already has a mounting plane {}	Kohteessa {} on jo asennustaso {}
 {} circuits	Virtapiirejä: {}
 {} does not stand on the floor: choose a part marked for floor mounting	{} ei seiso lattialla: valitse lattia-asennukseen merkitty osa
 {} exists already	{} on jo olemassa

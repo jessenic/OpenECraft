@@ -270,3 +270,48 @@ fn cable_glands_are_added_automatically_or_on_request() {
     assert!(run(&mut s, "add_cable_glands", json!({})).unwrap()["added"].as_array().unwrap().is_empty());
     assert_eq!(run(&mut s, "set_auto_glands", json!({ "on": true })).unwrap()["auto_glands"], true);
 }
+
+#[test]
+fn mounting_planes_are_added_changed_listed_and_removed() {
+    let mut s = with_project(Project::default());
+    run(&mut s, "add_enclosure", json!({ "name": "+C1", "width": 600, "height": 800, "depth": 300 })).unwrap();
+    let plate = run(&mut s, "add_mounting_plane", json!({ "enclosure": "+C1", "x": 50, "y": 100, "width": 300, "height": 400, "distance": 60, "standoff_part": "P.STANDOFF" })).unwrap();
+    assert_eq!((plate["name"].as_str(), plate["kind"].as_str(), plate["parallel_to"].as_str()), (Some("Plate 1"), Some("plate"), Some("plate")));
+    assert_eq!(plate["standoffs"], 4);
+    assert_eq!(plate["faces"][0]["face"], "plane1a");
+    assert_eq!(plate["faces"][1]["title"], "Plate 1 from behind");
+    let frame = run(&mut s, "add_mounting_plane", json!({ "enclosure": "+C1", "kind": "swing_frame", "parallel_to": "left", "hinge": "right", "name": "Frame" })).unwrap();
+    assert_eq!((frame["parallel_to"].as_str(), frame["hinge"].as_str()), (Some("plate"), Some("right")));
+    assert!(run(&mut s, "add_mounting_plane", json!({ "enclosure": "+C1", "name": "Frame" })).is_err());
+    assert!(run(&mut s, "add_mounting_plane", json!({ "enclosure": "+C1", "parallel_to": "door" })).is_err());
+    assert!(run(&mut s, "add_mounting_plane", json!({ "enclosure": "+C1", "kind": "shelf" })).is_err());
+    // Items go onto its sides by their face keys and come back with them.
+    let rear = run(&mut s, "place_panel_device", json!({ "enclosure": "+C1", "tag": "-K1", "face": "plane1b", "x": 10, "y": 20, "width": 40, "height": 50, "depth": 30 })).unwrap();
+    assert_eq!(rear["face"], "plane1b");
+    let id = rear["id"].as_u64().unwrap();
+    let moved = run(&mut s, "set_panel_item", json!({ "enclosure": "+C1", "id": id, "face": "plane2a" })).unwrap();
+    assert_eq!(moved["face"], "plane2a");
+    run(&mut s, "set_panel_item", json!({ "enclosure": "+C1", "id": id, "face": "plane1b" })).unwrap();
+    assert!(run(&mut s, "set_panel_item", json!({ "enclosure": "+C1", "id": id, "face": "plane3a" })).is_err());
+    let e = &run(&mut s, "list_enclosures", json!({ "enclosure": "+C1" })).unwrap()[0];
+    assert_eq!(e["planes"].as_array().unwrap().len(), 2);
+    assert!(e["faces"].as_array().unwrap().iter().any(|f| f["face"] == "plane1b" && f["items"][0]["id"] == id));
+    // Moving the plane moves what is on it: the item keeps its place on the sheet.
+    let set = run(&mut s, "set_mounting_plane", json!({ "enclosure": "+C1", "plane": "Plate 1", "name": "Relays", "distance": 80 })).unwrap();
+    assert_eq!((set["name"].as_str(), set["distance"].as_f64()), (Some("Relays"), Some(80.0)));
+    {
+        let prj = s.project().unwrap();
+        let e = &prj.layout.enclosures[0];
+        let it = e.item(id).unwrap();
+        assert_eq!((it.x, it.y), (10.0, 20.0));
+        assert_eq!(panel::item_box(e, it).1[2], panel::face_frame(e, Face::Plate)[0][2] + 80.0);
+    }
+    assert!(run(&mut s, "set_mounting_plane", json!({ "enclosure": "+C1", "plane": "2", "name": "Relays" })).is_err());
+    assert_eq!(run(&mut s, "list_mounting_planes", json!({})).unwrap().as_array().unwrap().len(), 2);
+    let gone = run(&mut s, "remove_mounting_plane", json!({ "enclosure": "+C1", "plane": "Relays" })).unwrap();
+    assert_eq!((gone["removed"].as_str(), gone["items_removed"].as_u64()), (Some("Relays"), Some(1)));
+    assert!(run(&mut s, "remove_mounting_plane", json!({ "enclosure": "+C1", "plane": "Relays" })).is_err());
+    // A room has none.
+    run(&mut s, "add_room", json!({ "name": "+R1", "width": 4000, "depth": 3000 })).unwrap();
+    assert!(run(&mut s, "add_mounting_plane", json!({ "enclosure": "+R1" })).is_err());
+}

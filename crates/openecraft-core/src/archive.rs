@@ -114,7 +114,9 @@ pub fn convert(text: &str) -> Result<(Project, Conversion), String> {
             steps.push(tr_fmt!("{} report references converted to report names", kinds));
         }
     }
-    let prj = Project::from_json(text)?;
+    // A file of a newer format this version cannot read at all says so, before the
+    // place in the file it stumbled over.
+    let prj = Project::from_json(text).map_err(|e| if from > FORMAT { tr_fmt!("The file was written by a newer version of OpenECraft (format {}) that this version cannot read. Update OpenECraft to open it. ({})", from, e) } else { e })?;
     Ok((prj, Conversion { from, steps }))
 }
 

@@ -111,6 +111,12 @@ async fn main() {
         add_admin(&mut store, name);
     }
     install_catalogs(&mut store, &args.install_catalogs);
+    store.set_retention(args.history);
+    match store.trim_history(args.history) {
+        Ok((0, _)) => {}
+        Ok((entries, files)) => log::info!("removed {entries} history entries and {files} files beyond the history limits; an administrator can compact the database to free the space"),
+        Err(e) => log::warn!("history not trimmed: {e}"),
+    }
     match store.collect_garbage() {
         Ok(0) => {}
         Ok(n) => log::info!("removed {n} unused files"),

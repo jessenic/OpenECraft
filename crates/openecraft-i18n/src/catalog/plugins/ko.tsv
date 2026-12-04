@@ -3,6 +3,7 @@
 1: the upper / left end of the line goes across to the right / lower arm · 2: to the left / upper arm (default 2)	1: 선의 위 / 왼쪽 끝이 가로로 오른쪽 / 아래쪽 가지로 · 2: 왼쪽 / 위쪽 가지로 (기본 2)
 A cable definition needs a start and an end point	케이블 정의에는 시작점과 끝점이 필요합니다
 A copper bar needs at least one segment	동바에는 구간이 하나 이상 필요합니다
+A mounting plane cannot be parallel to {}	장착면은 {}와(과) 평행할 수 없음
 A new formula {} needs its formula	새 수식 {}에는 수식이 필요합니다
 A page named {} already exists	이름이 {}인 페이지가 이미 있습니다
 A page needs a name	페이지에는 이름이 필요합니다
@@ -22,6 +23,7 @@ Adds a cable gland of its size for every cable that leaves an enclosure and find
 Adds a cable passage to the right neighbour: round cutouts facing each other in both side walls; wires between the enclosures run through it	오른쪽 인접 외함으로의 케이블 통로를 추가합니다: 양쪽 측벽에 서로 마주 보는 원형 컷아웃. 외함 사이의 전선이 이를 통과합니다
 Adds a configurator rule: insert a page macro when the condition holds	컨피규레이터 규칙을 추가합니다: 조건이 충족되면 페이지 매크로 삽입
 Adds a control point to the route of a wire, cable or tube where it runs nearest to the point given: the route is led through its control points, keeping its bend radius and clear of everything	전선, 케이블 또는 튜브의 경로가 지정한 점에 가장 가깝게 지나는 곳에 경유점을 추가: 경로는 경유점을 지나며 굽힘 반경을 유지하고 모든 것을 피합니다
+Adds a mounting plane to a cabinet: a plate on stand-offs, a partition or a swing frame that carries devices, rails and cable ducts on both sides (faces plane1a, plane1b, ...)	외함에 장착면을 추가합니다: 스페이서 위의 판, 격벽 또는 회전 프레임. 양면에 장치, 레일, 케이블 덕트를 장착할 수 있습니다(면 plane1a, plane1b, ...)
 Adds a node of the field route network (junction, penetration, where an enclosure or device is reached)	필드 경로 네트워크의 노드(분기점, 관통부, 외함 또는 장치 도달 지점)를 추가합니다
 Adds a page	페이지를 추가합니다
 Adds a planned device to a segment or changes it	세그먼트에 계획된 장치를 추가하거나 변경합니다
@@ -116,6 +118,7 @@ Changes position, face, fastening or anchors of a panel item	패널 항목의 �
 Changes the device, connection and terminal tables	장치, 연결 및 단자 테이블을 변경합니다
 Changes the level of a kind of message (code as shown by check)	메시지 종류의 수준을 변경합니다(check에 표시되는 코드)
 Changes the name and description of the open project as a template (save_project_template saves it)	열린 프로젝트의 템플릿 이름과 설명을 변경합니다(save_project_template로 저장)
+Changes the name, place, size, kind or parts of a mounting plane; what is mounted on it moves with it	장착면의 이름, 위치, 크기, 종류 또는 부품을 변경합니다. 그 위에 장착된 것은 함께 이동합니다
 Changes the properties of a wire	전선의 속성을 변경합니다
 Changes the system, size and components of an enclosure (plinth, bayed sides, gland plate); anchored items follow	외함의 시스템, 크기 및 구성 요소(받침대, 결합된 측면, 글랜드 플레이트)를 변경합니다. 앵커가 있는 항목이 따라갑니다
 Check {} failed: {}	검사 {} 실패: {}
@@ -242,6 +245,7 @@ Distance between power and signal or fluid in mm	전력과 신호 또는 유체 
 Distance from devices, rails and busbars in mm	장치, 레일 및 부스바와의 거리(mm)
 Distance from row to row on a flat roof or freestanding in mm (0: free of shade in winter)	평지붕 또는 지상형의 열 간격 (mm) (0: 겨울에 그늘 없음)
 Distance from the face in mm (rails: standoff height)	면으로부터의 거리(mm, 레일: 스탠드오프 높이)
+Distance from the face it is parallel to in mm (the length of the stand-offs)	평행한 면으로부터의 거리, mm(스페이서의 길이)
 Distance in X (mm)	X 거리(mm)
 Distance in Y (mm)	Y 거리(mm)
 Distance of devices to cable ducts	장치와 케이블 덕트 간 거리
@@ -269,6 +273,7 @@ Earth electrode: its name	접지극: 이름
 Earth rod: its length, mm (default 3000)	접지봉: 길이, mm (기본값 3000)
 Earth rod: x of its place in the floor plan of the building, mm	접지봉: 건물 평면도에서 위치의 x, mm
 Earth rod: z of its place in the floor plan of the building, mm	접지봉: 건물 평면도에서 위치의 z, mm
+Edge a swing frame is hinged at, seen from the front: left or right	회전 프레임의 힌지가 있는 가장자리, 정면에서 볼 때: left 또는 right
 Edge length of the routing grid in mm	배선 경로 그리드의 모서리 길이(mm)
 Edge the door is hinged at, seen from the front: left or right	정면에서 본 도어 힌지 쪽 가장자리: left 또는 right
 Electrical device tags separated by commas or blanks (empty = remove the links)	쉼표나 공백으로 구분된 전기 장치 태그(비우면 연결 제거)
@@ -295,8 +300,9 @@ Explain a page	페이지 설명
 Explains the circuits and devices of a page	페이지의 회로와 장치를 설명합니다
 Export name as shown by list_exports	list_exports에 표시되는 내보내기 이름
 Exports the project in a format of list_exports; binary formats (dwg, jt) need an output file	list_exports의 형식으로 프로젝트를 내보냅니다. 이진 형식(dwg, jt)에는 출력 파일이 필요합니다
+Face the plane is parallel to: plate, left, right, rear, roof or bottom (a swing frame: plate)	장착면이 평행한 면: plate, left, right, rear, roof 또는 bottom(회전 프레임: plate)
 Face: plate, door, left, right, rear, roof or bottom	면: plate, door, left, right, rear, roof 또는 bottom
-Face: plate, door, left, right, rear, roof or bottom; door_left and door_right for the leaves of a double door	면: plate, door, left, right, rear, roof 또는 bottom; 양문형 도어의 날개는 door_left 및 door_right
+Face: plate, door, left, right, rear, roof or bottom; door_left and door_right for the leaves of a double door; plane1, plane2, ... for the sheets of the mounting planes	면: plate, door, left, right, rear, roof 또는 bottom. 양문 도어의 도어에는 door_left와 door_right. 장착면의 판에는 plane1, plane2, ...
 Field plan: nodes, segments, outlines, routes, bonds and accessories	필드 계획: 노드, 구간, 외곽선, 경로, 본딩 및 부속품
 Figure	지표
 File to write (xlsx)	쓸 파일(xlsx)
@@ -429,6 +435,7 @@ Largest difference between hole and tool, mm	구멍과 공구 간 최대 차이(
 Leaves of a double door: their widths from the left, e.g. 275 + 525 (with left or right after a width for its hinge), or their number for leaves of equal width; empty or 1 for one leaf	양문형 도어의 날개: 왼쪽부터의 폭(예: 275 + 525, 폭 뒤에 left 또는 right로 경첩 지정) 또는 같은 폭 날개의 개수. 비우거나 1이면 한 날개
 Left edge from the left end of the wall (seen from inside) in mm	벽 왼쪽 끝에서 왼쪽 가장자리까지(안쪽에서 볼 때), mm
 Left edge in mm	왼쪽 가장자리(mm)
+Left edge in the coordinates of the face it is parallel to, mm	평행한 면의 좌표에서 왼쪽 가장자리, mm
 Left edge on the face in mm	면에서의 왼쪽 가장자리(mm)
 Left edge on the mounting plate in mm	장착 플레이트 위의 왼쪽 가장자리(mm)
 Left side bayed (no side panel)	왼쪽 측면 결합(측면 패널 없음)
@@ -472,6 +479,7 @@ Lists the hoses and pipes (connections between fluid ports) with medium, nominal
 Lists the items of the panel layout in mounting order with place, size, part and mounting state	패널 레이아웃의 항목을 장착 순서대로 위치, 크기, 부품 및 장착 상태와 함께 나열합니다
 Lists the labeling schemes for marking programs (built-in and of the project) and the selected one	마킹 프로그램용 라벨링 스키마(기본 제공 및 프로젝트)와 선택한 스키마를 나열합니다
 Lists the letter-code classes with the letters of their symbols and their code in the project's scheme	문자 코드 클래스를 기호의 문자 및 프로젝트 스키마의 코드와 함께 나열합니다
+Lists the mounting planes of the cabinets with their faces, sheets and stand-offs	외함의 장착면을 면, 판, 스페이서와 함께 나열합니다
 Lists the page templates (built-in and the project's own)	페이지 템플릿을 나열합니다(기본 제공 및 프로젝트 고유)
 Lists the pages of the project	프로젝트의 페이지를 나열합니다
 Lists the placement schemes with their properties and the number of symbols using them	배치 스키마를 해당 속성 및 이를 사용하는 심볼 수와 함께 나열합니다
@@ -537,6 +545,7 @@ Middle of the PV array in the floor plan of the building (freestanding: in the p
 Milling feed, mm/min	밀링 이송(mm/min)
 Mirror the symbol	심볼 대칭
 Mounting height above the floor in mm (default: that of the part)	바닥에서의 설치 높이 mm(기본값: 부품의 높이)
+Mounting plane: its name or its number in the cabinet (1 is the first)	장착면: 이름 또는 외함 내 번호(1이 첫 번째)
 Mounting plate size as width and height; empty object restores the centred plate	장착 플레이트 크기(너비와 높이). 빈 객체는 가운데 장착 플레이트로 되돌립니다
 Mounting size must contain a positive width and height	장착 크기에는 양수인 너비와 높이가 있어야 합니다
 Moves a control point of the route of a wire, cable or tube; the routing reports an error where the route cannot be led through it	전선, 케이블 또는 튜브 경로의 경유점을 이동: 경로가 그 점을 지날 수 없으면 배선에서 오류를 보고합니다
@@ -558,6 +567,7 @@ Name of the customer rule set to remove	제거할 고객 규칙 세트 이름
 Name of the frame	프레임 이름
 Name of the machine	기계 이름
 Name of the main earthing terminal	주 접지 단자의 이름
+Name of the mounting plane	장착면의 이름
 Name of the page	페이지 이름
 Name of the placeholder, e.g. POWER_KW for {POWER_KW}: letters, digits and _	자리 표시자 이름(예: {POWER_KW}의 경우 POWER_KW): 문자, 숫자 및 _
 Name of the prompt	지시문 이름
@@ -705,6 +715,7 @@ Part number of the carrier (per metre)	케이블 지지대의 부품 번호(미�
 Part number of the conductor (per metre)	도체의 부품 번호(미터당)
 Part number of the downstream device	하위 장치의 부품 번호
 Part number of the hose / tube / pipe	호스 / 튜브 / 배관의 부품 번호
+Part number of the stand-offs of a plate; empty: the stand-off of the catalog as long as the distance	판의 스페이서 부품 번호. 비어 있으면: 거리와 같은 길이의 카탈로그 스페이서
 Part number of the upstream device	상위 장치의 부품 번호
 Part number, e.g. GEN.LMP-GN-24	부품 번호, 예: GEN.LMP-GN-24
 Part number, e.g. GEN.SOCKET-F-UP, GEN.SW-ONOFF-UP, GEN.LAMP-CEILING-LED, GEN.JBOX-UP, GEN.SOCKET-CEE-16-5P	부품 번호, 예: GEN.SOCKET-F-UP, GEN.SW-ONOFF-UP, GEN.LAMP-CEILING-LED, GEN.JBOX-UP, GEN.SOCKET-CEE-16-5P
@@ -811,6 +822,7 @@ Remove the scheme from the project	프로젝트에서 스키마 제거
 Remove unused definitions (default: false)	사용하지 않는 정의 제거(기본값: false)
 Removes a control point of the route of a wire, cable or tube, or all of them	전선, 케이블 또는 튜브 경로의 경유점 하나 또는 전부를 제거
 Removes a copper bar	동바를 제거합니다
+Removes a mounting plane with everything mounted on it	장착면을 그 위에 장착된 모든 것과 함께 제거합니다
 Removes a node (with its segments and places), segment, place, outline, bonding conductor or accessory	노드(해당 구간 및 배치 포함), 구간, 배치, 외곽선, 본딩 도체 또는 부속품을 제거합니다
 Removes a parameter or formula of the template	템플릿의 매개 변수 또는 수식을 제거합니다
 Removes a planned device from a segment	세그먼트에서 계획된 장치를 제거합니다
@@ -924,6 +936,7 @@ Shows the rules of the 3D routing and changes those given: grid, clearance, free
 Shows the rules of the field cable planning and changes those given	필드 케이블 계획 규칙을 표시하고 지정된 규칙을 변경합니다
 Shows the settings of the project check: checks switched off, changed message levels and accepted messages	프로젝트 검사 설정(꺼진 검사, 변경된 메시지 수준 및 승인된 메시지)을 표시합니다
 Side of the plug the cable leaves: socket or pin (default: socket)	케이블이 나가는 플러그 측: socket 또는 pin (기본값: socket)
+Side of the rack the part is mounted from: front (default) or rear (on the rear rails)	부품을 장착하는 랙의 쪽: front(기본) 또는 rear(후면 레일)
 Side the connection comes from: left, right, up or down (default up)	연결이 들어오는 쪽: left, right, up 또는 down (기본 up)
 Single-line diagrams	단선도
 Single-line pages and their multi-line counterparts	단선 페이지 및 해당 복선 페이지
@@ -1036,6 +1049,7 @@ Title block of the pages with this frame that do not choose one; empty: the proj
 Title block to start from when it is new (default: Standard)	새로 만들 때 시작할 표제란(기본값: Standard)
 Tools, e.g. D4.2 T1; M5 T21; F10 T30; R22.5 T101; Q92x92 T120	공구(예: D4.2 T1; M5 T21; F10 T30; R22.5 T101; Q92x92 T120)
 Top edge in mm	위쪽 가장자리(mm)
+Top edge in the coordinates of the face it is parallel to, mm	평행한 면의 좌표에서 위쪽 가장자리, mm
 Top edge on the face in mm	면에서의 위쪽 가장자리(mm)
 Top edge on the mounting plate in mm	장착 플레이트 위의 위쪽 가장자리(mm)
 Translated line	번역된 줄
@@ -1072,6 +1086,7 @@ Unknown insulation: {}	알 수 없는 절연: {}
 Unknown jump style: {}	알 수 없는 점프 스타일: {}
 Unknown jumper kind: {}	알 수 없는 점퍼 종류: {}
 Unknown jumping wire: {}	알 수 없는 점프 전선: {}
+Unknown kind of mounting plane: {}	알 수 없는 장착면 종류: {}
 Unknown kind: {}	알 수 없는 종류: {}
 Unknown labels: {}	알 수 없는 레이블: {}
 Unknown level: {}	알 수 없는 수준: {}
@@ -1099,6 +1114,7 @@ Unknown segment: {}	알 수 없는 구간: {}
 Unknown separator: {}	알 수 없는 구분 기호: {}
 Unknown setting: {}	알 수 없는 설정: {}
 Unknown shield ends: {}	알 수 없는 차폐 끝: {}
+Unknown side of a rack: {} (front or rear)	알 수 없는 랙의 쪽: {}(front 또는 rear)
 Unknown side {} (socket or pin)	알 수 없는 측 {} (socket 또는 pin)
 Unknown side: {}	알 수 없는 위치: {}
 Unknown state: {}	알 수 없는 상태: {}
@@ -1185,7 +1201,9 @@ node, segment, place, outline, bond or accessory	node, segment, place, outline, 
 numbers or letters	numbers 또는 letters
 parallel (on roof hooks), tilted or east_west (flat roofs); freestanding: ground (on posts)	parallel (지붕 후크 위), tilted (기울임) 또는 east_west (동서, 평지붕); 지상형: ground (말뚝 위)
 per_section (default: a number once per section) or per_designation (&EFS/1 and &EMA/1)	per_section(기본값: 구역마다 번호 한 번) 또는 per_designation(&EFS/1 및 &EMA/1)
+plate (on stand-offs), partition or swing_frame	plate(스페이서 위), partition 또는 swing_frame
 plate, door, left, right, rear, roof or bottom	plate, door, left, right, rear, roof 또는 bottom
+plate, door, left, right, rear, roof, bottom or a side of a mounting plane (plane1a, plane1b)	plate, door, left, right, rear, roof, bottom 또는 장착면의 한쪽(plane1a, plane1b)
 plug_in, saddle or wire	plug_in, saddle 또는 wire
 profinet, ethercat, ethernet_ip, profibus_dp, modbus_tcp or canopen	profinet, ethercat, ethernet_ip, profibus_dp, modbus_tcp 또는 canopen
 project, page, device, function, terminal, plc or cable	project, page, device, function, terminal, plc 또는 cable
@@ -1210,6 +1228,7 @@ z of the foot of the rod in the floor plan of the building, mm	건물 평면도�
 {} exists already: pass merge to make both one identifier	{}이(가) 이미 있습니다: 둘을 하나의 식별자로 합치려면 merge를 지정하십시오
 {} has no enclosure bayed to its right side	{}의 오른쪽 측면에 결합된 외함이 없습니다
 {} has no enclosure system; give one	{}에 외함 시스템이 없습니다. 하나를 지정하세요
+{} has no mounting plane {}	{}에 장착면 {}이(가) 없음
 {} is a built-in frame; give the frame a new name	{}은(는) 기본 제공 프레임입니다. 프레임에 새 이름을 지정하세요
 {} is a built-in title block; give the title block a new name	{}은(는) 기본 제공 표제란입니다. 표제란에 새 이름을 지정하십시오
 {} is a room already	{}은(는) 이미 방입니다

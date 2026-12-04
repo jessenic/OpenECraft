@@ -188,9 +188,49 @@ pub fn holes(e: &Enclosure, parts: &[Part]) -> Vec<Hole> {
     holes_on(e, parts, Face::Plate)
 }
 
-/// Drilling pattern (and weld studs) of a face.
+/// The side of a mounting plane drilled into the sheet of `face` from behind: the
+/// other side of the plane whose side 0 `face` is, with the width of the sheet (what
+/// is on it is mirrored onto the sheet).
+fn back_of(e: &Enclosure, face: Face) -> Option<(Face, f32)> {
+    match face {
+        Face::Plane(id, 0) => Some((Face::Plane(id, 1), e.face_size(face).0)),
+        _ => None,
+    }
+}
+
+/// The holes of the stand-offs of the mounting planes in a face: in the base face of a
+/// plate and in its own sheet (side 0), M6, with the id of the plane as their item.
+fn standoff_holes(e: &Enclosure, face: Face) -> Vec<Hole> {
+    let mut v = Vec::new();
+    for pl in &e.planes {
+        let own = face == Face::Plane(pl.id, 0);
+        if pl.base != face && !own {
+            continue;
+        }
+        for q in crate::panel::standoff_points(pl) {
+            let pos = if own {
+                let at = crate::panel::point_on_face(e, face, crate::panel::face_point(e, pl.base, [q.x, q.y, pl.distance]));
+                p(at[0], at[1])
+            } else {
+                q
+            };
+            v.push(if own { hole_with(pl.id, pos, STANDOFF_THREAD, Fastening::Through) } else { hole(pl.id, pos, STANDOFF_THREAD) });
+        }
+    }
+    v
+}
+
+/// Thread of the stand-offs of a mounting plane.
+pub const STANDOFF_THREAD: &str = "M6";
+
+/// Drilling pattern (and weld studs) of a face; of side 0 of a mounting plane the holes
+/// of both of its sides (its sheet is drilled once), those of its other side mirrored.
 pub fn holes_on(e: &Enclosure, parts: &[Part], face: Face) -> Vec<Hole> {
     let mut v: Vec<Hole> = e.items.iter().filter(|it| it.face == face).flat_map(|it| item_holes(it, parts)).collect();
+    if let Some((back, w)) = back_of(e, face) {
+        v.extend(e.items.iter().filter(|it| it.face == back).flat_map(|it| item_holes(it, parts)).map(|h| Hole { pos: p(w - h.pos.x, h.pos.y), ..h }));
+    }
+    v.extend(standoff_holes(e, face));
     v.sort_by(|a, b| a.pos.y.total_cmp(&b.pos.y).then(a.pos.x.total_cmp(&b.pos.x)));
     v
 }
@@ -330,6 +370,10 @@ pub fn door_cutouts(part: Option<&Part>, it: &PanelItem) -> Vec<PlacedCutout> {
 /// cable glands).
 pub fn openings(e: &Enclosure, parts: &[Part], face: Face) -> Vec<Opening> {
     let mut v = Vec::new();
+    // The sheet of a mounting plane: also what is cut into it from its other side.
+    if let Some((back, w)) = back_of(e, face) {
+        v.extend(openings(e, parts, back).into_iter().map(|o| Opening { center: p(w - o.center.x, o.center.y), angle: (360.0 - o.angle).rem_euclid(360.0), ..o }));
+    }
     for it in e.items.iter().filter(|i| i.face == face) {
         if it.kind == ItemKind::Cutout {
             v.push(Opening { item: it.id, center: it.center(), w: it.w, h: it.h, round: it.round, angle: 0.0, radius: 0.0 });
@@ -348,7 +392,12 @@ pub fn openings(e: &Enclosure, parts: &[Part], face: Face) -> Vec<Opening> {
 // ---------------------------------------------------------------------- sheets
 
 impl From<Face> for Sheet {
+    /// The sheet of a face: of either side of a mounting plane its one sheet (side 0).
     fn from(face: Face) -> Self {
+        let face = match face {
+            Face::Plane(id, _) => Face::Plane(id, 0),
+            f => f,
+        };
         Sheet { face, leaf: None }
     }
 }
@@ -381,6 +430,8 @@ impl Sheet {
         match self.door_leaf(e) {
             Some((i, _)) if doors::leaves(e).len() == 2 => if i == 0 { "door_left".into() } else { "door_right".into() },
             Some((i, _)) => format!("door_{}", i + 1),
+            // The sheet of a mounting plane: `plane1`.
+            None if matches!(self.face, Face::Plane(..)) => e.face_key(Face::Plane(self.plane().unwrap_or(0), 0)).trim_end_matches('a').into(),
             None => self.face.key().into(),
         }
     }
@@ -390,8 +441,21 @@ impl Sheet {
         match self.door_leaf(e) {
             Some((i, _)) if doors::leaves(e).len() == 2 => if i == 0 { tr("Left door leaf").into() } else { tr("Right door leaf").into() },
             Some((i, _)) => tr_fmt!("Door leaf {}", i + 1),
-            None => self.face.title().into(),
+            None => self.plane_name(e).unwrap_or_else(|| self.face.title().into()),
         }
+    }
+
+    /// The mounting plane this sheet is.
+    fn plane(self) -> Option<u64> {
+        match self.face {
+            Face::Plane(id, _) => Some(id),
+            _ => None,
+        }
+    }
+
+    /// The name of the mounting plane this sheet is.
+    fn plane_name(self, e: &Enclosure) -> Option<String> {
+        crate::panel::plane_of(e, self.face).map(|pl| pl.name.clone())
     }
 
     /// Its name over a drawing of its holes: the door and its leaves seen from the front.
@@ -400,6 +464,7 @@ impl Sheet {
             Some((i, _)) if doors::leaves(e).len() == 2 => if i == 0 { tr("Left door leaf (front view)").into() } else { tr("Right door leaf (front view)").into() },
             Some((i, _)) => tr_fmt!("Door leaf {} (front view)", i + 1),
             None if self.face == Face::Door => tr("Door (front view)").into(),
+            None if matches!(self.face, Face::Plane(..)) => e.face_title(self.face),
             None => self.face.title().into(),
         }
     }
@@ -410,7 +475,8 @@ impl Sheet {
     }
 }
 
-/// The sheets of an enclosure: its faces, a door of several leaves as one per leaf.
+/// The sheets of an enclosure: its faces, a door of several leaves as one per leaf, and
+/// the sheets of its mounting planes (their side 0, with what is on their other side).
 pub fn sheets(e: &Enclosure) -> Vec<Sheet> {
     let leaves = e.door_leaves.len();
     Face::ALL
@@ -419,6 +485,7 @@ pub fn sheets(e: &Enclosure) -> Vec<Sheet> {
             let n = if face == Face::Door && leaves > 1 { leaves } else { 0 };
             if n == 0 { vec![Sheet::from(face)] } else { (0..n).map(|i| Sheet { face, leaf: Some(i) }).collect() }
         })
+        .chain(e.planes.iter().map(|pl| Sheet::from(Face::Plane(pl.id, 0))))
         .collect()
 }
 
@@ -426,6 +493,9 @@ pub fn sheets(e: &Enclosure) -> Vec<Sheet> {
 pub fn sheet_from_key(e: &Enclosure, key: &str) -> Option<Sheet> {
     if let Some(face) = Face::from_key(key) {
         return Some(face.into());
+    }
+    if let Some(Face::Plane(id, _)) = crate::panel::plane_face_from_key(e, key) {
+        return Some(Face::Plane(id, 0).into());
     }
     sheets(e).into_iter().find(|s| s.leaf.is_some() && s.key(e) == key)
 }
@@ -628,7 +698,7 @@ pub fn nc_csv(prj: &Project, enc: usize, sheet: impl Into<Sheet>) -> String {
     let e = &prj.layout.enclosures[enc];
     let (_, fh) = sheet.size(e);
     let title = sheet.title(e);
-    let name = |id: u64| e.item(id).map(|i| if i.kind == ItemKind::Device { i.tag.clone() } else { i.kind.title().to_string() }).unwrap_or_default();
+    let name = |id: u64| e.item(id).map(|i| if i.kind == ItemKind::Device { i.tag.clone() } else { i.kind.title().to_string() }).or_else(|| crate::panel::plane(e, id).map(|pl| pl.name.clone())).unwrap_or_default();
     let mut out = String::from("Enclosure;Face;Item;Operation;X;Y;Diameter;Thread;Width;Height;Angle;Radius\n");
     for h in sheet_holes(e, &prj.parts, sheet) {
         let op = h.fastening.operation();

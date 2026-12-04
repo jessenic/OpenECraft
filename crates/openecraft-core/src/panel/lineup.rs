@@ -436,10 +436,10 @@ pub struct Leg {
 /// The point on the mounting plate nearest to a passage (`at` in line-up coordinates,
 /// `o` the enclosure's position) and the way from there to the passage.
 fn passage_end(e: &Enclosure, o: V3, at: V3) -> (P, f32) {
-    let l = [at[0] - o[0] - PLATE_MARGIN, at[1] - o[1] - PLATE_MARGIN, at[2] - o[2]];
+    let (l, above) = e.over_plate([at[0] - o[0], at[1] - o[1], at[2] - o[2]]);
     let (pw, ph) = e.plate_size();
-    let q = p(l[0].clamp(0.0, pw), l[1].clamp(0.0, ph));
-    (q, (l[0] - q.x).abs() + (l[1] - q.y).abs() + (l[2] - PLATE_Z).abs())
+    let q = p(l.x.clamp(0.0, pw), l.y.clamp(0.0, ph));
+    (q, (l.x - q.x).abs() + (l.y - q.y).abs() + above.abs())
 }
 
 /// Routes a wire from an end in one enclosure to an end in another of the same

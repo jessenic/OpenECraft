@@ -27,7 +27,7 @@ ghcr.io/nilres/openecraft-parts-server` (voir [installation](installation.md)).
 - Fichier de configuration (`--config <file>` ou `OPENECRAFT_PARTS_SERVER_CONFIG`) : un
   fichier TOML avec les réglages des options de la ligne de commande sous leurs noms
   (`bind`, `storage`, `data`, `token`, `admin_user`, `install_catalogs`, `access`,
-  `registration`, `dashboard` ; voir
+  `registration`, `dashboard`, `history_keep`, `history_max_age_days` ; voir
   [`parts-server/parts-server.example.toml`](../../parts-server/parts-server.example.toml)).
   Les options de la ligne de commande ou de l'environnement l'emportent ; les chemins
   relatifs sont relatifs au fichier ; des clés inconnues arrêtent le serveur avec une
@@ -162,7 +162,25 @@ ghcr.io/nilres/openecraft-parts-server` (voir [installation](installation.md)).
   techniques, homologations et fiche technique 20000), le catalogue qu'un article nomme
   doit exister, et un import refuse un fichier qui contient deux fois un numéro d'article.
 - Chaque modification est une nouvelle révision ; chaque article garde sa révision, l'heure
-  de la modification et les 20 dernières versions (historique). Les articles ont un cycle
+  de la modification et les 20 dernières versions (historique ; `--history-keep <n>` ou
+  `OPENECRAFT_HISTORY_KEEP`, et `--history-max-age-days <jours>` ou
+  `OPENECRAFT_HISTORY_MAX_AGE_DAYS` supprime les versions plus anciennes, la plus récente
+  d'un article reste toujours ; des valeurs plus basses raccourcissent l'historique au
+  démarrage suivant). Chaque version est une copie complète de l'article avec ses modèles
+  et ses macros, de sorte que l'historique peut occuper la plus grande partie de la base :
+  un administrateur le raccourcit et compacte la base en une fois avec `POST /compact`
+  (*Compacter la base de données* dans *Export et sauvegarde* de la page web ou sous
+  *Utilisateurs* dans le gestionnaire d'articles, ou l'outil en ligne de commande
+  `parts_compact`, avec des limites plus basses si besoin). SQLite compacte une copie à
+  côté de la base pendant que le serveur continue, puis la met à sa place ; il faut pour
+  cela un espace disque libre d'environ la taille de la base compactée. Un seul compactage
+  tourne à la fois. SQLite stocke les données des articles, les modèles, l'historique et
+  les fichiers compressés (zstd ; les fichiers seulement si cela fait gagner au moins un
+  huitième, les images et archives restent telles quelles) ; les lignes des versions
+  précédentes sont lues telles quelles et compressées par le compactage. **C'est sans
+  retour :** un serveur d'une version précédente ne peut pas lire une base (ni un fichier
+  de `GET /backup`) écrite par cette version ; faites une sauvegarde avant la mise à jour
+  si vous risquez de devoir revenir en arrière. Les articles ont un cycle
   de vie (actif, en fin de série, arrêté) et un successeur. Les fichiers sont stockés une
   fois par contenu ; un fichier est supprimé dès que ni un article ni une version de
   l'historique ne l'utilise (et au démarrage).
@@ -219,7 +237,7 @@ ghcr.io/nilres/openecraft-parts-server` (voir [installation](installation.md)).
   serveur), `POST /import` (CSV,
   JSON ou BMEcat), `GET /export.csv` (tous les articles, ou ceux de la requête dans
   l'adresse : `q`, groupes, fabricant, catalogue, cycle de vie, tri), `GET /export.json` (la
-  même chose comme liste d'articles JSON que `/import` lit), `GET /backup`,
+  même chose comme liste d'articles JSON que `/import` lit), `GET /backup`, `POST /compact`,
   `GET|PUT|DELETE /catalogs/{id}`,
   `GET /bundled`, `POST /bundled/{id}` (installer un catalogue fourni), `POST /login`,
   `POST /register`, `GET|PUT /registration`, `POST /users/{name}/approval`,

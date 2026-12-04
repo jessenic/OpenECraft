@@ -8,6 +8,8 @@
 14 · Main low-voltage distribution of an industrial plant	14 · Hoofdverdeler laagspanning van een industriebedrijf
 15 · Plant with buildings, levels and a shaft	15 · Installatie met gebouwen, verdiepingen en een schacht
 16 · Office building with roof, stair and installation	16 · Kantoorgebouw met dak, trap en installatie
+18 · Cabinet with a plate on stand-offs	18 · Kast met een plaat op afstandsbouten
+19-inch parts are mounted from the front or the rear of a rack, not on the {}	19-inch-onderdelen worden van voren of van achteren in een rack gemonteerd, niet op: {}
 2 · Relay with self-holding contact	2 · Relais met zelfhouding
 3 · Star-delta motor starter	3 · Ster-driehoekstarter
 3/2 directional valve	3/2-wegventiel
@@ -987,6 +989,7 @@ Mounting diameter	Inbouwdiameter
 Mounting layout	Montageplan
 Mounting layout pages	Pagina's van de montagelay-out
 Mounting marks	Montagemarkeringen
+Mounting plane	Montagevlak
 Mounting position	Inbouwpositie
 Mounting rails go on the walls and the ceiling	Montagerails horen op de wanden en het plafond
 Mounting site	Montageplaats
@@ -1228,6 +1231,7 @@ Part note	Artikelopmerking
 Part numbers	Artikelnummers
 Part {} is {} in the PLM system (used by {})	Artikel {} is {} in het PLM-systeem (gebruikt door {})
 Partial	Gedeeltelijk
+Partition {}	Scheidingswand {}
 Parts need power-loss data for the temperature-rise verification (IEC 61439-1, 10.10)	Artikelen hebben gegevens over vermogensverlies nodig voor de verificatie van de temperatuurstijging (IEC 61439-1, 10.10)
 Passing NO contact, both directions	Impulsmaakcontact, in beide richtingen
 Passing NO contact, on actuation	Impulsmaakcontact, bij bediening
@@ -1263,6 +1267,7 @@ Plant number	Installatienummer
 Plant structure after IEC 81346 (functions and locations), page sections, single-line diagram, a pump direct on line and one with frequency converter, PLC cards with digital and analog channels, a sensor plug and the PLC assignment.	Installatiestructuur volgens IEC 81346 (functies en locaties), paginasecties, eenlijnschema, een pomp met directe start en een met frequentieregelaar, PLC-kaarten met digitale en analoge kanalen, een sensorstekker en de PLC-toewijzing.
 Plastic	Kunststof
 Plastic enclosure	Kunststof behuizing
+Plate {}	Plaat {}
 Plug connectors with their parts: a sensor on M12 and a valve on M8, a fan and its thermostat on GX16 and GX12 aviation connectors, a buzzer on a D-sub 9 and an operator panel on a ribbon cable between two IDC sockets; the plugs window shows the pin-out of each plug on its mating faces with the wire and core colours.	Connectoren met hun artikelen: een sensor op M12 en een ventiel op M8, een ventilator en zijn thermostaat op GX16- en GX12-luchtvaartconnectoren, een zoemer op een D-sub 9 en een bedienpaneel op een lintkabel tussen twee IDC-connectoren; het connectorvenster toont de pinbezetting van elke connector op de steekzijden met de kleuren van draden en aders.
 Plug data of {} without pins	Stekkergegevens van {} zonder pinnen
 Plug female socket	Stekkerbus
@@ -1689,6 +1694,7 @@ Surge protection type	Type overspanningsbeveiliging
 Surge protection where required	Overspanningsbeveiliging waar vereist
 Surge protective device	Overspanningsbeveiliging
 Surge suppressor	Overspanningsbegrenzer
+Swing frame {}	Zwenkframe {}
 Switch, 1-pole (installation)	Schakelaar, enkelpolig (installatie)
 Switch-disconnector (single-line)	Lastscheider (eenlijnig)
 Switch-disconnector 1-pole	Lastscheider 1-polig
@@ -1766,6 +1772,7 @@ The embedded document {} is damaged	Het ingesloten document {} is beschadigd
 The file is damaged or not a project of Elektroplanung	Het bestand is beschadigd of geen project van Elektroplanung
 The file is empty	Het bestand is leeg
 The file was written by a newer version (format {}): data this version does not know is lost when saving	Het bestand is geschreven door een nieuwere versie (indeling {}): gegevens die deze versie niet kent, gaan bij het opslaan verloren
+The file was written by a newer version of OpenECraft (format {}) that this version cannot read. Update OpenECraft to open it. ({})	Het bestand is geschreven met een nieuwere versie van OpenECraft (formaat {}) die deze versie niet kan lezen. Werk OpenECraft bij om het te openen. ({})
 The first column must be Key	De eerste kolom moet Key zijn
 The folder {} already holds the project {}: a split project needs a folder of its own	De map {} bevat al het project {}: een gesplitst project heeft een eigen map nodig
 The folder {} holds files that belong to no project ({}): a split project needs a folder of its own	De map {} bevat bestanden die bij geen project horen ({}): een gesplitst project heeft een eigen map nodig
@@ -1796,6 +1803,7 @@ The project was written by a newer version (file layout {})	Het project is gesch
 The property needs a name	De eigenschap heeft een naam nodig
 The protective measure is SELV, PELV, electrical separation or none, not {}	De beschermingsmaatregel is SELV, PELV, elektrische scheiding of geen, niet {}
 The pump station built into two bayed floor-standing enclosures: busbar system, rails and ducts, door devices and handles, filter fan, light, PE bar, cable glands, a cable passage, climate calculation, duct fill and 3D routing.	Het pompstation ingebouwd in twee aaneengeschakelde vloerkasten: railsysteem, montagerails en kabelgoten, deurapparaten en grepen, filterventilator, verlichting, aardrail, kabelwartels, een kabeldoorvoer, klimaatberekening, gootvulling en 3D-routing.
+The relay circuit of level 2 built into a cabinet on two mounting levels: circuit breaker and terminal strip on the mounting plate, the relay on a plate on stand-offs in front of it with its own mounting rail and cable duct, push buttons and lamps in the door; the wires between the two levels are routed in 3D round the plate and give their lengths, the plate has its own drilling pattern and its stand-offs are drilled into the mounting plate.	De relaisschakeling van niveau 2 ingebouwd in een kast met twee montageniveaus: installatieautomaat en klemmenstrook op de montageplaat, het relais op een plaat op afstandsbouten ervoor met een eigen montagerail en kabelgoot, drukknoppen en lampen in de deur; de draden tussen de twee niveaus worden in 3D om de plaat heen gelegd en geven hun lengtes, de plaat heeft een eigen boorpatroon en de afstandsbouten worden in de montageplaat geboord.
 The revision is already released	De revisie is al vrijgegeven
 The revision is not approved	De revisie is niet goedgekeurd
 The revision is not in review	De revisie is niet in review
@@ -2038,6 +2046,7 @@ equals	is gelijk aan
 exhaust	ontluchting
 file format version added	versie van de bestandsindeling toegevoegd
 filter fan {} m³/h	filterventilator {} m³/h
+free on the rear	vrij aan de achterzijde
 frozen	bevroren
 gold	goud
 green	groen
@@ -2111,6 +2120,7 @@ white	wit
 working	werk
 yellow	geel
 {} (multi-line)	{} (meerlijnig)
+{} (rear)	{} (achter)
 {} (routed)	{} (gerouteerd)
 {} (set on another wire of this connection)	{} (ingesteld op een andere draad van deze verbinding)
 {} ({}) is not connected to the equipotential bonding	{} ({}) is niet aangesloten op de potentiaalvereffening
@@ -2121,6 +2131,12 @@ yellow	geel
 {} differences taken over	{} verschillen overgenomen
 {} duplicate ids renumbered	{} dubbele ID's opnieuw genummerd
 {} fits none of the parts of {}	{} past op geen enkel artikel van {}
+{} from above	{} van boven
+{} from behind	{} van achteren
+{} from below	{} van onderen
+{} from the front	{} van voren
+{} from the left	{} van links
+{} from the right	{} van rechts
 {} frozen routes changed their length	{} bevroren routes hebben hun lengte gewijzigd
 {} has no MTTFd, B10d, PL or PFHd	{} heeft geen MTTFd, B10d, PL of PFHd
 {} has no door or window {}	{} heeft geen deur of raam {}
@@ -2134,6 +2150,7 @@ yellow	geel
 {} is above the last step	{} ligt boven de laatste trede
 {} is defined twice	{} is twee keer gedefinieerd
 {} is neither the protective device nor a device of the circuit of {}	{} is noch het beveiligingsapparaat noch een apparaat van de groep van {}
+{} is no cabinet: only cabinets have mounting planes	{} is geen kast: alleen kasten hebben montagevlakken
 {} is no valid name: letters, digits and _, not starting with a digit	{} is geen geldige naam: letters, cijfers en _, niet beginnend met een cijfer
 {} is not a busbar machine	{} is geen railbewerkingsmachine
 {} is not a number	{} is geen getal
@@ -2176,6 +2193,7 @@ yellow	geel
 {} {} cannot be routed: no way that keeps half its thickness clear of everything and bends with its radius of {} mm. Move its ends or make room for it.	{} {} kan niet worden gerouteerd: geen weg die de halve dikte vrij houdt van alles en buigt met zijn radius van {} mm. Verplaats de uiteinden of maak ruimte.
 {} {} enters through the bottom: no cable gland in the enclosure	{} {} komt binnen via de bodem: geen kabelwartel in de behuizing
 {} {} enters through the roof: no cable gland on the roof, sides or rear	{} {} komt binnen via het dak: geen kabelwartel op dak, zijkanten of achterwand
+{} {} finds no way over the hinge of swing frame {}: it is laid the shortest way and may be torn when the frame swings out. Leave room beside the hinge.	{} {} vindt geen weg over het scharnier van zwenkframe {}: de leiding wordt langs de kortste weg gelegd en kan losscheuren wanneer het frame uitzwenkt. Laat ruimte naast het scharnier.
 {} {} is routed to the cable entries of its enclosures: they stand in no common room, the way between them is not part of the layout	{} {} is gelegd tot de kabelinvoeren van zijn behuizingen: ze staan niet in een gemeenschappelijke ruimte, de weg ertussen hoort niet bij de lay-out
 {} {} runs into itself through its control points. It is laid without its control points; move them.	{} {} loopt via zijn steunpunten in zichzelf. Het wordt gelegd zonder zijn steunpunten; verplaats ze.
 {} {} runs to the door: it cannot be led through its control points. Remove them.	{} {} loopt naar de deur: het kan niet via zijn steunpunten worden gelegd. Verwijder ze.
@@ -2248,6 +2266,9 @@ yellow	geel
 {}: main function placed {} times	{}: hoofdfunctie {} keer geplaatst
 {}: making capacity {} kA below the peak short-circuit current {} kA	{}: inschakelvermogen {} kA onder de piekkortsluitstroom {} kA
 {}: member of several device groups ({})	{}: lid van meerdere apparaatgroepen ({})
+{}: mounting plane {} blocks the service space in front of {}	{}: montagevlak {} blokkeert de serviceruimte voor {}
+{}: mounting plane {} reaches outside the enclosure	{}: montagevlak {} steekt buiten de behuizing uit
+{}: mounting planes {} and {} run into each other	{}: de montagevlakken {} en {} doorsnijden elkaar
 {}: mounting problem {}: {}	{}: montageprobleem {}: {}
 {}: no consumption data for {}	{}: geen verbruiksgegevens voor {}
 {}: no jumper part for jumper {} (tech data Jumper of the terminal part)	{}: geen brugartikel voor brug {} (technische gegevens Jumper van het klemartikel)
@@ -2283,6 +2304,8 @@ yellow	geel
 {}: string {} of PV array {} reaches {} V at {} °C, more than the {} V {} takes	{}: string {} van PV-veld {} bereikt {} V bij {} °C, meer dan de {} V die {} verdraagt
 {}: string {} of PV array {}: {} has only {} MPP trackers	{}: string {} van PV-veld {}: {} heeft maar {} MPP-trackers
 {}: string {} of PV array {}: {} is no device with PV input data	{}: string {} van PV-veld {}: {} is geen apparaat met PV-ingangsgegevens
+{}: swing frame {} cannot swing out: its free edge would hit the side of the cabinet	{}: zwenkframe {} kan niet uitzwenken: de vrije rand zou tegen de zijkant van de kast stoten
+{}: swing frame {} cannot swing out: {} on its back would hit the side of the cabinet	{}: zwenkframe {} kan niet uitzwenken: {} op de achterzijde zou tegen de zijkant van de kast stoten
 {}: terminal {} exists already; a second symbol on that level would be the same terminal	{}: klem {} bestaat al; een tweede symbool op die etage zou dezelfde klem zijn
 {}: terminal {} has a level in the project file that is not 1 to 9; it counts as no level	{}: klem {} heeft in het projectbestand een etage die niet 1 tot 9 is; die telt als geen etage
 {}: terminal {} has its level from the strip; change it there (set_terminal without id), or set it to 1 first	{}: klem {} heeft zijn etage van de strook; wijzig die daar (set_terminal zonder id) of zet hem eerst op 1
@@ -2326,6 +2349,7 @@ yellow	geel
 {}: {} inputs used, the module has {}	{}: {} ingangen gebruikt, de module heeft er {}
 {}: {} is a fluid device, not an electrical one	{}: {} is een vloeistoftechnisch apparaat, geen elektrisch apparaat
 {}: {} is closer than {} mm to a cable duct	{}: {} ligt dichter dan {} mm bij een kabelgoot
+{}: {} is closer than {} mm to the edge of mounting plane {}	{}: {} zit dichter dan {} mm bij de rand van montagevlak {}
 {}: {} is closer than {} mm to the edge of the mounting plate	{}: {} ligt dichter dan {} mm bij de rand van de montageplaat
 {}: {} is closer to {} than its mounting clearance of {} mm	{}: {} ligt dichter bij {} dan de montageafstand daarvan van {} mm
 {}: {} is higher than the ceiling	{}: {} is hoger dan het plafond
@@ -2348,6 +2372,7 @@ yellow	geel
 {}: {} overhangs the end of its mounting rail	{}: {} steekt uit over het einde van de montagerail
 {}: {} pins used, the plug parts have {}	{}: {} pennen gebruikt, de stekkerartikelen hebben er {}
 {}: {} reaches about {} °C at its place, allowed {} °C	{}: {} bereikt op zijn plaats ongeveer {} °C, toegestaan {} °C
+{}: {} reaches into mounting plane {}	{}: {} steekt in montagevlak {}
 {}: {} reaches over the joint between the door leaves	{}: {} reikt over de naad tussen de deurvleugels
 {}: {} reaches {} of the {} bars of its busbar system	{}: {} bereikt {} van de {} rails van zijn railsysteem
 {}: {} rooms, {} doors, {} devices	{}: {} ruimtes, {} deuren, {} apparaten

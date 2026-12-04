@@ -6,6 +6,7 @@ use crate::archive::text;
 use crate::{Edz, EdzFile};
 use openecraft_core::symlib::ema;
 use openecraft_parts::portal::AttachmentKind;
+use openecraft_parts::Part;
 use std::path::{Path, PathBuf};
 
 #[derive(Default)]
@@ -87,6 +88,60 @@ fn catalog_root(path: &Path) -> Option<&Path> {
     }
 }
 
+/// The file a reference (`$(MD_MACROS)\Vendor\Group\x.ema`) names below `dir`, its path
+/// compared without case; only files with one of the `extensions`. The folders that end
+/// `dir` and begin the reference are skipped (`Vendor/Group` for a catalog in
+/// `…/Vendor/Group`), so the file found is always below `dir`.
+fn below(dir: &Path, reference: &str, prefix: &str, extensions: &[&str]) -> Option<PathBuf> {
+    let normalized = reference.replace('\\', "/");
+    let relative = normalized.get(..prefix.len()).filter(|p| p.eq_ignore_ascii_case(prefix)).map_or(normalized.as_str(), |_| &normalized[prefix.len()..]);
+    let names: Vec<&str> = relative.split('/').collect();
+    if names.iter().any(|n| n.is_empty() || *n == "." || *n == "..") {
+        return None;
+    }
+    let extension = Path::new(names.last()?).extension()?.to_str()?;
+    if !extensions.iter().any(|e| e.eq_ignore_ascii_case(extension)) {
+        return None;
+    }
+    let child = |dir: &Path, name: &str| {
+        let exact = dir.join(name);
+        if exact.exists() {
+            return Some(exact);
+        }
+        std::fs::read_dir(dir).ok()?.flatten().map(|e| e.path()).find(|p| p.file_name().and_then(|n| n.to_str()).is_some_and(|n| n.eq_ignore_ascii_case(name)))
+    };
+    let folders: Vec<&str> = dir
+        .components()
+        .filter_map(|c| match c {
+            std::path::Component::Normal(name) => name.to_str(),
+            _ => None,
+        })
+        .collect();
+    (0..names.len().min(folders.len() + 1))
+        .rev()
+        .filter(|&skip| folders[folders.len() - skip..].iter().zip(&names[..skip]).all(|(f, n)| f.eq_ignore_ascii_case(n)))
+        .find_map(|skip| names[skip..].iter().try_fold(dir.to_path_buf(), |at, name| child(&at, name)).filter(|p| p.is_file()))
+}
+
+/// Whether `path` ends with the lowercase path `relative`.
+fn ends_with(path: &Path, relative: &str) -> bool {
+    path.to_string_lossy().replace('\\', "/").to_lowercase().ends_with(&format!("/{relative}"))
+}
+
+/// Adds the file a reference names [`below`] `dir` to `files`, unless one of them has its
+/// path already. A file of the same name elsewhere doesn't count: `A\x.ema` and
+/// `B\x.ema` are different macros.
+fn add_below(files: &mut Vec<PathBuf>, dir: &Path, reference: &str, prefix: &str, extensions: &[&str]) {
+    let normalized = reference.replace('\\', "/").to_lowercase();
+    let relative = normalized.strip_prefix(prefix).unwrap_or(&normalized);
+    if files.iter().any(|p| ends_with(p, relative)) {
+        return;
+    }
+    if let Some(file) = below(dir, reference, prefix, extensions).filter(|f| !files.contains(f)) {
+        files.push(file);
+    }
+}
+
 /// The picture files the parts of an EPLAN parts XML text name (`P_ARTICLE_PICTUREFILE`):
 /// part number and picture reference.
 fn picture_refs(text: &str) -> Vec<(String, String)> {
@@ -109,10 +164,16 @@ fn article_refs(text: &str, attribute: &str) -> Vec<(String, String)> {
         .collect()
 }
 
-fn bytes(path: &Path) -> Result<Vec<u8>, String> {
+/// Fails for a file [`bytes`] would not read.
+fn readable(path: &Path) -> Result<(), String> {
     if path.metadata().map_err(|e| e.to_string())?.len() > 64 << 20 {
         return Err(format!("{} exceeds 64 MiB", path.display()));
     }
+    std::fs::File::open(path).map(drop).map_err(|e| format!("{}: {e}", path.display()))
+}
+
+fn bytes(path: &Path) -> Result<Vec<u8>, String> {
+    readable(path)?;
     std::fs::read(path).map_err(|e| format!("{}: {e}", path.display()))
 }
 
@@ -130,39 +191,89 @@ pub fn read_with_library(path: &Path, data: &[u8], mappings: &[openecraft_core::
     if crate::is_edz(data) {
         return crate::archive::read_with_library(data, mappings);
     }
-    let local = path.is_absolute() && path.extension().is_some_and(|s| s.eq_ignore_ascii_case("xml"));
-    let source = text(data);
-    let mut parts = if local && openecraft_parts::is_eplan_xml(&source) {
-        let docs: Vec<String> = std::iter::once(source.clone()).chain(companions(path, &source)).collect();
-        let mut parts = openecraft_parts::from_eplan_documents(&docs.iter().map(String::as_str).collect::<Vec<_>>())?;
-        for p in &mut parts {
-            p.migrate_tech_data();
-        }
-        parts
-    } else {
-        crate::import(data)?
-    };
-    let mut files = Vec::new();
-    let pictures = if local { picture_refs(&source) } else { Vec::new() };
-    let models = if local { article_refs(&source, "P_ARTICLE_MACRO") } else { Vec::new() };
-    if local && (parts.iter().any(|p| !p.eplan_macro.is_empty()) || !pictures.is_empty() || !models.is_empty()) {
-        let parent = path.parent().ok_or("Missing catalog directory")?;
-        let root = catalog_root(path).unwrap_or(parent);
-        let mut catalog = if root != parent { index(root)? } else { Folder::default() };
-        if root == parent {
-            for entry in std::fs::read_dir(parent).map_err(|e| e.to_string())? {
-                let entry = entry.map_err(|e| e.to_string())?;
-                let candidate = entry.path();
-                if entry.file_type().map_err(|e| e.to_string())?.is_file() {
-                    match candidate.extension().and_then(|s| s.to_str()).unwrap_or("").to_ascii_lowercase().as_str() {
-                        "ema" => catalog.macros.push(candidate),
-                        "png" | "jpg" | "jpeg" => catalog.pictures.push(candidate),
-                        _ => (),
+    let article = Article::new(path, data)?;
+    let all: Vec<usize> = (0..article.parts.len()).collect();
+    article.load(&all, mappings)
+}
+
+/// A parts XML file read in pieces: its parts at once, without their macros, pictures
+/// and 3D models, which [`Article::load`] adds to the parts asked for. A catalog of many
+/// parts with large macros so never needs to be in memory whole.
+pub struct Article {
+    path: PathBuf,
+    /// The parts of the file without the data of their files.
+    pub parts: Vec<Part>,
+    catalog: Folder,
+    pictures: Vec<(String, String)>,
+    models: Vec<(String, String)>,
+}
+
+impl Article {
+    /// The parts of a parts XML file (`path`, `data`). Loose catalogs resolve companion
+    /// EMAs in their own directory; a macro that cannot be read fails here already.
+    /// Browser file selections have no local absolute path and use the catalog data alone.
+    pub fn new(path: &Path, data: &[u8]) -> Result<Article, String> {
+        let local = path.is_absolute() && path.extension().is_some_and(|s| s.eq_ignore_ascii_case("xml"));
+        let source = text(data);
+        let parts = if local && openecraft_parts::is_eplan_xml(&source) {
+            let docs: Vec<String> = std::iter::once(source.clone()).chain(companions(path, &source)).collect();
+            let mut parts = openecraft_parts::from_eplan_documents(&docs.iter().map(String::as_str).collect::<Vec<_>>())?;
+            for p in &mut parts {
+                p.migrate_tech_data();
+            }
+            parts
+        } else {
+            crate::import(data)?
+        };
+        let pictures = if local { picture_refs(&source) } else { Vec::new() };
+        let models = if local { article_refs(&source, "P_ARTICLE_MACRO") } else { Vec::new() };
+        let mut catalog = Folder::default();
+        if local && (parts.iter().any(|p| !p.eplan_macro.is_empty()) || !pictures.is_empty() || !models.is_empty()) {
+            let parent = path.parent().ok_or("Missing catalog directory")?;
+            let root = catalog_root(path).unwrap_or(parent);
+            if root != parent {
+                catalog = index(root)?;
+            } else {
+                for entry in std::fs::read_dir(parent).map_err(|e| e.to_string())? {
+                    let entry = entry.map_err(|e| e.to_string())?;
+                    let candidate = entry.path();
+                    if entry.file_type().map_err(|e| e.to_string())?.is_file() {
+                        match candidate.extension().and_then(|s| s.to_str()).unwrap_or("").to_ascii_lowercase().as_str() {
+                            "ema" => catalog.macros.push(candidate),
+                            "png" | "jpg" | "jpeg" => catalog.pictures.push(candidate),
+                            _ => (),
+                        }
                     }
+                }
+                // A catalog of several folders names files in the folders below it.
+                let macros = parts.iter().map(|p| p.eplan_macro.as_str()).chain(models.iter().map(|(_, r)| r.as_str()));
+                for reference in macros.filter(|r| !r.is_empty()) {
+                    add_below(&mut catalog.macros, parent, reference, "$(md_macros)/", &["ema"]);
+                }
+                for (_, reference) in &pictures {
+                    add_below(&mut catalog.pictures, parent, reference, "$(md_img)/", &["png", "jpg", "jpeg"]);
                 }
             }
         }
-        for (number, reference) in &pictures {
+        let article = Article { path: path.to_path_buf(), parts, catalog, pictures, models };
+        // The macros and models are read later: one too large to read fails now.
+        let macros = article.parts.iter().map(|p| p.eplan_macro.as_str()).filter(|m| !m.is_empty());
+        let models = article.models.iter().filter(|(n, _)| article.parts.iter().any(|p| &p.number == n)).map(|(_, r)| r.as_str());
+        for reference in macros.chain(models) {
+            if let Ok(file) = article.catalog.resolve(reference, path) {
+                readable(file)?;
+            }
+        }
+        Ok(article)
+    }
+
+    /// The parts `indices` of [`Article::parts`] (in this order, all parts of a number
+    /// at once) with their pictures, 3D models and decoded macros, and their files.
+    pub fn load(&self, indices: &[usize], mappings: &[openecraft_core::symlib::UserSymbol]) -> Result<Edz, String> {
+        let (path, catalog) = (self.path.as_path(), &self.catalog);
+        let mut parts: Vec<Part> = indices.iter().map(|&i| self.parts[i].clone()).collect();
+        let mut files = Vec::new();
+        for (number, reference) in &self.pictures {
             let Some(part) = parts.iter_mut().find(|p| &p.number == number) else { continue };
             let Ok(file) = Folder::pick(&catalog.pictures, reference, "$(md_img)/", path) else { continue };
             let Ok(data) = bytes(file) else { continue };
@@ -172,7 +283,7 @@ pub fn read_with_library(path: &Path, data: &[u8], mappings: &[openecraft_core::
             files.push(EdzFile { part: number.clone(), name: file.file_name().unwrap_or_default().to_string_lossy().into_owned(), kind: AttachmentKind::Image, data });
         }
         // The 3D macros of the parts give their models.
-        for (number, reference) in &models {
+        for (number, reference) in &self.models {
             let Some(part) = parts.iter_mut().find(|p| &p.number == number && p.model_3d.is_none()) else { continue };
             let Ok(file) = catalog.resolve(reference, path) else { continue };
             match crate::layout::model(&text(&bytes(file)?)) {
@@ -208,8 +319,8 @@ pub fn read_with_library(path: &Path, data: &[u8], mappings: &[openecraft_core::
                 data: data.clone(),
             });
         }
+        Ok(Edz { parts, files })
     }
-    Ok(Edz { parts, files })
 }
 
 impl Folder {
@@ -226,8 +337,7 @@ impl Folder {
         let file = relative.rsplit('/').next().unwrap_or(relative);
         let matching: Vec<_> =
             files.iter().filter(|p| p.file_name().and_then(|n| n.to_str()).is_some_and(|n| n.eq_ignore_ascii_case(file))).collect();
-        let exact: Vec<_> =
-            matching.iter().filter(|p| p.to_string_lossy().replace('\\', "/").to_lowercase().ends_with(&format!("/{relative}"))).collect();
+        let exact: Vec<_> = matching.iter().filter(|p| ends_with(p, relative)).collect();
         if let [p] = exact.as_slice() {
             return Ok(p.as_path());
         }

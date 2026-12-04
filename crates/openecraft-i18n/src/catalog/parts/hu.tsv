@@ -86,6 +86,9 @@ Closed	Bezárva
 Cloudflare Access did not issue a token ({})	A Cloudflare Access nem adott ki tokent ({})
 Cloudflare Access did not register OpenECraft ({})	A Cloudflare Access nem regisztrálta az OpenECraftot ({})
 Cloudflare Access refused the sign-in: {}	A Cloudflare Access elutasította a bejelentkezést: {}
+Compact	Tömörítés
+Compact database	Adatbázis tömörítése
+Compact database…	Adatbázis tömörítése…
 Complete power units	Komplett aggregátok
 Components: {}	Alkotóelemek: {}
 Compressed air filters	Sűrítettlevegő-szűrők
@@ -357,7 +360,6 @@ Part (target)	Alkatrész (cél)
 Part files (documents, images, models, macros)	Alkatrészfájlok (dokumentumok, képek, modellek, makrók)
 Part {} exists already	A(z) {} alkatrész már létezik
 Part {} not found	A(z) {} cikk nem található
-Partition	Válaszfal
 Parts import failed: {}	Sikertelen alkatrészimportálás: {}
 Parts per catalog	Alkatrészek katalógusonként
 Parts per manufacturer	Alkatrészek gyártónként
@@ -419,8 +421,10 @@ Registration	Regisztráció
 Reject the registration of {}? The account is deleted.	Elutasítja {} regisztrációját? A fiók törlődik.
 Remove logo	Logó eltávolítása
 Remove the file from the part	A fájl eltávolítása az alkatrészből
+Remove the history entries beyond the limits of the server and compact the database? The removed versions cannot be restored; with a large database this takes a few minutes.	Eltávolítja a szerver korlátain felüli előzménybejegyzéseket, és tömöríti az adatbázist? Az eltávolított verziók nem állíthatók vissza; nagy adatbázisnál ez néhány percig tart.
 Remove the logo	Logó eltávolítása
 Removed from the server	Eltávolítva a szerverről
+Removes the history entries beyond the limits of the server and the files nothing uses any more, and gives the free space back	Eltávolítja a szerver korlátain felüli előzménybejegyzéseket és a már nem használt fájlokat, és felszabadítja a helyet
 Repeat password	Jelszó ismét
 Replace the roles and grants with those of the file?	Lecseréli a szerepköröket és a hozzárendeléseket a fájlban lévőkre?
 Replaced by {}	Helyettesítője: {}

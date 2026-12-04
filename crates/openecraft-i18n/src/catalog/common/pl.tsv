@@ -88,6 +88,7 @@ Collision class	Klasa kolizji
 Colour	Kolor
 Comment	Komentarz
 Commercial data	Dane handlowe
+Compacting the database…	Kompaktowanie bazy danych…
 Company	Firma
 Component	Element pojedynczy
 Components (assembly)	Komponenty (zespół)
@@ -457,6 +458,7 @@ Part number	Numer artykułu
 Part number already exists	Numer artykułu już istnieje
 Part picture	Obraz artykułu
 Part {}	Artykuł {}
+Partition	Przegroda
 Parts	Artykuły
 Parts (CSV, JSON, BMEcat, EPLAN XML, EDZ, ZIP)	Artykuły (CSV, JSON, BMEcat, EPLAN XML, EDZ, ZIP)
 Passed	Pozytywny
@@ -472,6 +474,8 @@ Pin layout: {}	Układ pinów: {}
 Pin side	Strona pinu
 Place	Miejsce
 Placement scheme	Schemat rozmieszczenia
+Plate on stand-offs	Płyta na kołkach dystansowych
+Plate standoff	Kołek dystansowy płyty
 Plinth	Cokół
 Plot	Działka
 Plot frame	Ramka rysunku
@@ -556,6 +560,7 @@ Remove the boundary	Usuń granicę
 Remove the level	Usuń poziom
 Remove the lightning protection system	Usuń ochronę odgromową
 Remove the reference point	Usuń punkt odniesienia
+Removed {} history entries and {} files; the database has {} MB instead of {} MB	Usunięto {} wpisów historii i {} plików; baza danych ma {} MB zamiast {} MB
 Rename the devices whose letters do not fit the scheme	Zmień nazwy urządzeń, których litery nie pasują do systemu
 Repair	Naprawa
 Report	Raport
@@ -640,6 +645,7 @@ Socket side	Strona gniazda
 Solenoid not linked	Cewka niepowiązana
 Sort by	Sortuj według
 Source	Źródło
+Stand-offs	Kołki dystansowe
 Standard	Norma
 Start	Początek
 Start page	Strona startowa
@@ -657,6 +663,7 @@ Summary	Podsumowanie
 Supplier	Dostawca
 Supply	Zasilanie mediami
 Supply system	Sieć zasilająca
+Swing frame	Rama uchylna
 Symbol	Symbol
 Symbol key	Klucz symbolu
 Symbolic address	Adres symboliczny
@@ -784,6 +791,7 @@ the file exists already	plik już istnieje
 this is a folder	to jest folder
 yes	tak
 {} ({})	{} ({})
+{} already has a mounting plane {}	{} ma już płaszczyznę montażową {}
 {} circuits	Obwody: {}
 {} does not stand on the floor: choose a part marked for floor mounting	{} nie stoi na podłodze: wybierz artykuł oznaczony do montażu na podłodze
 {} exists already	{} już istnieje

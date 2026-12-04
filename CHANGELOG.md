@@ -5,6 +5,49 @@ its GitHub release ([docs/releasing.md](docs/releasing.md)).
 
 ## [0.1.5] - unreleased
 
+- **Macros of EPLAN catalogs in folders below**: a parts XML file that lists the
+  parts of several folders (such as a vendor's catalog of a product family next to the
+  folders of its products) finds the macros and pictures it names in those folders by
+  their path. Before, only the files next to it were found and the parts got the error
+  "Missing EMA" instead of their macro. Only files below the folder of the XML file
+  are taken, and macros of the same name in different folders stay apart.
+- **Large EPLAN catalogs import with little memory** (#408): `parts_import` of an EPLAN
+  parts XML file reads the macros, pictures and 3D models of a few parts at a time,
+  merges them and uploads them before it reads the next ones, in requests of at most
+  8 MB (also from the parts manager). A catalog of 132 parts with 139 macros took 2 GB
+  of memory and now takes about 140 MB, the parts server about 120 MB instead of
+  460 MB; the parts, files and renames on the server are the same. The parts server
+  needs less time for an import:
+  it reads only the file lists of a part and its history to see which files are left,
+  searches the database for unused files only when a change drops a file, and reads
+  and writes the models of a part at once (the same import now takes 15 s of its
+  processor time instead of 31 s, importing it again 24 s instead of 119 s).
+- **Faster start of the parts server**: on start the server deletes files no part
+  refers to. On SQLite it now finds the files still in use in one pass over the parts
+  and their history instead of one pass per file, so a server with thousands of
+  attachments (macros of a vendor package) starts in seconds instead of not coming up
+  for many minutes.
+  Imports get faster for the same reason: a change of many parts with attachments
+  makes one pass instead of one per file.
+- **History retention of the parts server**: how much history each part keeps is a
+  setting now, `--history-keep` (default 20, as before) and `--history-max-age-days`
+  (no limit by default), also as `OPENECRAFT_HISTORY_KEEP` /
+  `OPENECRAFT_HISTORY_MAX_AGE_DAYS` and `history_keep` / `history_max_age_days` in the
+  configuration file. The newest entry of a part always stays; lowering the limits trims
+  the history at the next start. Administrators trim it and compact the database at
+  once with *Compact database* on the web page (*Export and backup*) or in the parts
+  manager (*Users*), the command line tool
+  `parts_compact` (optionally with lower limits) or `POST /api/v1/compact`; files only
+  the removed versions used are deleted, and SQLite makes the compacted copy while the
+  server goes on serving, so that large EPLAN imports no longer leave gigabytes of old
+  versions behind.
+- **Compressed parts database**: the SQLite storage of the parts server keeps the part
+  data, models and macros, the history and the files (EPLAN macros, XML, text; images
+  and archives as they are) compressed with zstd. Databases of earlier versions are read
+  as they are; *Compact database* compresses their rows. **This is one way:** a server of
+  an earlier version cannot read a database (or a `GET /backup` file) this version wrote,
+  and would hand out compressed bytes as files, so take a backup before updating if you
+  may need to go back to an earlier version.
 - **SolidCraft designs** (#387): the native files of the parametric CAD SolidCraft
   (`.sc`) are read and written wherever 3D files are. A part takes a design as its 3D
   model (part editor, parts manager, Autodesk Vault): the bodies of the model SolidCraft
@@ -219,6 +262,33 @@ its GitHub release ([docs/releasing.md](docs/releasing.md)).
   (arrow right or down) refers to the incoming points of the next page with the name,
   an incoming point to the outgoing points of the previous page, instead of every
   other page in a long list. Command: `set_cross_references --interruptions chain`.
+- **Mounting planes in the cabinet** (#297): beside its mounting plate, its door and its
+  walls a cabinet takes plates on stand-offs, partitions and swing frames
+  (*Layout space › View › Mounting planes*, `add_mounting_plane`). Both sides of such a
+  plane carry devices, mounting rails, cable ducts and cutouts in views of their own;
+  the sheet is in the 3D view, the 3D exports, the drilling pattern and the NC data, the
+  stand-offs in the bill of materials (M6 stand-offs of 10 to 200 mm are in the
+  catalog). Wires and cables to a device on a plane are routed in 3D round its sheet or
+  through a cutout in it and through the cable ducts of the plane, so their lengths are
+  those of the real way; a wire from the door runs along the door and over its hinge,
+  then through the space to the plane. Cable ducts on the walls of a cabinet are ways
+  of the 3D routing too. A swing frame is checked for the room it needs to swing out,
+  what leaves it is led past its hinge with a loop, and *Layout space › Show › Swing
+  frames out* swings it out in the 3D view with what is mounted on it. The tools
+  *Layout space › Draw › Plate on stand-offs*, *Partition* and *Swing frame* place a
+  plane with a click on a face of the cabinet in the 3D view; the plane selected there
+  is moved, set to its distance and resized by its grips. 19-inch parts
+  are mounted from the rear of a rack on its rear rails (`mount_in_rack` with `side`
+  `rear`, or *Insert › 19-inch part* with the rear wall shown). The new example
+  *Cabinet with a plate on stand-offs* shows it. A project that uses mounting planes is
+  written in the newest file format; older versions cannot open it, and from this
+  version on a file of a newer format that cannot be read says so
+  ([panel layout](docs/features/panel-layout.md#mounting-planes)).
+- **Wiring follows the mounting plate where it is:** in an enclosure whose mounting
+  plate is not at the usual place (a maker's enclosure with its own mounting origin, an
+  open assembly), the wires along the plate, the ways of the door wires, routing paths
+  and reservations drawn over the plate and the heights above the floor were measured
+  from the usual place of a plate. They now take the plate where it is.
 - **Letters in PDF bookmarks:** the bookmarks of a PDF export, its document title and
   the names of embedded files keep letters outside Western European scripts (`ł`, `ő`,
   `ч`, `Ω`, CJK) and dashes, which readers showed as `?` or other letters; the text
