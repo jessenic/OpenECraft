@@ -88,6 +88,7 @@ Give either template or path	请指定 template 或 path 之一
 Gives a user or group a role on a manufacturer (scope) of the parts server, with deny takes its rights away, with revoke removes grants (administrators only)	为用户或组授予部件服务器某制造商（范围）上的角色，使用 deny 时收回其权限，使用 revoke 时删除授权（仅限管理员）
 Groups to generate, wildcards allowed (-X*, -W1); empty: all	要生成的组，允许使用通配符（-X*、-W1）；空：全部
 Height in mm; the image keeps its aspect ratio inside	高度（毫米）；图像在其中保持原比例
+History entries kept per part (default: the setting of the server)	每个部件保留的历史记录条数（默认：服务器的设置）
 Id of a file (file_id of vault_browse) that gets a new version	要获得新版本的文件的 ID（vault_browse 的 file_id）
 Id of the file version (version_id of vault_browse)	文件版本的 ID（vault_browse 的 version_id）
 Id of the knowledge vault (taken from the session if not given)	知识库 ID（未指定时从会话中获取）
@@ -197,6 +198,7 @@ Reader, Manufacturer, Editor or Admin	Reader, Manufacturer, Editor 或 Admin
 Reads the project files and archives of a folder (and its subfolders) into the project database	将文件夹（及其子文件夹）中的项目文件和归档读入项目数据库
 Reads translations from CSV: first column the source line, one column per language code	从 CSV 读取翻译：第一列为源行，每个语言代码一列
 Redoes the last undone change	恢复上次撤消的更改
+Remove history entries older than this many days; the newest entry of a part stays (default: the setting of the server)	删除超过此天数的历史记录；部件的最新记录始终保留（默认：服务器的设置）
 Remove the grants of the user or group (only of this role and scope, if given)	删除用户或组的授权（如已指定，则仅删除该角色和范围的授权）
 Remove the parts assigned so far	移除迄今已分配的部件
 Removes a file from a part on the parts server	从部件服务器上的部件中删除文件
@@ -264,6 +266,7 @@ The project has no title blocks, report schemes or plot frames of its own	项目
 This command needs a project: --project <file>	此命令需要一个项目：--project <文件>
 Title block of the project (list_title_blocks)	项目的标题栏（list_title_blocks）
 Top edge in mm from the top of the title block area	上边缘，从标题栏区域顶部起（毫米）
+Trims the history of all parts on the parts server, removes the files nothing uses any more and compacts the database (administrators only)	精简部件服务器上所有部件的历史记录，删除不再使用的文件并压缩数据库（仅限管理员）
 Undoes the last change	撤消上次更改
 Unknown command: {}. Run openecraft-cli help for a list.	未知命令：{}。运行 openecraft-cli help 查看列表。
 Unknown example {}: see list_examples	未知示例 {}：请参阅 list_examples

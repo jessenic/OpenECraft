@@ -85,6 +85,7 @@ Collision class	干渉クラス
 Colour	色
 Comment	コメント
 Commercial data	商用データ
+Compacting the database…	データベースを圧縮しています…
 Company	会社
 Component	単品部品
 Components (assembly)	構成部品 (アセンブリ)
@@ -554,6 +555,7 @@ Remove the boundary	境界を削除
 Remove the level	レベルを削除
 Remove the lightning protection system	雷保護システムを削除
 Remove the reference point	基準点を削除
+Removed {} history entries and {} files; the database has {} MB instead of {} MB	履歴 {} 件とファイル {} 件を削除しました。データベースは {} MB になりました (以前は {} MB)
 Rename the devices whose letters do not fit the scheme	英字がスキームに適合しないデバイスの名前を変更
 Repair	修理
 Report	レポート

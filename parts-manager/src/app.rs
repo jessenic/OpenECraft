@@ -53,6 +53,8 @@ enum Confirm {
     Delete(String),
     DeleteCatalog(String),
     DeleteUser(String),
+    /// Trim the history and compact the database of the server.
+    Compact,
 }
 
 pub struct ManagerApp {
@@ -318,6 +320,14 @@ impl ManagerApp {
                 self.client.users(&ctx);
             }
             ui.separator();
+            if self.view == View::Users
+                && ui
+                    .add_enabled(!self.client.busy(), egui::Button::new(tr("Compact database…")))
+                    .on_hover_text(tr("Removes the history entries beyond the limits of the server and the files nothing uses any more, and gives the free space back"))
+                    .clicked()
+            {
+                self.confirm = Some(Confirm::Compact);
+            }
             if self.view != View::Parts {
                 openecraft_ui::language::menu(ui);
                 ui.checkbox(&mut self.show_logos, tr("Logos")).on_hover_text(tr("Show the logos of the catalogs"));
@@ -707,6 +717,10 @@ impl ManagerApp {
             Confirm::Delete(n) => (tr_fmt!("Delete part {} from the server? This cannot be undone.", n), tr_const!("🗑 Delete")),
             Confirm::DeleteCatalog(id) => (tr_fmt!("Delete catalog {} from the server?", id), tr_const!("🗑 Delete")),
             Confirm::DeleteUser(n) => (tr_fmt!("Delete user {}? Their sessions and favorites are removed.", n), tr_const!("🗑 Delete")),
+            Confirm::Compact => (
+                tr("Remove the history entries beyond the limits of the server and compact the database? The removed versions cannot be restored; with a large database this takes a few minutes.").to_string(),
+                tr_const!("Compact"),
+            ),
         };
         let mut answer = None;
         egui::Modal::new(egui::Id::unique("confirm")).show(ctx, |ui| {
@@ -731,6 +745,7 @@ impl ManagerApp {
                 Some(Confirm::Delete(number)) => self.client.delete(ctx, &number),
                 Some(Confirm::DeleteCatalog(id)) => self.client.delete_catalog(ctx, &id),
                 Some(Confirm::DeleteUser(name)) => self.client.delete_user(ctx, &name),
+                Some(Confirm::Compact) => self.client.compact(ctx, &Default::default()),
                 None => {}
             },
             Some(false) => self.confirm = None,

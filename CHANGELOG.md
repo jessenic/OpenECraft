@@ -18,6 +18,23 @@ its GitHub release ([docs/releasing.md](docs/releasing.md)).
   the project was opened, and a folder with a stopped save of the desktop program is
   not opened. After *Save as*, *Save* no longer writes to the file opened before.
   Other browsers download a project file.
+- **Macros of EPLAN catalogs in folders below**: a parts XML file that lists the
+  parts of several folders (such as a vendor's catalog of a product family next to the
+  folders of its products) finds the macros and pictures it names in those folders by
+  their path. Before, only the files next to it were found and the parts got the error
+  "Missing EMA" instead of their macro. Only files below the folder of the XML file
+  are taken, and macros of the same name in different folders stay apart.
+- **Large EPLAN catalogs import with little memory** (#408): `parts_import` of an EPLAN
+  parts XML file reads the macros, pictures and 3D models of a few parts at a time,
+  merges them and uploads them before it reads the next ones, in requests of at most
+  8 MB (also from the parts manager). A catalog of 132 parts with 139 macros took 2 GB
+  of memory and now takes about 140 MB, the parts server about 120 MB instead of
+  460 MB; the parts, files and renames on the server are the same. The parts server
+  needs less time for an import:
+  it reads only the file lists of a part and its history to see which files are left,
+  searches the database for unused files only when a change drops a file, and reads
+  and writes the models of a part at once (the same import now takes 15 s of its
+  processor time instead of 31 s, importing it again 24 s instead of 119 s).
 - **Faster start of the parts server**: on start the server deletes files no part
   refers to. On SQLite it now finds the files still in use in one pass over the parts
   and their history instead of one pass per file, so a server with thousands of
@@ -25,6 +42,25 @@ its GitHub release ([docs/releasing.md](docs/releasing.md)).
   for many minutes.
   Imports get faster for the same reason: a change of many parts with attachments
   makes one pass instead of one per file.
+- **History retention of the parts server**: how much history each part keeps is a
+  setting now, `--history-keep` (default 20, as before) and `--history-max-age-days`
+  (no limit by default), also as `OPENECRAFT_HISTORY_KEEP` /
+  `OPENECRAFT_HISTORY_MAX_AGE_DAYS` and `history_keep` / `history_max_age_days` in the
+  configuration file. The newest entry of a part always stays; lowering the limits trims
+  the history at the next start. Administrators trim it and compact the database at
+  once with *Compact database* on the web page (*Export and backup*) or in the parts
+  manager (*Users*), the command line tool
+  `parts_compact` (optionally with lower limits) or `POST /api/v1/compact`; files only
+  the removed versions used are deleted, and SQLite makes the compacted copy while the
+  server goes on serving, so that large EPLAN imports no longer leave gigabytes of old
+  versions behind.
+- **Compressed parts database**: the SQLite storage of the parts server keeps the part
+  data, models and macros, the history and the files (EPLAN macros, XML, text; images
+  and archives as they are) compressed with zstd. Databases of earlier versions are read
+  as they are; *Compact database* compresses their rows. **This is one way:** a server of
+  an earlier version cannot read a database (or a `GET /backup` file) this version wrote,
+  and would hand out compressed bytes as files, so take a backup before updating if you
+  may need to go back to an earlier version.
 - **SolidCraft designs** (#387): the native files of the parametric CAD SolidCraft
   (`.sc`) are read and written wherever 3D files are. A part takes a design as its 3D
   model (part editor, parts manager, Autodesk Vault): the bodies of the model SolidCraft

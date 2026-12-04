@@ -98,12 +98,30 @@ fn rights_on_a_part_come_from_its_manufacturer_or_its_catalog() {
 
 #[test]
 fn large_imports_go_in_batches_below_the_limit() {
-    let big = |n: &str| Part { number: n.into(), note: "x".repeat(MAX_BODY / 3), ..Default::default() };
+    let big = |n: &str| Part { number: n.into(), note: "x".repeat(IMPORT_BATCH * 4 / 9), ..Default::default() };
     let batches = import_batches(vec![big("A"), big("B"), Part { number: "C".into(), ..Default::default() }, big("D")]);
     let numbers: Vec<Vec<&str>> = batches.iter().map(|b| b.iter().map(|p| p.number.as_str()).collect()).collect();
     assert_eq!(numbers, [vec!["A", "B", "C"], vec!["D"]]);
-    assert!(batches.iter().all(|b| serde_json::to_vec(b).unwrap().len() < MAX_BODY));
+    assert!(batches.iter().all(|b| serde_json::to_vec(b).unwrap().len() < IMPORT_BATCH));
     // A part larger than the limit alone, nothing for no parts.
-    assert_eq!(import_batches(vec![Part { note: "x".repeat(MAX_BODY), ..Default::default() }, big("E")]).len(), 2);
+    assert_eq!(import_batches(vec![Part { note: "x".repeat(IMPORT_BATCH), ..Default::default() }, big("E")]).len(), 2);
     assert!(import_batches(Vec::new()).is_empty());
+}
+
+#[test]
+fn import_bodies_are_the_batches_of_the_parts() {
+    let big = |n: &str| Part { number: n.into(), note: "x".repeat(IMPORT_BATCH * 4 / 9), ..Default::default() };
+    let parts = vec![big("A"), big("B"), Part { number: "C".into(), ..Default::default() }, big("D")];
+    let json: Vec<Vec<u8>> = parts.iter().map(|p| serde_json::to_vec(p).unwrap()).collect();
+    let bodies: Vec<Vec<u8>> = import_batches(parts).iter().map(|b| serde_json::to_vec(b).unwrap()).collect();
+    assert_eq!(import_bodies(json), bodies);
+    assert!(import_bodies(Vec::new()).is_empty());
+}
+
+#[test]
+fn compact_requests_fall_back_to_the_server_settings() {
+    assert_eq!(serde_json::from_str::<Compact>("{}").unwrap(), Compact::default());
+    assert_eq!(HistoryRetention::default(), HistoryRetention { keep: HISTORY_KEEP, max_age_days: None });
+    let done: Compacted = serde_json::from_str(r#"{"entries": 3, "retention": {"keep": 2}}"#).unwrap();
+    assert_eq!((done.entries, done.retention.keep, done.retention.max_age_days), (3, 2, None));
 }

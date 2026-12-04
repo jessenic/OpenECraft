@@ -132,6 +132,53 @@ async fn history_of_changes() {
 }
 
 #[tokio::test]
+async fn administrators_trim_the_history_and_compact_the_database() {
+    let nanos = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).unwrap().as_nanos();
+    let path = std::env::temp_dir().join(format!("openecraft-test-{}-{nanos}", std::process::id())).join("compact.sqlite");
+    let mut store = Store::with_backend(Box::new(crate::storage::SqliteBackend::open(&path).unwrap()), Vec::new()).unwrap();
+    store.set_retention(HistoryRetention { keep: 5, max_age_days: None });
+    let state = AppState::new(store, Some(TOKEN.into()), AccessFile::in_memory(default_access()));
+    let compacting = state.compacting.clone();
+    let app = router(state);
+    // Text that does not compress, so that the history takes room.
+    let mut x: u64 = 0x9e37_79b9_7f4a_7c15;
+    let big: String = (0..16 * 1024)
+        .map(|_| {
+            x ^= x << 13;
+            x ^= x >> 7;
+            x ^= x << 17;
+            char::from(b'a' + (x >> 32) as u8 % 26)
+        })
+        .collect();
+    for i in 0..5 {
+        let status = call(&app, "PUT", "/api/v1/parts/H.1", Some(TOKEN), &format!(r#"{{"description": "{i}", "note": "{big}"}}"#)).await.0;
+        assert!(status.is_success(), "{status}");
+    }
+    let eve = sign_up(&app, "eve", "Editor", "").await;
+    assert_eq!(call(&app, "POST", "/api/v1/compact", Some(&eve), "").await.0, StatusCode::FORBIDDEN);
+    // Without a body, the limits of the server apply: nothing to remove.
+    let done: Compacted = json(&app, "POST", "/api/v1/compact", Some(TOKEN), "").await;
+    assert_eq!((done.retention, done.entries), (HistoryRetention { keep: 5, max_age_days: None }, 0));
+    let done: Compacted = json(&app, "POST", "/api/v1/compact", Some(TOKEN), r#"{"keep": 2}"#).await;
+    assert_eq!((done.retention.keep, done.entries), (2, 3));
+    assert!(done.size_after > 0 && done.size_after < done.size_before, "{done:?}");
+    let history: Vec<HistoryEntry> = json(&app, "GET", "/api/v1/parts/H.1/history", None, "").await;
+    assert_eq!(history.len(), 2);
+    // The server goes on with the compacted database.
+    call(&app, "PUT", "/api/v1/parts/H.2", Some(TOKEN), r#"{"description": "after"}"#).await;
+    let part: Part = json(&app, "GET", "/api/v1/parts/H.2", None, "").await;
+    assert_eq!(part.description, "after");
+    assert_eq!(call(&app, "POST", "/api/v1/compact", Some(TOKEN), "{").await.0, StatusCode::BAD_REQUEST);
+    // One compaction at a time; the next one runs once it is done.
+    compacting.store(true, std::sync::atomic::Ordering::Release);
+    assert_eq!(call(&app, "POST", "/api/v1/compact", Some(TOKEN), "").await.0, StatusCode::CONFLICT);
+    compacting.store(false, std::sync::atomic::Ordering::Release);
+    assert!(call(&app, "POST", "/api/v1/compact", Some(TOKEN), "").await.0.is_success());
+    drop(app);
+    std::fs::remove_dir_all(path.parent().unwrap()).ok();
+}
+
+#[tokio::test]
 async fn accessories_of_both_sides() {
     let app = app(Some(TOKEN));
     // The RCCB lists the signal contact, the signal contact names a second RCCB.

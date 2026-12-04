@@ -86,6 +86,9 @@ Closed	Închisă
 Cloudflare Access did not issue a token ({})	Cloudflare Access nu a emis un token ({})
 Cloudflare Access did not register OpenECraft ({})	Cloudflare Access nu a înregistrat OpenECraft ({})
 Cloudflare Access refused the sign-in: {}	Cloudflare Access a refuzat autentificarea: {}
+Compact	Compactare
+Compact database	Compactare bază de date
+Compact database…	Compactare bază de date…
 Complete power units	Agregate complete
 Components: {}	Componente: {}
 Compressed air filters	Filtre de aer comprimat
@@ -418,8 +421,10 @@ Registration	Înregistrare
 Reject the registration of {}? The account is deleted.	Respingeți înregistrarea lui {}? Contul este șters.
 Remove logo	Eliminare logo
 Remove the file from the part	Eliminarea fișierului din articol
+Remove the history entries beyond the limits of the server and compact the database? The removed versions cannot be restored; with a large database this takes a few minutes.	Eliminați intrările de istoric peste limitele serverului și compactați baza de date? Versiunile eliminate nu pot fi restaurate; la o bază de date mare durează câteva minute.
 Remove the logo	Eliminare logo
 Removed from the server	Eliminat de pe server
+Removes the history entries beyond the limits of the server and the files nothing uses any more, and gives the free space back	Elimină intrările de istoric peste limitele serverului și fișierele care nu mai sunt folosite și eliberează spațiul
 Repeat password	Repetați parola
 Replace the roles and grants with those of the file?	Înlocuiți rolurile și atribuirile cu cele din fișier?
 Replaced by {}	Înlocuit de {}

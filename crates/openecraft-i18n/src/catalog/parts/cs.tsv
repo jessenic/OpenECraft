@@ -86,6 +86,9 @@ Closed	Zavřena
 Cloudflare Access did not issue a token ({})	Cloudflare Access nevydal token ({})
 Cloudflare Access did not register OpenECraft ({})	Cloudflare Access nezaregistroval OpenECraft ({})
 Cloudflare Access refused the sign-in: {}	Cloudflare Access odmítl přihlášení: {}
+Compact	Komprimovat
+Compact database	Komprimovat databázi
+Compact database…	Komprimovat databázi…
 Complete power units	Kompletní agregáty
 Components: {}	Komponenty: {}
 Compressed air filters	Filtry stlačeného vzduchu
@@ -418,8 +421,10 @@ Registration	Registrace
 Reject the registration of {}? The account is deleted.	Odmítnout registraci {}? Účet bude odstraněn.
 Remove logo	Odebrat logo
 Remove the file from the part	Odebrat soubor z artiklu
+Remove the history entries beyond the limits of the server and compact the database? The removed versions cannot be restored; with a large database this takes a few minutes.	Odstranit záznamy historie nad limity serveru a zkomprimovat databázi? Odstraněné verze nelze obnovit; u velké databáze to trvá několik minut.
 Remove the logo	Odebrat logo
 Removed from the server	Odebráno ze serveru
+Removes the history entries beyond the limits of the server and the files nothing uses any more, and gives the free space back	Odstraní záznamy historie nad limity serveru a již nepoužívané soubory a uvolní místo
 Repeat password	Zopakovat heslo
 Replace the roles and grants with those of the file?	Nahradit role a přidělení těmi ze souboru?
 Replaced by {}	Nahrazeno artiklem {}

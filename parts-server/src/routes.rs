@@ -19,7 +19,7 @@ use openecraft_auth::{AccessConfig, AccessFile, ClientIp, Directory, SignInError
 use openecraft_parts::access::{groups_of, with_groups, Access, Grant, Group, Policy, Right, Settings, Subject, SERVER};
 use openecraft_parts::api::{
     bearer_token, token_matches, Accessories, ApiError, BundledCatalog, DashboardSettings, DirectoryTest, ExportInfo, ImportResult, Installed, Login, PartList,
-    PartQuery, PartsExport, Registration, ServerInfo, Session, UserEntry, UserUpdate, API_PREFIX, SERVER_VERSION_HEADER,
+    PartQuery, PartsExport, Registration, ServerInfo, Session, UserEntry, UserUpdate, API_PREFIX, SERVER_VERSION_HEADER, Compact, Compacted, HistoryRetention,
 };
 use openecraft_parts::dashboard::Dashboard;
 use openecraft_parts::portal::{catalog_scope, content_type, scopes, AttachmentKind, Catalog, HistoryEntry, PartsRight, Role, SearchResult, User};
@@ -58,6 +58,8 @@ pub struct AppState {
     pub cloudflare: Option<Arc<Verifier>>,
     /// Reverse proxies whose headers name the client (`--trusted-proxy`).
     pub trusted_proxies: TrustedProxies,
+    /// Set while a compaction runs (`POST /compact`): only one at a time.
+    pub compacting: Arc<std::sync::atomic::AtomicBool>,
 }
 
 impl AppState {
@@ -75,6 +77,7 @@ impl AppState {
             registration: None,
             registrations: Arc::default(),
             dashboard: None,
+            compacting: Arc::default(),
             legal: Arc::default(),
             cloudflare,
             trusted_proxies: TrustedProxies::default(),
@@ -172,6 +175,7 @@ pub fn router(state: AppState) -> Router {
         .route(&api("/export.csv"), get(export_csv))
         .route(&api("/export.json"), get(export_json))
         .route(&api("/backup"), get(backup))
+        .route(&api("/compact"), post(compact).layer(DefaultBodyLimit::max(SMALL_BODY)))
         .route(&api("/catalogs"), get(catalogs))
         .route(&api("/catalogs/{id}"), get(get_catalog).put(put_catalog).delete(delete_catalog))
         .route(&api("/catalogs/{id}/grants"), get(catalog_grants).put(set_catalog_grants))
@@ -680,6 +684,83 @@ async fn export_json(State(state): State<AppState>, headers: HeaderMap, Query(mu
     let export = PartsExport { export: export_info(&store), parts: store.list(&query)?.1 };
     let json = serde_json::to_vec(&export).map_err(|e| AppError(StatusCode::INTERNAL_SERVER_ERROR, e.to_string()))?;
     Ok((export_headers("application/json", "parts.json"), json))
+}
+
+/// Attempts to compact the database while requests go on, before it is compacted in
+/// place (blocking them).
+const COMPACT_ATTEMPTS: usize = 3;
+
+/// Trims the history of all parts (with the limits of the request or of the server),
+/// removes the files nobody uses any more and compacts the database. The copy without
+/// free space is made while requests go on; only taking it in place locks the store.
+async fn compact(State(state): State<AppState>, headers: HeaderMap, body: axum::body::Bytes) -> Result<Json<Compacted>> {
+    let (admin, _) = with_right(&state, &headers, PartsRight::Administer, SERVER)?;
+    let request: Compact = if body.iter().all(u8::is_ascii_whitespace) { Compact::default() } else { serde_json::from_slice(&body).map_err(|e| bad(e.to_string()))? };
+    let running = Compacting::start(&state.compacting).ok_or_else(|| AppError(StatusCode::CONFLICT, "a compaction is already running".into()))?;
+    let copy = state.clone();
+    let result = tokio::task::spawn_blocking(move || -> std::io::Result<Compacted> {
+        let _running = running;
+        let lock = || store(&copy);
+        let (mut result, mut compaction) = {
+            let mut store = lock();
+            let retention = store.retention();
+            let retention = HistoryRetention { keep: request.keep.unwrap_or(retention.keep).max(1), max_age_days: request.max_age_days.or(retention.max_age_days) };
+            let size_before = store.size()?;
+            let (entries, files) = store.trim_history(retention)?;
+            let files = files + store.collect_garbage()?;
+            (Compacted { retention, entries, files, size_before, size_after: 0 }, store.compaction())
+        };
+        let mut attempts = 0;
+        while let Some(c) = compaction.take() {
+            attempts += 1;
+            if let Err(e) = c.copy() {
+                c.discard();
+                return Err(e);
+            }
+            let mut store = lock();
+            if !store.finish_compaction(c)? {
+                if attempts < COMPACT_ATTEMPTS {
+                    compaction = store.compaction();
+                } else {
+                    store.compact()?;
+                }
+            }
+        }
+        if attempts == 0 {
+            lock().compact()?;
+        }
+        result.size_after = lock().size()?;
+        Ok(result)
+    })
+    .await
+    .map_err(|e| AppError(StatusCode::INTERNAL_SERVER_ERROR, e.to_string()))??;
+    log::info!(
+        "history trimmed (keep {}, max. {} days): {} entries and {} files removed, {} MB -> {} MB ({})",
+        result.retention.keep,
+        result.retention.max_age_days.map_or("-".into(), |d| d.to_string()),
+        result.entries,
+        result.files,
+        result.size_before >> 20,
+        result.size_after >> 20,
+        admin.name
+    );
+    Ok(Json(result))
+}
+
+/// Marks a running compaction until it is dropped, also when the request fails.
+struct Compacting(Arc<std::sync::atomic::AtomicBool>);
+
+impl Compacting {
+    fn start(flag: &Arc<std::sync::atomic::AtomicBool>) -> Option<Compacting> {
+        use std::sync::atomic::Ordering;
+        flag.compare_exchange(false, true, Ordering::AcqRel, Ordering::Acquire).ok().map(|_| Compacting(flag.clone()))
+    }
+}
+
+impl Drop for Compacting {
+    fn drop(&mut self) {
+        self.0.store(false, std::sync::atomic::Ordering::Release);
+    }
 }
 
 /// The whole database as a SQLite file ([`Store::backup`]).

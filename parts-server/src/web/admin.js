@@ -487,6 +487,7 @@ function adminBackup() {
     html += card(t("Database backup"), t("One SQLite file with all parts, their history and files, the catalogs, the users and their favorites. It holds the password hashes of the users: keep it safe."),
       '<button type="button" class="primary" id="x-backup">' + esc(t("Download")) + "</button>",
       '<p class="hint muted">' + esc(t("To restore it, start the server with --data <file>, or copy it into a new database with --migrate-from <file>.")) + "</p>");
+    html += card(t("Compact database"), t("Removes the history entries beyond the limits of the server and the files nothing uses any more, and gives the free space back"), action("x-compact", t("Compact")));
   }
   adminBody(html + '</div><p id="backup-msg"></p>');
   const run = (id, work) => {
@@ -511,6 +512,17 @@ function adminBackup() {
   });
   run("x-access", async () => { const s = await api("/access"); saveFile(jsonFile({ export: await exportInfo(), policy: s.policy, groups: s.groups || [] }), "access-" + today() + ".json"); });
   run("x-backup", async () => saveFile(await api("/backup", { raw: true }), "parts-db-backup-" + today() + ".sqlite"));
+  const compact = document.getElementById("x-compact");
+  if (compact) compact.onclick = async () => {
+    if (!confirm(t("Remove the history entries beyond the limits of the server and compact the database? The removed versions cannot be restored; with a large database this takes a few minutes."))) return;
+    compact.disabled = true;
+    message("backup-msg", t("Compacting the database…"), true);
+    try {
+      const r = await api("/compact", { method: "POST", json: {} });
+      message("backup-msg", tp("Removed {} history entries and {} files; the database has {} MB instead of {} MB", r.entries, r.files, Math.round(r.size_after / 1048576), Math.round(r.size_before / 1048576)), true);
+    } catch (e) { message("backup-msg", e.message); }
+    compact.disabled = false;
+  };
   const restore = document.getElementById("x-access-file");
   if (restore) document.getElementById("x-access-restore").onclick = () => restore.click();
   if (restore) restore.onchange = async () => {

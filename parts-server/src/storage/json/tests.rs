@@ -38,7 +38,7 @@ fn unused_files_are_deleted_from_the_folder() {
     store.delete("u", "A").unwrap();
     // The history of the deleted part still shows the file …
     assert!(file.exists());
-    for i in 0..crate::storage::HISTORY_LIMIT {
+    for i in 0..openecraft_parts::api::HISTORY_KEEP {
         store.put_parts("u", vec![Part { number: "A".into(), note: i.to_string(), ..Default::default() }]).unwrap();
     }
     // … until its last version with the file left the history.

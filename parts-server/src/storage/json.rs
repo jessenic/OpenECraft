@@ -2,12 +2,12 @@
 //! attachment files in the folder `<name>.files` next to it. Reads the files of
 //! earlier server versions (revision and parts only).
 
-use super::{Backend, Change, Snapshot, StoredFile, HISTORY_LIMIT};
+use super::{Backend, Change, HistoryLimit, Snapshot, StoredFile, Trimmed};
 use crate::auth::Account;
 use openecraft_parts::portal::{brief, Catalog};
 use openecraft_parts::Part;
 use serde::{Deserialize, Serialize};
-use std::collections::{BTreeMap, HashMap};
+use std::collections::{BTreeMap, HashMap, HashSet};
 use std::io;
 use std::path::{Path, PathBuf};
 
@@ -108,18 +108,10 @@ fn apply(db: &mut StoredDb, change: Change) {
         }
     }
     db.parts.retain(|p| !change.deleted.contains(&p.number));
-    for s in change.history {
-        let number = s.number.clone();
-        db.history.push(s);
-        let mut n = db.history.iter().filter(|h| h.number == number).count();
-        db.history.retain(|h| {
-            if h.number == number && n > HISTORY_LIMIT {
-                n -= 1;
-                false
-            } else {
-                true
-            }
-        });
+    let numbers: HashSet<String> = change.history.iter().map(|s| s.number.clone()).collect();
+    db.history.extend(change.history);
+    if !change.history_limit.is_none() {
+        trim(&mut db.history, Some(&numbers), change.history_limit);
     }
     for c in change.catalogs {
         db.catalogs.retain(|x| !x.id.eq_ignore_ascii_case(&c.id));
@@ -146,6 +138,25 @@ fn apply(db: &mut StoredDb, change: Change) {
     for id in &change.deleted_files {
         db.files.remove(id);
     }
+}
+
+/// Removes the entries the limit removes (of the parts in `numbers`, or of all) and
+/// returns them. The history is stored oldest first.
+fn trim(history: &mut Vec<Snapshot>, numbers: Option<&HashSet<String>>, limit: HistoryLimit) -> Vec<Snapshot> {
+    let mut seen: HashMap<&str, usize> = HashMap::new();
+    let mut removed = vec![false; history.len()];
+    for (i, s) in history.iter().enumerate().rev() {
+        if numbers.is_some_and(|n| !n.contains(&s.number)) {
+            continue;
+        }
+        let position = seen.entry(s.number.as_str()).or_insert(0);
+        removed[i] = limit.removes(*position, s.entry.time);
+        *position += 1;
+    }
+    let mut flags = removed.into_iter();
+    let (kept, gone): (Vec<Snapshot>, Vec<Snapshot>) = std::mem::take(history).into_iter().partition(|_| !flags.next().unwrap_or(false));
+    *history = kept;
+    gone
 }
 
 impl Backend for JsonBackend {
@@ -232,6 +243,25 @@ impl Backend for JsonBackend {
         let used: std::collections::HashSet<&str> =
             self.db.parts.iter().chain(snapshots).flat_map(|p| p.attachments.iter().map(|a| a.id.as_str())).collect();
         Ok(ids.iter().filter(|id| !used.contains(id.as_str())).cloned().collect())
+    }
+
+    fn trim_history(&mut self, limit: HistoryLimit) -> io::Result<Trimmed> {
+        let mut history = self.db.history.clone();
+        let removed = trim(&mut history, None, limit);
+        if removed.is_empty() {
+            return Ok(Trimmed::default());
+        }
+        let before = std::mem::replace(&mut self.db.history, history);
+        if let Err(e) = self.save() {
+            self.db.history = before;
+            return Err(e);
+        }
+        let files = removed.iter().filter_map(|s| s.part.as_ref()).flat_map(|p| p.attachments.iter().map(|a| a.id.clone())).collect();
+        Ok(Trimmed { entries: removed.len(), files })
+    }
+
+    fn size(&self) -> io::Result<u64> {
+        Ok(self.path.as_ref().and_then(|p| std::fs::metadata(p).ok()).map_or(0, |m| m.len()))
     }
 
     /// New files first (content addressed, harmless if the rest fails), then the

@@ -88,6 +88,7 @@ Collision class	Classe di collisione
 Colour	Colore
 Comment	Commento
 Commercial data	Dati commerciali
+Compacting the database…	Compattazione del database…
 Company	Azienda
 Component	Componente
 Components (assembly)	Componenti (assieme)
@@ -559,6 +560,7 @@ Remove the boundary	Rimuovi il confine
 Remove the level	Rimuovi il livello
 Remove the lightning protection system	Rimuovi il sistema di protezione contro i fulmini
 Remove the reference point	Rimuovi il punto di riferimento
+Removed {} history entries and {} files; the database has {} MB instead of {} MB	Rimosse {} voci di cronologia e {} file; il database occupa {} MB invece di {} MB
 Rename the devices whose letters do not fit the scheme	Rinomina i dispositivi le cui lettere non sono conformi allo schema
 Repair	Riparazione
 Report	Report

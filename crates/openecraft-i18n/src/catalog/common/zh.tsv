@@ -85,6 +85,7 @@ Collision class	碰撞类别
 Colour	颜色
 Comment	注释
 Commercial data	商务数据
+Compacting the database…	正在压缩数据库…
 Company	公司
 Component	单个零件
 Components (assembly)	构件（组件）
@@ -554,6 +555,7 @@ Remove the boundary	删除边界
 Remove the level	删除层级
 Remove the lightning protection system	删除防雷系统
 Remove the reference point	删除参考点
+Removed {} history entries and {} files; the database has {} MB instead of {} MB	已删除 {} 条历史记录和 {} 个文件；数据库现为 {} MB，之前为 {} MB
 Rename the devices whose letters do not fit the scheme	重命名字母不符合方案的设备
 Repair	维修
 Report	报表

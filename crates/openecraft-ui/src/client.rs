@@ -8,7 +8,7 @@ use openecraft_i18n::{tr, tr_fmt};
 use openecraft_client::{check, decode, decode_found, ehttp, Call, Connection, Endpoint, PortalKind};
 use openecraft_client::access::{self, Source};
 use openecraft_client::credentials::{self, CredentialStore, SystemCredentialStore};
-use openecraft_parts::api::{Accessories, ImportResult, PartList, PartQuery, ServerInfo, Session, UserUpdate};
+use openecraft_parts::api::{Accessories, Compact, Compacted, ImportResult, PartList, PartQuery, ServerInfo, Session, UserUpdate};
 use openecraft_parts::portal::{AttachmentKind, Catalog, HistoryEntry, SearchResult, User};
 use openecraft_parts::Part;
 use std::collections::HashMap;
@@ -54,6 +54,8 @@ pub enum Reply {
     /// Name and JSON text of a library; `None` if the server has none of that name.
     Library(String, Result<Option<String>, String>),
     LibrarySaved(String, Result<(), String>),
+    /// The history was trimmed and the database compacted.
+    Compacted(Result<Compacted, String>),
 }
 
 /// A background connection check and its endpoint-specific session credential.
@@ -112,7 +114,8 @@ impl Reply {
             | Reply::UserDeleted(_, Err(e))
             | Reply::File(_, _, Err(e))
             | Reply::Library(_, Err(e))
-            | Reply::LibrarySaved(_, Err(e)) => Some(e),
+            | Reply::LibrarySaved(_, Err(e))
+            | Reply::Compacted(Err(e)) => Some(e),
             _ => None,
         }
     }
@@ -156,6 +159,9 @@ impl Reply {
             Reply::Library(name, Ok(Some(_))) => tr_fmt!("Loaded the library {}", name),
             Reply::Library(name, Ok(None)) => tr_fmt!("The parts server has no library {} yet", name),
             Reply::LibrarySaved(name, Ok(())) => tr_fmt!("Saved the library {}", name),
+            Reply::Compacted(Ok(c)) => {
+                tr_fmt!("Removed {} history entries and {} files; the database has {} MB instead of {} MB", c.entries, c.files, c.size_after.div_ceil(1 << 20), c.size_before.div_ceil(1 << 20))
+            }
             _ => String::new(),
         }
     }
@@ -718,6 +724,12 @@ impl ServerClient {
     pub fn save_user(&mut self, ctx: &egui::Context, name: &str, update: &UserUpdate) {
         let call = self.server(|e| e.save_user(name, update), decode);
         self.send(ctx, call, tr_fmt!("Saving {}…", name), Reply::UserSaved);
+    }
+
+    /// Trims the history of all parts and compacts the database (administrator).
+    pub fn compact(&mut self, ctx: &egui::Context, request: &Compact) {
+        let call = self.server(|e| e.compact(request), decode);
+        self.send(ctx, call, tr("Compacting the database…").into(), Reply::Compacted);
     }
 
     pub fn delete_user(&mut self, ctx: &egui::Context, name: &str) {

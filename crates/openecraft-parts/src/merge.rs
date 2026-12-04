@@ -143,38 +143,55 @@ pub fn merge_imported<'a>(imported: Vec<Part>, known: impl IntoIterator<Item = &
     let known: Vec<&Part> = known.into_iter().collect();
     let mut out = Merged::default();
     for p in imported {
-        let part = match find_known(&p, &known) {
+        let k = find_known(&p, &known);
+        out.add(p, k);
+    }
+    let renamed = std::mem::take(&mut out.renamed);
+    rename_references(&mut out.parts, &renamed);
+    out.renamed = renamed;
+    out
+}
+
+impl Merged {
+    /// Adds an imported part merged into `known`, the known part it is
+    /// ([`find_known`]), or into the part of its number added before.
+    pub fn add(&mut self, p: Part, known: Option<&Part>) {
+        let part = match known {
             Some(k) => {
                 if k.number != p.number {
-                    out.renamed.push((p.number.clone(), k.number.clone()));
+                    self.renamed.push((p.number.clone(), k.number.clone()));
                 }
-                out.merged += 1;
+                self.merged += 1;
                 merge(k, &p)
             }
             None => p,
         };
-        match out.parts.iter_mut().find(|q| q.number == part.number) {
+        match self.parts.iter_mut().find(|q| q.number == part.number) {
             Some(q) => *q = merge(q, &part),
-            None => out.parts.push(part),
+            None => self.parts.push(part),
         }
     }
-    if !out.renamed.is_empty() {
-        let renamed = out.renamed.clone();
-        let rename = |n: &mut String| {
-            if let Some((_, to)) = renamed.iter().find(|(from, _)| from == n) {
-                n.clone_from(to);
-            }
-        };
-        for p in &mut out.parts {
-            p.accessories.iter_mut().chain(p.fits.iter_mut()).chain(std::iter::once(&mut p.successor)).for_each(&rename);
-            p.components.iter_mut().for_each(|c: &mut Component| rename(&mut c.number));
-            for list in [&mut p.accessories, &mut p.fits] {
-                let mut seen = std::collections::BTreeSet::new();
-                list.retain(|n| seen.insert(n.clone()));
-            }
+}
+
+/// The references of `parts` to imported numbers that became the numbers of known parts
+/// (`renamed`: imported, known) changed to the known numbers.
+pub fn rename_references(parts: &mut [Part], renamed: &[(String, String)]) {
+    if renamed.is_empty() {
+        return;
+    }
+    let rename = |n: &mut String| {
+        if let Some((_, to)) = renamed.iter().find(|(from, _)| from == n) {
+            n.clone_from(to);
+        }
+    };
+    for p in parts {
+        p.accessories.iter_mut().chain(p.fits.iter_mut()).chain(std::iter::once(&mut p.successor)).for_each(&rename);
+        p.components.iter_mut().for_each(|c: &mut Component| rename(&mut c.number));
+        for list in [&mut p.accessories, &mut p.fits] {
+            let mut seen = std::collections::BTreeSet::new();
+            list.retain(|n| seen.insert(n.clone()));
         }
     }
-    out
 }
 
 #[cfg(test)]
