@@ -23,7 +23,9 @@ its GitHub release ([docs/releasing.md](docs/releasing.md)).
   and writes the models of a part at once (the same import now takes 15 s of its
   processor time instead of 31 s, importing it again 24 s instead of 119 s).
   A macro shared by a family of parts is read and decoded once for all of them, and
-  its files no longer make the import send the parts a few at a time.
+  its files no longer make the import send the parts a few at a time. Each folder of a
+  catalog is listed once when looking for the macros and pictures of its parts, which
+  makes an import from a network share or a mounted folder several times faster.
 - **Faster start of the parts server**: on start the server deletes files no part
   refers to. On SQLite it now finds the files still in use in one pass over the parts
   and their history instead of one pass per file, so a server with thousands of
