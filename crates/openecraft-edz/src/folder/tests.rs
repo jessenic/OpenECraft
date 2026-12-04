@@ -216,3 +216,44 @@ fn each_folder_is_listed_once_for_many_references() {
     assert_eq!(listings.listed, 3);
     std::fs::remove_dir_all(root).unwrap();
 }
+
+#[test]
+fn a_folder_is_found_in_another_case_beyond_ascii() {
+    let root = std::env::temp_dir().join(format!("openecraft-edz-case-{}", std::process::id()));
+    let _ = std::fs::remove_dir_all(&root);
+    std::fs::create_dir_all(root.join("Würth")).unwrap();
+    std::fs::write(root.join("Würth").join("Klemme.ema"), b"<EplanPxfRoot/>").unwrap();
+    let found = below(&root, r"$(MD_MACROS)\WÜRTH\KLEMME.ema", "$(md_macros)/", &["ema"], &mut Listings::default());
+    assert_eq!(found, Some(root.join("Würth").join("Klemme.ema")));
+    std::fs::remove_dir_all(root).unwrap();
+}
+
+#[test]
+fn the_kept_macros_follow_the_reference_and_the_mappings() {
+    let root = std::env::temp_dir().join(format!("openecraft-edz-identity-{}", std::process::id()));
+    let _ = std::fs::remove_dir_all(&root);
+    std::fs::create_dir_all(&root).unwrap();
+    let ema = r#"<EplanPxfRoot Name="Family" Type="WindowMacro"><MacroVariant MacroFuncType="1" VariantId="0" ReferencePoint="0/0/0"><ESymLib ID="0" Name="SPECIAL"/><O4><O26>
+        <O17 A1261="0" A1262="13" A1263="0" A1381="300" A1382="1" A1383="4" A185="1" A186="U1+"><S61x183 A1061="1"/><P11 P20405="INT" P20407="Value"/></O17></O26></O4></MacroVariant></EplanPxfRoot>"#;
+    std::fs::write(root.join("Family.ema"), ema).unwrap();
+    let path = root.join("Family_Article_Data.xml");
+    // Two references to the one file.
+    std::fs::write(
+        &path,
+        r#"<partsmanagement><part P_ARTICLE_PARTNR="F.1" P_ARTICLE_GROUPSYMBOLMACRO="$(MD_MACROS)\Family.ema"/><part P_ARTICLE_PARTNR="F.2" P_ARTICLE_GROUPSYMBOLMACRO="$(MD_MACROS)\Vendor\Family.ema"/><part P_ARTICLE_PARTNR="F.3" P_ARTICLE_GROUPSYMBOLMACRO="$(MD_MACROS)\Family.ema"/></partsmanagement>"#,
+    )
+    .unwrap();
+    let path = std::path::absolute(path).unwrap();
+    let article = Article::new(&path, &std::fs::read(&path).unwrap()).unwrap();
+    let key = |edz: &Edz| edz.parts[0].eplan_variants[0]["symbol"]["key"].as_str().unwrap().to_owned();
+    let first = key(&article.load(&[0], &[]).unwrap());
+    let second = key(&article.load(&[1], &[]).unwrap());
+    assert!(first.starts_with("user:ema:$(md_macros)/family.ema:"), "{first}");
+    assert!(second.starts_with("user:ema:$(md_macros)/vendor/family.ema:"), "{second}");
+    // Other mappings decode the macro again instead of taking the kept one.
+    std::fs::remove_file(root.join("Family.ema")).unwrap();
+    assert_eq!(key(&article.load(&[2], &[]).unwrap()), first);
+    let mapping = openecraft_core::symlib::UserSymbol { key: "mapped".into(), ..Default::default() };
+    assert!(article.load(&[2], &[mapping]).is_err());
+    std::fs::remove_dir_all(root).unwrap();
+}

@@ -425,9 +425,6 @@ fn a_refusal_of_cloudflare_access_says_how_to_sign_in() {
     assert!(found["server_error"].as_str().unwrap_or_default().contains("parts_sign_in_access"), "{found}");
 }
 
-/// A folder with an EPLAN parts XML of several parts, each with its macro (two share
-/// one): `known` (order number, manufacturer) is a part of a shipped catalog under
-/// another number, one number is listed twice.
 /// An EPLAN macro of one symbol.
 fn ema(name: &str) -> String {
     format!(
@@ -438,6 +435,9 @@ fn ema(name: &str) -> String {
     )
 }
 
+/// A folder with an EPLAN parts XML of several parts, each with its macro (two share
+/// one): `known` (order number, manufacturer) is a part of a shipped catalog under
+/// another number, one number is listed twice.
 fn article(dir: &std::path::Path, known: (&str, &str)) -> std::path::PathBuf {
     for name in ["a", "b", "c"] {
         std::fs::write(dir.join(format!("{name}.ema")), ema(name)).unwrap();

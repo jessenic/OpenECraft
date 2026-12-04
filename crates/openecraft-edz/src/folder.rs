@@ -119,7 +119,8 @@ impl Listings {
             let exact = dir.join(name);
             return exact.exists().then_some(exact);
         };
-        let found = names.iter().find(|n| *n == name).or_else(|| names.iter().find(|n| n.eq_ignore_ascii_case(name)))?;
+        let lower = name.to_lowercase();
+        let found = names.iter().find(|n| *n == name).or_else(|| names.iter().find(|n| n.to_lowercase() == lower))?;
         Some(dir.join(found))
     }
 }
@@ -238,15 +239,24 @@ pub struct Article {
     models: Vec<(String, String)>,
     /// Macros read and decoded by [`Article::load`], the last used at the end: the parts
     /// of a family that share one macro, loaded one number at a time, decode it once.
-    macros: std::cell::RefCell<Vec<Macro>>,
+    macros: std::cell::RefCell<Macros>,
 }
 
-/// A macro file, its bytes and its decoded variants.
-type Macro = (PathBuf, Vec<u8>, Vec<openecraft_parts::Shared<serde_json::Value>>);
+/// The macros [`Article::load`] keeps and the symbol mappings they were decoded with.
+#[derive(Default)]
+struct Macros {
+    mappings: Vec<openecraft_core::symlib::UserSymbol>,
+    decoded: Vec<Macro>,
+}
+
+/// A macro file, the reference that named it (normalised as the identity of its
+/// symbols), its bytes and its decoded variants.
+type Macro = (PathBuf, String, Vec<u8>, Vec<openecraft_parts::Shared<serde_json::Value>>);
 /// Most macros [`Article::load`] keeps decoded between calls.
 const CACHED_MACROS: usize = 8;
 /// Most bytes of the macro files [`Article::load`] keeps between calls (the last one
-/// is always kept).
+/// is always kept). The decoded variants are not counted: as JSON they can be several
+/// times larger, which [`CACHED_MACROS`] bounds.
 const CACHED_BYTES: usize = 16 * 1024 * 1024;
 
 impl Article {
@@ -320,7 +330,7 @@ impl Article {
 
     /// The parts `indices` of [`Article::parts`] (in this order, all parts of a number
     /// at once) with their pictures, 3D models and decoded macros, and their files.
-    /// `mappings` are the same in every call: the decoded macros are kept between calls.
+    /// The decoded macros are kept between calls with the same `mappings`.
     pub fn load(&self, indices: &[usize], mappings: &[openecraft_core::symlib::UserSymbol]) -> Result<Edz, String> {
         let (path, catalog) = (self.path.as_path(), &self.catalog);
         let mut parts: Vec<Part> = indices.iter().map(|&i| self.parts[i].clone()).collect();
@@ -344,7 +354,11 @@ impl Article {
                 Err(error) => part.eplan_variants.push(serde_json::json!({"source": reference, "error": error}).into()),
             }
         }
-        let mut cache = self.macros.borrow_mut();
+        let mut macros = self.macros.borrow_mut();
+        if macros.mappings != mappings {
+            *macros = Macros { mappings: mappings.to_vec(), decoded: Vec::new() };
+        }
+        let cache = &mut macros.decoded;
         for part in parts.iter_mut().filter(|p| !p.eplan_macro.is_empty()) {
             let source = match catalog.resolve(&part.eplan_macro, path) {
                 Ok(source) => source,
@@ -353,7 +367,8 @@ impl Article {
                     continue;
                 }
             };
-            match cache.iter().position(|m| m.0 == source) {
+            let identity = part.eplan_macro.replace('\\', "/").to_lowercase();
+            match cache.iter().position(|m| m.0 == source && m.1 == identity) {
                 Some(i) => {
                     let used = cache.remove(i);
                     cache.push(used);
@@ -364,13 +379,13 @@ impl Article {
                         Ok(v) => v.iter().map(|v| openecraft_parts::Shared::new(serde_json::json!(v))).collect(),
                         Err(e) => vec![serde_json::json!({"source":source,"error":e}).into()],
                     };
-                    cache.push((source.to_path_buf(), data, converted));
-                    while cache.len() > 1 && (cache.len() > CACHED_MACROS || cache.iter().map(|m| m.1.len()).sum::<usize>() > CACHED_BYTES) {
+                    cache.push((source.to_path_buf(), identity, data, converted));
+                    while cache.len() > 1 && (cache.len() > CACHED_MACROS || cache.iter().map(|m| m.2.len()).sum::<usize>() > CACHED_BYTES) {
                         cache.remove(0);
                     }
                 }
             }
-            let (_, data, variants) = cache.last().expect("the macro just used");
+            let (_, _, data, variants) = cache.last().expect("the macro just used");
             part.eplan_variants.clone_from(variants);
             part.mounting_data.rail = part.effective_rail_mount();
             files.push(EdzFile {
