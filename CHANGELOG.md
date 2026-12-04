@@ -3,6 +3,14 @@
 The notable changes of each OpenECraft release. The section of a version is the text of
 its GitHub release ([docs/releasing.md](docs/releasing.md)).
 
+## [0.1.6] - unreleased
+
+- **Faster import of EPLAN catalogs whose parts share macros**: `parts_import` reads and
+  decodes a macro shared by a family of parts once for all of them, and the files of
+  the parts no longer make it send the parts a few at a time. Each folder of a catalog
+  is listed once when looking for the macros and pictures of its parts, which makes an
+  import from a network share or a mounted folder several times faster.
+
 ## [0.1.5] - 2026-12-04
 
 - **Circuit simulation** (#263): the circuits of a project are simulated. Push buttons,
@@ -128,10 +136,6 @@ its GitHub release ([docs/releasing.md](docs/releasing.md)).
   searches the database for unused files only when a change drops a file, and reads
   and writes the models of a part at once (the same import now takes 15 s of its
   processor time instead of 31 s, importing it again 24 s instead of 119 s).
-  A macro shared by a family of parts is read and decoded once for all of them, and
-  its files no longer make the import send the parts a few at a time. Each folder of a
-  catalog is listed once when looking for the macros and pictures of its parts, which
-  makes an import from a network share or a mounted folder several times faster.
 - **Faster start of the parts server**: on start the server deletes files no part
   refers to. On SQLite it now finds the files still in use in one pass over the parts
   and their history instead of one pass per file, so a server with thousands of
