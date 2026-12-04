@@ -1,5 +1,9 @@
 # Architecture analysis and refactoring plan
 
+> **History.** This plan was carried out in October 2026 (see Status). It is kept as the record; today's code is
+> described in [architecture.md](architecture.md), the target design in [architecture/](architecture/README.md) and
+> the plan in [roadmap/](roadmap/README.md).
+
 Date: 2026-10-24. Baseline: `master` at a77311a (130 commits, 2026-10-19 to 2026-10-24),
 `cargo check --workspace --all-targets` clean in 2 min 04 s.
 

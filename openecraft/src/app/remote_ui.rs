@@ -168,7 +168,7 @@ impl App {
                 // Failures of the connection are told once, when its state changes.
                 Reply::Snapshot(_, Err(e)) if e.why == Failure::Refused => self.notify_error(ctx, self.remote.status.clone()),
                 Reply::Snapshot(_, Err(_)) | Reply::Status(_, Err(_)) | Reply::Reopened(_, Err(_)) => {}
-                Reply::List(_) | Reply::SignedOut(_) | Reply::Restored(..) | Reply::Access(_, Ok(_)) | Reply::Closed(_) => {}
+                Reply::List(_) | Reply::Info(_) | Reply::SignedOut(_) | Reply::Restored(..) | Reply::Access(_, Ok(_)) | Reply::Closed(_) => {}
                 // Taken by the draft (`Remote::take_draft`).
                 Reply::Properties(..) | Reply::PropertiesSaved(..) | Reply::Copied(..) => {}
             }
@@ -205,7 +205,7 @@ impl App {
         let copy = self.recovery.as_ref() == Some(&r.project) && self.remote.shared.is_none();
         let title = tr_fmt!("The project server {} could not open {}.", r.project.url, r.project.name);
         let error = error.clone();
-        if self.remote.user.trim().is_empty() {
+        if !self.remote.named() {
             if let Some(r) = &mut self.reconnect {
                 r.ask_name = true;
             }
@@ -230,7 +230,7 @@ impl App {
             }
             ui.add_space(8.0);
             ui.horizontal_wrapped(|ui| {
-                let named = !self.remote.user.trim().is_empty();
+                let named = self.remote.named();
                 if ui.add_enabled_ui(named, |ui| icons::text_button(ui, Icon::Rotate, tr("Retry connection"))).inner.clicked() {
                     answer = Some(0);
                 }
@@ -258,7 +258,7 @@ impl App {
         let Some(r) = &mut self.reconnect else { return };
         match answer {
             0 => {
-                if self.remote.user.trim().is_empty() {
+                if !self.remote.named() {
                     return;
                 }
                 // The unsaved changes were decided on before the first attempt.
@@ -498,6 +498,27 @@ impl App {
                     self.remote.use_saved_sign_in();
                 }
             });
+            if self.remote.cloudflare_shown() {
+                ui.horizontal_wrapped(|ui| {
+                    if self.remote.cloudflare_signed_in() {
+                        ui.label(tr("Signed in with Cloudflare Access"));
+                        if ui.add_enabled(!self.remote.busy(), egui::Button::new(tr("Sign out of Cloudflare Access"))).clicked() {
+                            self.remote.sign_out_cloudflare();
+                        }
+                    } else if self.remote.cloudflare.signing_in() {
+                        ui.spinner();
+                        ui.label(tr("Sign in with Cloudflare Access in the web browser…"));
+                        if ui.button(tr("Cancel")).clicked() {
+                            self.remote.cancel_cloudflare_sign_in();
+                        }
+                    } else if ui.add_enabled(!self.remote.busy(), egui::Button::new(tr("Sign in with Cloudflare Access")))
+                        .on_hover_text(tr("Signs in with Cloudflare Access in the web browser and saves the sign-in for this Windows user; signing out removes it."))
+                        .clicked()
+                    {
+                        self.remote.sign_in_cloudflare();
+                    }
+                });
+            }
             if !self.remote.sign_in.notice.is_empty() { ui.label(&self.remote.sign_in.notice); }
             if !self.remote.sign_in.preference_error.is_empty() { ui.colored_label(crate::style::error(), &self.remote.sign_in.preference_error); }
             ui.horizontal(|ui| {
@@ -528,7 +549,7 @@ impl App {
     }
 
     fn projects_section(&mut self, ui: &mut egui::Ui) {
-        let has_user = !self.remote.user.trim().is_empty();
+        let has_user = self.remote.named();
         if !has_user {
             ui.colored_label(crate::style::lock(), tr("Enter a user name: other users see it on your locks."));
         }
@@ -781,7 +802,7 @@ impl App {
         let connected = self.remote.shared.as_ref().is_some_and(|sh| sh.name == source);
         let unsaved = copy && connected && self.session.dirty();
         let recovery = copy && self.remote.shared.is_none() && self.recovery.as_ref().is_some_and(|r| r.url == self.remote.url && r.name == source);
-        let has_user = !self.remote.user.trim().is_empty();
+        let has_user = self.remote.named();
         let (title, salt) = if copy { (tr("Copy project"), "server_project_copy") } else { (tr("Server project properties"), "server_project_properties") };
         let (window, esc) = self.dialogs.window(ctx, title, salt, None);
         let mut open = !esc;

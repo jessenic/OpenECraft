@@ -40,6 +40,8 @@ services:
       OPENECRAFT_TOKEN: ${OPENECRAFT_TOKEN:?administrator token of the parts server}
       OPENECRAFT_ADMIN_USER: ${OPENECRAFT_ADMIN_USER:-}
       OPENECRAFT_ADMIN_PASSWORD: ${OPENECRAFT_ADMIN_PASSWORD:-}
+      # Path behind a reverse proxy that sends the whole address on (/parts).
+      OPENECRAFT_BASE_PATH: ${OPENECRAFT_PARTS_BASE_PATH:-}
     volumes:
       - parts:/data
     # Installs or updates the bundled manufacturer catalogs at every start:
@@ -55,6 +57,8 @@ services:
       OPENECRAFT_PROJECT_TOKEN: ${OPENECRAFT_PROJECT_TOKEN:?access token of the project server}
       OPENECRAFT_PROJECT_ADMIN_USER: ${OPENECRAFT_PROJECT_ADMIN_USER:-}
       OPENECRAFT_PROJECT_ADMIN_PASSWORD: ${OPENECRAFT_PROJECT_ADMIN_PASSWORD:-}
+      # Path behind a reverse proxy that sends the whole address on (/projects).
+      OPENECRAFT_PROJECT_BASE_PATH: ${OPENECRAFT_PROJECT_BASE_PATH:-}
     volumes:
       - projects:/data
 
@@ -68,6 +72,11 @@ services:
       # The public address of the editor (https://…/) for search engines and link
       # previews: canonical address, preview image, sitemap.
       OPENECRAFT_SITE_URL: ${OPENECRAFT_EDITOR_SITE_URL:-}
+      # Path behind a reverse proxy that sends the whole address on (/editor).
+      OPENECRAFT_BASE_PATH: ${OPENECRAFT_EDITOR_BASE_PATH:-}
+      # The servers the editor starts with (an address or a path on its host).
+      OPENECRAFT_PARTS_SERVER_URL: ${OPENECRAFT_PARTS_SERVER_URL:-}
+      OPENECRAFT_PROJECT_SERVER_URL: ${OPENECRAFT_PROJECT_SERVER_URL:-}
 
   website:
     image: ghcr.io/nilres/openecraft-website:${OPENECRAFT_TAG:-latest}
@@ -101,6 +110,10 @@ services:
       OPENECRAFT_VIDEOS_URL: ${OPENECRAFT_VIDEOS_URL:-https://www.youtube.com/@OpenECraft}
       OPENECRAFT_VIDEOS_CHANNEL: ${OPENECRAFT_VIDEOS_CHANNEL:-UCyqRmnEuKZZSQcZ8HSqmewA}
       OPENECRAFT_VIDEOS_INTERVAL: ${OPENECRAFT_VIDEOS_INTERVAL:-21600}
+      # The servers the web editor of the site starts with (an address or a path on
+      # this host); empty: the public parts server and no project server.
+      OPENECRAFT_PARTS_SERVER_URL: ${OPENECRAFT_PARTS_SERVER_URL:-}
+      OPENECRAFT_PROJECT_SERVER_URL: ${OPENECRAFT_PROJECT_SERVER_URL:-}
 
 volumes:
   parts:

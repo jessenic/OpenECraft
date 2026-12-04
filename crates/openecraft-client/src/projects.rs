@@ -38,17 +38,17 @@ impl ProjectEndpoint {
         let endpoint = self.clone();
         let name = name.to_string();
         let session = session.clone();
-        ehttp::fetch(self.session_snapshot(&name, &session), move |result| {
+        crate::fetch(self.session_snapshot(&name, &session), move |result| {
             if !result.as_ref().is_ok_and(|r| matches!(r.status, 404 | 405)) {
                 done(decode_failure(result));
                 return;
             }
-            ehttp::fetch(endpoint.snapshot(&name), move |result| {
+            crate::fetch(endpoint.snapshot(&name), move |result| {
                 let mut snapshot: Snapshot = match decode_failure(result) {
                     Ok(snapshot) => snapshot,
                     Err(error) => { done(Err(error)); return; }
                 };
-                ehttp::fetch(endpoint.status(&name, &session), move |result| {
+                crate::fetch(endpoint.status(&name, &session), move |result| {
                     done(decode_failure::<Status>(result).and_then(|status| {
                         if status.revision != snapshot.revision {
                             return Err(Failed { why: Failure::Refused, error: tr("The project changed while loading. Its changes will be loaded again.").into() });

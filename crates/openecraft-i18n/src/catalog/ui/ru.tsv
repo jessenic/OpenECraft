@@ -109,6 +109,7 @@ Place by clicking into the view	Разместите щелчком в виде
 Placing	Размещение
 Prices / other	Цены / прочее
 Rear	Сзади
+Remember sign-in	Запомнить вход
 Remove all	Удалить все
 Remove picture	Удалить изображение
 Remove screenshot	Удалить снимок экрана
@@ -127,6 +128,7 @@ Save screenshot…	Сохранить снимок экрана…
 Save the file	Сохранить файл
 Saved part {}	Изделие {} сохранено
 Saved the library {}	Библиотека {} сохранена
+Saves the sign-in securely for this Windows user; OpenECraft, the command line and MCP use it. Signing out removes it.	Надёжно сохраняет вход для этого пользователя Windows; его используют OpenECraft, командная строка и MCP. Выход удаляет его.
 Saving favorites…	Сохранение избранного…
 Saving {}…	Сохранение {}…
 Scale ×	Масштаб ×
@@ -139,6 +141,7 @@ Select a row, then click into the view to place it.	Выберите строк�
 Server revision	Ревизия сервера
 Show everything (Home)	Показать всё (Home)
 Signing out…	Выход…
+Signs in with Cloudflare Access in the web browser and saves the sign-in for this Windows user; OpenECraft, the command line and MCP use it. Signing out removes it.	Выполняет вход через Cloudflare Access в веб-браузере и сохраняет вход для этого пользователя Windows; его используют OpenECraft, командная строка и MCP. Выход удаляет его.
 Smallest conductor the clamp takes (0: not known)	Наименьший проводник, который принимает клемма (0: неизвестно)
 Stands on the floor of a room	Стоит на полу помещения
 Stands on the floor of a room, like pumps, tanks and compressors	Стоит на полу помещения, как насосы, баки и компрессоры

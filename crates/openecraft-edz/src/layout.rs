@@ -7,8 +7,9 @@
 //! `A2486`, size `A2601`); `O175` a restricted area on a surface (size `A2606`, layer
 //! `A2488`: 571 placing, 572 cut-out). A mesh (`Mesh3dX`, `#,1,1{20,2,…}`; the first
 //! number is the class in the table of the file and differs between them) lists its
-//! vertices (`x/y/z`) and then its faces: id, colour, material and triangles of
-//! (vertex, point) index pairs, followed by neighbours and outline edges.
+//! vertices (`x/y/z`), its normals (their number, then three components each) and then
+//! its faces: id, colour, material and triangles of (vertex, point) index pairs,
+//! followed by neighbours and outline edges.
 
 use openecraft_parts::xml::{self, Element};
 use openecraft_parts::{Mesh3d, DOOR_PAINT, MAX_TRIANGLES, UNPAINTED};
@@ -231,7 +232,11 @@ pub fn mesh(stream: &str) -> Option<Mesh3d> {
     for _ in 0..count {
         vertices.push(f32s(v3(next()?)?));
     }
-    let _textures = int(next())?;
+    // Macros saved by EPLAN 2026 and later mostly have normals; older ones mostly none.
+    let normals = usize::try_from(int(next())?).ok()?;
+    for _ in 0..normals.checked_mul(3)? {
+        next()?;
+    }
     let faces = int(next())?;
     let mut triangles = Vec::new();
     for _ in 0..faces {

@@ -3,6 +3,7 @@
 //! the shared [`Studio`].
 
 use crate::studio::Studio;
+use openecraft_canvas::simulation::reading_ui;
 use openecraft_i18n::tr;
 use openecraft_shell::{shortcuts, style};
 
@@ -68,8 +69,14 @@ pub fn show(ui: &mut egui::Ui, kind: Kind, studio: &mut Studio, gl: bool) {
 }
 
 fn schematic(ui: &mut egui::Ui, studio: &mut Studio) {
+    studio.session.clamp_page();
+    let (seconds, phase, hold) = ui.input(|i| (f64::from(i.stable_dt.min(0.1)), i.time.fract() as f32, i.modifiers.shift));
+    studio.simulation_frame(seconds, phase);
+    let simulating = studio.sim.running();
+    if simulating {
+        ui.ctx().request_repaint_after(std::time::Duration::from_millis(33));
+    }
     let s = &mut studio.session;
-    s.clamp_page();
     studio.editor.keys_active = true;
     let index = std::mem::take(&mut s.index);
     let out = studio.editor.ui(ui, &mut s.prj, s.page, &index, &s.analysis);
@@ -82,6 +89,18 @@ fn schematic(ui: &mut egui::Ui, studio: &mut Studio) {
     }
     if let Some((page, id)) = out.goto {
         studio.goto(page, id);
+    }
+    if !simulating {
+        return;
+    }
+    // The pointer reads like an instrument, a click operates what is there.
+    if let Some(resp) = out.response.filter(|r| r.hovered()) {
+        if let Some(reading) = studio.reading() {
+            resp.on_hover_ui_at_pointer(|ui| reading_ui(ui, &reading));
+        }
+    }
+    if let Some(at) = out.clicked {
+        studio.simulation_click(at, hold);
     }
 }
 

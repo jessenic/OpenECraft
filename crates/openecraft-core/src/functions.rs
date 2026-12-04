@@ -177,7 +177,7 @@ const ROWS: &[Row] = {
         ("fn.junction_box", tr_const!("Junction box"), C::Installation, K::Generic, "X", &["inst_junction"]),
         ("fn.motion_detector", tr_const!("Motion detector"), C::Installation, K::Generic, "B", &["inst_motion"]),
         ("fn.distribution_board", tr_const!("Distribution board"), C::Installation, K::Generic, "A", &["inst_board"]),
-        ("fn.terminal", tr_const!("Terminal"), C::Terminals, K::Terminal, "X", &["term"]),
+        ("fn.terminal", tr_const!("Terminal"), C::Terminals, K::Terminal, "X", &["term", "term_4"]),
         ("fn.terminal_pe", tr_const!("PE terminal"), C::Terminals, K::Terminal, "X", &["term_pe"]),
         ("fn.terminal_n", tr_const!("N terminal"), C::Terminals, K::Terminal, "X", &["term_n"]),
         ("fn.terminal_disconnect", tr_const!("Disconnect terminal"), C::Terminals, K::Terminal, "X", &["term_disc"]),

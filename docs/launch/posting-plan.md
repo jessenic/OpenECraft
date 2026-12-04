@@ -81,7 +81,7 @@ second-chance pool; read the FAQ on the day.
 | Languages | 20 (4 required) | `AGENTS.md`, `Lang::ALL` |
 | Web editor wasm | 61 MB → 32 MB; 8 MB Brotli, 12 MB gzip; routing 7 % slower | `CHANGELOG.md` 0.1.3, commit 94beb414 (#219) |
 | CJK font subsets | 299 KB (SC), 249 KB (JP), 111 KB (KR) | `crates/openecraft-fonts/fonts/` |
-| Incremental analysis | 25 ms instead of 3.8 s (building services example) | `docs/eplan-gap-analysis.md` §7 |
+| Incremental analysis | 25 ms instead of 3.8 s (building services example) | `docs/roadmap/baseline.md`, speed |
 | Example projects | 16 | `crates/openecraft-core/src/sample.rs` |
 | IEC 60617 symbols | ~330 | `docs/features/symbols.md` |
 | Issues | 39 opened, 35 closed, all by outside users; 181 merged PRs | `gh issue list --state all`, `gh pr list --state merged` |

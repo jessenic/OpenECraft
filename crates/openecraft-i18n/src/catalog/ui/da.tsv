@@ -109,6 +109,7 @@ Place by clicking into the view	Placer ved at klikke i visningen
 Placing	Placering
 Prices / other	Priser / andet
 Rear	Bagside
+Remember sign-in	Husk login
 Remove all	Fjern alle
 Remove picture	Fjern billede
 Remove screenshot	Fjern skærmbilledet
@@ -127,6 +128,7 @@ Save screenshot…	Gem skærmbilledet…
 Save the file	Gem filen
 Saved part {}	Artiklen {} er gemt
 Saved the library {}	Biblioteket {} er gemt
+Saves the sign-in securely for this Windows user; OpenECraft, the command line and MCP use it. Signing out removes it.	Gemmer login sikkert for denne Windows-bruger; OpenECraft, kommandolinjen og MCP bruger det. Log ud fjerner det.
 Saving favorites…	Gemmer favoritter…
 Saving {}…	Gemmer {}…
 Scale ×	Skala ×
@@ -139,6 +141,7 @@ Select a row, then click into the view to place it.	Vælg en række, og klik der
 Server revision	Serverrevision
 Show everything (Home)	Vis alt (Home)
 Signing out…	Logger af…
+Signs in with Cloudflare Access in the web browser and saves the sign-in for this Windows user; OpenECraft, the command line and MCP use it. Signing out removes it.	Logger ind med Cloudflare Access i webbrowseren og gemmer login for denne Windows-bruger; OpenECraft, kommandolinjen og MCP bruger det. Log ud fjerner det.
 Smallest conductor the clamp takes (0: not known)	Mindste leder, klemmen tager (0: ukendt)
 Stands on the floor of a room	Står på gulvet i et rum
 Stands on the floor of a room, like pumps, tanks and compressors	Står på gulvet i et rum, som pumper, tanke og kompressorer

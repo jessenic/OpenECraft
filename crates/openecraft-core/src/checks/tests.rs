@@ -234,3 +234,16 @@ fn the_clamps_of_two_levels_are_apart() {
     assert!(check_clamp_wires(&prj, &[wire(ends[0]), wire(ends[1])]).is_empty());
     assert_eq!(clamp_at(&prj, ends[1]).unwrap().0, "-X1:1@2 (1)");
 }
+
+/// The clamps of a terminal go by the place of their connection points: a terminal with
+/// two clamps a side (term_4) has pins 0 and 1 at the top (side 1) and 2 and 3 at the
+/// bottom (side 2), named 1.1, 1.2, 2.1, 2.2; a plain terminal has sides 1 and 2.
+#[test]
+fn terminal_clamps_go_by_the_place_of_their_pins() {
+    let prj = crate::sample::demo_project();
+    let four = prj.symbol("term_4").unwrap();
+    assert_eq!((0..4).map(|p| terminal_side(&four, p)).collect::<Vec<_>>(), [1, 1, 2, 2]);
+    assert_eq!((0..4).map(|p| clamp_name(&four, p)).collect::<Vec<_>>(), ["1.1", "1.2", "2.1", "2.2"]);
+    let two = prj.symbol("term").unwrap();
+    assert_eq!((0..2).map(|p| clamp_name(&two, p)).collect::<Vec<_>>(), ["1", "2"]);
+}

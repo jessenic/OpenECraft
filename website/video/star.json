@@ -1,0 +1,7 @@
+{
+  "hook": "A star-delta starter, running right in the schematic.",
+  "start": "Press Start. The contactors pick up, and the motor starts in star.",
+  "delta": "When the timer has run, star drops out, and delta takes over. Full voltage.",
+  "stop": "Press Stop, and everything is off again.",
+  "end": "Open E Craft. Free, open source, and it runs in your browser."
+}

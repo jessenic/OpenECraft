@@ -1205,3 +1205,28 @@ fn only_a_confirmed_save_is_timed_and_failures_are_counted() {
     r.close();
     assert!(r.last_saved.is_none(), "the time belongs to the session");
 }
+
+#[test]
+fn a_user_the_server_knows_needs_no_user_name_for_locks() {
+    let mut r = Remote { user: String::new(), ..Default::default() };
+    let ctx = egui::Context::default();
+    assert!(!r.named());
+    let user = openecraft_core::collab::ProjectUser { name: "anna@example.com".into(), ..Default::default() };
+    answer(&mut r, &ctx, vec![Reply::Info(Ok(openecraft_core::collab::ServerInfo { user: Some(user), ..Default::default() }))]);
+    assert_eq!(r.identity.as_deref(), Some("anna@example.com"));
+    assert!(r.named());
+    answer(&mut r, &ctx, vec![Reply::Info(Ok(openecraft_core::collab::ServerInfo::default()))]);
+    assert!(!r.named(), "anonymous again: the locks need a name");
+    r.identity = Some("anna@example.com".into());
+    r.select_server("http://other.invalid:8091");
+    assert!(r.identity.is_none(), "another server does not know the user");
+}
+
+#[test]
+fn the_server_token_opens_projects_with_the_name_the_server_gave() {
+    let mut r = Remote { identity: Some("admin".into()), user: String::new(), ..Default::default() };
+    assert!(r.named());
+    assert_eq!(r.user_name(), "admin", "a caller with the server's token is named by the request");
+    r.user = " Ada ".into();
+    assert_eq!(r.user_name(), "Ada");
+}

@@ -1279,3 +1279,41 @@ fn a_terminal_with_a_level_of_its_own_moves_to_a_strip_only_where_it_fits() {
     let plain = terminals(&prj, "-X1").into_iter().find(|t| t.key == "2").unwrap();
     assert!(check_strip_change(&prj, plain.page, plain.sym, "-X2").is_ok(), "without a level of its own as before");
 }
+
+/// A busbar touches every terminal it lies on: it cannot skip one (review R13); its part
+/// (tech data `Busbar` of the terminal part) is in the bill of materials by its length.
+#[test]
+fn busbars_skip_no_terminal_and_are_counted_by_length() {
+    let mut prj = demo_project();
+    let p = prj.parts.iter_mut().find(|p| p.number == "GEN.TB-2.5").unwrap();
+    p.tech_data.push_str("\nBusbar: GEN.TB-BUSBAR-10X3");
+    jumper(&mut prj, 1, &["1", "3"]);
+    prj.strips.get_mut("-X1").unwrap().jumper_kinds.insert(1, JumperKind::Busbar);
+    let j = &strip_jumpers(&prj, "-X1")[0];
+    assert_eq!(j.problem, Some(JumperProblem::Skips(vec!["2".into()])));
+    let an = crate::analysis::Analysis::checked(&prj);
+    assert!(an.issues.iter().any(|i| i.message().contains("busbar 1 passes terminals 2")), "reported by the check");
+    jumper(&mut prj, 1, &["1", "2", "3"]);
+    let j = &strip_jumpers(&prj, "-X1")[0];
+    assert_eq!((j.problem.clone(), j.part.as_str()), (None, "GEN.TB-BUSBAR-10X3"));
+    assert!((j.length - 3.0 * 5.2).abs() < 0.01, "three terminals 5.2 mm wide: {}", j.length);
+    let an = crate::analysis::Analysis::checked(&prj);
+    let bom = an.report(&prj, ReportKind::BillOfMaterials).unwrap();
+    let row = bom.rows.iter().find(|r| r[3] == "GEN.TB-BUSBAR-10X3").expect("busbar in the bill of materials");
+    assert!(row[1] == "0.02" && row[2] == "m", "metres: {row:?}");
+}
+
+/// Jumpers are numbered 1 … n in strip order on request; their kinds go with them.
+#[test]
+fn jumpers_are_renumbered_in_strip_order() {
+    let mut prj = demo_project();
+    jumper(&mut prj, 7, &["2", "3"]);
+    jumper(&mut prj, 4, &["1"]);
+    prj.strips.get_mut("-X1").unwrap().jumpers.insert("PE".into(), 4);
+    prj.strips.get_mut("-X1").unwrap().jumper_kinds.insert(7, JumperKind::Wire);
+    assert_eq!(renumber_jumpers(&mut prj, "-X1"), 2);
+    let d = &prj.strips["-X1"];
+    assert_eq!((d.jumpers["1"], d.jumpers["2"], d.jumpers["3"], d.jumpers["PE"]), (1, 2, 2, 1));
+    assert_eq!(d.jumper_kinds.get(&2), Some(&JumperKind::Wire));
+    assert_eq!(renumber_jumpers(&mut prj, "-X1"), 0, "already in order");
+}

@@ -79,6 +79,11 @@ Como contenedor: `docker run -d -p 127.0.0.1:8091:8091 -e OPENECRAFT_PROJECT_TOK
   accesible desde otras máquinas, p. ej. con [Caddy](https://caddyserver.com/), que obtiene
   el certificado: `caddy reverse-proxy --from projects.example.com --to 127.0.0.1:8091`.
   El editor usa entonces `https://projects.example.com`.
+- Detrás de un proxy inverso que pasa la dirección entera, como un Cloudflare Tunnel con
+  `https://example.com/projects`, inicie el servidor con `--base-path /projects`
+  (`OPENECRAFT_PROJECT_BASE_PATH`, `base_path` en el archivo de configuración): responde
+  bajo la ruta y también en la raíz; el editor usa entonces
+  `https://example.com/projects`.
 - **Cuentas de usuario** (`users.json` en el directorio de datos, hashes de contraseña
   Argon2): los lectores abren los proyectos en solo lectura, los revisores además guardan
   comentarios, marcado y aprobaciones, los editores bloquean, modifican, guardan y crean

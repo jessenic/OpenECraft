@@ -117,6 +117,7 @@ Placing	Platzierung	Placement	Colocación
 Plan symbol	Plansymbol	Symbole de plan	Símbolo de plano
 Prices / other	Preise / Sonstiges	Prix / divers	Precios / otros
 Rear	Hinten	Arrière	Atrás
+Remember sign-in	Anmeldung speichern	Mémoriser la connexion	Recordar el inicio de sesión
 Remember token on this computer	Token auf diesem Computer speichern	Mémoriser le jeton sur cet ordinateur	Recordar el token en este equipo
 Remove all	Alle entfernen	Tout supprimer	Quitar todos
 Remove picture	Bild entfernen	Supprimer l'image	Quitar la imagen
@@ -137,6 +138,7 @@ Save the file	Datei speichern	Enregistrer le fichier	Guardar el archivo
 Saved Data Portal token removed	Gespeichertes Data-Portal-Token entfernt	Jeton Data Portal enregistré supprimé	Token de Data Portal guardado eliminado
 Saved part {}	Artikel {} gespeichert	Article {} enregistré	Artículo {} guardado
 Saved the library {}	Bibliothek {} gespeichert	Bibliothèque {} enregistrée	Biblioteca {} guardada
+Saves the sign-in securely for this Windows user; OpenECraft, the command line and MCP use it. Signing out removes it.	Speichert die Anmeldung sicher für diesen Windows-Benutzer; OpenECraft, die Befehlszeile und MCP verwenden sie. Abmelden entfernt sie.	Enregistre la connexion de façon sécurisée pour cet utilisateur Windows ; OpenECraft, la ligne de commande et MCP l'utilisent. La déconnexion la supprime.	Guarda el inicio de sesión de forma segura para este usuario de Windows; OpenECraft, la línea de comandos y MCP lo usan. Cerrar la sesión lo elimina.
 Saving favorites…	Favoriten werden gespeichert…	Enregistrement des favoris…	Guardando favoritos…
 Saving {}…	{} wird gespeichert …	Enregistrement de {}…	Guardando {}…
 Scale ×	Maßstab ×	Échelle ×	Escala ×
@@ -149,6 +151,7 @@ Select a row, then click into the view to place it.	Zeile wählen, dann in die A
 Server revision	Server-Revision	Révision du serveur	Revisión del servidor
 Show everything (Home)	Alles zeigen (Pos1)	Tout afficher (Origine)	Mostrar todo (Inicio)
 Signing out…	Abmeldung…	Déconnexion…	Cerrando sesión…
+Signs in with Cloudflare Access in the web browser and saves the sign-in for this Windows user; OpenECraft, the command line and MCP use it. Signing out removes it.	Meldet sich im Webbrowser mit Cloudflare Access an und speichert die Anmeldung für diesen Windows-Benutzer; OpenECraft, die Kommandozeile und MCP verwenden sie. Abmelden entfernt sie.	Se connecte avec Cloudflare Access dans le navigateur web et enregistre la connexion pour cet utilisateur Windows ; OpenECraft, la ligne de commande et MCP l'utilisent. La déconnexion la supprime.	Inicia sesión con Cloudflare Access en el navegador web y guarda el inicio de sesión para este usuario de Windows; OpenECraft, la línea de comandos y MCP lo usan. Cerrar sesión lo elimina.
 Smallest conductor the clamp takes (0: not known)	Kleinster Leiter, den die Klemmstelle aufnimmt (0: unbekannt)	Plus petit conducteur accepté par la borne (0 : inconnu)	Conductor más pequeño que admite el borne (0: desconocido)
 Stands on the floor of a room	Steht auf dem Boden eines Raums	Posé au sol d'une salle	Se apoya en el suelo de una sala
 Stands on the floor of a room, like pumps, tanks and compressors	Steht auf dem Boden eines Raums, wie Pumpen, Behälter und Kompressoren	Posé au sol d'une salle, comme les pompes, réservoirs et compresseurs	Se apoya en el suelo de una sala, como bombas, depósitos y compresores

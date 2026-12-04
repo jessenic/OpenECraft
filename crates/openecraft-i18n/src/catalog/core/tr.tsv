@@ -23,16 +23,22 @@
 9 · Electrical room	9 · Elektrik odası
 A device tag must not be empty	Cihaz etiketi boş olamaz
 A letter code has the letters A to Z only: {}	Bir harf kodu yalnızca A ile Z arasındaki harflerden oluşur: {}
+A name expected at the end of the program	Programın sonunda bir ad bekleniyor
+A name expected instead of {}	{} yerine bir ad bekleniyor
 A pipe run turns at right angles	Bir boru güzergâhı dik açıyla döner
 A plot boundary has at least three corners	Bir arsa sınırının en az üç köşesi vardır
 A port cannot be connected to itself	Bir port kendisine bağlanamaz
 A room goes before or after another room	Bir oda yalnızca başka bir odanın önüne veya arkasına taşınabilir
 A room needs at least four walls	Bir oda en az dört duvar gerektirir
+A save of this project was stopped before it was finished. Open the project once in the desktop program, which finishes the save, then open it here again.	Bu projenin kaydı tamamlanmadan durduruldu. Projeyi bir kez kaydı tamamlayan masaüstü programında açın, ardından burada yeniden açın.
 A section number consists of letters and digits and does not start with 0	Bölüm numarası harf ve rakamlardan oluşur ve 0 ile başlamaz
 A section number must not be empty or contain a dot	Bölüm numarası boş olamaz ve nokta içeremez
 A three-phase motor in both directions with interlocked contactors: power and control circuit sized from the motor power, optional report pages	Kilitlemeli kontaktörlerle iki yönde çalışan üç fazlı motor: motor gücüne göre boyutlandırılmış güç ve kumanda devresi, isteğe bağlı rapor sayfaları
 A three-phase motor started in star and run in delta: power and control circuit sized from the motor power, optional report pages	Yıldızda kalkış yapan ve üçgende çalışan üç fazlı motor: motor gücüne göre boyutlandırılmış güç ve kumanda devresi, isteğe bağlı rapor sayfaları
 A three-phase motor switched on directly: power and control circuit sized from the motor power, optional terminal diagram, connection list, device list and bill of materials	Doğrudan devreye alınan üç fazlı motor: motor gücüne göre boyutlandırılmış güç ve kumanda devresi, isteğe bağlı klemens şeması, bağlantı listesi, cihaz listesi ve malzeme listesi
+A value expected at the end of the program	Programın sonunda bir değer bekleniyor
+A value expected instead of {}	{} yerine bir değer bekleniyor
+A whole number expected instead of {}	{} yerine bir tam sayı bekleniyor
 A0 landscape	A0 yatay
 A1 landscape	A1 yatay
 A2 landscape	A2 yatay
@@ -70,6 +76,7 @@ All symbols of the library instead of those the project uses	Projenin kullandık
 Ammeter	Ampermetre
 Ammeter, reactive current	Ampermetre, reaktif akım
 Ampere-hour meter	Amper-saat sayacı
+An address expected instead of {}	{} yerine bir adres bekleniyor
 An option cannot hide all pages	Bir seçenek tüm sayfaları gizleyemez
 Analog input module	Analog giriş modülü
 Analog output module	Analog çıkış modülü
@@ -84,6 +91,7 @@ Approvals	Tip onayları
 Approved by	Onaylayan
 Arms {} and {}	Kollar {} ve {}
 Asset number	Demirbaş numarası
+Assumed	Varsayım
 Author of the last revision	Son revizyonun yazarı
 Autotransformer 1-phase	Ototransformatör 1 fazlı
 Autotransformer 1-phase, adjustable	Ototransformatör 1 fazlı, ayarlanabilir
@@ -123,6 +131,7 @@ Bonding conductor {} refers to the unknown bonding point {}	Kuşaklama iletkeni 
 Bonding conductor {} – {} has no cross-section	Kuşaklama iletkeni {} – {} için kesit yok
 Bonding conductor {} – {} has {} mm², at least {} mm² are required	Kuşaklama iletkeni {} – {}: {} mm², en az {} mm² gerekli
 Both ends	Her iki uç
+Bounce time	Sıçrama süresi
 Brake (electromagnetic)	Fren (elektromanyetik)
 Brake torque	Fren torku
 Brake voltage	Fren gerilimi
@@ -194,6 +203,8 @@ Cam switch NC	Kam şalteri NK
 Cam switch NO	Kam şalteri NA
 Cannot delete {}: {}	{} silinemiyor: {}
 Cannot read the DWG file: {}	DWG dosyası okunamıyor: {}
+Cannot read the position switch: {}	Konum şalteri okunamıyor: {}
+Cannot read the simulation step: {}	Simülasyon adımı okunamıyor: {}
 Capacitive sensor, 2-wire	Kapasitif sensör, 2 telli
 Capacitive sensor, 3-wire	Kapasitif sensör, 3 telli
 Capacitor	Kondansatör
@@ -236,6 +247,7 @@ Circuit breaker 3-pole QF (GB)	Devre kesici 3 kutuplu QF (GB)
 Circuit breaker 3-pole QF (GOST)	Devre kesici 3 kutuplu QF (GOST)
 Circuit breaker 3-pole, thermal-magnetic	Devre kesici 3 kutuplu, termik-manyetik
 Circuit breaker 4-pole	Devre kesici 4 kutuplu
+Circuit breakers, fuses, disconnectors and overload relays	Devre kesiciler, sigortalar, ayırıcılar ve aşırı yük röleleri
 Circuit diagrams	Devre şemaları
 Circuits, protective devices, switches and terminals labelled	Devreler, koruma cihazları, anahtarlar ve klemensler etiketli
 Circular milling	Dairesel frezeleme
@@ -248,6 +260,7 @@ Clutch (electromagnetic)	Kavrama (elektromanyetik)
 Coil and timing	Bobin ve zamanlama
 Coil voltage type	Bobin gerilimi tipi
 Coils / Relays	Bobinler / Röleler
+Coils, valves, lamps, heaters and motors	Bobinler, valfler, lambalar, ısıtıcılar ve motorlar
 Collision	Çakışma
 Column Segment is missing	Segment sütunu eksik
 Column {} cannot be changed	{} sütunu değiştirilemez
@@ -289,6 +302,7 @@ Contactor main contacts KM (GB)	Kontaktör ana kontakları KM (GB)
 Contactor main contacts KM (GOST)	Kontaktör ana kontakları KM (GOST)
 Contactor main contacts MC (JIS)	Kontaktör ana kontakları MC (JIS)
 Contacts	Kontaklar
+Contacts of relays, contactors and timers	Rölelerin, kontaktörlerin ve zaman rölelerinin kontakları
 Contents	İçerik
 Continued on the next page	Sonraki sayfada devam ediyor
 Contour milling	Kontur frezeleme
@@ -401,6 +415,7 @@ Device group {}: {} is not a valve	Cihaz grubu {}: {} bir valf değil
 Device group {}: {} is not in the schematic	Cihaz grubu {}: {} şemada değil
 Device list	Cihaz listesi
 Device marker	Cihaz işareti
+Device model {}: the symbols or the paths are missing	Cihaz modeli {}: semboller veya yollar eksik
 Device tag {} must not contain blanks or the separators ; | ,	{} etiketi boşluk veya ; | , ayırıcılarını içeremez
 Device tag {} must start with -, = or +	{} etiketi -, = veya + ile başlamalıdır
 Device {} already exists	{} cihazı zaten var
@@ -417,6 +432,7 @@ Digital input / output module	Dijital giriş / çıkış modülü
 Digital input module	Dijital giriş modülü
 Digital output module	Dijital çıkış modülü
 Dimmer (installation)	Dimmer (tesisat)
+Diodes and LEDs	Diyotlar ve LED'ler
 Directional valve	Yön kontrol valfi
 Disconnect switch 3-pole (NFPA)	Ayırıcı şalter 3 kutuplu (NFPA)
 Disconnect terminal	Ayırıcı klemens
@@ -942,6 +958,7 @@ Medium voltage switchgear	Orta gerilim şalt tesisi
 Message levels	Mesaj seviyeleri
 Metal cable carrier	Metal kablo taşıyıcı
 Meter	Sayaç
+Meters, current transformers and drives in the main circuit	Ana akım devresindeki ölçü aletleri, akım trafoları ve sürücüler
 Minimum ambient temperature	Minimum ortam sıcaklığı
 Minimum bending radius	Minimum bükülme yarıçapı
 Minimum clearance	Minimum mesafe
@@ -954,6 +971,8 @@ Moisture	Nem
 Moment of inertia	Atalet momenti
 Monitoring and protection	İzleme ve koruma
 Motion detector	Hareket dedektörü
+Motion {} of the simulation: no device {} in the circuit	Simülasyonun {} hareketi: devrede {} cihazı yok
+Motion {} of the simulation: nothing moves it	Simülasyonun {} hareketi: onu hareket ettiren bir şey yok
 Motor (NFPA)	Motor (NFPA)
 Motor (single-line)	Motor (tek hat)
 Motor 1-phase	Motor, 1 fazlı
@@ -1041,7 +1060,6 @@ No option {}	{} seçeneği yok
 No page or page item with id {}	{} kimlikli sayfa veya sayfa öğesi yok
 No page with id {}	{} kimlikli sayfa yok
 No plugs	Konnektör yok
-No report block {}	{} rapor bloğu yok
 No routed wire, cable or tube {}	Döşenmiş tel, kablo veya tüp yok: {}
 No segment template named {}	{} adlı segment şablonu yok
 No subproject {}	{} alt projesi yok
@@ -1076,6 +1094,7 @@ Not a valid JSON file: {}	Geçerli bir JSON dosyası değil: {}
 Not a valid KiCad file (line {})	Geçerli bir KiCad dosyası değil (satır {})
 Not a valid project file: {}	Geçerli bir proje dosyası değil: {}
 Not a valid property library: {}	Geçerli bir özellik kütüphanesi değil: {}
+Not actuated	Tahrik edilmemiş
 Not an Excel workbook (.xlsx)	Excel çalışma kitabı (.xlsx) değil
 Not connected	Bağlı değil
 Not in the single-line diagram	Tek hat şemasında yok
@@ -1183,6 +1202,7 @@ PLC global variable list for Beckhoff TwinCAT 3 (TcGVL)	Beckhoff TwinCAT 3 için
 PLC global variables (IEC 61131-3)	PLC global değişkenleri (IEC 61131-3)
 PLC hardware	PLC donanımı
 PLC hardware (AutomationML)	PLC donanımı (AutomationML)
+PLC program, line {}: {}	PLC programı, satır {}: {}
 PLC symbol table (CSV)	PLC sembol tablosu (CSV)
 PLC symbol table for Siemens STEP 7 classic (SDF)	Siemens STEP 7 classic için PLC sembol tablosu (SDF)
 PLC tag table for Siemens TIA Portal (Excel)	Siemens TIA Portal için PLC etiket tablosu (Excel)
@@ -1208,7 +1228,6 @@ Page {}: its enclosure no longer exists	Sayfa {}: panosu artık mevcut değil
 Page {}: mounting layout pages stay in the main project	{} sayfası: montaj yerleşimi sayfaları ana projede kalır
 Page {}: unknown symbol {}	{} sayfası: bilinmeyen sembol {}
 Pages of subproject {} cannot be taken out again	{} alt projesinin sayfaları tekrar dışarı alınamaz
-Pages: names and ranges, e.g. 1-3, 5 (default: all pages)	Sayfalar: adlar ve aralıklar, ör. 1-3, 5 (varsayılan: tüm sayfalar)
 Panel 1	Pano 1
 Panel 2	Pano 2
 Panel layout in 3D (IFC)	3D pano yerleşimi (IFC)
@@ -1317,6 +1336,7 @@ Power factor meter	Güç faktörü ölçer
 Power loss (W)	Güç kaybı (W)
 Power module	Güç modülü
 Power supplies, transformers	Güç kaynakları, transformatörler
+Power supplies, transformers and batteries	Güç kaynakları, transformatörler ve bataryalar
 Power supply	Enerji beslemesi
 Power supply AC/DC	Güç kaynağı AC/DC
 Power supply and transformers	Güç kaynağı ve transformatörler
@@ -1400,6 +1420,7 @@ Push button NO SB (GOST)	Buton NA SB (GOST)
 Push button NO, latching	Buton NA, kalıcı
 Push button with key NC, latching	Anahtarlı buton NK, kalıcı
 Push button with key NO, latching	Anahtarlı buton NA, kalıcı
+Push buttons, switches and sensors	Butonlar, şalterler ve sensörler
 Pushbutton NC	Buton NK
 Pushbutton NO	Buton NA
 Pyramid roof	Piramit çatı
@@ -1497,6 +1518,7 @@ Rule {}: no macro {}	Kural {}: {} makrosu yok
 Rule {}: {}	Kural {}: {}
 Rule {}: {} has no variant {}	Kural {}: {} makrosunun {} varyantı yok
 Rule {}: {} is no page macro	Kural {}: {} bir sayfa makrosu değil
+Run-up time	Yol alma süresi
 SELV, PELV, Electrical separation or none	SELV, PELV, Elektriksel ayırma veya yok
 SVG image (one page)	SVG görüntüsü (tek sayfa)
 Saddle jumper	Eyer tipi köprü
@@ -1521,6 +1543,8 @@ Scale of the floor plans, 1 : n (default: what a text of the sheet says, such as
 Scale sheets whose drawing is larger than the drawing area of the page down to fit	Çizimi sayfanın çizim alanından büyük olan sayfaları sığacak şekilde küçült
 Scaling maximum	Ölçekleme maksimumu
 Scaling minimum	Ölçekleme minimumu
+Scenario	Senaryo
+Scenario step	Senaryo adımı
 Schematic (multi-line)	Şema (çok hatlı)
 Schematic A4 portrait	Şema A4 dikey
 Second end only	Yalnızca ikinci uç
@@ -1594,6 +1618,23 @@ Signal range	Sinyal aralığı
 Signed by	İmzalayan
 Signed on	İmza tarihi
 Silencer	Susturucu
+Simulation {}, step {}: the current of {} is {} A, expected less than {} A	Simülasyon {}, adım {}: {} akımı {} A, {} A'den az olması bekleniyordu
+Simulation {}, step {}: the current of {} is {} A, expected more than {} A	Simülasyon {}, adım {}: {} akımı {} A, {} A'den fazla olması bekleniyordu
+Simulation {}, step {}: the power of {} is {} W, expected less than {} W	Simülasyon {}, adım {}: {} gücü {} W, {} W'tan az olması bekleniyordu
+Simulation {}, step {}: the power of {} is {} W, expected more than {} W	Simülasyon {}, adım {}: {} gücü {} W, {} W'tan fazla olması bekleniyordu
+Simulation {}, step {}: the voltage of {} is {} V, expected less than {} V	Simülasyon {}, adım {}: {} gerilimi {} V, {} V'tan az olması bekleniyordu
+Simulation {}, step {}: the voltage of {} is {} V, expected more than {} V	Simülasyon {}, adım {}: {} gerilimi {} V, {} V'tan fazla olması bekleniyordu
+Simulation {}, step {}: {} cannot be operated by hand	Simülasyon {}, adım {}: {} elle kumanda edilemez
+Simulation {}, step {}: {} does not turn forward	Simülasyon {}, adım {}: {} ileri yönde dönmüyor
+Simulation {}, step {}: {} does not turn in reverse	Simülasyon {}, adım {}: {} geri yönde dönmüyor
+Simulation {}, step {}: {} does not work, expected to work	Simülasyon {}, adım {}: {} çalışmıyor, çalışması bekleniyordu
+Simulation {}, step {}: {} is not a device of the circuit	Simülasyon {}, adım {}: {} devrenin bir cihazı değil
+Simulation {}, step {}: {} is off, expected on	Simülasyon {}, adım {}: {} kapalı, açık olması bekleniyordu
+Simulation {}, step {}: {} is on, expected off	Simülasyon {}, adım {}: {} açık, kapalı olması bekleniyordu
+Simulation {}, step {}: {} is {}, expected less than {}	Simülasyon {}, adım {}: {} değeri {}, {} değerinden az olması bekleniyordu
+Simulation {}, step {}: {} is {}, expected more than {}	Simülasyon {}, adım {}: {} değeri {}, {} değerinden fazla olması bekleniyordu
+Simulation {}, step {}: {} is {}, expected {}	Simülasyon {}, adım {}: {} değeri {}, beklenen {}
+Simulation {}, step {}: {} works, expected not to work	Simülasyon {}, adım {}: {} çalışıyor, çalışmaması bekleniyordu
 Single, free-standing	Tekli, serbest duran
 Single, wall mounted	Tekli, duvara monte
 Single-line / overview	Tek hat / genel bakış
@@ -1715,6 +1756,7 @@ Tap	Kılavuz
 Tapped hole	Dişli delik
 Tapping	Kılavuz çekme
 Target	Hedef
+Technical characteristics	Teknik özellikler
 Temperature	Sıcaklık
 Temperature controller	Sıcaklık kontrol cihazı
 Temperature range	Sıcaklık aralığı
@@ -1745,6 +1787,7 @@ The DXF file contains nothing that can be imported	DXF dosyası içe aktarılabi
 The FreeCAD document has no devices of OpenECraft (objects with the property OEC_Tag)	FreeCAD belgesinde OpenECraft cihazı yok (OEC_Tag özelliğine sahip nesneler)
 The KiCad symbol library has no symbols	KiCad sembol kütüphanesinde sembol yok
 The PDF has no pages that can be read	PDF'te okunabilir sayfa yok
+The PLC has no input or output {}	PLC'de {} girişi veya çıkışı yok
 The SolidCraft design has no bodies	SolidCraft tasarımında gövde yok
 The SolidCraft design is damaged	SolidCraft tasarımı hasarlı
 The SolidCraft design was saved without its model: save it in SolidCraft with the model cache	SolidCraft tasarımı modeli olmadan kaydedilmiş: SolidCraft içinde model önbelleğiyle kaydedin
@@ -1759,6 +1802,7 @@ The board has no outline on the layer Edge.Cuts	Kartın Edge.Cuts katmanında d�
 The cabinet line-up in its room: L-shaped floor plan, inner wall, door and window, the line-up at its place, a mounting rail with a socket outlet on a wall, a wall-mounted emergency light and a cable tray under the ceiling.	Odasındaki yan yana panolar: L biçimli kat planı, iç duvar, kapı ve pencere, yerindeki pano dizisi, bir duvarda prizli bir ray, duvara monte acil durum aydınlatması ve tavan altında bir kablo tavası.
 The cable of {} needs at least {} cores	{} kablosu en az {} damar gerektirir
 The codes set class by class for this project; a project template passes them on	Bu proje için sınıf sınıf belirlenen kodlar; bir proje şablonu bunları aktarır
+The comment does not end	Açıklama sonlanmıyor
 The configuration is not a JSON object	Yapılandırma bir JSON nesnesi değil
 The conveyor after its first release: a released and locked revision, changes marked since, review comments with redlining, a change request, revision B in the approval workflow and a baseline to compare with.	İlk yayından sonra konveyör: yayınlanmış ve kilitlenmiş bir revizyon, o zamandan beri işaretlenen değişiklikler, kırmızı işaretlemeli inceleme yorumları, bir değişiklik talebi, onay sürecindeki B revizyonu ve karşılaştırma için bir temel durum.
 The coordinates of the reference point must be numbers	Referans noktasının koordinatları sayı olmalıdır
@@ -1772,6 +1816,7 @@ The file is empty	Dosya boş
 The file was written by a newer version (format {}): data this version does not know is lost when saving	Dosya daha yeni bir sürümle yazılmış (format {}): bu sürümün tanımadığı veriler kaydederken kaybolur
 The file was written by a newer version of OpenECraft (format {}) that this version cannot read. Update OpenECraft to open it. ({})	Dosya, bu sürümün okuyamadığı daha yeni bir OpenECraft sürümüyle (biçim {}) yazılmış. Açmak için OpenECraft'ı güncelleyin. ({})
 The first column must be Key	İlk sütun Key olmalıdır
+The first value of a variable has to be a constant	Bir değişkenin başlangıç değeri sabit olmalıdır
 The folder {} already holds the project {}: a split project needs a folder of its own	{} klasörü zaten {} projesini içeriyor: bölünmüş bir proje kendi klasörüne ihtiyaç duyar
 The folder {} holds files that belong to no project ({}): a split project needs a folder of its own	{} klasörü hiçbir projeye ait olmayan dosyalar içeriyor ({}): bölünmüş bir proje kendi klasörüne ihtiyaç duyar
 The formula ends too early	Formül çok erken bitiyor
@@ -1783,6 +1828,7 @@ The last page cannot be deleted	Son sayfa silinemez
 The letter code scheme needs a name	Harf kodu düzeninin bir adı olmalıdır
 The levels of multi-level terminals: terminals with the same number were put on levels in their order	Çok katlı klemenslerin katları: aynı numaralı klemensler sıralarına göre katlara yerleştirildi
 The library holds {} macros; name one	Kütüphanede {} makro var; birinin adını verin
+The loop does not end within a cycle	Döngü bir çevrim içinde sonlanmıyor
 The macro box has no items left	Makro kutusunda hiç öğe kalmadı
 The netlist has no component {} with connected pins	Net listesinde pinleri bağlı bir {} bileşeni yok
 The netlist has no connectors (references J, P, X, CN, TB): name the components whose pins are the connections of the board	Net listesinde konnektör yok (referanslar J, P, X, CN, TB): pinleri kartın bağlantıları olan bileşenleri belirtin
@@ -1914,10 +1960,11 @@ UL listed	UL listeli
 UV resistant	UV dayanımlı
 Unbalance {} %	Dengesizlik %{}
 Undervoltage relay	Düşük gerilim rölesi
+Unexpected {}	Beklenmeyen: {}
 Unit of measurement	Ölçü birimi
 Unit price	Birim fiyat
 Unknown cable {}	Bilinmeyen kablo {}
-Unknown device: {}	Bilinmeyen cihaz: {}
+Unknown function {}	Bilinmeyen fonksiyon {}
 Unknown function {} in the formula	Formülde bilinmeyen fonksiyon {}
 Unknown job {}	Bilinmeyen iş emri {}
 Unknown letter-code class: {}	Bilinmeyen harf kodu sınıfı: {}
@@ -1928,6 +1975,8 @@ Unknown object: {}	Bilinmeyen nesne: {}
 Unknown revision	Bilinmeyen revizyon
 Unknown symbol '{}'	Bilinmeyen sembol '{}'
 Unknown tool {}	Bilinmeyen takım {}
+Unknown type {}	Bilinmeyen tip {}
+Unknown variable {}	Bilinmeyen değişken {}
 Unused connection points	Kullanılmayan bağlantı noktaları
 Upper limit of the setting range	Ayar aralığının üst sınırı
 Upstream	Üst kademe
@@ -2127,8 +2176,13 @@ yellow	sarı
 {} cannot be removed	{} kaldırılamaz
 {} cannot be renamed	{} yeniden adlandırılamaz
 {} differences taken over	{} fark aktarıldı
+{} does not take these values	{} bu değerleri kabul etmiyor
+{} does not take {} and {}	{} şunları kabul etmiyor: {} ve {}
 {} duplicate ids renumbered	Yinelenen {} kimlik yeniden numaralandırıldı
+{} expected at the end of the program	Programın sonunda {} bekleniyor
+{} expected instead of {}	{1} yerine {0} bekleniyor
 {} fits none of the parts of {}	{0}, {1} cihazının hiçbir parçasına uymuyor
+{} found where {} is expected	{1} beklenen yerde {0} bulundu
 {} from above	{} – üstten
 {} from behind	{} – arkadan
 {} from below	{} – alttan
@@ -2138,6 +2192,8 @@ yellow	sarı
 {} frozen routes changed their length	{} dondurulmuş güzergâhın uzunluğu değişti
 {} has no MTTFd, B10d, PL or PFHd	{} için MTTFd, B10d, PL veya PFHd yok
 {} has no door or window {}	{0} içinde {1} kapısı veya penceresi yok
+{} has no input or output {}	{}: {} girişi veya çıkışı yok
+{} has no input {}	{}: {} girişi yok
 {} has nothing to manufacture	{} için üretilecek bir şey yok
 {} has three phases: it needs a three-phase protective device	{} üç fazlıdır: üç fazlı bir koruma cihazı gerektirir
 {} holds an unresolved merge conflict of git: the file was merged as text. Take one version of the file (git checkout --ours or --theirs), then set up the merge driver for split projects (merge_project_file) before merging again	{} çözülmemiş bir git birleştirme çakışması içeriyor: dosya metin olarak birleştirildi. Dosyanın bir sürümünü alın (git checkout --ours veya --theirs), ardından yeniden birleştirmeden önce bölünmüş projeler için birleştirme sürücüsünü kurun (merge_project_file)
@@ -2146,6 +2202,7 @@ yellow	sarı
 {} is a built-in scheme	{} yerleşik bir şemadır
 {} is a busbar machine and makes no sheets	{} bir bara işleme makinesidir ve sac üretmez
 {} is above the last step	{} son kademenin üzerinde
+{} is declared twice	{} iki kez bildirildi
 {} is defined twice	{} iki kez tanımlandı
 {} is neither the protective device nor a device of the circuit of {}	{} ne koruma cihazı ne de {} devresinin bir cihazıdır
 {} is no cabinet: only cabinets have mounting planes	{} bir pano değil: yalnızca panoların montaj düzlemleri vardır
@@ -2153,6 +2210,8 @@ yellow	sarı
 {} is not a busbar machine	{} bir bara işleme makinesi değil
 {} is not a number	{} bir sayı değil
 {} is not a property of {}	{0}, {1} öğesinin bir özelliği değil
+{} is not a time	{} bir süre değil
+{} is not a variable for whole numbers	{} bir tam sayı değişkeni değil
 {} is not an approver of this project	{} bu projenin onaylayıcısı değil
 {} is not connected to the mains: place it without a protective device	{} şebekeye bağlanmaz: koruma cihazı olmadan yerleştirin
 {} is not placed in the plant layout	{} tesis yerleşiminde yerleştirilmemiş
@@ -2182,6 +2241,7 @@ yellow	sarı
 {} single part assignments converted to part lists	{} tekil parça ataması parça listelerine dönüştürüldü
 {} stands outside the plot boundary	{} arsa sınırının dışında
 {} symbols, {} wires, {} texts / graphics	{} sembol, {} tel, {} metin / grafik
+{} takes {} values	{}, {} değer alır
 {} texts are not translated into {}	{} metin {} diline çevrilmedi
 {} unused device data records removed	Kullanılmayan {} cihaz veri kaydı kaldırıldı
 {} wiring marks belong to wires that no longer exist	{} kablolama işareti artık var olmayan tellere ait

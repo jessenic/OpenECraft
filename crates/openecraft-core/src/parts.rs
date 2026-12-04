@@ -68,7 +68,7 @@ pub fn kind_of_symbol(key: &str) -> Option<FnKind> {
         "hybrid_inverter" | "mppt" | "inverter_charger" => FnKind::PowerSupply,
         "kwh3" | "kwh3_ct" => FnKind::Meter,
         "actuator" => FnKind::Actuator,
-        "term" | "term_pe" | "term_n" | "term_disc" | "term_fuse" => FnKind::Terminal,
+        "term" | "term_4" | "term_pe" | "term_n" | "term_disc" | "term_fuse" => FnKind::Terminal,
         "plug_pair" | "plug_m" | "plug_f" => FnKind::PlugPin,
         "plc_in" => FnKind::PlcInput,
         "plc_out" => FnKind::PlcOutput,

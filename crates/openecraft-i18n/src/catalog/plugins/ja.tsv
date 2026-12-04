@@ -100,7 +100,6 @@ Cable tag, e.g. -W1	ケーブルタグ (例: -W1)
 Cable type (default: NYM-J for its cores and cross-section)	ケーブルタイプ（既定：心線数と断面積に応じた NYM-J）
 Calibrates the time estimate of the machines from the actual times of the production feedback	製造フィードバックの実績時間から機械の時間見積もりを補正します
 Cannot read the plugin folder {}	プラグインフォルダー {} を読み取れません
-Cannot start {}: {}	{} を起動できません: {}
 Card tag, e.g. -A1	カードのタグ (例: -A1)
 Category, e.g. coils, contacts, terminals, plc	カテゴリ (例: coils、contacts、terminals、plc)
 Centre from the rear wall in mm	背板からの中心位置 (mm)
@@ -170,9 +169,11 @@ Creates or changes a bus system (PROFINET, EtherCAT, …)	バスシステム (PR
 Creates or changes a configurator option	コンフィギュレーターオプションを作成または変更します
 Creates or changes a fluid device group	流体デバイスグループを作成または変更します
 Creates or changes a formula of the template: a value worked out from the parameters and the formulas before it, filling {NAME}	テンプレートの数式を作成または変更します: パラメーターとそれより前の数式から計算され、{NAME} を置き換える値
+Creates or changes a motion of the simulation: something the circuit moves (a cylinder, a slide, a part on a conveyor, a level), the devices that move it and the position switches actuated on a part of the way; a motion with the tag of a cylinder replaces the one made for it	シミュレーションのモーションを作成または変更します: 回路が動かすもの (シリンダー、スライド、コンベヤー上のワーク、充填レベル)、それを動かすデバイス、行程の一部で操作される位置スイッチ。シリンダーのタグを持つモーションは、そのシリンダー用に作成されたモーションを置き換えます
 Creates or changes a parameter of the template: a value asked for when a project is started from it, filling {NAME} in the texts of the project	テンプレートのパラメーターを作成または変更します: テンプレートからプロジェクトを開始するときに入力を求められ、プロジェクトのテキスト内の {NAME} を置き換える値
 Creates or changes a plot frame of the project (built-in frames are copied under a new name)	プロジェクトの図枠を作成または変更します (組み込みの図枠は新しい名前でコピーされます)
 Creates or changes a potential definition; its wires take the colour and cross-section unless set on the wire	電位定義を作成または変更します。電線に設定がない限り、その電線は色と断面積を引き継ぎます
+Creates or changes a simulation scenario: steps that operate devices, let time pass and say what is expected; the project check plays the scenarios and reports what they did not expect	シミュレーションのシナリオを作成または変更します: デバイスを操作し、時間を進め、期待する結果を指定するステップ。プロジェクトチェックはシナリオを実行し、期待と異なる結果を報告します
 Creates or changes a title block of the project (built-in ones are copied under a new name)	プロジェクトの表題欄を作成または変更します（組み込みのものは新しい名前でコピーされます）
 Creates or changes a work area: only the pages and devices of its structure are shown	作業領域を作成または変更します: その構造のページとデバイスのみが表示されます
 Cross reference placed by hand: X offset from the insertion point in mm	手動で配置した相互参照：挿入点からの X オフセット（mm）
@@ -193,6 +194,7 @@ Cut lengths of wires rounded up to this step in mm	電線の切断長をこの�
 Cut lengths rounded up to this step in metres	切断長をこの刻み (m) で切り上げ
 Cut threads on the machine	ねじ加工を機械で行う
 Cutting allowance per tube end in mm	チューブ端部ごとの切断余長 (mm)
+Cycle time in ms (default: 10)	サイクルタイム (ms) (既定: 10)
 Date (YYYY-MM-DD)	日付 (YYYY-MM-DD)
 Date of the acceptance	承認日
 Default property values	プロパティの既定値
@@ -209,10 +211,12 @@ Deletes a configurator option	コンフィギュレーターオプションを�
 Deletes a configurator rule	コンフィギュレータールールを削除します
 Deletes a device from the whole project: its functions on all pages, its places in the panel layout and its device data	デバイスをプロジェクト全体から削除します：すべてのページ上の機能、盤レイアウトでの位置、デバイスデータ
 Deletes a fluid device group	流体デバイスグループを削除します
+Deletes a motion of the simulation	シミュレーションのモーションを削除します
 Deletes a page	ページを削除します
 Deletes a page template of the project	プロジェクトのページテンプレートを削除します
 Deletes a plot frame of the project that no page uses	どのページでも使用されていないプロジェクトの図枠を削除します
 Deletes a potential definition	電位定義を削除します
+Deletes a simulation scenario	シミュレーションのシナリオを削除します
 Deletes a title block of the project; pages using it get the project default	プロジェクトの表題欄を削除します。それを使うページはプロジェクトの既定を使います
 Deletes a work area	作業領域を削除します
 Deletes symbols, wires, texts and shapes	シンボル、電線、テキスト、図形を削除します
@@ -410,6 +414,7 @@ Interruption points refer to: all (default), star, pairs or chain	中断ポイ�
 Invalid answer of the plugin: {}	プラグインの応答が無効です: {}
 Invalid segment name: {}	無効なセグメント名: {}
 Invalid title block elements: {}	無効な表題欄要素: {}
+It goes back by itself while nothing moves it forward	前進させるものがない間は自動的に戻ります
 Item id	アイテム ID
 Item id of the frame	フレームの要素 ID
 Item ids	アイテム ID
@@ -466,6 +471,7 @@ Lists the checks of the project check (built-in and of plugins) and whether they
 Lists the copper bars developed flat: length, bends in their order, holes, problems, and the cutting from stock lengths	展開した銅バーを一覧表示します: 長さ、順序どおりの曲げ、穴、問題、定尺材からの切断
 Lists the device descriptions of PLC hardware: imported ones, from the project parts and the built-in generic ones	PLC ハードウェアのデバイス記述を一覧表示します: インポートしたもの、プロジェクト部品からのもの、組み込みの汎用のもの
 Lists the devices by their type (%, the type aspect of IEC 81346-1): the type set for them (property device.type_designation), else the type number of their part	デバイスをタイプ別に一覧表示します（%、IEC 81346-1 のタイプアスペクト）：設定されたタイプ（プロパティ device.type_designation）、なければ部品の型番
+Lists the devices of the simulated circuit: what moves them, whether they can be operated by hand, and the values assumed without data	シミュレーション対象の回路のデバイスを一覧表示します: 何によって動くか、手動で操作できるか、データがないため推定した値
 Lists the devices of the single-line diagram and the power devices of the schematic with their status: planned, engineered, not in the single-line diagram or not matching	単線結線図のデバイスと回路図の動力デバイスを状態 (計画済み、設計済み、単線結線図にない、一致しない) とともに一覧表示します
 Lists the devices with cross references and assigned parts	相互参照と割り当てられた部品を含むデバイスを一覧表示します
 Lists the devices with their letter-code class (set for the device in device.letter_class, from its symbol or from the product group of its part) and whether their letters fit the project's scheme	デバイスとその英字コードのクラス（device.letter_class でデバイスに設定、シンボルから、または部品の製品グループから）を一覧表示し、英字がプロジェクトの方式に合うかを示します
@@ -495,6 +501,7 @@ Lists the report schemes (named report forms) with their settings	レポート�
 Lists the reports (built-in and of plugins): name for report and title	レポート (組み込みおよびプラグイン) を一覧表示します: report 用の名前とタイトル
 Lists the routed wires of the panel layout as a wiring checklist with end treatment, state and progress	盤レイアウトの配線ルートが設定された電線を、端末処理、状態、進捗付きの配線チェックリストとして一覧表示します
 Lists the segments in tree order with structure, planned power and the planned devices with their state in the schematic	セグメントをツリー順に、構造、計画電力、および回路図での状態付きの計画済みデバイスとともに一覧表示します
+Lists the simulation scenarios of the project with their steps	プロジェクトのシミュレーションシナリオをステップとともに一覧表示します
 Lists the source and target languages of the project texts with the number of untranslated lines	プロジェクトテキストのソース言語とターゲット言語を、未翻訳の行数と共に一覧表示します
 Lists the structure management: aspects of the pages, defined and used identifiers, work areas	構造管理を一覧表示します: ページのアスペクト、定義済みおよび使用中の識別子、作業領域
 Lists the subprojects taken out of the project, or the project it was taken from	プロジェクトから切り出されたサブプロジェクト、または切り出し元のプロジェクトを一覧表示します
@@ -504,6 +511,7 @@ Lists the terminations chosen for wire ends and the kinds there are	電線端末
 Lists the title blocks (built-in and the project's own) with their elements, the project default and the placeholders	表題欄（組み込みとプロジェクト独自）を要素、プロジェクトの既定、プレースホルダーとともに一覧表示します
 Lists the translation dictionary of the project texts (source line and translations)	プロジェクトテキストの翻訳辞書 (ソース行と翻訳) を一覧表示します
 Lists the window macros placed on the pages (macro boxes) with macro, variant, placeholder values and number of items	ページに配置されたウィンドウマクロ (マクロボックス) を、マクロ、バリアント、プレースホルダー値、アイテム数とともに一覧表示します
+Lists what the circuit moves in the simulation: the motions of the project and those made for the cylinders of the fluid plan, with the devices that move them and their position switches	シミュレーションで回路が動かすものを一覧表示します: プロジェクトのモーションと流体回路図のシリンダー用に作成されたモーション、それらを動かすデバイスと位置スイッチ
 Lists where an accessory part fits in an enclosure: the free fields of a meter or distribution cabinet (part data Fields and Rows), the free openings of its side walls for a frame that joins enclosures (part data Opening and Side openings), the faces of the enclosure it is an accessory of, the devices whose part it fits	付属部品がエンクロージャー内のどこに適合するかを一覧表示します: メーター盤または分電盤の空き列（部品データ Fields と Rows）、エンクロージャーをつなぐフレーム用の側壁の空き開口部（部品データ Opening と Side openings）、それを付属品とするエンクロージャーの面、その部品に適合するデバイス
 Load losses of the transformer in W (0: typical)	変圧器の負荷損 (W) (0: 標準値)
 Loads of the mains, load of each protective device, demand with the diversity factor, phase balance and power supply budgets	電源系統の負荷、各保護機器の負荷、分散率を考慮した需要、相バランス、電源装置の負荷バジェット
@@ -544,6 +552,7 @@ Middle of the PV array in the floor plan of the building (freestanding: in the p
 Middle of the PV array in the floor plan of the building (freestanding: in the plant), z in mm	建物の平面図におけるPVアレイの中心 (野立て：施設内)、z (mm)
 Milling feed, mm/min	フライス送り速度 (mm/min)
 Mirror the symbol	シンボルを反転
+Motions of the simulation	シミュレーションのモーション
 Mounting height above the floor in mm (default: that of the part)	床からの取付高さ mm（既定：部品の値）
 Mounting plane: its name or its number in the cabinet (1 is the first)	取付面: その名前またはエンクロージャー内の番号 (1 が最初)
 Mounting plate size as width and height; empty object restores the centred plate	取付板のサイズ（幅と高さ）。空のオブジェクトで中央の取付板に戻します
@@ -560,6 +569,7 @@ Name (default E1, E2, …)	名前 (既定 E1、E2、…)
 Name (default F1, F2, …)	名前 (既定 F1、F2、…)
 Name both the building and the roof, or neither for a freestanding PV array	建物と屋根の両方を指定するか、野立てPVアレイではどちらも指定しないでください
 Name in the list of templates	テンプレートの一覧での名前
+Name of a scenario of the project to play	実行するプロジェクトのシナリオの名前
 Name of the assembly	アセンブリの名前
 Name of the bar, e.g. L1 -Q1	バーの名前 (例: L1 -Q1)
 Name of the check	チェックの名前
@@ -567,11 +577,13 @@ Name of the customer rule set to remove	削除する顧客ルールセットの�
 Name of the frame	図枠の名前
 Name of the machine	機械の名前
 Name of the main earthing terminal	主接地端子の名前
+Name of the motion	モーションの名前
 Name of the mounting plane	取付面の名前
 Name of the page	ページの名前
 Name of the placeholder, e.g. POWER_KW for {POWER_KW}: letters, digits and _	プレースホルダーの名前 (例: {POWER_KW} の POWER_KW): 英字、数字、_
 Name of the prompt	プロンプトの名前
 Name of the safety function to remove	削除する安全機能の名前
+Name of the scenario	シナリオの名前
 Name of the segment	セグメントの名前
 Name of the title block	表題欄の名前
 Name of the title block (with page_type: empty removes the choice)	表題欄の名前（page_type と一緒の場合: 空で選択を削除）
@@ -605,6 +617,7 @@ No freestanding PV array {}	野立てPVアレイ {} はありません
 No hose {}	ホース {} はありません
 No identifier {} in the project	プロジェクトに識別子 {} はありません
 No item {}	アイテム {} はありません
+No motion named {}	{} という名前のモーションはありません
 No page template named {}	{} という名前のページテンプレートはありません
 No panel item with id {}	ID {} の盤アイテムがありません
 No planned device {}	計画済みデバイス {} がありません
@@ -691,6 +704,7 @@ Outer lengths of the straight segments, mm, e.g. 200, 150, 300	直線区間の�
 Overlap of nibbling hits (0 … 0.9)	ニブリングのヒットの重なり (0 … 0.9)
 PCT loop {} already exists	計装ループ {} は既に存在します
 PLC hardware: stations, cards, bus systems and port connections	PLC ハードウェア: ステーション、カード、バスシステム、ポート接続
+PLC program of the simulation	シミュレーションの PLC プログラム
 PV arrays on roofs are mounted parallel, tilted or east_west	屋根上のPVアレイは parallel、tilted または east_west で取り付けます
 Page (svg: required, dxf, dwg: default all pages)	ページ (svg: 必須、dxf、dwg: 既定はすべてのページ)
 Page macro name	ページマクロ名
@@ -773,6 +787,7 @@ Port {} is not connected	ポート {} は接続されていません
 Position down in metres	下方向の位置 (m)
 Position of the neutral fibre (0 … 1, 0: DIN 6935)	中立軸の位置 (0 … 1、0: DIN 6935)
 Position right in metres	右方向の位置 (m)
+Position switches: tag and the part of the way in percent, e.g. -BG1 95-100, -BG2 0-5	位置スイッチ: タグと行程の範囲 (%) (例: -BG1 95-100, -BG2 0-5)
 Position {} / {} mm lies outside the page ({} x {} mm)	位置 {} / {} mm はページの外です ({} x {} mm)
 Potential definitions, wire defaults and wire colours	電位定義、電線の既定値、電線の色
 Potential kinds whose connections get no number, separated by commas (l, n, pe, dc_plus, dc_minus, signal)	接続に番号を付けない電位の種類 (カンマ区切り: l、n、pe、dc_plus、dc_minus、signal)
@@ -851,6 +866,7 @@ Report scheme: its filter, sort order and columns	レポートスキーム: そ�
 Reserves space over the mounting plate: kept free of routes, or for one class only	取付板上の空間を予約します: ルートを通さない、または 1 つのクラス専用
 Rest (mm)	残り (mm)
 Returns a native macro made of items of a page (window macro) or of the whole page (page macro), with the symbol definitions, devices, cables and parts it uses	ページのアイテム (ウィンドウマクロ) またはページ全体 (ページマクロ) から作成したネイティブマクロを、使用するシンボル定義、デバイス、ケーブル、部品とともに返します
+Returns the program the PLC runs in the simulation (Structured Text), its cycle time, the inputs and outputs it can name and what is wrong with it	シミュレーションで PLC が実行するプログラム (ストラクチャードテキスト)、サイクルタイム、プログラムで指定できる入力と出力、およびプログラムの問題点を返します
 Reuse failed searches during one routing calculation	同じ配線経路計算内で失敗した検索結果を再利用する
 Review the project	プロジェクトをレビュー
 Right side bayed (no side panel)	右側を連結 (側板なし)
@@ -877,6 +893,7 @@ Saves the planned devices of a segment as a template	セグメントの計画済
 Saves the properties placed at a symbol as a placement scheme	シンボルに配置されたプロパティを配置スキームとして保存します
 Saw cut	鋸の切り代
 Second port as station:port	2 つ目のポート (ステーション:ポート)
+Seconds for the whole way (default: 1)	全行程にかかる秒数 (既定: 1)
 Segment path, e.g. Plant/Area 1	セグメントパス (例: Plant/Area 1)
 Segment {} already exists	セグメント {} はすでに存在します
 Segments not to use, comma separated	使用しない区間 (カンマ区切り)
@@ -897,7 +914,9 @@ Sets the height of the enclosure's bottom above the floor (heights of devices, t
 Sets the level (multi-level terminals) or jumper number of a terminal	端子の段 (多段端子) またはジャンパー番号を設定します
 Sets the levels of the page tree (navigator, PDF bookmarks, table of contents, sorting) and what page numbers count in	ページツリーのレベル (ナビゲーター、PDF ブックマーク、目次、並べ替え) と、ページ番号を数える範囲を設定します
 Sets the numbering scheme of the wires (only the given settings) and shows it	電線の番号付けスキームを設定 (指定した設定のみ) して表示します
+Sets the options of the simulation: whether the contacts bounce when they close. Returns the options	シミュレーションのオプションを設定します: 接点が閉じるときにバウンスするかどうか。オプションを返します
 Sets the plot frame of all pages that do not choose one	図枠を選択していないすべてのページの図枠を設定します
+Sets the program the PLC runs in the simulation: Structured Text (IEC 61131-3) with the inputs and outputs of the project by name or address, timers, counters and edges; an empty program leaves the outputs to what is forced. Returns what is wrong with it	シミュレーションで PLC が実行するプログラムを設定します: ストラクチャードテキスト (IEC 61131-3)。プロジェクトの入力と出力を名前またはアドレスで指定でき、タイマー、カウンター、エッジを使用できます。空のプログラムでは、出力は強制された値のままになります。プログラムの問題点を返します
 Sets the shield and the outer diameter of a cable	ケーブルのシールドと外径を設定します
 Sets the source language of the project texts and the target languages (ISO 639-1 codes)	プロジェクトテキストのソース言語とターゲット言語 (ISO 639-1 コード) を設定します
 Sets the spare terminals of a strip and whether its accessories are added automatically	端子台の予備端子と、付属品を自動的に追加するかどうかを設定します
@@ -938,6 +957,17 @@ Shows the settings of the project check: checks switched off, changed message le
 Side of the plug the cable leaves: socket or pin (default: socket)	ケーブルが出るプラグの側: socket または pin (既定: socket)
 Side of the rack the part is mounted from: front (default) or rear (on the rear rails)	部品を取り付けるラックの側: front (既定) または rear (後ろのレール)
 Side the connection comes from: left, right, up or down (default up)	接続が入ってくる側：left、right、up または down（既定 up）
+Simulates the circuits of the project: plays a scenario or steps on the circuit at rest and returns what the expectations found and the state after the last step (devices with voltage, current and power, potentials, events)	プロジェクトの回路をシミュレーションします: 初期状態の回路でシナリオまたはステップを実行し、期待の判定結果と最後のステップ後の状態 (デバイスの電圧、電流、電力、電位、イベント) を返します
+Simulation scenarios	シミュレーションシナリオ
+Simulation: assumed values	シミュレーション: 推定値
+Simulation: page in the simulated state (SVG)	シミュレーション: シミュレーション状態のページ (SVG)
+Simulation: pages in the simulated state (PDF)	シミュレーション: シミュレーション状態のページ (PDF)
+Simulation: pressures and flows	シミュレーション: 圧力と流量
+Simulation: recorded values (CSV)	シミュレーション: 記録した値 (CSV)
+Simulation: scenarios	シミュレーション: シナリオ
+Simulation: timing diagram (SVG)	シミュレーション: タイムチャート (SVG)
+Simulation: voltage drop of the cables	シミュレーション: ケーブルの電圧降下
+Simulation: voltages and currents	シミュレーション: 電圧と電流
 Single-line diagrams	単線結線図
 Single-line pages and their multi-line counterparts	単線ページと対応する複線ページ
 Size of a symbol of the symbol library as a factor (1 = as drawn); its texts keep their size and connected wire ends follow	シンボルライブラリのシンボルのサイズ（倍率、1 = 作図どおり）。テキストのサイズは変わらず、接続された電線の端が追従します
@@ -960,6 +990,7 @@ State of the jobs handed off to production: progress, failures, rework, programs
 Station name (empty: unassigned)	ステーション名 (空: 未割り当て)
 Station name, e.g. PLC1	ステーション名 (例: PLC1)
 Station {} exists already	ステーション {} は既に存在します
+Steps separated by ; or line breaks: press <tag>, release <tag>, set <tag> on|off, wait <seconds>, expect <tag> on|off|works|idle, expect <tag> voltage|current|power >|< <value>; for a variable of the PLC (name or address) also set <variable> on|off|<number>, free <variable>, expect <variable> on|off, expect <variable> =|>|< <number>; fault <tag> short|open|earth, repair <tag>, expect <tag> forward|reverse; for a motion (its name) set <motion> on|off|<percent>, expect <motion> on|off|forward|reverse, expect <motion> =|>|< <percent>	ステップ (; または改行で区切り): press <タグ>, release <タグ>, set <タグ> on|off, wait <秒>, expect <タグ> on|off|works|idle, expect <タグ> voltage|current|power >|< <値>; PLC の変数 (名前またはアドレス) には、さらに set <変数> on|off|<数値>, free <変数>, expect <変数> on|off, expect <変数> =|>|< <数値>; fault <タグ> short|open|earth, repair <タグ>, expect <タグ> forward|reverse; モーション (その名前) には set <モーション> on|off|<パーセント>, expect <モーション> on|off|forward|reverse, expect <モーション> =|>|< <パーセント>
 Stock bar	定尺バー
 Stock length of rails, ducts and busbars	レール、ダクト、ブスバーの定尺長
 Stock length of the bars	バーの定尺長
@@ -982,6 +1013,8 @@ Symbols, wires, texts, cable and connection definitions on schematic pages	回�
 T-connections: dot, large_dot or none	T 接続: dot、large_dot または none
 T-junction: direction of the stem; bridge: side the connection comes from (left, right, up or down)	T分岐：軸の方向。ブリッジ：接続が入ってくる側（left、right、up または down）
 Tag of the terminal strip, e.g. -X1	端子台のタグ (例: -X1)
+Tags of the devices that move it back	戻すデバイスのタグ
+Tags of the devices that move it forward while they are on or work, separated by spaces; a motor that turns in reverse moves it back	オンまたは動作中に前進させるデバイスのタグ (スペース区切り)。逆転するモーターは戻します
 Take the cut lengths over as cable lengths	切断長をケーブル長として反映
 Takes over an enclosure configured in the configurator of the enclosure maker (JSON): system, size, components, accessories and cutouts	エンクロージャーメーカーのコンフィギュレーターで構成したエンクロージャー (JSON) を取り込みます: システム、サイズ、コンポーネント、付属品、切り欠き
 Takes over feedback of the production (CSV or JSON): job, program, operation, item, status, deviations, time, message	製造からのフィードバック (CSV または JSON) を取り込みます: ジョブ、プログラム、工程、アイテム、ステータス、偏差、時間、メッセージ
@@ -1008,10 +1041,12 @@ The arms of a corner are one vertical and one horizontal direction, e.g. down le
 The cable definition line crosses no wire	ケーブル定義線がどの電線とも交差していません
 The cable definition line has no length	ケーブル定義線に長さがありません
 The cable has an overall shield	ケーブルに一括シールドがある
+The circuits simulated: buttons, relays, lamps and motors with their voltages and currents, scenarios with expectations	回路のシミュレーション: 押しボタン、リレー、ランプ、モーターとその電圧・電流、期待値付きのシナリオ
 The classes may overlap (no collision)	クラスの重なりを許可 (干渉なし)
 The configuration (JSON)	構成 (JSON)
 The copies would leave the page	コピーがページの外に出てしまいます
 The counting step must be at least 1	カウントの増分は 1 以上である必要があります
+The cycle time has to be between 1 and 10000 ms	サイクルタイムは 1 から 10000 ms の範囲である必要があります
 The devices do not fit onto rail {}	デバイスがレール {} に収まりません
 The end: from or to	端: from または to
 The feedback (CSV with header or JSON)	フィードバック (ヘッダー付き CSV または JSON)
@@ -1028,10 +1063,12 @@ The plinth height must not be negative	台座の高さに負の値は指定で�
 The plot frame {} is in use	図枠 {} は使用中です
 The plugin program did not answer within {} s and was stopped	プラグインプログラムが {} 秒以内に応答しなかったため停止しました
 The plugin program failed: {}	プラグインプログラムが失敗しました: {}
+The program as Structured Text	ストラクチャードテキストのプログラム
 The project has no letter codes: choose a scheme or set the codes of the classes	プロジェクトに英字コードがありません。スキームを選ぶか、クラスのコードを設定してください
 The rotation must be 0, 90, 180 or 270	回転は 0、90、180、270 のいずれかである必要があります
 The straight line of a crossing: vertical or horizontal (default vertical)	交差の直線：vertical または horizontal（既定 vertical）
 The text height must be at least 0.5 mm	文字の高さは 0.5 mm 以上である必要があります
+The time of a motion has to be between 0.01 and 3600 s	モーションの時間は 0.01 から 3600 s の範囲である必要があります
 The two arms of a corner, vertical and horizontal, e.g. down left (default: from the wires there, else down right)	コーナーの2つの側、縦と横（例：down left。既定：その位置の接続線から、なければ down right）
 The value must be a number	値は数値である必要があります
 The width factor must be from 0.1 to 10	幅係数は 0.1 から 10 の間でなければなりません
@@ -1205,6 +1242,7 @@ plate (on stand-offs), partition or swing_frame	plate (スペーサー上)、par
 plate, door, left, right, rear, roof or bottom	plate、door、left、right、rear、roof、または bottom
 plate, door, left, right, rear, roof, bottom or a side of a mounting plane (plane1a, plane1b)	plate、door、left、right、rear、roof、bottom または取付面の片側 (plane1a、plane1b)
 plug_in, saddle or wire	plug_in、saddle または wire
+plug_in, saddle, wire or busbar	plug_in、saddle, busbar または wire
 profinet, ethercat, ethernet_ip, profibus_dp, modbus_tcp or canopen	profinet、ethercat、ethernet_ip、profibus_dp、modbus_tcp、または canopen
 project, page, device, function, terminal, plc or cable	project、page、device、function、terminal、plc または cable
 project, page, device, function, terminal, plc, cable or part	project、page、device、function、terminal、plc、cable または part

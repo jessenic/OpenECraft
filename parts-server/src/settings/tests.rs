@@ -107,3 +107,21 @@ fn the_file_holds_the_legal_notice_of_the_operator() {
     assert!(!Settings::merge(args(&[]), File::default()).legal.shown());
     assert!(server_config::parse::<File>("[legal]\nnmae = \"x\"\n").is_err(), "a misspelt field is refused");
 }
+
+#[test]
+fn trusted_proxies_come_from_the_options_or_the_file() {
+    let local = || vec![IpAddr::from([127, 0, 0, 1])];
+    assert!(Settings::merge(args(&[]), File::default()).trusted_proxies.is_empty());
+    assert_eq!(Settings::merge(args(&[]), file("trusted_proxies = [\"127.0.0.1\"]\n")).trusted_proxies, local());
+    assert_eq!(Settings::merge(args(&["--trusted-proxy", "127.0.0.1"]), file("trusted_proxies = [\"10.0.0.1\"]\n")).trusted_proxies, local());
+}
+
+#[test]
+fn the_base_path_comes_from_the_options_or_the_file() {
+    assert_eq!(Settings::checked(args(&[]), File::default()).unwrap().base_path, None);
+    assert_eq!(Settings::checked(args(&[]), file("base_path = \"/parts/\"
+")).unwrap().base_path.as_deref(), Some("/parts"));
+    assert_eq!(Settings::checked(args(&["--base-path", "/oec"]), file("base_path = \"/parts\"
+")).unwrap().base_path.as_deref(), Some("/oec"));
+    assert!(Settings::checked(args(&["--base-path", "parts"]), File::default()).is_err());
+}

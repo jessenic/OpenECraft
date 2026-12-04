@@ -176,6 +176,7 @@ pub(super) const ROWS: &[Row] = &[
     r("device.keywords", tr_const!("Keywords"), Device, General, Text, ""),
     r("device.serial", tr_const!("Serial number"), Device, General, Text, ""),
     r("device.asset", tr_const!("Asset number"), Device, General, Text, ""),
+    r("device.board_overview", tr_const!("Distribution board overview"), Device, General, Choice, "").of(&["Show", "Hide"]),
     // Commercial (from the assigned parts)
     r("device.exclude_from_bom",tr_const!("Exclude from bill of materials"),Device,Commercial,Bool,"false"),
     r("device.material_owner",tr_const!("Material owner device tag"),Device,Commercial,Text,""),
@@ -232,6 +233,7 @@ pub(super) const ROWS: &[Row] = &[
     r("device.mechanical_life", tr_const!("Mechanical endurance (operating cycles)"), Device, Contacts, Integer, ""),
     r("device.electrical_life", tr_const!("Electrical endurance (operating cycles)"), Device, Contacts, Integer, ""),
     r("device.switching_frequency", tr_const!("Switching frequency"), Device, Contacts, Real, "1/h"),
+    r("device.bounce_time", tr_const!("Bounce time"), Device, Contacts, Real, "ms"),
     r("device.mirror_contacts", tr_const!("Mirror contacts"), Device, Contacts, Bool, ""),
     r("device.positively_driven", tr_const!("Positively driven contacts"), Device, Contacts, Bool, ""),
     // Protection
@@ -255,6 +257,7 @@ pub(super) const ROWS: &[Row] = &[
     r("device.efficiency", tr_const!("Efficiency"), Device, Motor, Real, "%"),
     r("device.efficiency_class", tr_const!("Efficiency class"), Device, Motor, Choice, "").of(&["IE1", "IE2", "IE3", "IE4", "IE5"]),
     r("device.starting_ratio", tr_const!("Starting current ratio"), Device, Motor, Real, ""),
+    r("device.runup_time", tr_const!("Run-up time"), Device, Motor, Real, "s"),
     r("device.rated_torque", tr_const!("Rated torque"), Device, Motor, Real, "Nm"),
     r("device.starting_torque", tr_const!("Starting torque"), Device, Motor, Real, "Nm"),
     r("device.insulation_class", tr_const!("Insulation class"), Device, Motor, Choice, "").of(&["B", "F", "H"]),

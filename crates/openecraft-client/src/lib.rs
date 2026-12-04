@@ -5,7 +5,9 @@
 //! [`eplan`] wraps the API of the EPLAN Data Portal so that it can be read like a
 //! parts server ([`Connection`]). [`update`] looks for new releases of OpenECraft on
 //! GitHub. [`places`] names the folders of the user (data, project templates).
+//! [`access`] signs in to a parts server behind Cloudflare Access (managed OAuth).
 
+pub mod access;
 pub mod assistant_keys;
 mod connection;
 pub mod credentials;
@@ -14,6 +16,7 @@ pub mod eplan;
 pub mod places;
 mod endpoint;
 mod projects;
+mod send;
 pub mod update;
 pub mod vault;
 
@@ -23,3 +26,4 @@ pub use endpoint::{check, decode, decode_found, origin, same_origin, text, Endpo
 pub(crate) use endpoint::reason;
 pub use eplan::EplanEndpoint;
 pub use projects::{decode_failure, ProjectEndpoint};
+pub use send::{fetch, prepared, set_prepare};

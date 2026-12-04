@@ -36,6 +36,20 @@ pub static TOOLS: &[Tool] = &[
         run: connect,
     },
     Tool {
+        name: "parts_sign_in_access",
+        help: tr_const!("Signs in to the parts server behind Cloudflare Access in the web browser (managed OAuth) and saves the sign-in for this Windows user; OpenECraft, the command line and MCP use it"),
+        params: &[optional("url", Kind::Str, tr_const!("Server URL, e.g. http://127.0.0.1:8090"))],
+        needs_project: false,
+        run: sign_in_access,
+    },
+    Tool {
+        name: "parts_sign_out_access",
+        help: tr_const!("Removes the sign-in with Cloudflare Access saved for the parts server"),
+        params: &[optional("url", Kind::Str, tr_const!("Server URL, e.g. http://127.0.0.1:8090"))],
+        needs_project: false,
+        run: sign_out_access,
+    },
+    Tool {
         name: "parts_search",
         help: tr_const!("Searches the parts on the parts server (data portal) by text, groups, catalog, lifecycle and technical data; without a parts server, the parts of the project and the built-in catalog"),
         params: &[
@@ -289,6 +303,44 @@ fn connect(s: &mut Session, a: &Args) -> Result<Value, String> {
     }
     let info = s.server.info()?;
     Ok(json!({ "kind": s.server.kind, "url": s.server.endpoint.url, "info": info }))
+}
+
+/// The parts server of the call (`url`); Cloudflare Access is only in front of it.
+fn access_server(s: &mut Session, a: &Args) -> Result<(), String> {
+    if let Some(url) = a.str("url") {
+        s.server.endpoint.url = url.into();
+    }
+    if s.server.kind != PortalKind::OpenECraft {
+        return Err(tr("Cloudflare Access is only in front of an OpenECraft parts server").into());
+    }
+    Ok(())
+}
+
+fn sign_in_access(s: &mut Session, a: &Args) -> Result<Value, String> {
+    access_server(s, a)?;
+    s.server.sign_in_access(&open_in_browser)?;
+    let info = s.server.info()?;
+    Ok(json!({ "url": s.server.endpoint.url, "info": info }))
+}
+
+fn sign_out_access(s: &mut Session, a: &Args) -> Result<Value, String> {
+    access_server(s, a)?;
+    let removed = s.server.sign_out_access()?;
+    Ok(json!({ "url": s.server.endpoint.url, "removed": removed }))
+}
+
+/// Opens the page in the web browser of the user; the address also goes to the error
+/// output for systems without one (standard output belongs to the answer or MCP).
+fn open_in_browser(page: &str) {
+    eprintln!("{}", tr_fmt!("Sign in in the web browser: {}", page));
+    // Without a browser the address printed above is enough.
+    let _ = if cfg!(windows) {
+        std::process::Command::new("rundll32").args(["url.dll,FileProtocolHandler", page]).spawn()
+    } else if cfg!(target_os = "macos") {
+        std::process::Command::new("open").arg(page).spawn()
+    } else {
+        std::process::Command::new("xdg-open").arg(page).spawn()
+    };
 }
 
 /// A value of an enumeration by its name (case insensitive), e.g. `PhaseOut`.

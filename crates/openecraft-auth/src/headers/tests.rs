@@ -23,3 +23,21 @@ async fn client_address() {
     parts.extensions.insert(ConnectInfo(SocketAddr::from(([192, 0, 2, 7], 4711))));
     assert_eq!(ClientIp::from_request_parts(&mut parts, &()).await.unwrap(), ClientIp(Some(IpAddr::from([192, 0, 2, 7]))));
 }
+
+async fn ip(req: Request<Body>, peer: [u8; 4], trusted: &[[u8; 4]]) -> IpAddr {
+    let (mut parts, _) = req.into_parts();
+    parts.extensions.insert(ConnectInfo(SocketAddr::from((peer, 4711))));
+    parts.extensions.insert(TrustedProxies(trusted.iter().map(|a| IpAddr::from(*a)).collect()));
+    ClientIp::from_request_parts(&mut parts, &()).await.unwrap().0.unwrap()
+}
+
+#[tokio::test]
+async fn trusted_proxies_name_the_client() {
+    let cf = || Request::builder().header("CF-Connecting-IP", "198.51.100.9").header("X-Forwarded-For", "203.0.113.1").body(Body::empty()).unwrap();
+    assert_eq!(ip(cf(), [127, 0, 0, 1], &[[127, 0, 0, 1]]).await, IpAddr::from([198, 51, 100, 9]));
+    assert_eq!(ip(cf(), [192, 0, 2, 7], &[[127, 0, 0, 1]]).await, IpAddr::from([192, 0, 2, 7]), "others cannot name a client");
+    let xff = Request::builder().header("X-Forwarded-For", "203.0.113.1, 203.0.113.2").body(Body::empty()).unwrap();
+    assert_eq!(ip(xff, [127, 0, 0, 1], &[[127, 0, 0, 1]]).await, IpAddr::from([203, 0, 113, 2]), "the address the proxy added");
+    let bad = Request::builder().header("CF-Connecting-IP", "nonsense").body(Body::empty()).unwrap();
+    assert_eq!(ip(bad, [127, 0, 0, 1], &[[127, 0, 0, 1]]).await, IpAddr::from([127, 0, 0, 1]));
+}

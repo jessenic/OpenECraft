@@ -89,7 +89,7 @@ impl App {
 
     /// A downloaded file of the vault is used as chosen.
     fn use_vault_file(&mut self, ctx: &egui::Context, using: Use, file: &FileVersion, bytes: Vec<u8>) {
-        let loaded = |purpose| Loaded { purpose, name: file.name.clone(), bytes: bytes.clone() };
+        let loaded = |purpose| Loaded { purpose, name: file.name.clone(), bytes: bytes.clone(), folder: None, handle: None };
         match using {
             Use::Project => match openecraft_core::archive::read_project(&bytes) {
                 Ok((prj, conv)) => {

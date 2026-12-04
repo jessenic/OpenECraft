@@ -23,16 +23,22 @@
 9 · Electrical room	9 · Cameră electrică
 A device tag must not be empty	Marcajul echipamentului nu poate fi gol
 A letter code has the letters A to Z only: {}	Un cod de litere conține doar literele de la A la Z: {}
+A name expected at the end of the program	Se așteaptă un nume la sfârșitul programului
+A name expected instead of {}	Se așteaptă un nume în loc de {}
 A pipe run turns at right angles	Un traseu de conducte se întoarce în unghi drept
 A plot boundary has at least three corners	O limită de teren are cel puțin trei colțuri
 A port cannot be connected to itself	Un port nu poate fi conectat la el însuși
 A room goes before or after another room	O încăpere se mută înainte sau după altă încăpere
 A room needs at least four walls	O încăpere are nevoie de cel puțin patru pereți
+A save of this project was stopped before it was finished. Open the project once in the desktop program, which finishes the save, then open it here again.	O salvare a acestui proiect a fost întreruptă înainte de a se termina. Deschideți proiectul o dată în programul desktop, care finalizează salvarea, apoi deschideți-l din nou aici.
 A section number consists of letters and digits and does not start with 0	Un număr de secțiune constă din litere și cifre și nu începe cu 0
 A section number must not be empty or contain a dot	Un număr de secțiune nu poate fi gol și nu poate conține un punct
 A three-phase motor in both directions with interlocked contactors: power and control circuit sized from the motor power, optional report pages	Un motor trifazat în ambele sensuri de rotație cu contactoare interblocate: circuitul de putere și cel de comandă dimensionate după puterea motorului, pagini de raport opționale
 A three-phase motor started in star and run in delta: power and control circuit sized from the motor power, optional report pages	Un motor trifazat pornit în stea și funcționând în triunghi: circuitul de putere și cel de comandă dimensionate după puterea motorului, pagini de raport opționale
 A three-phase motor switched on directly: power and control circuit sized from the motor power, optional terminal diagram, connection list, device list and bill of materials	Un motor trifazat cu pornire directă: circuitul de putere și cel de comandă dimensionate după puterea motorului, opțional schemă de borne, listă de conexiuni, listă de dispozitive și listă de materiale
+A value expected at the end of the program	Se așteaptă o valoare la sfârșitul programului
+A value expected instead of {}	Se așteaptă o valoare în loc de {}
+A whole number expected instead of {}	Se așteaptă un număr întreg în loc de {}
 A0 landscape	A0 vedere
 A1 landscape	A1 vedere
 A2 landscape	A2 vedere
@@ -70,6 +76,7 @@ All symbols of the library instead of those the project uses	Toate simbolurile b
 Ammeter	Ampermetru
 Ammeter, reactive current	Ampermetru, curent reactiv
 Ampere-hour meter	Contor de amperi-oră
+An address expected instead of {}	Se așteaptă o adresă în loc de {}
 An option cannot hide all pages	O opțiune nu poate ascunde toate paginile
 Analog input module	Modul de intrări analogice
 Analog output module	Modul de ieșiri analogice
@@ -84,6 +91,7 @@ Approvals	Omologări
 Approved by	Aprobat de
 Arms {} and {}	Brațe {} și {}
 Asset number	Număr de inventar
+Assumed	Presupus
 Author of the last revision	Autorul ultimei revizii
 Autotransformer 1-phase	Autotransformator monofazat
 Autotransformer 1-phase, adjustable	Autotransformator monofazat, reglabil
@@ -123,6 +131,7 @@ Bonding conductor {} refers to the unknown bonding point {}	Conductorul de legă
 Bonding conductor {} – {} has no cross-section	Conductorul de legătură echipotențială {} – {} nu are secțiune
 Bonding conductor {} – {} has {} mm², at least {} mm² are required	Conductorul de legătură echipotențială {} – {} are {} mm², sunt necesari cel puțin {} mm²
 Both ends	Ambele capete
+Bounce time	Timp de vibrație
 Brake (electromagnetic)	Frână (electromagnetică)
 Brake torque	Cuplu de frânare
 Brake voltage	Tensiune de frână
@@ -194,6 +203,8 @@ Cam switch NC	Comutator cu camă NÎ
 Cam switch NO	Comutator cu camă ND
 Cannot delete {}: {}	{} nu poate fi șters: {}
 Cannot read the DWG file: {}	Fișierul DWG nu poate fi citit: {}
+Cannot read the position switch: {}	Limitatorul de cursă nu poate fi citit: {}
+Cannot read the simulation step: {}	Pasul de simulare nu poate fi citit: {}
 Capacitive sensor, 2-wire	Senzor capacitiv, 2 fire
 Capacitive sensor, 3-wire	Senzor capacitiv, 3 fire
 Capacitor	Condensator
@@ -236,6 +247,7 @@ Circuit breaker 3-pole QF (GB)	Întrerupător automat tripolar QF (GB)
 Circuit breaker 3-pole QF (GOST)	Întrerupător automat tripolar QF (GOST)
 Circuit breaker 3-pole, thermal-magnetic	Întrerupător automat tripolar, termomagnetic
 Circuit breaker 4-pole	Întrerupător automat tetrapolar
+Circuit breakers, fuses, disconnectors and overload relays	Întrerupătoare automate, siguranțe, separatoare și relee de suprasarcină
 Circuit diagrams	Scheme electrice
 Circuits, protective devices, switches and terminals labelled	Circuite, dispozitive de protecție, întrerupătoare și borne marcate
 Circular milling	Frezare circulară
@@ -248,6 +260,7 @@ Clutch (electromagnetic)	Cuplaj (electromagnetic)
 Coil and timing	Bobină și temporizare
 Coil voltage type	Tipul tensiunii bobinei
 Coils / Relays	Bobine / relee
+Coils, valves, lamps, heaters and motors	Bobine, supape, lămpi, încălzitoare și motoare
 Collision	Coliziune
 Column Segment is missing	Lipsește coloana Segment
 Column {} cannot be changed	Coloana {} nu poate fi modificată
@@ -289,6 +302,7 @@ Contactor main contacts KM (GB)	Contacte principale de contactor KM (GB)
 Contactor main contacts KM (GOST)	Contacte principale de contactor KM (GOST)
 Contactor main contacts MC (JIS)	Contacte principale de contactor MC (JIS)
 Contacts	Contacte
+Contacts of relays, contactors and timers	Contacte de relee, contactoare și relee de timp
 Contents	Conținut
 Continued on the next page	Continuare pe pagina următoare
 Contour milling	Frezare de contur
@@ -401,6 +415,7 @@ Device group {}: {} is not a valve	Grupul de dispozitive {}: {} nu este o supap�
 Device group {}: {} is not in the schematic	Grupul de dispozitive {}: {} nu este în schemă
 Device list	Listă de dispozitive
 Device marker	Etichetă de dispozitiv
+Device model {}: the symbols or the paths are missing	Modelul de dispozitiv {}: lipsesc simbolurile sau căile
 Device tag {} must not contain blanks or the separators ; | ,	Marcajul {} nu poate conține spații sau separatorii ; | ,
 Device tag {} must start with -, = or +	Marcajul {} trebuie să înceapă cu -, = sau +
 Device {} already exists	Dispozitivul {} există deja
@@ -417,6 +432,7 @@ Digital input / output module	Modul de intrări / ieșiri digitale
 Digital input module	Modul de intrări digitale
 Digital output module	Modul de ieșiri digitale
 Dimmer (installation)	Variator de lumină (instalații)
+Diodes and LEDs	Diode și LED-uri
 Directional valve	Distribuitor
 Disconnect switch 3-pole (NFPA)	Separator tripolar (NFPA)
 Disconnect terminal	Bornă cu separare
@@ -942,6 +958,7 @@ Medium voltage switchgear	Aparataj de medie tensiune
 Message levels	Niveluri de mesaj
 Metal cable carrier	Suport metalic de cabluri
 Meter	Contor
+Meters, current transformers and drives in the main circuit	Aparate de măsură, transformatoare de curent și acționări în circuitul principal
 Minimum ambient temperature	Temperatură ambiantă minimă
 Minimum bending radius	Rază minimă de curbură
 Minimum clearance	Distanță minimă
@@ -954,6 +971,8 @@ Moisture	Umiditate
 Moment of inertia	Moment de inerție
 Monitoring and protection	Monitorizare și protecție
 Motion detector	Detector de mișcare
+Motion {} of the simulation: no device {} in the circuit	Mișcarea {} a simulării: niciun dispozitiv {} în circuit
+Motion {} of the simulation: nothing moves it	Mișcarea {} a simulării: nimic nu o mișcă
 Motor (NFPA)	Motor (NFPA)
 Motor (single-line)	Motor (monofilar)
 Motor 1-phase	Motor monofazat
@@ -1041,7 +1060,6 @@ No option {}	Nu există opțiunea {}
 No page or page item with id {}	Nu există nicio pagină sau element de pagină cu ID-ul {}
 No page with id {}	Nu există nicio pagină cu ID-ul {}
 No plugs	Niciun conector
-No report block {}	Niciun bloc de raport {}
 No routed wire, cable or tube {}	Niciun conductor, cablu sau tub pozat {}
 No segment template named {}	Niciun șablon de segment cu numele {}
 No subproject {}	Nu există subproiectul {}
@@ -1076,6 +1094,7 @@ Not a valid JSON file: {}	Nu este un fișier JSON valid: {}
 Not a valid KiCad file (line {})	Nu este un fișier KiCad valid (linia {})
 Not a valid project file: {}	Nu este un fișier de proiect valid: {}
 Not a valid property library: {}	Nu este o bibliotecă de proprietăți validă: {}
+Not actuated	Neacționat
 Not an Excel workbook (.xlsx)	Nu este un registru de lucru Excel (.xlsx)
 Not connected	Neconectat
 Not in the single-line diagram	Nu este în schema monofilară
@@ -1183,6 +1202,7 @@ PLC global variable list for Beckhoff TwinCAT 3 (TcGVL)	Listă de variabile glob
 PLC global variables (IEC 61131-3)	Variabile globale PLC (IEC 61131-3)
 PLC hardware	Hardware PLC
 PLC hardware (AutomationML)	Hardware PLC (AutomationML)
+PLC program, line {}: {}	Program PLC, linia {}: {}
 PLC symbol table (CSV)	Tabel de simboluri PLC (CSV)
 PLC symbol table for Siemens STEP 7 classic (SDF)	Tabel de simboluri PLC pentru Siemens STEP 7 classic (SDF)
 PLC tag table for Siemens TIA Portal (Excel)	Tabel de variabile PLC pentru Siemens TIA Portal (Excel)
@@ -1208,7 +1228,6 @@ Page {}: its enclosure no longer exists	Pagina {}: carcasa sa nu mai există
 Page {}: mounting layout pages stay in the main project	Pagina {}: paginile planului de montaj rămân în proiectul principal
 Page {}: unknown symbol {}	Pagina {}: simbol necunoscut {}
 Pages of subproject {} cannot be taken out again	Paginile subproiectului {} nu pot fi extrase din nou
-Pages: names and ranges, e.g. 1-3, 5 (default: all pages)	Pagini: nume și intervale, de ex. 1-3, 5 (implicit: toate paginile)
 Panel 1	Tablou 1
 Panel 2	Tablou 2
 Panel layout in 3D (IFC)	Amplasare în tablou în 3D (IFC)
@@ -1317,6 +1336,7 @@ Power factor meter	Cosfimetru
 Power loss (W)	Putere disipată (W)
 Power module	Modul de alimentare
 Power supplies, transformers	Surse de alimentare, transformatoare
+Power supplies, transformers and batteries	Surse de alimentare, transformatoare și baterii
 Power supply	Alimentare
 Power supply AC/DC	Sursă de alimentare c.a./c.c.
 Power supply and transformers	Alimentare cu energie și transformatoare
@@ -1400,6 +1420,7 @@ Push button NO SB (GOST)	Buton ND SB (GOST)
 Push button NO, latching	Buton ND, cu reținere
 Push button with key NC, latching	Buton cu cheie NÎ, cu reținere
 Push button with key NO, latching	Buton cu cheie ND, cu reținere
+Push buttons, switches and sensors	Butoane, comutatoare și senzori
 Pushbutton NC	Buton NÎ
 Pushbutton NO	Buton ND
 Pyramid roof	Acoperiș piramidal
@@ -1497,9 +1518,10 @@ Rule {}: no macro {}	Regula {}: niciun macro {}
 Rule {}: {}	Regula {}: {}
 Rule {}: {} has no variant {}	Regula {}: {} nu are varianta {}
 Rule {}: {} is no page macro	Regula {}: {} nu este un macro de pagină
+Run-up time	Timp de pornire
 SELV, PELV, Electrical separation or none	SELV, PELV, Separare electrică sau niciuna
 SVG image (one page)	Imagine SVG (o pagină)
-Saddle jumper	Punte de inserție
+Saddle jumper	Punte tip șa
 Safe torque off (STO)	Cuplu oprit în siguranță (STO)
 Safety	Siguranță
 Safety and security	Siguranță și securitate
@@ -1521,6 +1543,8 @@ Scale of the floor plans, 1 : n (default: what a text of the sheet says, such as
 Scale sheets whose drawing is larger than the drawing area of the page down to fit	Micșorează foile al căror desen este mai mare decât zona de desen a paginii, astfel încât să încapă
 Scaling maximum	Scalare maximă
 Scaling minimum	Scalare minimă
+Scenario	Scenariu
+Scenario step	Pas de scenariu
 Schematic (multi-line)	Schemă (multifilar)
 Schematic A4 portrait	Schemă A4 portret
 Second end only	Doar al doilea capăt
@@ -1594,6 +1618,23 @@ Signal range	Domeniu de semnal
 Signed by	Semnat de
 Signed on	Semnat la
 Silencer	Amortizor de zgomot
+Simulation {}, step {}: the current of {} is {} A, expected less than {} A	Simularea {}, pasul {}: curentul lui {} este de {} A, se aștepta mai puțin de {} A
+Simulation {}, step {}: the current of {} is {} A, expected more than {} A	Simularea {}, pasul {}: curentul lui {} este de {} A, se aștepta mai mult de {} A
+Simulation {}, step {}: the power of {} is {} W, expected less than {} W	Simularea {}, pasul {}: puterea lui {} este de {} W, se aștepta mai puțin de {} W
+Simulation {}, step {}: the power of {} is {} W, expected more than {} W	Simularea {}, pasul {}: puterea lui {} este de {} W, se aștepta mai mult de {} W
+Simulation {}, step {}: the voltage of {} is {} V, expected less than {} V	Simularea {}, pasul {}: tensiunea lui {} este de {} V, se aștepta mai puțin de {} V
+Simulation {}, step {}: the voltage of {} is {} V, expected more than {} V	Simularea {}, pasul {}: tensiunea lui {} este de {} V, se aștepta mai mult de {} V
+Simulation {}, step {}: {} cannot be operated by hand	Simularea {}, pasul {}: {} nu poate fi acționat manual
+Simulation {}, step {}: {} does not turn forward	Simularea {}, pasul {}: {} nu se rotește în sens direct
+Simulation {}, step {}: {} does not turn in reverse	Simularea {}, pasul {}: {} nu se rotește în sens invers
+Simulation {}, step {}: {} does not work, expected to work	Simularea {}, pasul {}: {} nu funcționează, deși ar trebui să funcționeze
+Simulation {}, step {}: {} is not a device of the circuit	Simularea {}, pasul {}: {} nu este un dispozitiv al circuitului
+Simulation {}, step {}: {} is off, expected on	Simularea {}, pasul {}: {} este dezactivat, se aștepta activat
+Simulation {}, step {}: {} is on, expected off	Simularea {}, pasul {}: {} este activat, se aștepta dezactivat
+Simulation {}, step {}: {} is {}, expected less than {}	Simularea {}, pasul {}: {} este {}, se aștepta mai puțin de {}
+Simulation {}, step {}: {} is {}, expected more than {}	Simularea {}, pasul {}: {} este {}, se aștepta mai mult de {}
+Simulation {}, step {}: {} is {}, expected {}	Simularea {}, pasul {}: {} este {}, se aștepta {}
+Simulation {}, step {}: {} works, expected not to work	Simularea {}, pasul {}: {} funcționează, deși nu ar trebui să funcționeze
 Single, free-standing	Individual, independent
 Single, wall mounted	Individual, montat pe perete
 Single-line / overview	Monofilar / prezentare generală
@@ -1716,6 +1757,7 @@ Tap	Tarod
 Tapped hole	Gaură filetată
 Tapping	Filetare
 Target	Destinație
+Technical characteristics	Caracteristici tehnice
 Temperature	Temperatură
 Temperature controller	Regulator de temperatură
 Temperature range	Domeniu de temperatură
@@ -1746,6 +1788,7 @@ The DXF file contains nothing that can be imported	Fișierul DXF nu conține nim
 The FreeCAD document has no devices of OpenECraft (objects with the property OEC_Tag)	Documentul FreeCAD nu conține dispozitive din OpenECraft (obiecte cu proprietatea OEC_Tag)
 The KiCad symbol library has no symbols	Biblioteca de simboluri KiCad nu conține simboluri
 The PDF has no pages that can be read	PDF-ul nu are pagini care pot fi citite
+The PLC has no input or output {}	PLC-ul nu are nicio intrare sau ieșire {}
 The SolidCraft design has no bodies	Proiectul SolidCraft nu are corpuri
 The SolidCraft design is damaged	Proiectul SolidCraft este deteriorat
 The SolidCraft design was saved without its model: save it in SolidCraft with the model cache	Proiectul SolidCraft a fost salvat fără modelul său: salvați-l în SolidCraft cu memoria cache a modelului
@@ -1760,6 +1803,7 @@ The board has no outline on the layer Edge.Cuts	Placa nu are contur pe stratul E
 The cabinet line-up in its room: L-shaped floor plan, inner wall, door and window, the line-up at its place, a mounting rail with a socket outlet on a wall, a wall-mounted emergency light and a cable tray under the ceiling.	Șirul de dulapuri în camera sa: plan în formă de L, perete interior, ușă și fereastră, șirul de dulapuri la locul său, o șină cu o priză pe un perete, un corp de iluminat de siguranță montat pe perete și un jgheab de cabluri sub tavan.
 The cable of {} needs at least {} cores	Cablul lui {} are nevoie de cel puțin {} fire
 The codes set class by class for this project; a project template passes them on	Codurile stabilite clasă cu clasă pentru acest proiect; un șablon de proiect le transmite mai departe
+The comment does not end	Comentariul nu se încheie
 The configuration is not a JSON object	Configurația nu este un obiect JSON
 The conveyor after its first release: a released and locked revision, changes marked since, review comments with redlining, a change request, revision B in the approval workflow and a baseline to compare with.	Transportorul după prima lansare: o revizie lansată și blocată, modificările marcate de atunci, comentarii de verificare cu marcaje roșii, o cerere de modificare, revizia B în fluxul de aprobare și o linie de bază pentru comparare.
 The coordinates of the reference point must be numbers	Coordonatele punctului de referință trebuie să fie numere
@@ -1773,6 +1817,7 @@ The file is empty	Fișierul este gol
 The file was written by a newer version (format {}): data this version does not know is lost when saving	Fișierul a fost scris de o versiune mai nouă (format {}): datele pe care această versiune nu le cunoaște se pierd la salvare
 The file was written by a newer version of OpenECraft (format {}) that this version cannot read. Update OpenECraft to open it. ({})	Fișierul a fost scris de o versiune mai nouă de OpenECraft (format {}) pe care această versiune nu o poate citi. Actualizați OpenECraft pentru a-l deschide. ({})
 The first column must be Key	Prima coloană trebuie să fie Key
+The first value of a variable has to be a constant	Valoarea inițială a unei variabile trebuie să fie o constantă
 The folder {} already holds the project {}: a split project needs a folder of its own	Dosarul {} conține deja proiectul {}: un proiect divizat are nevoie de un dosar propriu
 The folder {} holds files that belong to no project ({}): a split project needs a folder of its own	Dosarul {} conține fișiere care nu aparțin niciunui proiect ({}): un proiect divizat are nevoie de un dosar propriu
 The formula ends too early	Formula se termină prea devreme
@@ -1784,6 +1829,7 @@ The last page cannot be deleted	Ultima pagină nu poate fi ștearsă
 The letter code scheme needs a name	Schema de coduri de litere are nevoie de un nume
 The levels of multi-level terminals: terminals with the same number were put on levels in their order	Nivelurile bornelor cu mai multe niveluri: bornele cu același număr au fost puse pe niveluri în ordinea lor
 The library holds {} macros; name one	Biblioteca conține {} macro-uri; indicați unul
+The loop does not end within a cycle	Bucla nu se încheie într-un ciclu
 The macro box has no items left	Caseta macro nu mai are elemente
 The netlist has no component {} with connected pins	Lista de conexiuni nu are nicio componentă {} cu pini conectați
 The netlist has no connectors (references J, P, X, CN, TB): name the components whose pins are the connections of the board	Lista de conexiuni nu are conectori (referințe J, P, X, CN, TB): indicați componentele ai căror pini sunt conexiunile plăcii
@@ -1915,10 +1961,11 @@ UL listed	Listat UL
 UV resistant	Rezistent la UV
 Unbalance {} %	Dezechilibru {} %
 Undervoltage relay	Releu de subtensiune
+Unexpected {}	Neașteptat: {}
 Unit of measurement	Unitate de măsură
 Unit price	Preț unitar
 Unknown cable {}	Cablu necunoscut {}
-Unknown device: {}	Aparat necunoscut: {}
+Unknown function {}	Funcție necunoscută {}
 Unknown function {} in the formula	Funcție necunoscută {} în formulă
 Unknown job {}	Comandă de lucru necunoscută {}
 Unknown letter-code class: {}	Clasă a codului de litere necunoscută: {}
@@ -1929,6 +1976,8 @@ Unknown object: {}	Obiect necunoscut: {}
 Unknown revision	Revizie necunoscută
 Unknown symbol '{}'	Simbol necunoscut '{}'
 Unknown tool {}	Sculă necunoscută {}
+Unknown type {}	Tip necunoscut {}
+Unknown variable {}	Variabilă necunoscută {}
 Unused connection points	Puncte de conexiune neutilizate
 Upper limit of the setting range	Limita superioară a domeniului de reglaj
 Upstream	Amonte
@@ -2128,8 +2177,13 @@ yellow	galben
 {} cannot be removed	{} nu poate fi eliminat
 {} cannot be renamed	{} nu poate fi redenumit
 {} differences taken over	{} diferențe preluate
+{} does not take these values	{} nu acceptă aceste valori
+{} does not take {} and {}	{} nu acceptă {} și {}
 {} duplicate ids renumbered	{} ID-uri duplicate renumerotate
+{} expected at the end of the program	Se așteaptă {} la sfârșitul programului
+{} expected instead of {}	Se așteaptă {} în loc de {}
 {} fits none of the parts of {}	{} nu se potrivește cu niciun articol al {}
+{} found where {} is expected	S-a găsit {} acolo unde se așteaptă {}
 {} from above	{} văzut de sus
 {} from behind	{} văzut din spate
 {} from below	{} văzut de jos
@@ -2139,6 +2193,8 @@ yellow	galben
 {} frozen routes changed their length	{} trasee fixate și-au modificat lungimea
 {} has no MTTFd, B10d, PL or PFHd	{} nu are MTTFd, B10d, PL sau PFHd
 {} has no door or window {}	{} nu are ușa sau fereastra {}
+{} has no input or output {}	{} nu are nicio intrare sau ieșire {}
+{} has no input {}	{} nu are nicio intrare {}
 {} has nothing to manufacture	{} nu are nimic de fabricat
 {} has three phases: it needs a three-phase protective device	{} are trei faze: are nevoie de un dispozitiv de protecție trifazat
 {} holds an unresolved merge conflict of git: the file was merged as text. Take one version of the file (git checkout --ours or --theirs), then set up the merge driver for split projects (merge_project_file) before merging again	{} conține un conflict de îmbinare git nerezolvat: fișierul a fost îmbinat ca text. Luați o versiune a fișierului (git checkout --ours sau --theirs), apoi configurați driverul de îmbinare pentru proiecte divizate (merge_project_file) înainte de a îmbina din nou
@@ -2147,6 +2203,7 @@ yellow	galben
 {} is a built-in scheme	{} este o schemă integrată
 {} is a busbar machine and makes no sheets	{} este o mașină de prelucrare a barelor și nu prelucrează table
 {} is above the last step	{} este peste ultima treaptă
+{} is declared twice	{} este declarat de două ori
 {} is defined twice	{} este definit de două ori
 {} is neither the protective device nor a device of the circuit of {}	{} nu este nici dispozitivul de protecție, nici un aparat al circuitului lui {}
 {} is no cabinet: only cabinets have mounting planes	{} nu este un dulap: numai dulapurile au planuri de montaj
@@ -2154,6 +2211,8 @@ yellow	galben
 {} is not a busbar machine	{} nu este o mașină de prelucrare a barelor
 {} is not a number	{} nu este un număr
 {} is not a property of {}	{} nu este o proprietate a {}
+{} is not a time	{} nu este o durată
+{} is not a variable for whole numbers	{} nu este o variabilă pentru numere întregi
 {} is not an approver of this project	{} nu este avizator al acestui proiect
 {} is not connected to the mains: place it without a protective device	{} nu se conectează la rețea: plasați-l fără dispozitiv de protecție
 {} is not placed in the plant layout	{} nu este plasat în planul de amplasare a instalației
@@ -2183,6 +2242,7 @@ yellow	galben
 {} single part assignments converted to part lists	{} atribuiri de articole individuale convertite în liste de articole
 {} stands outside the plot boundary	{} se află în afara limitei terenului
 {} symbols, {} wires, {} texts / graphics	{} simboluri, {} conductoare, {} texte / grafice
+{} takes {} values	{} acceptă {} valori
 {} texts are not translated into {}	{} texte nu sunt traduse în {}
 {} unused device data records removed	{} înregistrări neutilizate de date de dispozitiv eliminate
 {} wiring marks belong to wires that no longer exist	{} marcaje de cablare aparțin unor conductoare care nu mai există

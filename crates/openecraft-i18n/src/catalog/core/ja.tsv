@@ -20,6 +20,8 @@
 9 · Electrical room	9 · 電気室
 A device tag must not be empty	機器タグは空にできません
 A letter code has the letters A to Z only: {}	英字コードに使えるのは A から Z の文字だけです: {}
+A name expected at the end of the program	プログラムの末尾に名前が必要です
+A name expected instead of {}	{} ではなく名前が必要です
 A pipe run turns at right angles	配管ルートは直角に曲がります
 A plot boundary has at least three corners	敷地境界には少なくとも3つの頂点が必要です
 A port cannot be connected to itself	ポートを自分自身に接続することはできません
@@ -30,6 +32,9 @@ A section number must not be empty or contain a dot	セクション番号は空�
 A three-phase motor in both directions with interlocked contactors: power and control circuit sized from the motor power, optional report pages	インターロックした電磁接触器による正逆転の三相モーター: 動力回路と制御回路はモーター出力から選定、レポートページは任意
 A three-phase motor started in star and run in delta: power and control circuit sized from the motor power, optional report pages	スターで始動しデルタで運転する三相モーター: 動力回路と制御回路はモーター出力から選定、レポートページは任意
 A three-phase motor switched on directly: power and control circuit sized from the motor power, optional terminal diagram, connection list, device list and bill of materials	直入れ始動の三相モーター: 動力回路と制御回路はモーター出力から選定、端子図、接続リスト、デバイスリスト、部品表は任意
+A value expected at the end of the program	プログラムの末尾に値が必要です
+A value expected instead of {}	{} ではなく値が必要です
+A whole number expected instead of {}	{} ではなく整数が必要です
 A0 landscape	A0 横
 A1 landscape	A1 横
 A2 landscape	A2 横
@@ -66,6 +71,7 @@ All devices of page {} are in the schematic already	ページ {} のすべての
 Ammeter	電流計
 Ammeter, reactive current	電流計 (無効電流)
 Ampere-hour meter	アンペア時計
+An address expected instead of {}	{} ではなくアドレスが必要です
 An option cannot hide all pages	オプションですべてのページを非表示にすることはできません
 Analog input module	アナログ入力モジュール
 Analog output module	アナログ出力モジュール
@@ -80,6 +86,7 @@ Approvals	認証
 Approved by	承認者
 Arms {} and {}	側{}と{}
 Asset number	資産番号
+Assumed	推定
 Author of the last revision	最終リビジョンの作成者
 Autotransformer 1-phase	単相単巻変圧器
 Autotransformer 1-phase, adjustable	単相単巻変圧器 (可変)
@@ -119,6 +126,7 @@ Bonding conductor {} refers to the unknown bonding point {}	ボンディング�
 Bonding conductor {} – {} has no cross-section	ボンディング導体 {} – {} に断面積がありません
 Bonding conductor {} – {} has {} mm², at least {} mm² are required	ボンディング導体 {} – {} は {} mm² ですが、{} mm² 以上が必要です
 Both ends	両端
+Bounce time	バウンス時間
 Brake (electromagnetic)	ブレーキ (電磁)
 Brake torque	ブレーキトルク
 Brake voltage	ブレーキ電圧
@@ -186,6 +194,8 @@ Cam switch NC	カムスイッチ b接点
 Cam switch NO	カムスイッチ a接点
 Cannot delete {}: {}	{} を削除できません: {}
 Cannot read the DWG file: {}	DWG ファイルを読み取れません: {}
+Cannot read the position switch: {}	位置スイッチを読み取れません: {}
+Cannot read the simulation step: {}	シミュレーションのステップを読み取れません: {}
 Capacitive sensor, 2-wire	静電容量形センサー (2 線式)
 Capacitive sensor, 3-wire	静電容量形センサー (3 線式)
 Capacitor	コンデンサー
@@ -227,6 +237,7 @@ Circuit breaker 3-pole QF (GB)	遮断器 3 極 QF (GB)
 Circuit breaker 3-pole QF (GOST)	遮断器 3 極 QF (GOST)
 Circuit breaker 3-pole, thermal-magnetic	遮断器 3 極 (熱動電磁式)
 Circuit breaker 4-pole	遮断器 4 極
+Circuit breakers, fuses, disconnectors and overload relays	遮断器、ヒューズ、断路器、過負荷リレー
 Circuit diagrams	回路図
 Circuits, protective devices, switches and terminals labelled	回路、保護装置、スイッチ、端子に表示あり
 Circular milling	円弧フライス加工
@@ -239,6 +250,7 @@ Clutch (electromagnetic)	クラッチ (電磁)
 Coil and timing	コイルとタイミング
 Coil voltage type	コイル電圧の種類
 Coils / Relays	コイル / リレー
+Coils, valves, lamps, heaters and motors	コイル、バルブ、ランプ、ヒーター、モーター
 Collision	干渉
 Column Segment is missing	列 Segment がありません
 Column {} cannot be changed	列 {} は変更できません
@@ -280,6 +292,7 @@ Contactor main contacts KM (GB)	電磁接触器主接点 KM (GB)
 Contactor main contacts KM (GOST)	電磁接触器主接点 KM (GOST)
 Contactor main contacts MC (JIS)	電磁接触器主接点 MC (JIS)
 Contacts	接点
+Contacts of relays, contactors and timers	リレー、電磁接触器、タイマーの接点
 Contents	内容
 Continued on the next page	次のページに続く
 Contour milling	輪郭フライス加工
@@ -392,6 +405,7 @@ Device group {}: {} is not a valve	デバイスグループ {}: {} はバルブ�
 Device group {}: {} is not in the schematic	デバイスグループ {}: {} が回路図にありません
 Device list	デバイスリスト
 Device marker	デバイスマーカー
+Device model {}: the symbols or the paths are missing	デバイスモデル {}: シンボルまたは経路がありません
 Device tag {} must not contain blanks or the separators ; | ,	機器タグ {} に空白や区切り文字 ; | , は使えません
 Device tag {} must start with -, = or +	機器タグ {} は -、= または + で始まる必要があります
 Device {} already exists	デバイス {} は既に存在します
@@ -408,6 +422,7 @@ Digital input / output module	デジタル入出力モジュール
 Digital input module	デジタル入力モジュール
 Digital output module	デジタル出力モジュール
 Dimmer (installation)	調光器 (屋内配線)
+Diodes and LEDs	ダイオードと LED
 Directional valve	方向切換弁
 Disconnect switch 3-pole (NFPA)	断路器 3 極 (NFPA)
 Disconnect terminal	断路端子
@@ -923,6 +938,7 @@ Medium voltage switchgear	高圧開閉装置
 Message levels	メッセージレベル
 Metal cable carrier	金属製ケーブル支持材
 Meter	メーター
+Meters, current transformers and drives in the main circuit	主回路の計測器、変流器、ドライブ
 Minimum ambient temperature	最低周囲温度
 Minimum bending radius	最小曲げ半径
 Minimum clearance	最小離隔距離
@@ -935,6 +951,8 @@ Moisture	湿度
 Moment of inertia	慣性モーメント
 Monitoring and protection	監視と保護
 Motion detector	人感センサー
+Motion {} of the simulation: no device {} in the circuit	シミュレーションのモーション {}: 回路にデバイス {} がありません
+Motion {} of the simulation: nothing moves it	シミュレーションのモーション {}: 動かすものがありません
 Motor (NFPA)	モーター (NFPA)
 Motor (single-line)	モーター (単線)
 Motor 1-phase	モーター 単相
@@ -1021,7 +1039,6 @@ No option {}	オプション {} がありません
 No page or page item with id {}	ID {} のページまたはページアイテムがありません
 No page with id {}	ID {} のページがありません
 No plugs	プラグがありません
-No report block {}	レポートブロック {} はありません
 No routed wire, cable or tube {}	配線済みの電線、ケーブル、チューブ {} はありません
 No segment template named {}	{} という名前のセグメントテンプレートはありません
 No subproject {}	サブプロジェクト {} がありません
@@ -1050,6 +1067,7 @@ Not a terminal key: {} (the level after @ is 2 to 9)	端子のキーではあり
 Not a valid JSON file: {}	有効な JSON ファイルではありません: {}
 Not a valid project file: {}	有効なプロジェクトファイルではありません: {}
 Not a valid property library: {}	有効なプロパティライブラリではありません: {}
+Not actuated	非操作
 Not an Excel workbook (.xlsx)	Excel ブック (.xlsx) ではありません
 Not connected	未接続
 Not in the single-line diagram	単線結線図にありません
@@ -1155,6 +1173,7 @@ PLC global variable list for Beckhoff TwinCAT 3 (TcGVL)	Beckhoff TwinCAT 3 用 P
 PLC global variables (IEC 61131-3)	PLC グローバル変数 (IEC 61131-3)
 PLC hardware	PLC ハードウェア
 PLC hardware (AutomationML)	PLC ハードウェア (AutomationML)
+PLC program, line {}: {}	PLC プログラム、{} 行目: {}
 PLC symbol table (CSV)	PLC シンボルテーブル (CSV)
 PLC symbol table for Siemens STEP 7 classic (SDF)	Siemens STEP 7 classic 用 PLC シンボルテーブル (SDF)
 PLC tag table for Siemens TIA Portal (Excel)	Siemens TIA Portal 用 PLC タグテーブル (Excel)
@@ -1180,7 +1199,6 @@ Page {}: its enclosure no longer exists	ページ {}: エンクロージャー�
 Page {}: mounting layout pages stay in the main project	ページ {}: 取付図のページはメインプロジェクトに残ります
 Page {}: unknown symbol {}	ページ {}: 不明なシンボル {}
 Pages of subproject {} cannot be taken out again	サブプロジェクト {} のページを再度切り出すことはできません
-Pages: names and ranges, e.g. 1-3, 5 (default: all pages)	ページ: 名前と範囲 (例: 1-3, 5) (既定: すべてのページ)
 Panel 1	盤 1
 Panel 2	盤 2
 Panel layout in 3D (IFC)	盤レイアウト 3D (IFC)
@@ -1288,6 +1306,7 @@ Power factor meter	力率計
 Power loss (W)	損失電力 (W)
 Power module	電源モジュール
 Power supplies, transformers	電源装置、変圧器
+Power supplies, transformers and batteries	電源装置、変圧器、バッテリー
 Power supply	電源供給
 Power supply AC/DC	電源 AC/DC
 Power supply and transformers	電源と変圧器
@@ -1370,6 +1389,7 @@ Push button NO SB (GOST)	押しボタン a接点 SB (GOST)
 Push button NO, latching	押しボタン a接点 (保持形)
 Push button with key NC, latching	キー付き押しボタン b接点 (保持形)
 Push button with key NO, latching	キー付き押しボタン a接点 (保持形)
+Push buttons, switches and sensors	押しボタン、スイッチ、センサー
 Pushbutton NC	押しボタン b接点
 Pushbutton NO	押しボタン a接点
 Pyramid roof	方形屋根
@@ -1466,6 +1486,7 @@ Rule {}: no macro {}	ルール {}: マクロ {} はありません
 Rule {}: {}	ルール {}: {}
 Rule {}: {} has no variant {}	ルール {}: {} にバリアント {} はありません
 Rule {}: {} is no page macro	ルール {}: {} はページマクロではありません
+Run-up time	始動時間
 SELV, PELV, Electrical separation or none	SELV、PELV、電気的分離、なし
 SVG image (one page)	SVG 画像 (1 ページ)
 Saddle jumper	サドルジャンパー
@@ -1490,6 +1511,8 @@ Scale of the floor plans, 1 : n (default: what a text of the sheet says, such as
 Scale sheets whose drawing is larger than the drawing area of the page down to fit	図面がページの作図領域より大きいシートを収まるように縮小する
 Scaling maximum	スケーリング最大値
 Scaling minimum	スケーリング最小値
+Scenario	シナリオ
+Scenario step	シナリオのステップ
 Schematic (multi-line)	回路図 (複線)
 Schematic A4 portrait	回路図 A4 縦
 Second end only	第 2 端のみ
@@ -1563,6 +1586,23 @@ Signal range	信号範囲
 Signed by	サイン者
 Signed on	サイン日
 Silencer	サイレンサー
+Simulation {}, step {}: the current of {} is {} A, expected less than {} A	シミュレーション {}、ステップ {}: {} の電流は {} A です (期待値: {} A 未満)
+Simulation {}, step {}: the current of {} is {} A, expected more than {} A	シミュレーション {}、ステップ {}: {} の電流は {} A です (期待値: {} A 超)
+Simulation {}, step {}: the power of {} is {} W, expected less than {} W	シミュレーション {}、ステップ {}: {} の電力は {} W です (期待値: {} W 未満)
+Simulation {}, step {}: the power of {} is {} W, expected more than {} W	シミュレーション {}、ステップ {}: {} の電力は {} W です (期待値: {} W 超)
+Simulation {}, step {}: the voltage of {} is {} V, expected less than {} V	シミュレーション {}、ステップ {}: {} の電圧は {} V です (期待値: {} V 未満)
+Simulation {}, step {}: the voltage of {} is {} V, expected more than {} V	シミュレーション {}、ステップ {}: {} の電圧は {} V です (期待値: {} V 超)
+Simulation {}, step {}: {} cannot be operated by hand	シミュレーション {}、ステップ {}: {} は手動で操作できません
+Simulation {}, step {}: {} does not turn forward	シミュレーション {}、ステップ {}: {} が正転していません
+Simulation {}, step {}: {} does not turn in reverse	シミュレーション {}、ステップ {}: {} が逆転していません
+Simulation {}, step {}: {} does not work, expected to work	シミュレーション {}、ステップ {}: {} は動作していません (期待: 動作)
+Simulation {}, step {}: {} is not a device of the circuit	シミュレーション {}、ステップ {}: {} は回路のデバイスではありません
+Simulation {}, step {}: {} is off, expected on	シミュレーション {}、ステップ {}: {} はオフです (期待: オン)
+Simulation {}, step {}: {} is on, expected off	シミュレーション {}、ステップ {}: {} はオンです (期待: オフ)
+Simulation {}, step {}: {} is {}, expected less than {}	シミュレーション {}、ステップ {}: {} は {} です (期待値: {} 未満)
+Simulation {}, step {}: {} is {}, expected more than {}	シミュレーション {}、ステップ {}: {} は {} です (期待値: {} 超)
+Simulation {}, step {}: {} is {}, expected {}	シミュレーション {}、ステップ {}: {} は {} です (期待値: {})
+Simulation {}, step {}: {} works, expected not to work	シミュレーション {}、ステップ {}: {} は動作しています (期待: 非動作)
 Single, free-standing	単独、自立型
 Single, wall mounted	単独、壁掛け型
 Single-line / overview	単線 / 概要
@@ -1685,6 +1725,7 @@ Tap	タップ
 Tapped hole	タップ穴
 Tapping	タップ加工
 Target	接続先
+Technical characteristics	技術特性
 Temperature	温度
 Temperature controller	温度調節器
 Temperature range	温度範囲
@@ -1713,6 +1754,7 @@ Text file	テキストファイル
 Texts of symbols that show a parameter of the placed symbol	配置したシンボルのパラメーターを表示するシンボルのテキスト
 The DXF file contains nothing that can be imported	DXF ファイルにインポートできる内容がありません
 The PDF has no pages that can be read	PDF に読み取り可能なページがありません
+The PLC has no input or output {}	PLC に入力または出力 {} がありません
 The answer is OK, Not OK or Not applicable, not {}	回答は OK、不合格、該当なしのいずれかです（{} ではありません）
 The archive contains no project	アーカイブにプロジェクトが含まれていません
 The archive has no manifest	アーカイブにマニフェストがありません
@@ -1723,6 +1765,7 @@ The assembly manufacturer must be named (IEC 61439-1, 6.1)	アセンブリの製
 The cabinet line-up in its room: L-shaped floor plan, inner wall, door and window, the line-up at its place, a mounting rail with a socket outlet on a wall, a wall-mounted emergency light and a cable tray under the ceiling.	部屋に設置した列盤：L 字形の平面図、内壁、扉とウィンドウ、所定の位置の列盤、壁のコンセント付きレール、壁付けの非常灯、天井下のケーブルラック。
 The cable of {} needs at least {} cores	{} のケーブルには少なくとも {} 本の心線が必要です
 The codes set class by class for this project; a project template passes them on	このプロジェクトでクラスごとに設定したコード。プロジェクトテンプレートが引き継ぎます
+The comment does not end	コメントが閉じられていません
 The configuration is not a JSON object	構成が JSON オブジェクトではありません
 The conveyor after its first release: a released and locked revision, changes marked since, review comments with redlining, a change request, revision B in the approval workflow and a baseline to compare with.	最初のリリース後のコンベヤ：リリース済みでロックされたリビジョン、その後にマークされた変更、赤線入りのレビューコメント、変更要求、承認ワークフロー中のリビジョン B、比較用のベースライン。
 The coordinates of the reference point must be numbers	基準点の座標は数値でなければなりません
@@ -1736,6 +1779,7 @@ The file is empty	ファイルが空です
 The file was written by a newer version (format {}): data this version does not know is lost when saving	このファイルは新しいバージョン (形式 {}) で書き込まれています。このバージョンが認識しないデータは保存時に失われます
 The file was written by a newer version of OpenECraft (format {}) that this version cannot read. Update OpenECraft to open it. ({})	このファイルは、このバージョンでは読み込めない新しいバージョンの OpenECraft (形式 {}) で書き込まれています。開くには OpenECraft を更新してください。({})
 The first column must be Key	最初の列は Key である必要があります
+The first value of a variable has to be a constant	変数の初期値は定数である必要があります
 The folder {} already holds the project {}: a split project needs a folder of its own	フォルダー {} には既にプロジェクト {} があります。分割プロジェクトには専用のフォルダーが必要です
 The formula ends too early	数式が不完全です
 The function definition needs a key and a name	機能定義にはキーと名前が必要です
@@ -1745,6 +1789,7 @@ The last page cannot be deleted	最後のページは削除できません
 The letter code scheme needs a name	英字コードのスキームには名前が必要です
 The levels of multi-level terminals: terminals with the same number were put on levels in their order	多段端子の段: 同じ番号の端子は順番に段に配置されました
 The library holds {} macros; name one	ライブラリには {} 個のマクロがあります。1 つを指定してください
+The loop does not end within a cycle	ループが 1 サイクル内に終了しません
 The macro box has no items left	マクロボックスにアイテムが残っていません
 The next free id is already in use	次の空き ID はすでに使用されています
 The option needs a name	オプションには名前が必要です
@@ -1871,10 +1916,11 @@ UL listed	UL 認定
 UV resistant	耐紫外線
 Unbalance {} %	不平衡 {} %
 Undervoltage relay	不足電圧継電器
+Unexpected {}	予期しない {}
 Unit of measurement	測定単位
 Unit price	単価
 Unknown cable {}	不明なケーブル {}
-Unknown device: {}	不明な機器: {}
+Unknown function {}	不明な関数 {}
 Unknown function {} in the formula	数式に不明な関数 {} があります
 Unknown job {}	不明なジョブ {}
 Unknown letter-code class: {}	不明な英字コードのクラス: {}
@@ -1885,6 +1931,8 @@ Unknown object: {}	不明なオブジェクト: {}
 Unknown revision	不明なリビジョン
 Unknown symbol '{}'	不明なシンボル '{}'
 Unknown tool {}	不明な工具 {}
+Unknown type {}	不明な型 {}
+Unknown variable {}	不明な変数 {}
 Unused connection points	未使用の接続ポイント
 Upper limit of the setting range	設定範囲の上限
 Upstream	上位
@@ -2083,8 +2131,13 @@ yellow	黄
 {} cannot be removed	{} は削除できません
 {} cannot be renamed	{} の名前は変更できません
 {} differences taken over	{} 件の相違点を反映しました
+{} does not take these values	{} はこれらの値を受け付けません
+{} does not take {} and {}	{} は {} と {} を受け付けません
 {} duplicate ids renumbered	重複した ID {} 件を再番号付けしました
+{} expected at the end of the program	プログラムの末尾に {} が必要です
+{} expected instead of {}	{1} ではなく {0} が必要です
 {} fits none of the parts of {}	{0} は {1} のどの部品にも適合しません
+{} found where {} is expected	{1} が必要な場所に {0} があります
 {} from above	{} (上から)
 {} from behind	{} (背面から)
 {} from below	{} (下から)
@@ -2094,6 +2147,8 @@ yellow	黄
 {} frozen routes changed their length	{} 件の固定されたルートの長さが変わりました
 {} has no MTTFd, B10d, PL or PFHd	{} には MTTFd、B10d、PL、PFHd のいずれもありません
 {} has no door or window {}	{0} にドアまたは窓 {1} はありません
+{} has no input or output {}	{} に入力または出力 {} がありません
+{} has no input {}	{} に入力 {} がありません
 {} has nothing to manufacture	{} には製造するものがありません
 {} has three phases: it needs a three-phase protective device	{} は三相です：三相の保護機器が必要です
 {} is a built-in function definition	{} は組み込みの機能定義です
@@ -2101,6 +2156,7 @@ yellow	黄
 {} is a built-in scheme	{} は組み込みのスキームです
 {} is a busbar machine and makes no sheets	{} はブスバー加工機のため、板金は加工できません
 {} is above the last step	{} が最後の段階を超えています
+{} is declared twice	{} が 2 回定義されています
 {} is defined twice	{} が 2 回定義されています
 {} is neither the protective device nor a device of the circuit of {}	{} は保護機器でも {} の回路の機器でもありません
 {} is no cabinet: only cabinets have mounting planes	{} はエンクロージャーではありません: 取付面があるのはエンクロージャーだけです
@@ -2108,6 +2164,8 @@ yellow	黄
 {} is not a busbar machine	{} はブスバー加工機ではありません
 {} is not a number	{} は数値ではありません
 {} is not a property of {}	{} は {} のプロパティではありません
+{} is not a time	{} は時間ではありません
+{} is not a variable for whole numbers	{} は整数の変数ではありません
 {} is not an approver of this project	{} はこのプロジェクトの承認者ではありません
 {} is not connected to the mains: place it without a protective device	{} は電源に接続されません：保護機器なしで配置してください
 {} is not placed in the plant layout	{} はプラントレイアウトに配置されていません
@@ -2137,6 +2195,7 @@ yellow	黄
 {} single part assignments converted to part lists	単一の部品割り当て {} 件を部品リストに変換しました
 {} stands outside the plot boundary	{} が敷地境界の外にあります
 {} symbols, {} wires, {} texts / graphics	シンボル {} 個、電線 {} 本、テキスト / 図形 {} 個
+{} takes {} values	{} は {} 個の値を取ります
 {} texts are not translated into {}	{} 件のテキストが {} に翻訳されていません
 {} unused device data records removed	未使用のデバイスデータレコード {} 件を削除しました
 {} wiring marks belong to wires that no longer exist	{} 個の配線マークが存在しなくなった電線に属しています

@@ -39,6 +39,7 @@ Choose Insert as report page to put the diagram into the project. The pages upda
 Choose a file first	请先选择文件
 Circuit diagram	电路图
 Classes of objects and their letter codes	对象类别及其字母代码
+Click a push button or a switch, on the page or in the list. A scenario plays its steps and tells whether the circuit did what it expects.	在页上或列表中单击按钮或开关。场景会运行其步骤，并说明电路是否按预期动作。
 Click to explore the panel	单击以浏览机柜
 Click to work in the editor	单击以在编辑器中工作
 Coil	线圈
@@ -284,6 +285,8 @@ Short guides for common tasks in OpenECraft: terminal diagram, wire list, bill o
 Short guides for the documents a control cabinet needs. Each opens the live demo at the step it describes, so you can try it before you install anything.	针对控制柜所需文档的简短指南。每个指南都会在其所述步骤处打开在线演示，您可以在安装任何东西之前先行试用。
 Short guides: terminal diagram, wire list, bill of materials, DXF and DWG export.	简短指南：端子图、导线列表、物料清单、DXF 和 DWG 导出。
 Sign	符号
+Simulate	仿真
+Simulate runs the circuit: press its push buttons and watch relays, lamps, the motor and the PLC react.	仿真会运行电路。按下按钮，观察继电器、指示灯、电机和 PLC 的反应。
 Single functions of OpenECraft for a value or a file of your own. They run in your browser with the code of the editor: nothing is uploaded, and nothing needs an account.	OpenECraft 的单项功能，用于处理您自己的数值或文件。它们使用编辑器的代码在您的浏览器中运行：不会上传任何内容，也无需帐户。
 Single-phase or DC	单相或直流
 Size of the drawing	图纸尺寸

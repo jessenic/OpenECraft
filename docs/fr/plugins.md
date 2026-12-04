@@ -134,6 +134,30 @@ attribuée (propriété `device.letter_class`), par un symbole utilisateur ou pa
 de produits de leur article ; la vérification signale un appareil d'une classe que le
 projet ne connaît pas.
 
+Un **modèle d'appareil** dit à la simulation ce qu'est un symbole placé dans le circuit :
+les chemins entre ses points de connexion (contacts, charges, sources) et ce qui actionne
+son appareil. C'est une fonction du symbole placé vers sa `Shape`, `None` pour un symbole
+qu'il ne connaît pas :
+
+```rust
+use openecraft_api::DeviceModel;
+use openecraft_core::parts::FnKind;
+use openecraft_core::simulation::{Drive, Path, Shape};
+
+reg.device_model(DeviceModel::new("beacons", "Beacons of company X", |_, symbol, _| {
+    let lamp = Shape::new(FnKind::Signal, vec![Path::Load { a: 0, b: 1 }], Drive::None);
+    (symbol.sym == "x_beacon").then(|| Shape { power: Some(12.0), voltage: Some(24.0), ..lamp })
+}));
+```
+
+La simulation interroge d'abord le modèle enregistré en dernier, de sorte qu'un plugin
+peut remplacer ce qu'un modèle intégré fait d'un symbole (plugin `simulation` :
+`contacts`, `switches`, `protective_devices`, `loads`, `sources`, `passing_devices`).
+`power` (W) et `voltage` (V) valent là où le projet n'a pas de données de l'appareil. La
+commande `simulate`, la vérification *Scénarios de simulation*, les rapports de la
+simulation et l'outil `simulation_step` construisent le circuit avec les modèles de tous
+les plugins activés.
+
 ## Plugins externes
 
 Un plugin externe est un programme dans n'importe quel langage, dans un dossier à lui :
@@ -177,13 +201,14 @@ l'hôte en cours d'exécution prend en charge (`PROJECT_FEATURES` dans `openecra
 chaque entrée y est décrite avec les données qu'elle concerne, par exemple
 `directional_pin_contacts`, `explicit_wire_junctions`,
 `directed_junction_paths`, `fluid_port_roles`, `wire_hide_labels` et
-`scoped_connections`. Les importateurs peuvent exiger des fonctionnalités avant de renvoyer
+`scoped_connections` ; avec `simulation_scenarios`, le projet conserve les scénarios de la
+simulation (`simulation.scenarios`). Les importateurs peuvent exiger des fonctionnalités avant de renvoyer
 un projet modifié ; utiliser une CLI séparée et plus récente ne donne pas ces
 fonctionnalités à un éditeur plus ancien.
 
 | Requête | Réponse |
 | --- | --- |
-| `{"method": "describe"}` | `{"commands": [{"name", "help", "params": [{"name", "kind", "required", "help"}], "effect"}], "checks": [{"name", "title"}], "reports": [{"name", "title", "keywords": ["…"]}], "exporters": [{"name", "title", "extension", "params"}], "importers": [{"name", "title", "extensions": ["…"], "params", "notes"}], "letter_schemes": [{"name", "title", "description", "codes": {"<class>": "QA\|FC"}, "classes": {"<class>": "<title>"}, "one_letter"}], "prompts": [{"name", "title", "help", "params"}]}` (toutes les listes sont facultatives, les `params` des exportateurs et les `keywords` des rapports aussi ; `notes` d'un importateur vaut `true` lorsque le plugin répond à `import_notes` ; les schémas de codes lettres ne sont que des données, aucune requête ne suit) |
+| `{"method": "describe"}` | `{"commands": [{"name", "help", "params": [{"name", "kind", "required", "help"}], "effect"}], "checks": [{"name", "title"}], "reports": [{"name", "title", "keywords": ["…"]}], "exporters": [{"name", "title", "extension", "params"}], "importers": [{"name", "title", "extensions": ["…"], "params", "notes"}], "letter_schemes": [{"name", "title", "description", "codes": {"<class>": "QA\|FC"}, "classes": {"<class>": "<title>"}, "one_letter"}], "prompts": [{"name", "title", "help", "params"}], "device_models": [{"name", "title", "symbols": ["…"], "kind", "drive", "latching", "paths": [{"type", "a", "b"}], "power", "voltage"}]}` (toutes les listes sont facultatives, les `params` des exportateurs et les `keywords` des rapports aussi ; `notes` d'un importateur vaut `true` lorsque le plugin répond à `import_notes` ; les schémas de codes lettres ne sont que des données, aucune requête ne suit) |
 | `{"method": "command", "name", "params": {…}, "project": {…}}` | `{"result": <any JSON>, "project": {…}}` – `project` seulement si la commande l'a modifié |
 | `{"method": "check", "name", "project"}` | `{"issues": [{"severity": "error" \| "warning" \| "info", "message", "page": <page index>, "item": <item id>}]}` – `page` / `item` facultatifs ; `page` seul désigne la page, une page que le projet n'a pas ne désigne rien |
 | `{"method": "report", "name", "project"}` | `{"headers": ["…"], "rows": [["…"]], "targets": [{"page": <page index>, "item": <item id>}]}` – `targets` facultatif, un par ligne (`null` : aucun) : où mène la ligne, un lien sur la page de rapport et dans le PDF ; `item` facultatif, une page que le projet n'a pas ne mène nulle part |
@@ -194,6 +219,21 @@ fonctionnalités à un éditeur plus ancien.
 
 Types de paramètres : `str`, `int`, `num`, `bool`, `ids` (liste d'identifiants d'éléments),
 `points` (liste de `[x, y]` en mm), `object` (objet JSON). `required` vaut `true` par défaut.
+
+Un modèle d'appareil de `device_models` est fait de données : les `symbols` (clés) qu'il
+représente, le `kind` de la fonction comme dans les articles (`Coil`, `Signal`, `No`, …),
+le `drive` (`none`, `hand`, `sensor`, `overload`, `protection` ou `coil` : ses charges
+sont la bobine qui actionne l'appareil), `latching` pour un appareil actionné à la main
+qui reste où il a été mis, et les `paths` entre points de connexion, chacun donné par son
+indice ou sa désignation : `{"type": "pole", "a": "13", "b": "14", "closes": true}` (un
+contact, fermé tant que l'appareil est activé, avec `"closes": false` tant qu'il est
+désactivé), `{"type": "link", "a", "b"}` (toujours conducteur),
+`{"type": "load", "a", "b"}`, `{"type": "source", "plus", "minus"}` et
+`{"type": "diode", "anode", "cathode"}` (conducteur de l'anode vers la cathode
+seulement). `power` (W) et `voltage` (V) valent là où le projet n'a pas de données de
+l'appareil. Un symbole dont le
+modèle ne trouve pas les points de connexion est laissé aux autres modèles ; aucune
+requête ne suit.
 
 Une commande qui répond par une erreur laisse le projet inchangé, dans l'éditeur et le
 serveur MCP aussi.

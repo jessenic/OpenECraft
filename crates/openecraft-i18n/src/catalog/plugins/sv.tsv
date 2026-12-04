@@ -102,7 +102,6 @@ Cable tag, e.g. -W1	Kabelbeteckning, t.ex. -W1
 Cable type (default: NYM-J for its cores and cross-section)	Kabeltyp (standard: NYM-J för dess ledare och tvärsnitt)
 Calibrates the time estimate of the machines from the actual times of the production feedback	Kalibrerar maskinernas tidsuppskattning utifrån de faktiska tiderna i produktionens återkoppling
 Cannot read the plugin folder {}	Det går inte att läsa plugin-mappen {}
-Cannot start {}: {}	Det går inte att starta {}: {}
 Card tag, e.g. -A1	Kortbeteckning, t.ex. -A1
 Category, e.g. coils, contacts, terminals, plc	Kategori, t.ex. coils, contacts, terminals, plc
 Centre from the rear wall in mm	Mitt från bakväggen i mm
@@ -172,9 +171,11 @@ Creates or changes a bus system (PROFINET, EtherCAT, …)	Skapar eller ändrar e
 Creates or changes a configurator option	Skapar eller ändrar ett konfiguratoralternativ
 Creates or changes a fluid device group	Skapar eller ändrar en fluidapparatgrupp
 Creates or changes a formula of the template: a value worked out from the parameters and the formulas before it, filling {NAME}	Skapar eller ändrar en formel i mallen: ett värde som beräknas från parametrarna och formlerna före den och fyller i {NAME}
+Creates or changes a motion of the simulation: something the circuit moves (a cylinder, a slide, a part on a conveyor, a level), the devices that move it and the position switches actuated on a part of the way; a motion with the tag of a cylinder replaces the one made for it	Skapar eller ändrar en rörelse i simuleringen: något som kretsen flyttar (en cylinder, en slid, en detalj på en transportör, en nivå), apparaterna som flyttar det och lägesbrytarna som är påverkade på en del av sträckan; en rörelse med en cylinders beteckning ersätter den som skapats för cylindern
 Creates or changes a parameter of the template: a value asked for when a project is started from it, filling {NAME} in the texts of the project	Skapar eller ändrar en parameter i mallen: ett värde som efterfrågas när ett projekt startas från den och fyller i {NAME} i projektets texter
 Creates or changes a plot frame of the project (built-in frames are copied under a new name)	Skapar eller ändrar en ritningsram i projektet (inbyggda ramar kopieras under ett nytt namn)
 Creates or changes a potential definition; its wires take the colour and cross-section unless set on the wire	Skapar eller ändrar en potentialdefinition; dess ledningar får färgen och tvärsnittet om inget anges på ledningen
+Creates or changes a simulation scenario: steps that operate devices, let time pass and say what is expected; the project check plays the scenarios and reports what they did not expect	Skapar eller ändrar ett simuleringsscenario: steg som manövrerar apparater, låter tid gå och anger vad som förväntas; projektkontrollen spelar upp scenarierna och rapporterar det de inte förväntade sig
 Creates or changes a title block of the project (built-in ones are copied under a new name)	Skapar eller ändrar en namnruta i projektet (inbyggda kopieras under ett nytt namn)
 Creates or changes a work area: only the pages and devices of its structure are shown	Skapar eller ändrar ett arbetsområde: endast sidorna och apparaterna i dess struktur visas
 Cross reference placed by hand: X offset from the insertion point in mm	Korsreferens placerad manuellt: X-förskjutning från insättningspunkten i mm
@@ -195,6 +196,7 @@ Cut lengths of wires rounded up to this step in mm	Kaplängder för ledningar av
 Cut lengths rounded up to this step in metres	Kaplängder avrundade uppåt till det här steget i meter
 Cut threads on the machine	Skär gängor i maskinen
 Cutting allowance per tube end in mm	Kaptillägg per rörände i mm
+Cycle time in ms (default: 10)	Cykeltid i ms (standard: 10)
 Date (YYYY-MM-DD)	Datum (ÅÅÅÅ-MM-DD)
 Date of the acceptance	Datum för godkännandet
 Default property values	Standardvärden för egenskaper
@@ -211,10 +213,12 @@ Deletes a configurator option	Tar bort ett konfiguratoralternativ
 Deletes a configurator rule	Tar bort en konfiguratorregel
 Deletes a device from the whole project: its functions on all pages, its places in the panel layout and its device data	Tar bort en enhet från hela projektet: dess funktioner på alla sidor, dess platser i skåplayouten och dess enhetsdata
 Deletes a fluid device group	Tar bort en fluidapparatgrupp
+Deletes a motion of the simulation	Tar bort en rörelse i simuleringen
 Deletes a page	Tar bort en sida
 Deletes a page template of the project	Tar bort en sidmall i projektet
 Deletes a plot frame of the project that no page uses	Tar bort en ritningsram i projektet som ingen sida använder
 Deletes a potential definition	Tar bort en potentialdefinition
+Deletes a simulation scenario	Tar bort ett simuleringsscenario
 Deletes a title block of the project; pages using it get the project default	Tar bort en namnruta i projektet; sidor som använder den får projektets standard
 Deletes a work area	Tar bort ett arbetsområde
 Deletes symbols, wires, texts and shapes	Tar bort symboler, ledningar, texter och former
@@ -412,6 +416,7 @@ Interruption points refer to: all (default), star, pairs or chain	Avbrottspunkte
 Invalid answer of the plugin: {}	Ogiltigt svar från plugin: {}
 Invalid segment name: {}	Ogiltigt segmentnamn: {}
 Invalid title block elements: {}	Ogiltiga element i namnrutan: {}
+It goes back by itself while nothing moves it forward	Den går tillbaka av sig själv så länge ingenting flyttar den framåt
 Item id	Objekt-ID
 Item id of the frame	Elementets id för ramen
 Item ids	Objekt-ID:n
@@ -472,6 +477,7 @@ Lists the checks of the project check (built-in and of plugins) and whether they
 Lists the copper bars developed flat: length, bends in their order, holes, problems, and the cutting from stock lengths	Listar kopparskenorna i utvikt form: längd, bockningar i ordning, hål, problem och kapningen från lagerlängder
 Lists the device descriptions of PLC hardware: imported ones, from the project parts and the built-in generic ones	Listar enhetsbeskrivningarna för PLC-hårdvara: importerade, från projektartiklarna och de inbyggda generiska
 Lists the devices by their type (%, the type aspect of IEC 81346-1): the type set for them (property device.type_designation), else the type number of their part	Listar apparaterna efter typ (%, typaspekten i IEC 81346-1): typen som angetts för dem (egenskapen device.type_designation), annars typnumret på deras artikel
+Lists the devices of the simulated circuit: what moves them, whether they can be operated by hand, and the values assumed without data	Listar apparaterna i den simulerade kretsen: vad som manövrerar dem, om de kan manövreras manuellt och de värden som antagits i brist på data
 Lists the devices of the single-line diagram and the power devices of the schematic with their status: planned, engineered, not in the single-line diagram or not matching	Listar apparaterna i enlinjeschemat och kraftapparaterna i kretsschemat med deras status: planerad, projekterad, inte i enlinjeschemat eller matchar inte
 Lists the devices with cross references and assigned parts	Listar apparaterna med korsreferenser och tilldelade artiklar
 Lists the devices with their letter-code class (set for the device in device.letter_class, from its symbol or from the product group of its part) and whether their letters fit the project's scheme	Listar apparaterna med deras bokstavskodsklass (angiven för apparaten i device.letter_class, från dess symbol eller från dess artikels produktgrupp) och om deras bokstäver passar projektets schema
@@ -501,6 +507,7 @@ Lists the report schemes (named report forms) with their settings	Listar rapport
 Lists the reports (built-in and of plugins): name for report and title	Listar rapporterna (inbyggda och från plugins): namn för report och titel
 Lists the routed wires of the panel layout as a wiring checklist with end treatment, state and progress	Listar skåplayoutens dragna ledningar som en inkopplingschecklista med ändbehandling, status och förlopp
 Lists the segments in tree order with structure, planned power and the planned devices with their state in the schematic	Listar segmenten i trädordning med struktur, planerad effekt och de planerade apparaterna med deras status i kretsschemat
+Lists the simulation scenarios of the project with their steps	Listar projektets simuleringsscenarier med deras steg
 Lists the source and target languages of the project texts with the number of untranslated lines	Listar käll- och målspråken för projekttexterna med antalet oöversatta rader
 Lists the structure management: aspects of the pages, defined and used identifiers, work areas	Listar strukturhanteringen: sidornas aspekter, definierade och använda beteckningar, arbetsområden
 Lists the subprojects taken out of the project, or the project it was taken from	Listar de delprojekt som lyfts ut ur projektet, eller det projekt som det lyftes ut från
@@ -510,6 +517,7 @@ Lists the terminations chosen for wire ends and the kinds there are	Listar valda
 Lists the title blocks (built-in and the project's own) with their elements, the project default and the placeholders	Listar namnrutorna (inbyggda och projektets egna) med deras element, projektets standard och platshållarna
 Lists the translation dictionary of the project texts (source line and translations)	Listar översättningsordlistan för projekttexterna (källrad och översättningar)
 Lists the window macros placed on the pages (macro boxes) with macro, variant, placeholder values and number of items	Listar de fönstermakron som placerats på sidorna (makrorutor) med makro, variant, platshållarvärden och antal objekt
+Lists what the circuit moves in the simulation: the motions of the project and those made for the cylinders of the fluid plan, with the devices that move them and their position switches	Listar vad kretsen flyttar i simuleringen: projektets rörelser och de som skapats för fluidschemats cylindrar, med apparaterna som flyttar dem och deras lägesbrytare
 Lists where an accessory part fits in an enclosure: the free fields of a meter or distribution cabinet (part data Fields and Rows), the free openings of its side walls for a frame that joins enclosures (part data Opening and Side openings), the faces of the enclosure it is an accessory of, the devices whose part it fits	Listar var en tillbehörsartikel passar i en kapsling: de lediga fälten i ett mätar- eller fördelningsskåp (artikeldata Fields och Rows), de fria öppningarna i dess sidoväggar för en ram som förbinder kapslingar (artikeldata Opening och Side openings), sidorna på kapslingen den är tillbehör till, enheterna vars artikel den passar
 Load losses of the transformer in W (0: typical)	Transformatorns belastningsförluster i W (0: typiskt värde)
 Loads of the mains, load of each protective device, demand with the diversity factor, phase balance and power supply budgets	Nätets laster, last för varje skyddsdon, behov med sammanlagringsfaktor, fasbalans och lastbudgetar för nätaggregat
@@ -550,6 +558,7 @@ Middle of the PV array in the floor plan of the building (freestanding: in the p
 Middle of the PV array in the floor plan of the building (freestanding: in the plant), z in mm	Mitten av solcellsfältet i byggnadens planritning (markmonterat: i anläggningen), z i mm
 Milling feed, mm/min	Fräsmatning, mm/min
 Mirror the symbol	Spegelvänd symbolen
+Motions of the simulation	Simuleringens rörelser
 Mounting height above the floor in mm (default: that of the part)	Monteringshöjd över golvet i mm (standard: artikelns)
 Mounting plane: its name or its number in the cabinet (1 is the first)	Monteringsplan: dess namn eller dess nummer i skåpet (1 är det första)
 Mounting plate size as width and height; empty object restores the centred plate	Monteringsplåtens storlek som bredd och höjd; ett tomt objekt återställer den centrerade plåten
@@ -566,6 +575,7 @@ Name (default E1, E2, …)	Namn (standard E1, E2, …)
 Name (default F1, F2, …)	Namn (standard F1, F2, …)
 Name both the building and the roof, or neither for a freestanding PV array	Ange både byggnaden och taket, eller ingetdera för ett markmonterat solcellsfält
 Name in the list of templates	Namn i listan över mallar
+Name of a scenario of the project to play	Namn på ett scenario i projektet som ska spelas upp
 Name of the assembly	Byggruppens namn
 Name of the bar, e.g. L1 -Q1	Skenans namn, t.ex. L1 -Q1
 Name of the check	Kontrollens namn
@@ -573,11 +583,13 @@ Name of the customer rule set to remove	Namn på kundregelverket som ska tas bor
 Name of the frame	Ramens namn
 Name of the machine	Maskinens namn
 Name of the main earthing terminal	Huvudjordningsskenans namn
+Name of the motion	Rörelsens namn
 Name of the mounting plane	Monteringsplanets namn
 Name of the page	Sidans namn
 Name of the placeholder, e.g. POWER_KW for {POWER_KW}: letters, digits and _	Platshållarens namn, t.ex. POWER_KW för {POWER_KW}: bokstäver, siffror och _
 Name of the prompt	Promptens namn
 Name of the safety function to remove	Namn på säkerhetsfunktionen som ska tas bort
+Name of the scenario	Scenariots namn
 Name of the segment	Segmentets namn
 Name of the title block	Namnrutans namn
 Name of the title block (with page_type: empty removes the choice)	Namnrutans namn (med page_type: tomt tar bort valet)
@@ -611,6 +623,7 @@ No freestanding PV array {}	Inget markmonterat solcellsfält {}
 No hose {}	Ingen slang {}
 No identifier {} in the project	Ingen beteckning {} i projektet
 No item {}	Inget objekt {}
+No motion named {}	Ingen rörelse med namnet {}
 No page template named {}	Ingen sidmall med namnet {}
 No panel item with id {}	Inget layoutobjekt med ID {}
 No planned device {}	Ingen planerad apparat {}
@@ -697,6 +710,7 @@ Outer lengths of the straight segments, mm, e.g. 200, 150, 300	Yttermått för d
 Overlap of nibbling hits (0 … 0.9)	Överlappning för nibblingsslagen (0 … 0.9)
 PCT loop {} already exists	Instrumentslinga {} finns redan
 PLC hardware: stations, cards, bus systems and port connections	PLC-hårdvara: stationer, kort, bussystem och portförbindelser
+PLC program of the simulation	Simuleringens PLC-program
 PV arrays on roofs are mounted parallel, tilted or east_west	Solcellsfält på tak monteras parallel, tilted eller east_west
 Page (svg: required, dxf, dwg: default all pages)	Sida (svg: krävs, dxf, dwg: standard alla sidor)
 Page macro name	Sidmakronamn
@@ -780,6 +794,7 @@ Port {} is not connected	Port {} är inte ansluten
 Position down in metres	Position nedåt i meter
 Position of the neutral fibre (0 … 1, 0: DIN 6935)	Neutrala lagrets läge (0 … 1, 0: DIN 6935)
 Position right in metres	Position åt höger i meter
+Position switches: tag and the part of the way in percent, e.g. -BG1 95-100, -BG2 0-5	Lägesbrytare: beteckning och del av sträckan i procent, t.ex. -BG1 95-100, -BG2 0-5
 Position {} / {} mm lies outside the page ({} x {} mm)	Positionen {} / {} mm ligger utanför sidan ({} x {} mm)
 Potential definitions, wire defaults and wire colours	Potentialdefinitioner, standardvärden för ledningar och ledarfärger
 Potential kinds whose connections get no number, separated by commas (l, n, pe, dc_plus, dc_minus, signal)	Potentialtyper vars förbindelser inte får något nummer, åtskilda med kommatecken (l, n, pe, dc_plus, dc_minus, signal)
@@ -858,6 +873,7 @@ Report scheme: its filter, sort order and columns	Rapportschema: dess filter, so
 Reserves space over the mounting plate: kept free of routes, or for one class only	Reserverar utrymme över monteringsplåten: hålls fritt från dragningar, eller endast för en klass
 Rest (mm)	Rest (mm)
 Returns a native macro made of items of a page (window macro) or of the whole page (page macro), with the symbol definitions, devices, cables and parts it uses	Returnerar ett nativt makro av objekt på en sida (fönstermakro) eller av hela sidan (sidmakro), med de symboldefinitioner, apparater, kablar och artiklar det använder
+Returns the program the PLC runs in the simulation (Structured Text), its cycle time, the inputs and outputs it can name and what is wrong with it	Returnerar programmet som PLC:n kör i simuleringen (strukturerad text), dess cykeltid, de ingångar och utgångar det kan namnge och vad som är fel i det
 Reuse failed searches during one routing calculation	Återanvänd misslyckade sökningar inom samma ruttberäkning
 Review the project	Granska projektet
 Right side bayed (no side panel)	Höger sida sammanbyggd (ingen sidovägg)
@@ -884,6 +900,7 @@ Saves the planned devices of a segment as a template	Sparar de planerade apparat
 Saves the properties placed at a symbol as a placement scheme	Sparar de egenskaper som placerats på en symbol som ett placeringsschema
 Saw cut	Sågsnitt
 Second port as station:port	Andra port som station:port
+Seconds for the whole way (default: 1)	Sekunder för hela sträckan (standard: 1)
 Segment path, e.g. Plant/Area 1	Segmentsökväg, t.ex. Plant/Area 1
 Segment {} already exists	Segmentet {} finns redan
 Segments not to use, comma separated	Avsnitt som inte ska användas, kommaavgränsade
@@ -904,7 +921,9 @@ Sets the height of the enclosure's bottom above the floor (heights of devices, t
 Sets the level (multi-level terminals) or jumper number of a terminal	Anger våningen (våningsplintar) eller bygelnumret för en plint
 Sets the levels of the page tree (navigator, PDF bookmarks, table of contents, sorting) and what page numbers count in	Anger nivåerna i sidträdet (navigator, PDF-bokmärken, innehållsförteckning, sortering) och inom vad sidnummer räknas
 Sets the numbering scheme of the wires (only the given settings) and shows it	Anger numreringsschemat för ledningarna (endast de angivna inställningarna) och visar det
+Sets the options of the simulation: whether the contacts bounce when they close. Returns the options	Ställer in simuleringens alternativ: om kontakterna studsar när de sluter. Returnerar alternativen
 Sets the plot frame of all pages that do not choose one	Anger ritningsramen för alla sidor som inte väljer någon
+Sets the program the PLC runs in the simulation: Structured Text (IEC 61131-3) with the inputs and outputs of the project by name or address, timers, counters and edges; an empty program leaves the outputs to what is forced. Returns what is wrong with it	Anger programmet som PLC:n kör i simuleringen: strukturerad text (IEC 61131-3) med projektets ingångar och utgångar med namn eller adress, timrar, räknare och flanker; ett tomt program lämnar utgångarna åt det som forceras. Returnerar vad som är fel i det
 Sets the shield and the outer diameter of a cable	Anger skärmen och ytterdiametern för en kabel
 Sets the source language of the project texts and the target languages (ISO 639-1 codes)	Anger källspråket för projekttexterna och målspråken (ISO 639-1-koder)
 Sets the spare terminals of a strip and whether its accessories are added automatically	Anger reservplintarna för en plintrad och om dess tillbehör läggs till automatiskt
@@ -945,6 +964,17 @@ Shows the settings of the project check: checks switched off, changed message le
 Side of the plug the cable leaves: socket or pin (default: socket)	Kontaktens sida där kabeln går ut: socket eller pin (standard: socket)
 Side of the rack the part is mounted from: front (default) or rear (on the rear rails)	Sida av racket som delen monteras från: front (standard) eller rear (på de bakre profilerna)
 Side the connection comes from: left, right, up or down (default up)	Sidan förbindelsen kommer från: left, right, up eller down (standard up)
+Simulates the circuits of the project: plays a scenario or steps on the circuit at rest and returns what the expectations found and the state after the last step (devices with voltage, current and power, potentials, events)	Simulerar projektets kretsar: spelar upp ett scenario eller steg på kretsen i vila och returnerar vad förväntningarna gav och tillståndet efter det sista steget (apparater med spänning, ström och effekt, potentialer, händelser)
+Simulation scenarios	Simuleringsscenarier
+Simulation: assumed values	Simulering: antagna värden
+Simulation: page in the simulated state (SVG)	Simulering: sida i simulerat tillstånd (SVG)
+Simulation: pages in the simulated state (PDF)	Simulering: sidor i simulerat tillstånd (PDF)
+Simulation: pressures and flows	Simulering: tryck och flöden
+Simulation: recorded values (CSV)	Simulering: registrerade värden (CSV)
+Simulation: scenarios	Simulering: scenarier
+Simulation: timing diagram (SVG)	Simulering: tidsdiagram (SVG)
+Simulation: voltage drop of the cables	Simulering: kablarnas spänningsfall
+Simulation: voltages and currents	Simulering: spänningar och strömmar
 Single-line diagrams	Enlinjescheman
 Single-line pages and their multi-line counterparts	Enlinjesidor och deras motsvarigheter i flerlinjeutförande
 Size of a symbol of the symbol library as a factor (1 = as drawn); its texts keep their size and connected wire ends follow	Storlek på en symbol i symbolbiblioteket som faktor (1 = som ritad); dess texter behåller sin storlek och anslutna ledningsändar följer med
@@ -967,6 +997,7 @@ State of the jobs handed off to production: progress, failures, rework, programs
 Station name (empty: unassigned)	Stationsnamn (tomt: otilldelat)
 Station name, e.g. PLC1	Stationsnamn, t.ex. PLC1
 Station {} exists already	Station {} finns redan
+Steps separated by ; or line breaks: press <tag>, release <tag>, set <tag> on|off, wait <seconds>, expect <tag> on|off|works|idle, expect <tag> voltage|current|power >|< <value>; for a variable of the PLC (name or address) also set <variable> on|off|<number>, free <variable>, expect <variable> on|off, expect <variable> =|>|< <number>; fault <tag> short|open|earth, repair <tag>, expect <tag> forward|reverse; for a motion (its name) set <motion> on|off|<percent>, expect <motion> on|off|forward|reverse, expect <motion> =|>|< <percent>	Steg åtskilda med ; eller radbrytningar: press <beteckning>, release <beteckning>, set <beteckning> on|off, wait <sekunder>, expect <beteckning> on|off|works|idle, expect <beteckning> voltage|current|power >|< <värde>; för en variabel i PLC:n (namn eller adress) även set <variabel> on|off|<tal>, free <variabel>, expect <variabel> on|off, expect <variabel> =|>|< <tal>; fault <beteckning> short|open|earth, repair <beteckning>, expect <beteckning> forward|reverse; för en rörelse (dess namn) set <rörelse> on|off|<procent>, expect <rörelse> on|off|forward|reverse, expect <rörelse> =|>|< <procent>
 Stock bar	Lagerstång
 Stock length of rails, ducts and busbars	Lagerlängd för skenor, kanaler och samlingsskenor
 Stock length of the bars	Skenornas lagerlängd
@@ -989,6 +1020,8 @@ Symbols, wires, texts, cable and connection definitions on schematic pages	Symbo
 T-connections: dot, large_dot or none	T-förbindelser: dot, large_dot eller none
 T-junction: direction of the stem; bridge: side the connection comes from (left, right, up or down)	T-stycke: stammens riktning; brygga: sidan förbindelsen kommer från (left, right, up eller down)
 Tag of the terminal strip, e.g. -X1	Plintradens beteckning, t.ex. -X1
+Tags of the devices that move it back	Beteckningar för apparaterna som flyttar den tillbaka
+Tags of the devices that move it forward while they are on or work, separated by spaces; a motor that turns in reverse moves it back	Beteckningar för apparaterna som flyttar den framåt så länge de är på eller i drift, åtskilda med blanksteg; en motor som roterar bakåt flyttar den tillbaka
 Take the cut lengths over as cable lengths	Överför kaplängderna som kabellängder
 Takes over an enclosure configured in the configurator of the enclosure maker (JSON): system, size, components, accessories and cutouts	Överför en kapsling som konfigurerats i kapslingstillverkarens konfigurator (JSON): system, storlek, komponenter, tillbehör och urtag
 Takes over feedback of the production (CSV or JSON): job, program, operation, item, status, deviations, time, message	Överför återkoppling från produktionen (CSV eller JSON): order, program, operation, objekt, status, avvikelser, tid, meddelande
@@ -1015,10 +1048,12 @@ The arms of a corner are one vertical and one horizontal direction, e.g. down le
 The cable definition line crosses no wire	Kabeldefinitionslinjen korsar ingen ledning
 The cable definition line has no length	Kabeldefinitionslinjen har ingen längd
 The cable has an overall shield	Kabeln har en totalskärm
+The circuits simulated: buttons, relays, lamps and motors with their voltages and currents, scenarios with expectations	Kretsarna simulerade: tryckknappar, reläer, lampor och motorer med sina spänningar och strömmar, scenarier med förväntningar
 The classes may overlap (no collision)	Klasserna får överlappa (ingen kollision)
 The configuration (JSON)	Konfigurationen (JSON)
 The copies would leave the page	Kopiorna skulle hamna utanför sidan
 The counting step must be at least 1	Räknesteget måste vara minst 1
+The cycle time has to be between 1 and 10000 ms	Cykeltiden måste ligga mellan 1 och 10000 ms
 The devices do not fit onto rail {}	Apparaterna får inte plats på skena {}
 The end: from or to	Änden: from eller to
 The feedback (CSV with header or JSON)	Återkopplingen (CSV med rubrikrad eller JSON)
@@ -1035,10 +1070,12 @@ The plinth height must not be negative	Sockelhöjden får inte vara negativ
 The plot frame {} is in use	Ritningsramen {} används
 The plugin program did not answer within {} s and was stopped	Plugin-programmet svarade inte inom {} s och stoppades
 The plugin program failed: {}	Plugin-programmet misslyckades: {}
+The program as Structured Text	Programmet som strukturerad text
 The project has no letter codes: choose a scheme or set the codes of the classes	Projektet har inga bokstavskoder: välj ett schema eller ange klassernas koder
 The rotation must be 0, 90, 180 or 270	Rotationen måste vara 0, 90, 180 eller 270
 The straight line of a crossing: vertical or horizontal (default vertical)	En korsnings raka linje: vertical eller horizontal (standard vertical)
 The text height must be at least 0.5 mm	Texthöjden måste vara minst 0,5 mm
+The time of a motion has to be between 0.01 and 3600 s	Tiden för en rörelse måste ligga mellan 0,01 och 3600 s
 The two arms of a corner, vertical and horizontal, e.g. down left (default: from the wires there, else down right)	Ett hörns två armar, lodrät och vågrät, t.ex. down left (standard: efter ledarna där, annars down right)
 The value must be a number	Värdet måste vara ett tal
 The width factor must be from 0.1 to 10	Breddfaktorn måste vara från 0,1 till 10
@@ -1212,6 +1249,7 @@ plate (on stand-offs), partition or swing_frame	plate (på distanser), partition
 plate, door, left, right, rear, roof or bottom	plate, door, left, right, rear, roof eller bottom
 plate, door, left, right, rear, roof, bottom or a side of a mounting plane (plane1a, plane1b)	plate, door, left, right, rear, roof, bottom eller en sida av ett monteringsplan (plane1a, plane1b)
 plug_in, saddle or wire	plug_in, saddle eller wire
+plug_in, saddle, wire or busbar	plug_in, saddle, busbar eller wire
 profinet, ethercat, ethernet_ip, profibus_dp, modbus_tcp or canopen	profinet, ethercat, ethernet_ip, profibus_dp, modbus_tcp eller canopen
 project, page, device, function, terminal, plc or cable	project, page, device, function, terminal, plc eller cable
 project, page, device, function, terminal, plc, cable or part	project, page, device, function, terminal, plc, cable eller part

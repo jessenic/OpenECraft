@@ -1,7 +1,7 @@
 //! The loaded plugins of a front end and the access to their extensions.
 
 use crate::params::{self, Args};
-use crate::{Check, Command, Exporter, Importer, LetterScheme, Prompt, Registry, Report};
+use crate::{Check, Command, DeviceModel, Exporter, Importer, LetterScheme, Prompt, Registry, Report};
 use crate::{external, is_snake_case, Info, Plugin};
 use openecraft_core::model::Project;
 use openecraft_core::analysis::Analysis;
@@ -34,13 +34,15 @@ pub struct Plugins {
     pub errors: Vec<String>,
     /// Command names of the front end itself, which plugins must not take.
     reserved: Vec<String>,
+    /// The device models of the enabled plugins, for the built-in simulation.
+    models: crate::builtin::simulation::Models,
 }
 
 impl Plugins {
     /// The built-in plugins.
     pub fn new(reserved: impl IntoIterator<Item = impl Into<String>>) -> Plugins {
         let mut p = Plugins { reserved: reserved.into_iter().map(Into::into).collect(), ..Default::default() };
-        for plugin in crate::builtin::plugins() {
+        for plugin in crate::builtin::plugins_with(p.models.clone()) {
             if let Err(e) = p.add(plugin.as_ref(), Origin::BuiltIn) {
                 p.errors.push(e);
             }
@@ -82,7 +84,15 @@ impl Plugins {
             }
         }
         self.loaded.push(Loaded { info, origin, enabled: true, registry });
+        self.share_models();
         Ok(())
+    }
+
+    /// Hands the device models of the enabled plugins to the built-in simulation.
+    fn share_models(&self) {
+        if let Ok(mut models) = self.models.write() {
+            *models = self.device_models().cloned().collect();
+        }
     }
 
     /// Loads a plugin folder or the plugins in its subfolders (each with a `plugin.json`).
@@ -126,6 +136,7 @@ impl Plugins {
         if let Some(l) = self.loaded.iter_mut().find(|l| l.info.id == id) {
             l.enabled = enabled;
         }
+        self.share_models();
     }
 
     /// Ids of the disabled plugins (stored by the editor).
@@ -185,6 +196,12 @@ impl Plugins {
 
     pub fn letter_scheme(&self, name: &str) -> Option<&LetterScheme> {
         self.letter_schemes().find(|s| s.name == name)
+    }
+
+    /// The device models of the simulation, the built-in ones first; the simulation
+    /// asks the last one first.
+    pub fn device_models(&self) -> impl Iterator<Item = &DeviceModel> {
+        self.enabled().flat_map(|r| &r.device_models)
     }
 
     pub fn prompts(&self) -> impl Iterator<Item = &Prompt> {

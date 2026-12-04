@@ -20,10 +20,28 @@ pub enum Kind {
     LmStudio,
     /// Any service with chat completions as OpenAI defines them.
     Custom,
+    /// Claude Code on this computer, signed in with a Claude subscription.
+    ClaudeCode,
+    /// Codex on this computer, signed in with a ChatGPT subscription.
+    Codex,
+    /// Gemini CLI on this computer, signed in with a Google account.
+    GeminiCli,
 }
 
 impl Kind {
-    pub const ALL: [Kind; 8] = [Kind::Anthropic, Kind::OpenAi, Kind::Gemini, Kind::Mistral, Kind::OpenRouter, Kind::Ollama, Kind::LmStudio, Kind::Custom];
+    pub const ALL: [Kind; 11] = [
+        Kind::ClaudeCode,
+        Kind::Codex,
+        Kind::GeminiCli,
+        Kind::Anthropic,
+        Kind::OpenAi,
+        Kind::Gemini,
+        Kind::Mistral,
+        Kind::OpenRouter,
+        Kind::Ollama,
+        Kind::LmStudio,
+        Kind::Custom,
+    ];
 
     /// Name to show; brand names are not translated.
     pub fn title(self) -> &'static str {
@@ -36,6 +54,9 @@ impl Kind {
             Kind::Ollama => tr_const!("Ollama (on this computer)"),
             Kind::LmStudio => tr_const!("LM Studio (on this computer)"),
             Kind::Custom => tr_const!("Other service (OpenAI compatible)"),
+            Kind::ClaudeCode => tr_const!("Claude subscription (Claude Code)"),
+            Kind::Codex => tr_const!("ChatGPT subscription (Codex)"),
+            Kind::GeminiCli => tr_const!("Gemini subscription (Gemini CLI)"),
         }
     }
 
@@ -55,7 +76,7 @@ impl Kind {
             Kind::OpenRouter => "https://openrouter.ai/api/v1",
             Kind::Ollama => "http://localhost:11434/v1",
             Kind::LmStudio => "http://localhost:1234/v1",
-            Kind::Custom => "",
+            Kind::Custom | Kind::ClaudeCode | Kind::Codex | Kind::GeminiCli => "",
         }
     }
 
@@ -69,7 +90,26 @@ impl Kind {
 
     /// The service runs on this computer and needs no key.
     pub fn local(self) -> bool {
-        matches!(self, Kind::Ollama | Kind::LmStudio)
+        matches!(self, Kind::Ollama | Kind::LmStudio) || self.program().is_some()
+    }
+
+    /// The agent program of a subscription that runs the requests ([`crate::program`]):
+    /// its name on the search path. It signs in itself; the editor never sees the account.
+    pub fn program(self) -> Option<&'static str> {
+        match self {
+            Kind::ClaudeCode => Some("claude"),
+            Kind::Codex => Some("codex"),
+            Kind::GeminiCli => Some("gemini"),
+            _ => None,
+        }
+    }
+
+    /// The models offered before any were listed: aliases the program knows.
+    pub fn suggested_models(self) -> &'static [&'static str] {
+        match self {
+            Kind::ClaudeCode => &["opus", "sonnet", "haiku"],
+            _ => &[],
+        }
     }
 }
 
@@ -87,11 +127,15 @@ pub struct Provider {
     /// The models of the service as last listed.
     #[serde(default)]
     pub models: Vec<String>,
+    /// The agent program to run (path); empty: found on the search path.
+    #[serde(default)]
+    pub program: String,
 }
 
 impl Provider {
     pub fn new(kind: Kind, id: impl Into<String>) -> Provider {
-        Provider { id: id.into(), kind, name: tr(kind.title()).into(), url: kind.default_url().into(), model: kind.default_model().into(), models: Vec::new() }
+        let models = kind.suggested_models().iter().map(|m| m.to_string()).collect();
+        Provider { id: id.into(), kind, name: tr(kind.title()).into(), url: kind.default_url().into(), model: kind.default_model().into(), models, program: String::new() }
     }
 
     fn endpoint(&self, path: &str) -> String {
@@ -100,6 +144,10 @@ impl Provider {
 
     /// Whether requests can be made: an address (with http or https) and a model.
     pub fn problem(&self) -> Option<String> {
+        // A program chooses its model itself unless one is given.
+        if self.kind.program().is_some() {
+            return None;
+        }
         let url = self.url.trim();
         if !(url.starts_with("https://") || url.starts_with("http://")) {
             return Some(tr("The address of the service must start with https:// or http://").to_string());

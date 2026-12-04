@@ -6,10 +6,10 @@
 //! outputs going out to the right.
 //! They work from the rows of the report page in the report's own column order.
 
-use super::{Draw, Ink, VAnchor, SYMBOL_W};
+use super::{text_width, Draw, Ink, VAnchor, SYMBOL_W};
 use crate::frame::PlotFrame;
-use crate::geom::p;
-use crate::model::{ReportId, ReportKind};
+use crate::geom::{p, P};
+use crate::model::{JumperKind, ReportId, ReportKind};
 use crate::report_blocks::PageTable;
 use crate::symbols::Anchor;
 use openecraft_i18n::{tr, tr_fmt};
@@ -31,6 +31,26 @@ fn fit(s: &str, max: usize) -> String {
     }
 }
 
+/// Draws the connection targets of a terminal ("-F2:2, -K1:A1"): the devices of the
+/// project link to their page and stand in the colour of cross references.
+fn targets(d: &mut dyn Draw, t: &PageTable, pos: P, text: &str, h: Anchor) {
+    let tag = |s: &str| s.split([':', ' ']).next().unwrap_or("").to_string();
+    let pages: Vec<(usize, &str, Option<usize>)> = {
+        let mut at = 0;
+        text.split(", ").map(|s| { let o = (at, s, t.tag_pages.get(&tag(s)).copied()); at += s.chars().count() + 2; o }).collect()
+    };
+    let linked = pages.iter().any(|(_, _, pg)| pg.is_some());
+    d.text(pos, text, SIZE, h, VAnchor::Middle, if linked { Ink::CrossRef } else { Ink::Text });
+    let total = text_width(text, SIZE);
+    let left = match h { Anchor::Left => pos.x, Anchor::Center => pos.x - total / 2.0, Anchor::Right => pos.x - total };
+    for (at, s, pg) in pages {
+        if let Some(pg) = pg {
+            let x = left + at as f32 * SIZE * 0.62;
+            d.link(p(x, pos.y - SIZE * 0.7), p(x + text_width(s, SIZE), pos.y + SIZE * 0.7), pg);
+        }
+    }
+}
+
 /// Draws a graphical report page; false if the report has no graphical form.
 pub fn draw(d: &mut dyn Draw, kind: ReportId, t: &PageTable, frame: &PlotFrame) -> bool {
     if kind == ReportId::from(ReportKind::TerminalDiagram) {
@@ -48,7 +68,12 @@ pub fn draw(d: &mut dyn Draw, kind: ReportId, t: &PageTable, frame: &PlotFrame) 
 }
 
 /// Rows of the terminal diagram (columns: strip, terminal, level, jumper, external,
-/// internal, potential, location, function text).
+/// internal, potential, location, function text, jumper kind, conductor kind, external
+/// and internal wired): every terminal a box with its designation, level and conductor
+/// (`L1`, `N`, `PE`: readable on a black and white print too), the wires to its targets
+/// – in the colours of IEC 60445 when the page asks for them –, the jumpers lying on the
+/// boxes, every kind by its shape (busbar and mounting rail a thick bar, plug-in jumper
+/// a bar, saddle jumper a double bar, wire jumper dashed) with a legend.
 fn terminal_diagram(d: &mut dyn Draw, t: &PageTable, frame: &PlotFrame) {
     let area = frame.area();
     let (x0, x1) = (area.min.x + 7.0, area.max.x - 10.0);
@@ -57,30 +82,59 @@ fn terminal_diagram(d: &mut dyn Draw, t: &PageTable, frame: &PlotFrame) {
     let w = x1 - x0;
     // Columns: potential | external targets | strip | internal targets | function text | location.
     let (pot_x, ext_r, box_l) = (x0, x0 + w * 0.36, x0 + w * 0.40);
-    let box_r = box_l + 14.0;
+    // Jumpers lie on the boxes; one whose terminals overlap another's takes the next
+    // track, and the boxes grow when a strip needs more than three tracks.
+    let tracks = jumper_tracks(t);
+    let track_count = tracks.values().copied().max().map_or(0, |m| m + 1);
+    let box_r = box_l + 18.0 + JUMPER_TRACK * track_count.saturating_sub(3) as f32;
+    // The designation right of the jumper tracks, the level and conductor at the right edge.
+    let name_x = (box_l + JUMPER_LEFT + JUMPER_TRACK * track_count as f32 + box_r - 2.4) / 2.0;
     let (int_l, ft_l, loc_r) = (box_r + 4.0, x0 + w * 0.80, x1);
     let mut y = top + 19.0;
-    for (x, h, a) in [(pot_x, tr("Potential"), Anchor::Left), (ext_r, tr("External"), Anchor::Right), ((box_l + box_r) / 2.0, tr("Terminal"), Anchor::Center), (int_l, tr("Internal"), Anchor::Left), (ft_l, tr("Function text"), Anchor::Left)] {
-        d.text(p(x, y), h, 2.4, a, VAnchor::Middle, Ink::Text);
+    // The headers of the columns the page shows (a hidden column has an empty header).
+    let shown = |c: usize| t.headers.get(c).is_none_or(|h| !h.is_empty());
+    for (c, x, h, a) in [(6, pot_x, tr("Potential"), Anchor::Left), (4, ext_r, tr("External"), Anchor::Right), (1, (box_l + box_r) / 2.0, tr("Terminal"), Anchor::Center), (5, int_l, tr("Internal"), Anchor::Left), (8, ft_l, tr("Function text"), Anchor::Left), (7, loc_r, tr("Location"), Anchor::Right)] {
+        if shown(c) {
+            d.text(p(x, y), h, 2.4, a, VAnchor::Middle, Ink::Text);
+        }
     }
     y += 4.0;
     d.line(p(x0, y), p(x1, y), 0.3, Ink::Frame, false);
     let mut strip = String::new();
-    let mut jumpers: Vec<(String, f32)> = Vec::new();
+    // (strip/jumper, y of the terminal, kind, the mounting rail, conductor)
+    let mut jumpers: Vec<(String, f32, JumperKind, bool, String)> = Vec::new();
     let mut notes: Vec<String> = Vec::new();
-    let ext_chars = ((ext_r - pot_x - 16.0) / (SIZE * 0.6)) as usize;
-    let int_chars = ((ft_l - int_l - 2.0) / (SIZE * 0.6)) as usize;
-    let ft_chars = ((loc_r - ft_l - 16.0) / (SIZE * 0.6)) as usize;
+    // Characters that fit: a little wider than the average, so that a long list of
+    // targets does not run into the potential.
+    // Designations are mostly capitals and signs, wider than the mean character.
+    let ext_chars = ((ext_r - pot_x - 18.0) / (SIZE * 0.8)) as usize;
+    let int_chars = ((ft_l - int_l - 4.0) / (SIZE * 0.8)) as usize;
+    let ft_chars = ((loc_r - ft_l - 16.0) / (SIZE * 0.7)) as usize;
+    let rail = JumperKind::RAIL;
+    let rail_title = tr("mounting rail");
+    // The block of levels being drawn (strip, designation, top, spare) and the bottom of
+    // the row before.
+    let mut block: Option<(String, String, f32, bool)> = None;
+    let mut last_bottom = 0.0f32;
+    // The frame and designation of a block of levels from its top to `bottom`.
+    let close_block = |d: &mut dyn Draw, b: Option<(String, String, f32, bool)>, bottom: f32| {
+        if let Some((_, name, top, spare)) = b {
+            d.rect(p(box_l, top + 0.6), p(box_r, bottom - 0.6), SYMBOL_W * 1.5, if spare { Ink::Frame } else { Ink::Line }, false);
+            d.text(p(name_x, (top + bottom) / 2.0), &name, 2.6, Anchor::Center, VAnchor::Middle, if spare { Ink::FrameText } else { Ink::Text });
+        }
+    };
     for (ri, row) in t.rows.iter().enumerate() {
         let target = t.targets.get(ri).copied().flatten();
         let (label, level, jumper) = (cell(row, 1), cell(row, 2), cell(row, 3));
         let (ext, int, pot, loc, ft) = (cell(row, 4), cell(row, 5), cell(row, 6), cell(row, 7), cell(row, 8));
+        let (kind, conductor) = (cell(row, 9), cell(row, 10));
         // Jumper rows are listed below the strip.
         if target.is_none() && !jumper.is_empty() {
             notes.push([label, jumper, ext, int, loc, ft].iter().filter(|s| !s.is_empty()).copied().collect::<Vec<_>>().join("  "));
             continue;
         }
         if cell(row, 0) != strip {
+            close_block(d, block.take(), last_bottom);
             strip = cell(row, 0).to_string();
             y += 2.0;
             d.text(p(box_l, y + 2.5), &strip, 3.0, Anchor::Left, VAnchor::Middle, Ink::Text);
@@ -96,19 +150,42 @@ fn terminal_diagram(d: &mut dyn Draw, t: &PageTable, frame: &PlotFrame) {
             continue;
         }
         let spare = target.is_none();
-        d.rect(p(box_l, y + 0.6), p(box_r, y + ROW - 0.6), SYMBOL_W * 1.5, if spare { Ink::Frame } else { Ink::Line }, false);
-        d.text(p((box_l + box_r) / 2.0, mid), label, 2.6, Anchor::Center, VAnchor::Middle, if spare { Ink::FrameText } else { Ink::Text });
+        // The levels of one terminal (3, 3@2, 3@3) are one block: one frame around them, its
+        // designation once in the middle, the level and conductor in every row.
+        let shown = designation(label);
+        let continues = !level.is_empty() && block.as_ref().is_some_and(|b: &(String, String, f32, bool)| b.0 == strip && b.1 == shown && last_bottom == y);
+        if !continues {
+            close_block(d, block.take(), last_bottom);
+            if level.is_empty() {
+                d.rect(p(box_l, y + 0.6), p(box_r, y + ROW - 0.6), SYMBOL_W * 1.5, if spare { Ink::Frame } else { Ink::Line }, false);
+                d.text(p(name_x, mid), shown, 2.6, Anchor::Center, VAnchor::Middle, if spare { Ink::FrameText } else { Ink::Text });
+            } else {
+                block = Some((strip.clone(), shown.to_string(), y, spare));
+            }
+        } else {
+            // The border between two levels of the block.
+            d.line(p(box_l, y), p(box_r, y), SYMBOL_W * 0.5, Ink::Frame, true);
+        }
+        last_bottom = y + ROW;
         if !level.is_empty() {
-            d.text(p(box_r - 0.8, y + 1.6), level, 1.4, Anchor::Right, VAnchor::Middle, Ink::FrameText);
+            d.text(p(box_r - 0.9, y + 2.1), level, 1.3, Anchor::Right, VAnchor::Middle, Ink::FrameText);
+        }
+        if !conductor.is_empty() {
+            d.text(p(box_r - 0.9, y + ROW - 2.1), conductor, 1.3, Anchor::Right, VAnchor::Middle, Ink::FrameText);
         }
         if !spare {
-            d.line(p(ext_r + 1.0, mid), p(box_l, mid), SYMBOL_W, Ink::Line, false);
-            d.line(p(box_r, mid), p(int_l - 1.0, mid), SYMBOL_W, Ink::Line, false);
+            let ink = if t.colors { conductor_ink(conductor) } else { Ink::Line };
+            for (a, b) in [(p(ext_r + 1.0, mid), p(box_l, mid)), (p(box_r, mid), p(int_l - 1.0, mid))] {
+                d.line(a, b, SYMBOL_W * if t.colors { 2.0 } else { 1.0 }, ink, false);
+                if t.colors && conductor == "PE" {
+                    d.line(a, b, SYMBOL_W, Ink::Color([230, 200, 0]), true);
+                }
+            }
             d.circle(p(box_l, mid), 0.5, 0.0, Ink::Line, true);
             d.circle(p(box_r, mid), 0.5, 0.0, Ink::Line, true);
         }
-        d.text(p(ext_r, mid), &fit(ext, ext_chars), SIZE, Anchor::Right, VAnchor::Middle, Ink::Text);
-        d.text(p(int_l, mid), &fit(int, int_chars), SIZE, Anchor::Left, VAnchor::Middle, Ink::Text);
+        targets(d, t, p(ext_r, mid), &fit(ext, ext_chars), Anchor::Right);
+        targets(d, t, p(int_l, mid), &fit(int, int_chars), Anchor::Left);
         d.text(p(pot_x, mid), &fit(pot, 10), SIZE, Anchor::Left, VAnchor::Middle, Ink::Text);
         d.text(p(ft_l, mid), &fit(ft, ft_chars), SIZE, Anchor::Left, VAnchor::Middle, Ink::Text);
         if !loc.is_empty() {
@@ -117,26 +194,54 @@ fn terminal_diagram(d: &mut dyn Draw, t: &PageTable, frame: &PlotFrame) {
                 d.link(p(loc_r - 14.0, y), p(loc_r, y + ROW), page);
             }
         }
-        if !jumper.is_empty() {
-            jumpers.push((jumper.to_string(), mid));
+        if kind == rail {
+            jumpers.push((format!("{strip}/{rail}"), mid, JumperKind::Busbar, true, conductor.to_string()));
+        } else if !jumper.is_empty() {
+            jumpers.push((format!("{strip}/{jumper}"), mid, JumperKind::from_code(kind).unwrap_or_default(), false, conductor.to_string()));
         }
         y += ROW;
     }
-    // Jumpers: a bridge beside the boxes from the first to the last terminal.
-    let mut numbers: Vec<&String> = jumpers.iter().map(|j| &j.0).collect();
-    numbers.sort();
-    numbers.dedup();
-    for (k, n) in numbers.iter().enumerate() {
-        let ys: Vec<f32> = jumpers.iter().filter(|j| &j.0 == *n).map(|j| j.1).collect();
-        let bx = box_l - 2.5 - 2.0 * (k % 3) as f32;
-        if let (Some(a), Some(b)) = (ys.first(), ys.last()) {
-            d.line(p(bx, *a), p(bx, *b), SYMBOL_W * 2.0, Ink::Line, false);
-            for yy in &ys {
-                d.line(p(bx, *yy), p(box_l, *yy), SYMBOL_W, Ink::Line, false);
-                d.circle(p(bx, *yy), 0.5, 0.0, Ink::Line, true);
-            }
-            d.text(p(bx - 0.8, *a), n, 1.6, Anchor::Right, VAnchor::Middle, Ink::FrameText);
+    close_block(d, block.take(), last_bottom);
+    // Jumpers on the boxes, side by side in the left part of the boxes (the designation
+    // stands in the right part), each kind by its shape.
+    let mut keys: Vec<&String> = jumpers.iter().map(|j| &j.0).collect();
+    keys.dedup();
+    let mut seen: Vec<&String> = Vec::new();
+    // Legend entries: (kind, title).
+    let mut used: Vec<(JumperKind, &str)> = Vec::new();
+    for key in keys {
+        if seen.contains(&key) {
+            continue;
         }
+        seen.push(key);
+        let name = key.split_once('/').map_or(key.as_str(), |(_, n)| n);
+        let track = tracks.get(key.as_str()).copied().unwrap_or(0);
+        let dots: Vec<&(String, f32, JumperKind, bool, String)> = jumpers.iter().filter(|j| &j.0 == key).collect();
+        let (Some(a), Some(b)) = (dots.first(), dots.last()) else { continue };
+        let bx = box_l + JUMPER_LEFT + JUMPER_TRACK * track as f32;
+        // In colours the jumper takes the colour of its conductor (an N busbar blue …).
+        let ink = if t.colors { conductor_ink(&a.4) } else { Ink::Line };
+        let (kind, on_rail) = (a.2, a.3);
+        let entry = (kind, if on_rail { rail_title } else { kind.title() });
+        if !used.contains(&entry) {
+            used.push(entry);
+        }
+        jumper_bar(d, kind, p(bx, a.1), p(bx, b.1), ink, t.colors && a.4 == "PE");
+        for j in &dots {
+            // A dot wider than the bar where the jumper is plugged: a terminal it only passes has none.
+            d.circle(p(bx, j.1), if kind == JumperKind::Busbar { 1.25 } else { 0.85 }, 0.0, ink, true);
+        }
+        // The number right of the first dot, inside the box (not on its frame).
+        if !on_rail && t.jumper_numbers {
+            d.text(p(bx + 1.5, a.1 + 1.2), name, 1.3, Anchor::Left, VAnchor::Middle, Ink::FrameText);
+        }
+    }
+    // Legend of the kinds of jumpers drawn.
+    let mut lx = x1;
+    for (kind, title) in used.iter().rev() {
+        lx -= title.chars().count() as f32 * 1.1 + 8.0;
+        jumper_bar(d, *kind, p(lx + 1.0, top + 9.0), p(lx + 5.0, top + 9.0), Ink::Line, false);
+        d.text(p(lx + 6.0, top + 9.0), title, 1.8, Anchor::Left, VAnchor::Middle, Ink::Text);
     }
     y += 3.0;
     for n in &notes {
@@ -144,6 +249,79 @@ fn terminal_diagram(d: &mut dyn Draw, t: &PageTable, frame: &PlotFrame) {
         y += 4.5;
     }
     footer(d, t, frame);
+}
+
+/// The designation of a terminal key: `3` of `3@2` (the level is drawn beside it).
+pub(super) fn designation(key: &str) -> &str {
+    key.split_once('@').map_or(key, |(d, _)| d)
+}
+
+/// Colour of a conductor after IEC 60445: L1 brown, L2 black, L3 grey, N blue, PE green
+/// (with yellow dashes drawn over it); others the line colour.
+fn conductor_ink(conductor: &str) -> Ink {
+    match conductor {
+        "L1" => Ink::Color([130, 75, 30]),
+        "L3" => Ink::Color([128, 128, 128]),
+        "N" => Ink::Color([30, 100, 200]),
+        "PE" => Ink::Color([0, 140, 60]),
+        _ => Ink::Line,
+    }
+}
+
+/// Distance between the tracks of the jumpers lying on the terminals (mm).
+const JUMPER_TRACK: f32 = 3.2;
+/// The first track: that far right of the left edge of the boxes (mm).
+const JUMPER_LEFT: f32 = 3.2;
+
+/// The track of every jumper of a terminal diagram page (key `strip/jumper`, the mounting
+/// rail `strip/rail`): the first free one of its strip whose jumpers do not
+/// overlap it, so that jumpers one after the other share a track.
+pub(super) fn jumper_tracks(t: &PageTable) -> std::collections::HashMap<String, usize> {
+    let rail = JumperKind::RAIL;
+    // key -> (strip, first row, last row)
+    let mut spans: Vec<(String, String, usize, usize)> = Vec::new();
+    for (ri, row) in t.rows.iter().enumerate() {
+        let target = t.targets.get(ri).copied().flatten();
+        let jumper = cell(row, 3);
+        if target.is_none() && !jumper.is_empty() {
+            continue;
+        }
+        let key = if cell(row, 9) == rail { format!("{}/{rail}", cell(row, 0)) } else if jumper.is_empty() { continue } else { format!("{}/{jumper}", cell(row, 0)) };
+        match spans.iter_mut().find(|s| s.0 == key) {
+            Some(s) => s.3 = ri,
+            None => spans.push((key, cell(row, 0).to_string(), ri, ri)),
+        }
+    }
+    let mut out = std::collections::HashMap::new();
+    let mut placed: Vec<(String, usize, usize, usize)> = Vec::new();
+    for (key, strip, a, b) in spans {
+        let track = (0..).find(|k| !placed.iter().any(|(s, x, y, tk)| *s == strip && tk == k && a <= *y && *x <= b)).unwrap_or(0);
+        placed.push((strip, a, b, track));
+        out.insert(key, track);
+    }
+    out
+}
+
+/// The bar of a jumper from `a` to `b` as its kind looks. Kinds of jumpers by their
+/// shape, black as printed: a busbar (and the mounting rail) a
+/// thick bar, a plug-in jumper a bar with its teeth, a saddle jumper a double bar, a wire
+/// jumper a dashed wire; `pe` adds the yellow dashes of a PE conductor in colours.
+fn jumper_bar(d: &mut dyn Draw, kind: JumperKind, a: P, b: P, ink: Ink, pe: bool) {
+    if pe {
+        jumper_bar(d, kind, a, b, ink, false);
+        d.line(a, b, SYMBOL_W * 2.0, Ink::Color([230, 200, 0]), true);
+        return;
+    }
+    match kind {
+        JumperKind::Busbar => d.line(a, b, SYMBOL_W * 6.0, ink, false),
+        JumperKind::PlugIn => d.line(a, b, SYMBOL_W * 2.5, ink, false),
+        JumperKind::Saddle => {
+            let off = if (b.x - a.x).abs() > (b.y - a.y).abs() { p(0.0, 0.6) } else { p(0.6, 0.0) };
+            d.line(p(a.x - off.x, a.y - off.y), p(b.x - off.x, b.y - off.y), SYMBOL_W * 1.5, ink, false);
+            d.line(p(a.x + off.x, a.y + off.y), p(b.x + off.x, b.y + off.y), SYMBOL_W * 1.5, ink, false);
+        }
+        JumperKind::Wire => d.line(a, b, SYMBOL_W * 1.5, ink, true),
+    }
 }
 
 /// Rows of the cable diagram (columns: cable, core, from, to, potential, wire number,
@@ -320,7 +498,7 @@ fn footer(d: &mut dyn Draw, t: &PageTable, frame: &PlotFrame) {
     } else if t.continued {
         Some(tr("Continued on the next page").to_string())
     } else if t.more > 0 {
-        Some(tr_fmt!("… {} more rows – see Reports window / CSV export", t.more))
+        Some(tr_fmt!("… {} more rows: Page properties › Continue on following pages", t.more))
     } else {
         None
     };

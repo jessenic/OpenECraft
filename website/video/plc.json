@@ -1,0 +1,6 @@
+{
+  "hook": "A PLC program, running in the schematic.",
+  "start": "Start the conveyor. The input Motor running turns on, and a part travels along the belt.",
+  "sensor": "It reaches the proximity switch. Part present is true, and the program fires the ejector valve.",
+  "end": "Open E Craft. Free, open source, and it runs in your browser."
+}

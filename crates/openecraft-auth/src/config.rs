@@ -10,10 +10,12 @@
 //!   "groups": [{ "name": "Wiring", "description": "Panel shop", "members": ["anna", "bob"] }],
 //!   "roles": [{ "name": "checker", "rights": ["view", "review"] }],
 //!   "grants": [{ "subject": { "group": "corp:Engineering" }, "role": "editor", "scope": "Plant*" },
-//!              { "subject": { "group": "corp:Contractors" }, "role": "editor", "scope": "Secret*", "deny": true }]
+//!              { "subject": { "group": "corp:Contractors" }, "role": "editor", "scope": "Secret*", "deny": true }],
+//!   "cloudflare_access": { "id": "cf", "team_domain": "yourteam.cloudflareaccess.com", "audience": ["<AUD tag>"], "groups_claim": "groups" }
 //! }
 //! ```
 
+use crate::cloudflare::CloudflareAccess;
 use crate::directory::Directory;
 use openecraft_parts::access::{Group, Policy, Right, Settings};
 use serde::{Deserialize, Serialize};
@@ -42,6 +44,10 @@ pub struct AccessConfig<R: Right> {
     /// options can override it).
     #[serde(skip_serializing_if = "is_true")]
     pub dashboard: bool,
+    /// The Access application in front of the server: requests with its token are
+    /// made by the user it names.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub cloudflare_access: Option<CloudflareAccess>,
 }
 
 fn is_true(b: &bool) -> bool {
@@ -50,7 +56,15 @@ fn is_true(b: &bool) -> bool {
 
 impl<R: Right> Default for AccessConfig<R> {
     fn default() -> Self {
-        AccessConfig { directories: Vec::new(), groups: Vec::new(), policy: Policy::default(), registration: false, registration_approval: true, dashboard: true }
+        AccessConfig {
+            directories: Vec::new(),
+            groups: Vec::new(),
+            policy: Policy::default(),
+            registration: false,
+            registration_approval: true,
+            dashboard: true,
+            cloudflare_access: None,
+        }
     }
 }
 
@@ -58,8 +72,20 @@ impl<R: Right> AccessConfig<R> {
     pub fn check(&self) -> Result<(), String> {
         self.policy.validate()?;
         check_directories(&self.directories)?;
+        if let Some(cf) = &self.cloudflare_access {
+            cf.check()?;
+            check_access_id(&self.directories, cf)?;
+        }
         check_groups(&self.groups)
     }
+}
+
+/// Directory users and Cloudflare Access users never share a provider id.
+fn check_access_id(directories: &[Directory], cf: &CloudflareAccess) -> Result<(), String> {
+    if directories.iter().any(|d| d.id.trim().eq_ignore_ascii_case(cf.id.trim())) {
+        return Err(format!("cloudflare_access: the id '{}' is the id of a directory", cf.id.trim()));
+    }
+    Ok(())
 }
 
 /// Directories are complete and their ids unique.
@@ -139,6 +165,9 @@ impl<R: Right> AccessFile<R> {
     /// Replaces the directories (checked) and stores them.
     pub fn set_directories(&mut self, directories: Vec<Directory>) -> Result<(), String> {
         check_directories(&directories)?;
+        if let Some(cf) = &self.config.cloudflare_access {
+            check_access_id(&directories, cf)?;
+        }
         self.config.directories = directories;
         self.save().map_err(|e| format!("cannot store the access settings: {e}"))
     }

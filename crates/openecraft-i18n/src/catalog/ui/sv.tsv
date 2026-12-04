@@ -109,6 +109,7 @@ Place by clicking into the view	Placera genom att klicka i vyn
 Placing	Placering
 Prices / other	Priser / övrigt
 Rear	Bak
+Remember sign-in	Kom ihåg inloggning
 Remove all	Ta bort alla
 Remove picture	Ta bort bild
 Remove screenshot	Ta bort skärmbilden
@@ -127,6 +128,7 @@ Save screenshot…	Spara skärmbilden…
 Save the file	Spara filen
 Saved part {}	Artikel {} sparad
 Saved the library {}	Biblioteket {} har sparats
+Saves the sign-in securely for this Windows user; OpenECraft, the command line and MCP use it. Signing out removes it.	Sparar inloggningen säkert för den här Windows-användaren; OpenECraft, kommandoraden och MCP använder den. Utloggning tar bort den.
 Saving favorites…	Sparar favoriter…
 Saving {}…	Sparar {}…
 Scale ×	Skala ×
@@ -139,6 +141,7 @@ Select a row, then click into the view to place it.	Välj en rad och klicka seda
 Server revision	Serverrevision
 Show everything (Home)	Visa allt (Home)
 Signing out…	Loggar ut…
+Signs in with Cloudflare Access in the web browser and saves the sign-in for this Windows user; OpenECraft, the command line and MCP use it. Signing out removes it.	Loggar in med Cloudflare Access i webbläsaren och sparar inloggningen för den här Windows-användaren; OpenECraft, kommandoraden och MCP använder den. Utloggning tar bort den.
 Smallest conductor the clamp takes (0: not known)	Minsta ledare som klämman tar (0: okänt)
 Stands on the floor of a room	Står på golvet i ett rum
 Stands on the floor of a room, like pumps, tanks and compressors	Står på golvet i ett rum, som pumpar, tankar och kompressorer

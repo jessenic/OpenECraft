@@ -133,6 +133,30 @@ Klasse (Eigenschaft `device.letter_class`), ein Benutzersymbol oder die Produktg
 ihres Artikels; die Prüfung meldet ein Betriebsmittel einer Klasse, die das Projekt
 nicht kennt.
 
+Ein **Gerätemodell** sagt der Simulation, was ein platziertes Symbol in der Schaltung
+ist: die Pfade zwischen seinen Anschlüssen (Kontakte, Verbraucher, Quellen) und was sein
+Betriebsmittel bewegt. Es ist eine Funktion vom platzierten Symbol zu seiner `Shape`,
+`None` für ein Symbol, das es nicht kennt:
+
+```rust
+use openecraft_api::DeviceModel;
+use openecraft_core::parts::FnKind;
+use openecraft_core::simulation::{Drive, Path, Shape};
+
+reg.device_model(DeviceModel::new("beacons", "Beacons of company X", |_, symbol, _| {
+    let lamp = Shape::new(FnKind::Signal, vec![Path::Load { a: 0, b: 1 }], Drive::None);
+    (symbol.sym == "x_beacon").then(|| Shape { power: Some(12.0), voltage: Some(24.0), ..lamp })
+}));
+```
+
+Die Simulation fragt das zuletzt registrierte Modell zuerst, sodass ein Plugin ersetzen
+kann, was ein eingebautes Modell aus einem Symbol macht (Plugin `simulation`: `contacts`,
+`switches`, `protective_devices`, `loads`, `sources`, `passing_devices`). `power` (W) und
+`voltage` (V) gelten, wo das Projekt keine Daten des Betriebsmittels hat. Das Kommando
+`simulate`, die Prüfung *Simulationsszenarien*, die Berichte der Simulation und das
+Werkzeug `simulation_step` bauen die Schaltung mit den Modellen aller aktivierten
+Plugins.
+
 ## Externe Plugins
 
 Ein externes Plugin ist ein Programm in beliebiger Sprache in einem eigenen Ordner:
@@ -175,13 +199,14 @@ Anfragen enthalten außerdem `project_features`, ein Array, das die Modellunters
 des laufenden Hosts bekannt gibt (`PROJECT_FEATURES` in `openecraft-api`); jedes Merkmal
 ist mit den Daten beschrieben, die es betrifft, zum Beispiel `directional_pin_contacts`,
 `explicit_wire_junctions`, `directed_junction_paths`, `fluid_port_roles`,
-`wire_hide_labels` und `scoped_connections`. Importer können Merkmale verlangen, bevor
+`wire_hide_labels` und `scoped_connections`; mit `simulation_scenarios` hält das Projekt die Szenarien der
+Simulation (`simulation.scenarios`). Importer können Merkmale verlangen, bevor
 sie ein geändertes Projekt zurückgeben; die Verwendung einer getrennten aktualisierten
 CLI gibt einem älteren Editor diese Merkmale nicht.
 
 | Anfrage | Antwort |
 | --- | --- |
-| `{"method": "describe"}` | `{"commands": [{"name", "help", "params": [{"name", "kind", "required", "help"}], "effect"}], "checks": [{"name", "title"}], "reports": [{"name", "title", "keywords": ["…"]}], "exporters": [{"name", "title", "extension", "params"}], "importers": [{"name", "title", "extensions": ["…"], "params", "notes"}], "letter_schemes": [{"name", "title", "description", "codes": {"<class>": "QA\|FC"}, "classes": {"<class>": "<title>"}, "one_letter"}], "prompts": [{"name", "title", "help", "params"}]}` (alle Listen optional, `params` von Exportern und `keywords` von Berichten ebenfalls; `notes` eines Importers ist `true`, wenn das Plugin `import_notes` beantwortet; Schemata von Kennbuchstaben sind nur Daten, es folgt keine Anfrage) |
+| `{"method": "describe"}` | `{"commands": [{"name", "help", "params": [{"name", "kind", "required", "help"}], "effect"}], "checks": [{"name", "title"}], "reports": [{"name", "title", "keywords": ["…"]}], "exporters": [{"name", "title", "extension", "params"}], "importers": [{"name", "title", "extensions": ["…"], "params", "notes"}], "letter_schemes": [{"name", "title", "description", "codes": {"<class>": "QA\|FC"}, "classes": {"<class>": "<title>"}, "one_letter"}], "prompts": [{"name", "title", "help", "params"}], "device_models": [{"name", "title", "symbols": ["…"], "kind", "drive", "latching", "paths": [{"type", "a", "b"}], "power", "voltage"}]}` (alle Listen optional, `params` von Exportern und `keywords` von Berichten ebenfalls; `notes` eines Importers ist `true`, wenn das Plugin `import_notes` beantwortet; Schemata von Kennbuchstaben sind nur Daten, es folgt keine Anfrage) |
 | `{"method": "command", "name", "params": {…}, "project": {…}}` | `{"result": <any JSON>, "project": {…}}` – `project` nur, wenn der Befehl es geändert hat |
 | `{"method": "check", "name", "project"}` | `{"issues": [{"severity": "error" \| "warning" \| "info", "message", "page": <page index>, "item": <item id>}]}` – `page` / `item` optional; `page` allein zeigt auf die Seite, eine Seite, die das Projekt nicht hat, auf nichts |
 | `{"method": "report", "name", "project"}` | `{"headers": ["…"], "rows": [["…"]], "targets": [{"page": <page index>, "item": <item id>}]}` – `targets` optional, eines je Zeile (`null`: keines): wohin die Zeile führt, ein Link auf der Auswertungsseite und im PDF; `item` optional, eine Seite, die das Projekt nicht hat, führt nirgendwohin |
@@ -192,6 +217,20 @@ CLI gibt einem älteren Editor diese Merkmale nicht.
 
 Parameterarten: `str`, `int`, `num`, `bool`, `ids` (Liste von Element-IDs), `points`
 (Liste von `[x, y]` in mm), `object` (JSON-Objekt). `required` ist standardmäßig `true`.
+
+Ein Gerätemodell aus `device_models` besteht aus Daten: den `symbols` (Schlüssel), für
+die es steht, der `kind` der Funktion wie in den Artikeln (`Coil`, `Signal`, `No`, …),
+dem `drive` (`none`, `hand`, `sensor`, `overload`, `protection` oder `coil`: seine
+Verbraucher sind die Spule, die das Betriebsmittel bewegt), `latching` für ein von Hand
+betätigtes Betriebsmittel, das bleibt, wohin es gestellt wurde, und den `paths` zwischen
+Anschlüssen, jeweils über Index oder Bezeichnung angegeben:
+`{"type": "pole", "a": "13", "b": "14", "closes": true}` (ein Kontakt, geschlossen,
+solange das Betriebsmittel ein ist, mit `"closes": false`, solange es aus ist),
+`{"type": "link", "a", "b"}` (immer leitend), `{"type": "load", "a", "b"}`,
+`{"type": "source", "plus", "minus"}` und `{"type": "diode", "anode", "cathode"}` (nur
+von der Anode zur Kathode leitend). `power` (W) und `voltage` (V) gelten, wo das
+Projekt keine Daten des Betriebsmittels hat. Ein Symbol, dessen Anschlüsse das Modell
+nicht findet, bleibt den anderen Modellen überlassen; es folgt keine Anfrage.
 
 Ein Befehl, der mit einem Fehler antwortet, lässt das Projekt unverändert, auch im
 Editor und im MCP-Server.

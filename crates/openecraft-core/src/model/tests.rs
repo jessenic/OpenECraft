@@ -95,3 +95,13 @@ fn next_tag_skips_unplaced_devices() {
     assert_eq!(prj.next_tag("", "K"), "-K4");
     assert_eq!(prj.next_tag("", "X"), "-X2");
 }
+
+#[test]
+fn fuse_overview_pages_of_the_import_open_as_the_distribution_board_overview() {
+    let mut page = Page::new(1, "S1", "", PageKind::Report(ReportKind::DeviceList.into()));
+    page.kind = PageKind::Report(ReportId::new("fuse_overview"));
+    let json = serde_json::to_string(&page).unwrap();
+    let back: Page = serde_json::from_str(&json).unwrap();
+    assert_eq!(back.kind, PageKind::Report(ReportKind::BoardOverview.into()));
+    assert_eq!(ReportId::new("fuse_overview").builtin(), Some(ReportKind::BoardOverview));
+}

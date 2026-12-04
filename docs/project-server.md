@@ -76,6 +76,11 @@ As a container: `docker run -d -p 127.0.0.1:8091:8091 -e OPENECRAFT_PROJECT_TOKE
   machines, e.g. with [Caddy](https://caddyserver.com/), which fetches the certificate:
   `caddy reverse-proxy --from projects.example.com --to 127.0.0.1:8091`. The editor
   then uses `https://projects.example.com`.
+- Behind a reverse proxy that sends the whole address on, such as a Cloudflare Tunnel
+  with `https://example.com/projects`, start the server with `--base-path /projects`
+  (`OPENECRAFT_PROJECT_BASE_PATH`, `base_path` in the configuration file): it answers
+  under the path and still at the root; the editor then uses
+  `https://example.com/projects`.
 - **User accounts** (`users.json` in the data directory, Argon2 password hashes):
   viewers open projects read-only, reviewers also save comments, markup and approvals,
   editors lock, change, save and create projects, project managers also delete

@@ -23,16 +23,22 @@
 9 · Electrical room	9 · Locale elettrico
 A device tag must not be empty	La sigla del dispositivo non deve essere vuota
 A letter code has the letters A to Z only: {}	Un codice letterale contiene solo le lettere dalla A alla Z: {}
+A name expected at the end of the program	È atteso un nome alla fine del programma
+A name expected instead of {}	È atteso un nome al posto di {}
 A pipe run turns at right angles	Un percorso tubazioni gira ad angolo retto
 A plot boundary has at least three corners	Un confine del lotto ha almeno tre vertici
 A port cannot be connected to itself	Una porta non può essere collegata a se stessa
 A room goes before or after another room	Un locale va prima o dopo un altro locale
 A room needs at least four walls	Un locale richiede almeno quattro pareti
+A save of this project was stopped before it was finished. Open the project once in the desktop program, which finishes the save, then open it here again.	Un salvataggio di questo progetto è stato interrotto prima di essere completato. Apri il progetto una volta nel programma desktop, che completa il salvataggio, poi riaprilo qui.
 A section number consists of letters and digits and does not start with 0	Un numero di sezione è composto da lettere e cifre e non inizia con 0
 A section number must not be empty or contain a dot	Un numero di sezione non può essere vuoto né contenere un punto
 A three-phase motor in both directions with interlocked contactors: power and control circuit sized from the motor power, optional report pages	Un motore trifase nei due sensi di rotazione con contattori interbloccati: circuito di potenza e di comando dimensionati in base alla potenza del motore, pagine di report opzionali
 A three-phase motor started in star and run in delta: power and control circuit sized from the motor power, optional report pages	Un motore trifase avviato a stella e in marcia a triangolo: circuito di potenza e di comando dimensionati in base alla potenza del motore, pagine di report opzionali
 A three-phase motor switched on directly: power and control circuit sized from the motor power, optional terminal diagram, connection list, device list and bill of materials	Un motore trifase ad avviamento diretto: circuito di potenza e di comando dimensionati in base alla potenza del motore, schema morsetti, lista collegamenti, lista dispositivi e distinta base opzionali
+A value expected at the end of the program	È atteso un valore alla fine del programma
+A value expected instead of {}	È atteso un valore al posto di {}
+A whole number expected instead of {}	È atteso un numero intero al posto di {}
 A0 landscape	A0 orizzontale
 A1 landscape	A1 orizzontale
 A2 landscape	A2 orizzontale
@@ -70,6 +76,7 @@ All symbols of the library instead of those the project uses	Tutti i simboli del
 Ammeter	Amperometro
 Ammeter, reactive current	Amperometro, corrente reattiva
 Ampere-hour meter	Contatore di amperora
+An address expected instead of {}	È atteso un indirizzo al posto di {}
 An option cannot hide all pages	Un'opzione non può nascondere tutte le pagine
 Analog input module	Modulo di ingressi analogici
 Analog output module	Modulo di uscite analogiche
@@ -84,6 +91,7 @@ Approvals	Omologazioni
 Approved by	Approvato da
 Arms {} and {}	Bracci {} e {}
 Asset number	Numero cespite
+Assumed	Ipotizzato
 Author of the last revision	Autore dell'ultima revisione
 Autotransformer 1-phase	Autotrasformatore monofase
 Autotransformer 1-phase, adjustable	Autotrasformatore monofase, regolabile
@@ -123,6 +131,7 @@ Bonding conductor {} refers to the unknown bonding point {}	Il conduttore equipo
 Bonding conductor {} – {} has no cross-section	Il conduttore equipotenziale {} – {} non ha sezione
 Bonding conductor {} – {} has {} mm², at least {} mm² are required	Il conduttore equipotenziale {} – {} ha {} mm², sono richiesti almeno {} mm²
 Both ends	Entrambe le estremità
+Bounce time	Tempo di rimbalzo
 Brake (electromagnetic)	Freno (elettromagnetico)
 Brake torque	Coppia frenante
 Brake voltage	Tensione del freno
@@ -194,6 +203,8 @@ Cam switch NC	Interruttore a camma NC
 Cam switch NO	Interruttore a camma NA
 Cannot delete {}: {}	Impossibile eliminare {}: {}
 Cannot read the DWG file: {}	Impossibile leggere il file DWG: {}
+Cannot read the position switch: {}	Impossibile leggere l'interruttore di posizione: {}
+Cannot read the simulation step: {}	Impossibile leggere il passo di simulazione: {}
 Capacitive sensor, 2-wire	Sensore capacitivo, 2 fili
 Capacitive sensor, 3-wire	Sensore capacitivo, 3 fili
 Capacitor	Condensatore
@@ -236,6 +247,7 @@ Circuit breaker 3-pole QF (GB)	Interruttore automatico tripolare QF (GB)
 Circuit breaker 3-pole QF (GOST)	Interruttore automatico tripolare QF (GOST)
 Circuit breaker 3-pole, thermal-magnetic	Interruttore automatico tripolare, magnetotermico
 Circuit breaker 4-pole	Interruttore automatico 4 poli
+Circuit breakers, fuses, disconnectors and overload relays	Interruttori automatici, fusibili, sezionatori e relè di sovraccarico
 Circuit diagrams	Schemi elettrici
 Circuits, protective devices, switches and terminals labelled	Circuiti, dispositivi di protezione, interruttori e morsetti identificati
 Circular milling	Fresatura circolare
@@ -248,6 +260,7 @@ Clutch (electromagnetic)	Frizione (elettromagnetica)
 Coil and timing	Bobina e temporizzazione
 Coil voltage type	Tipo di tensione della bobina
 Coils / Relays	Bobine / relè
+Coils, valves, lamps, heaters and motors	Bobine, valvole, lampade, riscaldatori e motori
 Collision	Collisione
 Column Segment is missing	Manca la colonna Segment
 Column {} cannot be changed	La colonna {} non può essere modificata
@@ -289,6 +302,7 @@ Contactor main contacts KM (GB)	Contatti principali contattore KM (GB)
 Contactor main contacts KM (GOST)	Contatti principali contattore KM (GOST)
 Contactor main contacts MC (JIS)	Contatti principali contattore MC (JIS)
 Contacts	Contatti
+Contacts of relays, contactors and timers	Contatti di relè, contattori e temporizzatori
 Contents	Contenuto
 Continued on the next page	Continua alla pagina successiva
 Contour milling	Fresatura di contorno
@@ -401,6 +415,7 @@ Device group {}: {} is not a valve	Gruppo di dispositivi {}: {} non è una valvo
 Device group {}: {} is not in the schematic	Gruppo di dispositivi {}: {} non è nello schema
 Device list	Lista dispositivi
 Device marker	Targhetta dispositivo
+Device model {}: the symbols or the paths are missing	Modello di dispositivo {}: mancano i simboli o i percorsi
 Device tag {} must not contain blanks or the separators ; | ,	La sigla {} non deve contenere spazi né i separatori ; | ,
 Device tag {} must start with -, = or +	La sigla {} deve iniziare con -, = o +
 Device {} already exists	Il dispositivo {} esiste già
@@ -417,6 +432,7 @@ Digital input / output module	Modulo di ingressi / uscite digitali
 Digital input module	Modulo di ingressi digitali
 Digital output module	Modulo di uscite digitali
 Dimmer (installation)	Dimmer (installazione)
+Diodes and LEDs	Diodi e LED
 Directional valve	Valvola distributrice
 Disconnect switch 3-pole (NFPA)	Sezionatore 3 poli (NFPA)
 Disconnect terminal	Morsetto sezionabile
@@ -942,6 +958,7 @@ Medium voltage switchgear	Quadro di media tensione
 Message levels	Livelli dei messaggi
 Metal cable carrier	Supporto portacavi metallico
 Meter	Strumento di misura
+Meters, current transformers and drives in the main circuit	Strumenti di misura, trasformatori di corrente e azionamenti nel circuito di potenza
 Minimum ambient temperature	Temperatura ambiente minima
 Minimum bending radius	Raggio di curvatura minimo
 Minimum clearance	Distanza minima
@@ -954,6 +971,8 @@ Moisture	Umidità
 Moment of inertia	Momento d'inerzia
 Monitoring and protection	Monitoraggio e protezione
 Motion detector	Rilevatore di movimento
+Motion {} of the simulation: no device {} in the circuit	Movimento {} della simulazione: nessun dispositivo {} nel circuito
+Motion {} of the simulation: nothing moves it	Movimento {} della simulazione: nulla lo muove
 Motor (NFPA)	Motore (NFPA)
 Motor (single-line)	Motore (unifilare)
 Motor 1-phase	Motore monofase
@@ -1041,7 +1060,6 @@ No option {}	Nessuna opzione {}
 No page or page item with id {}	Nessuna pagina o elemento di pagina con ID {}
 No page with id {}	Nessuna pagina con ID {}
 No plugs	Nessun connettore
-No report block {}	Nessun blocco di report {}
 No routed wire, cable or tube {}	Nessun conduttore, cavo o tubo posato {}
 No segment template named {}	Nessun modello di segmento denominato {}
 No subproject {}	Nessun sottoprogetto {}
@@ -1076,6 +1094,7 @@ Not a valid JSON file: {}	Non è un file JSON valido: {}
 Not a valid KiCad file (line {})	Non è un file KiCad valido (riga {})
 Not a valid project file: {}	Non è un file di progetto valido: {}
 Not a valid property library: {}	Non è una libreria di proprietà valida: {}
+Not actuated	Non azionato
 Not an Excel workbook (.xlsx)	Non è una cartella di lavoro Excel (.xlsx)
 Not connected	Non collegato
 Not in the single-line diagram	Non nello schema unifilare
@@ -1183,6 +1202,7 @@ PLC global variable list for Beckhoff TwinCAT 3 (TcGVL)	Elenco delle variabili g
 PLC global variables (IEC 61131-3)	Variabili globali PLC (IEC 61131-3)
 PLC hardware	Hardware PLC
 PLC hardware (AutomationML)	Hardware PLC (AutomationML)
+PLC program, line {}: {}	Programma PLC, riga {}: {}
 PLC symbol table (CSV)	Tabella dei simboli PLC (CSV)
 PLC symbol table for Siemens STEP 7 classic (SDF)	Tabella dei simboli PLC per Siemens STEP 7 classic (SDF)
 PLC tag table for Siemens TIA Portal (Excel)	Tabella delle variabili PLC per Siemens TIA Portal (Excel)
@@ -1208,7 +1228,6 @@ Page {}: its enclosure no longer exists	Pagina {}: il relativo armadio non esist
 Page {}: mounting layout pages stay in the main project	Pagina {}: le pagine del layout di montaggio restano nel progetto principale
 Page {}: unknown symbol {}	Pagina {}: simbolo sconosciuto {}
 Pages of subproject {} cannot be taken out again	Le pagine del sottoprogetto {} non possono essere estratte di nuovo
-Pages: names and ranges, e.g. 1-3, 5 (default: all pages)	Pagine: nomi e intervalli, ad es. 1-3, 5 (predefinito: tutte le pagine)
 Panel 1	Quadro 1
 Panel 2	Quadro 2
 Panel layout in 3D (IFC)	Layout del quadro in 3D (IFC)
@@ -1317,6 +1336,7 @@ Power factor meter	Cosfimetro
 Power loss (W)	Potenza dissipata (W)
 Power module	Modulo di alimentazione
 Power supplies, transformers	Alimentatori, trasformatori
+Power supplies, transformers and batteries	Alimentatori, trasformatori e batterie
 Power supply	Alimentazione
 Power supply AC/DC	Alimentatore AC/DC
 Power supply and transformers	Alimentazione e trasformatori
@@ -1400,6 +1420,7 @@ Push button NO SB (GOST)	Pulsante NA SB (GOST)
 Push button NO, latching	Pulsante NA, con ritenuta
 Push button with key NC, latching	Pulsante con chiave NC, con ritenuta
 Push button with key NO, latching	Pulsante con chiave NA, con ritenuta
+Push buttons, switches and sensors	Pulsanti, interruttori e sensori
 Pushbutton NC	Pulsante NC
 Pushbutton NO	Pulsante NA
 Pyramid roof	Tetto a piramide
@@ -1497,9 +1518,10 @@ Rule {}: no macro {}	Regola {}: nessuna macro {}
 Rule {}: {}	Regola {}: {}
 Rule {}: {} has no variant {}	Regola {}: {} non ha la variante {}
 Rule {}: {} is no page macro	Regola {}: {} non è una macro di pagina
+Run-up time	Tempo di avviamento
 SELV, PELV, Electrical separation or none	SELV, PELV, Separazione elettrica o nessuna
 SVG image (one page)	Immagine SVG (una pagina)
-Saddle jumper	Ponticello a innesto
+Saddle jumper	Ponticello a sella
 Safe torque off (STO)	Safe Torque Off (STO)
 Safety	Sicurezza
 Safety and security	Sicurezza e protezione
@@ -1521,6 +1543,8 @@ Scale of the floor plans, 1 : n (default: what a text of the sheet says, such as
 Scale sheets whose drawing is larger than the drawing area of the page down to fit	Ridurre i fogli il cui disegno è più grande dell'area di disegno della pagina in modo che vi entrino
 Scaling maximum	Scalatura massimo
 Scaling minimum	Scalatura minimo
+Scenario	Scenario
+Scenario step	Passo dello scenario
 Schematic (multi-line)	Schema (multifilare)
 Schematic A4 portrait	Schema A4 verticale
 Second end only	Solo seconda estremità
@@ -1594,6 +1618,23 @@ Signal range	Campo del segnale
 Signed by	Firmato da
 Signed on	Firmato il
 Silencer	Silenziatore
+Simulation {}, step {}: the current of {} is {} A, expected less than {} A	Simulazione {}, passo {}: la corrente di {} è {} A, attesi meno di {} A
+Simulation {}, step {}: the current of {} is {} A, expected more than {} A	Simulazione {}, passo {}: la corrente di {} è {} A, attesi più di {} A
+Simulation {}, step {}: the power of {} is {} W, expected less than {} W	Simulazione {}, passo {}: la potenza di {} è {} W, attesi meno di {} W
+Simulation {}, step {}: the power of {} is {} W, expected more than {} W	Simulazione {}, passo {}: la potenza di {} è {} W, attesi più di {} W
+Simulation {}, step {}: the voltage of {} is {} V, expected less than {} V	Simulazione {}, passo {}: la tensione di {} è {} V, attesi meno di {} V
+Simulation {}, step {}: the voltage of {} is {} V, expected more than {} V	Simulazione {}, passo {}: la tensione di {} è {} V, attesi più di {} V
+Simulation {}, step {}: {} cannot be operated by hand	Simulazione {}, passo {}: {} non può essere azionato a mano
+Simulation {}, step {}: {} does not turn forward	Simulazione {}, passo {}: {} non ruota in marcia avanti
+Simulation {}, step {}: {} does not turn in reverse	Simulazione {}, passo {}: {} non ruota in marcia indietro
+Simulation {}, step {}: {} does not work, expected to work	Simulazione {}, passo {}: {} non funziona, ma dovrebbe funzionare
+Simulation {}, step {}: {} is not a device of the circuit	Simulazione {}, passo {}: {} non è un dispositivo del circuito
+Simulation {}, step {}: {} is off, expected on	Simulazione {}, passo {}: {} è disattivato, atteso attivato
+Simulation {}, step {}: {} is on, expected off	Simulazione {}, passo {}: {} è attivato, atteso disattivato
+Simulation {}, step {}: {} is {}, expected less than {}	Simulazione {}, passo {}: {} è {}, atteso meno di {}
+Simulation {}, step {}: {} is {}, expected more than {}	Simulazione {}, passo {}: {} è {}, atteso più di {}
+Simulation {}, step {}: {} is {}, expected {}	Simulazione {}, passo {}: {} è {}, atteso {}
+Simulation {}, step {}: {} works, expected not to work	Simulazione {}, passo {}: {} funziona, ma non dovrebbe funzionare
 Single, free-standing	Singolo, autoportante
 Single, wall mounted	Singolo, montaggio a parete
 Single-line / overview	Unifilare / panoramica
@@ -1716,6 +1757,7 @@ Tap	Maschio
 Tapped hole	Foro filettato
 Tapping	Filettatura
 Target	Destinazione
+Technical characteristics	Caratteristiche tecniche
 Temperature	Temperatura
 Temperature controller	Termoregolatore
 Temperature range	Campo di temperatura
@@ -1746,6 +1788,7 @@ The DXF file contains nothing that can be imported	Il file DXF non contiene null
 The FreeCAD document has no devices of OpenECraft (objects with the property OEC_Tag)	Il documento FreeCAD non contiene dispositivi di OpenECraft (oggetti con la proprietà OEC_Tag)
 The KiCad symbol library has no symbols	La libreria di simboli KiCad non contiene simboli
 The PDF has no pages that can be read	Il PDF non ha pagine leggibili
+The PLC has no input or output {}	Il PLC non ha alcun ingresso o uscita {}
 The SolidCraft design has no bodies	Il progetto SolidCraft non contiene corpi
 The SolidCraft design is damaged	Il progetto SolidCraft è danneggiato
 The SolidCraft design was saved without its model: save it in SolidCraft with the model cache	Il progetto SolidCraft è stato salvato senza il suo modello: salvarlo in SolidCraft con la cache del modello
@@ -1760,6 +1803,7 @@ The board has no outline on the layer Edge.Cuts	La scheda non ha un contorno sul
 The cabinet line-up in its room: L-shaped floor plan, inner wall, door and window, the line-up at its place, a mounting rail with a socket outlet on a wall, a wall-mounted emergency light and a cable tray under the ceiling.	Gli armadi affiancati nel loro locale: pianta a L, parete interna, porta e finestra, gli armadi al loro posto, una guida con una presa su una parete, una lampada di emergenza a parete e una passerella portacavi sotto il soffitto.
 The cable of {} needs at least {} cores	Il cavo di {} richiede almeno {} anime
 The codes set class by class for this project; a project template passes them on	I codici impostati classe per classe per questo progetto; un modello di progetto li trasmette
+The comment does not end	Il commento non termina
 The configuration is not a JSON object	La configurazione non è un oggetto JSON
 The conveyor after its first release: a released and locked revision, changes marked since, review comments with redlining, a change request, revision B in the approval workflow and a baseline to compare with.	Il nastro trasportatore dopo il primo rilascio: una revisione rilasciata e bloccata, le modifiche marcate da allora, commenti di verifica con annotazioni in rosso, una richiesta di modifica, la revisione B nel flusso di approvazione e una baseline da confrontare.
 The coordinates of the reference point must be numbers	Le coordinate del punto di riferimento devono essere numeri
@@ -1773,6 +1817,7 @@ The file is empty	Il file è vuoto
 The file was written by a newer version (format {}): data this version does not know is lost when saving	Il file è stato scritto da una versione più recente (formato {}): i dati che questa versione non conosce vanno persi al salvataggio
 The file was written by a newer version of OpenECraft (format {}) that this version cannot read. Update OpenECraft to open it. ({})	Il file è stato scritto da una versione più recente di OpenECraft (formato {}) che questa versione non può leggere. Aggiornare OpenECraft per aprirlo. ({})
 The first column must be Key	La prima colonna deve essere Key
+The first value of a variable has to be a constant	Il valore iniziale di una variabile deve essere una costante
 The folder {} already holds the project {}: a split project needs a folder of its own	La cartella {} contiene già il progetto {}: un progetto suddiviso richiede una cartella propria
 The folder {} holds files that belong to no project ({}): a split project needs a folder of its own	La cartella {} contiene file che non appartengono a nessun progetto ({}): un progetto suddiviso richiede una cartella propria
 The formula ends too early	La formula termina troppo presto
@@ -1784,6 +1829,7 @@ The last page cannot be deleted	L'ultima pagina non può essere eliminata
 The letter code scheme needs a name	Lo schema di codici letterali richiede un nome
 The levels of multi-level terminals: terminals with the same number were put on levels in their order	I livelli dei morsetti a più livelli: i morsetti con lo stesso numero sono stati messi su livelli nel loro ordine
 The library holds {} macros; name one	La libreria contiene {} macro; indicarne una
+The loop does not end within a cycle	Il loop non termina entro un ciclo
 The macro box has no items left	Il riquadro macro non ha più elementi
 The netlist has no component {} with connected pins	La netlist non ha alcun componente {} con pin collegati
 The netlist has no connectors (references J, P, X, CN, TB): name the components whose pins are the connections of the board	La netlist non ha connettori (riferimenti J, P, X, CN, TB): indicare i componenti i cui pin sono le connessioni della scheda
@@ -1915,10 +1961,11 @@ UL listed	Certificato UL
 UV resistant	Resistente ai raggi UV
 Unbalance {} %	Squilibrio {} %
 Undervoltage relay	Relè di minima tensione
+Unexpected {}	Inatteso: {}
 Unit of measurement	Unità di misura
 Unit price	Prezzo unitario
 Unknown cable {}	Cavo sconosciuto {}
-Unknown device: {}	Dispositivo sconosciuto: {}
+Unknown function {}	Funzione sconosciuta {}
 Unknown function {} in the formula	Funzione {} sconosciuta nella formula
 Unknown job {}	Commessa sconosciuta {}
 Unknown letter-code class: {}	Classe del codice letterale sconosciuta: {}
@@ -1929,6 +1976,8 @@ Unknown object: {}	Oggetto sconosciuto: {}
 Unknown revision	Revisione sconosciuta
 Unknown symbol '{}'	Simbolo sconosciuto '{}'
 Unknown tool {}	Utensile sconosciuto {}
+Unknown type {}	Tipo sconosciuto {}
+Unknown variable {}	Variabile sconosciuta {}
 Unused connection points	Punti di connessione non utilizzati
 Upper limit of the setting range	Limite superiore del campo di regolazione
 Upstream	A monte
@@ -2128,8 +2177,13 @@ yellow	giallo
 {} cannot be removed	{} non può essere rimosso
 {} cannot be renamed	{} non può essere rinominato
 {} differences taken over	{} differenze acquisite
+{} does not take these values	{} non accetta questi valori
+{} does not take {} and {}	{} non accetta {} e {}
 {} duplicate ids renumbered	{} ID duplicati rinumerati
+{} expected at the end of the program	{} è atteso alla fine del programma
+{} expected instead of {}	{} è atteso al posto di {}
 {} fits none of the parts of {}	{} non è compatibile con nessun articolo di {}
+{} found where {} is expected	Trovato {} dove è atteso {}
 {} from above	{} visto dall'alto
 {} from behind	{} visto da dietro
 {} from below	{} visto dal basso
@@ -2139,6 +2193,8 @@ yellow	giallo
 {} frozen routes changed their length	{} percorsi congelati hanno cambiato lunghezza
 {} has no MTTFd, B10d, PL or PFHd	{} non ha né MTTFd, né B10d, né PL, né PFHd
 {} has no door or window {}	{} non ha porta né finestra {}
+{} has no input or output {}	{} non ha alcun ingresso o uscita {}
+{} has no input {}	{} non ha alcun ingresso {}
 {} has nothing to manufacture	{} non ha nulla da produrre
 {} has three phases: it needs a three-phase protective device	{} ha tre fasi: richiede un dispositivo di protezione tripolare
 {} holds an unresolved merge conflict of git: the file was merged as text. Take one version of the file (git checkout --ours or --theirs), then set up the merge driver for split projects (merge_project_file) before merging again	{} contiene un conflitto di merge di git non risolto: il file è stato unito come testo. Prendere una versione del file (git checkout --ours o --theirs), quindi configurare il driver di merge per i progetti suddivisi (merge_project_file) prima di unire di nuovo
@@ -2147,6 +2203,7 @@ yellow	giallo
 {} is a built-in scheme	{} è uno schema predefinito
 {} is a busbar machine and makes no sheets	{} è una macchina per la lavorazione delle barre e non produce lamiere
 {} is above the last step	{} è oltre l'ultimo gradino
+{} is declared twice	{} è dichiarato due volte
 {} is defined twice	{} è definito due volte
 {} is neither the protective device nor a device of the circuit of {}	{} non è né il dispositivo di protezione né un apparecchio del circuito di {}
 {} is no cabinet: only cabinets have mounting planes	{} non è un armadio: solo gli armadi hanno piani di montaggio
@@ -2154,6 +2211,8 @@ yellow	giallo
 {} is not a busbar machine	{} non è una macchina per la lavorazione delle barre
 {} is not a number	{} non è un numero
 {} is not a property of {}	{} non è una proprietà di {}
+{} is not a time	{} non è un tempo
+{} is not a variable for whole numbers	{} non è una variabile per numeri interi
 {} is not an approver of this project	{} non è un approvatore di questo progetto
 {} is not connected to the mains: place it without a protective device	{} non è collegato alla rete: posizionarlo senza dispositivo di protezione
 {} is not placed in the plant layout	{} non è posizionato nel layout dell'impianto
@@ -2183,6 +2242,7 @@ yellow	giallo
 {} single part assignments converted to part lists	{} assegnazioni di singoli articoli convertite in elenchi di articoli
 {} stands outside the plot boundary	{} si trova fuori dal confine del lotto
 {} symbols, {} wires, {} texts / graphics	{} simboli, {} conduttori, {} testi / grafiche
+{} takes {} values	{} accetta {} valori
 {} texts are not translated into {}	{} testi non sono tradotti in {}
 {} unused device data records removed	{} record di dati dei dispositivi inutilizzati rimossi
 {} wiring marks belong to wires that no longer exist	{} contrassegni di cablatura appartengono a conduttori che non esistono più

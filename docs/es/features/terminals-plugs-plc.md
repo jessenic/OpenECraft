@@ -64,7 +64,42 @@ de puente**: puentes enchufables (dato técnico `Jumper`), puentes de silleta
 (`Saddle jumper`) y puentes de cable (cualquier nivel, sin artículo); los puentes
 enchufables y los de silleta deben quedarse en un mismo nivel. Comandos:
 `list_strips`, `get_strip`, `set_terminal`, `set_jumper_kind`, `set_strip`,
-`renumber_strip`.
+`renumber_strip`, `renumber_jumpers`.
+
+**Plano de bornes: cableado, barras, colores.** Junto a todos los dispositivos de su
+potencial, el plano de bornes nombra los dispositivos cableados directamente a cada
+lado con cable y conductor (*Cableado externo*, *Cableado interno*), el conductor (*Tipo
+de conductor*: `L1`, `L2`, `L3`, `N`, `PE`) y el tipo de su puente (*Tipo de puente*, como código: `plug_in`, `saddle`, `wire`, `busbar`, `rail`). El gráfico lee estas columnas; la forma de tabla las omite, salvo que el formulario del informe las nombre; un borne cableado desde un
+interruptor automático recibe el conductor de fase de su polo, y cada N de un interruptor
+diferencial conserva su propio nombre de potencial (`N.FI1`). Los dispositivos nombrados
+son enlaces a su página, en el azul de las referencias cruzadas. Por defecto solo se
+nombran los dispositivos cableados directamente: en las propiedades de la página, *Solo
+los dispositivos cableados directamente* desactivado nombra todos los dispositivos del
+potencial, *Números de los puentes* desactivado oculta los números de los puentes, y con
+la forma gráfica *Conductores en
+los colores de IEC 60445* dibuja L1 marrón, L2 negro, L3 gris, N azul y PE
+verde-amarillo; sin ello todo es negro como impreso y nada se pierde, porque el
+conductor figura en cada borne. Los puentes descansan sobre los bornes, cada tipo
+reconocible por su forma (barra y carril de montaje una barra gruesa, puente enchufable
+una barra, puente de montura una doble barra, puente de cable discontinuo), con una
+leyenda. **Barras**: el tipo de puente *Barra de puenteo* (`set_jumper_kind kind=busbar`)
+es la barra sobre la que van los bornes N o PE de un cuadro – un solo piso, bornes PE
+permitidos, sin artículo de puente; una barra N interrumpida es una barra por tramo.
+Una barra toca cada borne sobre el que descansa: una que pasa un borne que no le pertenece
+la señala la verificación de las regletas; la lista de materiales cuenta su longitud en
+metros (dato técnico `Busbar` del artículo de borne: el artículo de la barra, los anchos
+de los bornes su longitud). *Renumerar puentes 1 … n* en la ventana de la regleta numera
+los puentes en el orden de la regleta desde 1.
+**PE por el carril de montaje** (ventana de la regleta, `set_strip pe_rail=true`): los
+bornes PE de la regleta tocan el carril de montaje y están unidos entre sí y con los de
+las demás regletas así del mismo cuadro (el armario donde están colocadas, si no sus
+identificadores sin el último aspecto de producto: `=HV+HWR-XPE`, `=HV+HWR-X1`: cuadro `=HV+HWR`);
+el plano los nombra *carril de montaje*. La verificación *Conductores en los bornes* da
+una indicación cuando más de un conductor termina en un borne de una borna cuyo artículo
+no dice nada de sus bornes (hace falta un borne con más puntos de conexión, un puente o
+una puntera doble). El símbolo *Borna con cuatro puntos de conexión* tiene dos bornes a
+cada lado: un conductor en cada uno, el plano de bornas nombra los dos conductores de un
+lado.
 
 ## Conectores
 

@@ -107,6 +107,7 @@ pub mod share;
 pub mod sample;
 pub mod solidcraft;
 pub mod shortcircuit;
+pub mod simulation;
 pub mod singleline;
 pub mod sizing;
 pub mod snap_lines;

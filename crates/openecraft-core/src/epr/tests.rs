@@ -155,9 +155,9 @@ fn a_project_becomes_pages_devices_and_connections() {
     assert_eq!((prj.info.name.as_str(), prj.info.creator.as_str()), ("Pumpenhaus", "Planer"));
     assert_eq!(prj.info.properties.get("project.customer").map(String::as_str), Some("Kunde GmbH"));
     assert_eq!(prj.info.properties.get("project.number").map(String::as_str), Some("ZN-1"));
-    // The plant is the function of its pages; the fuse overview is a report page.
+    // The plant is the function of its pages; the fuse overview is the distribution board overview.
     assert_eq!(prj.pages.len(), 2);
-    assert_eq!((prj.pages[1].description.as_str(), prj.pages[1].kind), ("Sicherungsübersicht", PageKind::Report(crate::model::ReportId::new("fuse_overview"))));
+    assert_eq!((prj.pages[1].description.as_str(), prj.pages[1].kind), ("Sicherungsübersicht", PageKind::Report(crate::model::ReportKind::BoardOverview.into())));
     assert_eq!(prj.structures.entries[0].description, "Hauptverteilung");
     let page = &prj.pages[0];
     assert_eq!((page.name.as_str(), page.description.as_str(), page.function.as_str(), page.location.as_str()), ("1", "Steuerung", "HV1", "EG"));

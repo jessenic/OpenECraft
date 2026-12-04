@@ -106,7 +106,7 @@ pub fn parse_power(text: &str) -> Option<f32> {
 }
 
 /// Apparent power of a text in VA ("100 VA", "1.6 kVA").
-fn parse_apparent(text: &str) -> Option<f32> {
+pub(crate) fn parse_apparent(text: &str) -> Option<f32> {
     value_with_unit(text, "kVA").map(|v| v * 1000.0).or_else(|| value_with_unit(text, "VA"))
 }
 
@@ -116,7 +116,7 @@ fn output_voltage(text: &str) -> Option<f32> {
 }
 
 /// Active and apparent power (W, VA) of a mains load.
-fn demand(p: &Part, kind: FnKind, u: f32, three_phase: bool) -> Option<(f32, f32)> {
+pub(crate) fn demand(p: &Part, kind: FnKind, u: f32, three_phase: bool) -> Option<(f32, f32)> {
     let (cos, eta) = match kind {
         FnKind::Motor3 | FnKind::Motor1 | FnKind::SoftStarter => (0.8, 0.85),
         FnKind::FrequencyConverter => (0.95, 0.9),

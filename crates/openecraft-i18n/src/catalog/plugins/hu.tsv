@@ -102,7 +102,6 @@ Cable tag, e.g. -W1	Kábelazonosító, pl. -W1
 Cable type (default: NYM-J for its cores and cross-section)	Kábeltípus (alapértelmezett: NYM-J az ereihez és keresztmetszetéhez)
 Calibrates the time estimate of the machines from the actual times of the production feedback	Kalibrálja a gépek időbecslését a gyártási visszajelzés tényleges idői alapján
 Cannot read the plugin folder {}	A(z) {} bővítménymappa nem olvasható
-Cannot start {}: {}	{} nem indítható: {}
 Card tag, e.g. -A1	Kártyaazonosító, pl. -A1
 Category, e.g. coils, contacts, terminals, plc	Kategória, pl. coils, contacts, terminals, plc
 Centre from the rear wall in mm	Középpont a hátfaltól mm-ben
@@ -172,9 +171,11 @@ Creates or changes a bus system (PROFINET, EtherCAT, …)	Buszrendszert (PROFINE
 Creates or changes a configurator option	Konfigurátoropciót hoz létre vagy módosít
 Creates or changes a fluid device group	Fluid-készülékcsoportot hoz létre vagy módosít
 Creates or changes a formula of the template: a value worked out from the parameters and the formulas before it, filling {NAME}	Létrehozza vagy módosítja a sablon egy képletét: a paraméterekből és az előtte álló képletekből kiszámított érték, amely kitölti a {NAME} helyőrzőt
+Creates or changes a motion of the simulation: something the circuit moves (a cylinder, a slide, a part on a conveyor, a level), the devices that move it and the position switches actuated on a part of the way; a motion with the tag of a cylinder replaces the one made for it	Létrehozza vagy módosítja a szimuláció egy mozgását: valami, amit az áramkör mozgat (henger, szán, munkadarab egy szállítószalagon, szint), az azt mozgató készülékek és az út egy szakaszán működtetett helyzetkapcsolók; egy henger azonosítóját viselő mozgás felváltja a hengerhez létrehozottat
 Creates or changes a parameter of the template: a value asked for when a project is started from it, filling {NAME} in the texts of the project	Létrehozza vagy módosítja a sablon egy paraméterét: olyan érték, amelyet a program a sablonból induló projektnél lekérdez, és amely kitölti a {NAME} helyőrzőt a projekt szövegeiben
 Creates or changes a plot frame of the project (built-in frames are copied under a new name)	Létrehozza vagy módosítja a projekt egy rajzkeretét (a beépített keretek új néven másolódnak)
 Creates or changes a potential definition; its wires take the colour and cross-section unless set on the wire	Potenciáldefiníciót hoz létre vagy módosít; a vezetékei átveszik a színt és a keresztmetszetet, hacsak nincs a vezetéken beállítva
+Creates or changes a simulation scenario: steps that operate devices, let time pass and say what is expected; the project check plays the scenarios and reports what they did not expect	Szimulációs forgatókönyvet hoz létre vagy módosít: lépések, amelyek készülékeket működtetnek, időt hagynak eltelni, és megadják, mi az elvárt; a projektellenőrzés lejátssza a forgatókönyveket, és jelzi, ami eltér az elvárttól
 Creates or changes a title block of the project (built-in ones are copied under a new name)	Létrehozza vagy módosítja a projekt egyik szövegmezőjét (a beépítetteket új néven másolja)
 Creates or changes a work area: only the pages and devices of its structure are shown	Munkaterületet hoz létre vagy módosít: csak a struktúrájához tartozó oldalak és készülékek jelennek meg
 Cross reference placed by hand: X offset from the insertion point in mm	Kézzel elhelyezett kereszthivatkozás: X eltolás a beszúrási ponttól mm-ben
@@ -195,6 +196,7 @@ Cut lengths of wires rounded up to this step in mm	A vezetékek vágási hossza 
 Cut lengths rounded up to this step in metres	A vágási hosszak felfelé kerekítése erre a lépésközre, méterben
 Cut threads on the machine	Menetvágás a gépen
 Cutting allowance per tube end in mm	Vágási ráhagyás csővégenként mm-ben
+Cycle time in ms (default: 10)	Ciklusidő ms-ban (alapértelmezés: 10)
 Date (YYYY-MM-DD)	Dátum (ÉÉÉÉ-HH-NN)
 Date of the acceptance	Az elfogadás dátuma
 Default property values	Alapértelmezett tulajdonságértékek
@@ -211,10 +213,12 @@ Deletes a configurator option	Töröl egy konfigurátoropciót
 Deletes a configurator rule	Töröl egy konfigurátorszabályt
 Deletes a device from the whole project: its functions on all pages, its places in the panel layout and its device data	Töröl egy eszközt az egész projektből: funkcióit minden oldalon, helyeit a szekrényelrendezésben és eszközadatait
 Deletes a fluid device group	Töröl egy fluid-készülékcsoportot
+Deletes a motion of the simulation	Törli a szimuláció egy mozgását
 Deletes a page	Töröl egy oldalt
 Deletes a page template of the project	Töröl egy oldalsablont a projektből
 Deletes a plot frame of the project that no page uses	Töröl a projektből egy olyan rajzkeretet, amelyet egyetlen oldal sem használ
 Deletes a potential definition	Töröl egy potenciáldefiníciót
+Deletes a simulation scenario	Töröl egy szimulációs forgatókönyvet
 Deletes a title block of the project; pages using it get the project default	Törli a projekt egyik szövegmezőjét; az azt használó oldalak a projekt alapértelmezését kapják
 Deletes a work area	Töröl egy munkaterületet
 Deletes symbols, wires, texts and shapes	Szimbólumokat, vezetékeket, szövegeket és alakzatokat töröl
@@ -412,6 +416,7 @@ Interruption points refer to: all (default), star, pairs or chain	A megszakítá
 Invalid answer of the plugin: {}	Érvénytelen bővítményválasz: {}
 Invalid segment name: {}	Érvénytelen szegmensnév: {}
 Invalid title block elements: {}	Érvénytelen szövegmező-elemek: {}
+It goes back by itself while nothing moves it forward	Magától visszatér, amíg semmi sem mozgatja előre
 Item id	Elemazonosító
 Item id of the frame	A keret elemazonosítója
 Item ids	Elemazonosítók
@@ -472,6 +477,7 @@ Lists the checks of the project check (built-in and of plugins) and whether they
 Lists the copper bars developed flat: length, bends in their order, holes, problems, and the cutting from stock lengths	Felsorolja a kiterített rézsíneket: hossz, hajlítások sorrendben, furatok, problémák és a szabás szálhosszakból
 Lists the device descriptions of PLC hardware: imported ones, from the project parts and the built-in generic ones	Felsorolja a PLC-hardver eszközleírásait: az importáltakat, a projektalkatrészekből származókat és a beépített általánosakat
 Lists the devices by their type (%, the type aspect of IEC 81346-1): the type set for them (property device.type_designation), else the type number of their part	Típus szerint listázza a készülékeket (%, az IEC 81346-1 típusaspektusa): a számukra beállított típus (device.type_designation tulajdonság), különben az alkatrészük típusszáma
+Lists the devices of the simulated circuit: what moves them, whether they can be operated by hand, and the values assumed without data	Felsorolja a szimulált áramkör készülékeit: mi működteti őket, működtethetők-e kézzel, valamint az adatok hiányában feltételezett értékek
 Lists the devices of the single-line diagram and the power devices of the schematic with their status: planned, engineered, not in the single-line diagram or not matching	Felsorolja az egyvonalas rajz készülékeit és a kapcsolási rajz erősáramú készülékeit az állapotukkal: tervezett, kidolgozott, nincs az egyvonalas rajzon vagy nem egyezik
 Lists the devices with cross references and assigned parts	Felsorolja a készülékeket kereszthivatkozásokkal és hozzárendelt alkatrészekkel
 Lists the devices with their letter-code class (set for the device in device.letter_class, from its symbol or from the product group of its part) and whether their letters fit the project's scheme	Listázza a készülékeket a betűkód-osztályukkal (a készülékhez a device.letter_class tulajdonságban beállítva, a szimbólumából vagy az alkatrésze termékcsoportjából), és hogy a betűik illeszkednek-e a projekt sémájához
@@ -501,6 +507,7 @@ Lists the report schemes (named report forms) with their settings	Felsorolja a k
 Lists the reports (built-in and of plugins): name for report and title	Felsorolja a kimutatásokat (beépítetteket és a bővítményekét): név a report számára és cím
 Lists the routed wires of the panel layout as a wiring checklist with end treatment, state and progress	Felsorolja a szekrényelrendezés fektetett vezetékeit huzalozási ellenőrzőlistaként végkezeléssel, állapottal és előrehaladással
 Lists the segments in tree order with structure, planned power and the planned devices with their state in the schematic	Felsorolja a szegmenseket fa sorrendben a struktúrával, a tervezett teljesítménnyel és a tervezett készülékekkel, azok kapcsolási rajzbeli állapotával együtt
+Lists the simulation scenarios of the project with their steps	Felsorolja a projekt szimulációs forgatókönyveit a lépéseikkel
 Lists the source and target languages of the project texts with the number of untranslated lines	Felsorolja a projektszövegek forrás- és célnyelveit a le nem fordított sorok számával
 Lists the structure management: aspects of the pages, defined and used identifiers, work areas	Felsorolja a struktúrakezelés adatait: az oldalak aspektusai, definiált és használt azonosítók, munkaterületek
 Lists the subprojects taken out of the project, or the project it was taken from	Felsorolja a projektből kiemelt alprojekteket, vagy azt a projektet, amelyből kiemelték
@@ -510,6 +517,7 @@ Lists the terminations chosen for wire ends and the kinds there are	Felsorolja a
 Lists the title blocks (built-in and the project's own) with their elements, the project default and the placeholders	Felsorolja a szövegmezőket (beépített és a projekt saját) elemeikkel, a projekt alapértelmezését és a helyőrzőket
 Lists the translation dictionary of the project texts (source line and translations)	Felsorolja a projektszövegek fordítási szótárát (forrássor és fordítások)
 Lists the window macros placed on the pages (macro boxes) with macro, variant, placeholder values and number of items	Felsorolja az oldalakon elhelyezett ablakmakrókat (makródobozokat) a makróval, változattal, helyőrzőértékekkel és az elemek számával
+Lists what the circuit moves in the simulation: the motions of the project and those made for the cylinders of the fluid plan, with the devices that move them and their position switches	Felsorolja, mit mozgat az áramkör a szimulációban: a projekt mozgásait és a fluidterv hengereihez létrehozottakat, az őket mozgató készülékekkel és a helyzetkapcsolóikkal
 Lists where an accessory part fits in an enclosure: the free fields of a meter or distribution cabinet (part data Fields and Rows), the free openings of its side walls for a frame that joins enclosures (part data Opening and Side openings), the faces of the enclosure it is an accessory of, the devices whose part it fits	Felsorolja, hová illik egy tartozék a szekrényben: a mérő- vagy elosztószekrény szabad mezői (Fields és Rows alkatrészadat), oldalfalainak szabad nyílásai a szekrényeket összekötő kerethez (Opening és Side openings alkatrészadat), annak a szekrénynek az oldalai, amelynek tartozéka, az eszközök, amelyek alkatrészéhez illik
 Load losses of the transformer in W (0: typical)	A transzformátor rövidzárási veszteségei W-ban (0: tipikus)
 Loads of the mains, load of each protective device, demand with the diversity factor, phase balance and power supply budgets	A hálózat fogyasztói, az egyes védőkészülékek terhelése, igény az egyidejűségi tényezővel, fázisszimmetria és a tápegységek terhelési mérlege
@@ -550,6 +558,7 @@ Middle of the PV array in the floor plan of the building (freestanding: in the p
 Middle of the PV array in the floor plan of the building (freestanding: in the plant), z in mm	A PV-mező közepe az épület alaprajzán (szabadföldi: a létesítményben), z mm-ben
 Milling feed, mm/min	Marási előtolás, mm/min
 Mirror the symbol	Szimbólum tükrözése
+Motions of the simulation	A szimuláció mozgásai
 Mounting height above the floor in mm (default: that of the part)	Szerelési magasság a padló felett mm-ben (alapértelmezett: a cikké)
 Mounting plane: its name or its number in the cabinet (1 is the first)	Szerelősík: a neve vagy a száma a szekrényben (1 az első)
 Mounting plate size as width and height; empty object restores the centred plate	A szerelőlap mérete szélességként és magasságként; üres objektum visszaállítja a középre helyezett lapot
@@ -566,6 +575,7 @@ Name (default E1, E2, …)	Név (alapértelmezés E1, E2, …)
 Name (default F1, F2, …)	Név (alapértelmezés F1, F2, …)
 Name both the building and the roof, or neither for a freestanding PV array	Adja meg az épületet és a tetőt is, vagy egyiket sem egy szabadföldi PV-mezőhöz
 Name in the list of templates	Név a sablonok listájában
+Name of a scenario of the project to play	A projekt lejátszandó forgatókönyvének neve
 Name of the assembly	A szerelvény neve
 Name of the bar, e.g. L1 -Q1	A sín neve, pl. L1 -Q1
 Name of the check	Az ellenőrzés neve
@@ -573,11 +583,13 @@ Name of the customer rule set to remove	Az eltávolítandó ügyfél-szabályké
 Name of the frame	A keret neve
 Name of the machine	A gép neve
 Name of the main earthing terminal	A fő földelősín neve
+Name of the motion	A mozgás neve
 Name of the mounting plane	A szerelősík neve
 Name of the page	Az oldal neve
 Name of the placeholder, e.g. POWER_KW for {POWER_KW}: letters, digits and _	A helyőrző neve, pl. POWER_KW a {POWER_KW} esetén: betűk, számjegyek és _
 Name of the prompt	A prompt neve
 Name of the safety function to remove	Az eltávolítandó biztonsági funkció neve
+Name of the scenario	A forgatókönyv neve
 Name of the segment	A szegmens neve
 Name of the title block	A szövegmező neve
 Name of the title block (with page_type: empty removes the choice)	A szövegmező neve (page_type esetén: üres törli a választást)
@@ -611,6 +623,7 @@ No freestanding PV array {}	Nincs {} szabadföldi PV-mező
 No hose {}	Nincs {} tömlő
 No identifier {} in the project	A projektben nincs {} azonosító
 No item {}	Nincs {} elem
+No motion named {}	Nincs {} nevű mozgás
 No page template named {}	Nincs {} nevű oldalsablon
 No panel item with id {}	Nincs {} azonosítójú elrendezési elem
 No planned device {}	Nincs ilyen tervezett készülék: {}
@@ -697,6 +710,7 @@ Outer lengths of the straight segments, mm, e.g. 200, 150, 300	Az egyenes szakas
 Overlap of nibbling hits (0 … 0.9)	A nibbelési ütések átfedése (0 … 0.9)
 PCT loop {} already exists	A(z) {} PCT-kör már létezik
 PLC hardware: stations, cards, bus systems and port connections	PLC-hardver: állomások, kártyák, buszrendszerek és portkapcsolatok
+PLC program of the simulation	A szimuláció PLC-programja
 PV arrays on roofs are mounted parallel, tilted or east_west	A tetőkön lévő PV-mezők szerelése parallel, tilted vagy east_west
 Page (svg: required, dxf, dwg: default all pages)	Oldal (svg: kötelező, dxf, dwg: alapértelmezés az összes oldal)
 Page macro name	Oldalmakró neve
@@ -780,6 +794,7 @@ Port {} is not connected	A(z) {} port nincs csatlakoztatva
 Position down in metres	Pozíció lefelé, méterben
 Position of the neutral fibre (0 … 1, 0: DIN 6935)	A semleges szál helyzete (0 … 1, 0: DIN 6935)
 Position right in metres	Pozíció jobbra, méterben
+Position switches: tag and the part of the way in percent, e.g. -BG1 95-100, -BG2 0-5	Helyzetkapcsolók: azonosító és az út szakasza százalékban, pl. -BG1 95-100, -BG2 0-5
 Position {} / {} mm lies outside the page ({} x {} mm)	A(z) {} / {} mm pozíció az oldalon kívül esik ({} x {} mm)
 Potential definitions, wire defaults and wire colours	Potenciáldefiníciók, vezeték-alapértékek és vezetékszínek
 Potential kinds whose connections get no number, separated by commas (l, n, pe, dc_plus, dc_minus, signal)	Potenciáltípusok, amelyek összeköttetései nem kapnak számot, vesszővel elválasztva (l, n, pe, dc_plus, dc_minus, signal)
@@ -858,6 +873,7 @@ Report scheme: its filter, sort order and columns	Kimutatásséma: annak szűrő
 Reserves space over the mounting plate: kept free of routes, or for one class only	Teret foglal a szerelőlap fölött: nyomvonalaktól mentesen tartva, vagy csak egy osztály számára
 Rest (mm)	Maradék (mm)
 Returns a native macro made of items of a page (window macro) or of the whole page (page macro), with the symbol definitions, devices, cables and parts it uses	Egy oldal elemeiből (ablakmakró) vagy a teljes oldalból (oldalmakró) álló natív makrót ad vissza az általa használt szimbólumdefiníciókkal, készülékekkel, kábelekkel és alkatrészekkel
+Returns the program the PLC runs in the simulation (Structured Text), its cycle time, the inputs and outputs it can name and what is wrong with it	Visszaadja a programot, amelyet a PLC a szimulációban futtat (strukturált szöveg), a ciklusidejét, a be- és kimeneteket, amelyeket megnevezhet, valamint a program hibáit
 Reuse failed searches during one routing calculation	Sikertelen keresések újrafelhasználása egy útvonalszámításon belül
 Review the project	Projekt áttekintése
 Right side bayed (no side panel)	Jobb oldal sorolva (nincs oldalfal)
@@ -884,6 +900,7 @@ Saves the planned devices of a segment as a template	Sablonként menti egy szegm
 Saves the properties placed at a symbol as a placement scheme	Elmenti egy szimbólumon elhelyezett tulajdonságokat elhelyezési sémaként
 Saw cut	Fűrészvágás
 Second port as station:port	Második port állomás:port alakban
+Seconds for the whole way (default: 1)	A teljes út ideje másodpercben (alapértelmezés: 1)
 Segment path, e.g. Plant/Area 1	Szegmens elérési útja, pl. Plant/Area 1
 Segment {} already exists	A(z) {} szegmens már létezik
 Segments not to use, comma separated	Kerülendő szakaszok, vesszővel elválasztva
@@ -904,7 +921,9 @@ Sets the height of the enclosure's bottom above the floor (heights of devices, t
 Sets the level (multi-level terminals) or jumper number of a terminal	Beállítja egy sorkapocs szintjét (emeletes sorkapcsok) vagy áthidalásszámát
 Sets the levels of the page tree (navigator, PDF bookmarks, table of contents, sorting) and what page numbers count in	Beállítja az oldalfa szintjeit (navigátor, PDF-könyvjelzők, tartalomjegyzék, rendezés), és azt, hogy az oldalszámok min belül számolódnak
 Sets the numbering scheme of the wires (only the given settings) and shows it	Beállítja a vezetékek számozási sémáját (csak a megadott beállításokat), és megjeleníti
+Sets the options of the simulation: whether the contacts bounce when they close. Returns the options	Beállítja a szimuláció beállításait: peregnek-e az érintkezők záráskor. Visszaadja a beállításokat
 Sets the plot frame of all pages that do not choose one	Beállítja az összes olyan oldal rajzkeretét, amely nem választ sajátot
+Sets the program the PLC runs in the simulation: Structured Text (IEC 61131-3) with the inputs and outputs of the project by name or address, timers, counters and edges; an empty program leaves the outputs to what is forced. Returns what is wrong with it	Beállítja a programot, amelyet a PLC a szimulációban futtat: strukturált szöveg (IEC 61131-3) a projekt be- és kimeneteivel név vagy cím szerint, időzítőkkel, számlálókkal és élfigyelőkkel; üres program esetén a kimenetek értéke az, amit kényszerítenek. Visszaadja a program hibáit
 Sets the shield and the outer diameter of a cable	Beállítja egy kábel árnyékolását és külső átmérőjét
 Sets the source language of the project texts and the target languages (ISO 639-1 codes)	Beállítja a projektszövegek forrásnyelvét és a célnyelveket (ISO 639-1 kódok)
 Sets the spare terminals of a strip and whether its accessories are added automatically	Beállítja egy léc tartalék sorkapcsait, és hogy a tartozékai automatikusan hozzáadódjanak-e
@@ -945,6 +964,17 @@ Shows the settings of the project check: checks switched off, changed message le
 Side of the plug the cable leaves: socket or pin (default: socket)	A csatlakozó oldala, ahol a kábel kilép: socket vagy pin (alapértelmezés: socket)
 Side of the rack the part is mounted from: front (default) or rear (on the rear rails)	A rack oldala, ahonnan az alkatrészt szerelik: front (alapértelmezett) vagy rear (a hátsó profilokra)
 Side the connection comes from: left, right, up or down (default up)	Az oldal, ahonnan a kapcsolat érkezik: left, right, up vagy down (alapértelmezés up)
+Simulates the circuits of the project: plays a scenario or steps on the circuit at rest and returns what the expectations found and the state after the last step (devices with voltage, current and power, potentials, events)	Szimulálja a projekt áramköreit: lejátszik egy forgatókönyvet vagy lépéseket a nyugalmi állapotú áramkörön, és visszaadja az elvárások eredményét, valamint az utolsó lépés utáni állapotot (készülékek feszültséggel, árammal és teljesítménnyel, potenciálok, események)
+Simulation scenarios	Szimulációs forgatókönyvek
+Simulation: assumed values	Szimuláció: feltételezett értékek
+Simulation: page in the simulated state (SVG)	Szimuláció: oldal szimulált állapotban (SVG)
+Simulation: pages in the simulated state (PDF)	Szimuláció: oldalak szimulált állapotban (PDF)
+Simulation: pressures and flows	Szimuláció: nyomások és áramlások
+Simulation: recorded values (CSV)	Szimuláció: rögzített értékek (CSV)
+Simulation: scenarios	Szimuláció: forgatókönyvek
+Simulation: timing diagram (SVG)	Szimuláció: idődiagram (SVG)
+Simulation: voltage drop of the cables	Szimuláció: a kábelek feszültségesése
+Simulation: voltages and currents	Szimuláció: feszültségek és áramok
 Single-line diagrams	Egyvonalas rajzok
 Single-line pages and their multi-line counterparts	Egyvonalas oldalak és többvonalas megfelelőik
 Size of a symbol of the symbol library as a factor (1 = as drawn); its texts keep their size and connected wire ends follow	A szimbólumtár egy szimbólumának mérete szorzóként (1 = ahogy meg van rajzolva); szövegei megtartják méretüket, a csatlakozó vezetékvégek követik
@@ -967,6 +997,7 @@ State of the jobs handed off to production: progress, failures, rework, programs
 Station name (empty: unassigned)	Állomásnév (üres: hozzárendelés nélkül)
 Station name, e.g. PLC1	Állomásnév, pl. PLC1
 Station {} exists already	A(z) {} állomás már létezik
+Steps separated by ; or line breaks: press <tag>, release <tag>, set <tag> on|off, wait <seconds>, expect <tag> on|off|works|idle, expect <tag> voltage|current|power >|< <value>; for a variable of the PLC (name or address) also set <variable> on|off|<number>, free <variable>, expect <variable> on|off, expect <variable> =|>|< <number>; fault <tag> short|open|earth, repair <tag>, expect <tag> forward|reverse; for a motion (its name) set <motion> on|off|<percent>, expect <motion> on|off|forward|reverse, expect <motion> =|>|< <percent>	Lépések, ; karakterrel vagy sortöréssel elválasztva: press <azonosító>, release <azonosító>, set <azonosító> on|off, wait <másodperc>, expect <azonosító> on|off|works|idle, expect <azonosító> voltage|current|power >|< <érték>; a PLC egy változójához (név vagy cím) továbbá set <változó> on|off|<szám>, free <változó>, expect <változó> on|off, expect <változó> =|>|< <szám>; fault <azonosító> short|open|earth, repair <azonosító>, expect <azonosító> forward|reverse; egy mozgáshoz (a neve) set <mozgás> on|off|<százalék>, expect <mozgás> on|off|forward|reverse, expect <mozgás> =|>|< <százalék>
 Stock bar	Készletrúd
 Stock length of rails, ducts and busbars	Sínek, csatornák és gyűjtősínek szálhossza
 Stock length of the bars	A sínek szálhossza
@@ -989,6 +1020,8 @@ Symbols, wires, texts, cable and connection definitions on schematic pages	Szimb
 T-connections: dot, large_dot or none	T-csatlakozások: dot, large_dot vagy none
 T-junction: direction of the stem; bridge: side the connection comes from (left, right, up or down)	T-elem: a szár iránya; híd: az oldal, ahonnan a kapcsolat érkezik (left, right, up vagy down)
 Tag of the terminal strip, e.g. -X1	A sorkapocsléc azonosítója, pl. -X1
+Tags of the devices that move it back	Az azt visszafelé mozgató készülékek azonosítói
+Tags of the devices that move it forward while they are on or work, separated by spaces; a motor that turns in reverse moves it back	Azoknak a készülékeknek az azonosítói, amelyek előre mozgatják, amíg be vannak kapcsolva vagy üzemelnek, szóközzel elválasztva; a hátrafelé forgó motor visszafelé mozgatja
 Take the cut lengths over as cable lengths	Vágási hosszak átvétele kábelhosszként
 Takes over an enclosure configured in the configurator of the enclosure maker (JSON): system, size, components, accessories and cutouts	Átvesz egy szekrénygyártó konfigurátorában konfigurált szekrényt (JSON): rendszer, méret, komponensek, tartozékok és kivágások
 Takes over feedback of the production (CSV or JSON): job, program, operation, item, status, deviations, time, message	Átveszi a gyártás visszajelzéseit (CSV vagy JSON): megbízás, program, művelet, elem, állapot, eltérések, idő, üzenet
@@ -1015,10 +1048,12 @@ The arms of a corner are one vertical and one horizontal direction, e.g. down le
 The cable definition line crosses no wire	A kábeldefiníciós vonal nem keresztez vezetéket
 The cable definition line has no length	A kábeldefiníciós vonalnak nincs hossza
 The cable has an overall shield	A kábel teljes árnyékolással rendelkezik
+The circuits simulated: buttons, relays, lamps and motors with their voltages and currents, scenarios with expectations	Az áramkörök szimulálva: nyomógombok, relék, jelzőlámpák és motorok feszültségeikkel és áramaikkal, forgatókönyvek elvárásokkal
 The classes may overlap (no collision)	Az osztályok átfedhetik egymást (nincs ütközés)
 The configuration (JSON)	A konfiguráció (JSON)
 The copies would leave the page	A másolatok kikerülnének az oldalról
 The counting step must be at least 1	A számlálási lépésköz legalább 1 legyen
+The cycle time has to be between 1 and 10000 ms	A ciklusidő 1 és 10000 ms között legyen
 The devices do not fit onto rail {}	A készülékek nem férnek el a(z) {} sínen
 The end: from or to	A vég: from vagy to
 The feedback (CSV with header or JSON)	A visszajelzés (CSV fejléccel vagy JSON)
@@ -1035,10 +1070,12 @@ The plinth height must not be negative	A lábazat magassága nem lehet negatív
 The plot frame {} is in use	A(z) {} rajzkeret használatban van
 The plugin program did not answer within {} s and was stopped	A bővítményprogram nem válaszolt {} mp alatt, ezért leállt
 The plugin program failed: {}	A bővítményprogram futása sikertelen: {}
+The program as Structured Text	A program strukturált szövegként
 The project has no letter codes: choose a scheme or set the codes of the classes	A projektnek nincsenek betűkódjai: válasszon sémát, vagy adja meg az osztályok kódjait
 The rotation must be 0, 90, 180 or 270	Az elforgatás csak 0, 90, 180 vagy 270 lehet
 The straight line of a crossing: vertical or horizontal (default vertical)	A kereszteződés egyenes vonala: vertical vagy horizontal (alapértelmezés vertical)
 The text height must be at least 0.5 mm	A szövegmagasságnak legalább 0,5 mm-nek kell lennie
+The time of a motion has to be between 0.01 and 3600 s	A mozgás ideje 0,01 és 3600 s között legyen
 The two arms of a corner, vertical and horizontal, e.g. down left (default: from the wires there, else down right)	A sarok két karja, függőleges és vízszintes, pl. down left (alapértelmezés: az ottani vezetékek szerint, különben down right)
 The value must be a number	Az értéknek számnak kell lennie
 The width factor must be from 0.1 to 10	A szélességi tényező 0,1 és 10 között legyen
@@ -1212,6 +1249,7 @@ plate (on stand-offs), partition or swing_frame	plate (távtartókon), partition
 plate, door, left, right, rear, roof or bottom	plate, door, left, right, rear, roof vagy bottom
 plate, door, left, right, rear, roof, bottom or a side of a mounting plane (plane1a, plane1b)	plate, door, left, right, rear, roof, bottom vagy egy szerelősík egyik oldala (plane1a, plane1b)
 plug_in, saddle or wire	plug_in, saddle vagy wire
+plug_in, saddle, wire or busbar	plug_in, saddle, busbar vagy wire
 profinet, ethercat, ethernet_ip, profibus_dp, modbus_tcp or canopen	profinet, ethercat, ethernet_ip, profibus_dp, modbus_tcp vagy canopen
 project, page, device, function, terminal, plc or cable	project, page, device, function, terminal, plc vagy cable
 project, page, device, function, terminal, plc, cable or part	project, page, device, function, terminal, plc, cable vagy part

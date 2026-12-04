@@ -52,6 +52,7 @@ Choose a file first	Спочатку виберіть файл
 Circuit diagram	Принципова схема
 Circuits as a single-line diagram	Кола у вигляді однолінійної схеми
 Classes of objects and their letter codes	Класи об’єктів та їхні літерні коди
+Click a push button or a switch, on the page or in the list. A scenario plays its steps and tells whether the circuit did what it expects.	Клацніть кнопку або вимикач, на сторінці чи у списку. Сценарій виконує свої кроки й повідомляє, чи зробила схема те, що він очікує.
 Click to explore the panel	Клацніть, щоб оглянути шафу
 Click to work in the editor	Клацніть, щоб працювати в редакторі
 Climate of the enclosure	Клімат шафи
@@ -387,6 +388,8 @@ Short guides for common tasks in OpenECraft: terminal diagram, wire list, bill o
 Short guides for the documents a control cabinet needs. Each opens the live demo at the step it describes, so you can try it before you install anything.	Короткі посібники з документів, потрібних для шафи керування. Кожен відкриває живу демонстрацію на кроці, який він описує, тож ви можете спробувати, перш ніж щось установлювати.
 Short guides: terminal diagram, wire list, bill of materials, DXF and DWG export.	Короткі посібники: схема клем, перелік проводів, специфікація, експорт DXF і DWG.
 Sign	Знак
+Simulate	Симулювати
+Simulate runs the circuit: press its push buttons and watch relays, lamps, the motor and the PLC react.	Симуляція запускає схему: натискайте кнопки й дивіться, як реагують реле, лампи, двигун і ПЛК.
 Single functions of OpenECraft for a value or a file of your own. They run in your browser with the code of the editor: nothing is uploaded, and nothing needs an account.	Окремі функції OpenECraft для вашого власного значення або файлу. Вони працюють у вашому браузері на коді редактора: нічого нікуди не надсилається, і обліковий запис не потрібен.
 Single-phase or DC	Однофазне або постійний струм
 Size of the drawing	Розмір креслення

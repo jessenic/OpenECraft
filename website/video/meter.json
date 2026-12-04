@@ -1,0 +1,7 @@
+{
+  "hook": "No multimeter needed.",
+  "motor": "Start the motor, and point at it: voltage, current, power and speed.",
+  "delta": "In star, each winding gets 230 volts. Then delta takes over: 400 volts.",
+  "wire": "Every wire and every contact can be read like this.",
+  "end": "Open E Craft. Free, open source, and it runs in your browser."
+}

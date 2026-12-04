@@ -378,6 +378,62 @@ pub fn shared_token_controls(ui: &mut egui::Ui, client: &mut ServerClient) {
     }
 }
 
+/// Whether a sign-in to the parts server is saved on this computer (Windows), for
+/// OpenECraft, the command line and MCP.
+pub fn remember_sign_in(ui: &mut egui::Ui, client: &mut ServerClient) {
+    if client.kind == PortalKind::OpenECraft && openecraft_client::credentials::SystemCredentialStore::sign_in_available_for(&client.url) {
+        ui.checkbox(&mut client.remember_sign_in, tr("Remember sign-in"))
+            .on_hover_text(tr("Saves the sign-in securely for this Windows user; OpenECraft, the command line and MCP use it. Signing out removes it."));
+    }
+}
+
+/// The sign-in with Cloudflare Access in the web browser, when Access in front of the
+/// parts server asked for one (Windows, which keeps the sign-in).
+pub fn access_sign_in(ui: &mut egui::Ui, client: &mut ServerClient) {
+    if client.kind != PortalKind::OpenECraft || !client.access_offered || !openecraft_client::credentials::SystemCredentialStore::access_available_for(&client.url) {
+        return;
+    }
+    if client.signing_in_access() {
+        ui.spinner();
+        ui.label(tr("Sign in with Cloudflare Access in the web browser…"));
+        if ui.button(tr("Cancel")).clicked() {
+            client.cancel_access_sign_in();
+        }
+        return;
+    }
+    let button = ui.add_enabled(!client.busy(), egui::Button::new(tr("Sign in with Cloudflare Access")))
+        .on_hover_text(tr("Signs in with Cloudflare Access in the web browser and saves the sign-in for this Windows user; OpenECraft, the command line and MCP use it. Signing out removes it."));
+    if button.clicked() {
+        client.sign_in_access(ui.ctx());
+    }
+}
+
+/// The account on the parts server: who is signed in and Sign out, else user name,
+/// password and the sign-in with Cloudflare Access when Access asks for it.
+pub fn account(ui: &mut egui::Ui, client: &mut ServerClient, user_name: &mut String, password: &mut String) {
+    let ctx = ui.ctx().clone();
+    let busy = client.busy();
+    match client.user().cloned() {
+        _ if client.read_only() => {}
+        Some(u) => {
+            ui.label(tr_fmt!("Signed in as {}", u.name));
+            if ui.add_enabled(!busy, egui::Button::new(tr("Sign out"))).clicked() {
+                client.sign_out(&ctx);
+            }
+        }
+        None => {
+            ui.add(egui::TextEdit::singleline(user_name).desired_width(90.0).hint_text(tr("User name")));
+            let pw = ui.add(egui::TextEdit::singleline(password).password(true).desired_width(90.0).hint_text(tr("Password")));
+            let enter = pw.lost_focus() && ui.input(|i| i.key_pressed(egui::Key::Enter));
+            remember_sign_in(ui, client);
+            if ui.add_enabled(!busy && !user_name.trim().is_empty(), egui::Button::new(tr("Sign in"))).clicked() || enter {
+                client.sign_in(&ctx, user_name, password);
+            }
+            access_sign_in(ui, client);
+        }
+    }
+}
+
 /// The data portal browser. `local`: the parts the update check compares (the
 /// local parts database). Requests are sent through `client`.
 pub fn browser(ui: &mut egui::Ui, b: &mut Browser, client: &mut ServerClient, local: &[Part]) -> Option<BrowserEvent> {
@@ -409,23 +465,7 @@ pub fn browser(ui: &mut egui::Ui, b: &mut Browser, client: &mut ServerClient, lo
         if !client.read_only() {
             ui.separator();
         }
-        match &signed_in {
-            _ if client.read_only() => {}
-            Some(u) => {
-                ui.label(tr_fmt!("Signed in as {}", u.name));
-                if ui.add_enabled(!busy, egui::Button::new(tr("Sign out"))).clicked() {
-                    client.sign_out(&ctx);
-                }
-            }
-            None => {
-                ui.add(egui::TextEdit::singleline(&mut b.user_name).desired_width(90.0).hint_text(tr("User name")));
-                let pw = ui.add(egui::TextEdit::singleline(&mut b.password).password(true).desired_width(90.0).hint_text(tr("Password")));
-                let enter = pw.lost_focus() && ui.input(|i| i.key_pressed(egui::Key::Enter));
-                if ui.add_enabled(!busy && !b.user_name.trim().is_empty(), egui::Button::new(tr("Sign in"))).clicked() || enter {
-                    client.sign_in(&ctx, &b.user_name, &b.password);
-                }
-            }
-        }
+        account(ui, client, &mut b.user_name, &mut b.password);
         if busy {
             ui.spinner();
         }

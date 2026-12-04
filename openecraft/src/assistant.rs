@@ -1,11 +1,13 @@
 //! The AI assistant of the editor without its UI: the settings, the keys (credential
-//! store of the system), the streamed requests to the provider, the chats of the
-//! project and the MCP endpoint for other agents. The loop of a request is
+//! store of the system), the streamed requests to the provider, the agent programs of
+//! subscriptions with their own endpoint, the chats of the project and the MCP
+//! endpoint for other agents. The loop of a request is
 //! `openecraft_assistant::agent`, the tools are `openecraft_assistant::host`.
 
 use openecraft_assistant::agent::{Agent, Approvals, Mode};
 use openecraft_assistant::chat::Message;
 use openecraft_assistant::endpoint::{Endpoint, Incoming};
+use openecraft_assistant::program::{self, Output, Run, Session};
 use openecraft_assistant::provider::{HttpRequest, Kind, Method, Provider};
 use openecraft_client::assistant_keys;
 use openecraft_client::ehttp;
@@ -108,6 +110,9 @@ pub struct Chat {
     pub title: String,
     pub when: String,
     pub messages: Vec<Message>,
+    /// The conversation of the agent program the chat goes on with.
+    #[serde(default)]
+    pub session: Option<Session>,
 }
 
 /// What the threads of the requests deliver.
@@ -119,6 +124,8 @@ enum Event {
     Models(String, Result<Vec<String>, String>),
     Key(String, Option<String>),
     Token(Option<String>),
+    /// The version of the program of a provider (or why it does not start).
+    Version(String, Result<String, String>),
 }
 
 /// A change an agent asks for through the endpoint, waiting for the user.
@@ -164,6 +171,15 @@ pub struct Assistant {
     pub external_allowed: BTreeSet<String>,
     /// Device tags for `#` mentions, with the revision they were read at.
     pub tags: (u64, Vec<String>),
+    /// The agent program running the request, its endpoint (started with the first
+    /// request) and the changes it asks for, waiting for the user.
+    run: Option<Run>,
+    pub program_endpoint: Option<Endpoint>,
+    program_token: String,
+    pub program_waiting: VecDeque<External>,
+    /// Programs being checked, and what the check found.
+    pub checking: BTreeSet<String>,
+    pub versions: HashMap<String, Result<String, String>>,
 }
 
 impl Assistant {
@@ -194,6 +210,12 @@ impl Assistant {
             external: VecDeque::new(),
             external_allowed: BTreeSet::new(),
             tags: (0, Vec::new()),
+            run: None,
+            program_endpoint: None,
+            program_token: String::new(),
+            program_waiting: VecDeque::new(),
+            checking: BTreeSet::new(),
+            versions: HashMap::new(),
         }
     }
 
@@ -250,7 +272,7 @@ impl Assistant {
         self.models_loading.insert(id.to_string());
         self.models_error.remove(id);
         let (inbox, ctx, id) = (self.inbox.clone(), ctx.clone(), id.to_string());
-        ehttp::fetch(request(p.models_request(self.key(&p.id))), move |r| {
+        openecraft_client::fetch(request(p.models_request(self.key(&p.id))), move |r| {
             let result = match r {
                 Ok(r) if r.ok => p.parse_models(&r.bytes),
                 Ok(r) => Err(p.error_message(r.status, &r.bytes)),
@@ -289,10 +311,68 @@ impl Assistant {
     pub fn stop(&mut self) {
         self.generation.fetch_add(1, Ordering::SeqCst);
         self.agent.stop();
+        self.run = None;
+        for e in self.program_waiting.drain(..) {
+            refuse(e.incoming, "The user stopped the request.");
+        }
+    }
+
+    /// Starts the agent program of provider `p` with the request `input`.
+    pub fn start_program(&mut self, ctx: &egui::Context, p: &Provider, input: String, session: Option<String>) {
+        let Some(name) = p.kind.program() else { return };
+        if !openecraft_ui::io::has_file_system() {
+            self.agent.fail(openecraft_i18n::tr("The agent programs of subscriptions run only in the desktop app.").to_string());
+            return;
+        }
+        if self.program_endpoint.is_none() {
+            self.program_token = openecraft_assistant::endpoint::new_token();
+            let c = ctx.clone();
+            match Endpoint::start(0, self.program_token.clone(), Arc::new(move || c.request_repaint())) {
+                Ok(e) => self.program_endpoint = Some(e),
+                Err(e) => {
+                    self.agent.fail(openecraft_i18n::tr_fmt!("The endpoint cannot start: {}", e));
+                    return;
+                }
+            }
+        }
+        let url = self.program_endpoint.as_ref().map(Endpoint::url).unwrap_or_default();
+        let tag = std::process::id().to_string();
+        let setup = program::Setup { url: &url, token: &self.program_token, model: &p.model, session: session.as_deref(), tag: &tag, prompt: &input };
+        let Some(launch) = program::launch(p.kind, &setup) else { return };
+        let c = ctx.clone();
+        let started = program::find(&p.program, name).and_then(|path| Run::start(&path, &launch, &program::folder(), Arc::new(move || c.request_repaint())));
+        match started {
+            Ok(run) => self.run = Some(run),
+            Err(e) => self.agent.fail(e),
+        }
+    }
+
+    /// Checks that the program of provider `id` is installed and starts.
+    pub fn check_program(&mut self, ctx: &egui::Context, id: &str) {
+        let Some(p) = self.settings.providers.iter().find(|p| p.id == id) else { return };
+        let Some(name) = p.kind.program() else { return };
+        let (given, inbox, ctx, id) = (p.program.clone(), self.inbox.clone(), ctx.clone(), id.to_string());
+        self.checking.insert(id.clone());
+        openecraft_ui::io::background(move || {
+            let result = program::find(&given, name).and_then(|path| program::version(&path).map(|v| format!("{v} ({})", path.display())));
+            inbox.lock().unwrap().push(Event::Version(id, result));
+            ctx.request_repaint();
+        });
     }
 
     /// Applies what the requests delivered.
     pub fn poll(&mut self) {
+        let outputs = self.run.as_ref().map(Run::poll).unwrap_or_default();
+        for out in outputs {
+            match out {
+                Output::Line(line) => self.agent.program_line(&line),
+                Output::Exit { ok, errors } => {
+                    let failure = (!ok && !errors.trim().is_empty()).then(|| openecraft_i18n::tr_fmt!("The program stopped with an error: {}", errors));
+                    self.agent.program_end(failure);
+                    self.run = None;
+                }
+            }
+        }
         let events = std::mem::take(&mut *self.inbox.lock().unwrap());
         let gen = self.generation.load(Ordering::SeqCst);
         for e in events {
@@ -332,6 +412,10 @@ impl Assistant {
                     self.keys.entry(id).or_insert(key);
                 }
                 Event::Key(..) => {}
+                Event::Version(id, result) => {
+                    self.checking.remove(&id);
+                    self.versions.insert(id, result);
+                }
                 // Only the desktop has the endpoint.
                 Event::Token(token) => {
                     if self.token.is_empty() && openecraft_ui::io::has_file_system() {
@@ -405,6 +489,7 @@ impl Assistant {
     pub fn open_chat(&mut self, id: u64) {
         if let Some(c) = self.chats.iter().find(|c| c.id == id) {
             self.agent = Agent::with_messages(c.messages.clone(), self.settings.mode);
+            self.agent.session = c.session.clone();
             self.chat = Some(id);
             self.checkpoints.clear();
         }
@@ -425,7 +510,7 @@ impl Assistant {
         }
         let title: String = self.agent.messages.iter().find(|m| m.is_request()).map(|m| m.text()).unwrap_or_default().chars().take(60).collect();
         let id = *self.chat.get_or_insert_with(|| self.chats.iter().map(|c| c.id).max().unwrap_or(0) + 1);
-        let chat = Chat { id, title, when: openecraft_ui::io::now_text(), messages: self.agent.messages.clone() };
+        let chat = Chat { id, title, when: openecraft_ui::io::now_text(), messages: self.agent.messages.clone(), session: self.agent.session.clone() };
         self.chats.retain(|c| c.id != id);
         self.chats.insert(0, chat);
         self.chats.truncate(CHATS);
@@ -437,6 +522,13 @@ impl Assistant {
             self.store.store(&chats_key(key), serde_json::to_vec(&self.chats).unwrap_or_default());
         }
     }
+}
+
+/// Answers a call of an agent with an error result the agent reads.
+pub fn refuse(incoming: Incoming, text: &str) {
+    let id = incoming.message.get("id").cloned().unwrap_or(serde_json::Value::Null);
+    let refused = serde_json::json!({ "jsonrpc": "2.0", "id": id, "result": { "content": [{ "type": "text", "text": text }], "isError": true } });
+    incoming.answer(Some(refused));
 }
 
 fn chats_key(project: &str) -> String {

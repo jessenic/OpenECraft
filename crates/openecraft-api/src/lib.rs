@@ -1,6 +1,6 @@
 //! Extension API of OpenECraft. A [`Plugin`] adds commands, checks, reports,
-//! exporters, importers, letter code schemes and prompts for AI assistants to a
-//! [`Registry`]; the front ends (editor, command line, MCP server) take
+//! exporters, importers, letter code schemes, prompts for AI assistants and device
+//! models of the simulation to a [`Registry`]; the front ends (editor, command line, MCP server) take
 //! them from [`Plugins`], so every extension is available everywhere.
 //!
 //! Plugins are Rust types compiled in (the built-in ones: [`builtin`]) or external
@@ -20,6 +20,7 @@ pub mod params {
 
 pub use host::{run_checks, Loaded, Origin, Plugins, PLUGIN_PATH_VAR};
 pub use openecraft_core::ext::{title, Check, Command, Effect, Export, Exporter, Imported, Importer, LetterScheme, Prompt, Registry, Report};
+pub use openecraft_core::simulation::models::{Declared as DeclaredDeviceModel, Model as DeviceModel};
 pub use openecraft_core::table::Table;
 pub use params::{optional, param, Args, Kind, Param, Text};
 

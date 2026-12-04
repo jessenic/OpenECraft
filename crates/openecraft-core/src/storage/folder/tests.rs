@@ -565,3 +565,60 @@ fn large_project_timings() {
     time("save, a page added (3 files, journal)", t);
     let _ = std::fs::remove_dir_all(&dir);
 }
+
+/// The files of a split project as a browser lists a picked folder.
+fn picked_folder(prefix: &str, prj: &Project) -> Vec<(String, Vec<u8>)> {
+    split(prj).unwrap().into_iter().map(|(name, content)| (if name == INDEX { format!("{prefix}plant.oecp") } else { format!("{prefix}{name}") }, content)).collect()
+}
+
+#[test]
+fn a_picked_folder_opens_its_split_project() {
+    let prj = with_document();
+    let mut files = picked_folder("plant/", &prj);
+    files.push(("plant/readme.md".into(), b"notes".to_vec()));
+    files.push(("plant/.git/x/y.oecp".into(), b"{}".to_vec()));
+    files.push(("plant/backup/plant.oecp".into(), b"{}".to_vec()));
+    let (opened, _) = open_picked("plant.oecp", files.clone()).unwrap();
+    assert_eq!(opened.pages.len(), prj.pages.len());
+    assert_eq!(opened.to_json(), prj.to_json());
+
+    // Only the files of the project are read.
+    let paths: Vec<String> = files.iter().map(|(path, _)| path.clone()).collect();
+    let picked = pick("plant.oecp", &paths).unwrap();
+    assert_eq!(picked.len(), split(&prj).unwrap().len());
+    assert!(picked.iter().all(|(at, _)| !paths[*at].contains("readme") && !paths[*at].contains(".git") && !paths[*at].contains("backup")));
+
+    // The project picked as a file is the one opened, else any at the top.
+    let mut two = picked_folder("all/a/", &prj);
+    two.extend(picked_folder("all/b/", &demo_project()).into_iter().map(|(path, content)| (path.replace("plant.oecp", "other.oecp"), content)));
+    assert_eq!(open_picked("other.oecp", two.clone()).unwrap().0.pages.len(), demo_project().pages.len());
+    let err = open_picked("third.oecp", two).unwrap_err();
+    assert!(err.contains("several"), "{err}");
+    let err = open_picked("plant.oecp", vec![("docs/readme.md".into(), Vec::new())]).unwrap_err();
+    assert!(err.contains(".oecp"), "{err}");
+}
+
+#[test]
+fn a_picked_folder_with_a_stopped_save_is_refused() {
+    let mut files = picked_folder("plant/", &with_document());
+    files.push((format!("plant/sub/{JOURNAL}"), b"{}".to_vec()));
+    assert!(open_picked("plant.oecp", files.clone()).is_ok(), "a journal of another folder");
+    files.push((format!("plant/{JOURNAL}"), b"{}".to_vec()));
+    assert_eq!(open_picked("plant.oecp", files).unwrap_err(), save_stopped());
+}
+
+#[test]
+fn a_save_writes_the_changed_files_and_removes_the_gone_ones() {
+    let prj = with_document();
+    let (index, files) = read_picked("plant.oecp", picked_folder("plant/", &prj)).unwrap();
+    assert_eq!(index, "plant/plant.oecp");
+    assert_eq!(files, split(&prj).unwrap());
+    assert_eq!(changes(&files, &files), (Vec::new(), Vec::new()));
+    let mut edited = prj.clone();
+    edited.info.description = "Changed".into();
+    edited.pages.pop();
+    let (writes, removes) = changes(&files, &split(&edited).unwrap());
+    assert!(writes.contains(&INDEX.to_string()), "{writes:?}");
+    assert!(!writes.iter().any(|name| name.starts_with("pages/")), "unchanged pages are not written: {writes:?}");
+    assert!(!removes.is_empty() && removes.iter().all(|name| !split(&edited).unwrap().contains_key(name)), "{removes:?}");
+}

@@ -3,11 +3,14 @@
 //! changes run once the user allowed them (once, for the chat or always), in Ask mode
 //! never. The front end sends the requests ([`Agent::request`]), feeds the streamed
 //! answer ([`Agent::feed`], [`Agent::end`]) and lets the agent go on every frame
-//! ([`Agent::advance`]).
+//! ([`Agent::advance`]). The agent program of a subscription runs the loop itself
+//! ([`crate::program`]): the front end starts it with [`Agent::program_request`] and
+//! feeds what it reports ([`Agent::program_line`], [`Agent::program_end`]).
 
 use crate::chat::{self, Block, Message, Role, Stop, Wire};
 use crate::host::{self, Host, Offer, ToolInfo};
-use crate::provider::{HttpRequest, Provider, Request};
+use crate::program::{self, Event, Session};
+use crate::provider::{HttpRequest, Kind, Provider, Request};
 use crate::{anthropic, openai, sse};
 use openecraft_api::Effect;
 use openecraft_i18n::{tr, tr_fmt};
@@ -67,6 +70,16 @@ enum Assembler {
     OpenAi(openai::Stream),
 }
 
+/// A request an agent program runs.
+#[derive(Default)]
+struct Turn {
+    kind: Option<Kind>,
+    /// The text being written.
+    live: String,
+    calling: Option<String>,
+    done: bool,
+}
+
 #[derive(Default)]
 pub struct Agent {
     pub messages: Vec<Message>,
@@ -83,6 +96,9 @@ pub struct Agent {
     rounds: usize,
     /// What the user should know about the last request (an error, a cut answer).
     pub notice: Option<String>,
+    /// The conversation of an agent program the chat goes on with.
+    pub session: Option<Session>,
+    program: Option<Turn>,
 }
 
 impl Agent {
@@ -111,7 +127,17 @@ impl Agent {
 
     /// Something is under way: a request, an answer or tool calls.
     pub fn busy(&self) -> bool {
-        self.due || self.stream.is_some() || !self.pending.is_empty() || self.waiting.is_some()
+        self.due || self.stream.is_some() || !self.pending.is_empty() || self.waiting.is_some() || self.program.is_some()
+    }
+
+    /// The tool is allowed for this chat.
+    pub fn allowed(&self, tool: &str) -> bool {
+        self.allowed.contains(tool)
+    }
+
+    /// Allows the tool for this chat (an agent program asked for it).
+    pub fn allow(&mut self, tool: &str) {
+        self.allowed.insert(tool.to_string());
     }
 
     /// The change waiting for the approval of the user.
@@ -126,6 +152,9 @@ impl Agent {
 
     /// The text of the answer streaming in and the tools it calls.
     pub fn partial(&self) -> Option<(String, Vec<String>)> {
+        if let Some(t) = self.program.as_ref().filter(|t| !t.live.is_empty() || t.calling.is_some()) {
+            return Some((t.live.clone(), t.calling.iter().cloned().collect()));
+        }
         self.stream.as_ref().map(|(_, a)| match a {
             Assembler::Anthropic(s) => (s.text(), s.calling()),
             Assembler::OpenAi(s) => (s.text(), s.calling()),
@@ -211,6 +240,7 @@ impl Agent {
     /// The request failed: the answer so far is dropped.
     pub fn fail(&mut self, message: String) {
         self.stream = None;
+        self.program = None;
         self.due = false;
         self.notice = Some(message);
     }
@@ -298,6 +328,7 @@ impl Agent {
     /// Stops the request: the calls not run get results that say so.
     pub fn stop(&mut self) {
         self.stream = None;
+        self.program = None;
         self.due = false;
         let open: Vec<String> = self.waiting.take().map(|c| c.id).into_iter().chain(self.pending.drain(..).map(|(id, ..)| id)).collect();
         for id in open {
@@ -315,14 +346,116 @@ impl Agent {
         self.stop();
         self.messages.truncate(at);
         self.notice = None;
+        // The session of a program still has what came later.
+        self.session = None;
     }
 
     /// The result of the call `id`, once it ran.
     pub fn result(&self, id: &str) -> Option<(&str, bool)> {
         let done = self.messages.iter().flat_map(|m| &m.blocks).chain(&self.results);
-        done.filter_map(|b| if let Block::ToolResult { id: i, content, is_error } = b { Some((i, content, is_error)) } else { None })
-            .find(|(i, ..)| i.as_str() == id)
-            .map(|(_, c, e)| (c.as_str(), *e))
+        done.filter_map(|b| match b {
+            Block::ToolResult { id: i, content, is_error } => Some((i, content.as_str(), *is_error)),
+            Block::Ran { id: i, result: Some(content), is_error, .. } => Some((i, content.as_str(), *is_error)),
+            _ => None,
+        })
+        .find(|(i, ..)| i.as_str() == id)
+        .map(|(_, c, e)| (c, e))
+    }
+
+    /// The request for the agent program of `kind`, if one is due: the text for its
+    /// input and the session to go on with. A new session gets the chat so far.
+    pub fn program_request(&mut self, kind: Kind, instructions: &str) -> Option<(String, Option<String>)> {
+        if !self.due {
+            return None;
+        }
+        self.due = false;
+        self.program = Some(Turn { kind: Some(kind), ..Default::default() });
+        let session = self.session.as_ref().filter(|s| s.kind == kind).map(|s| s.id.clone());
+        let at = self.messages.iter().rposition(Message::is_request).unwrap_or(0);
+        let earlier: Vec<(bool, String)> = match session {
+            Some(_) => Vec::new(),
+            None => self.messages[..at].iter().filter(|m| m.role == Role::Assistant || m.is_request()).map(|m| (m.role == Role::User, m.text())).filter(|(_, t)| !t.trim().is_empty()).collect(),
+        };
+        let last = self.messages.get(at);
+        let context: Vec<&str> = last.into_iter().flat_map(|m| &m.blocks).filter_map(|b| if let Block::Context { text } = b { Some(text.as_str()) } else { None }).collect();
+        let request = last.map(Message::text).unwrap_or_default();
+        Some((program::prompt(instructions, &earlier, &context.join("\n"), &request), session))
+    }
+
+    /// A line the program wrote.
+    pub fn program_line(&mut self, line: &str) {
+        let Some(kind) = self.program.as_ref().and_then(|t| t.kind) else { return };
+        for e in program::events(kind, line) {
+            self.program_event(kind, e);
+        }
+    }
+
+    fn program_event(&mut self, kind: Kind, event: Event) {
+        let Some(turn) = self.program.as_mut() else { return };
+        match event {
+            Event::Session(id) if !id.is_empty() => self.session = Some(Session { kind, id }),
+            Event::Session(_) => {}
+            Event::Delta(text) => {
+                turn.live.push_str(&text);
+                turn.calling = None;
+            }
+            Event::Calling(name) => turn.calling = Some(name),
+            Event::Text(text) => {
+                turn.live.clear();
+                self.add_block(Block::Text { text });
+            }
+            Event::Tool { id, name, input } => {
+                self.flush_live();
+                self.add_block(Block::Ran { id, name, input, result: None, is_error: false });
+            }
+            Event::Result { id, content, is_error } => {
+                turn.calling = None;
+                let blocks = self.messages.iter_mut().rev().take_while(|m| m.role == Role::Assistant).flat_map(|m| m.blocks.iter_mut());
+                for b in blocks {
+                    if let Block::Ran { id: i, result, is_error: e, .. } = b {
+                        if *i == id {
+                            *result = Some(chat::cut(content, RESULT_LIMIT));
+                            *e = is_error;
+                            break;
+                        }
+                    }
+                }
+            }
+            Event::Done => turn.done = true,
+            Event::Failed(why) => {
+                let why = if why.trim().is_empty() { tr("The program reported an error.").to_string() } else { why };
+                self.notice = Some(why);
+            }
+        }
+    }
+
+    /// The text written so far becomes a block of the answer.
+    fn flush_live(&mut self) {
+        let Some(turn) = self.program.as_mut() else { return };
+        let text = std::mem::take(&mut turn.live);
+        if !text.trim().is_empty() {
+            self.add_block(Block::Text { text });
+        }
+    }
+
+    fn add_block(&mut self, block: Block) {
+        match self.messages.last_mut() {
+            Some(m) if m.role == Role::Assistant => m.blocks.push(block),
+            _ => self.messages.push(Message { role: Role::Assistant, blocks: vec![block] }),
+        }
+    }
+
+    /// The program ended; `failure` says why when it did not end well.
+    pub fn program_end(&mut self, failure: Option<String>) {
+        self.flush_live();
+        let Some(turn) = self.program.take() else { return };
+        if !turn.done {
+            if self.notice.is_none() {
+                self.notice = Some(failure.filter(|f| !f.trim().is_empty()).unwrap_or_else(|| tr("The program ended without an answer.").to_string()));
+            }
+            // A session that failed (one the program no longer knows) is not tried again.
+            self.session = None;
+        }
     }
 }
 

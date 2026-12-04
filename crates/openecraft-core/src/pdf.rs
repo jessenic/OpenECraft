@@ -654,12 +654,19 @@ fn write_outline(w: &mut Writer, next: &mut usize, nodes: &[Outline], parent: us
 /// The PDF of the pages `sel` (indices in project order); links to pages left out are
 /// dropped.
 pub fn document_pages(prj: &Project, an: &Analysis, sel: &[usize]) -> String {
+    document_pages_drawn(prj, an, sel, &|_| Opts::default(), &|_, _| {})
+}
+
+/// The PDF of the pages `sel`, each drawn with its `opts` and with what `over` draws
+/// on top of it.
+pub fn document_pages_drawn(prj: &Project, an: &Analysis, sel: &[usize], opts: &dyn Fn(usize) -> Opts, over: &dyn Fn(&mut dyn Draw, usize)) -> String {
     let idx = &an.index;
     let pages: Vec<PdfDraw> = sel
         .iter()
         .map(|&i| {
             let mut d = PdfDraw { h: crate::frame::of_page(prj, i).height(), ..Default::default() };
-            draw_page(&mut d, prj, idx, an, i, &Opts::default());
+            draw_page(&mut d, prj, idx, an, i, &opts(i));
+            over(&mut d, i);
             d
         })
         .collect();

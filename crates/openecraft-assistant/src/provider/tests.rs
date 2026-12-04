@@ -11,7 +11,8 @@ fn tool() -> ToolInfo {
 fn every_kind_has_an_address_but_the_custom_one() {
     for kind in Kind::ALL {
         let p = Provider::new(kind, "p1");
-        assert_eq!(p.url.is_empty(), kind == Kind::Custom);
+        assert_eq!(p.url.is_empty(), kind == Kind::Custom || kind.program().is_some());
+        assert_eq!(p.problem().is_none(), kind.program().is_some() || !kind.default_model().is_empty());
         assert_eq!(kind.wire() == Wire::Anthropic, kind == Kind::Anthropic);
     }
     let mut p = Provider::new(Kind::Anthropic, "p1");

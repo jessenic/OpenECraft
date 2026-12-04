@@ -52,6 +52,7 @@ Choose a file first	Alegeți mai întâi un fișier
 Circuit diagram	Schemă de circuit
 Circuits as a single-line diagram	Circuitele ca schemă monofilară
 Classes of objects and their letter codes	Clasele de obiecte și codurile lor de litere
+Click a push button or a switch, on the page or in the list. A scenario plays its steps and tells whether the circuit did what it expects.	Faceți clic pe un buton sau pe un comutator, în pagină sau în listă. Un scenariu își redă pașii și spune dacă circuitul a făcut ce se așteaptă.
 Click to explore the panel	Faceți clic pentru a explora tabloul
 Click to work in the editor	Faceți clic pentru a lucra în editor
 Climate of the enclosure	Climatul carcasei
@@ -387,6 +388,8 @@ Short guides for common tasks in OpenECraft: terminal diagram, wire list, bill o
 Short guides for the documents a control cabinet needs. Each opens the live demo at the step it describes, so you can try it before you install anything.	Ghiduri scurte pentru documentele de care are nevoie un tablou de comandă. Fiecare deschide demonstrația live la pasul pe care îl descrie, astfel încât puteți încerca înainte de a instala ceva.
 Short guides: terminal diagram, wire list, bill of materials, DXF and DWG export.	Ghiduri scurte: schemă de borne, listă de conductoare, listă de materiale, export DXF și DWG.
 Sign	Semn
+Simulate	Simulare
+Simulate runs the circuit: press its push buttons and watch relays, lamps, the motor and the PLC react.	Simularea pune circuitul în funcțiune: apăsați butoanele și urmăriți cum reacționează releele, lămpile, motorul și PLC-ul.
 Single functions of OpenECraft for a value or a file of your own. They run in your browser with the code of the editor: nothing is uploaded, and nothing needs an account.	Funcții individuale ale OpenECraft pentru o valoare sau un fișier al dumneavoastră. Rulează în browserul dumneavoastră cu codul editorului: nimic nu este încărcat și nimic nu necesită un cont.
 Single-phase or DC	Monofazat sau c.c.
 Size of the drawing	Dimensiunea desenului

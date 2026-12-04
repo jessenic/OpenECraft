@@ -1,5 +1,8 @@
 # UX workplan: an EPLAN-style editor shell
 
+> **History.** All ten packages were carried out in October 2026 (see Status). It is kept as the record; open
+> work on the user interface is in [roadmap/phase-4-parity/23-ui.md](roadmap/phase-4-parity/23-ui.md).
+
 Date: 2026-10-25. Baseline: `master` at 545e6be. Branch: `worktree-ux-refactoring`.
 
 Method: read the editor shell (`openecraft/src/app.rs` and its 44 submodules, `dock.rs`,
@@ -13,7 +16,7 @@ property dialogs, message management, workspaces) as described in EPLAN's help p
 pages it is marked "from memory".
 
 The engine has outgrown its shell: the function set is at EPLAN level in most areas
-(`docs/eplan-gap-analysis.md`), but it is reached through nine menus, one of them with
+(`docs/roadmap/baseline.md`), but it is reached through nine menus, one of them with
 36 entries, and about 55 floating windows. This document is the plan for a shell that
 keeps up: what is wrong today, what the target looks like, the work packages in order,
 and a table that gives every existing function its place in the new shell so that
@@ -600,4 +603,4 @@ are the change a user sees first. A reasonable split for parallel work after tha
 package 2 (dock, one session), then packages 3, 4 and 5 in three sessions (navigators,
 Insert center, properties: different files), then 6 and 7 together, 8, 9 and 10 last.
 Every package updates this document's section 6 when a function moves, and
-`docs/eplan-gap-analysis.md` section 3.5 when a gap listed there closes.
+the row of the [EPLAN reference](https://github.com/Wildness7471/OpenECraft/tree/docs/eplan-reference/docs/eplan-reference) (in the fork) when a gap listed there closes.

@@ -32,6 +32,7 @@ Changes project properties in many project files at once (fields name, descripti
 Changes the number of a part on the parts server	Змінює номер виробу на сервері виробів
 Check scheme file (JSON)	Файл схеми перевірки (JSON)
 Check-in comment	Коментар до повернення
+Cloudflare Access is only in front of an OpenECraft parts server	Cloudflare Access стоїть лише перед сервером деталей OpenECraft
 Column mapping {field code: column name} (added to the profile's)	Зіставлення стовпців {код поля: назва стовпця} (додається до зіставлення профілю)
 Comment stored in the archive	Коментар, що зберігається в архіві
 Compares the project parts with the parts server: newer versions, phase-out, discontinued and removed parts	Порівнює вироби проєкту із сервером виробів: новіші версії, вироби, що знімаються, зняті з виробництва та вилучені
@@ -60,6 +61,7 @@ Discard unsaved changes of the open project	Відхилити незбереж�
 Downloads a file of a part from the parts server	Завантажує файл виробу із сервера виробів
 Downloads a file version from the vault	Завантажує версію файлу зі сховища
 Embeds a file (PDF, Office document, image …) as a document page; the PDF export attaches it to the page	Вбудовує файл (PDF, документ Office, зображення …) як сторінку документа; експорт PDF долучає його до сторінки
+Ends the running simulation	Завершує запущену симуляцію
 Error: {}	Помилка: {}
 Export name as shown by list_exports, e.g. pdf or step	Назва експорту, як її показує list_exports, напр. pdf або step
 Exports all parts of the parts server as CSV or EPLAN parts XML	Експортує всі вироби сервера виробів як CSV або XML виробів EPLAN
@@ -152,6 +154,7 @@ No importer named {} (importers: {})	Немає імпортера з назво
 No importer reads {} (importers: {})	Жоден імпортер не читає {} (імпортери: {})
 No profile named {}	Немає профілю з назвою {}
 No role {} defined	Роль {} не визначено
+No simulation is running: simulation_step starts one	Симуляцію не запущено: simulation_step запускає її
 No templates folder: pass --templates <folder> or set OPENECRAFT_TEMPLATES	Немає папки шаблонів: вкажіть --templates <папка> або задайте OPENECRAFT_TEMPLATES
 Not a valid catalog: {}	Недійсний каталог: {}
 Not a valid part: {}	Недійсний виріб: {}
@@ -162,6 +165,7 @@ Only show the changes, write nothing	Лише показати зміни, ні�
 Only the pages of this report block; default all report pages	Лише сторінки цього блоку звітів; за замовчуванням всі сторінки звітів
 Only the projects that match these search terms	Лише проєкти, що відповідають цим умовам пошуку
 Only this block	Лише цей блок
+Only this device	Лише цей пристрій
 Only this further variant (default: the whole macro)	Лише цей додатковий варіант (за замовчуванням: увесь макрос)
 Open (true) or close (false) the registration	Відкрити (true) або закрити (false) реєстрацію
 Open the template itself to change it: placeholders, parameters and page conditions stay (save_project_template saves it)	Відкрити сам шаблон, щоб змінити його: заповнювачі, параметри та умови сторінок зберігаються (save_project_template зберігає його)
@@ -187,6 +191,7 @@ Password (needed for new users; empty keeps the current one)	Пароль (по�
 Password of the Vault user	Пароль користувача Vault
 Password of the user	Пароль користувача
 Path of the file in the project (%P of git): its name says how it is merged	Шлях до файлу в проєкті (%P у git): його ім'я визначає спосіб злиття
+Plays steps on the simulation of the open project and returns what they found and the state after them. The first call starts the simulation at rest, every further one goes on where the last one ended; changes of the project show when it starts anew	Виконує кроки в симуляції відкритого проєкту та повертає їхні результати і стан після них. Перший виклик запускає симуляцію зі стану спокою, кожен наступний продовжує з місця, де закінчився попередній; зміни проєкту враховуються під час нового запуску
 Product top group: Electrical, Fluid, Mechanics or Process	Основна група продуктів: Electrical, Fluid, Mechanics або Process
 Profile whose column mapping is used	Профіль, зіставлення стовпців якого використовується
 Project database file (JSON)	Файл бази даних проєктів (JSON)
@@ -209,6 +214,7 @@ Remove the grants of the user or group (only of this role and scope, if given)	�
 Remove the parts assigned so far	Вилучити досі призначені вироби
 Removes a file from a part on the parts server	Вилучає файл виробу на сервері виробів
 Removes a macro, or one of its further variants, from a macro library file	Видаляє макрос або один із його додаткових варіантів із файлу бібліотеки макросів
+Removes the sign-in with Cloudflare Access saved for the parts server	Видаляє вхід через Cloudflare Access, збережений для сервера деталей
 Replace a template of the same name	Замінити шаблон із тією самою назвою
 Replace the file at path if it exists	Замінити файл path, якщо він існує
 Replace the project parts by their newer server versions	Замінити вироби проєкту їхніми новішими версіями із сервера
@@ -241,6 +247,9 @@ Shows the manifest of a project archive	Показує маніфест архі
 Shows the project properties, file, number of pages and devices and the check result	Показує властивості проєкту, файл, кількість сторінок і пристроїв та результат перевірки
 Shows the roles, grants and directories of the parts server, optionally setting the role of anonymous requests (administrators only)	Показує ролі, призначення та служби каталогів сервера виробів і за потреби задає роль анонімних запитів (лише адміністратори)
 Shows whether users may register themselves on the parts server (as readers), optionally opening or closing the registration (administrators only)	Показує, чи можуть користувачі самі реєструватися на сервері виробів (як читачі), і за потреби відкриває або закриває реєстрацію (лише адміністратори)
+Sign in in the web browser: {}	Увійдіть у веббраузері: {}
+Signs in to the parts server behind Cloudflare Access in the web browser (managed OAuth) and saves the sign-in for this Windows user; OpenECraft, the command line and MCP use it	Виконує вхід на сервер деталей за Cloudflare Access у веббраузері (керований OAuth) і зберігає вхід для цього користувача Windows; його використовують OpenECraft, командний рядок і MCP
+Start anew at rest before the steps	Перед кроками почати заново зі стану спокою
 Start from a project template (list_project_templates: the bundled ones such as Machine or Motor starter direct on line, and those of the templates folder) or a template file	Почати із шаблону проєкту (list_project_templates: вбудовані, як-от Machine або Motor starter direct on line, і шаблони з папки шаблонів) або файлу шаблону
 Start from a project template: a built-in one (Machine, Distribution board (IEC 61439), Empty (IEC 60204-1)) or a project file	Почати із шаблону проєкту: вбудованого (Machine, Distribution board (IEC 61439), Empty (IEC 60204-1)) або файлу проєкту
 Start from an example project (names: list_examples)	Почати з прикладу проєкту (імена: list_examples)
@@ -266,6 +275,7 @@ The part number must not be empty	Номер виробу не може бути
 The parts server has no form library yet	На сервері виробів ще немає бібліотеки форм
 The project has no file yet: pass a path	Проєкт ще не має файлу: передайте шлях
 The project has no title blocks, report schemes or plot frames of its own	Проєкт не має власних основних написів, схем звітів чи рамок
+The state of the running simulation: devices with voltage, current and power, potentials and the changes of state so far	Стан запущеної симуляції: пристрої з напругою, струмом і потужністю, потенціали та зміни стану, що вже відбулися
 This command needs a project: --project <file>	Ця команда потребує проєкту: --project <файл>
 Title block of the project (list_title_blocks)	Основний напис проєкту (list_title_blocks)
 Top edge in mm from the top of the title block area	Верхній край у мм від верхньої межі області основного напису
@@ -309,4 +319,5 @@ undo and redo work in an MCP session only: the command line opens the project an
 user or group	user або group
 {} is an archive and stays unchanged: save the project as a project file (save_project --path <file>.oec) or convert the archive (convert_project)	{} — це архів, він не змінюється: збережіть проєкт як файл проєкту (save_project --path <file>.oec) або перетворіть архів (convert_project)
 {} is an archive: pass a path to save the project as a project file	{} — це архів: вкажіть шлях, щоб зберегти проєкт як файл проєкту
+{} is not a device of the circuit	{} не є пристроєм схеми
 {}: {} conflicts, the values of this side were kept: {}	{}: конфліктів: {}, збережено значення цієї сторони: {}

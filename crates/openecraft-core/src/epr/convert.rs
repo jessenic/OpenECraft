@@ -27,8 +27,6 @@ const TERMINAL: &str = "user:epr_terminal";
 const BUSBAR: &str = "user:epr_busbar";
 const REFERENCE: &str = "user:epr_reference";
 const NOTE: &str = "user:epr_note";
-/// The report of the built-in plugins that lists the protective devices.
-const FUSE_OVERVIEW: &str = "fuse_overview";
 /// Radius of the circle of a terminal: the wires end on it.
 const TERMINAL_R: f32 = 0.8;
 /// The border of the pages and the strip of the column numbers inside it, in mm.
@@ -838,7 +836,8 @@ impl<'a> Converter<'a> {
             sheet::CONTENTS => PageKind::Report(ReportKind::TableOfContents.into()),
             // Objects with their sheet and current path: the device list.
             sheet::CROSS_REFERENCES => PageKind::Report(ReportKind::DeviceList.into()),
-            sheet::FUSES => PageKind::Report(ReportId::new(FUSE_OVERVIEW)),
+            // The protective devices of every board as a tree.
+            sheet::FUSES => PageKind::Report(ReportKind::BoardOverview.into()),
             sheet::TERMINALS => PageKind::Report(ReportKind::TerminalDiagram.into()),
             sheet::PARTS => PageKind::Report(ReportKind::BillOfMaterials.into()),
             _ => {

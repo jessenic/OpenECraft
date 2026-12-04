@@ -122,6 +122,31 @@ fn split_key<'a>(list: &[Terminal], key: &'a str) -> (&'a str, Option<u8>) {
     parse_key(key)
 }
 
+/// Numbers the jumpers of a strip 1 … n in strip order (of their first terminal), so that
+/// a strip with one jumper has jumper 1; their kinds go with them. Returns the number of
+/// jumpers whose number changed.
+pub fn renumber_jumpers(prj: &mut Project, strip: &str) -> usize {
+    let order: Vec<String> = strip_layout(prj, strip).iter().flat_map(|e| e.designations().into_iter().map(String::from).collect::<Vec<_>>()).collect();
+    let Some(data) = prj.strips.get_mut(strip) else { return 0 };
+    let pos = |l: &str| order.iter().position(|o| o == l).unwrap_or(usize::MAX);
+    let mut firsts: Vec<(usize, u32)> = Vec::new();
+    for (label, &j) in data.jumpers.iter().filter(|(_, j)| **j > 0) {
+        match firsts.iter_mut().find(|f| f.1 == j) {
+            Some(f) => f.0 = f.0.min(pos(label)),
+            None => firsts.push((pos(label), j)),
+        }
+    }
+    firsts.sort();
+    let map: std::collections::BTreeMap<u32, u32> = firsts.iter().enumerate().map(|(i, f)| (f.1, i as u32 + 1)).collect();
+    for j in data.jumpers.values_mut() {
+        if let Some(n) = map.get(j) {
+            *j = *n;
+        }
+    }
+    data.jumper_kinds = std::mem::take(&mut data.jumper_kinds).into_iter().filter_map(|(j, k)| map.get(&j).map(|n| (*n, k))).collect();
+    map.iter().filter(|(a, b)| a != b).count()
+}
+
 /// Numbers the terminals 1, 2, 3 … in strip order; terminals with a non-numeric
 /// designation (e.g. PE) keep it. Jumpers and order follow. Returns the number of
 /// changed designations.
@@ -499,12 +524,21 @@ pub fn rows(prj: &Project, strip: &str, nl: &Netlist, open: &Netlist) -> Vec<Row
     for t in terminals(prj, strip) {
         let s = &prj.pages[t.page].symbols[t.sym];
         max = max.max(t.label.parse().unwrap_or(0));
+        // Every connection point of a side: a terminal can have two clamps on a side.
+        let side = |bottom: bool| {
+            let pins = prj.symbol(&s.sym).map_or(vec![usize::from(bottom)], |d| d.side_pins(bottom));
+            let mut all: Vec<String> = Vec::new();
+            for v in pins.iter().map(|&i| targets(prj, open, open.pin_net.get(&(s.id, i)).copied(), (t.page, t.sym))) {
+                all.extend(v.split(", ").filter(|x| !x.is_empty() && !all.iter().any(|a| a == x)).map(str::to_string).collect::<Vec<_>>());
+            }
+            all.join(", ")
+        };
         out.push(Row {
             level: t.level,
             label: t.label.clone(),
             jumper: data.jumpers.get(&t.key).copied().unwrap_or(0),
-            external: targets(prj, open, open.pin_net.get(&(s.id, 0)).copied(), (t.page, t.sym)),
-            internal: targets(prj, open, open.pin_net.get(&(s.id, 1)).copied(), (t.page, t.sym)),
+            external: side(false),
+            internal: side(true),
             potential: nl.pin_net.get(&(s.id, 0)).map(|&n| nl.nets[n].name.clone()).unwrap_or_default(),
             location: crate::frame::reference(prj, t.page, s.pos),
             function_text: crate::text::function_text(prj, t.page, s).replace('\n', " "),
@@ -736,6 +770,8 @@ pub enum JumperProblem {
     Pe,
     /// A plug-in or saddle jumper between terminals on different levels.
     DifferentLevels,
+    /// A busbar passes terminals it does not connect: it touches every terminal it lies on.
+    Skips(Vec<String>),
 }
 
 /// A plug-in jumper of a strip: from the first to the last terminal with the same
@@ -755,12 +791,17 @@ pub struct Jumper {
     /// Terminals in the span that are not jumpered: their teeth are broken off.
     pub broken: Vec<String>,
     pub problem: Option<JumperProblem>,
+    /// Length of a busbar (mm): the widths of the elements it lies on; 0 for other kinds.
+    pub length: f32,
 }
 
 impl Jumper {
     /// `3 poles`, or `cut from 10 to 3 poles` for a longer part; wire jumpers: the
     /// number of wires.
     pub fn length_text(&self) -> String {
+        if self.kind == JumperKind::Busbar {
+            return tr_fmt!("{} mm", format!("{:.1}", self.length));
+        }
         if self.kind == JumperKind::Wire {
             return tr_fmt!("{} wires", self.span.len().saturating_sub(1));
         }
@@ -792,6 +833,7 @@ impl Jumper {
             JumperProblem::MixedParts => tr_fmt!("{}: jumper {} connects terminals of different parts", strip, n),
             JumperProblem::Pe => tr_fmt!("{}: jumper {} includes a PE terminal", strip, n),
             JumperProblem::DifferentLevels => tr_fmt!("{}: jumper {} connects terminals on different levels; use a wire jumper", strip, n),
+            JumperProblem::Skips(terms) => tr_fmt!("{}: busbar {} passes terminals {} without them: a busbar touches every terminal it lies on (two busbars, or the terminals elsewhere)", strip, n, terms.join(", ")),
             JumperProblem::TooShort { needed, longest } => tr_fmt!("{}: jumper {} needs {} poles, the longest jumper part has {}", strip, n, needed, longest),
             JumperProblem::NoPart => tr_fmt!("{}: no jumper part for jumper {} (tech data Jumper of the terminal part)", strip, n),
         })
@@ -811,11 +853,7 @@ impl ElementKind {
 
 /// Name of a jumper kind.
 pub fn jumper_kind_title(k: JumperKind) -> &'static str {
-    match k {
-        JumperKind::PlugIn => tr("Plug-in jumper"),
-        JumperKind::Saddle => tr("Saddle jumper"),
-        JumperKind::Wire => tr("Wire jumper"),
-    }
+    k.title()
 }
 
 /// Poles of a jumper part (tech data `Poles: 3`).
@@ -863,12 +901,27 @@ pub fn strip_jumpers(prj: &Project, strip: &str) -> Vec<Jumper> {
                 })
                 .collect()
         };
-        let broken: Vec<String> = if kind == JumperKind::Wire { Vec::new() } else { span.iter().filter(|l| !group.contains(l)).cloned().collect() };
+        let broken: Vec<String> = if matches!(kind, JumperKind::Wire | JumperKind::Busbar) { Vec::new() } else { span.iter().filter(|l| !group.contains(l)).cloned().collect() };
         let first = &layout[lo].part;
         let pe = part_by_number(prj, first).is_some_and(is_pe_part);
         if kind == JumperKind::Wire {
             let problem = pe.then_some(JumperProblem::Pe);
-            out.push(Jumper { number, kind, level, part: String::new(), poles: 0, span, broken, problem });
+            out.push(Jumper { number, kind, level, part: String::new(), poles: 0, span, broken, problem, length: 0.0 });
+            continue;
+        }
+        if kind == JumperKind::Busbar {
+            // A busbar touches every terminal it lies on: none in between may be left out.
+            let skipped: Vec<String> = span.iter().filter(|l| !group.contains(l)).cloned().collect();
+            let part = part_by_number(prj, first).and_then(|p| p.tech_value("Busbar")).map(|v| v.split(',').next().unwrap_or("").trim().to_string()).unwrap_or_default();
+            let problem = if mixed_levels {
+                Some(JumperProblem::DifferentLevels)
+            } else if !skipped.is_empty() {
+                Some(JumperProblem::Skips(skipped))
+            } else {
+                None
+            };
+            let length = elements.iter().map(|e| e.width).sum();
+            out.push(Jumper { number, kind, level, part, poles: 0, span, broken, problem, length });
             continue;
         }
         let key = if kind == JumperKind::Saddle { "Saddle jumper" } else { "Jumper" };
@@ -894,7 +947,7 @@ pub fn strip_jumpers(prj: &Project, strip: &str) -> Vec<Jumper> {
         } else {
             None
         };
-        out.push(Jumper { number, kind, level, part, poles, span, broken, problem });
+        out.push(Jumper { number, kind, level, part, poles, span, broken, problem, length: 0.0 });
     }
     out
 }
@@ -941,6 +994,38 @@ pub fn level_problems(prj: &Project, strip: &str) -> Vec<String> {
         }
     }
     v
+}
+
+/// The board a strip belongs to for its mounting rail: the cabinet it is placed in, else
+/// its tag without the last product aspect (`=HV+HWR-XPE` → `=HV+HWR`); a strip with
+/// neither (`-X1`) is a board of its own, so that it shares its rail with no other strip.
+fn rail_board(prj: &Project, strip: &str) -> String {
+    match prj.layout.find_device(strip).map(|(ei, _)| &prj.layout.enclosures[ei]).filter(|e| !e.is_room()) {
+        Some(e) => e.name.clone(),
+        None => match strip.rfind('-').map(|i| &strip[..i]).filter(|b| !b.is_empty()) {
+            Some(b) => b.to_string(),
+            None => format!("\u{2}{strip}"),
+        },
+    }
+}
+
+/// The PE terminals connected by the mounting rail (strips with [`StripData::pe_rail`]),
+/// board by board: (strip, terminal key) of each.
+pub fn rail_groups(prj: &Project) -> Vec<Vec<(String, String)>> {
+    let mut boards: std::collections::BTreeMap<String, Vec<(String, String)>> = std::collections::BTreeMap::new();
+    for strip in prj.strips.iter().filter(|(_, d)| d.pe_rail).map(|(s, _)| s) {
+        for t in terminals(prj, strip) {
+            if prj.pages[t.page].symbols[t.sym].sym == PE_SYMBOL {
+                boards.entry(rail_board(prj, strip)).or_default().push((strip.clone(), t.key));
+            }
+        }
+    }
+    boards.into_values().filter(|g| g.len() > 1).collect()
+}
+
+/// The PE terminal `key` of `strip` lies on the mounting rail of its board.
+pub fn on_rail(prj: &Project, strip: &str, key: &str) -> bool {
+    prj.strips.get(strip).is_some_and(|d| d.pe_rail) && terminals(prj, strip).iter().any(|t| t.key == key && prj.pages[t.page].symbols[t.sym].sym == PE_SYMBOL)
 }
 
 /// Jumper groups of all strips: (strip, jumper number) -> terminal designations.

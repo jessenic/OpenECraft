@@ -52,6 +52,7 @@ Choose a file first	Najpierw wybierz plik
 Circuit diagram	Schemat elektryczny
 Circuits as a single-line diagram	Obwody jako schemat jednokreskowy
 Classes of objects and their letter codes	Klasy obiektów i ich kody literowe
+Click a push button or a switch, on the page or in the list. A scenario plays its steps and tells whether the circuit did what it expects.	Kliknij przycisk lub łącznik, na stronie albo na liście. Scenariusz odtwarza swoje kroki i mówi, czy obwód zrobił to, czego oczekuje.
 Click to explore the panel	Kliknij, aby obejrzeć szafę
 Click to work in the editor	Kliknij, aby pracować w edytorze
 Climate of the enclosure	Klimat szafy
@@ -387,6 +388,8 @@ Short guides for common tasks in OpenECraft: terminal diagram, wire list, bill o
 Short guides for the documents a control cabinet needs. Each opens the live demo at the step it describes, so you can try it before you install anything.	Krótkie poradniki do dokumentów, których potrzebuje szafa sterownicza. Każdy otwiera demo na żywo na opisywanym kroku, więc możesz go wypróbować, zanim cokolwiek zainstalujesz.
 Short guides: terminal diagram, wire list, bill of materials, DXF and DWG export.	Krótkie poradniki: schemat zacisków, lista przewodów, zestawienie materiałów, eksport DXF i DWG.
 Sign	Znak
+Simulate	Symuluj
+Simulate runs the circuit: press its push buttons and watch relays, lamps, the motor and the PLC react.	Symulacja uruchamia obwód: naciskaj przyciski i obserwuj, jak reagują przekaźniki, lampki, silnik i PLC.
 Single functions of OpenECraft for a value or a file of your own. They run in your browser with the code of the editor: nothing is uploaded, and nothing needs an account.	Pojedyncze funkcje OpenECraft dla własnej wartości lub własnego pliku. Działają w Twojej przeglądarce na kodzie edytora: nic nie jest przesyłane i nic nie wymaga konta.
 Single-phase or DC	Jednofazowy lub DC
 Size of the drawing	Rozmiar rysunku

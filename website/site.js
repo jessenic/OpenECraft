@@ -20,6 +20,8 @@
     let texts = {};
     let state = null;
     let stateText = "";
+    // What was last drawn of the running simulation.
+    let simulationText = "";
     let sheetKey = "";
     let placesKey = "";
     let report = "";
@@ -339,7 +341,14 @@
         $("#hint").textContent = state.message || state.hint;
         $("#undo").disabled = !state.undo;
         $("#redo").disabled = !state.redo;
-        for (const b of $$("[data-tool]")) b.classList.toggle("on", b.dataset.tool === state.tool);
+        for (const b of $$("[data-tool]")) {
+            b.classList.toggle("on", b.dataset.tool === state.tool && !state.simulating);
+            b.disabled = state.simulating;
+        }
+        $("#simulate").classList.toggle("on", state.simulating);
+        $("#check").hidden = state.simulating;
+        $("#simulation").hidden = !state.simulating;
+        if (!state.simulating) simulationText = "";
         for (const b of $$("[data-view-mode]")) b.classList.toggle("on", b.dataset.viewMode === state.view);
         $("#wires").classList.toggle("on", state.show_wires);
         places();
@@ -391,6 +400,41 @@
         } catch (e) { /* the page went away meanwhile: the next state draws it */ }
     }
 
+    // The running simulation: the devices and the scenarios are drawn anew when one
+    // changes (a list that is drawn anew under the pointer would lose its click), the
+    // time and the motions with every answer.
+    function simulated() {
+        if (!state || !state.simulating) return;
+        let next;
+        try {
+            next = call("simulation");
+        } catch (e) {
+            return;
+        }
+        if (!next || next.busy) return;
+        $("#sim-time").textContent = next.time;
+        const row = (className, name, text) => {
+            const li = element("li", className);
+            li.append(element("b", "", name), element("span", "", text));
+            return li;
+        };
+        $("#sim-motions").replaceChildren(...next.motions.map(m => row("fixed", m.name, m.position + " %")));
+        const text = JSON.stringify([next.devices, next.scenarios]);
+        if (text === simulationText) return;
+        simulationText = text;
+        $("#sim-devices").replaceChildren(...next.devices.map(d => {
+            const li = row((d.on ? "active" : "") + (d.operable ? "" : " fixed"), d.tag, d.state);
+            if (d.operable) li.addEventListener("click", () => act("operate", d.tag));
+            return li;
+        }));
+        $("#sim-scenarios").replaceChildren(...next.scenarios.map(s => {
+            const li = row(s.result, s.name, s.message);
+            li.title = s.result === "failed" ? s.message : s.description;
+            li.addEventListener("click", () => act("scenario", s.name));
+            return li;
+        }));
+    }
+
     // A function of the studio after a click, with the state drawn at once.
     function act(method, arg = "") {
         try {
@@ -399,6 +443,7 @@
             print(e.message, "err");
         }
         poll();
+        simulated();
     }
 
     // ---- the worker ------------------------------------------------------------------------
@@ -731,6 +776,7 @@
         $("#fact-commands").textContent = commands.length;
         listCommands();
         stateText = "";
+        simulationText = "";
     }
 
     // ---- the console ---------------------------------------------------------------------
@@ -879,7 +925,10 @@
         print(t("These are the commands of the command line and the MCP server, run on the project of the demo above."), "dim");
         print(t("Type help for the commands, or pick one on the right."), "dim");
         poll();
-        setInterval(poll, 300);
+        setInterval(() => {
+            poll();
+            simulated();
+        }, 300);
     }
 
     links();

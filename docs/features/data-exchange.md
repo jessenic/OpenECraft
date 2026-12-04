@@ -145,7 +145,7 @@ the placed symbol.
 | --- | --- |
 | Plant | function (`=`) of its pages; a single plant without a designation needs none |
 | Schematic sheet | schematic page (A4, as many columns as the plant has current paths) with its location (`+`) |
-| Cover sheet, table of contents, cross references, terminal diagram, fuse overview, parts list | cover page and report pages, filled in by OpenECraft: the cross references as the device list, the fuse overview as the report *Fuse overview* |
+| Cover sheet, table of contents, cross references, terminal diagram, fuse overview, parts list | cover page and report pages, filled in by OpenECraft: the cross references as the device list, the fuse overview as the report *Distribution board overview* |
 | Title block | title block of the pages with the same lines, texts and placeholders; created, changed, creator, drawing number, owner and customer are properties of the project and its pages |
 | Placed symbol | project symbol with tag, function text, value (*Technical characteristics*) and part |
 | Contact with the tag of a coil or of another device | auxiliary function of that device, listed in its contact mirror |

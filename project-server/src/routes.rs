@@ -160,6 +160,10 @@ pub struct AppState {
     pub web: bool,
     /// The legal notice of the operator, shown by the web page.
     pub legal: Arc<openecraft_parts::legal::LegalNotice>,
+    /// Checks the tokens of Cloudflare Access (`cloudflare_access` of the access settings).
+    pub cloudflare: Option<Arc<openecraft_auth::cloudflare::Verifier>>,
+    /// Reverse proxies whose headers name the client (`--trusted-proxy`).
+    pub trusted_proxies: openecraft_auth::TrustedProxies,
 }
 
 pub struct AppError(StatusCode, String);
@@ -260,6 +264,9 @@ pub fn router(state: AppState) -> Router {
     }
     app.layer(DefaultBodyLimit::max(256 * 1024 * 1024))
         .layer(axum::middleware::from_fn_with_state(state.clone(), known_callers))
+        .layer(axum::middleware::from_fn_with_state(state.cloudflare.clone(), openecraft_auth::cloudflare::check_token))
+        // Outside the check of Access, which needs it for X-Forwarded-Host.
+        .layer(axum::Extension(state.trusted_proxies.clone()))
         .layer(axum::middleware::map_response(openecraft_auth::json_errors))
         .layer(axum::middleware::map_response(openecraft_auth::security_headers))
         .layer(cors())
@@ -307,10 +314,12 @@ fn server<'a>(state: &'a AppState, headers: &HeaderMap) -> Result<(MutexGuard<'a
     let token = presented(headers);
     let caller = if token.is_some_and(|p| state.token.as_ref().is_some_and(|t| token_matches(p, t))) {
         Caller { user: None, access: Access::full(), kind: CallerKind::Token }
-    } else if server.open_access(&state.token) {
+    } else if state.cloudflare.is_none() && server.open_access(&state.token) {
         Caller { user: None, access: Access::full(), kind: CallerKind::Open }
     } else if let Some(a) = token.and_then(|t| server.users.by_token(t)) {
         Caller { user: Some(a.user.name.clone()), access: server.access_of(&a.user), kind: CallerKind::User }
+    } else if let Some(user) = openecraft_auth::cloudflare::access_user(headers).and_then(|u| crate::cloudflare::user(&mut server, &u)) {
+        Caller { user: Some(user.name.clone()), access: server.access_of(&user), kind: CallerKind::User }
     } else if token.is_none() && !server.access.config.policy.anonymous_access().is_empty() {
         Caller { user: None, access: server.access.config.policy.anonymous_access(), kind: CallerKind::Anonymous }
     } else {

@@ -69,6 +69,18 @@ impl History {
         self.group.is_some()
     }
 
+    /// Makes `prj` part of the committed state without an undo step of its own: changes
+    /// that follow from the last one (pages of report blocks that follow the project),
+    /// so that undo takes both back at once. A new state (it is not the one saved).
+    pub fn amend(&mut self, prj: &Project) {
+        if *prj == self.committed {
+            return;
+        }
+        self.committed = prj.clone();
+        self.state = self.new_state();
+        self.rev += 1;
+    }
+
     fn new_state(&mut self) -> u64 {
         self.next_state += 1;
         self.next_state - 1

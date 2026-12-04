@@ -28,6 +28,28 @@ fn unsaved_work_of_the_last_session_stays_behind_file_start() {
 }
 
 #[test]
+fn changes_discarded_at_close_do_not_come_back_behind_file_start() {
+    // Closed with "Discard changes": the autosaved project is still unsaved.
+    let (mut last, _) = app();
+    last.session.mark_unsaved();
+    last.shell.discarded = true;
+    let stored: ShellState = serde_json::from_str(&serde_json::to_string(&last.shell).unwrap()).unwrap();
+    assert!(stored.discarded, "stored with the shell");
+    let started = last.start(false, false, None);
+    assert!(started.closed, "the discarded project is not opened");
+    assert!(!started.session.dirty());
+    assert_eq!(started.backstage_page(), Some(Page::Start));
+    assert!(!started.shell.discarded, "only the next start passes over the discarded changes");
+    // Settings › On startup › Project server: no project of the last session either.
+    let (mut server, _) = app();
+    server.shell.startup = crate::startup::Startup::ProjectServer;
+    server.session.mark_unsaved();
+    server.shell.discarded = true;
+    let started = server.start(false, false, None);
+    assert!(!started.session.dirty(), "an empty project instead of the discarded one");
+}
+
+#[test]
 fn reopen_last_project_keeps_the_project() {
     let (mut app, _) = app();
     app.shell.startup = crate::startup::Startup::ReopenLast;

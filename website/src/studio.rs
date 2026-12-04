@@ -1,7 +1,7 @@
 //! The studio of the website: one open project with what the editor has for it (the
 //! session with undo and analysis, the plugins, the page editor and the panel layout
 //! view) and the functions the page calls by name ([`Studio::call`]: examples, pages,
-//! checks, reports, commands, exports, languages). No UI code; `views` draws the
+//! checks, reports, commands, exports, the simulation, languages). No UI code; `views` draws the
 //! canvases, the page (`site.js`) everything else from the JSON answers.
 
 use openecraft_api::{params, Plugins};
@@ -9,9 +9,13 @@ use openecraft_canvas::editor::{Editor, Tool};
 use openecraft_canvas::panel_ui::{has_site, PanelUi, View};
 use openecraft_core::params::{cli_words, CliWord};
 use openecraft_core::parts::PartsDb;
+use openecraft_core::geom::P;
 use openecraft_core::sample;
+use openecraft_core::simulation::probe::Reading;
+use openecraft_core::simulation::scenario;
 use openecraft_i18n::{tr, tr_const, tr_fmt, Lang};
 use openecraft_session::session::{search_routing, Session};
+use openecraft_session::simulator::{Operated, Simulator, Target};
 use serde_json::{json, Map, Value};
 
 /// The example shown first: schematics, PLC and a panel layout for the 3D view.
@@ -25,7 +29,7 @@ pub const SYMBOLS: [(&str, &str); 6] = [("no", "no"), ("nc", "nc"), ("coil", "co
 
 /// The groups the page shows the exports in, each with the exporters it holds (the
 /// last one takes the rest).
-pub const EXPORT_GROUPS: [(&str, &[&str]); 8] = [
+pub const EXPORT_GROUPS: [(&str, &[&str]); 9] = [
     (tr_const!("Documents"), &["html", "pdf", "dictionary", "device_tags"]),
     (tr_const!("Drawings"), &["dxf", "dwg", "kicad_symbols"]),
     (tr_const!("3D models"), &["gltf", "step", "iges", "ifc", "jt", "parasolid", "solidcraft", "freecad"]),
@@ -33,6 +37,7 @@ pub const EXPORT_GROUPS: [(&str, &[&str]); 8] = [
     (tr_const!("Wiring and harnesses"), &["wire_list", "kicad_netlist", "pinouts", "kbl", "kbl_zip", "harness_json", "harness_processing", "harness_gltf", "harness_jt", "harness_solidcraft"]),
     (tr_const!("Manufacturing"), &["marking", "marking_xlsx", "manufacturing_package", "copper_bar_program"]),
     (tr_const!("Planning"), &["preplanning_csv", "preplanning_xlsx"]),
+    (tr_const!("Simulation"), &["simulation_pdf", "simulation_timing", "simulation_traces"]),
     (tr_const!("Other"), &[]),
 ];
 
@@ -55,6 +60,8 @@ pub struct Studio {
     /// Number of the search the worker is asked for; the answer to an earlier one
     /// is dropped.
     pub search: u64,
+    /// The simulation of the project, while the page runs it.
+    pub sim: Simulator,
 }
 
 impl Default for Studio {
@@ -73,6 +80,7 @@ impl Default for Studio {
             contexts: Vec::new(),
             worker: false,
             search: 0,
+            sim: Simulator::default(),
         }
     }
 }
@@ -82,6 +90,7 @@ impl Studio {
     pub fn open(&mut self, key: &str) -> Result<(), String> {
         let example = sample::EXAMPLES.iter().find(|e| e.key == key).ok_or_else(|| tr_fmt!("Unknown example: {}", key))?;
         self.session.replace((example.build)(), None, None);
+        self.sim.stop();
         self.example = example.key;
         self.editor.selection.clear();
         self.editor.set_tool(Tool::Select);
@@ -262,10 +271,126 @@ impl Studio {
             "site": has_site(&s.prj.layout),
             "place": if self.panel.site { json!("site") } else { json!(self.panel.enclosure.min(s.prj.layout.enclosures.len().saturating_sub(1))) },
             "place_kind": self.place_kind(),
-            "hint": self.editor.hint(),
+            "hint": if self.sim.running() { openecraft_canvas::simulation::hint().to_string() } else { self.editor.hint() },
             "message": self.message,
+            "simulating": self.sim.running(),
             "lang": openecraft_i18n::lang().code(),
         })
+    }
+
+    /// Runs the simulation of the project from rest, or ends it.
+    pub fn simulate(&mut self, run: bool) -> Result<(), String> {
+        self.message.clear();
+        if !run {
+            self.sim.stop();
+            return Ok(());
+        }
+        self.loaded()?;
+        self.sim.start(&self.session.prj, &self.session.analysis, &self.plugins);
+        self.editor.cancel();
+        self.editor.set_tool(Tool::Select);
+        self.editor.selection.clear();
+        Ok(())
+    }
+
+    /// Before every frame of the page editor: the simulation follows the project
+    /// and the clock (`seconds` since the frame before), and the page shows its state
+    /// with the beads on the wires at `phase`.
+    pub fn simulation_frame(&mut self, seconds: f64, phase: f32) {
+        let s = &self.session;
+        self.editor.read_only = false;
+        self.editor.read_only_reason.clear();
+        if self.sim.running() && s.opening().is_none() {
+            if self.sim.follow(&s.prj, &s.analysis, &self.plugins) {
+                self.message = tr("The project changed: the simulation starts at rest again").to_string();
+            }
+            self.sim.tick(seconds);
+        }
+        let live = self.sim.live(&s.prj, &s.analysis, s.page);
+        self.editor.show_live(live, phase);
+    }
+
+    /// A click on the page while the simulation runs: an input or output of the PLC
+    /// there is set by hand (the next click lets it go), a device is operated; `hold`
+    /// keeps a push button pressed.
+    pub fn simulation_click(&mut self, at: P, hold: bool) {
+        let prj = &self.session.prj;
+        match self.editor.hit(prj, self.session.page, at).and_then(|id| self.sim.target(prj, id, at)) {
+            Some(Target::Point(point)) => {
+                if self.sim.run().is_some_and(|r| !r.circuit().points[point].analog()) {
+                    self.sim.force_point(point);
+                }
+            }
+            Some(Target::Device(device)) => self.operated(device, hold),
+            None => {}
+        }
+    }
+
+    fn operated(&mut self, device: usize, hold: bool) {
+        self.message.clear();
+        if self.sim.operate(device, hold) == Operated::Fixed {
+            let tag = self.sim.run().map(|r| r.circuit().devices[device].tag.clone()).unwrap_or_default();
+            self.message = tr_fmt!("{} cannot be operated by hand", tag);
+        }
+    }
+
+    /// Operates a device of the running simulation by its tag (`devices` of
+    /// [`Studio::simulation`]).
+    pub fn operate(&mut self, tag: &str) -> Result<(), String> {
+        let device = self.sim.run().and_then(|r| r.circuit().find_device(tag)).ok_or_else(|| tr_fmt!("Unknown device: {}", tag))?;
+        self.operated(device, false);
+        Ok(())
+    }
+
+    /// Plays a scenario of the project from rest; the simulation goes on from where
+    /// it ends.
+    pub fn play(&mut self, name: &str) -> Result<(), String> {
+        self.loaded()?;
+        if !self.sim.play(&self.session.prj, &self.session.analysis, &self.plugins, name) {
+            return Err(tr_fmt!("No scenario named {}", name));
+        }
+        self.sim.paused = false;
+        self.message.clear();
+        Ok(())
+    }
+
+    /// What an instrument reads at the wire or the symbol under the pointer.
+    pub fn reading(&mut self) -> Option<Reading> {
+        let s = &self.session;
+        let id = self.editor.hovered(&s.prj, s.page)?;
+        self.sim.reading(&s.prj, &s.analysis, s.page, id)
+    }
+
+    /// What the page shows of the simulation: its time, the devices a click
+    /// operates and then those with a load (lamps, motors, coils) with their states,
+    /// the motions with where they are, and the scenarios of the project with what
+    /// the one played found.
+    pub fn simulation(&self) -> Value {
+        let mut rows = self.sim.devices();
+        rows.retain(|d| d.operable || d.load);
+        rows.sort_by_key(|d| !d.operable);
+        let devices: Vec<Value> = rows.iter().map(|d| json!({ "tag": d.tag, "on": d.on, "operable": d.operable, "state": if d.on { tr("On") } else { tr("Off") } })).collect();
+        let motions: Vec<Value> = self.sim.motions().iter().map(|m| json!({ "name": m.name, "position": (m.position * 100.0).round() })).collect();
+        let played = self.sim.played.as_ref();
+        let scenarios: Vec<Value> = self
+            .session
+            .prj
+            .simulation
+            .scenarios
+            .iter()
+            .map(|s| {
+                let steps = played.filter(|(name, _)| *name == s.name).map(|(_, steps)| steps);
+                let failed = steps.and_then(|steps| steps.iter().zip(&s.steps).enumerate().find_map(|(n, (p, step))| p.failure.map(|f| scenario::failure_issue(&s.name, n + 1, step, f, None).message())));
+                let (result, message) = match (steps, failed) {
+                    (None, _) => ("", s.description.clone()),
+                    (Some(_), None) => ("passed", tr("Passed").to_string()),
+                    (Some(_), Some(failure)) => ("failed", failure),
+                };
+                json!({ "name": s.name, "description": s.description, "result": result, "message": message })
+            })
+            .collect();
+        let time = self.sim.run().map_or(0.0, |r| r.time());
+        json!({ "running": self.sim.running(), "time": format!("{time:.1} s"), "devices": devices, "motions": motions, "scenarios": scenarios })
     }
 
     /// Jumps to the place of a check message (`issues` of [`Studio::state`]).
@@ -377,6 +502,10 @@ impl Studio {
                 Ok(Value::Null)
             }
             "tool" => done(self.set_tool(arg)),
+            "simulate" => done(self.simulate(!self.sim.running())),
+            "simulation" => Ok(self.simulation()),
+            "operate" => done(self.operate(arg)),
+            "scenario" => done(self.play(arg)),
             "fit" => {
                 self.editor.fit_pending = true;
                 self.panel.fit();

@@ -1,0 +1,7 @@
+{
+  "hook": "Does your circuit work? Run it.",
+  "colours": "Red wires are live. Blue is the return path. And grey wires are dead.",
+  "start": "Click the start button. The relay picks up, holds itself, and the green lamp is lit.",
+  "stop": "Click Stop, and the relay drops out again.",
+  "end": "Open E Craft. Free, open source, and it runs in your browser."
+}

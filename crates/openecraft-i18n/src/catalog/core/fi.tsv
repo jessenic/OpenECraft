@@ -23,16 +23,22 @@
 9 · Electrical room	9 · Sähkötila
 A device tag must not be empty	Laitetunnus ei saa olla tyhjä
 A letter code has the letters A to Z only: {}	Kirjaintunnus sisältää vain kirjaimia A:sta Z:aan: {}
+A name expected at the end of the program	Ohjelman lopussa odotetaan nimeä
+A name expected instead of {}	Odotetaan nimeä eikä {}
 A pipe run turns at right angles	Putkireitti kääntyy suorassa kulmassa
 A plot boundary has at least three corners	Tontin rajalla on vähintään kolme kulmaa
 A port cannot be connected to itself	Porttia ei voi yhdistää itseensä
 A room goes before or after another room	Tila siirtyy toisen tilan eteen tai taakse
 A room needs at least four walls	Tilassa on oltava vähintään neljä seinää
+A save of this project was stopped before it was finished. Open the project once in the desktop program, which finishes the save, then open it here again.	Projektin tallennus keskeytyi ennen kuin se valmistui. Avaa projekti kerran työpöytäohjelmassa, joka viimeistelee tallennuksen, ja avaa se sitten uudelleen täällä.
 A section number consists of letters and digits and does not start with 0	Osion numero koostuu kirjaimista ja numeroista eikä ala numerolla 0
 A section number must not be empty or contain a dot	Osion numero ei saa olla tyhjä eikä sisältää pistettä
 A three-phase motor in both directions with interlocked contactors: power and control circuit sized from the motor power, optional report pages	Kolmivaihemoottori molempiin pyörimissuuntiin lukituilla kontaktoreilla: pää- ja ohjauspiiri mitoitettuna moottorin tehon mukaan, valinnaiset raporttisivut
 A three-phase motor started in star and run in delta: power and control circuit sized from the motor power, optional report pages	Kolmivaihemoottori, joka käynnistetään tähdessä ja ajetaan kolmiossa: pää- ja ohjauspiiri mitoitettuna moottorin tehon mukaan, valinnaiset raporttisivut
 A three-phase motor switched on directly: power and control circuit sized from the motor power, optional terminal diagram, connection list, device list and bill of materials	Suoraan kytketty kolmivaihemoottori: pää- ja ohjauspiiri mitoitettuna moottorin tehon mukaan, valinnaisesti riviliitinkaavio, yhteysluettelo, laiteluettelo ja osaluettelo
+A value expected at the end of the program	Ohjelman lopussa odotetaan arvoa
+A value expected instead of {}	Odotetaan arvoa eikä {}
+A whole number expected instead of {}	Odotetaan kokonaislukua eikä {}
 A0 landscape	A0 vaaka
 A1 landscape	A1 vaaka
 A2 landscape	A2 vaaka
@@ -70,6 +76,7 @@ All symbols of the library instead of those the project uses	Kaikki kirjaston sy
 Ammeter	Virtamittari
 Ammeter, reactive current	Virtamittari, loisvirta
 Ampere-hour meter	Ampeerituntimittari
+An address expected instead of {}	Odotetaan osoitetta eikä {}
 An option cannot hide all pages	Vaihtoehto ei voi piilottaa kaikkia sivuja
 Analog input module	Analogiatulomoduuli
 Analog output module	Analogialähtömoduuli
@@ -84,6 +91,7 @@ Approvals	Hyväksynnät
 Approved by	Hyväksynyt
 Arms {} and {}	Haarat {} ja {}
 Asset number	Omaisuusnumero
+Assumed	Oletettu
 Author of the last revision	Viimeisimmän revision tekijä
 Autotransformer 1-phase	Säästömuuntaja, 1-vaiheinen
 Autotransformer 1-phase, adjustable	Säästömuuntaja, 1-vaiheinen, säädettävä
@@ -123,6 +131,7 @@ Bonding conductor {} refers to the unknown bonding point {}	Potentiaalintasausjo
 Bonding conductor {} – {} has no cross-section	Potentiaalintasausjohtimella {} – {} ei ole poikkipinta-alaa
 Bonding conductor {} – {} has {} mm², at least {} mm² are required	Potentiaalintasausjohtimen {} – {} poikkipinta-ala on {} mm², vähintään {} mm² vaaditaan
 Both ends	Molemmat päät
+Bounce time	Värähtelyaika
 Brake (electromagnetic)	Jarru (sähkömagneettinen)
 Brake torque	Jarrutusmomentti
 Brake voltage	Jarrun jännite
@@ -194,6 +203,8 @@ Cam switch NC	Nokkakytkin, avautuva
 Cam switch NO	Nokkakytkin, sulkeutuva
 Cannot delete {}: {}	Kohdetta {} ei voi poistaa: {}
 Cannot read the DWG file: {}	DWG-tiedostoa ei voi lukea: {}
+Cannot read the position switch: {}	Asentokytkintä ei voi lukea: {}
+Cannot read the simulation step: {}	Simulaation askelta ei voi lukea: {}
 Capacitive sensor, 2-wire	Kapasitiivinen anturi, 2-johtiminen
 Capacitive sensor, 3-wire	Kapasitiivinen anturi, 3-johtiminen
 Capacitor	Kondensaattori
@@ -236,6 +247,7 @@ Circuit breaker 3-pole QF (GB)	Johdonsuojakatkaisija, 3-napainen QF (GB)
 Circuit breaker 3-pole QF (GOST)	Johdonsuojakatkaisija, 3-napainen QF (GOST)
 Circuit breaker 3-pole, thermal-magnetic	Johdonsuojakatkaisija, 3-napainen, termis-magneettinen
 Circuit breaker 4-pole	Katkaisija 4-napainen
+Circuit breakers, fuses, disconnectors and overload relays	Johdonsuojakatkaisijat, sulakkeet, erottimet ja ylikuormitusreleet
 Circuit diagrams	Piirikaaviot
 Circuits, protective devices, switches and terminals labelled	Virtapiirit, suojalaitteet, kytkimet ja liittimet merkitty
 Circular milling	Ympyräjyrsintä
@@ -248,6 +260,7 @@ Clutch (electromagnetic)	Kytkin (sähkömagneettinen)
 Coil and timing	Kela ja ajoitus
 Coil voltage type	Kelan jännitelaji
 Coils / Relays	Kelat / releet
+Coils, valves, lamps, heaters and motors	Kelat, venttiilit, merkkivalot, lämmittimet ja moottorit
 Collision	Törmäys
 Column Segment is missing	Sarake Segment puuttuu
 Column {} cannot be changed	Saraketta {} ei voi muuttaa
@@ -289,6 +302,7 @@ Contactor main contacts KM (GB)	Kontaktorin pääkoskettimet KM (GB)
 Contactor main contacts KM (GOST)	Kontaktorin pääkoskettimet KM (GOST)
 Contactor main contacts MC (JIS)	Kontaktorin pääkoskettimet MC (JIS)
 Contacts	Koskettimet
+Contacts of relays, contactors and timers	Releiden, kontaktorien ja aikareleiden koskettimet
 Contents	Sisältö
 Continued on the next page	Jatkuu seuraavalla sivulla
 Contour milling	Muotojyrsintä
@@ -401,6 +415,7 @@ Device group {}: {} is not a valve	Laiteryhmä {}: {} ei ole venttiili
 Device group {}: {} is not in the schematic	Laiteryhmä {}: {} ei ole piirikaaviossa
 Device list	Laiteluettelo
 Device marker	Laitekilpi
+Device model {}: the symbols or the paths are missing	Laitemalli {}: symbolit tai polut puuttuvat
 Device tag {} must not contain blanks or the separators ; | ,	Tunnus {} ei saa sisältää välilyöntejä tai erottimia ; | ,
 Device tag {} must start with -, = or +	Tunnuksen {} on alettava merkillä -, = tai +
 Device {} already exists	Laite {} on jo olemassa
@@ -417,6 +432,7 @@ Digital input / output module	Digitaalitulo- / -lähtömoduuli
 Digital input module	Digitaalitulomoduuli
 Digital output module	Digitaalilähtömoduuli
 Dimmer (installation)	Himmennin (asennus)
+Diodes and LEDs	Diodit ja LEDit
 Directional valve	Suuntaventtiili
 Disconnect switch 3-pole (NFPA)	Erotinkytkin 3-napainen (NFPA)
 Disconnect terminal	Erotusriviliitin
@@ -942,6 +958,7 @@ Medium voltage switchgear	Keskijännitekojeisto
 Message levels	Ilmoitustasot
 Metal cable carrier	Metallinen kaapelinkannatin
 Meter	Mittari
+Meters, current transformers and drives in the main circuit	Mittarit, virtamuuntajat ja käytöt pääpiirissä
 Minimum ambient temperature	Pienin ympäristön lämpötila
 Minimum bending radius	Pienin taivutussäde
 Minimum clearance	Vähimmäisetäisyys
@@ -954,6 +971,8 @@ Moisture	Kosteus
 Moment of inertia	Hitausmomentti
 Monitoring and protection	Valvonta ja suojaus
 Motion detector	Liiketunnistin
+Motion {} of the simulation: no device {} in the circuit	Simulaation liike {}: virtapiirissä ei ole laitetta {}
+Motion {} of the simulation: nothing moves it	Simulaation liike {}: mikään ei liikuta sitä
 Motor (NFPA)	Moottori (NFPA)
 Motor (single-line)	Moottori (yksinapainen esitys)
 Motor 1-phase	Moottori 1-vaiheinen
@@ -1041,7 +1060,6 @@ No option {}	Vaihtoehtoa {} ei ole
 No page or page item with id {}	Sivua tai sivun kohdetta tunnuksella {} ei ole
 No page with id {}	Sivua tunnuksella {} ei ole
 No plugs	Ei liittimiä
-No report block {}	Ei raporttilohkoa {}
 No routed wire, cable or tube {}	Ei reititettyä johtoa, kaapelia tai putkea {}
 No segment template named {}	Segmenttimallia nimeltä {} ei ole
 No subproject {}	Aliprojektia {} ei ole
@@ -1076,6 +1094,7 @@ Not a valid JSON file: {}	Ei kelvollinen JSON-tiedosto: {}
 Not a valid KiCad file (line {})	Ei kelvollinen KiCad-tiedosto (rivi {})
 Not a valid project file: {}	Ei kelvollinen projektitiedosto: {}
 Not a valid property library: {}	Ei kelvollinen ominaisuuskirjasto: {}
+Not actuated	Ei aktivoitu
 Not an Excel workbook (.xlsx)	Ei Excel-työkirja (.xlsx)
 Not connected	Ei kytketty
 Not in the single-line diagram	Ei yksinapaisessa kaaviossa
@@ -1183,6 +1202,7 @@ PLC global variable list for Beckhoff TwinCAT 3 (TcGVL)	PLC:n globaalien muuttuj
 PLC global variables (IEC 61131-3)	PLC:n globaalit muuttujat (IEC 61131-3)
 PLC hardware	PLC-laitteisto
 PLC hardware (AutomationML)	PLC-laitteisto (AutomationML)
+PLC program, line {}: {}	PLC-ohjelma, rivi {}: {}
 PLC symbol table (CSV)	PLC-symbolitaulukko (CSV)
 PLC symbol table for Siemens STEP 7 classic (SDF)	PLC-symbolitaulukko Siemens STEP 7 classicille (SDF)
 PLC tag table for Siemens TIA Portal (Excel)	PLC-tagitaulukko Siemens TIA Portalille (Excel)
@@ -1208,7 +1228,6 @@ Page {}: its enclosure no longer exists	Sivu {}: sen koteloa ei ole enää olema
 Page {}: mounting layout pages stay in the main project	Sivu {}: asennuskuvan sivut jäävät pääprojektiin
 Page {}: unknown symbol {}	Sivu {}: tuntematon symboli {}
 Pages of subproject {} cannot be taken out again	Aliprojektin {} sivuja ei voi irrottaa uudelleen
-Pages: names and ranges, e.g. 1-3, 5 (default: all pages)	Sivut: nimet ja alueet, esim. 1-3, 5 (oletus: kaikki sivut)
 Panel 1	Keskus 1
 Panel 2	Keskus 2
 Panel layout in 3D (IFC)	Kaappiasennus 3D-muodossa (IFC)
@@ -1317,6 +1336,7 @@ Power factor meter	Tehokerroinmittari
 Power loss (W)	Häviöteho (W)
 Power module	Tehomoduuli
 Power supplies, transformers	Virtalähteet, muuntajat
+Power supplies, transformers and batteries	Virtalähteet, muuntajat ja akut
 Power supply	Sähkönsyöttö
 Power supply AC/DC	Virtalähde AC/DC
 Power supply and transformers	Virransyöttö ja muuntajat
@@ -1400,6 +1420,7 @@ Push button NO SB (GOST)	Painike, sulkeutuva SB (GOST)
 Push button NO, latching	Painike, sulkeutuva, lukittuva
 Push button with key NC, latching	Avainpainike, avautuva, lukittuva
 Push button with key NO, latching	Avainpainike, sulkeutuva, lukittuva
+Push buttons, switches and sensors	Painikkeet, kytkimet ja anturit
 Pushbutton NC	Painike avautuva
 Pushbutton NO	Painike sulkeutuva
 Pyramid roof	Telttakatto
@@ -1497,6 +1518,7 @@ Rule {}: no macro {}	Sääntö {}: ei makroa {}
 Rule {}: {}	Sääntö {}: {}
 Rule {}: {} has no variant {}	Sääntö {}: kohteella {} ei ole muunnelmaa {}
 Rule {}: {} is no page macro	Sääntö {}: {} ei ole sivumakro
+Run-up time	Kiihdytysaika
 SELV, PELV, Electrical separation or none	SELV, PELV, Sähköinen erotus tai ei mitään
 SVG image (one page)	SVG-kuva (yksi sivu)
 Saddle jumper	Satulasilta
@@ -1521,6 +1543,8 @@ Scale of the floor plans, 1 : n (default: what a text of the sheet says, such as
 Scale sheets whose drawing is larger than the drawing area of the page down to fit	Pienennä lehdet, joiden piirros on suurempi kuin sivun piirustusalue, niin että ne mahtuvat
 Scaling maximum	Skaalauksen maksimi
 Scaling minimum	Skaalauksen minimi
+Scenario	Skenaario
+Scenario step	Skenaarion askel
 Schematic (multi-line)	Piirikaavio (moninapainen)
 Schematic A4 portrait	Piirikaavio A4 pysty
 Second end only	Vain toinen pää
@@ -1594,6 +1618,23 @@ Signal range	Signaalialue
 Signed by	Allekirjoittaja
 Signed on	Allekirjoituspäivä
 Silencer	Äänenvaimennin
+Simulation {}, step {}: the current of {} is {} A, expected less than {} A	Simulaatio {}, askel {}: kohteen {} virta on {} A, odotettiin alle {} A
+Simulation {}, step {}: the current of {} is {} A, expected more than {} A	Simulaatio {}, askel {}: kohteen {} virta on {} A, odotettiin yli {} A
+Simulation {}, step {}: the power of {} is {} W, expected less than {} W	Simulaatio {}, askel {}: kohteen {} teho on {} W, odotettiin alle {} W
+Simulation {}, step {}: the power of {} is {} W, expected more than {} W	Simulaatio {}, askel {}: kohteen {} teho on {} W, odotettiin yli {} W
+Simulation {}, step {}: the voltage of {} is {} V, expected less than {} V	Simulaatio {}, askel {}: kohteen {} jännite on {} V, odotettiin alle {} V
+Simulation {}, step {}: the voltage of {} is {} V, expected more than {} V	Simulaatio {}, askel {}: kohteen {} jännite on {} V, odotettiin yli {} V
+Simulation {}, step {}: {} cannot be operated by hand	Simulaatio {}, askel {}: laitetta {} ei voi käyttää käsin
+Simulation {}, step {}: {} does not turn forward	Simulaatio {}, askel {}: {} ei pyöri eteenpäin
+Simulation {}, step {}: {} does not turn in reverse	Simulaatio {}, askel {}: {} ei pyöri taaksepäin
+Simulation {}, step {}: {} does not work, expected to work	Simulaatio {}, askel {}: {} ei ole toiminnassa, vaikka pitäisi
+Simulation {}, step {}: {} is not a device of the circuit	Simulaatio {}, askel {}: {} ei ole virtapiirin laite
+Simulation {}, step {}: {} is off, expected on	Simulaatio {}, askel {}: {} on pois, odotettiin päällä
+Simulation {}, step {}: {} is on, expected off	Simulaatio {}, askel {}: {} on päällä, odotettiin pois
+Simulation {}, step {}: {} is {}, expected less than {}	Simulaatio {}, askel {}: {} on {}, odotettiin alle {}
+Simulation {}, step {}: {} is {}, expected more than {}	Simulaatio {}, askel {}: {} on {}, odotettiin yli {}
+Simulation {}, step {}: {} is {}, expected {}	Simulaatio {}, askel {}: {} on {}, odotettiin {}
+Simulation {}, step {}: {} works, expected not to work	Simulaatio {}, askel {}: {} on toiminnassa, vaikka ei pitäisi
 Single, free-standing	Yksittäinen, vapaasti seisova
 Single, wall mounted	Yksittäinen, seinäasennus
 Single-line / overview	Yksinapainen / yleiskatsaus
@@ -1716,6 +1757,7 @@ Tap	Kierretappi
 Tapped hole	Kierrereikä
 Tapping	Kierteitys
 Target	Kohde
+Technical characteristics	Tekniset ominaisuudet
 Temperature	Lämpötila
 Temperature controller	Lämpötilansäädin
 Temperature range	Lämpötila-alue
@@ -1746,6 +1788,7 @@ The DXF file contains nothing that can be imported	DXF-tiedosto ei sisällä mit
 The FreeCAD document has no devices of OpenECraft (objects with the property OEC_Tag)	FreeCAD-dokumentissa ei ole OpenECraftin laitteita (objekteja, joilla on ominaisuus OEC_Tag)
 The KiCad symbol library has no symbols	KiCad-symbolikirjastossa ei ole symboleja
 The PDF has no pages that can be read	PDF-tiedostossa ei ole luettavia sivuja
+The PLC has no input or output {}	PLC:ssä ei ole tuloa eikä lähtöä {}
 The SolidCraft design has no bodies	SolidCraft-mallissa ei ole kappaleita
 The SolidCraft design is damaged	SolidCraft-malli on vaurioitunut
 The SolidCraft design was saved without its model: save it in SolidCraft with the model cache	SolidCraft-malli on tallennettu ilman laskettua mallia: tallenna se SolidCraftissa mallivälimuistin kanssa
@@ -1760,6 +1803,7 @@ The board has no outline on the layer Edge.Cuts	Piirilevyllä ei ole ääriviiva
 The cabinet line-up in its room: L-shaped floor plan, inner wall, door and window, the line-up at its place, a mounting rail with a socket outlet on a wall, a wall-mounted emergency light and a cable tray under the ceiling.	Kaappirivi tilassaan: L-muotoinen pohjapiirros, väliseinä, ovi ja ikkuna, kaappirivi paikallaan, seinällä kisko ja pistorasia, seinään asennettu turvavalaisin ja kaapelihylly katon alla.
 The cable of {} needs at least {} cores	Kohteen {} kaapeli tarvitsee vähintään {} johdinta
 The codes set class by class for this project; a project template passes them on	Tälle projektille luokka kerrallaan asetetut tunnukset; projektimalli välittää ne eteenpäin
+The comment does not end	Kommentti ei pääty
 The configuration is not a JSON object	Konfiguraatio ei ole JSON-objekti
 The conveyor after its first release: a released and locked revision, changes marked since, review comments with redlining, a change request, revision B in the approval workflow and a baseline to compare with.	Kuljetin ensimmäisen julkaisun jälkeen: julkaistu ja lukittu revisio, sen jälkeen merkityt muutokset, tarkastuskommentit punamerkintöineen, muutospyyntö, revisio B hyväksyntäprosessissa ja vertailupohja.
 The coordinates of the reference point must be numbers	Vertailupisteen koordinaattien on oltava lukuja
@@ -1773,6 +1817,9 @@ The file is empty	Tiedosto on tyhjä
 The file was written by a newer version (format {}): data this version does not know is lost when saving	Tiedoston on kirjoittanut uudempi versio (muoto {}): tiedot, joita tämä versio ei tunne, menetetään tallennettaessa
 The file was written by a newer version of OpenECraft (format {}) that this version cannot read. Update OpenECraft to open it. ({})	Tiedosto on kirjoitettu uudemmalla OpenECraft-versiolla (muoto {}), jota tämä versio ei osaa lukea. Päivitä OpenECraft avataksesi sen. ({})
 The first column must be Key	Ensimmäisen sarakkeen on oltava Key
+The first value of a variable has to be a constant	Muuttujan alkuarvon on oltava vakio
+The folder holds no split project (.oecp file).	Kansiossa ei ole jaettua projektia (.oecp-tiedostoa).
+The folder holds several split projects: choose the folder of one of them.	Kansiossa on useita jaettuja projekteja: valitse niistä yhden kansio.
 The folder {} already holds the project {}: a split project needs a folder of its own	Kansiossa {} on jo projekti {}: jaettu projekti tarvitsee oman kansion
 The folder {} holds files that belong to no project ({}): a split project needs a folder of its own	Kansiossa {} on tiedostoja, jotka eivät kuulu mihinkään projektiin ({}): jaettu projekti tarvitsee oman kansion
 The formula ends too early	Kaava päättyy liian aikaisin
@@ -1784,6 +1831,7 @@ The last page cannot be deleted	Viimeistä sivua ei voi poistaa
 The letter code scheme needs a name	Kirjaintunnusskeema tarvitsee nimen
 The levels of multi-level terminals: terminals with the same number were put on levels in their order	Kerrosliittimien kerrokset: samannumeroiset liittimet sijoitettiin kerroksiin järjestyksessään
 The library holds {} macros; name one	Kirjastossa on {} makroa; nimeä yksi
+The loop does not end within a cycle	Silmukka ei pääty yhden kierron aikana
 The macro box has no items left	Makrolaatikossa ei ole enää kohteita
 The netlist has no component {} with connected pins	Netlistassa ei ole komponenttia {}, jolla on kytkettyjä nastoja
 The netlist has no connectors (references J, P, X, CN, TB): name the components whose pins are the connections of the board	Netlistassa ei ole liittimiä (viitteet J, P, X, CN, TB): nimeä komponentit, joiden nastat ovat piirilevyn liitännät
@@ -1915,10 +1963,11 @@ UL listed	UL-listattu
 UV resistant	UV-kestävä
 Unbalance {} %	Epäsymmetria {} %
 Undervoltage relay	Alijänniterele
+Unexpected {}	Odottamaton: {}
 Unit of measurement	Mittayksikkö
 Unit price	Yksikköhinta
 Unknown cable {}	Tuntematon kaapeli {}
-Unknown device: {}	Tuntematon laite: {}
+Unknown function {}	Tuntematon funktio {}
 Unknown function {} in the formula	Tuntematon funktio {} kaavassa
 Unknown job {}	Tuntematon työ {}
 Unknown letter-code class: {}	Tuntematon kirjaintunnuksen luokka: {}
@@ -1929,6 +1978,8 @@ Unknown object: {}	Tuntematon objekti: {}
 Unknown revision	Tuntematon revisio
 Unknown symbol '{}'	Tuntematon symboli '{}'
 Unknown tool {}	Tuntematon työkalu {}
+Unknown type {}	Tuntematon tyyppi {}
+Unknown variable {}	Tuntematon muuttuja {}
 Unused connection points	Käyttämättömät liitäntäpisteet
 Upper limit of the setting range	Asettelualueen yläraja
 Upstream	Edeltävä
@@ -2128,8 +2179,13 @@ yellow	keltainen
 {} cannot be removed	Kohdetta {} ei voi poistaa
 {} cannot be renamed	Kohdetta {} ei voi nimetä uudelleen
 {} differences taken over	{} eroa otettu käyttöön
+{} does not take these values	{} ei hyväksy näitä arvoja
+{} does not take {} and {}	{} ei hyväksy arvoja {} ja {}
 {} duplicate ids renumbered	{} päällekkäistä tunnusta numeroitiin uudelleen
+{} expected at the end of the program	Ohjelman lopussa odotetaan: {}
+{} expected instead of {}	Odotetaan {} eikä {}
 {} fits none of the parts of {}	{} ei sovi mihinkään laitteen {} osaan
+{} found where {} is expected	Löytyi {}, vaikka odotetaan {}
 {} from above	{} ylhäältä
 {} from behind	{} takaa
 {} from below	{} alhaalta
@@ -2139,6 +2195,8 @@ yellow	keltainen
 {} frozen routes changed their length	{} lukittua reittiä muutti pituuttaan
 {} has no MTTFd, B10d, PL or PFHd	Kohteella {} ei ole MTTFd-, B10d-, PL- eikä PFHd-arvoa
 {} has no door or window {}	Kohteessa {} ei ole ovea tai ikkunaa {}
+{} has no input or output {}	Kohteessa {} ei ole tuloa eikä lähtöä {}
+{} has no input {}	Kohteessa {} ei ole tuloa {}
 {} has nothing to manufacture	Kohteella {} ei ole mitään valmistettavaa
 {} has three phases: it needs a three-phase protective device	{} on kolmivaiheinen: se tarvitsee kolmivaiheisen suojalaitteen
 {} holds an unresolved merge conflict of git: the file was merged as text. Take one version of the file (git checkout --ours or --theirs), then set up the merge driver for split projects (merge_project_file) before merging again	{} sisältää ratkaisemattoman gitin yhdistämisristiriidan: tiedosto yhdistettiin tekstinä. Ota tiedostosta yksi versio (git checkout --ours tai --theirs) ja määritä sitten jaettujen projektien yhdistämisajuri (merge_project_file) ennen uutta yhdistämistä
@@ -2147,6 +2205,7 @@ yellow	keltainen
 {} is a built-in scheme	{} on sisäinen skeema
 {} is a busbar machine and makes no sheets	{} on kiskontyöstökone eikä valmista levyjä
 {} is above the last step	{} on viimeisen portaan yläpuolella
+{} is declared twice	{} on esitelty kahdesti
 {} is defined twice	{} on määritetty kahdesti
 {} is neither the protective device nor a device of the circuit of {}	{} ei ole suojalaite eikä kohteen {} ryhmän laite
 {} is no cabinet: only cabinets have mounting planes	{} ei ole kaappi: vain kaapeilla on asennustasoja
@@ -2154,6 +2213,8 @@ yellow	keltainen
 {} is not a busbar machine	{} ei ole kiskontyöstökone
 {} is not a number	{} ei ole luku
 {} is not a property of {}	{} ei ole kohteen {} ominaisuus
+{} is not a time	{} ei ole aika
+{} is not a variable for whole numbers	{} ei ole kokonaislukumuuttuja
 {} is not an approver of this project	{} ei ole tämän projektin hyväksyjä
 {} is not connected to the mains: place it without a protective device	{} ei liity verkkoon: sijoita se ilman suojalaitetta
 {} is not placed in the plant layout	{} ei ole sijoitettu laitoksen sijoituskuvaan
@@ -2183,6 +2244,7 @@ yellow	keltainen
 {} single part assignments converted to part lists	{} yksittäistä osan määritystä muunnettiin osaluetteloiksi
 {} stands outside the plot boundary	{} on tontin rajan ulkopuolella
 {} symbols, {} wires, {} texts / graphics	{} symbolia, {} johtoa, {} tekstiä / grafiikkaa
+{} takes {} values	{} ottaa {} arvoa
 {} texts are not translated into {}	{} tekstiä ei ole käännetty kielelle {}
 {} unused device data records removed	{} käyttämätöntä laitetietuetta poistettiin
 {} wiring marks belong to wires that no longer exist	{} johdotusmerkintää kuuluu johtoihin, joita ei enää ole

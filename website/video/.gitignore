@@ -6,6 +6,8 @@
 *-cues.json
 cues.json
 short.mjs
+# The pieces a video over 10 MB is uploaded in.
+parts/
 audio/
 audio-*/
 edge-profile*/

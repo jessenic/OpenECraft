@@ -410,18 +410,46 @@ fn projects_of_other_programs_are_imported() {
 }
 
 #[test]
-fn the_fuse_overview_lists_the_protective_devices() {
+fn report_pages_show_groups_columns_tags_and_continue() {
     let p = Plugins::new(Vec::<String>::new());
-    let prj = openecraft_core::sample::demo_project();
-    let table = (p.report("fuse_overview").unwrap().run)(&prj, &Analysis::checked(&prj)).unwrap();
-    assert_eq!(table.headers.len(), 4);
-    assert!(!table.rows.is_empty());
-    for row in &table.rows {
-        let name = openecraft_core::structure::Dt::parse(&row[0]).name;
-        assert!(openecraft_core::structure::letters_of(&name).is_some_and(|l| l.starts_with('F')), "{row:?}");
-        assert!(row[3].contains('/'), "{row:?}");
-    }
-    // A motor is no protective device.
-    assert!(prj.pages.iter().flat_map(|pg| &pg.symbols).any(|s| s.tag.contains("-M")));
-    assert!(!table.rows.iter().any(|r| r[0].contains("-M")));
+    let mut prj = demo_project();
+    let run = |prj: &mut openecraft_core::model::Project, name: &str, args: serde_json::Value| p.run(p.command(name).unwrap(), prj, args.as_object().unwrap());
+    let at = prj.pages.len();
+    openecraft_core::ops::add_page(&mut prj, openecraft_core::model::PageKind::Report(openecraft_core::model::ReportKind::TerminalDiagram.into()), at);
+    prj.pages[at].name = "K9".into();
+    let v = run(&mut prj, "set_report_page", serde_json::json!({ "page": "K9", "groups": "-X1", "hidden_columns": "Location, Function text", "tag_parts": "product", "graphic": "table", "colors": true, "direct": true })).unwrap();
+    assert_eq!(v["groups"], "-X1");
+    assert_eq!((v["colors"].as_bool(), v["direct"].as_bool()), (Some(true), Some(true)));
+    assert_eq!(v["hidden_columns"], serde_json::json!(["Location", "Function text"]));
+    assert_eq!(v["tag_parts"], serde_json::json!(["product"]));
+    assert_eq!(v["graphic"], false);
+    // All or nothing: an unknown column changes nothing.
+    assert!(run(&mut prj, "set_report_page", serde_json::json!({ "page": "K9", "groups": "-X2", "hidden_columns": "Nope" })).unwrap_err().contains("Nope"));
+    let i = prj.pages.iter().position(|pg| pg.name == "K9").unwrap();
+    assert_eq!(prj.pages[i].report.as_ref().unwrap().groups, "-X1");
+    assert!(run(&mut prj, "set_report_page", serde_json::json!({ "page": "1", "tree": true })).unwrap_err().contains("no report page"));
+    assert!(run(&mut prj, "set_report_page", serde_json::json!({ "page": "K9", "graphic": "maybe" })).is_err());
+    let b = run(&mut prj, "continue_report_page", serde_json::json!({ "page": "K9" })).unwrap();
+    assert_eq!((b["name"].as_str(), b["auto"].as_bool(), b["groups"].as_str()), (Some("K9"), Some(true), Some("-X1")));
+    assert_eq!(b["pages"][0], "K9");
+    let i = prj.pages.iter().position(|pg| pg.name == "K9").unwrap();
+    assert_eq!(prj.pages[i].report.as_ref().unwrap().view.hidden.len(), 2, "the pages keep the view");
+    // Every strip on pages of its own, and back; per_group needs a block page.
+    let v = run(&mut prj, "set_report_page", serde_json::json!({ "page": "K9", "per_group": true, "follow": true })).unwrap();
+    assert_eq!((v["per_group"].as_bool(), v["follow"].as_bool()), (Some(true), Some(true)));
+    let v = run(&mut prj, "set_report_page", serde_json::json!({ "page": "K9", "per_group": false })).unwrap();
+    assert_eq!(v["per_group"].as_bool(), Some(false));
+    assert!(run(&mut prj, "set_report_page", serde_json::json!({ "page": "1", "per_group": true })).is_err());
+    // The groups of a block page are the block's, kept by the next generate.
+    run(&mut prj, "set_report_page", serde_json::json!({ "page": "K9", "groups": "-X2" })).unwrap();
+    assert_eq!(prj.report_blocks.iter().find(|b| b.name == "K9").unwrap().groups, "-X2");
+    openecraft_core::report_blocks::generate_all(&mut prj).unwrap();
+    let i = prj.pages.iter().position(|pg| pg.name == "K9").unwrap();
+    assert_eq!(prj.pages[i].report.as_ref().unwrap().groups, "-X2");
+    // A report of a plugin: its columns are not known here, their names are kept.
+    let at = prj.pages.len();
+    openecraft_core::ops::add_page(&mut prj, openecraft_core::model::PageKind::Report(openecraft_core::model::ReportId::new("plugin_report")), at);
+    prj.pages[at].name = "P1".into();
+    let v = run(&mut prj, "set_report_page", serde_json::json!({ "page": "P1", "hidden_columns": "Weight" })).unwrap();
+    assert_eq!(v["hidden_columns"], serde_json::json!(["Weight"]));
 }

@@ -23,16 +23,22 @@
 9 · Electrical room	9 · Elektrische ruimte
 A device tag must not be empty	Een apparaatcode mag niet leeg zijn
 A letter code has the letters A to Z only: {}	Een lettercode bevat alleen de letters A tot en met Z: {}
+A name expected at the end of the program	Aan het einde van het programma wordt een naam verwacht
+A name expected instead of {}	In plaats van {} wordt een naam verwacht
 A pipe run turns at right angles	Een leidingtracé buigt haaks af
 A plot boundary has at least three corners	Een perceelgrens heeft minstens drie hoeken
 A port cannot be connected to itself	Een poort kan niet met zichzelf worden verbonden
 A room goes before or after another room	Een ruimte gaat voor of na een andere ruimte
 A room needs at least four walls	Een ruimte heeft minstens vier wanden nodig
+A save of this project was stopped before it was finished. Open the project once in the desktop program, which finishes the save, then open it here again.	Het opslaan van dit project is afgebroken voordat het klaar was. Open het project eenmaal in het desktopprogramma, dat het opslaan voltooit, en open het daarna hier opnieuw.
 A section number consists of letters and digits and does not start with 0	Een sectienummer bestaat uit letters en cijfers en begint niet met 0
 A section number must not be empty or contain a dot	Een sectienummer mag niet leeg zijn of een punt bevatten
 A three-phase motor in both directions with interlocked contactors: power and control circuit sized from the motor power, optional report pages	Een draaistroommotor in beide draairichtingen met vergrendelde magneetschakelaars: hoofd- en stuurstroomkring gedimensioneerd op basis van het motorvermogen, optionele rapportpagina's
 A three-phase motor started in star and run in delta: power and control circuit sized from the motor power, optional report pages	Een draaistroommotor die in ster start en in driehoek draait: hoofd- en stuurstroomkring gedimensioneerd op basis van het motorvermogen, optionele rapportpagina's
 A three-phase motor switched on directly: power and control circuit sized from the motor power, optional terminal diagram, connection list, device list and bill of materials	Een direct ingeschakelde draaistroommotor: hoofd- en stuurstroomkring gedimensioneerd op basis van het motorvermogen, optioneel klemmenplan, verbindingslijst, apparatenlijst en stuklijst
+A value expected at the end of the program	Aan het einde van het programma wordt een waarde verwacht
+A value expected instead of {}	In plaats van {} wordt een waarde verwacht
+A whole number expected instead of {}	In plaats van {} wordt een geheel getal verwacht
 A0 landscape	A0 liggend
 A1 landscape	A1 liggend
 A2 landscape	A2 liggend
@@ -70,6 +76,7 @@ All symbols of the library instead of those the project uses	Alle symbolen van d
 Ammeter	Ampèremeter
 Ammeter, reactive current	Stroommeter, blindstroom
 Ampere-hour meter	Ampère-uurmeter
+An address expected instead of {}	In plaats van {} wordt een adres verwacht
 An option cannot hide all pages	Een optie kan niet alle pagina's verbergen
 Analog input module	Analoge ingangsmodule
 Analog output module	Analoge uitgangsmodule
@@ -84,6 +91,7 @@ Approvals	Keuringen
 Approved by	Goedgekeurd door
 Arms {} and {}	Armen {} en {}
 Asset number	Assetnummer
+Assumed	Aangenomen
 Author of the last revision	Auteur van de laatste revisie
 Autotransformer 1-phase	Spaartransformator 1-fasig
 Autotransformer 1-phase, adjustable	Spaartransformator 1-fasig, instelbaar
@@ -123,6 +131,7 @@ Bonding conductor {} refers to the unknown bonding point {}	Vereffeningsleider {
 Bonding conductor {} – {} has no cross-section	Vereffeningsleider {} – {} heeft geen doorsnede
 Bonding conductor {} – {} has {} mm², at least {} mm² are required	Vereffeningsleider {} – {} heeft {} mm², minimaal {} mm² is vereist
 Both ends	Beide uiteinden
+Bounce time	Dendertijd
 Brake (electromagnetic)	Rem (elektromagnetisch)
 Brake torque	Remkoppel
 Brake voltage	Remspanning
@@ -194,6 +203,8 @@ Cam switch NC	Nokkenschakelaar verbreekcontact
 Cam switch NO	Nokkenschakelaar maakcontact
 Cannot delete {}: {}	Kan {} niet verwijderen: {}
 Cannot read the DWG file: {}	Kan het DWG-bestand niet lezen: {}
+Cannot read the position switch: {}	Kan de positieschakelaar niet lezen: {}
+Cannot read the simulation step: {}	Kan de simulatiestap niet lezen: {}
 Capacitive sensor, 2-wire	Capacitieve sensor, 2-draads
 Capacitive sensor, 3-wire	Capacitieve sensor, 3-draads
 Capacitor	Condensator
@@ -236,6 +247,7 @@ Circuit breaker 3-pole QF (GB)	Vermogensschakelaar 3-polig QF (GB)
 Circuit breaker 3-pole QF (GOST)	Vermogensschakelaar 3-polig QF (GOST)
 Circuit breaker 3-pole, thermal-magnetic	Vermogensschakelaar 3-polig, thermisch-magnetisch
 Circuit breaker 4-pole	Vermogensschakelaar 4-polig
+Circuit breakers, fuses, disconnectors and overload relays	Installatieautomaten, zekeringen, scheidingsschakelaars en overbelastingsrelais
 Circuit diagrams	Stroomschema's
 Circuits, protective devices, switches and terminals labelled	Stroomkringen, beveiligingen, schakelaars en klemmen gemarkeerd
 Circular milling	Circulair frezen
@@ -248,6 +260,7 @@ Clutch (electromagnetic)	Koppeling (elektromagnetisch)
 Coil and timing	Spoel en tijdgedrag
 Coil voltage type	Type spoelspanning
 Coils / Relays	Spoelen / relais
+Coils, valves, lamps, heaters and motors	Spoelen, ventielen, lampen, verwarmingselementen en motoren
 Collision	Botsing
 Column Segment is missing	Kolom Segment ontbreekt
 Column {} cannot be changed	Kolom {} kan niet worden gewijzigd
@@ -289,6 +302,7 @@ Contactor main contacts KM (GB)	Hoofdcontacten magneetschakelaar KM (GB)
 Contactor main contacts KM (GOST)	Hoofdcontacten magneetschakelaar KM (GOST)
 Contactor main contacts MC (JIS)	Hoofdcontacten magneetschakelaar MC (JIS)
 Contacts	Contacten
+Contacts of relays, contactors and timers	Contacten van relais, magneetschakelaars en tijdrelais
 Contents	Inhoud
 Continued on the next page	Vervolg op de volgende pagina
 Contour milling	Contourfrezen
@@ -401,6 +415,7 @@ Device group {}: {} is not a valve	Apparaatgroep {}: {} is geen ventiel
 Device group {}: {} is not in the schematic	Apparaatgroep {}: {} staat niet in het schema
 Device list	Apparatenlijst
 Device marker	Apparaatmarkering
+Device model {}: the symbols or the paths are missing	Apparaatmodel {}: de symbolen of de paden ontbreken
 Device tag {} must not contain blanks or the separators ; | ,	Apparaatcode {} mag geen spaties of de scheidingstekens ; | , bevatten
 Device tag {} must start with -, = or +	Apparaatcode {} moet beginnen met -, = of +
 Device {} already exists	Apparaat {} bestaat al
@@ -417,6 +432,7 @@ Digital input / output module	Digitale in-/uitgangsmodule
 Digital input module	Digitale ingangsmodule
 Digital output module	Digitale uitgangsmodule
 Dimmer (installation)	Dimmer (installatie)
+Diodes and LEDs	Diodes en leds
 Directional valve	Stuurventiel
 Disconnect switch 3-pole (NFPA)	Scheidingsschakelaar 3-polig (NFPA)
 Disconnect terminal	Scheidingsklem
@@ -941,6 +957,7 @@ Medium voltage	Middenspanning
 Medium voltage switchgear	Middenspanningsinstallatie
 Message levels	Meldingsniveaus
 Metal cable carrier	Metalen kabeldrager
+Meters, current transformers and drives in the main circuit	Meetinstrumenten, stroomtransformatoren en aandrijvingen in de hoofdstroomkring
 Minimum ambient temperature	Minimale omgevingstemperatuur
 Minimum bending radius	Minimale buigradius
 Minimum clearance	Minimale afstand
@@ -953,6 +970,8 @@ Moisture	Vochtigheid
 Moment of inertia	Traagheidsmoment
 Monitoring and protection	Bewaking en beveiliging
 Motion detector	Bewegingsmelder
+Motion {} of the simulation: no device {} in the circuit	Beweging {} van de simulatie: geen apparaat {} in de schakeling
+Motion {} of the simulation: nothing moves it	Beweging {} van de simulatie: wordt door niets bewogen
 Motor (NFPA)	Motor (NFPA)
 Motor (single-line)	Motor (eenlijnig)
 Motor 1-phase	Motor 1-fase
@@ -1040,7 +1059,6 @@ No option {}	Geen optie {}
 No page or page item with id {}	Geen pagina of pagina-element met de ID {}
 No page with id {}	Geen pagina met de ID {}
 No plugs	Geen connectoren
-No report block {}	Geen rapportblok {}
 No routed wire, cable or tube {}	Geen gelegde draad, kabel of buis {}
 No segment template named {}	Geen segmentsjabloon met de naam {}
 No subproject {}	Geen deelproject {}
@@ -1077,6 +1095,7 @@ Not a valid KiCad file (line {})	Geen geldig KiCad-bestand (regel {})
 Not a valid project file: {}	Geen geldig projectbestand: {}
 Not a valid property library: {}	Geen geldige eigenschappenbibliotheek: {}
 Not a voltage in V: {}	Geen spanning in V: {}
+Not actuated	Niet bediend
 Not an Excel workbook (.xlsx)	Geen Excel-werkmap (.xlsx)
 Not connected	Niet aangesloten
 Not in the single-line diagram	Niet in het eenlijnschema
@@ -1184,6 +1203,7 @@ PLC global variable list for Beckhoff TwinCAT 3 (TcGVL)	Globale PLC-variabelenli
 PLC global variables (IEC 61131-3)	Globale PLC-variabelen (IEC 61131-3)
 PLC hardware	PLC-hardware
 PLC hardware (AutomationML)	PLC-hardware (AutomationML)
+PLC program, line {}: {}	PLC-programma, regel {}: {}
 PLC symbol table (CSV)	PLC-symbooltabel (CSV)
 PLC symbol table for Siemens STEP 7 classic (SDF)	PLC-symbooltabel voor Siemens STEP 7 classic (SDF)
 PLC tag table for Siemens TIA Portal (Excel)	PLC-tagtabel voor Siemens TIA Portal (Excel)
@@ -1209,7 +1229,6 @@ Page {}: its enclosure no longer exists	Pagina {}: de behuizing ervan bestaat ni
 Page {}: mounting layout pages stay in the main project	Pagina {}: pagina's van de montagelay-out blijven in het hoofdproject
 Page {}: unknown symbol {}	Pagina {}: onbekend symbool {}
 Pages of subproject {} cannot be taken out again	Pagina's van deelproject {} kunnen niet opnieuw worden afgesplitst
-Pages: names and ranges, e.g. 1-3, 5 (default: all pages)	Pagina's: namen en bereiken, bijv. 1-3, 5 (standaard: alle pagina's)
 Panel 1	Kast 1
 Panel 2	Kast 2
 Panel layout in 3D (IFC)	Kastlay-out in 3D (IFC)
@@ -1318,6 +1337,7 @@ Power factor meter	Arbeidsfactormeter
 Power loss (W)	Vermogensverlies (W)
 Power module	Voedingsmodule
 Power supplies, transformers	Voedingen, transformatoren
+Power supplies, transformers and batteries	Voedingen, transformatoren en batterijen
 Power supply	Voeding
 Power supply AC/DC	Voeding AC/DC
 Power supply and transformers	Voeding en transformatoren
@@ -1401,6 +1421,7 @@ Push button NO SB (GOST)	Drukknop maakcontact SB (GOST)
 Push button NO, latching	Drukknop maakcontact, vergrendelend
 Push button with key NC, latching	Drukknop met sleutel verbreekcontact, vergrendelend
 Push button with key NO, latching	Drukknop met sleutel maakcontact, vergrendelend
+Push buttons, switches and sensors	Drukknoppen, schakelaars en sensoren
 Pushbutton NC	Drukknop verbreekcontact
 Pushbutton NO	Drukknop maakcontact
 Pyramid roof	Tentdak
@@ -1498,6 +1519,7 @@ Rule {}: no macro {}	Regel {}: geen macro {}
 Rule {}: {}	Regel {}: {}
 Rule {}: {} has no variant {}	Regel {}: {} heeft geen variant {}
 Rule {}: {} is no page macro	Regel {}: {} is geen paginamacro
+Run-up time	Aanlooptijd
 SELV, PELV, Electrical separation or none	SELV, PELV, Elektrische scheiding of geen
 SVG image (one page)	SVG-afbeelding (één pagina)
 Saddle jumper	Zadelbrug
@@ -1522,6 +1544,8 @@ Scale of the floor plans, 1 : n (default: what a text of the sheet says, such as
 Scale sheets whose drawing is larger than the drawing area of the page down to fit	Bladen waarvan de tekening groter is dan het tekengebied van de pagina passend verkleinen
 Scaling maximum	Schaling maximum
 Scaling minimum	Schaling minimum
+Scenario	Scenario
+Scenario step	Stap van het scenario
 Schematic (multi-line)	Schema (meerlijnig)
 Schematic A4 portrait	Schema A4 staand
 Second end only	Alleen tweede uiteinde
@@ -1595,6 +1619,23 @@ Signal range	Signaalbereik
 Signed by	Ondertekend door
 Signed on	Ondertekend op
 Silencer	Geluiddemper
+Simulation {}, step {}: the current of {} is {} A, expected less than {} A	Simulatie {}, stap {}: de stroom van {} is {} A, verwacht was minder dan {} A
+Simulation {}, step {}: the current of {} is {} A, expected more than {} A	Simulatie {}, stap {}: de stroom van {} is {} A, verwacht was meer dan {} A
+Simulation {}, step {}: the power of {} is {} W, expected less than {} W	Simulatie {}, stap {}: het vermogen van {} is {} W, verwacht was minder dan {} W
+Simulation {}, step {}: the power of {} is {} W, expected more than {} W	Simulatie {}, stap {}: het vermogen van {} is {} W, verwacht was meer dan {} W
+Simulation {}, step {}: the voltage of {} is {} V, expected less than {} V	Simulatie {}, stap {}: de spanning van {} is {} V, verwacht was minder dan {} V
+Simulation {}, step {}: the voltage of {} is {} V, expected more than {} V	Simulatie {}, stap {}: de spanning van {} is {} V, verwacht was meer dan {} V
+Simulation {}, step {}: {} cannot be operated by hand	Simulatie {}, stap {}: {} kan niet handmatig worden bediend
+Simulation {}, step {}: {} does not turn forward	Simulatie {}, stap {}: {} draait niet rechtsom
+Simulation {}, step {}: {} does not turn in reverse	Simulatie {}, stap {}: {} draait niet linksom
+Simulation {}, step {}: {} does not work, expected to work	Simulatie {}, stap {}: {} werkt niet, maar zou moeten werken
+Simulation {}, step {}: {} is not a device of the circuit	Simulatie {}, stap {}: {} is geen apparaat van de schakeling
+Simulation {}, step {}: {} is off, expected on	Simulatie {}, stap {}: {} is uit, verwacht was aan
+Simulation {}, step {}: {} is on, expected off	Simulatie {}, stap {}: {} is aan, verwacht was uit
+Simulation {}, step {}: {} is {}, expected less than {}	Simulatie {}, stap {}: {} is {}, verwacht was minder dan {}
+Simulation {}, step {}: {} is {}, expected more than {}	Simulatie {}, stap {}: {} is {}, verwacht was meer dan {}
+Simulation {}, step {}: {} is {}, expected {}	Simulatie {}, stap {}: {} is {}, verwacht was {}
+Simulation {}, step {}: {} works, expected not to work	Simulatie {}, stap {}: {} werkt, maar zou niet moeten werken
 Single, free-standing	Enkel, vrijstaand
 Single, wall mounted	Enkel, wandmontage
 Single-line / overview	Eenlijnig / overzicht
@@ -1717,6 +1758,7 @@ Tap	Draadtap
 Tapped hole	Tapgat
 Tapping	Draadtappen
 Target	Doel
+Technical characteristics	Technische kenmerken
 Temperature	Temperatuur
 Temperature controller	Temperatuurregelaar
 Temperature range	Temperatuurbereik
@@ -1747,6 +1789,7 @@ The DXF file contains nothing that can be imported	Het DXF-bestand bevat niets w
 The FreeCAD document has no devices of OpenECraft (objects with the property OEC_Tag)	Het FreeCAD-document bevat geen apparaten van OpenECraft (objecten met de eigenschap OEC_Tag)
 The KiCad symbol library has no symbols	De KiCad-symboolbibliotheek bevat geen symbolen
 The PDF has no pages that can be read	De PDF heeft geen leesbare pagina's
+The PLC has no input or output {}	De PLC heeft geen ingang of uitgang {}
 The SolidCraft design has no bodies	Het SolidCraft-ontwerp bevat geen lichamen
 The SolidCraft design is damaged	Het SolidCraft-ontwerp is beschadigd
 The SolidCraft design was saved without its model: save it in SolidCraft with the model cache	Het SolidCraft-ontwerp is zonder zijn model opgeslagen: sla het in SolidCraft op met de modelcache
@@ -1761,6 +1804,7 @@ The board has no outline on the layer Edge.Cuts	De printplaat heeft geen contour
 The cabinet line-up in its room: L-shaped floor plan, inner wall, door and window, the line-up at its place, a mounting rail with a socket outlet on a wall, a wall-mounted emergency light and a cable tray under the ceiling.	De kastenrij in haar ruimte: L-vormige plattegrond, binnenwand, deur en raam, de kastenrij op haar plaats, een montagerail met een wandcontactdoos, een op de wand gemonteerde noodverlichting en een kabelgoot onder het plafond.
 The cable of {} needs at least {} cores	De kabel van {} heeft minstens {} aders nodig
 The codes set class by class for this project; a project template passes them on	De codes die klasse voor klasse voor dit project zijn ingesteld; een projectsjabloon geeft ze door
+The comment does not end	Het commentaar wordt niet afgesloten
 The configuration is not a JSON object	De configuratie is geen JSON-object
 The conveyor after its first release: a released and locked revision, changes marked since, review comments with redlining, a change request, revision B in the approval workflow and a baseline to compare with.	De transportband na de eerste vrijgave: een vrijgegeven en vergrendelde revisie, sindsdien gemarkeerde wijzigingen, reviewopmerkingen met redlining, een wijzigingsverzoek, revisie B in de goedkeuringsworkflow en een baseline om mee te vergelijken.
 The coordinates of the reference point must be numbers	De coördinaten van het referentiepunt moeten getallen zijn
@@ -1774,6 +1818,7 @@ The file is empty	Het bestand is leeg
 The file was written by a newer version (format {}): data this version does not know is lost when saving	Het bestand is geschreven door een nieuwere versie (indeling {}): gegevens die deze versie niet kent, gaan bij het opslaan verloren
 The file was written by a newer version of OpenECraft (format {}) that this version cannot read. Update OpenECraft to open it. ({})	Het bestand is geschreven met een nieuwere versie van OpenECraft (formaat {}) die deze versie niet kan lezen. Werk OpenECraft bij om het te openen. ({})
 The first column must be Key	De eerste kolom moet Key zijn
+The first value of a variable has to be a constant	De beginwaarde van een variabele moet een constante zijn
 The folder {} already holds the project {}: a split project needs a folder of its own	De map {} bevat al het project {}: een gesplitst project heeft een eigen map nodig
 The folder {} holds files that belong to no project ({}): a split project needs a folder of its own	De map {} bevat bestanden die bij geen project horen ({}): een gesplitst project heeft een eigen map nodig
 The formula ends too early	De formule eindigt te vroeg
@@ -1785,6 +1830,7 @@ The last page cannot be deleted	De laatste pagina kan niet worden verwijderd
 The letter code scheme needs a name	Het lettercodeschema heeft een naam nodig
 The levels of multi-level terminals: terminals with the same number were put on levels in their order	De niveaus van etageklemmen: klemmen met hetzelfde nummer zijn in hun volgorde op niveaus gezet
 The library holds {} macros; name one	De bibliotheek bevat {} macro's; geef er één op
+The loop does not end within a cycle	De lus eindigt niet binnen één cyclus
 The macro box has no items left	Het macrokader heeft geen elementen meer
 The netlist has no component {} with connected pins	De netlijst heeft geen component {} met aangesloten pennen
 The netlist has no connectors (references J, P, X, CN, TB): name the components whose pins are the connections of the board	De netlijst heeft geen connectoren (referenties J, P, X, CN, TB): geef de componenten op waarvan de pennen de aansluitingen van de printplaat zijn
@@ -1916,10 +1962,11 @@ UL listed	UL-gecertificeerd
 UV resistant	UV-bestendig
 Unbalance {} %	Onbalans {} %
 Undervoltage relay	Onderspanningsrelais
+Unexpected {}	Onverwacht: {}
 Unit of measurement	Meeteenheid
 Unit price	Stukprijs
 Unknown cable {}	Onbekende kabel {}
-Unknown device: {}	Onbekend apparaat: {}
+Unknown function {}	Onbekende functie {}
 Unknown function {} in the formula	Onbekende functie {} in de formule
 Unknown job {}	Onbekende opdracht {}
 Unknown letter-code class: {}	Onbekende lettercodeklasse: {}
@@ -1930,6 +1977,8 @@ Unknown object: {}	Onbekend object: {}
 Unknown revision	Onbekende revisie
 Unknown symbol '{}'	Onbekend symbool '{}'
 Unknown tool {}	Onbekend gereedschap {}
+Unknown type {}	Onbekend type {}
+Unknown variable {}	Onbekende variabele {}
 Unused connection points	Ongebruikte aansluitpunten
 Upper limit of the setting range	Bovengrens van het instelbereik
 Upstream	Voorgeschakeld
@@ -2129,8 +2178,13 @@ yellow	geel
 {} cannot be removed	{} kan niet worden verwijderd
 {} cannot be renamed	{} kan niet worden hernoemd
 {} differences taken over	{} verschillen overgenomen
+{} does not take these values	{} accepteert deze waarden niet
+{} does not take {} and {}	{} accepteert {} en {} niet
 {} duplicate ids renumbered	{} dubbele ID's opnieuw genummerd
+{} expected at the end of the program	Aan het einde van het programma wordt {} verwacht
+{} expected instead of {}	{} verwacht in plaats van {}
 {} fits none of the parts of {}	{} past op geen enkel artikel van {}
+{} found where {} is expected	{} gevonden waar {} wordt verwacht
 {} from above	{} van boven
 {} from behind	{} van achteren
 {} from below	{} van onderen
@@ -2140,6 +2194,8 @@ yellow	geel
 {} frozen routes changed their length	{} bevroren routes hebben hun lengte gewijzigd
 {} has no MTTFd, B10d, PL or PFHd	{} heeft geen MTTFd, B10d, PL of PFHd
 {} has no door or window {}	{} heeft geen deur of raam {}
+{} has no input or output {}	{} heeft geen ingang of uitgang {}
+{} has no input {}	{} heeft geen ingang {}
 {} has nothing to manufacture	{} heeft niets te produceren
 {} has three phases: it needs a three-phase protective device	{} heeft drie fasen: er is een driepolig beveiligingsapparaat nodig
 {} holds an unresolved merge conflict of git: the file was merged as text. Take one version of the file (git checkout --ours or --theirs), then set up the merge driver for split projects (merge_project_file) before merging again	{} bevat een onopgelost merge-conflict van git: het bestand is als tekst samengevoegd. Neem één versie van het bestand (git checkout --ours of --theirs) en stel daarna het merge-stuurprogramma voor gesplitste projecten in (merge_project_file) voordat u opnieuw samenvoegt
@@ -2148,6 +2204,7 @@ yellow	geel
 {} is a built-in scheme	{} is een ingebouwd schema
 {} is a busbar machine and makes no sheets	{} is een railbewerkingsmachine en maakt geen platen
 {} is above the last step	{} ligt boven de laatste trede
+{} is declared twice	{} is twee keer gedeclareerd
 {} is defined twice	{} is twee keer gedefinieerd
 {} is neither the protective device nor a device of the circuit of {}	{} is noch het beveiligingsapparaat noch een apparaat van de groep van {}
 {} is no cabinet: only cabinets have mounting planes	{} is geen kast: alleen kasten hebben montagevlakken
@@ -2155,6 +2212,8 @@ yellow	geel
 {} is not a busbar machine	{} is geen railbewerkingsmachine
 {} is not a number	{} is geen getal
 {} is not a property of {}	{} is geen eigenschap van {}
+{} is not a time	{} is geen tijd
+{} is not a variable for whole numbers	{} is geen variabele voor gehele getallen
 {} is not an approver of this project	{} is geen goedkeurder van dit project
 {} is not connected to the mains: place it without a protective device	{} wordt niet op het net aangesloten: plaats het zonder beveiligingsapparaat
 {} is not placed in the plant layout	{} is niet geplaatst in de installatielay-out
@@ -2184,6 +2243,7 @@ yellow	geel
 {} single part assignments converted to part lists	{} afzonderlijke artikeltoewijzingen omgezet in artikellijsten
 {} stands outside the plot boundary	{} staat buiten de perceelgrens
 {} symbols, {} wires, {} texts / graphics	{} symbolen, {} draden, {} teksten / grafieken
+{} takes {} values	{} heeft {} waarden nodig
 {} texts are not translated into {}	{} teksten zijn niet vertaald in {}
 {} unused device data records removed	{} ongebruikte apparaatgegevensrecords verwijderd
 {} wiring marks belong to wires that no longer exist	{} bedradingsmarkeringen horen bij draden die niet meer bestaan

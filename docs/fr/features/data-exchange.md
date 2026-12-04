@@ -161,7 +161,7 @@ devient un symbole du projet avec son dessin et ses points de connexion (bibliot
 | --- | --- |
 | Installation | fonction (`=`) de ses pages ; une seule installation sans repère n'en a pas besoin |
 | Feuille de schéma | page de schéma (A4, autant de colonnes que l'installation a de chemins de courant) avec son lieu (`+`) |
-| Page de garde, sommaire, renvois, plan de bornes, vue d'ensemble des fusibles, liste d'articles | page de garde et pages de rapport, remplies par OpenECraft : les renvois comme liste des appareils, la vue d'ensemble des fusibles comme rapport *Vue d'ensemble des fusibles* |
+| Page de garde, sommaire, renvois, plan de bornes, vue d'ensemble des fusibles, liste d'articles | page de garde et pages de rapport, remplies par OpenECraft : les renvois comme liste des appareils, la vue d'ensemble des fusibles comme rapport *Vue d'ensemble des tableaux de distribution* |
 | Cartouche | cartouche des pages avec les mêmes lignes, textes et espaces réservés ; création, modification, auteur, numéro de dessin, propriétaire et client sont des propriétés du projet et de ses pages |
 | Symbole placé | symbole du projet avec repère, texte de fonction, valeur (*Caractéristiques techniques*) et article |
 | Contact portant le repère d'une bobine ou d'un autre appareil | fonction auxiliaire de cet appareil, listée dans son miroir de contacts |

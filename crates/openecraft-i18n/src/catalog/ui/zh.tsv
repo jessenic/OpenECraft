@@ -108,6 +108,7 @@ Place by clicking into the view	在视图中单击以放置
 Placing	放置
 Prices / other	价格 / 其他
 Rear	后
+Remember sign-in	记住登录
 Remove all	全部移除
 Remove picture	删除图片
 Remove screenshot	移除屏幕截图
@@ -126,6 +127,7 @@ Save screenshot…	保存屏幕截图…
 Save the file	保存文件
 Saved part {}	已保存部件 {}
 Saved the library {}	已保存库 {}
+Saves the sign-in securely for this Windows user; OpenECraft, the command line and MCP use it. Signing out removes it.	为此 Windows 用户安全保存登录信息；OpenECraft、命令行和 MCP 会使用它。注销时将其删除。
 Saving favorites…	正在保存收藏夹…
 Saving {}…	正在保存 {}…
 Scale ×	比例 ×
@@ -138,6 +140,7 @@ Select a row, then click into the view to place it.	选择一行，然后在视�
 Server revision	服务器修订
 Show everything (Home)	显示全部 (Home)
 Signing out…	正在注销…
+Signs in with Cloudflare Access in the web browser and saves the sign-in for this Windows user; OpenECraft, the command line and MCP use it. Signing out removes it.	在网页浏览器中使用 Cloudflare Access 登录，并为此 Windows 用户保存登录；OpenECraft、命令行和 MCP 会使用它。注销会将其删除。
 Smallest conductor the clamp takes (0: not known)	端子可接的最小导线（0：未知）
 Stands on the floor of a room	立于房间地面
 Stands on the floor of a room, like pumps, tanks and compressors	立于房间地面，如泵、储罐和压缩机

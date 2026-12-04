@@ -36,6 +36,8 @@ pub struct Session {
     /// `OPENECRAFT_TEMPLATES`, otherwise in the data folder of the editor); `None` in
     /// the tests.
     pub templates: Option<PathBuf>,
+    /// The running simulation of the open project (`simulation_step`).
+    pub simulation: Option<openecraft_core::simulation::Run>,
 }
 
 impl Session {
@@ -54,6 +56,7 @@ impl Session {
             mcp_tools: Vec::new(),
             mcp_root: None,
             templates: None,
+            simulation: None,
         }
     }
 
@@ -90,6 +93,7 @@ impl Session {
         self.path = path;
         self.archive = None;
         self.project = Some(prj);
+        self.simulation = None;
     }
 
     /// Opens a project file or archive (converted to the current file format).

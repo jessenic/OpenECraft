@@ -7,7 +7,8 @@ use openecraft_core::model::Project;
 use openecraft_core::storage::folder::{self, Tracked};
 use openecraft_i18n::tr;
 use std::path::Path;
-use openecraft_ui::io::FileKind;
+use openecraft_ui::io::{FileKind, Guard, Handle, Write};
+use openecraft_core::storage::Files;
 use openecraft_ui::part_editor::ModelKind;
 
 /// What a file is opened for.
@@ -87,6 +88,10 @@ pub enum Purpose {
 }
 
 impl FileKind for Purpose {
+    fn writable(self) -> bool {
+        self == Purpose::Project
+    }
+
     fn filter(self) -> (&'static str, &'static [&'static str]) {
         match self {
             Purpose::Project => (tr("OpenECraft project or archive"), &[PROJECT_EXT, "oecz", INDEX_EXT, "json"]),
@@ -155,6 +160,101 @@ pub fn open_project(name: &str, bytes: &[u8]) -> Result<(Project, Conversion, bo
     }
     let (prj, conv, tracked) = folder::open_tracked(Path::new(name))?;
     Ok((prj, conv, false, Some(tracked)))
+}
+
+/// The project of a folder picked in the browser: the split project of the index
+/// `index` the user chose as a file (see [`folder::pick`]).
+pub fn open_folder(index: &str, files: Vec<(String, Vec<u8>)>) -> Result<(Project, Conversion), String> {
+    folder::open_picked(short_name(index), files)
+}
+
+/// [`open_folder`] with the place to save it back to (`handle`: the picked folder).
+pub fn open_folder_target(index: &str, files: Vec<(String, Vec<u8>)>, handle: Handle) -> Result<(Project, Conversion, WebTarget), String> {
+    let (found, files) = folder::read_picked(short_name(index), files)?;
+    let (prj, conv) = openecraft_core::storage::join(&files)?;
+    // Paths begin with the picked folder; writes go below it.
+    let inside = found.split_once('/').map_or("", |(_, rest)| rest);
+    let (dir, name) = inside.rsplit_once('/').map_or((String::new(), inside.to_string()), |(dir, name)| (format!("{dir}/"), name.to_string()));
+    Ok((prj, conv, WebTarget::Folder { handle, dir, index: name, files }))
+}
+
+/// Where Save writes a project the browser opened with a [`Handle`].
+pub enum WebTarget {
+    /// A project file or (`archive`) an archive.
+    File { handle: Handle, archive: bool },
+    /// The folder of a split project: the folder of the index below the picked one
+    /// (`dir`: empty or ending in `/`), the name of the index and the files of the
+    /// project as they were read or last saved.
+    Folder { handle: Handle, dir: String, index: String, files: Files },
+}
+
+impl WebTarget {
+    pub fn handle(&self) -> Handle {
+        match self {
+            WebTarget::File { handle, .. } | WebTarget::Folder { handle, .. } => *handle,
+        }
+    }
+
+    /// What saving `prj` writes (`archive`: the archive of the project) and, for a
+    /// folder, its files after that.
+    pub fn write(&self, prj: &Project, archive: impl FnOnce() -> Vec<u8>) -> Result<(Write, Option<Files>), String> {
+        match self {
+            WebTarget::File { archive: true, .. } => Ok((Write::File(archive()), None)),
+            WebTarget::File { .. } => Ok((Write::File(prj.to_json().into_bytes()), None)),
+            WebTarget::Folder { dir, index, files, .. } => {
+                let new = openecraft_core::storage::split(prj)?;
+                let (write, after) = folder_write(dir, index, files, new);
+                Ok((write, Some(after)))
+            }
+        }
+    }
+}
+
+/// The files to write and remove when a split project in `dir` (index `index`)
+/// that holds `old` is saved as `new`, and the files of the folder after that.
+///
+/// The browser writes file by file, without the journal of the desktop program:
+/// the index comes after the pages and records it lists, files of deleted pages
+/// are removed after it. Embedded files are not removed: a page that another
+/// program added may use them (the desktop program removes those left over). The
+/// write is refused while the journal of a stopped save is there, and when another
+/// program changed a file that it writes or removes since the project was read
+/// (the guards); files others changed and the project did not are left as they are.
+fn folder_write(dir: &str, index: &str, old: &Files, new: Files) -> (Write, Files) {
+    use openecraft_core::storage::{EMBEDDED, INDEX};
+    let path = |name: &str| if name == INDEX { format!("{dir}{index}") } else { format!("{dir}{name}") };
+    let (mut writes, removes) = folder::changes(old, &new);
+    writes.sort_by_key(|name| name == INDEX);
+    let removes: Vec<String> = removes.into_iter().filter(|name| !name.starts_with(EMBEDDED)).collect();
+    let mut guards = vec![Guard { path: format!("{dir}{}", folder::JOURNAL), was: None }];
+    // An embedded file is named by its content: any file of its name is the same.
+    guards.extend(writes.iter().chain(&removes).filter(|name| !name.starts_with(EMBEDDED)).map(|name| Guard { path: path(name), was: old.get(name).cloned() }));
+    let write = Write::Folder { writes: writes.iter().map(|name| (path(name), new[name].clone())).collect(), removes: removes.iter().map(|name| path(name)).collect(), guards };
+    let mut after = new;
+    for (name, content) in old {
+        if name.starts_with(EMBEDDED) && !after.contains_key(name) {
+            after.insert(name.clone(), content.clone());
+        }
+    }
+    (write, after)
+}
+
+/// The message of a write back to a folder that another program changed.
+pub fn folder_changed(dir: &str, changed: &[String]) -> String {
+    if changed.iter().any(|path| path.strip_prefix(dir) == Some(folder::JOURNAL)) {
+        return folder::save_stopped();
+    }
+    let names: Vec<&str> = changed.iter().map(|path| path.strip_prefix(dir).unwrap_or(path)).collect();
+    folder::changed_by_both(&names)
+}
+
+/// The files of a picked folder to read for the split project of `index`; all index
+/// files when there is none to pick, so that opening says why.
+pub fn folder_files(index: &str, paths: &[String]) -> Vec<usize> {
+    match folder::pick(short_name(index), paths) {
+        Ok(picked) => picked.into_iter().map(|(at, _)| at).collect(),
+        Err(_) => (0..paths.len()).filter(|&at| is_split(&paths[at])).collect(),
+    }
 }
 
 /// Writes the project to `path`: a project file, or for an index file the changes

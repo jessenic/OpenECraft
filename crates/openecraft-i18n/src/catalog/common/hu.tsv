@@ -7,13 +7,16 @@
 3D model	3D-modell
 3D routing	3D nyomvonalvezetés
 3D view	3D nézet
+A motion named {} already exists	Már létezik {} nevű mozgás
 A routing path needs {} points at least	A fektetési úthoz legalább {} pont szükséges
+A scenario named {} already exists	Már létezik {} nevű forgatókönyv
 A section cannot be moved into itself	Egy szakasz nem helyezhető át önmagába
 Above	Felül
 Above {} V: no SELV or PELV	{} V felett: sem SELV, sem PELV
 Access token	Hozzáférési token
 Accessories	Tartozékok
 Accessory	Tartozék
+Actuated	Működtetve
 Add	Hozzáadás
 Add a PDF of all pages	PDF hozzáadása az összes oldalról
 Add an item	Pont hozzáadása
@@ -29,6 +32,7 @@ Approve	Jóváhagyás
 Approvers	Jóváhagyók
 As with every website, the server that delivers this page receives the IP address of your device in order to answer.	Mint minden webhelynél, az oldalt kiszolgáló szerver megkapja az Ön eszközének IP-címét, hogy válaszolni tudjon.
 Aspect	Aspektus
+At rest	Nyugalomban
 Automatic	Automatikus
 Automation	Automatizálás
 Aux	Segéd
@@ -56,6 +60,7 @@ Cable tag, e.g. -W20	Kábel jelölése, pl. -W20
 Cables	Kábelek
 Cancel	Mégse
 Cannot read {}: {}	{} nem olvasható: {}
+Cannot start {}: {}	{} nem indítható: {}
 Cannot write {}: {}	{} nem írható: {}
 Catalog	Katalógus
 Catalog id	Katalógusazonosító
@@ -80,6 +85,7 @@ Clearance top	Szabad tér felül
 Clearances	Szabad terek
 Client	Megrendelő
 Close	Bezárás
+Cloudflare Access asks for a sign-in: use Sign in with Cloudflare Access	A Cloudflare Access bejelentkezést kér: kattintson a Bejelentkezés: Cloudflare Access gombra
 Code	Kód
 Coding: {}	Kódolás: {}
 Coil voltage	Tekercsfeszültség
@@ -103,6 +109,7 @@ Connections	Összeköttetések
 Connector	Csatlakozó
 Contact voltage UB (V)	Érintési feszültség UB (V)
 Contactor	Mágneskapcsoló
+Contacts bounce when they close	Az érintkezők záráskor peregnek
 Content	Tartalom
 Control	Vezérlés
 Control voltage	Vezérlőfeszültség
@@ -383,6 +390,8 @@ No plug {}	Nincs {} csatlakozódugó
 No project is open: use open_project or new_project first	Nincs megnyitott projekt: először használja az open_project vagy a new_project parancsot
 No protective measure of its own	Nincs saját védelmi intézkedés
 No report block named {}	Nincs {} nevű kimutatásblokk
+No report block {}	Nincs {} kimutatásblokk
+No scenario named {}	Nincs {} nevű forgatókönyv
 No segment {}	Nincs ilyen szegmens: {}
 No station {}	Nincs {} állomás
 No such PV array	Nincs ilyen PV-mező
@@ -412,6 +421,8 @@ Number of down conductors (0: as many as the class needs for the walls)	A leveze
 Number the sections 1, 2, 3 … on every level first	Először a szakaszok számozása 1, 2, 3 … minden szinten
 Numbers the device tags per structure and identifying letter in schematic order (page, column, top to bottom)	Számozza a készülékazonosítókat struktúránként és kódbetűnként, a kapcsolási rajz sorrendjében (oldal, oszlop, fentről lefelé)
 OK	OK
+Off	Ki
+On	Be
 Only rows containing this text	Csak az ezt a szöveget tartalmazó sorok
 OpenECraft	OpenECraft
 OpenECraft comes without warranty. Its calculations and checks support the planning; a qualified person has to verify the results against the standards and regulations that apply.	Az OpenECraft garancia nélkül érhető el. Számításai és ellenőrzései a tervezést segítik; az eredményeket szakképzett személynek kell ellenőriznie a vonatkozó szabványok és előírások szerint.
@@ -449,6 +460,7 @@ Page {} is locked	A(z) {} oldal zárolva van
 Page {} of {}	{}. oldal (összesen: {})
 Page {}: {}	{} oldal: {}
 Pages	Oldalak
+Pages: names and ranges, e.g. 1-3, 5 (default: all pages)	Oldalak: nevek és tartományok, pl. 1-3, 5 (alapértelmezés: minden oldal)
 Panel layout	Szekrényelrendezés
 Parameter {} has the wrong type	A(z) {} paraméter típusa hibás
 Part	Alkatrész
@@ -487,6 +499,7 @@ Poles	Pólusok
 Ports	Portok
 Position	Pozíció
 Position switch, proximity sensor	Helyzetkapcsoló, közelítéskapcsoló
+Position switches	Helyzetkapcsolók
 Potential	Potenciál
 Potential name	Potenciálnév
 Potential overview	Potenciál-áttekintés
@@ -599,6 +612,7 @@ Saved catalog {}	A(z) {} katalógus mentve
 Saved user {}	A(z) {} felhasználó mentve
 Saved {}	{} mentve
 Scale	Lépték
+Scenarios	Forgatókönyvek
 Schematic	Kapcsolási rajz
 Screw	Csavar
 Search	Keresés
@@ -622,6 +636,8 @@ Show the logos of the catalogs	A katalógusok logóinak megjelenítése
 Show the row after the column	A sor megjelenítése az oszlop után
 Side	Oldal
 Sign in	Bejelentkezés
+Sign in with Cloudflare Access	Bejelentkezés: Cloudflare Access
+Sign in with Cloudflare Access in the web browser…	Cloudflare Access-bejelentkezés a webböngészőben…
 Sign out	Kijelentkezés
 Sign the report	Jegyzőkönyv aláírása
 Signal lamp	Jelzőlámpa
@@ -630,8 +646,10 @@ Signed	Aláírva
 Signed by {} on {}	Aláírta: {}, {}
 Signed in as {}	Bejelentkezve mint {}
 Signed in as {} ({})	Bejelentkezve mint {} ({})
+Signed in with Cloudflare Access	Bejelentkezve: Cloudflare Access
 Signed out	Kijelentkezve
 Signing in…	Bejelentkezés…
+Simulation	Szimuláció
 Single-line / multi-line	Egyvonalas / többvonalas
 Single-line diagram	Egyvonalas rajz
 Site	Telek
@@ -650,7 +668,7 @@ State	Állapot
 Status	Állapot
 Stop	Leállítás
 String	String
-Strip	Csupaszolás
+Strip	Sorkapocs
 Structure	Struktúra
 Subproject name	Alprojekt neve
 Subsystem	Alrendszer
@@ -669,7 +687,6 @@ T-junction	T-elem
 Table of contents	Tartalomjegyzék
 Tables	Táblázatok
 Tag	Azonosító
-Technical characteristics	Műszaki jellemzők
 Technical data	Műszaki adatok
 Terminal	Sorkapocs
 Terminal diagram	Sorkapocsterv
@@ -690,7 +707,9 @@ The identifier must not be empty	Az azonosító nem lehet üres
 The long side of the modules along the rows	A modulok hosszabb oldala a sorok mentén
 The macro needs a name	A makrónak névre van szüksége
 The page is released	Az oldal kiadva
+The project changed: the simulation starts at rest again	A projekt megváltozott: a szimuláció újra nyugalmi állapotból indul
 The project has no circuits fed from the mains	A projektben nincs hálózatról táplált áramkör
+The sign-in was cancelled	A bejelentkezés megszakadt
 The template has no parameter {}	A sablonnak nincs {} paramétere
 There is a connection symbol at this point already	Ezen a ponton már van kapcsolati szimbólum
 Thermal	Hőtechnika
@@ -713,6 +732,7 @@ Unexpected argument: {}	Váratlan argumentum: {}
 Unit	Egység
 Unknown column: {}	Ismeretlen oszlop: {}
 Unknown connector: {}	Ismeretlen összekötő: {}
+Unknown device: {}	Ismeretlen készülék: {}
 Unknown enclosure system: {}	Ismeretlen szekrényrendszer: {}
 Unknown face: {}	Ismeretlen felület: {}
 Unknown field: {}	Ismeretlen mező: {}
@@ -787,6 +807,7 @@ this is a folder	ez egy mappa
 yes	igen
 {} ({})	{} ({})
 {} already has a mounting plane {}	{} már tartalmaz {} szerelősíkot
+{} cannot be operated by hand	A(z) {} nem működtethető kézzel
 {} circuits	{} áramkör
 {} does not stand on the floor: choose a part marked for floor mounting	{} nem a padlón áll: válasszon padlóra szerelésre jelölt alkatrészt
 {} exists already	{} már létezik

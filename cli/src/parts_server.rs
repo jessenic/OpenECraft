@@ -4,6 +4,7 @@
 
 use crate::args::Options;
 use openecraft_client::{check, decode, decode_found, ehttp, text, Call, Connection, Endpoint, PortalKind};
+use openecraft_client::access;
 use openecraft_client::credentials::{CredentialStore, SystemCredentialStore};
 use openecraft_parts::access::{Policy, Settings};
 use openecraft_parts::api::{Compact, Compacted, ImportResult, PartQuery, Registration, ServerInfo, Session, UserUpdate};
@@ -44,21 +45,45 @@ impl Server {
     }
 
     fn fetch(&self, request: ehttp::Request) -> ehttp::Result<ehttp::Response> {
-        self.transport.fetch(&request)
+        self.answer(&request)
     }
 
+    /// The answer of the server; a refusal of Cloudflare Access says how to sign in.
+    fn answer(&self, request: &ehttp::Request) -> ehttp::Result<ehttp::Response> {
+        let response = self.transport.fetch(request);
+        if access::is_challenge(&response) {
+            return Err(openecraft_i18n::tr("The parts server is behind Cloudflare Access and refused the request: sign in with parts_sign_in_access. A token of the server itself does not pass Access.").to_string());
+        }
+        response
+    }
+
+    /// The connection with the token given, else the sign-in with Cloudflare Access or
+    /// the sign-in saved on this computer.
     pub fn connection(&self) -> Result<Connection, String> {
-        openecraft_client::credentials::connection_with_store(self.kind, &self.endpoint.url, &self.endpoint.token, self.credentials.as_ref())
+        let fetch = |r: &ehttp::Request| self.transport.fetch(r);
+        Ok(access::connection(self.kind, &self.endpoint.url, &self.endpoint.token, self.credentials.as_ref(), &fetch)?.0)
+    }
+
+    /// Signs in to the parts server behind Cloudflare Access in the web browser; `open`
+    /// shows the sign-in page. The sign-in is saved for this computer's user.
+    pub fn sign_in_access(&self, open: &dyn Fn(&str)) -> Result<(), String> {
+        let fetch = |r: &ehttp::Request| self.transport.fetch(r);
+        access::sign_in(&self.endpoint.url, self.credentials.as_ref(), &fetch, open, &|| false)
+    }
+
+    /// Removes the saved sign-in with Cloudflare Access; `true` if there was one.
+    pub fn sign_out_access(&self) -> Result<bool, String> {
+        access::forget(&self.endpoint.url, self.credentials.as_ref())
     }
 
     fn call<T: 'static>(&self, call: Call<T>) -> Result<T, String> {
-        call.run(|req| self.transport.fetch(req))
+        call.run(|req| self.answer(req))
     }
 
-    /// The parts server for the functions the EPLAN Data Portal does not offer.
-    fn full(&self) -> Result<&Endpoint, String> {
-        Connection::new(self.kind, &self.endpoint.url, &self.endpoint.token).parts_server()?;
-        Ok(&self.endpoint)
+    /// The parts server for the functions the EPLAN Data Portal does not offer, with
+    /// the sign-in saved on this computer when no token is given.
+    fn full(&self) -> Result<Endpoint, String> {
+        Ok(self.connection()?.parts_server()?.clone())
     }
 
     pub fn info(&self) -> Result<ServerInfo, String> {

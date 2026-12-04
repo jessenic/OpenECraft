@@ -52,6 +52,7 @@ Choose a file first	Valitse ensin tiedosto
 Circuit diagram	Piirikaavio
 Circuits as a single-line diagram	Piirit yksinapaisena kaaviona
 Classes of objects and their letter codes	Objektiluokat ja niiden kirjaintunnukset
+Click a push button or a switch, on the page or in the list. A scenario plays its steps and tells whether the circuit did what it expects.	Napsauta painiketta tai kytkintä sivulla tai luettelossa. Skenaario toistaa vaiheensa ja kertoo, tekikö piiri sen, mitä odotetaan.
 Click to explore the panel	Tutki kaappia napsauttamalla
 Click to work in the editor	Työskentele editorissa napsauttamalla
 Climate of the enclosure	Kotelon ilmasto
@@ -387,6 +388,8 @@ Short guides for common tasks in OpenECraft: terminal diagram, wire list, bill o
 Short guides for the documents a control cabinet needs. Each opens the live demo at the step it describes, so you can try it before you install anything.	Lyhyitä oppaita dokumentteihin, joita ohjauskaappi tarvitsee. Jokainen avaa live-demon kuvaamansa vaiheen kohdalta, joten voit kokeilla ennen kuin asennat mitään.
 Short guides: terminal diagram, wire list, bill of materials, DXF and DWG export.	Lyhyitä oppaita: riviliitinkaavio, johtoluettelo, osaluettelo, DXF- ja DWG-vienti.
 Sign	Merkki
+Simulate	Simuloi
+Simulate runs the circuit: press its push buttons and watch relays, lamps, the motor and the PLC react.	Simulointi käyttää piiriä: paina painikkeita ja katso, miten releet, merkkivalot, moottori ja PLC reagoivat.
 Single functions of OpenECraft for a value or a file of your own. They run in your browser with the code of the editor: nothing is uploaded, and nothing needs an account.	OpenECraftin yksittäisiä toimintoja omalle arvollesi tai tiedostollesi. Ne toimivat selaimessasi editorin koodilla: mitään ei lähetetä verkkoon, eikä mikään vaadi käyttäjätiliä.
 Single-phase or DC	Yksivaiheinen tai DC
 Size of the drawing	Piirustuksen koko

@@ -35,6 +35,7 @@ fn ok(s: &mut Studio, method: &str, arg: &str) -> Value {
 fn the_first_example_has_pages_devices_and_a_panel_layout() {
     let mut s = studio();
     let state = ok(&mut s, "state", "");
+    assert!(state["hint"].as_str().unwrap().starts_with("Click to select"));
     assert_eq!(state["example"], FIRST_EXAMPLE);
     assert!(state["pages"].as_array().unwrap().len() > 3);
     assert!(state["devices"].as_u64().unwrap() > 5);
@@ -378,4 +379,81 @@ fn the_console_runs_the_meter_cabinet_wizard() {
     assert!(!s.session.prj.layout.enclosures.is_empty());
     let rules = ok(&mut s, "run", "grid_requirements");
     assert!(rules.as_str().unwrap().contains("Stromnetz Berlin"));
+}
+
+#[test]
+fn the_page_runs_the_simulation_of_the_demo_and_plays_its_scenarios() {
+    let mut s = studio();
+    assert_eq!(ok(&mut s, "state", "")["simulating"], false);
+    assert!(s.call("operate", "-S3").get("error").is_some(), "nothing runs yet");
+    ok(&mut s, "simulate", "");
+    let state = ok(&mut s, "state", "");
+    assert_eq!(state["simulating"], true);
+    assert!(state["hint"].as_str().unwrap().starts_with("Simulation: click a push button"));
+    let device = |sim: &Value, tag: &str| sim["devices"].as_array().unwrap().iter().find(|d| d["tag"].as_str().is_some_and(|t| t.ends_with(tag))).cloned().unwrap_or_else(|| panic!("no device {tag}"));
+    let sim = ok(&mut s, "simulation", "");
+    assert_eq!((sim["running"].as_bool(), sim["time"].as_str()), (Some(true), Some("0.0 s")));
+    assert_eq!(sim["devices"][0]["operable"], true, "what a click operates comes first");
+    let start = device(&sim, "-S3");
+    assert_eq!((start["operable"].as_bool(), start["on"].as_bool(), start["state"].as_str()), (Some(true), Some(false), Some("Off")));
+    assert!(sim["devices"].as_array().unwrap().iter().all(|d| !d["tag"].as_str().unwrap().ends_with("-T1")), "a power supply is neither operated nor a load");
+    assert_eq!((device(&sim, "-M1")["operable"].as_bool(), device(&sim, "-M1")["state"].as_str()), (Some(false), Some("Off")));
+    assert_eq!(sim["motions"][0]["name"], "Part");
+    // The start button is clicked in the list; the time passes with the frames of the canvas.
+    ok(&mut s, "operate", start["tag"].as_str().unwrap());
+    for _ in 0..10 {
+        s.simulation_frame(0.1, 0.0);
+    }
+    let sim = ok(&mut s, "simulation", "");
+    assert_eq!(sim["time"], "1.0 s");
+    assert_eq!((device(&sim, "-M1")["on"].as_bool(), device(&sim, "-M1")["state"].as_str()), (Some(true), Some("On")));
+    assert_eq!(device(&sim, "-S3")["on"], false, "the push button was let go");
+    assert!(sim["motions"][0]["position"].as_f64().unwrap() > 10.0, "the part travels");
+    assert!(s.editor.read_only && s.editor.live.is_some(), "the page shows the simulation and cannot be edited");
+    // A click on the stop button on the page.
+    let (page, at) = s.session.prj.pages.iter().enumerate().find_map(|(i, p)| p.symbols.iter().find(|x| x.tag.ends_with("-S2")).map(|x| (i, x.pos))).expect("the stop button");
+    s.show_page(page);
+    s.simulation_click(at, false);
+    s.simulation_frame(0.1, 0.0);
+    assert_eq!(device(&ok(&mut s, "simulation", ""), "-M1")["on"], false);
+    assert!(s.call("operate", "-M1").get("error").is_none() && s.message.contains("cannot be operated by hand"), "{}", s.message);
+    assert!(s.call("operate", "-X99").get("error").is_some());
+    // A scenario is played from rest and tells what it found.
+    let names: Vec<&str> = sim["scenarios"].as_array().unwrap().iter().filter_map(|x| x["name"].as_str()).collect();
+    assert_eq!(names, ["Start and stop", "Emergency stop", "Part ejected", "Part stuck"]);
+    assert!(sim["scenarios"].as_array().unwrap().iter().all(|x| x["result"] == "" && x["message"] == x["description"]));
+    ok(&mut s, "scenario", "Part ejected");
+    let sim = ok(&mut s, "simulation", "");
+    assert_eq!((sim["scenarios"][2]["result"].as_str(), sim["scenarios"][2]["message"].as_str()), (Some("passed"), Some("Passed")));
+    assert_eq!(sim["scenarios"][0]["result"], "");
+    assert_eq!(sim["motions"][0]["position"], 100.0);
+    assert!(s.call("scenario", "Nothing").get("error").is_some());
+    // A scenario that does not find what it expects tells its first failure.
+    s.session.prj.simulation.scenarios[0].steps.push(openecraft_core::model::simulation::Step::Expect { device: "-K1".into(), state: openecraft_core::model::simulation::Expected::On });
+    s.settle();
+    ok(&mut s, "scenario", "Start and stop");
+    let sim = ok(&mut s, "simulation", "");
+    assert_eq!(sim["scenarios"][0]["result"], "failed");
+    assert!(sim["scenarios"][0]["message"].as_str().unwrap().contains("-K1"), "{}", sim["scenarios"][0]["message"]);
+    // Another example ends the simulation, and so does the button.
+    ok(&mut s, "open", "lamp_circuit");
+    s.settle();
+    assert_eq!(ok(&mut s, "state", "")["simulating"], false);
+    s.simulation_frame(0.1, 0.0);
+    assert!(!s.editor.read_only && s.editor.live.is_none());
+    ok(&mut s, "simulate", "");
+    ok(&mut s, "simulate", "");
+    assert_eq!(ok(&mut s, "simulation", "")["running"], false);
+}
+
+#[test]
+fn a_project_changed_by_a_command_is_simulated_from_rest_again() {
+    let mut s = studio();
+    ok(&mut s, "simulate", "");
+    s.simulation_frame(0.5, 0.0);
+    assert_eq!(ok(&mut s, "simulation", "")["time"], "0.5 s");
+    ok(&mut s, "run", "set_plc_program --program \"Valve := Part_present;\"");
+    s.simulation_frame(0.1, 0.0);
+    assert_eq!(ok(&mut s, "simulation", "")["time"], "0.1 s");
+    assert!(s.message.contains("starts at rest again"), "{}", s.message);
 }

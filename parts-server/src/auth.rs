@@ -15,6 +15,13 @@ pub struct Account {
     pub password: String,
     /// SHA-256 of the session tokens with their start, oldest first.
     pub sessions: Vec<SessionKey>,
+    /// When Cloudflare Access last signed the user in (Unix seconds), for users of Access.
+    #[serde(skip_serializing_if = "is_zero")]
+    pub access_signed_in: u64,
+}
+
+fn is_zero(value: &u64) -> bool {
+    *value == 0
 }
 
 impl Account {

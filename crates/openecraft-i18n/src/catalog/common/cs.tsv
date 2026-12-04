@@ -7,13 +7,16 @@
 3D model	3D model
 3D routing	3D vedení
 3D view	3D pohled
+A motion named {} already exists	Pohyb s názvem {} již existuje
 A routing path needs {} points at least	Trasa vedení potřebuje alespoň {} bodů
+A scenario named {} already exists	Scénář s názvem {} již existuje
 A section cannot be moved into itself	Oddíl nelze přesunout sám do sebe
 Above	Nad
 Above {} V: no SELV or PELV	Nad {} V: ani SELV, ani PELV
 Access token	Přístupový token
 Accessories	Příslušenství
 Accessory	Příslušenství
+Actuated	Aktivováno
 Add	Přidat
 Add a PDF of all pages	Přidat PDF všech stránek
 Add an item	Přidat bod
@@ -29,6 +32,7 @@ Approve	Schválit
 Approvers	Schvalovatelé
 As with every website, the server that delivers this page receives the IP address of your device in order to answer.	Jako u každého webu obdrží server, který tuto stránku doručuje, IP adresu vašeho zařízení, aby mohl odpovědět.
 Aspect	Aspekt
+At rest	V klidu
 Automatic	Automaticky
 Automation	Automatizace
 Aux	Pomocné
@@ -56,6 +60,7 @@ Cable tag, e.g. -W20	Označení kabelu, např. -W20
 Cables	Kabely
 Cancel	Zrušit
 Cannot read {}: {}	Nelze číst {}: {}
+Cannot start {}: {}	Nelze spustit {}: {}
 Cannot write {}: {}	Nelze zapsat {}: {}
 Catalog	Katalog
 Catalog id	ID katalogu
@@ -80,6 +85,7 @@ Clearance top	Odstup nahoře
 Clearances	Odstupy
 Client	Objednatel
 Close	Zavřít
+Cloudflare Access asks for a sign-in: use Sign in with Cloudflare Access	Cloudflare Access vyžaduje přihlášení: použijte Přihlásit přes Cloudflare Access
 Code	Kód
 Coding: {}	Kódování: {}
 Coil voltage	Napětí cívky
@@ -103,6 +109,7 @@ Connections	Spojení
 Connector	Konektor
 Contact voltage UB (V)	Dotykové napětí UB (V)
 Contactor	Stykač
+Contacts bounce when they close	Kontakty při sepnutí zakmitávají
 Content	Obsah
 Control	Řízení
 Control voltage	Řídicí napětí
@@ -383,6 +390,8 @@ No plug {}	Žádný konektor {}
 No project is open: use open_project or new_project first	Není otevřen žádný projekt: nejprve použijte open_project nebo new_project
 No protective measure of its own	Žádné vlastní ochranné opatření
 No report block named {}	Žádný blok výkazů s názvem {}
+No report block {}	Žádný blok výkazů {}
+No scenario named {}	Žádný scénář s názvem {}
 No segment {}	Žádný segment {}
 No station {}	Žádná stanice {}
 No such PV array	Takové FV pole neexistuje
@@ -412,6 +421,8 @@ Number of down conductors (0: as many as the class needs for the walls)	Počet s
 Number the sections 1, 2, 3 … on every level first	Nejprve očíslovat oddíly 1, 2, 3 … na každé úrovni
 Numbers the device tags per structure and identifying letter in schematic order (page, column, top to bottom)	Očísluje označení přístrojů podle struktury a identifikačního písmene v pořadí schématu (stránka, sloupec, shora dolů)
 OK	OK
+Off	Vypnuto
+On	Zapnuto
 Only rows containing this text	Jen řádky s tímto textem
 OpenECraft	OpenECraft
 OpenECraft comes without warranty. Its calculations and checks support the planning; a qualified person has to verify the results against the standards and regulations that apply.	OpenECraft je poskytován bez záruky. Jeho výpočty a kontroly podporují projektování; výsledky musí kvalifikovaná osoba ověřit podle platných norem a předpisů.
@@ -449,6 +460,7 @@ Page {} is locked	Stránka {} je uzamčena
 Page {} of {}	Stránka {} z {}
 Page {}: {}	Stránka {}: {}
 Pages	Stránky
+Pages: names and ranges, e.g. 1-3, 5 (default: all pages)	Stránky: názvy a rozsahy, např. 1-3, 5 (výchozí: všechny stránky)
 Panel layout	Rozvržení rozváděče
 Parameter {} has the wrong type	Parametr {} má nesprávný typ
 Part	Artikl
@@ -487,6 +499,7 @@ Poles	Póly
 Ports	Porty
 Position	Poloha
 Position switch, proximity sensor	Polohový spínač, přibližovací snímač
+Position switches	Polohové spínače
 Potential	Potenciál
 Potential name	Název potenciálu
 Potential overview	Přehled potenciálů
@@ -599,6 +612,7 @@ Saved catalog {}	Katalog {} uložen
 Saved user {}	Uživatel {} uložen
 Saved {}	Uloženo: {}
 Scale	Měřítko
+Scenarios	Scénáře
 Schematic	Schéma
 Screw	Šroub
 Search	Hledat
@@ -622,6 +636,8 @@ Show the logos of the catalogs	Zobrazit loga katalogů
 Show the row after the column	Zobrazit řádek za sloupcem
 Side	Strana
 Sign in	Přihlásit se
+Sign in with Cloudflare Access	Přihlásit přes Cloudflare Access
+Sign in with Cloudflare Access in the web browser…	Přihlášení přes Cloudflare Access ve webovém prohlížeči…
 Sign out	Odhlásit se
 Sign the report	Podepsat zprávu
 Signal lamp	Signálka
@@ -630,8 +646,10 @@ Signed	Podepsáno
 Signed by {} on {}	Podepsal {} dne {}
 Signed in as {}	Přihlášen jako {}
 Signed in as {} ({})	Přihlášen jako {} ({})
+Signed in with Cloudflare Access	Přihlášeno přes Cloudflare Access
 Signed out	Odhlášeno
 Signing in…	Přihlašování…
+Simulation	Simulace
 Single-line / multi-line	Jednopólové / vícepólové
 Single-line diagram	Jednopólové schéma
 Site	Pozemek
@@ -650,7 +668,7 @@ State	Stav
 Status	Stav
 Stop	Stop
 String	String
-Strip	Odizolování
+Strip	Svorkovnice
 Structure	Struktura
 Subproject name	Název podprojektu
 Subsystem	Subsystém
@@ -669,7 +687,6 @@ T-junction	T-kus
 Table of contents	Obsah
 Tables	Tabulky
 Tag	Označení
-Technical characteristics	Technické charakteristiky
 Technical data	Technické údaje
 Terminal	Svorka
 Terminal diagram	Schéma svorkovnice
@@ -690,7 +707,9 @@ The identifier must not be empty	Identifikátor nesmí být prázdný
 The long side of the modules along the rows	Delší strana modulů podél řad
 The macro needs a name	Makro potřebuje název
 The page is released	Stránka je uvolněna
+The project changed: the simulation starts at rest again	Projekt se změnil: simulace začíná znovu v klidu
 The project has no circuits fed from the mains	Projekt nemá žádné obvody napájené ze sítě
+The sign-in was cancelled	Přihlášení bylo zrušeno
 The template has no parameter {}	Šablona nemá parametr {}
 There is a connection symbol at this point already	V tomto bodě už symbol spojení je
 Thermal	Tepelné poměry
@@ -713,6 +732,7 @@ Unexpected argument: {}	Neočekávaný argument: {}
 Unit	Jednotka
 Unknown column: {}	Neznámý sloupec: {}
 Unknown connector: {}	Neznámý konektor: {}
+Unknown device: {}	Neznámý přístroj: {}
 Unknown enclosure system: {}	Neznámý systém skříní: {}
 Unknown face: {}	Neznámá plocha: {}
 Unknown field: {}	Neznámé pole: {}
@@ -787,6 +807,7 @@ this is a folder	toto je složka
 yes	ano
 {} ({})	{} ({})
 {} already has a mounting plane {}	{} už má montážní rovinu {}
+{} cannot be operated by hand	{} nelze ovládat ručně
 {} circuits	Obvody: {}
 {} does not stand on the floor: choose a part marked for floor mounting	{} nestojí na podlaze: zvolte artikl označený pro montáž na podlahu
 {} exists already	{} již existuje

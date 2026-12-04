@@ -55,7 +55,7 @@ pub static COMMANDS: &[Spec] = &[
     Spec {
         name: "set_jumper_kind",
         help: tr_const!("Sets how the terminals of a jumper are bridged"),
-        params: &[STRIP, param("jumper", Kind::Int, tr_const!("Jumper number")), param("kind", Kind::Str, tr_const!("plug_in, saddle or wire"))],
+        params: &[STRIP, param("jumper", Kind::Int, tr_const!("Jumper number")), param("kind", Kind::Str, tr_const!("plug_in, saddle, wire or busbar"))],
         run: set_jumper_kind,
     },
     Spec {
@@ -66,6 +66,7 @@ pub static COMMANDS: &[Spec] = &[
             optional("spares", Kind::Int, tr_const!("Spare terminals at the end of the strip")),
             optional("automatic_accessories", Kind::Bool, tr_const!("End brackets and end plates from the tech data of the terminal parts")),
             optional("order", Kind::Str, tr_const!("Terminal designations in strip order, separated by commas")),
+            optional("pe_rail", Kind::Bool, tr_const!("The PE terminals contact the mounting rail: connected with each other and with those of the other such strips of the board")),
         ],
         run: set_strip,
     },
@@ -75,14 +76,16 @@ pub static COMMANDS: &[Spec] = &[
         params: &[STRIP],
         run: renumber_strip,
     },
+    Spec {
+        name: "renumber_jumpers",
+        help: tr_const!("Numbers the jumpers of a strip 1 … n in strip order; their kinds go with them"),
+        params: &[STRIP],
+        run: renumber_jumpers,
+    },
 ];
 
 fn kind_code(k: JumperKind) -> &'static str {
-    match k {
-        JumperKind::PlugIn => "plug_in",
-        JumperKind::Saddle => "saddle",
-        JumperKind::Wire => "wire",
-    }
+    k.code()
 }
 
 fn existing(prj: &Project, strip: &str) -> Result<(), String> {
@@ -141,7 +144,8 @@ fn get_strip(prj: &mut Project, a: &Args) -> Result<Value, String> {
         })
         .collect();
     let problems = strips::level_problems(prj, strip);
-    Ok(json!({ "strip": strip, "terminals": terminals, "rail": rail, "jumpers": jumpers, "level_problems": problems }))
+    let pe_rail = prj.strips.get(strip).is_some_and(|d| d.pe_rail);
+    Ok(json!({ "strip": strip, "terminals": terminals, "rail": rail, "jumpers": jumpers, "level_problems": problems, "pe_rail": pe_rail }))
 }
 
 fn set_terminal(prj: &mut Project, a: &Args) -> Result<Value, String> {
@@ -193,6 +197,7 @@ fn set_jumper_kind(prj: &mut Project, a: &Args) -> Result<Value, String> {
         "plug_in" | "plugin" => JumperKind::PlugIn,
         "saddle" => JumperKind::Saddle,
         "wire" => JumperKind::Wire,
+        "busbar" => JumperKind::Busbar,
         other => return Err(tr_fmt!("Unknown jumper kind: {}", other)),
     };
     let data = prj.strips.entry(strip).or_default();
@@ -222,6 +227,9 @@ fn set_strip(prj: &mut Project, a: &Args) -> Result<Value, String> {
     if let Some(auto) = a.value("automatic_accessories").and_then(Value::as_bool) {
         data.manual_accessories = !auto;
     }
+    if let Some(rail) = a.value("pe_rail").and_then(Value::as_bool) {
+        data.pe_rail = rail;
+    }
     if let Some(order) = order {
         panel::refitting(prj, &strip, |prj| prj.strips.entry(strip.clone()).or_default().order = order);
     }
@@ -232,6 +240,15 @@ fn renumber_strip(prj: &mut Project, a: &Args) -> Result<Value, String> {
     let strip = a.req("strip").trim().to_string();
     existing(prj, &strip)?;
     let n = panel::refitting(prj, &strip, |prj| strips::renumber(prj, &strip));
+    let mut out = get_strip(prj, a)?;
+    out["renumbered"] = json!(n);
+    Ok(out)
+}
+
+fn renumber_jumpers(prj: &mut Project, a: &Args) -> Result<Value, String> {
+    let strip = a.req("strip").trim().to_string();
+    existing(prj, &strip)?;
+    let n = strips::renumber_jumpers(prj, &strip);
     let mut out = get_strip(prj, a)?;
     out["renumbered"] = json!(n);
     Ok(out)

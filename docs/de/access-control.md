@@ -76,6 +76,202 @@ Windows). Sie verwendet einen Wegwerf-Projektserver auf der Loopback-Adresse,
 synthetische Konten, einen eigenen Metadatenordner und eindeutige Schlüssel für
 Anmeldedaten, die der Test anschließend entfernt.
 
+## Gespeicherte Anmeldungen am Artikelserver
+
+Der Artikelbereich des Editors und die Artikelverwaltung haben neben den Anmeldefeldern
+**Anmeldung speichern** (standardmäßig an, nur unter Windows). Nach einer erfolgreichen
+Anmeldung gelangt das Sitzungstoken des Artikelservers unter Schema, Host, Port und Pfad
+des Servers in die Windows-Anmeldeinformationsverwaltung (HTTP und HTTPS bleiben
+getrennt; nie das Passwort). **Abmelden** entfernt es, ebenso eine Anmeldung mit
+geleertem Kontrollkästchen.
+
+- Der Editor prüft die Verbindung beim Öffnen des Data Portal, die Artikelverwaltung bei
+  ihrem Start: Ist kein Token eingegeben, verwenden sie die gespeicherte Anmeldung. Eine
+  Anmeldung, die der Server ablehnt (die Sitzung ist beendet, `401`), wird entfernt, und
+  die Prüfung geht ohne sie weiter.
+- Die Kommandozeile und der MCP-Server verwenden die gespeicherte Anmeldung des Servers,
+  mit dem sie sprechen, wenn weder `--token` noch `OPENECRAFT_TOKEN` eines angibt, zum
+  Lesen und für Änderungen. Sie speichern oder entfernen sie nie.
+- Der Browser behält Anmeldungen nur für die Sitzung (kein Token im lokalen Speicher);
+  hinter Cloudflare Access hält dessen eigenes Cookie den Benutzer angemeldet.
+
+Code: `openecraft_client::credentials` (`*_sign_in` von `CredentialStore`), der Client
+von `openecraft-ui` und `cli/src/parts_server.rs`.
+
+## Cloudflare Access (Artikelserver)
+
+Der Artikelserver kann hinter einer [Cloudflare-Access](https://developers.cloudflare.com/cloudflare-one/access-controls/)-Anwendung
+laufen, die Benutzer mit Entra ID oder einem anderen Identitätsanbieter anmeldet. Access
+sendet jede Anfrage, die es durchlässt, mit seinem signierten Token in
+`Cf-Access-Jwt-Assertion` und entfernt den `Authorization`-Header von Clients, die sich
+mit dem verwalteten OAuth von Access angemeldet haben; deshalb entnimmt der Server den
+Benutzer diesem Token:
+
+```json
+"cloudflare_access": {
+  "id": "cf",
+  "team_domain": "yourteam.cloudflareaccess.com",
+  "audience": ["<Application Audience (AUD) tag>"],
+  "groups_claim": "groups"
+}
+```
+
+| Schlüssel | Bedeutung |
+| --- | --- |
+| `id` | Anbieter der Konten und Präfix ihrer Gruppen (`cf:Engineering`); Standard `cf` |
+| `team_domain` | Team-Domäne von Cloudflare Zero Trust; das `iss` des Tokens |
+| `audience` | AUD-Tags der Access-Anwendung(en) |
+| `groups_claim` | Claim unter `custom` mit den Gruppen (ein OIDC-Claim oder SAML-Attribut, in der Access-Anwendung eingerichtet); leer: keine Gruppen |
+| `title` | wird für den Anbieter angezeigt (Standard *Cloudflare Access*) |
+
+- Der Server prüft das Token: RS256-Signatur mit den öffentlichen Schlüsseln des Teams
+  (`https://<team_domain>/cdn-cgi/access/certs`, höchstens alle 30 Sekunden neu
+  abgerufen, wenn ein Token einen unbekannten Schlüssel nennt), Aussteller, Zielgruppe,
+  `type` `app`, `exp` und `nbf` (60 Sekunden Uhrenabweichung). Eine Anfrage mit einem
+  Token, das die Prüfung nicht besteht, wird mit `401` abgewiesen; dem Header
+  `Cf-Access-Authenticated-User-Email` wird nie vertraut.
+- Der Benutzer ist die E-Mail-Adresse des Tokens (in Kleinbuchstaben), bei einem
+  Diensttoken dessen Client-ID (`common_name`). Die erste Anfrage legt das Konto an
+  (Anbieter `cf`, Rolle Leser, kein Passwort); spätere Anfragen aktualisieren seine
+  Gruppen aus dem Token. Administratoren vergeben Rollen und Zuweisungen wie bei anderen
+  Benutzern, z. B. die Rolle `editor` an den Benutzer `anna@example.com` oder
+  Zuweisungen an die Gruppe `cf:Engineering`. Ein Name, der einem lokalen Konto oder
+  einem Konto eines Verzeichnisdienstes gehört, wird abgewiesen.
+- Access behält die Gruppen im Token nur, wenn sie als Claim eingerichtet sind, und
+  kürzt die eigenen Claims auf etwa 1 KB: Für viele Gruppen sind Gruppen des Servers
+  vorzuziehen.
+- Eine Sitzung oder das Administratortoken des Servers hat weiterhin Vorrang, wenn ein
+  Client eines sendet: Im lokalen Netz erreichen Clients den Server direkt und melden
+  sich wie bisher an. Ein nur über Access erreichbarer Server lauscht auf `127.0.0.1`,
+  damit niemand sonst ihm Token sendet.
+- Hinter cloudflared kommt jede Anfrage von `127.0.0.1`: Beide Server mit
+  `--trusted-proxy 127.0.0.1` starten (`trusted_proxies` in der Konfigurationsdatei),
+  damit fehlgeschlagene Anmeldungen dem Client in `CF-Connecting-IP` (oder der letzten
+  Adresse von `X-Forwarded-For`) angerechnet werden.
+- Webseiten anderer Websites können für einen Benutzer von Access nichts ändern: Ihre
+  Anfragen (`Sec-Fetch-Site` oder `Origin` eines anderen Ursprungs) werden abgewiesen,
+  damit das Cookie von Access nicht für den Benutzer handelt. Ein Proxy, der `Host`
+  umschreibt (`httpHostHeader` von cloudflared, `proxy_set_header Host` von nginx), muss
+  ein vertrauenswürdiger Proxy sein: Sein `X-Forwarded-Host` nennt dann den Host, den der
+  Browser angefragt hat. Solange `cloudflare_access`
+  gesetzt ist, registriert niemand einen Namen mit `@`: E-Mail-Adressen bleiben den
+  Benutzern von Access vorbehalten.
+- Der Projektserver nimmt dasselbe `cloudflare_access` in seinen Zugriffseinstellungen.
+  Seine Benutzer von Access erhalten ein Konto ohne eingebaute Rolle, wie Benutzer eines
+  Verzeichnisses, sodass ihnen nur Zuweisungen (z. B. an die Gruppe `cf:Engineering`)
+  Projekte öffnen. Seine Webseite und ein Web-Editor auf demselben Host nutzen die
+  Anmeldung des Webbrowsers. Der Desktop-Editor bietet in den Einstellungen des
+  Projektservers *Mit Cloudflare Access anmelden* an, wenn Access danach fragt, und
+  sendet dann mit jeder Anfrage das Token von Access (rechtzeitig erneuert, für diesen
+  Windows-Benutzer gespeichert); im lokalen Netz erreicht er den Server direkt mit
+  dessen eigener Anmeldung.
+- **Anmeldung mit Cloudflare Access** (Editor, Artikelverwaltung,
+  `parts_sign_in_access`): OpenECraft liest die OAuth-Metadaten, die Access
+  veröffentlicht (`/.well-known/oauth-protected-resource`,
+  `/.well-known/oauth-authorization-server`), registriert sich als Client mit einer
+  Weiterleitung an einen Port von `127.0.0.1`, öffnet die Anmeldeseite im Webbrowser
+  (PKCE S256) und tauscht die Antwort gegen ein Zugriffstoken und ein Aktualisierungstoken.
+  Sie liegen in der Windows-Anmeldeinformationsverwaltung unter Host, Port und Pfad des
+  Servers (nur HTTPS) und werden kurz vor dem Ablauf des Zugriffstokens erneuert; eine
+  abgelehnte Erneuerung entfernt die Anmeldung. Jede Anfrage sendet das Zugriffstoken
+  als `Authorization: Bearer`, das Access durch sein Token des Benutzers ersetzt.
+  **Abmelden** und `parts_sign_out_access` entfernen sie. Code: `openecraft_client::access`.
+
+### Beispiel: parts.example.com mit Entra ID
+
+Der Artikelserver läuft auf einem Linux-Host neben cloudflared, das
+`https://parts.example.com` an ihn weiterleitet. Benutzer melden sich mit ihren
+Microsoft-365-Konten an.
+
+1. **Identitätsanbieter.** In Cloudflare One unter *Settings › Authentication*
+   [Microsoft Entra ID](https://developers.cloudflare.com/cloudflare-one/integrations/identity-providers/entra-id/)
+   hinzufügen (eine App-Registrierung in Entra mit der Umleitungs-URL
+   `https://<team>.cloudflareaccess.com/cdn-cgi/access/callback`). Für Gruppen im Token
+   *Support groups* einschalten und `groups` unter *OIDC claims* hinzufügen. Das Token
+   enthält dann Objekt-IDs der Gruppen (`cf:3f2a…`), sofern Entra nicht auf das Senden
+   von Namen eingestellt ist.
+2. **Tunnel.** Auf dem Host einen [Cloudflare Tunnel](https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/)
+   mit einem öffentlichen Hostnamen `parts.example.com` → `http://127.0.0.1:8090`
+   anlegen, entweder im Dashboard oder in der
+   [Konfigurationsdatei](https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/do-more-with-tunnels/local-management/configuration-file/)
+   eines lokal verwalteten Tunnels:
+
+   ```yaml
+   # /etc/cloudflared/config.yml
+   tunnel: <tunnel id>
+   credentials-file: /etc/cloudflared/<tunnel id>.json
+   ingress:
+     - hostname: parts.example.com
+       service: http://127.0.0.1:8090
+     - service: http_status:404
+   ```
+
+   Ein Hostname kann mehrere Dienste tragen: Eine Regel mit `path: ^/parts(/|$)` vor den
+   anderen leitet `https://example.com/parts` an den Server, der dann mit
+   `base_path = "/parts"` läuft; die Clients verwenden die Adresse mit dem Pfad.
+3. **Access-Anwendung.** Eine
+   [selbst gehostete Anwendung](https://developers.cloudflare.com/cloudflare-one/access-controls/applications/http-apps/self-hosted-public-app/)
+   für `parts.example.com` mit Entra ID als Anmeldemethode und einer Richtlinie *Allow*
+   für die Benutzer oder Entra-Gruppen hinzufügen, die den Artikelserver nutzen dürfen.
+   Das *Application Audience (AUD) tag* der Anwendung aus ihrer Übersicht kopieren.
+4. **Clients außer Browsern.** Schalten Sie in den erweiterten Einstellungen der
+   Anwendung [Managed OAuth](https://developers.cloudflare.com/cloudflare-one/access-controls/applications/http-apps/managed-oauth/)
+   mit *Allow loopback clients* ein. Der Editor und die Artikelverwaltung zeigen dann
+   **Mit Cloudflare Access anmelden**, wenn Access eine Anmeldung verlangt, und die
+   Kommandozeile und MCP haben das Werkzeug `parts_sign_in_access`: Der Webbrowser öffnet
+   die Anmeldung mit Entra ID, und die Anmeldung wird für den Windows-Benutzer in der
+   Anmeldeinformationsverwaltung gespeichert, gemeinsam für alle (siehe unten). Andere
+   MCP-Clients melden sich selbst mit OAuth an. Skripte können ein
+   [Diensttoken](https://developers.cloudflare.com/cloudflare-one/access-controls/service-credentials/service-tokens/)
+   mit einer Richtlinie *Service Auth* verwenden: Sie senden `CF-Access-Client-Id` und
+   `CF-Access-Client-Secret`, und der Benutzer des Servers ist die Client-ID des Tokens.
+5. **Artikelserver.** Nur über Access erreichbar, lauscht er auf der Loopback-Adresse
+   (für den Editor auch im lokalen Netz `0.0.0.0:8090` binden: Diese Clients melden sich
+   mit den eigenen Konten des Servers an, und der Server warnt davor). Er vertraut der
+   Client-Adresse von cloudflared:
+
+   ```toml
+   # parts-server.toml
+   bind = "127.0.0.1:8090"
+   data = "/var/lib/openecraft-parts-server/parts-db.sqlite"
+   access = "/var/lib/openecraft-parts-server/parts-db.access.json"
+   trusted_proxies = ["127.0.0.1"]
+   ```
+
+   und die Zugriffseinstellungsdatei nennt die Access-Anwendung:
+
+   ```json
+   {
+     "cloudflare_access": {
+       "id": "cf",
+       "title": "Microsoft 365",
+       "team_domain": "yourteam.cloudflareaccess.com",
+       "audience": ["<Application Audience (AUD) tag>"],
+       "groups_claim": "groups"
+     },
+     "grants": [
+       { "subject": { "user": "jane@example.com" }, "role": "admin", "scope": "*" },
+       { "subject": { "group": "cf:<object id of an Entra group>" }, "role": "editor", "scope": "*" }
+     ]
+   }
+   ```
+
+   Der Aufbau von `grants` und die übrigen Schlüssel der Datei sind in
+   [Die Einstellungsdatei](#die-einstellungsdatei) beschrieben. Den Server neu starten;
+   das Protokoll zeigt
+   `sign-in with Cloudflare Access (https://yourteam.cloudflareaccess.com, users as cf:…)`.
+6. **Prüfen.** `https://parts.example.com` in einem Browser öffnen und mit Entra ID
+   anmelden: Der Server protokolliert bei der ersten Anfrage
+   `jane@example.com signed in with Cloudflare Access`, und *Verwaltung › Benutzer*
+   führt das Konto mit dem Anbieter `cf`.
+
+Wie Access-Token geprüft werden:
+[Validate JWTs](https://developers.cloudflare.com/cloudflare-one/access-controls/applications/http-apps/authorization-cookie/validating-json/)
+und [Application token](https://developers.cloudflare.com/cloudflare-one/access-controls/applications/http-apps/authorization-cookie/application-token/).
+
+Code: `openecraft_auth::cloudflare` (Prüfung der Token) und `parts-server/src/cloudflare.rs`
+(Konten).
+
 ## Rechte und eingebaute Rollen
 
 Projektserver (der Geltungsbereich einer Zuweisung ist ein Projektname):

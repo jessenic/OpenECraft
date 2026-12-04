@@ -17,6 +17,10 @@ toml = "1"
 log = "0.4"
 axum = "0.8"
 ldap3 = { version = "0.12", default-features = false, features = ["tls-rustls-ring"] }
+ring = "0.17"
+base64 = "0.22"
+ehttp = "0.7"
+tokio = { version = "1", features = ["rt", "sync", "time"] }
 
 [dev-dependencies]
-tokio = { version = "1", features = ["macros", "rt"] }
+tokio = { version = "1", features = ["macros", "rt", "rt-multi-thread"] }

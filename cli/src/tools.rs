@@ -22,6 +22,7 @@ mod reports;
 mod project;
 mod properties;
 mod sheets;
+mod simulation;
 mod structure;
 mod tables;
 mod templates;
@@ -49,7 +50,7 @@ pub struct Tool {
 }
 
 pub fn all() -> impl Iterator<Item = &'static Tool> {
-    [project::TOOLS, management::TOOLS, pages::TOOLS, sheets::TOOLS, devices::TOOLS, plc::TOOLS, tables::TOOLS, panel::TOOLS, integration::TOOLS, languages::TOOLS, structure::TOOLS, templates::TOOLS, properties::TOOLS, config::TOOLS, reports::TOOLS, parts::TOOLS, vault::TOOLS, plugins::TOOLS].into_iter().flatten()
+    [project::TOOLS, management::TOOLS, pages::TOOLS, sheets::TOOLS, devices::TOOLS, plc::TOOLS, tables::TOOLS, panel::TOOLS, integration::TOOLS, languages::TOOLS, structure::TOOLS, templates::TOOLS, properties::TOOLS, config::TOOLS, reports::TOOLS, simulation::TOOLS, parts::TOOLS, vault::TOOLS, plugins::TOOLS].into_iter().flatten()
 }
 
 /// Names of the tools of the command line, which plugins must not take.
@@ -60,7 +61,7 @@ pub fn names() -> impl Iterator<Item = &'static str> {
 /// Tools of this crate that only read (the project, files, the parts server, the
 /// vault) and whose name does not start with `list_` or `get_`. A tool that can write
 /// a file (`report`, `table_get`) is not one of them.
-const READ: &[&str] = &["project_info", "template_values", "archive_info", "enclosure_systems", "integration_connectors", "parts_search", "parts_history", "parts_catalogs", "parts_users", "parts_get", "vault_browse", "vault_items"];
+const READ: &[&str] = &["project_info", "template_values", "archive_info", "enclosure_systems", "integration_connectors", "parts_search", "parts_history", "parts_catalogs", "parts_users", "parts_get", "vault_browse", "vault_items", "simulation_step", "stop_simulation"];
 
 /// Tools outside the areas `parts_…` and `vault_…` that ask the parts server.
 const SERVER: &[&str] = &["assign_part"];
@@ -195,6 +196,14 @@ pub fn call(session: &mut Session, entry: impl Into<Entry>, values: &Map<String,
                 if !glands.unplaced.is_empty() {
                     map.insert("glands_missing".into(), openecraft_api::builtin::panel::unplaced_json(&glands.unplaced));
                 }
+            }
+            // Report blocks that follow the project get pages for the rows added or removed.
+            let reports: Vec<openecraft_api::Report> = session.plugins.reports().cloned().collect();
+            let prj = session.project_mut()?;
+            if prj.report_blocks.iter().any(|b| b.auto) && *prj != before {
+                let mut an = openecraft_core::reports::Analysis::build(prj);
+                an.set_reports(reports);
+                openecraft_core::report_blocks::follow(prj, &an);
             }
         }
         _ => {}

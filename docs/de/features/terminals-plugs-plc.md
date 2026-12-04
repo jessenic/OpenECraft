@@ -66,7 +66,42 @@ Bezeichnung wird wie einer zwischen zwei Klemmen der Leiste behandelt. **Brücke
 (technische Daten `Jumper`), Sattelbrücken (`Saddle jumper`) und Drahtbrücken (jede
 Etage, kein Artikel); Steck- und Sattelbrücken müssen auf einer Etage bleiben. Befehle:
 `list_strips`, `get_strip`, `set_terminal`, `set_jumper_kind`, `set_strip`,
-`renumber_strip`.
+`renumber_strip`, `renumber_jumpers`.
+
+**Klemmenplan: Verdrahtung, Sammelschienen, Farben.** Neben allen Betriebsmitteln seines
+Potentials nennt der Klemmenplan die direkt an jede Seite verdrahteten Betriebsmittel mit
+Kabel und Ader (*Extern verdrahtet*, *Intern verdrahtet*), den Leiter (*Leiterart*: `L1`,
+`L2`, `L3`, `N`, `PE`) und die Art seiner Brücke (*Brückenart*, als Code: `plug_in`, `saddle`, `wire`, `busbar`, `rail`). Diese Spalten liest die Grafik; die Tabellenform lässt sie weg, außer das Berichtsformular nennt sie; eine von einem
+Leitungsschutzschalter verdrahtete Klemme bekommt den Außenleiter seines Pols, und jedes
+N eines Fehlerstromschutzschalters behält seinen eigenen Potentialnamen (`N.FI1`). Die
+genannten Betriebsmittel sind Links auf ihre Seite, im Blau der Querverweise. Standardmäßig
+werden nur die direkt verdrahteten Betriebsmittel genannt: in den Seiteneigenschaften nennt
+*Nur direkt verdrahtete Betriebsmittel* ausgeschaltet alle Betriebsmittel des Potentials,
+*Brückennummern* ausgeschaltet blendet die Nummern der Brücken aus, und bei der grafischen
+Form zeichnet *Leiter in den Farben
+nach IEC 60445* L1 braun, L2 schwarz, L3 grau, N blau und PE grün-gelb; ohne ist alles
+schwarz wie gedruckt und nichts geht verloren, weil der Leiter an jeder Klemme steht. Die
+Brücken liegen auf den Klemmen, jede Art an ihrer Form erkennbar (Sammelschiene und
+Tragschiene ein dicker Balken, Steckbrücke ein Balken, Sattelbrücke ein Doppelbalken,
+Drahtbrücke gestrichelt), mit Legende. **Sammelschienen**: die Brückenart *Sammelschiene*
+(`set_jumper_kind kind=busbar`) ist die Schiene, auf der die N- oder PE-Klemmen eines
+Verteilers sitzen – eine Etage, PE-Klemmen erlaubt, kein Brückenartikel; eine
+unterbrochene N-Schiene ist eine Sammelschiene je Abschnitt. Eine Sammelschiene berührt
+jede Klemme, auf der sie liegt: eine, die über eine Klemme hinweggeht, die nicht zu ihr
+gehört, meldet die Prüfung der Leisten; die Stückliste zählt ihre Länge in Metern
+(technische Daten `Busbar` des Klemmenartikels: der Artikel der Schiene, die Breiten der
+Klemmen ihre Länge). *Brücken neu nummerieren 1 … n* im Leistenfenster nummeriert die
+Brücken in der Reihenfolge der Leiste ab 1. **PE über die Tragschiene**
+(Leistenfenster, `set_strip pe_rail=true`): die PE-Klemmen der Leiste kontaktieren die
+Tragschiene und sind untereinander und mit denen der anderen solchen Leisten desselben
+Verteilers verbunden (der Schrank, in dem sie platziert sind, sonst ihre Kennzeichen ohne
+den letzten Produktaspekt: `=HV+HWR-XPE`, `=HV+HWR-X1`: Verteiler `=HV+HWR`); der Plan nennt
+sie *Tragschiene*. Die Prüfung *Leiter an Klemmstellen* gibt einen Hinweis, wenn mehr als
+ein Leiter an einer Klemmstelle einer Klemme endet, deren Artikel nichts über seine
+Klemmstellen sagt (gebraucht wird eine Klemme mit mehr Anschlusspunkten, eine Brücke
+oder eine Zwillingsaderendhülse). Das Symbol *Klemme mit vier Anschlusspunkten* hat zwei
+Klemmstellen auf jeder Seite: an jeder ein Leiter, der Klemmenplan nennt beide Leiter
+einer Seite.
 
 ## Stecker
 

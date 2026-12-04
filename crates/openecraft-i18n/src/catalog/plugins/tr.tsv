@@ -102,7 +102,6 @@ Cable tag, e.g. -W1	Kablo etiketi, ör. -W1
 Cable type (default: NYM-J for its cores and cross-section)	Kablo tipi (varsayılan: damarları ve kesiti için NYM-J)
 Calibrates the time estimate of the machines from the actual times of the production feedback	Makinelerin süre tahminini üretim geri bildirimindeki gerçek sürelerle kalibre eder
 Cannot read the plugin folder {}	{} eklenti klasörü okunamıyor
-Cannot start {}: {}	{} başlatılamıyor: {}
 Card tag, e.g. -A1	Kart etiketi, ör. -A1
 Category, e.g. coils, contacts, terminals, plc	Kategori, ör. coils, contacts, terminals, plc
 Centre from the rear wall in mm	mm cinsinden arka duvardan merkez
@@ -172,9 +171,11 @@ Creates or changes a bus system (PROFINET, EtherCAT, …)	Bir bus sistemi (PROFI
 Creates or changes a configurator option	Bir yapılandırıcı seçeneği oluşturur veya değiştirir
 Creates or changes a fluid device group	Bir akışkan cihaz grubu oluşturur veya değiştirir
 Creates or changes a formula of the template: a value worked out from the parameters and the formulas before it, filling {NAME}	Şablonun bir formülünü oluşturur veya değiştirir: parametrelerden ve önceki formüllerden hesaplanan ve {NAME} yer tutucusunu dolduran bir değer
+Creates or changes a motion of the simulation: something the circuit moves (a cylinder, a slide, a part on a conveyor, a level), the devices that move it and the position switches actuated on a part of the way; a motion with the tag of a cylinder replaces the one made for it	Simülasyonun bir hareketini oluşturur veya değiştirir: devrenin hareket ettirdiği bir şey (bir silindir, bir kızak, konveyördeki bir iş parçası, bir seviye), onu hareket ettiren cihazlar ve yolun bir bölümünde tahrik edilen konum şalterleri; bir silindirin etiketini taşıyan hareket, o silindir için oluşturulmuş olanın yerini alır
 Creates or changes a parameter of the template: a value asked for when a project is started from it, filling {NAME} in the texts of the project	Şablonun bir parametresini oluşturur veya değiştirir: şablondan bir proje başlatılırken sorulan ve projenin metinlerindeki {NAME} yer tutucusunu dolduran bir değer
 Creates or changes a plot frame of the project (built-in frames are copied under a new name)	Projenin bir çizim çerçevesini oluşturur veya değiştirir (yerleşik çerçeveler yeni bir adla kopyalanır)
 Creates or changes a potential definition; its wires take the colour and cross-section unless set on the wire	Bir potansiyel tanımı oluşturur veya değiştirir; telde ayarlanmadıkça telleri rengi ve kesiti bu tanımdan alır
+Creates or changes a simulation scenario: steps that operate devices, let time pass and say what is expected; the project check plays the scenarios and reports what they did not expect	Bir simülasyon senaryosu oluşturur veya değiştirir: cihazlara kumanda eden, zamanın geçmesini sağlayan ve ne beklendiğini belirten adımlar; proje kontrolü senaryoları oynatır ve beklentilere uymayanları bildirir
 Creates or changes a title block of the project (built-in ones are copied under a new name)	Projenin bir antedini oluşturur veya değiştirir (yerleşik olanlar yeni bir adla kopyalanır)
 Creates or changes a work area: only the pages and devices of its structure are shown	Bir çalışma alanı oluşturur veya değiştirir: yalnızca yapısına ait sayfalar ve cihazlar gösterilir
 Cross reference placed by hand: X offset from the insertion point in mm	Elle yerleştirilen çapraz referans: ekleme noktasından mm cinsinden X uzaklığı
@@ -195,6 +196,7 @@ Cut lengths of wires rounded up to this step in mm	Tellerin kesim uzunlukları m
 Cut lengths rounded up to this step in metres	Kesim uzunlukları metre cinsinden bu adıma yukarı yuvarlanır
 Cut threads on the machine	Dişleri makinede aç
 Cutting allowance per tube end in mm	mm cinsinden tüp ucu başına kesme payı
+Cycle time in ms (default: 10)	ms cinsinden çevrim süresi (varsayılan: 10)
 Date (YYYY-MM-DD)	Tarih (YYYY-AA-GG)
 Date of the acceptance	Kabul tarihi
 Default property values	Varsayılan özellik değerleri
@@ -211,10 +213,12 @@ Deletes a configurator option	Bir yapılandırıcı seçeneğini siler
 Deletes a configurator rule	Bir yapılandırıcı kuralını siler
 Deletes a device from the whole project: its functions on all pages, its places in the panel layout and its device data	Bir cihazı tüm projeden siler: tüm sayfalardaki fonksiyonlarını, pano yerleşimindeki yerlerini ve cihaz verilerini
 Deletes a fluid device group	Bir akışkan cihaz grubunu siler
+Deletes a motion of the simulation	Simülasyonun bir hareketini siler
 Deletes a page	Bir sayfayı siler
 Deletes a page template of the project	Projenin bir sayfa şablonunu siler
 Deletes a plot frame of the project that no page uses	Projenin hiçbir sayfanın kullanmadığı bir çizim çerçevesini siler
 Deletes a potential definition	Bir potansiyel tanımını siler
+Deletes a simulation scenario	Bir simülasyon senaryosunu siler
 Deletes a title block of the project; pages using it get the project default	Projenin bir antedini siler; onu kullanan sayfalar projenin varsayılanını alır
 Deletes a work area	Bir çalışma alanını siler
 Deletes symbols, wires, texts and shapes	Sembolleri, telleri, metinleri ve şekilleri siler
@@ -412,6 +416,7 @@ Interruption points refer to: all (default), star, pairs or chain	Kesme noktalar
 Invalid answer of the plugin: {}	Eklentiden geçersiz yanıt: {}
 Invalid segment name: {}	Geçersiz segment adı: {}
 Invalid title block elements: {}	Geçersiz antet öğeleri: {}
+It goes back by itself while nothing moves it forward	Hiçbir şey ileri hareket ettirmediği sürece kendiliğinden geri döner
 Item id	Öğe kimliği
 Item id of the frame	Çerçevenin öğe kimliği
 Item ids	Öğe kimlikleri
@@ -472,6 +477,7 @@ Lists the checks of the project check (built-in and of plugins) and whether they
 Lists the copper bars developed flat: length, bends in their order, holes, problems, and the cutting from stock lengths	Açınımı yapılmış bakır baraları listeler: uzunluk, sırasıyla bükümler, delikler, sorunlar ve stok uzunluklarından kesim
 Lists the device descriptions of PLC hardware: imported ones, from the project parts and the built-in generic ones	PLC donanımının cihaz tanımlarını listeler: içe aktarılanlar, proje parçalarından gelenler ve yerleşik genel tanımlar
 Lists the devices by their type (%, the type aspect of IEC 81346-1): the type set for them (property device.type_designation), else the type number of their part	Cihazları tiplerine göre listeler (%, IEC 81346-1'in tip yönü): onlar için ayarlanan tip (device.type_designation özelliği), yoksa parçalarının tip numarası
+Lists the devices of the simulated circuit: what moves them, whether they can be operated by hand, and the values assumed without data	Simüle edilen devrenin cihazlarını listeler: onları neyin tahrik ettiği, elle kumanda edilip edilemedikleri ve veri olmadığında varsayım olarak alınan değerler
 Lists the devices of the single-line diagram and the power devices of the schematic with their status: planned, engineered, not in the single-line diagram or not matching	Tek hat şemasının cihazlarını ve şemanın güç cihazlarını durumlarıyla birlikte listeler: planlandı, projelendirildi, tek hat şemasında yok veya eşleşmiyor
 Lists the devices with cross references and assigned parts	Cihazları çapraz referansları ve atanmış parçalarıyla listeler
 Lists the devices with their letter-code class (set for the device in device.letter_class, from its symbol or from the product group of its part) and whether their letters fit the project's scheme	Cihazları harf kodu sınıflarıyla (device.letter_class içinde cihaz için ayarlanan, sembolünden ya da parçasının ürün grubundan) ve harflerinin projenin şemasına uyup uymadığıyla listeler
@@ -501,6 +507,7 @@ Lists the report schemes (named report forms) with their settings	Rapor düzenle
 Lists the reports (built-in and of plugins): name for report and title	Raporları listeler (yerleşik ve eklentilere ait): report için ad ve başlık
 Lists the routed wires of the panel layout as a wiring checklist with end treatment, state and progress	Pano yerleşiminin yönlendirilmiş tellerini uç işlemi, durum ve ilerleme ile bir kablolama kontrol listesi olarak listeler
 Lists the segments in tree order with structure, planned power and the planned devices with their state in the schematic	Segmentleri ağaç sırasına göre yapı, planlanan güç ve planlanmış cihazlarla birlikte şemadaki durumlarıyla listeler
+Lists the simulation scenarios of the project with their steps	Projenin simülasyon senaryolarını adımlarıyla birlikte listeler
 Lists the source and target languages of the project texts with the number of untranslated lines	Proje metinlerinin kaynak ve hedef dillerini çevrilmemiş satır sayısıyla listeler
 Lists the structure management: aspects of the pages, defined and used identifiers, work areas	Yapı yönetimini listeler: sayfaların yönleri, tanımlı ve kullanılan tanımlayıcılar, çalışma alanları
 Lists the subprojects taken out of the project, or the project it was taken from	Projeden dışarı alınan alt projeleri veya alındığı projeyi listeler
@@ -510,6 +517,7 @@ Lists the terminations chosen for wire ends and the kinds there are	Tel uçları
 Lists the title blocks (built-in and the project's own) with their elements, the project default and the placeholders	Antetleri (yerleşik ve projeye ait) öğeleriyle, projenin varsayılanını ve yer tutucuları listeler
 Lists the translation dictionary of the project texts (source line and translations)	Proje metinlerinin çeviri sözlüğünü listeler (kaynak satır ve çeviriler)
 Lists the window macros placed on the pages (macro boxes) with macro, variant, placeholder values and number of items	Sayfalara yerleştirilen pencere makrolarını (makro kutuları) makro, varyant, yer tutucu değerleri ve öğe sayısıyla birlikte listeler
+Lists what the circuit moves in the simulation: the motions of the project and those made for the cylinders of the fluid plan, with the devices that move them and their position switches	Devrenin simülasyonda hareket ettirdiklerini listeler: projenin hareketleri ve akışkan şemasındaki silindirler için oluşturulanlar, onları hareket ettiren cihazlar ve konum şalterleriyle birlikte
 Lists where an accessory part fits in an enclosure: the free fields of a meter or distribution cabinet (part data Fields and Rows), the free openings of its side walls for a frame that joins enclosures (part data Opening and Side openings), the faces of the enclosure it is an accessory of, the devices whose part it fits	Bir aksesuar parçasının panoda nereye uyduğunu listeler: sayaç veya dağıtım panosunun boş alanları (parça verisi Fields ve Rows), panoları birleştiren bir çerçeve için yan duvarlarındaki boş açıklıklar (parça verisi Opening ve Side openings), aksesuarı olduğu panonun yüzleri, parçasına uyduğu cihazlar
 Load losses of the transformer in W (0: typical)	Transformatörün W cinsinden yük kayıpları (0: tipik)
 Loads of the mains, load of each protective device, demand with the diversity factor, phase balance and power supply budgets	Şebekenin yükleri, her koruma cihazının yükü, eş zamanlılık faktörüyle talep, faz dengesi ve güç kaynağı bilançoları
@@ -550,6 +558,7 @@ Middle of the PV array in the floor plan of the building (freestanding: in the p
 Middle of the PV array in the floor plan of the building (freestanding: in the plant), z in mm	PV dizisinin bina planındaki ortası (arazi tipi: tesisteki), z, mm
 Milling feed, mm/min	Frezeleme ilerlemesi, mm/dk
 Mirror the symbol	Sembolü yansıt
+Motions of the simulation	Simülasyonun hareketleri
 Mounting height above the floor in mm (default: that of the part)	Zeminden mm cinsinden montaj yüksekliği (varsayılan: parçanınki)
 Mounting plane: its name or its number in the cabinet (1 is the first)	Montaj düzlemi: adı veya panodaki numarası (1 ilkidir)
 Mounting plate size as width and height; empty object restores the centred plate	Montaj plakası boyutu genişlik ve yükseklik olarak; boş nesne ortalanmış plakayı geri getirir
@@ -566,6 +575,7 @@ Name (default E1, E2, …)	Ad (varsayılan E1, E2, …)
 Name (default F1, F2, …)	Ad (varsayılan F1, F2, …)
 Name both the building and the roof, or neither for a freestanding PV array	Hem binayı hem çatıyı belirtin ya da arazi tipi bir PV dizisi için hiçbirini
 Name in the list of templates	Şablon listesindeki ad
+Name of a scenario of the project to play	Oynatılacak proje senaryosunun adı
 Name of the assembly	Montaj grubunun adı
 Name of the bar, e.g. L1 -Q1	Baranın adı, ör. L1 -Q1
 Name of the check	Kontrolün adı
@@ -573,11 +583,13 @@ Name of the customer rule set to remove	Kaldırılacak müşteri kural setinin a
 Name of the frame	Çerçevenin adı
 Name of the machine	Makinenin adı
 Name of the main earthing terminal	Ana topraklama barasının adı
+Name of the motion	Hareketin adı
 Name of the mounting plane	Montaj düzleminin adı
 Name of the page	Sayfanın adı
 Name of the placeholder, e.g. POWER_KW for {POWER_KW}: letters, digits and _	Yer tutucunun adı, ör. {POWER_KW} için POWER_KW: harfler, rakamlar ve _
 Name of the prompt	İstemin adı
 Name of the safety function to remove	Kaldırılacak güvenlik fonksiyonunun adı
+Name of the scenario	Senaryonun adı
 Name of the segment	Segmentin adı
 Name of the title block	Antedin adı
 Name of the title block (with page_type: empty removes the choice)	Antedin adı (page_type ile: boş seçimi kaldırır)
@@ -611,6 +623,7 @@ No freestanding PV array {}	Arazi tipi PV dizisi {} yok
 No hose {}	{} hortumu yok
 No identifier {} in the project	Projede {} tanımlayıcısı yok
 No item {}	{} öğesi yok
+No motion named {}	{} adlı hareket yok
 No page template named {}	{} adlı sayfa şablonu yok
 No panel item with id {}	{} kimlikli pano öğesi yok
 No planned device {}	{} planlanmış cihazı yok
@@ -697,6 +710,7 @@ Outer lengths of the straight segments, mm, e.g. 200, 150, 300	Düz segmentlerin
 Overlap of nibbling hits (0 … 0.9)	Nibbling vuruşlarının bindirmesi (0 … 0.9)
 PCT loop {} already exists	PCT döngüsü {} zaten var
 PLC hardware: stations, cards, bus systems and port connections	PLC donanımı: istasyonlar, kartlar, bus sistemleri ve port bağlantıları
+PLC program of the simulation	Simülasyonun PLC programı
 PV arrays on roofs are mounted parallel, tilted or east_west	Çatılardaki PV dizileri parallel, tilted veya east_west olarak monte edilir
 Page (svg: required, dxf, dwg: default all pages)	Sayfa (svg: zorunlu, dxf, dwg: varsayılan tüm sayfalar)
 Page macro name	Sayfa makrosu adı
@@ -780,6 +794,7 @@ Port {} is not connected	Port {} bağlı değil
 Position down in metres	Metre cinsinden aşağı konum
 Position of the neutral fibre (0 … 1, 0: DIN 6935)	Nötr eksenin konumu (0 … 1, 0: DIN 6935)
 Position right in metres	Metre cinsinden sağa konum
+Position switches: tag and the part of the way in percent, e.g. -BG1 95-100, -BG2 0-5	Konum şalterleri: etiket ve yüzde olarak yol bölümü, ör. -BG1 95-100, -BG2 0-5
 Position {} / {} mm lies outside the page ({} x {} mm)	{} / {} mm konumu sayfanın dışında ({} x {} mm)
 Potential definitions, wire defaults and wire colours	Potansiyel tanımları, tel varsayılanları ve tel renkleri
 Potential kinds whose connections get no number, separated by commas (l, n, pe, dc_plus, dc_minus, signal)	Bağlantıları numara almayan potansiyel türleri, virgülle ayrılmış (l, n, pe, dc_plus, dc_minus, signal)
@@ -858,6 +873,7 @@ Report scheme: its filter, sort order and columns	Rapor düzeni: filtresi, sıra
 Reserves space over the mounting plate: kept free of routes, or for one class only	Montaj plakasının üzerinde alan ayırır: güzergâhlardan boş tutulur veya yalnızca bir sınıf için
 Rest (mm)	Kalan (mm)
 Returns a native macro made of items of a page (window macro) or of the whole page (page macro), with the symbol definitions, devices, cables and parts it uses	Bir sayfanın öğelerinden (pencere makrosu) veya sayfanın tamamından (sayfa makrosu) oluşan yerel bir makroyu, kullandığı sembol tanımları, cihazlar, kablolar ve parçalarla birlikte döndürür
+Returns the program the PLC runs in the simulation (Structured Text), its cycle time, the inputs and outputs it can name and what is wrong with it	PLC'nin simülasyonda çalıştırdığı programı (Yapılandırılmış Metin), çevrim süresini, adlandırabileceği giriş ve çıkışları ve programdaki hataları döndürür
 Reuse failed searches during one routing calculation	Aynı güzergâh hesaplamasında başarısız aramaları yeniden kullan
 Review the project	Projeyi incele
 Right side bayed (no side panel)	Sağ taraf yan yana bağlı (yan panel yok)
@@ -884,6 +900,7 @@ Saves the planned devices of a segment as a template	Bir segmentin planlanmış 
 Saves the properties placed at a symbol as a placement scheme	Bir sembole yerleştirilen özellikleri yerleştirme şeması olarak kaydeder
 Saw cut	Testere kesimi
 Second port as station:port	istasyon:port biçiminde ikinci port
+Seconds for the whole way (default: 1)	Tüm yolun saniye cinsinden süresi (varsayılan: 1)
 Segment path, e.g. Plant/Area 1	Segment yolu, ör. Plant/Area 1
 Segment {} already exists	{} segmenti zaten var
 Segments not to use, comma separated	Kullanılmayacak segmentler, virgülle ayrılmış
@@ -904,7 +921,9 @@ Sets the height of the enclosure's bottom above the floor (heights of devices, t
 Sets the level (multi-level terminals) or jumper number of a terminal	Bir klemensin katını (katlı klemensler) veya köprü numarasını ayarlar
 Sets the levels of the page tree (navigator, PDF bookmarks, table of contents, sorting) and what page numbers count in	Sayfa ağacının seviyelerini (gezgin, PDF yer işaretleri, içindekiler, sıralama) ve sayfa numaralarının neyin içinde sayıldığını ayarlar
 Sets the numbering scheme of the wires (only the given settings) and shows it	Tellerin numaralandırma şemasını ayarlar (yalnızca verilen ayarlar) ve gösterir
+Sets the options of the simulation: whether the contacts bounce when they close. Returns the options	Simülasyonun seçeneklerini ayarlar: kontakların kapanırken sıçrayıp sıçramadığı. Seçenekleri döndürür
 Sets the plot frame of all pages that do not choose one	Kendi çerçevesini seçmeyen tüm sayfaların çizim çerçevesini ayarlar
+Sets the program the PLC runs in the simulation: Structured Text (IEC 61131-3) with the inputs and outputs of the project by name or address, timers, counters and edges; an empty program leaves the outputs to what is forced. Returns what is wrong with it	PLC'nin simülasyonda çalıştırdığı programı ayarlar: projenin giriş ve çıkışlarını adla veya adresle kullanan, zamanlayıcılar, sayıcılar ve kenarlar içeren Yapılandırılmış Metin (IEC 61131-3); boş bir program çıkışları zorlanan değerlere bırakır. Programdaki hataları döndürür
 Sets the shield and the outer diameter of a cable	Bir kablonun ekranını ve dış çapını ayarlar
 Sets the source language of the project texts and the target languages (ISO 639-1 codes)	Proje metinlerinin kaynak dilini ve hedef dillerini ayarlar (ISO 639-1 kodları)
 Sets the spare terminals of a strip and whether its accessories are added automatically	Bir şeridin yedek klemenslerini ve aksesuarlarının otomatik eklenip eklenmeyeceğini ayarlar
@@ -945,6 +964,17 @@ Shows the settings of the project check: checks switched off, changed message le
 Side of the plug the cable leaves: socket or pin (default: socket)	Kablonun çıktığı konnektör tarafı: socket veya pin (varsayılan: socket)
 Side of the rack the part is mounted from: front (default) or rear (on the rear rails)	Parçanın monte edildiği rack tarafı: front (varsayılan) veya rear (arka profillere)
 Side the connection comes from: left, right, up or down (default up)	Bağlantının geldiği taraf: left, right, up veya down (varsayılan up)
+Simulates the circuits of the project: plays a scenario or steps on the circuit at rest and returns what the expectations found and the state after the last step (devices with voltage, current and power, potentials, events)	Projenin devrelerini simüle eder: durağan durumdaki devrede bir senaryoyu veya adımları oynatır ve beklentilerin sonuçlarını ve son adımdan sonraki durumu döndürür (gerilim, akım ve güçleriyle cihazlar, potansiyeller, olaylar)
+Simulation scenarios	Simülasyon senaryoları
+Simulation: assumed values	Simülasyon: varsayım değerleri
+Simulation: page in the simulated state (SVG)	Simülasyon: simüle edilen durumdaki sayfa (SVG)
+Simulation: pages in the simulated state (PDF)	Simülasyon: simüle edilen durumdaki sayfalar (PDF)
+Simulation: pressures and flows	Simülasyon: basınçlar ve debiler
+Simulation: recorded values (CSV)	Simülasyon: kaydedilen değerler (CSV)
+Simulation: scenarios	Simülasyon: senaryolar
+Simulation: timing diagram (SVG)	Simülasyon: zaman diyagramı (SVG)
+Simulation: voltage drop of the cables	Simülasyon: kabloların gerilim düşümü
+Simulation: voltages and currents	Simülasyon: gerilimler ve akımlar
 Single-line diagrams	Tek hat şemaları
 Single-line pages and their multi-line counterparts	Tek hat sayfaları ve bunların çok hatlı karşılıkları
 Size of a symbol of the symbol library as a factor (1 = as drawn); its texts keep their size and connected wire ends follow	Sembol kitaplığındaki bir sembolün katsayı olarak boyutu (1 = çizildiği gibi); metinleri boyutunu korur ve bağlı tel uçları onu izler
@@ -967,6 +997,7 @@ State of the jobs handed off to production: progress, failures, rework, programs
 Station name (empty: unassigned)	İstasyon adı (boş: atanmamış)
 Station name, e.g. PLC1	İstasyon adı, ör. PLC1
 Station {} exists already	İstasyon {} zaten var
+Steps separated by ; or line breaks: press <tag>, release <tag>, set <tag> on|off, wait <seconds>, expect <tag> on|off|works|idle, expect <tag> voltage|current|power >|< <value>; for a variable of the PLC (name or address) also set <variable> on|off|<number>, free <variable>, expect <variable> on|off, expect <variable> =|>|< <number>; fault <tag> short|open|earth, repair <tag>, expect <tag> forward|reverse; for a motion (its name) set <motion> on|off|<percent>, expect <motion> on|off|forward|reverse, expect <motion> =|>|< <percent>	Adımlar ; veya satır sonlarıyla ayrılır: press <etiket>, release <etiket>, set <etiket> on|off, wait <saniye>, expect <etiket> on|off|works|idle, expect <etiket> voltage|current|power >|< <değer>; PLC'nin bir değişkeni (ad veya adres) için ayrıca set <değişken> on|off|<sayı>, free <değişken>, expect <değişken> on|off, expect <değişken> =|>|< <sayı>; fault <etiket> short|open|earth, repair <etiket>, expect <etiket> forward|reverse; bir hareket (adı) için set <hareket> on|off|<yüzde>, expect <hareket> on|off|forward|reverse, expect <hareket> =|>|< <yüzde>
 Stock bar	Stok bara
 Stock length of rails, ducts and busbars	Rayların, kanalların ve baraların stok uzunluğu
 Stock length of the bars	Baraların stok uzunluğu
@@ -989,6 +1020,8 @@ Symbols, wires, texts, cable and connection definitions on schematic pages	Şema
 T-connections: dot, large_dot or none	T bağlantıları: dot, large_dot veya none
 T-junction: direction of the stem; bridge: side the connection comes from (left, right, up or down)	T parçası: gövdenin yönü; köprü: bağlantının geldiği taraf (left, right, up veya down)
 Tag of the terminal strip, e.g. -X1	Klemens şeridinin etiketi, ör. -X1
+Tags of the devices that move it back	Onu geri hareket ettiren cihazların etiketleri
+Tags of the devices that move it forward while they are on or work, separated by spaces; a motor that turns in reverse moves it back	Açık oldukları veya çalıştıkları sürece onu ileri hareket ettiren cihazların etiketleri, boşlukla ayrılmış; geri yönde dönen bir motor onu geri hareket ettirir
 Take the cut lengths over as cable lengths	Kesim uzunluklarını kablo uzunlukları olarak devral
 Takes over an enclosure configured in the configurator of the enclosure maker (JSON): system, size, components, accessories and cutouts	Pano üreticisinin yapılandırıcısında yapılandırılmış bir panoyu devralır (JSON): sistem, boyut, bileşenler, aksesuarlar ve kesimler
 Takes over feedback of the production (CSV or JSON): job, program, operation, item, status, deviations, time, message	Üretimden gelen geri bildirimi devralır (CSV veya JSON): iş emri, program, işlem, öğe, durum, sapmalar, süre, mesaj
@@ -1015,10 +1048,12 @@ The arms of a corner are one vertical and one horizontal direction, e.g. down le
 The cable definition line crosses no wire	Kablo tanımlama çizgisi hiçbir teli kesmiyor
 The cable definition line has no length	Kablo tanımlama çizgisinin uzunluğu yok
 The cable has an overall shield	Kablonun genel ekranı var
+The circuits simulated: buttons, relays, lamps and motors with their voltages and currents, scenarios with expectations	Devrelerin simülasyonu: gerilim ve akımlarıyla butonlar, röleler, lambalar ve motorlar, beklentili senaryolar
 The classes may overlap (no collision)	Sınıflar üst üste binebilir (çakışma yok)
 The configuration (JSON)	Yapılandırma (JSON)
 The copies would leave the page	Kopyalar sayfanın dışına çıkar
 The counting step must be at least 1	Sayma adımı en az 1 olmalıdır
+The cycle time has to be between 1 and 10000 ms	Çevrim süresi 1 ile 10000 ms arasında olmalıdır
 The devices do not fit onto rail {}	Cihazlar {} rayına sığmıyor
 The end: from or to	Uç: from veya to
 The feedback (CSV with header or JSON)	Geri bildirim (başlıklı CSV veya JSON)
@@ -1035,10 +1070,12 @@ The plinth height must not be negative	Kaide yüksekliği negatif olamaz
 The plot frame {} is in use	Çizim çerçevesi {} kullanımda
 The plugin program did not answer within {} s and was stopped	Eklenti programı {} sn içinde yanıt vermedi ve durduruldu
 The plugin program failed: {}	Eklenti programı başarısız oldu: {}
+The program as Structured Text	Yapılandırılmış Metin olarak program
 The project has no letter codes: choose a scheme or set the codes of the classes	Projenin harf kodları yok: bir düzen seçin veya sınıfların kodlarını belirleyin
 The rotation must be 0, 90, 180 or 270	Döndürme 0, 90, 180 veya 270 olmalıdır
 The straight line of a crossing: vertical or horizontal (default vertical)	Bir kesişmenin düz çizgisi: vertical veya horizontal (varsayılan vertical)
 The text height must be at least 0.5 mm	Metin yüksekliği en az 0,5 mm olmalıdır
+The time of a motion has to be between 0.01 and 3600 s	Bir hareketin süresi 0,01 ile 3600 s arasında olmalıdır
 The two arms of a corner, vertical and horizontal, e.g. down left (default: from the wires there, else down right)	Bir köşenin dikey ve yatay iki kolu, örn. down left (varsayılan: oradaki tellere göre, yoksa down right)
 The value must be a number	Değer bir sayı olmalıdır
 The width factor must be from 0.1 to 10	Genişlik faktörü 0,1 ile 10 arasında olmalıdır
@@ -1212,6 +1249,7 @@ plate (on stand-offs), partition or swing_frame	plate (mesafe parçalı), partit
 plate, door, left, right, rear, roof or bottom	plate, door, left, right, rear, roof veya bottom
 plate, door, left, right, rear, roof, bottom or a side of a mounting plane (plane1a, plane1b)	plate, door, left, right, rear, roof, bottom veya bir montaj düzleminin bir tarafı (plane1a, plane1b)
 plug_in, saddle or wire	plug_in, saddle veya wire
+plug_in, saddle, wire or busbar	plug_in, saddle, busbar veya wire
 profinet, ethercat, ethernet_ip, profibus_dp, modbus_tcp or canopen	profinet, ethercat, ethernet_ip, profibus_dp, modbus_tcp veya canopen
 project, page, device, function, terminal, plc or cable	project, page, device, function, terminal, plc veya cable
 project, page, device, function, terminal, plc, cable or part	project, page, device, function, terminal, plc, cable veya part

@@ -1,17 +1,19 @@
 //! The AI assistant pane: a chat with the model of a service the user connects, which
 //! reads the project with the tools of the plugins and changes it once the user
 //! allowed it. Every request is one undo step and can be taken back from the chat
-//! (Restore). The settings page connects services and the MCP endpoint through which
-//! agents on this computer use the open project.
+//! (Restore). The agent program of a subscription (Claude Code, Codex, Gemini CLI)
+//! runs a request itself and reaches the project through an endpoint of its own, whose
+//! changes wait here too. The settings page connects services and the MCP endpoint
+//! through which agents on this computer use the open project.
 
 use super::{App, Deferred};
-use crate::assistant::{External, DEFAULT_PORT};
+use crate::assistant::{refuse, External, DEFAULT_PORT};
 use egui::RichText;
 use openecraft_assistant::agent::{self, Allow, Mode};
 use openecraft_assistant::chat::{Block, Role};
 use openecraft_assistant::host::{editor_offer, EditorHost, Host};
 use openecraft_assistant::provider::Kind;
-use openecraft_assistant::{context, mcp};
+use openecraft_assistant::{context, mcp, program};
 use openecraft_api::Effect;
 use openecraft_i18n::{tr, tr_fmt};
 use openecraft_shell::dock::{Pane, ToolPane};
@@ -37,6 +39,13 @@ impl App {
             a.agent.advance(&mut host, &offer, &a.settings.approvals);
             if a.agent.busy() && !a.agent.streaming() && a.agent.waiting().is_none() {
                 match a.settings.provider().cloned() {
+                    Some(p) if p.kind.program().is_some() => {
+                        let lang = openecraft_i18n::lang();
+                        let instructions = agent::system(program::INSTRUCTIONS, a.agent.mode, &format!("{} ({})", lang.native_name(), lang.code()));
+                        if let Some((input, session)) = a.agent.program_request(p.kind, &instructions) {
+                            a.start_program(ctx, &p, input, session);
+                        }
+                    }
                     Some(p) => {
                         let tools = a.agent.tools(&host, &offer);
                         let lang = openecraft_i18n::lang();
@@ -63,6 +72,7 @@ impl App {
             self.assistant.keep_chat();
         }
         self.endpoint_frame(ctx, &selection);
+        self.program_frame(ctx, &selection);
     }
 
     /// The tools changed the project or want to show something.
@@ -97,6 +107,28 @@ impl App {
                     self.notify(ctx, tr("An AI agent asks to change the project: see the AI assistant."));
                 }
                 None => self.answer_external(ctx, inc, selection),
+            }
+        }
+    }
+
+    /// The calls of the agent program running a request: changes as those of the
+    /// assistant (never in Ask mode, otherwise once allowed).
+    fn program_frame(&mut self, ctx: &egui::Context, selection: &[u64]) {
+        let incoming = self.assistant.program_endpoint.as_ref().map(|e| e.poll()).unwrap_or_default();
+        for inc in incoming {
+            let change = mcp::called(&inc.message).and_then(|(tool, args)| {
+                let host = EditorHost::new(&self.plugins, &mut self.session.prj, self.session.page, Vec::new());
+                (host.effect(&tool, &args).unwrap_or(Effect::Read) != Effect::Read).then_some((tool, args))
+            });
+            let a = &self.assistant;
+            match change {
+                Some(_) if a.agent.mode == Mode::Ask => {
+                    refuse(inc, "This tool changes the project, which the assistant may not do in Ask mode; the user can switch to Agent mode.");
+                }
+                Some((tool, args)) if !(a.settings.approvals.everything || a.settings.approvals.always.contains(&tool) || a.agent.allowed(&tool)) => {
+                    self.assistant.program_waiting.push_back(External { incoming: inc, tool, args });
+                }
+                _ => self.answer_external(ctx, inc, selection),
             }
         }
     }
@@ -217,6 +249,9 @@ impl App {
         ui.separator();
         if self.assistant.settings.providers.is_empty() {
             ui.label(tr("Connect the AI service of your choice: Anthropic (Claude), OpenAI, Google Gemini, Mistral, OpenRouter, a model on this computer (Ollama, LM Studio) or any service with the OpenAI interface."));
+            if openecraft_ui::io::has_file_system() {
+                ui.label(tr("With a Claude, ChatGPT or Gemini subscription, use its agent program on this computer instead: Claude Code, Codex or Gemini CLI."));
+            }
             if icons::text_button(ui, Icon::Settings, tr("Connect an AI service…")).clicked() {
                 self.settings.open_at(super::settings_ui::Node::Assistant);
             }
@@ -234,9 +269,11 @@ impl App {
         let mut restore = None;
         let mut decision = None;
         let mut external = None;
+        let mut asked = None;
         egui::ScrollArea::vertical().id_salt("assistant_chat").max_height(list_height).auto_shrink([false, false]).stick_to_bottom(true).show(ui, |ui| {
             restore = self.chat_messages(ui);
             decision = self.approval_card(ui);
+            asked = self.program_card(ui);
             external = self.external_card(ui);
             if let Some(n) = &self.assistant.agent.notice {
                 ui.label(RichText::new(n).color(crate::style::error()));
@@ -258,6 +295,9 @@ impl App {
         if let Some(allow) = external {
             self.decide_external(&ui.ctx().clone(), allow);
         }
+        if let Some(allow) = asked {
+            self.decide_program(&ui.ctx().clone(), allow);
+        }
         ui.separator();
         self.assistant_input(ui);
     }
@@ -270,10 +310,17 @@ impl App {
             let tip = s.provider().map(|p| p.name.clone()).unwrap_or_default();
             egui::ComboBox::from_id_salt("assistant_model").selected_text(shown).width(140.0).show_ui(ui, |ui| {
                 for p in s.providers.clone() {
-                    let models = if p.models.is_empty() { vec![p.model.clone()] } else { p.models.clone() };
-                    for m in models.into_iter().filter(|m| !m.is_empty()) {
+                    let mut models = if p.models.is_empty() { vec![p.model.clone()] } else { p.models.clone() };
+                    // A program without a model uses the one it is set to.
+                    let program = p.kind.program().is_some();
+                    if program {
+                        models.retain(|m| !m.is_empty());
+                        models.insert(0, String::new());
+                    }
+                    for m in models.into_iter().filter(|m| program || !m.is_empty()) {
                         let on = s.current == p.id && m == p.model;
-                        if ui.selectable_label(on, format!("{} · {m}", p.name)).clicked() {
+                        let label = if m.is_empty() { p.name.clone() } else { format!("{} · {m}", p.name) };
+                        if ui.selectable_label(on, label).clicked() {
                             s.current = p.id.clone();
                             if let Some(q) = s.providers.iter_mut().find(|q| q.id == p.id) {
                                 q.model = m;
@@ -357,7 +404,7 @@ impl App {
                                 let lines: Vec<&str> = text.lines().collect();
                                 super::help_pane::markdown(ui, &lines);
                             }
-                            Block::ToolUse { id, name, input } => self.tool_row(ui, id, name, input),
+                            Block::ToolUse { id, name, input } | Block::Ran { id, name, input, .. } => self.tool_row(ui, id, name, input),
                             _ => {}
                         }
                     }
@@ -412,36 +459,43 @@ impl App {
     /// The change waiting for the user's approval.
     fn approval_card(&self, ui: &mut egui::Ui) -> Option<Allow> {
         let call = self.assistant.agent.waiting()?;
-        let mut allow = None;
-        egui::Frame::group(ui.style()).stroke(egui::Stroke::new(1.0, crate::style::warning())).show(ui, |ui| {
-            ui.set_width(ui.available_width());
-            ui.label(RichText::new(tr_fmt!("The assistant wants to change the project: {}", openecraft_api::title(&call.tool))).strong());
-            ui.monospace(serde_json::to_string_pretty(&call.args).unwrap_or_default());
-            allow = allow_buttons(ui, tr("Allow in this chat"));
-        });
-        allow
+        change_card(ui, &tr_fmt!("The assistant wants to change the project: {}", openecraft_api::title(&call.tool)), &call.args, tr("Allow in this chat"))
+    }
+
+    /// The first change of the agent program of a subscription waiting for the user.
+    fn program_card(&self, ui: &mut egui::Ui) -> Option<Allow> {
+        let e = self.assistant.program_waiting.front()?;
+        change_card(ui, &tr_fmt!("The assistant wants to change the project: {}", openecraft_api::title(&e.tool)), &e.args, tr("Allow in this chat"))
     }
 
     /// The first change of an agent through the endpoint waiting for the user.
     fn external_card(&self, ui: &mut egui::Ui) -> Option<Allow> {
         let e = self.assistant.external.front()?;
-        let mut allow = None;
-        egui::Frame::group(ui.style()).stroke(egui::Stroke::new(1.0, crate::style::warning())).show(ui, |ui| {
-            ui.set_width(ui.available_width());
-            ui.label(RichText::new(tr_fmt!("An AI agent connected over MCP wants to change the project: {}", openecraft_api::title(&e.tool))).strong());
-            ui.monospace(serde_json::to_string_pretty(&e.args).unwrap_or_default());
-            allow = allow_buttons(ui, tr("Allow until the editor closes"));
-        });
-        allow
+        change_card(ui, &tr_fmt!("An AI agent connected over MCP wants to change the project: {}", openecraft_api::title(&e.tool)), &e.args, tr("Allow until the editor closes"))
+    }
+
+    fn decide_program(&mut self, ctx: &egui::Context, allow: Allow) {
+        let Some(e) = self.assistant.program_waiting.pop_front() else { return };
+        match allow {
+            Allow::Skip => {
+                refuse(e.incoming, "The user did not allow this call.");
+                return;
+            }
+            Allow::Chat => self.assistant.agent.allow(&e.tool),
+            Allow::Always => {
+                self.assistant.settings.approvals.always.insert(e.tool.clone());
+            }
+            Allow::Once => {}
+        }
+        let selection: Vec<u64> = self.editor.selection.iter().copied().collect();
+        self.answer_external(ctx, e.incoming, &selection);
     }
 
     fn decide_external(&mut self, ctx: &egui::Context, allow: Allow) {
         let Some(e) = self.assistant.external.pop_front() else { return };
         match allow {
             Allow::Skip => {
-                let id = e.incoming.message.get("id").cloned().unwrap_or(Value::Null);
-                let refused = serde_json::json!({ "jsonrpc": "2.0", "id": id, "result": { "content": [{ "type": "text", "text": "The user of the editor did not allow this call." }], "isError": true } });
-                e.incoming.answer(Some(refused));
+                refuse(e.incoming, "The user of the editor did not allow this call.");
                 return;
             }
             Allow::Chat => {
@@ -549,8 +603,13 @@ impl App {
     pub(super) fn assistant_settings(&mut self, ui: &mut egui::Ui) {
         let ctx = ui.ctx().clone();
         ui.weak(tr("The assistant uses the AI service you connect, with your own key. Keys are kept in the credential store of the system (Windows) or for this session only; never in the settings or the project."));
+        let programs = openecraft_ui::io::has_file_system();
+        if programs {
+            ui.weak(tr("With a Claude, ChatGPT or Gemini subscription, add its agent program instead of a key: Claude Code, Codex or Gemini CLI, installed on this computer and signed in there. The editor never sees your account; the program reaches the open project only through the tools of the editor, and its changes wait for you as those of the assistant."));
+        }
         let mut remove = None;
         let mut load = None;
+        let mut check = None;
         let mut keys = Vec::new();
         let with_key: Vec<String> = self.assistant.settings.providers.iter().filter(|p| self.assistant.has_key(&p.id)).map(|p| p.id.clone()).collect();
         for p in self.assistant.settings.providers.iter_mut() {
@@ -565,6 +624,12 @@ impl App {
                         remove = Some(p.id.clone());
                     }
                 });
+                if p.kind.program().is_some() {
+                    if program_settings(ui, p, self.assistant.checking.contains(&p.id), self.assistant.versions.get(&p.id)) {
+                        check = Some(p.id.clone());
+                    }
+                    return;
+                }
                 egui::Grid::new(("assistant_provider", &p.id)).num_columns(2).show(ui, |ui| {
                     ui.label(tr("Address"));
                     ui.add(egui::TextEdit::singleline(&mut p.url).desired_width(320.0));
@@ -623,11 +688,16 @@ impl App {
         if let Some(id) = load {
             self.assistant.load_models(&ctx, &id);
         }
+        if let Some(id) = check {
+            self.assistant.check_program(&ctx, &id);
+        }
         ui.menu_button(tr("Add an AI service"), |ui| {
-            for kind in Kind::ALL {
+            for kind in Kind::ALL.into_iter().filter(|k| programs || k.program().is_none()) {
                 if ui.button(tr(kind.title())).clicked() {
                     let id = self.assistant.settings.add(kind);
-                    if kind.local() {
+                    if kind.program().is_some() {
+                        self.assistant.check_program(&ctx, &id);
+                    } else if kind.local() {
                         self.assistant.load_models(&ctx, &id);
                     }
                     ui.close();
@@ -656,9 +726,14 @@ impl App {
             }
         }
 
-        if !openecraft_ui::io::has_file_system() {
-            return;
+        if openecraft_ui::io::has_file_system() {
+            self.endpoint_settings(ui);
         }
+    }
+
+    /// The MCP endpoint for agents on this computer.
+    fn endpoint_settings(&mut self, ui: &mut egui::Ui) {
+        let ctx = ui.ctx().clone();
         ui.add_space(10.0);
         ui.strong(tr("AI agents on this computer (MCP)"));
         ui.weak(tr("Claude Code, Claude Desktop, VS Code, Cursor and other agents can use the project open in the editor through the Model Context Protocol. Only programs on this computer with the token reach it."));
@@ -699,6 +774,63 @@ impl App {
             self.assistant.new_token();
         }
     }
+}
+
+/// The program and the model of the agent program of a subscription, what its test
+/// found and how to sign in; returns whether to test it.
+fn program_settings(ui: &mut egui::Ui, p: &mut openecraft_assistant::provider::Provider, checking: bool, version: Option<&Result<String, String>>) -> bool {
+    let mut check = false;
+    egui::Grid::new(("assistant_program", &p.id)).num_columns(2).show(ui, |ui| {
+        ui.label(tr("Program"));
+        ui.horizontal(|ui| {
+            ui.add(egui::TextEdit::singleline(&mut p.program).hint_text(tr("found on the search path")).desired_width(260.0));
+            check = ui.add_enabled(!checking, egui::Button::new(tr("Test program"))).on_hover_text(tr("Starts the program to see that it is installed")).clicked();
+            if checking {
+                ui.spinner();
+            }
+        });
+        ui.end_row();
+        ui.label(tr("Model"));
+        ui.horizontal(|ui| {
+            egui::ComboBox::from_id_salt(("assistant_models", &p.id)).selected_text(p.model.clone()).width(160.0).show_ui(ui, |ui| {
+                ui.selectable_value(&mut p.model, String::new(), tr("(set in the program)"));
+                for m in p.models.clone() {
+                    ui.selectable_value(&mut p.model, m.clone(), m);
+                }
+            });
+            ui.add(egui::TextEdit::singleline(&mut p.model).hint_text(tr("set in the program")).desired_width(160.0));
+        });
+        ui.end_row();
+    });
+    match version {
+        Some(Ok(v)) => ui.label(RichText::new(v).color(crate::style::ok())),
+        Some(Err(e)) => ui.label(RichText::new(e).color(crate::style::error())),
+        None => ui.weak(""),
+    };
+    ui.weak(sign_in(p.kind));
+    check
+}
+
+/// How to sign in to the agent program of a subscription.
+fn sign_in(kind: Kind) -> &'static str {
+    match kind {
+        Kind::ClaudeCode => tr("Sign in once in a terminal: claude, then /login. Requests count against your Claude subscription."),
+        Kind::Codex => tr("Sign in once in a terminal: codex login. Requests count against your ChatGPT subscription."),
+        Kind::GeminiCli => tr("Sign in once in a terminal: gemini, then Sign in with Google. Requests count against your Google account."),
+        _ => "",
+    }
+}
+
+/// A change waiting for the user: what it is, its arguments and the buttons.
+fn change_card(ui: &mut egui::Ui, title: &str, args: &Map<String, Value>, chat: &str) -> Option<Allow> {
+    let mut allow = None;
+    egui::Frame::group(ui.style()).stroke(egui::Stroke::new(1.0, crate::style::warning())).show(ui, |ui| {
+        ui.set_width(ui.available_width());
+        ui.label(RichText::new(title).strong());
+        ui.monospace(serde_json::to_string_pretty(args).unwrap_or_default());
+        allow = allow_buttons(ui, chat);
+    });
+    allow
 }
 
 /// Allow once, for the chat (or the session), always, or skip.

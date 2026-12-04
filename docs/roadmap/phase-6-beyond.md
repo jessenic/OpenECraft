@@ -1,0 +1,26 @@
+# Phase 6: Beyond EPLAN
+
+What OpenECraft offers that EPLAN does not.
+
+Back to the [roadmap](README.md). Item numbers are stable: rows of the reference link to them.
+
+| # | Item | Needs | Size | Done when |
+| --- | --- | --- | --- | --- |
+| <a id="6-1"></a>6.1 | Circuit and control-logic simulation (#263) | 2.4, 2.5, 3.12 | XL | A sample control circuit simulates on a branch and its step results match a reference trace. |
+| <a id="6-2"></a>6.2 | KiCad and FreeCAD round trip (#264) | 2.1 | L | A sample exported to KiCad and FreeCAD and imported back keeps its ObjectIds and data. |
+| <a id="6-3"></a>6.3 | Rule sets as data, with grid-operator rules for enclosures (#265) | 2.6 | M | A rule set loaded from a file flags a sample enclosure that breaks a grid-operator rule. |
+| <a id="6-4"></a>6.4 | Short-circuit and arc-flash studies across variants | 2.6, 3.12 | L | A study runs on each variant branch and its results match a published reference example. |
+| <a id="6-5"></a>6.5 | Lighting calculation from floor plans (#278) | 2.5 | L | A sample floor plan yields illuminance values within tolerance of a reference calculation, as a cancellable job. |
+| <a id="6-6"></a>6.6 | Residential installations: plan symbols with variants, `.epr` import (#277) | 3.4 | M | A sample `.epr` file imports with its plan symbols and variants and passes the checks. |
+| <a id="6-7"></a>6.7 | Query language over the project graph | 2.6 | M | A query by property path returns the expected objects on a sample project, in the editor, CLI and MCP. |
+| <a id="6-8"></a>6.8 | MCP dry run that previews operations as a diff | 2.3 | S | A dry run returns the diff of a batch and changes nothing in the project, shown by a test. |
+| <a id="6-9"></a>6.9 | Pages generated from a design specification; part drafts from public datasheets | 2.3 | L | A sample specification yields pages that pass the checks, and a datasheet yields a part draft for review. |
+| <a id="6-10"></a>6.10 | Explanations and proposed fixes for check messages | 2.4 | M | Each check message links an explanation and a proposed fix that applies as one undoable operation. |
+| <a id="6-11"></a>6.11 | AI assistant inside the editor, on the MCP tools | 6.8 | M | The assistant answers a request by previewing a diff through the dry run and applies it only after approval. |
+| <a id="6-12"></a>6.12 | Layout and routing optimisation | 2.5 | L | An optimisation job shortens the routes of a sample enclosure against its baseline and can be cancelled. |
+| <a id="6-13"></a>6.13 | Cross-project analytics over a rebuildable index of several project folders (no shared database, [ADR 0015](../adr/0015-json-project-store.md)) | 3.10, 3.14 | M | A query over several projects returns the expected counts on sample projects, and deleting the index rebuilds it. |
+| <a id="6-14"></a>6.14 | Digital twin: as-built handover | 3.1 | L | A project hands over as an as-built package that opens and verifies in a clean install. |
+| <a id="6-15"></a>6.15 | Procurement with live prices and availability | 3.10 | M | A bill of materials shows live price and availability from a test supplier source and falls back when offline. |
+| <a id="6-16"></a>6.16 | Tablet and phone app with its own touch interface, on the viewer of 5.16, once the platform is stable; Android and iOS files through the file system layer of 3.30, the journal flushed and folded when the app is suspended (3.26), pages on demand (3.3) to fit the memory of a phone; every editor command can already run without hover or a right-click (a rule from 2026-12-03 for new commands), so the app reuses them | 3.3, 3.26, 3.30, 5.16 | XL | The app opens a project from the server and edits with touch, and the usability tests on a tablet and a phone pass. |
+| <a id="6-17"></a>6.17 | Parametric 3D constraints (align, coincide, distance, offset) kept by a constraint solver. Architecture: [AG-08](../architecture/coverage.md#ag-08-3d-layout-space-assemblies-mates-mounting-logic-drilling-and-nc-data-adr) | 2.26 | L | Moving a part keeps its align, coincide, distance and offset constraints with no change to storage, covered by tests. |
+| <a id="6-19"></a>6.19 | Later wave opened ([D-R7](decisions.md#d-r7)): the maintainer opens the deferred items of fluid and process (F17), pre-planning (F18) and the enterprise items 5.5, 5.6, 5.8 and 5.10, which need this item; features of those areas that are built today stay and are kept working | – | S | The maintainer records the opening in [decisions.md](decisions.md#d-r7). |

@@ -39,6 +39,14 @@ fn meshes_are_read() {
 }
 
 #[test]
+fn meshes_with_normals_are_read() {
+    // Two normals after the vertices, written as EPLAN writes numbers.
+    let with_normals = SQUARE.replacen(",0/1/0,0,1,84,", ",0/1/0,2,6.1e-12,-1e-9,1,0,0,1,1,84,", 1);
+    assert_ne!(with_normals, SQUARE);
+    assert_eq!(mesh(&with_normals), mesh(SQUARE));
+}
+
+#[test]
 fn objects_are_placed_in_their_parents() {
     let layout = decode(&macro_file()).unwrap();
     assert_eq!(layout.part, "RIT.1");

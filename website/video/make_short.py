@@ -9,7 +9,8 @@ captions; its texts are `<name>.json`, spoken by tts_edge.py into `audio-<name>/
 import os
 HERE = os.path.dirname(os.path.abspath(__file__))
 src = open(os.path.join(HERE, "record.mjs"), encoding="utf-8").read()
-head = src[:src.index("// ---- the recording ---")]
+# The head ends where record.mjs loads the steps of its video.
+head = src[:src.index("// The steps of the video, and what it sets up")]
 tail = src[src.index("// A recording of the browser has no length in its head"):]
 
 def change(a, b):
@@ -136,9 +137,9 @@ async function say(name, actions = async () => {}) {
     log("say", name, at.toFixed(1));
     await actions();
     const left = at + sounds[name].seconds + 0.35 - (Date.now() - began) / 1000;
-    if (left > 0) await sleep(left * 1000);
+    if (left > 0 && !FAST) await sleep(left * 1000);
 }
-const api = { click, tap, glide, pull, move, drag, key, press, type, wheel, zoomAt, sleep, shot, show, say, log, mode };
+const api = { click, tap, glide, pull, move, drag, key, press, type, wheel, zoomAt, scroll, sleep, shot, count, show, say, log, mode };
 
 await scene.prepare(api);
 await shot("short-" + NAME + "-before");

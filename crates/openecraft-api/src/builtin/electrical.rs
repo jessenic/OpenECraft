@@ -25,23 +25,8 @@ impl Plugin for Electrical {
     }
 
     fn register(&self, reg: &mut Registry) -> Result<(), String> {
-        reg.report("fuse_overview", tr_const!("Fuse overview"), |prj, an| Ok(fuse_overview(prj, an))).keywords(["Sicherungsübersicht", "Sicherungsplan", "Protective devices"]);
         add_commands(reg, COMMANDS)
     }
-}
-
-/// The protective devices (identifying letter F) with their rating, what they protect
-/// and where they are drawn.
-fn fuse_overview(prj: &Project, an: &Analysis) -> crate::Table {
-    let mut table = crate::Table::new([tr_const!("Device tag"), tr_const!("Technical characteristics"), tr_const!("Function text"), tr_const!("Page")]);
-    for (tag, entry) in &an.index.devices {
-        let name = openecraft_core::structure::Dt::parse(tag).name;
-        let Some(loc) = entry.mains.first().filter(|_| openecraft_core::structure::letters_of(&name).is_some_and(|l| l.starts_with('F'))) else { continue };
-        let technical = prj.devices.get(tag).and_then(|d| d.values.get("device.technical")).cloned().unwrap_or_default();
-        let function = prj.pages[loc.page].symbols.iter().find(|s| s.id == loc.sym_id).map(|s| s.function_text.clone()).unwrap_or_default();
-        table.push(vec![tag.clone(), technical, function, loc.reference(prj)], Some((loc.page, loc.sym_id)));
-    }
-    table
 }
 
 pub static COMMANDS: &[Spec] = &[

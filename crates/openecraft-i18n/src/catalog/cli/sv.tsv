@@ -32,6 +32,7 @@ Changes project properties in many project files at once (fields name, descripti
 Changes the number of a part on the parts server	Ändrar numret för en artikel på artikelservern
 Check scheme file (JSON)	Kontrollschemafil (JSON)
 Check-in comment	Incheckningskommentar
+Cloudflare Access is only in front of an OpenECraft parts server	Cloudflare Access står bara framför en OpenECraft-artikelserver
 Column mapping {field code: column name} (added to the profile's)	Kolumnmappning {fältkod: kolumnnamn} (läggs till profilens)
 Comment stored in the archive	Kommentar som sparas i arkivet
 Compares the project parts with the parts server: newer versions, phase-out, discontinued and removed parts	Jämför projektartiklarna med artikelservern: nyare versioner, artiklar som fasas ut, har utgått eller har tagits bort
@@ -60,6 +61,7 @@ Discard unsaved changes of the open project	Ignorera osparade ändringar i det �
 Downloads a file of a part from the parts server	Laddar ned en fil för en artikel från artikelservern
 Downloads a file version from the vault	Laddar ned en filversion från valvet
 Embeds a file (PDF, Office document, image …) as a document page; the PDF export attaches it to the page	Bäddar in en fil (PDF, Office-dokument, bild …) som en dokumentsida; PDF-exporten bifogar den till sidan
+Ends the running simulation	Avslutar den pågående simuleringen
 Error: {}	Fel: {}
 Export name as shown by list_exports, e.g. pdf or step	Exportnamn som det visas av list_exports, t.ex. pdf eller step
 Exports all parts of the parts server as CSV or EPLAN parts XML	Exporterar alla artiklar på artikelservern som CSV eller EPLAN-artikel-XML
@@ -152,6 +154,7 @@ No importer named {} (importers: {})	Ingen importör med namnet {} (importörer:
 No importer reads {} (importers: {})	Ingen importör läser {} (importörer: {})
 No profile named {}	Ingen profil med namnet {}
 No role {} defined	Ingen roll {} har definierats
+No simulation is running: simulation_step starts one	Ingen simulering pågår: simulation_step startar en
 No templates folder: pass --templates <folder> or set OPENECRAFT_TEMPLATES	Ingen mallmapp: ange --templates <mapp> eller sätt OPENECRAFT_TEMPLATES
 Not a valid catalog: {}	Ingen giltig katalog: {}
 Not a valid part: {}	Inte en giltig artikel: {}
@@ -162,6 +165,7 @@ Only show the changes, write nothing	Visa bara ändringarna, skriv ingenting
 Only the pages of this report block; default all report pages	Endast sidorna i det här rapportblocket; standard alla rapportsidor
 Only the projects that match these search terms	Endast de projekt som matchar de här söktermerna
 Only this block	Endast det här blocket
+Only this device	Endast den här apparaten
 Only this further variant (default: the whole macro)	Endast denna ytterligare variant (standard: hela makrot)
 Open (true) or close (false) the registration	Öppna (true) eller stäng (false) registreringen
 Open the template itself to change it: placeholders, parameters and page conditions stay (save_project_template saves it)	Öppna själva mallen för att ändra den: platshållare, parametrar och sidvillkor finns kvar (save_project_template sparar den)
@@ -187,6 +191,7 @@ Password (needed for new users; empty keeps the current one)	Lösenord (krävs f
 Password of the Vault user	Vault-användarens lösenord
 Password of the user	Användarens lösenord
 Path of the file in the project (%P of git): its name says how it is merged	Filens sökväg i projektet (%P i git): namnet avgör hur den slås ihop
+Plays steps on the simulation of the open project and returns what they found and the state after them. The first call starts the simulation at rest, every further one goes on where the last one ended; changes of the project show when it starts anew	Spelar upp steg i simuleringen av det öppna projektet och returnerar vad de gav och tillståndet efter dem. Det första anropet startar simuleringen i vila, varje följande fortsätter där det förra slutade; ändringar i projektet syns när simuleringen startar om
 Product top group: Electrical, Fluid, Mechanics or Process	Produkthuvudgrupp: Electrical, Fluid, Mechanics eller Process
 Profile whose column mapping is used	Profil vars kolumnmappning används
 Project database file (JSON)	Projektdatabasfil (JSON)
@@ -209,6 +214,7 @@ Remove the grants of the user or group (only of this role and scope, if given)	T
 Remove the parts assigned so far	Ta bort de artiklar som tilldelats hittills
 Removes a file from a part on the parts server	Tar bort en fil från en artikel på artikelservern
 Removes a macro, or one of its further variants, from a macro library file	Tar bort ett makro, eller en av dess ytterligare varianter, från en makrobiblioteksfil
+Removes the sign-in with Cloudflare Access saved for the parts server	Tar bort inloggningen med Cloudflare Access som sparats för artikelservern
 Replace a template of the same name	Ersätt en mall med samma namn
 Replace the file at path if it exists	Ersätt filen på path om den finns
 Replace the project parts by their newer server versions	Ersätt projektartiklarna med deras nyare serverversioner
@@ -241,6 +247,9 @@ Shows the manifest of a project archive	Visar manifestet för ett projektarkiv
 Shows the project properties, file, number of pages and devices and the check result	Visar projektegenskaperna, filen, antal sidor och apparater samt kontrollresultatet
 Shows the roles, grants and directories of the parts server, optionally setting the role of anonymous requests (administrators only)	Visar artikelserverns roller, tilldelningar och katalogtjänster och anger valfritt rollen för anonyma begäranden (endast administratörer)
 Shows whether users may register themselves on the parts server (as readers), optionally opening or closing the registration (administrators only)	Visar om användare får registrera sig själva på artikelservern (som läsare) och öppnar eller stänger valfritt registreringen (endast administratörer)
+Sign in in the web browser: {}	Logga in i webbläsaren: {}
+Signs in to the parts server behind Cloudflare Access in the web browser (managed OAuth) and saves the sign-in for this Windows user; OpenECraft, the command line and MCP use it	Loggar in på artikelservern bakom Cloudflare Access i webbläsaren (hanterad OAuth) och sparar inloggningen för den här Windows-användaren; OpenECraft, kommandoraden och MCP använder den
+Start anew at rest before the steps	Starta om i vila före stegen
 Start from a project template (list_project_templates: the bundled ones such as Machine or Motor starter direct on line, and those of the templates folder) or a template file	Börja från en projektmall (list_project_templates: de medföljande som Maskin eller Motorstartare direktstart, och de i mallmappen) eller en mallfil
 Start from a project template: a built-in one (Machine, Distribution board (IEC 61439), Empty (IEC 60204-1)) or a project file	Börja från en projektmall: en inbyggd (Machine, Distribution board (IEC 61439), Empty (IEC 60204-1)) eller en projektfil
 Start from an example project (names: list_examples)	Utgå från ett exempelprojekt (namn: list_examples)
@@ -266,6 +275,7 @@ The part number must not be empty	Artikelnumret får inte vara tomt
 The parts server has no form library yet	Artikelservern har inget formulärbibliotek än
 The project has no file yet: pass a path	Projektet har ingen fil ännu: ange en sökväg
 The project has no title blocks, report schemes or plot frames of its own	Projektet har inga egna namnrutor, rapportscheman eller ritningsramar
+The state of the running simulation: devices with voltage, current and power, potentials and the changes of state so far	Den pågående simuleringens tillstånd: apparater med spänning, ström och effekt, potentialer och tillståndsändringarna hittills
 This command needs a project: --project <file>	Det här kommandot kräver ett projekt: --project <fil>
 Title block of the project (list_title_blocks)	Namnruta i projektet (list_title_blocks)
 Top edge in mm from the top of the title block area	Överkant i mm från namnrutans överkant
@@ -309,4 +319,5 @@ undo and redo work in an MCP session only: the command line opens the project an
 user or group	user eller group
 {} is an archive and stays unchanged: save the project as a project file (save_project --path <file>.oec) or convert the archive (convert_project)	{} är ett arkiv och lämnas oförändrat: spara projektet som projektfil (save_project --path <file>.oec) eller konvertera arkivet (convert_project)
 {} is an archive: pass a path to save the project as a project file	{} är ett arkiv: ange en sökväg för att spara projektet som projektfil
+{} is not a device of the circuit	{} är ingen apparat i kretsen
 {}: {} conflicts, the values of this side were kept: {}	{}: {} konflikter, den här sidans värden behölls: {}

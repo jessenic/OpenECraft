@@ -21,6 +21,7 @@
 //! see, read only (pages, devices), and the administration of the users, the access
 //! rights and the directories (`web`).
 
+mod cloudflare;
 mod history;
 mod routes;
 mod sessions;
@@ -77,14 +78,24 @@ async fn main() {
             std::process::exit(1);
         }
     };
+    if let Some(cf) = &access.config.cloudflare_access {
+        log::info!("sign-in with Cloudflare Access ({}, users as {}:…)", cf.issuer(), cf.id);
+        if !args.bind.ip().is_loopback() {
+            log::warn!("Cloudflare Access is set up but the server listens on {}: clients reaching it directly sign in with its own accounts only", args.bind);
+        }
+    }
     for d in &access.config.directories {
         log::info!("sign-in with directory {} ({})", d.id, d.url);
+    }
+    for p in &args.trusted_proxies {
+        log::info!("client addresses of requests from {p} are taken from CF-Connecting-IP / X-Forwarded-For");
     }
     let token = args.token;
     if openecraft_auth::server_config::secret_on_command_line(std::env::args(), "--token") {
         log::warn!("--token on the command line can be read by other users of this machine: use OPENECRAFT_PROJECT_TOKEN or the configuration file");
     }
-    if token.is_none() && users.accounts.is_empty() && access.config.directories.is_empty() {
+    let cloudflare = access.config.cloudflare_access.clone().map(|c| Arc::new(openecraft_auth::cloudflare::Verifier::new(c)));
+    if token.is_none() && users.accounts.is_empty() && access.config.directories.is_empty() && cloudflare.is_none() {
         log::warn!("no access token, user accounts or directories: everyone who reaches the server can change its projects");
     }
     let history = match history::History::open(&args.data) {
@@ -95,7 +106,10 @@ async fn main() {
         }
     };
     let server = routes::Server { store, sessions: sessions::Sessions::with_history(history), users, access, throttle: Default::default(), views: Default::default() };
-    let state = routes::AppState { server: Arc::new(Mutex::new(server)), token, web: args.web, legal: Arc::new(args.legal) };
+    let state = routes::AppState { server: Arc::new(Mutex::new(server)), token, web: args.web, legal: Arc::new(args.legal), cloudflare, trusted_proxies: openecraft_auth::TrustedProxies(args.trusted_proxies) };
+    if let Some(verifier) = state.cloudflare.clone() {
+        tokio::spawn(async move { verifier.prefetch().await });
+    }
     let listener = match tokio::net::TcpListener::bind(args.bind).await {
         Ok(l) => l,
         Err(e) => {
@@ -103,12 +117,13 @@ async fn main() {
             std::process::exit(1);
         }
     };
-    log::info!("listening on http://{}{}", args.bind, if args.web { " (web page on)" } else { "" });
+    let under = args.base_path.as_ref().map(|base| format!(" (also under {base})")).unwrap_or_default();
+    log::info!("listening on http://{}{under}{}", args.bind, if args.web { " (web page on)" } else { "" });
     let shutdown = async {
         tokio::signal::ctrl_c().await.ok();
         log::info!("shutting down");
     };
-    let app = routes::router(state).into_make_service_with_connect_info::<std::net::SocketAddr>();
+    let app = openecraft_web::base_path::under(args.base_path.as_deref(), routes::router(state)).into_make_service_with_connect_info::<std::net::SocketAddr>();
     if let Err(e) = axum::serve(listener, app).with_graceful_shutdown(shutdown).await {
         log::error!("server error: {e}");
         std::process::exit(1);

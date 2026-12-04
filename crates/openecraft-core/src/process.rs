@@ -42,7 +42,7 @@ pub fn variable(letters: &str) -> &'static str {
         Some('I') => tr("Current"),
         Some('J') => tr("Power"),
         Some('K') => tr("Time"),
-        Some('L') => tr("Level"),
+        Some('L') => tr("Liquid level"),
         Some('M') => tr("Moisture"),
         Some('P') => tr("Pressure"),
         Some('Q') => tr("Quantity"),

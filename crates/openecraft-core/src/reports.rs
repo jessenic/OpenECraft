@@ -49,7 +49,7 @@ pub fn table(prj: &Project, an: &Analysis, kind: ReportKind) -> Table {
         ReportKind::TableOfContents => toc(prj),
         ReportKind::DeviceList => device_list(prj, idx),
         ReportKind::BillOfMaterials => bom(prj, idx, &an.wiring, conns),
-        ReportKind::TerminalDiagram => terminal_diagram(prj, netlist, open),
+        ReportKind::TerminalDiagram => terminal_diagram(prj, netlist, open, conns),
         ReportKind::TerminalLineup => diagrams::terminal_lineup(prj),
         ReportKind::TerminalStripOverview => diagrams::strip_overview(prj, netlist, open),
         ReportKind::TerminalConnections => diagrams::terminal_connections(prj, conns),
@@ -97,6 +97,7 @@ pub fn table(prj: &Project, an: &Analysis, kind: ReportKind) -> Table {
         ReportKind::StructureOverview => structure_overview::structure_overview(prj),
         ReportKind::CableTotals => totals::cable_totals(prj),
         ReportKind::DuctsRailsTotals => totals::ducts_rails_totals(prj),
+        ReportKind::BoardOverview => electrical_reports::board_overview(prj, an),
     }
 }
 
@@ -130,6 +131,7 @@ pub fn keywords(k: ReportKind) -> &'static [&'static str] {
             "Messprotokoll",
         ],
         K::ShortCircuit => &["IEC 60909-0", "DIN EN 60909-0", "VDE 0102", "IEC 60364-4-41", "DIN VDE 0100-410"],
+        K::BoardOverview => &["Fuse overview", "Circuit list", "Breaker schedule", "Panel schedule", "Sicherungsübersicht", "Stromkreisverteiler", "Sicherungsplan"],
         K::Selectivity => &["Discrimination", "IEC 60364-4-43", "DIN VDE 0100-430"],
         K::CableSizing => &["Voltage drop", "IEC 60204-1", "IEC 60364-5-52", "DIN VDE 0100-520", "DIN VDE 0298-4"],
         K::LoadCalculation => &["Diversity factor", "IEC 61439-1", "DIN EN 61439-1"],
@@ -618,7 +620,15 @@ fn device_material(prj:&Project,idx:&Index)->BTreeMap<String,(f32,Vec<String>)> 
             .filter(|e| matches!(e.kind, crate::strips::ElementKind::EndBracket | crate::strips::ElementKind::EndPlate))
             .map(|e| e.part.as_str())
             .collect();
-        accessories.extend(jumpers.iter().filter(|j| !j.part.is_empty()).map(|j| j.part.as_str()));
+        accessories.extend(jumpers.iter().filter(|j| !j.part.is_empty() && j.kind != crate::model::JumperKind::Busbar).map(|j| j.part.as_str()));
+        // Busbars by their length (metres).
+        for j in jumpers.iter().filter(|j| !j.part.is_empty() && j.kind == crate::model::JumperKind::Busbar) {
+            let g = groups.entry(j.part.clone()).or_default();
+            g.0 += j.length / 1000.0;
+            if !g.1.contains(tag) {
+                g.1.push(tag.clone());
+            }
+        }
         for part in &accessories {
             let g = groups.entry(part.to_string()).or_default();
             g.0 += 1.0;
@@ -900,7 +910,7 @@ fn panel_wiring(prj: &Project, wiring: &[RoutedWire], open: &[OpenWire]) -> Tabl
     t
 }
 
-fn terminal_diagram(prj: &Project, nl: &Netlist, open: &Netlist) -> Table {
+fn terminal_diagram(prj: &Project, nl: &Netlist, open: &Netlist, conns: &[Connection]) -> Table {
     let mut t = Table::with_widths(&[
         (tr_const!("Strip"), 0.8),
         (tr_const!("Terminal"), 0.7),
@@ -911,13 +921,24 @@ fn terminal_diagram(prj: &Project, nl: &Netlist, open: &Netlist) -> Table {
         (tr_const!("Potential"), 1.0),
         (tr_const!("Location"), 0.8),
         (tr_const!("Function text"), 1.6),
+        (tr_const!("Jumper kind"), 0.8),
+        (tr_const!("Conductor kind"), 0.5),
+        (tr_const!("External wired"), 2.0),
+        (tr_const!("Internal wired"), 2.0),
     ]);
     use crate::strips::ElementKind;
+    let mut phases = None;
     for strip in crate::strips::strip_tags(prj) {
         let mut rows = crate::strips::rows(prj, &strip, nl, open);
+        let strip_jumpers = crate::strips::strip_jumpers(prj, &strip);
+        let phases = phases.get_or_insert_with(|| diagrams::phases_by_net(prj, nl));
         // In the order of the strip on the rail, with its end brackets and end plates.
         for e in crate::strips::strip_layout(prj, &strip) {
-            let accessory = |title: &str| vec![strip.clone(), title.to_string(), String::new(), String::new(), e.part.clone(), String::new(), String::new(), String::new(), String::new()];
+            let accessory = |title: &str| {
+                let mut v = vec![strip.clone(), title.to_string(), String::new(), String::new(), e.part.clone()];
+                v.resize(13, String::new());
+                v
+            };
             match &e.kind {
                 ElementKind::Terminal(_) | ElementKind::Spare(_) => {
                     // Every level of a multi-level block, the bottom level first.
@@ -928,7 +949,8 @@ fn terminal_diagram(prj: &Project, nl: &Netlist, open: &Netlist) -> Table {
                         let jumper = if r.jumper > 0 { r.jumper.to_string() } else { String::new() };
                         let level = if e.levels.is_empty() { String::new() } else { r.level.to_string() };
                         let name = r.terminal.as_ref().map_or(r.label.clone(), |t| t.key.clone());
-                        t.push(vec![strip.clone(), name, level, jumper, r.external, r.internal, r.potential, r.location, r.function_text], target);
+                        let [kind, conductor, ext_wired, int_wired] = diagrams::terminal_extras(prj, conns, &strip, &r, &strip_jumpers, r.terminal.as_ref().and_then(|t| nl.pin_net.get(&(prj.pages[t.page].symbols[t.sym].id, 0))).and_then(|n| phases.get(n)).map(String::as_str));
+                        t.push(vec![strip.clone(), name, level, jumper, r.external, r.internal, r.potential, r.location, r.function_text, kind, conductor, ext_wired, int_wired], target);
                     }
                 }
                 ElementKind::EndBracket => t.push(accessory(tr("End bracket")), None),
@@ -936,9 +958,10 @@ fn terminal_diagram(prj: &Project, nl: &Netlist, open: &Netlist) -> Table {
             }
         }
         // Jumpers: part, length and the teeth to break off.
-        for j in crate::strips::strip_jumpers(prj, &strip) {
+        for j in strip_jumpers {
             let level = if j.level > 1 { j.level.to_string() } else { String::new() };
-            let row = vec![strip.clone(), crate::strips::jumper_kind_title(j.kind).into(), level, j.number.to_string(), j.part.clone(), j.length_text(), String::new(), j.broken_text(), j.span_text()];
+            let mut row = vec![strip.clone(), crate::strips::jumper_kind_title(j.kind).into(), level, j.number.to_string(), j.part.clone(), j.length_text(), String::new(), j.broken_text(), j.span_text()];
+            row.resize(13, String::new());
             t.push(row, None);
         }
     }

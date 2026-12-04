@@ -32,6 +32,7 @@ Changes project properties in many project files at once (fields name, descripti
 Changes the number of a part on the parts server	Wijzigt het nummer van een artikel op de artikelserver
 Check scheme file (JSON)	Controleschemabestand (JSON)
 Check-in comment	Opmerking bij inchecken
+Cloudflare Access is only in front of an OpenECraft parts server	Cloudflare Access staat alleen voor een OpenECraft-artikelserver
 Column mapping {field code: column name} (added to the profile's)	Kolomtoewijzing {veldcode: kolomnaam} (aanvulling op die van het profiel)
 Comment stored in the archive	In het archief opgeslagen opmerking
 Compares the project parts with the parts server: newer versions, phase-out, discontinued and removed parts	Vergelijkt de projectartikelen met de artikelserver: nieuwere versies, uitlopende, niet meer leverbare en verwijderde artikelen
@@ -60,6 +61,7 @@ Discard unsaved changes of the open project	Niet-opgeslagen wijzigingen van het 
 Downloads a file of a part from the parts server	Downloadt een bestand van een artikel van de artikelserver
 Downloads a file version from the vault	Downloadt een bestandsversie uit de vault
 Embeds a file (PDF, Office document, image …) as a document page; the PDF export attaches it to the page	Sluit een bestand (PDF, Office-document, afbeelding …) in als documentpagina; de PDF-export koppelt het aan de pagina
+Ends the running simulation	Beëindigt de lopende simulatie
 Error: {}	Fout: {}
 Export name as shown by list_exports, e.g. pdf or step	Exportnaam zoals weergegeven door list_exports, bijv. pdf of step
 Exports all parts of the parts server as CSV or EPLAN parts XML	Exporteert alle artikelen van de artikelserver als CSV of EPLAN-artikel-XML
@@ -152,6 +154,7 @@ No importer named {} (importers: {})	Geen importeerder met de naam {} (importeer
 No importer reads {} (importers: {})	Geen importeerder leest {} (importeerders: {})
 No profile named {}	Geen profiel met de naam {}
 No role {} defined	Geen rol {} gedefinieerd
+No simulation is running: simulation_step starts one	Er loopt geen simulatie: simulation_step start er een
 No templates folder: pass --templates <folder> or set OPENECRAFT_TEMPLATES	Geen sjablonenmap: geef --templates <map> op of stel OPENECRAFT_TEMPLATES in
 Not a valid catalog: {}	Geen geldige catalogus: {}
 Not a valid part: {}	Geen geldig artikel: {}
@@ -162,6 +165,7 @@ Only show the changes, write nothing	Alleen de wijzigingen tonen, niets schrijve
 Only the pages of this report block; default all report pages	Alleen de pagina's van dit rapportblok; standaard alle rapportpagina's
 Only the projects that match these search terms	Alleen de projecten die aan deze zoektermen voldoen
 Only this block	Alleen dit blok
+Only this device	Alleen dit apparaat
 Only this further variant (default: the whole macro)	Alleen deze verdere variant (standaard: de hele macro)
 Open (true) or close (false) the registration	De registratie openen (true) of sluiten (false)
 Open the template itself to change it: placeholders, parameters and page conditions stay (save_project_template saves it)	De sjabloon zelf openen om hem te wijzigen: tijdelijke aanduidingen, parameters en paginavoorwaarden blijven behouden (save_project_template slaat hem op)
@@ -187,6 +191,7 @@ Password (needed for new users; empty keeps the current one)	Wachtwoord (vereist
 Password of the Vault user	Wachtwoord van de Vault-gebruiker
 Password of the user	Wachtwoord van de gebruiker
 Path of the file in the project (%P of git): its name says how it is merged	Pad van het bestand in het project (%P van git): de naam bepaalt hoe het wordt samengevoegd
+Plays steps on the simulation of the open project and returns what they found and the state after them. The first call starts the simulation at rest, every further one goes on where the last one ended; changes of the project show when it starts anew	Speelt stappen af op de simulatie van het geopende project en retourneert wat ze opleverden en de toestand daarna. De eerste aanroep start de simulatie in rust, elke volgende gaat verder waar de vorige eindigde; wijzigingen van het project worden zichtbaar wanneer de simulatie opnieuw start
 Product top group: Electrical, Fluid, Mechanics or Process	Producthoofdgroep: Electrical, Fluid, Mechanics of Process
 Profile whose column mapping is used	Profiel waarvan de kolomtoewijzing wordt gebruikt
 Project database file (JSON)	Projectdatabasebestand (JSON)
@@ -209,6 +214,7 @@ Remove the grants of the user or group (only of this role and scope, if given)	D
 Remove the parts assigned so far	De tot nu toe toegewezen artikelen verwijderen
 Removes a file from a part on the parts server	Verwijdert een bestand van een artikel op de artikelserver
 Removes a macro, or one of its further variants, from a macro library file	Verwijdert een macro, of een van zijn verdere varianten, uit een macrobibliotheekbestand
+Removes the sign-in with Cloudflare Access saved for the parts server	Verwijdert de voor de artikelserver opgeslagen aanmelding met Cloudflare Access
 Replace a template of the same name	Een sjabloon met dezelfde naam vervangen
 Replace the file at path if it exists	Het bestand op path vervangen als het bestaat
 Replace the project parts by their newer server versions	De projectartikelen vervangen door hun nieuwere serverversies
@@ -241,6 +247,9 @@ Shows the manifest of a project archive	Toont het manifest van een projectarchie
 Shows the project properties, file, number of pages and devices and the check result	Toont de projecteigenschappen, het bestand, het aantal pagina's en apparaten en het controleresultaat
 Shows the roles, grants and directories of the parts server, optionally setting the role of anonymous requests (administrators only)	Toont de rollen, toekenningen en directoryservices van de artikelserver en stelt optioneel de rol van anonieme aanvragen in (alleen beheerders)
 Shows whether users may register themselves on the parts server (as readers), optionally opening or closing the registration (administrators only)	Toont of gebruikers zich zelf op de artikelserver mogen registreren (als lezer) en opent of sluit desgewenst de registratie (alleen beheerders)
+Sign in in the web browser: {}	Meld u aan in de webbrowser: {}
+Signs in to the parts server behind Cloudflare Access in the web browser (managed OAuth) and saves the sign-in for this Windows user; OpenECraft, the command line and MCP use it	Meldt aan bij de artikelserver achter Cloudflare Access in de webbrowser (managed OAuth) en slaat de aanmelding op voor deze Windows-gebruiker; OpenECraft, de opdrachtregel en MCP gebruiken haar
+Start anew at rest before the steps	Vóór de stappen opnieuw in rust starten
 Start from a project template (list_project_templates: the bundled ones such as Machine or Motor starter direct on line, and those of the templates folder) or a template file	Beginnen met een projectsjabloon (list_project_templates: de meegeleverde zoals Machine of Motor starter direct on line, en die van de sjablonenmap) of een sjabloonbestand
 Start from a project template: a built-in one (Machine, Distribution board (IEC 61439), Empty (IEC 60204-1)) or a project file	Beginnen met een projectsjabloon: een ingebouwde (Machine, Distribution board (IEC 61439), Empty (IEC 60204-1)) of een projectbestand
 Start from an example project (names: list_examples)	Beginnen met een voorbeeldproject (namen: list_examples)
@@ -266,6 +275,7 @@ The part number must not be empty	Het artikelnummer mag niet leeg zijn
 The parts server has no form library yet	De onderdelenserver heeft nog geen formulierbibliotheek
 The project has no file yet: pass a path	Het project heeft nog geen bestand: geef een pad op
 The project has no title blocks, report schemes or plot frames of its own	Het project heeft geen eigen titelblokken, rapportschema's of plotkaders
+The state of the running simulation: devices with voltage, current and power, potentials and the changes of state so far	De toestand van de lopende simulatie: apparaten met spanning, stroom en vermogen, potentialen en de toestandswisselingen tot nu toe
 This command needs a project: --project <file>	Deze opdracht heeft een project nodig: --project <bestand>
 Title block of the project (list_title_blocks)	Titelblok van het project (list_title_blocks)
 Top edge in mm from the top of the title block area	Bovenrand in mm vanaf de bovenkant van het titelblokgebied
@@ -309,4 +319,5 @@ undo and redo work in an MCP session only: the command line opens the project an
 user or group	user of group
 {} is an archive and stays unchanged: save the project as a project file (save_project --path <file>.oec) or convert the archive (convert_project)	{} is een archief en blijft ongewijzigd: sla het project op als projectbestand (save_project --path <file>.oec) of converteer het archief (convert_project)
 {} is an archive: pass a path to save the project as a project file	{} is een archief: geef een pad op om het project als projectbestand op te slaan
+{} is not a device of the circuit	{} is geen apparaat van de schakeling
 {}: {} conflicts, the values of this side were kept: {}	{}: {} conflicten, de waarden van deze kant zijn behouden: {}

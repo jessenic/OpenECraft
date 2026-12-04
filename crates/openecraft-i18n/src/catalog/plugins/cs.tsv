@@ -102,7 +102,6 @@ Cable tag, e.g. -W1	Označení kabelu, např. -W1
 Cable type (default: NYM-J for its cores and cross-section)	Typ kabelu (výchozí: NYM-J pro jeho žíly a průřez)
 Calibrates the time estimate of the machines from the actual times of the production feedback	Zkalibruje odhad času strojů podle skutečných časů ze zpětného hlášení výroby
 Cannot read the plugin folder {}	Nelze přečíst složku pluginů {}
-Cannot start {}: {}	Nelze spustit {}: {}
 Card tag, e.g. -A1	Označení karty, např. -A1
 Category, e.g. coils, contacts, terminals, plc	Kategorie, např. coils, contacts, terminals, plc
 Centre from the rear wall in mm	Střed od zadní stěny v mm
@@ -172,9 +171,11 @@ Creates or changes a bus system (PROFINET, EtherCAT, …)	Vytvoří nebo změní
 Creates or changes a configurator option	Vytvoří nebo změní volbu konfigurátoru
 Creates or changes a fluid device group	Vytvoří nebo změní skupinu tekutinových přístrojů
 Creates or changes a formula of the template: a value worked out from the parameters and the formulas before it, filling {NAME}	Vytvoří nebo změní vzorec šablony: hodnotu vypočítanou z parametrů a předchozích vzorců, která vyplní {NAME}
+Creates or changes a motion of the simulation: something the circuit moves (a cylinder, a slide, a part on a conveyor, a level), the devices that move it and the position switches actuated on a part of the way; a motion with the tag of a cylinder replaces the one made for it	Vytvoří nebo změní pohyb simulace: něco, čím obvod pohybuje (válec, saně, díl na dopravníku, hladina), přístroje, které tím pohybují, a polohové spínače aktivované na části dráhy; pohyb s označením válce nahradí pohyb vytvořený pro něj
 Creates or changes a parameter of the template: a value asked for when a project is started from it, filling {NAME} in the texts of the project	Vytvoří nebo změní parametr šablony: hodnotu zadávanou při zakládání projektu ze šablony, která vyplní {NAME} v textech projektu
 Creates or changes a plot frame of the project (built-in frames are copied under a new name)	Vytvoří nebo změní rámeček výkresu projektu (vestavěné rámečky se zkopírují pod novým názvem)
 Creates or changes a potential definition; its wires take the colour and cross-section unless set on the wire	Vytvoří nebo změní definici potenciálu; jeho vodiče převezmou barvu a průřez, pokud nejsou nastaveny na vodiči
+Creates or changes a simulation scenario: steps that operate devices, let time pass and say what is expected; the project check plays the scenarios and reports what they did not expect	Vytvoří nebo změní scénář simulace: kroky, které ovládají přístroje, nechávají plynout čas a říkají, co se očekává; kontrola projektu scénáře přehraje a hlásí, co neočekávaly
 Creates or changes a title block of the project (built-in ones are copied under a new name)	Vytvoří nebo změní rohové razítko projektu (vestavěná se zkopírují pod novým názvem)
 Creates or changes a work area: only the pages and devices of its structure are shown	Vytvoří nebo změní pracovní oblast: zobrazí se jen stránky a přístroje její struktury
 Cross reference placed by hand: X offset from the insertion point in mm	Křížový odkaz umístěný ručně: posun X od bodu vložení v mm
@@ -195,6 +196,7 @@ Cut lengths of wires rounded up to this step in mm	Délky řezu vodičů zaokrou
 Cut lengths rounded up to this step in metres	Délky řezu zaokrouhlené nahoru na tento krok v metrech
 Cut threads on the machine	Řezat závity na stroji
 Cutting allowance per tube end in mm	Přídavek na řez na každý konec trubky v mm
+Cycle time in ms (default: 10)	Doba cyklu v ms (výchozí: 10)
 Date (YYYY-MM-DD)	Datum (RRRR-MM-DD)
 Date of the acceptance	Datum přijetí
 Default property values	Výchozí hodnoty vlastností
@@ -211,10 +213,12 @@ Deletes a configurator option	Odstraní volbu konfigurátoru
 Deletes a configurator rule	Odstraní pravidlo konfigurátoru
 Deletes a device from the whole project: its functions on all pages, its places in the panel layout and its device data	Odstraní zařízení z celého projektu: jeho funkce na všech stránkách, jeho místa v rozvržení rozvaděče a jeho data zařízení
 Deletes a fluid device group	Odstraní skupinu tekutinových přístrojů
+Deletes a motion of the simulation	Odstraní pohyb simulace
 Deletes a page	Odstraní stránku
 Deletes a page template of the project	Odstraní šablonu stránky projektu
 Deletes a plot frame of the project that no page uses	Odstraní rámeček výkresu projektu, který nepoužívá žádná stránka
 Deletes a potential definition	Odstraní definici potenciálu
+Deletes a simulation scenario	Odstraní scénář simulace
 Deletes a title block of the project; pages using it get the project default	Odstraní rohové razítko projektu; stránky, které ho používají, dostanou výchozí razítko projektu
 Deletes a work area	Odstraní pracovní oblast
 Deletes symbols, wires, texts and shapes	Odstraní symboly, vodiče, texty a grafiku
@@ -412,6 +416,7 @@ Interruption points refer to: all (default), star, pairs or chain	Body přeruše
 Invalid answer of the plugin: {}	Neplatná odpověď pluginu: {}
 Invalid segment name: {}	Neplatný název segmentu: {}
 Invalid title block elements: {}	Neplatné prvky rohového razítka: {}
+It goes back by itself while nothing moves it forward	Vrací se sám, dokud jím nic nepohybuje vpřed
 Item id	ID prvku
 Item id of the frame	ID prvku rámečku
 Item ids	ID prvků
@@ -472,6 +477,7 @@ Lists the checks of the project check (built-in and of plugins) and whether they
 Lists the copper bars developed flat: length, bends in their order, holes, problems, and the cutting from stock lengths	Vypíše rozvinuté měděné přípojnice: délku, ohyby v pořadí, otvory, problémy a dělení ze skladových délek
 Lists the device descriptions of PLC hardware: imported ones, from the project parts and the built-in generic ones	Vypíše popisy zařízení hardwaru PLC: importované, z artiklů projektu a vestavěné obecné
 Lists the devices by their type (%, the type aspect of IEC 81346-1): the type set for them (property device.type_designation), else the type number of their part	Vypíše přístroje podle typu (%, typový aspekt IEC 81346-1): typ nastavený pro ně (vlastnost device.type_designation), jinak typové číslo jejich artiklu
+Lists the devices of the simulated circuit: what moves them, whether they can be operated by hand, and the values assumed without data	Vypíše přístroje simulovaného obvodu: co je ovládá, zda je lze ovládat ručně, a hodnoty předpokládané bez dat
 Lists the devices of the single-line diagram and the power devices of the schematic with their status: planned, engineered, not in the single-line diagram or not matching	Vypíše přístroje jednopólového schématu a silové přístroje schématu zapojení s jejich stavem: plánováno, zpracováno, není v jednopólovém schématu nebo neodpovídá
 Lists the devices with cross references and assigned parts	Vypíše přístroje s křížovými odkazy a přiřazenými artikly
 Lists the devices with their letter-code class (set for the device in device.letter_class, from its symbol or from the product group of its part) and whether their letters fit the project's scheme	Vypíše přístroje s jejich třídou písmenného kódu (nastavenou pro přístroj v device.letter_class, z jejich symbolu nebo ze skupiny výrobků jejich artiklu) a zda jejich písmena odpovídají schématu projektu
@@ -501,6 +507,7 @@ Lists the report schemes (named report forms) with their settings	Vypíše sché
 Lists the reports (built-in and of plugins): name for report and title	Vypíše výkazy (vestavěné a z pluginů): název pro report a titulek
 Lists the routed wires of the panel layout as a wiring checklist with end treatment, state and progress	Vypíše vedené vodiče rozvržení rozváděče jako kontrolní seznam zapojení s úpravou konců, stavem a postupem
 Lists the segments in tree order with structure, planned power and the planned devices with their state in the schematic	Vypíše segmenty ve stromovém pořadí se strukturou, plánovaným výkonem a plánovanými přístroji s jejich stavem ve schématu
+Lists the simulation scenarios of the project with their steps	Vypíše scénáře simulace projektu s jejich kroky
 Lists the source and target languages of the project texts with the number of untranslated lines	Vypíše zdrojový a cílové jazyky textů projektu s počtem nepřeložených řádků
 Lists the structure management: aspects of the pages, defined and used identifiers, work areas	Vypíše správu struktury: aspekty stránek, definované a použité identifikátory, pracovní oblasti
 Lists the subprojects taken out of the project, or the project it was taken from	Vypíše podprojekty vyčleněné z projektu nebo projekt, ze kterého byl vyčleněn
@@ -510,6 +517,7 @@ Lists the terminations chosen for wire ends and the kinds there are	Vypíše zvo
 Lists the title blocks (built-in and the project's own) with their elements, the project default and the placeholders	Vypíše rohová razítka (vestavěná i vlastní razítka projektu) s jejich prvky, výchozí razítko projektu a zástupné symboly
 Lists the translation dictionary of the project texts (source line and translations)	Vypíše překladový slovník textů projektu (zdrojový řádek a překlady)
 Lists the window macros placed on the pages (macro boxes) with macro, variant, placeholder values and number of items	Vypíše okenní makra umístěná na stránkách (rámečky maker) s makrem, variantou, hodnotami zástupných symbolů a počtem prvků
+Lists what the circuit moves in the simulation: the motions of the project and those made for the cylinders of the fluid plan, with the devices that move them and their position switches	Vypíše, čím obvod v simulaci pohybuje: pohyby projektu a pohyby vytvořené pro válce tekutinového schématu, s přístroji, které jimi pohybují, a jejich polohovými spínači
 Lists where an accessory part fits in an enclosure: the free fields of a meter or distribution cabinet (part data Fields and Rows), the free openings of its side walls for a frame that joins enclosures (part data Opening and Side openings), the faces of the enclosure it is an accessory of, the devices whose part it fits	Vypíše, kam se díl příslušenství hodí ve skříni: volná pole elektroměrové nebo rozváděčové skříně (data dílu Fields a Rows), volné otvory v jeho bočních stěnách pro rámeček spojující skříně (data dílu Opening a Side openings), strany skříně, jejímž je příslušenstvím, přístroje, k jejichž dílu se hodí
 Load losses of the transformer in W (0: typical)	Ztráty nakrátko transformátoru ve W (0: typické)
 Loads of the mains, load of each protective device, demand with the diversity factor, phase balance and power supply budgets	Spotřebiče sítě, zatížení každého ochranného přístroje, odběr se součinitelem soudobosti, symetrie fází a bilance zatížení napájecích zdrojů
@@ -550,6 +558,7 @@ Middle of the PV array in the floor plan of the building (freestanding: in the p
 Middle of the PV array in the floor plan of the building (freestanding: in the plant), z in mm	Střed FV pole v půdorysu budovy (pozemní pole: v zařízení), z v mm
 Milling feed, mm/min	Posuv frézování, mm/min
 Mirror the symbol	Zrcadlit symbol
+Motions of the simulation	Pohyby simulace
 Mounting height above the floor in mm (default: that of the part)	Montážní výška nad podlahou v mm (výchozí: ta z dílu)
 Mounting plane: its name or its number in the cabinet (1 is the first)	Montážní rovina: její název nebo číslo v rozváděči (1 je první)
 Mounting plate size as width and height; empty object restores the centred plate	Velikost montážní desky jako šířka a výška; prázdný objekt obnoví vystředěnou desku
@@ -566,6 +575,7 @@ Name (default E1, E2, …)	Název (výchozí E1, E2, …)
 Name (default F1, F2, …)	Název (výchozí F1, F2, …)
 Name both the building and the roof, or neither for a freestanding PV array	Zadejte budovu i střechu, nebo ani jedno pro pozemní FV pole
 Name in the list of templates	Název v seznamu šablon
+Name of a scenario of the project to play	Název scénáře projektu, který se má přehrát
 Name of the assembly	Název sestavy
 Name of the bar, e.g. L1 -Q1	Název přípojnice, např. L1 -Q1
 Name of the check	Název kontroly
@@ -573,11 +583,13 @@ Name of the customer rule set to remove	Název zákaznické sady pravidel k odeb
 Name of the frame	Název rámečku
 Name of the machine	Název stroje
 Name of the main earthing terminal	Název hlavní uzemňovací svorky
+Name of the motion	Název pohybu
 Name of the mounting plane	Název montážní roviny
 Name of the page	Název stránky
 Name of the placeholder, e.g. POWER_KW for {POWER_KW}: letters, digits and _	Název zástupného symbolu, např. POWER_KW pro {POWER_KW}: písmena, číslice a _
 Name of the prompt	Název promptu
 Name of the safety function to remove	Název bezpečnostní funkce k odebrání
+Name of the scenario	Název scénáře
 Name of the segment	Název segmentu
 Name of the title block	Název rohového razítka
 Name of the title block (with page_type: empty removes the choice)	Název razítka (s page_type: prázdný odstraní volbu)
@@ -611,6 +623,7 @@ No freestanding PV array {}	Žádné pozemní FV pole {}
 No hose {}	Žádná hadice {}
 No identifier {} in the project	V projektu není identifikátor {}
 No item {}	Žádný prvek {}
+No motion named {}	Žádný pohyb s názvem {}
 No page template named {}	Žádná šablona stránky s názvem {}
 No panel item with id {}	Žádný prvek rozváděče s ID {}
 No planned device {}	Žádný plánovaný přístroj {}
@@ -697,6 +710,7 @@ Outer lengths of the straight segments, mm, e.g. 200, 150, 300	Vnější délky 
 Overlap of nibbling hits (0 … 0.9)	Překrytí zdvihů při prostřihování (0 … 0.9)
 PCT loop {} already exists	Smyčka MaR {} již existuje
 PLC hardware: stations, cards, bus systems and port connections	Hardware PLC: stanice, karty, sběrnicové systémy a spojení portů
+PLC program of the simulation	Program PLC simulace
 PV arrays on roofs are mounted parallel, tilted or east_west	FV pole na střechách se montují parallel, tilted nebo east_west
 Page (svg: required, dxf, dwg: default all pages)	Stránka (svg: povinné, dxf, dwg: výchozí všechny stránky)
 Page macro name	Název makra stránky
@@ -780,6 +794,7 @@ Port {} is not connected	Port {} není připojen
 Position down in metres	Poloha dolů v metrech
 Position of the neutral fibre (0 … 1, 0: DIN 6935)	Poloha neutrálního vlákna (0 … 1, 0: DIN 6935)
 Position right in metres	Poloha vpravo v metrech
+Position switches: tag and the part of the way in percent, e.g. -BG1 95-100, -BG2 0-5	Polohové spínače: označení a část dráhy v procentech, např. -BG1 95-100, -BG2 0-5
 Position {} / {} mm lies outside the page ({} x {} mm)	Poloha {} / {} mm leží mimo stránku ({} x {} mm)
 Potential definitions, wire defaults and wire colours	Definice potenciálů, výchozí hodnoty a barvy vodičů
 Potential kinds whose connections get no number, separated by commas (l, n, pe, dc_plus, dc_minus, signal)	Druhy potenciálů, jejichž spojení nedostanou číslo, oddělené čárkami (l, n, pe, dc_plus, dc_minus, signal)
@@ -858,6 +873,7 @@ Report scheme: its filter, sort order and columns	Schéma výkazu: jeho filtr, �
 Reserves space over the mounting plate: kept free of routes, or for one class only	Rezervuje prostor nad montážní deskou: bez tras, nebo jen pro jednu třídu
 Rest (mm)	Zbytek (mm)
 Returns a native macro made of items of a page (window macro) or of the whole page (page macro), with the symbol definitions, devices, cables and parts it uses	Vrátí nativní makro složené z prvků stránky (makro okna) nebo z celé stránky (makro stránky) s definicemi symbolů, přístroji, kabely a artikly, které používá
+Returns the program the PLC runs in the simulation (Structured Text), its cycle time, the inputs and outputs it can name and what is wrong with it	Vrátí program, který PLC v simulaci vykonává (strukturovaný text), jeho dobu cyklu, vstupy a výstupy, které může jmenovat, a co je v něm špatně
 Reuse failed searches during one routing calculation	Znovu použít neúspěšná hledání během jednoho výpočtu tras
 Review the project	Zkontrolovat projekt
 Right side bayed (no side panel)	Pravá strana spojená do řady (bez boční stěny)
@@ -884,6 +900,7 @@ Saves the planned devices of a segment as a template	Uloží plánované příst
 Saves the properties placed at a symbol as a placement scheme	Uloží vlastnosti umístěné u symbolu jako schéma umístění
 Saw cut	Řez pilou
 Second port as station:port	Druhý port jako stanice:port
+Seconds for the whole way (default: 1)	Sekundy na celou dráhu (výchozí: 1)
 Segment path, e.g. Plant/Area 1	Cesta segmentu, např. Plant/Area 1
 Segment {} already exists	Segment {} již existuje
 Segments not to use, comma separated	Úseky, které se nemají použít, oddělené čárkou
@@ -904,7 +921,9 @@ Sets the height of the enclosure's bottom above the floor (heights of devices, t
 Sets the level (multi-level terminals) or jumper number of a terminal	Nastaví patro (vícepatrové svorky) nebo číslo propojky svorky
 Sets the levels of the page tree (navigator, PDF bookmarks, table of contents, sorting) and what page numbers count in	Nastaví úrovně stromu stránek (navigátor, záložky PDF, obsah, řazení) a v rámci čeho se čísla stránek počítají
 Sets the numbering scheme of the wires (only the given settings) and shows it	Nastaví schéma číslování vodičů (pouze zadaná nastavení) a zobrazí je
+Sets the options of the simulation: whether the contacts bounce when they close. Returns the options	Nastaví možnosti simulace: zda kontakty při sepnutí zakmitávají. Vrací možnosti
 Sets the plot frame of all pages that do not choose one	Nastaví rámeček výkresu všech stránek, které si nevyberou vlastní
+Sets the program the PLC runs in the simulation: Structured Text (IEC 61131-3) with the inputs and outputs of the project by name or address, timers, counters and edges; an empty program leaves the outputs to what is forced. Returns what is wrong with it	Nastaví program, který PLC v simulaci vykonává: strukturovaný text (IEC 61131-3) se vstupy a výstupy projektu podle názvu nebo adresy, časovači, čítači a hranami; prázdný program ponechá výstupy tomu, co je vynuceno. Vrátí, co je v něm špatně
 Sets the shield and the outer diameter of a cable	Nastaví stínění a vnější průměr kabelu
 Sets the source language of the project texts and the target languages (ISO 639-1 codes)	Nastaví zdrojový jazyk textů projektu a cílové jazyky (kódy ISO 639-1)
 Sets the spare terminals of a strip and whether its accessories are added automatically	Nastaví rezervní svorky svorkovnice a zda se její příslušenství doplní automaticky
@@ -945,6 +964,17 @@ Shows the settings of the project check: checks switched off, changed message le
 Side of the plug the cable leaves: socket or pin (default: socket)	Strana konektoru, ze které vychází kabel: socket nebo pin (výchozí: socket)
 Side of the rack the part is mounted from: front (default) or rear (on the rear rails)	Strana racku, ze které se díl montuje: front (výchozí) nebo rear (na zadní profily)
 Side the connection comes from: left, right, up or down (default up)	Strana, odkud spojení přichází: left, right, up nebo down (výchozí up)
+Simulates the circuits of the project: plays a scenario or steps on the circuit at rest and returns what the expectations found and the state after the last step (devices with voltage, current and power, potentials, events)	Simuluje obvody projektu: přehraje scénář nebo kroky na obvodu v klidu a vrátí, co zjistila očekávání, a stav po posledním kroku (přístroje s napětím, proudem a výkonem, potenciály, události)
+Simulation scenarios	Scénáře simulace
+Simulation: assumed values	Simulace: předpokládané hodnoty
+Simulation: page in the simulated state (SVG)	Simulace: stránka v simulovaném stavu (SVG)
+Simulation: pages in the simulated state (PDF)	Simulace: stránky v simulovaném stavu (PDF)
+Simulation: pressures and flows	Simulace: tlaky a průtoky
+Simulation: recorded values (CSV)	Simulace: zaznamenané hodnoty (CSV)
+Simulation: scenarios	Simulace: scénáře
+Simulation: timing diagram (SVG)	Simulace: časový diagram (SVG)
+Simulation: voltage drop of the cables	Simulace: úbytek napětí kabelů
+Simulation: voltages and currents	Simulace: napětí a proudy
 Single-line diagrams	Jednopólová schémata
 Single-line pages and their multi-line counterparts	Jednopólové stránky a jejich vícepólové protějšky
 Size of a symbol of the symbol library as a factor (1 = as drawn); its texts keep their size and connected wire ends follow	Velikost symbolu z knihovny symbolů jako činitel (1 = jak je nakreslen); jeho texty si zachovají velikost a konce připojených vodičů se přizpůsobí
@@ -967,6 +997,7 @@ State of the jobs handed off to production: progress, failures, rework, programs
 Station name (empty: unassigned)	Název stanice (prázdné: nepřiřazeno)
 Station name, e.g. PLC1	Název stanice, např. PLC1
 Station {} exists already	Stanice {} již existuje
+Steps separated by ; or line breaks: press <tag>, release <tag>, set <tag> on|off, wait <seconds>, expect <tag> on|off|works|idle, expect <tag> voltage|current|power >|< <value>; for a variable of the PLC (name or address) also set <variable> on|off|<number>, free <variable>, expect <variable> on|off, expect <variable> =|>|< <number>; fault <tag> short|open|earth, repair <tag>, expect <tag> forward|reverse; for a motion (its name) set <motion> on|off|<percent>, expect <motion> on|off|forward|reverse, expect <motion> =|>|< <percent>	Kroky oddělené ; nebo zalomením řádku: press <označení>, release <označení>, set <označení> on|off, wait <sekundy>, expect <označení> on|off|works|idle, expect <označení> voltage|current|power >|< <hodnota>; pro proměnnou PLC (název nebo adresa) také set <proměnná> on|off|<číslo>, free <proměnná>, expect <proměnná> on|off, expect <proměnná> =|>|< <číslo>; fault <označení> short|open|earth, repair <označení>, expect <označení> forward|reverse; pro pohyb (jeho název) set <pohyb> on|off|<procenta>, expect <pohyb> on|off|forward|reverse, expect <pohyb> =|>|< <procenta>
 Stock bar	Skladová tyč
 Stock length of rails, ducts and busbars	Skladová délka lišt, kanálů a přípojnic
 Stock length of the bars	Skladová délka přípojnic
@@ -989,6 +1020,8 @@ Symbols, wires, texts, cable and connection definitions on schematic pages	Symbo
 T-connections: dot, large_dot or none	Spojení T: dot, large_dot nebo none
 T-junction: direction of the stem; bridge: side the connection comes from (left, right, up or down)	T-kus: směr stopky; most: strana, odkud spojení přichází (left, right, up nebo down)
 Tag of the terminal strip, e.g. -X1	Označení svorkovnice, např. -X1
+Tags of the devices that move it back	Označení přístrojů, které jím pohybují zpět
+Tags of the devices that move it forward while they are on or work, separated by spaces; a motor that turns in reverse moves it back	Označení přístrojů, které jím pohybují vpřed, dokud jsou zapnuté nebo pracují, oddělená mezerami; motor s chodem vlevo jím pohybuje zpět
 Take the cut lengths over as cable lengths	Převzít délky řezu jako délky kabelů
 Takes over an enclosure configured in the configurator of the enclosure maker (JSON): system, size, components, accessories and cutouts	Převezme skříň nakonfigurovanou v konfigurátoru výrobce skříní (JSON): systém, velikost, komponenty, příslušenství a výřezy
 Takes over feedback of the production (CSV or JSON): job, program, operation, item, status, deviations, time, message	Převezme zpětné hlášení z výroby (CSV nebo JSON): zakázka, program, operace, prvek, stav, odchylky, čas, zpráva
@@ -1015,10 +1048,12 @@ The arms of a corner are one vertical and one horizontal direction, e.g. down le
 The cable definition line crosses no wire	Čára definice kabelu nekříží žádný vodič
 The cable definition line has no length	Čára definice kabelu nemá délku
 The cable has an overall shield	Kabel má celkové stínění
+The circuits simulated: buttons, relays, lamps and motors with their voltages and currents, scenarios with expectations	Simulované obvody: tlačítka, relé, kontrolky a motory s jejich napětími a proudy, scénáře s očekáváními
 The classes may overlap (no collision)	Třídy se smějí překrývat (žádná kolize)
 The configuration (JSON)	Konfigurace (JSON)
 The copies would leave the page	Kopie by opustily stránku
 The counting step must be at least 1	Krok číslování musí být alespoň 1
+The cycle time has to be between 1 and 10000 ms	Doba cyklu musí být mezi 1 a 10000 ms
 The devices do not fit onto rail {}	Přístroje se nevejdou na lištu {}
 The end: from or to	Konec: from nebo to
 The feedback (CSV with header or JSON)	Zpětné hlášení (CSV se záhlavím nebo JSON)
@@ -1035,10 +1070,12 @@ The plinth height must not be negative	Výška soklu nesmí být záporná
 The plot frame {} is in use	Rámeček výkresu {} se používá
 The plugin program did not answer within {} s and was stopped	Program pluginu neodpověděl do {} s a byl ukončen
 The plugin program failed: {}	Program pluginu selhal: {}
+The program as Structured Text	Program jako strukturovaný text
 The project has no letter codes: choose a scheme or set the codes of the classes	Projekt nemá písmenné kódy: zvolte systém nebo nastavte kódy tříd
 The rotation must be 0, 90, 180 or 270	Otočení musí být 0, 90, 180 nebo 270
 The straight line of a crossing: vertical or horizontal (default vertical)	Přímá čára křížení: vertical nebo horizontal (výchozí vertical)
 The text height must be at least 0.5 mm	Výška textu musí být alespoň 0,5 mm
+The time of a motion has to be between 0.01 and 3600 s	Doba pohybu musí být mezi 0,01 a 3600 s
 The two arms of a corner, vertical and horizontal, e.g. down left (default: from the wires there, else down right)	Dvě ramena rohu, svislé a vodorovné, např. down left (výchozí: podle vodičů v místě, jinak down right)
 The value must be a number	Hodnota musí být číslo
 The width factor must be from 0.1 to 10	Šířkový faktor musí být od 0,1 do 10
@@ -1212,6 +1249,7 @@ plate (on stand-offs), partition or swing_frame	plate (na distančních sloupcí
 plate, door, left, right, rear, roof or bottom	plate, door, left, right, rear, roof nebo bottom
 plate, door, left, right, rear, roof, bottom or a side of a mounting plane (plane1a, plane1b)	plate, door, left, right, rear, roof, bottom nebo strana montážní roviny (plane1a, plane1b)
 plug_in, saddle or wire	plug_in, saddle nebo wire
+plug_in, saddle, wire or busbar	plug_in, saddle, busbar nebo wire
 profinet, ethercat, ethernet_ip, profibus_dp, modbus_tcp or canopen	profinet, ethercat, ethernet_ip, profibus_dp, modbus_tcp nebo canopen
 project, page, device, function, terminal, plc or cable	project, page, device, function, terminal, plc nebo cable
 project, page, device, function, terminal, plc, cable or part	project, page, device, function, terminal, plc, cable nebo part

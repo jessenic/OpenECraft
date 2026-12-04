@@ -66,7 +66,7 @@ fn block(b: &Block) -> Option<Value> {
         Block::ToolUse { id, name, input } => json!({ "type": "tool_use", "id": id, "name": name, "input": input }),
         Block::ToolResult { id, content, is_error } => json!({ "type": "tool_result", "tool_use_id": id, "content": content, "is_error": is_error }),
         Block::Opaque { wire: Wire::Anthropic, raw } => raw.clone(),
-        Block::Opaque { .. } => return None,
+        Block::Opaque { .. } | Block::Ran { .. } => return None,
     })
 }
 

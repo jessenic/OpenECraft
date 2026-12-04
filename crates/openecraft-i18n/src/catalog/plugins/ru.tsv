@@ -102,7 +102,6 @@ Cable tag, e.g. -W1	Обозначение кабеля, например -W1
 Cable type (default: NYM-J for its cores and cross-section)	Тип кабеля (по умолчанию: NYM-J для его жил и сечения)
 Calibrates the time estimate of the machines from the actual times of the production feedback	Калибрует оценку времени станков по фактическому времени из обратной связи производства
 Cannot read the plugin folder {}	Не удаётся прочитать папку плагинов {}
-Cannot start {}: {}	Не удаётся запустить {}: {}
 Card tag, e.g. -A1	Обозначение платы, например -A1
 Category, e.g. coils, contacts, terminals, plc	Категория, например coils, contacts, terminals, plc
 Centre from the rear wall in mm	Центр от задней стенки в мм
@@ -172,9 +171,11 @@ Creates or changes a bus system (PROFINET, EtherCAT, …)	Создаёт или 
 Creates or changes a configurator option	Создаёт или изменяет параметр конфигуратора
 Creates or changes a fluid device group	Создаёт или изменяет группу устройств гидропневматики
 Creates or changes a formula of the template: a value worked out from the parameters and the formulas before it, filling {NAME}	Создаёт или изменяет формулу шаблона: значение, вычисляемое из параметров и предшествующих формул и заполняющее {NAME}
+Creates or changes a motion of the simulation: something the circuit moves (a cylinder, a slide, a part on a conveyor, a level), the devices that move it and the position switches actuated on a part of the way; a motion with the tag of a cylinder replaces the one made for it	Создаёт или изменяет движение симуляции: то, что перемещает схема (цилиндр, каретку, деталь на конвейере, уровень), устройства, которые его двигают, и позиционные выключатели, задействованные на участке пути; движение с обозначением цилиндра заменяет созданное для него
 Creates or changes a parameter of the template: a value asked for when a project is started from it, filling {NAME} in the texts of the project	Создаёт или изменяет параметр шаблона: значение, запрашиваемое при создании проекта из шаблона и заполняющее {NAME} в текстах проекта
 Creates or changes a plot frame of the project (built-in frames are copied under a new name)	Создаёт или изменяет рамку листа проекта (встроенные рамки копируются под новым именем)
 Creates or changes a potential definition; its wires take the colour and cross-section unless set on the wire	Создаёт или изменяет определение потенциала; его провода получают цвет и сечение, если они не заданы на проводе
+Creates or changes a simulation scenario: steps that operate devices, let time pass and say what is expected; the project check plays the scenarios and reports what they did not expect	Создаёт или изменяет сценарий симуляции: шаги, которые приводят устройства в действие, выжидают время и задают, что ожидается; проверка проекта воспроизводит сценарии и сообщает о том, что не соответствует ожиданиям
 Creates or changes a title block of the project (built-in ones are copied under a new name)	Создаёт или изменяет основную надпись проекта (встроенные копируются под новым именем)
 Creates or changes a work area: only the pages and devices of its structure are shown	Создаёт или изменяет рабочую область: показываются только листы и устройства её структуры
 Cross reference placed by hand: X offset from the insertion point in mm	Перекрёстная ссылка размещена вручную: смещение по X от точки вставки в мм
@@ -195,6 +196,7 @@ Cut lengths of wires rounded up to this step in mm	Длины отрезков �
 Cut lengths rounded up to this step in metres	Длины отрезков округляются вверх до этого шага в метрах
 Cut threads on the machine	Нарезать резьбу на станке
 Cutting allowance per tube end in mm	Припуск на резку на каждый конец трубки в мм
+Cycle time in ms (default: 10)	Время цикла в ms (по умолчанию: 10)
 Date (YYYY-MM-DD)	Дата (ГГГГ-ММ-ДД)
 Date of the acceptance	Дата принятия
 Default property values	Значения свойств по умолчанию
@@ -211,10 +213,12 @@ Deletes a configurator option	Удаляет параметр конфигура
 Deletes a configurator rule	Удаляет правило конфигуратора
 Deletes a device from the whole project: its functions on all pages, its places in the panel layout and its device data	Удаляет устройство из всего проекта: его функции на всех страницах, его места в компоновке шкафа и его данные устройства
 Deletes a fluid device group	Удаляет группу устройств гидропневматики
+Deletes a motion of the simulation	Удаляет движение симуляции
 Deletes a page	Удаляет лист
 Deletes a page template of the project	Удаляет шаблон листа проекта
 Deletes a plot frame of the project that no page uses	Удаляет рамку листа проекта, которая не используется ни одним листом
 Deletes a potential definition	Удаляет определение потенциала
+Deletes a simulation scenario	Удаляет сценарий симуляции
 Deletes a title block of the project; pages using it get the project default	Удаляет основную надпись проекта; листы, которые её используют, получают надпись проекта по умолчанию
 Deletes a work area	Удаляет рабочую область
 Deletes symbols, wires, texts and shapes	Удаляет символы, провода, тексты и графические элементы
@@ -412,6 +416,7 @@ Interruption points refer to: all (default), star, pairs or chain	Точки р�
 Invalid answer of the plugin: {}	Недопустимый ответ плагина: {}
 Invalid segment name: {}	Недопустимое имя сегмента: {}
 Invalid title block elements: {}	Недопустимые элементы основной надписи: {}
+It goes back by itself while nothing moves it forward	Оно возвращается само, пока ничто не двигает его вперёд
 Item id	ID элемента
 Item id of the frame	Идентификатор элемента рамки
 Item ids	ID элементов
@@ -472,6 +477,7 @@ Lists the checks of the project check (built-in and of plugins) and whether they
 Lists the copper bars developed flat: length, bends in their order, holes, problems, and the cutting from stock lengths	Выводит список медных шин в развертке: длина, гибы по порядку, отверстия, проблемы и раскрой из складских длин
 Lists the device descriptions of PLC hardware: imported ones, from the project parts and the built-in generic ones	Выводит список описаний устройств аппаратуры ПЛК: импортированных, из изделий проекта и встроенных типовых
 Lists the devices by their type (%, the type aspect of IEC 81346-1): the type set for them (property device.type_designation), else the type number of their part	Выводит устройства по их типу (%, аспект типа IEC 81346-1): заданный для них тип (свойство device.type_designation), иначе номер типа их изделия
+Lists the devices of the simulated circuit: what moves them, whether they can be operated by hand, and the values assumed without data	Выводит список устройств симулируемой схемы: что приводит их в действие, можно ли приводить их в действие вручную и значения, принятые при отсутствии данных
 Lists the devices of the single-line diagram and the power devices of the schematic with their status: planned, engineered, not in the single-line diagram or not matching	Выводит список устройств однолинейной схемы и силовых устройств схемы с их статусом: запланировано, спроектировано, нет на однолинейной схеме или не соответствует
 Lists the devices with cross references and assigned parts	Выводит список устройств с перекрёстными ссылками и назначенными изделиями
 Lists the devices with their letter-code class (set for the device in device.letter_class, from its symbol or from the product group of its part) and whether their letters fit the project's scheme	Выводит устройства с их классом буквенного кода (заданным для устройства в device.letter_class, по их символу или по группе продуктов их изделия) и сообщает, соответствуют ли их буквы схеме проекта
@@ -501,6 +507,7 @@ Lists the report schemes (named report forms) with their settings	Выводит
 Lists the reports (built-in and of plugins): name for report and title	Выводит список отчётов (встроенных и из плагинов): имя для report и заголовок
 Lists the routed wires of the panel layout as a wiring checklist with end treatment, state and progress	Выводит проложенные провода компоновки шкафа в виде контрольного списка монтажа с обработкой концов, состоянием и ходом выполнения
 Lists the segments in tree order with structure, planned power and the planned devices with their state in the schematic	Выводит список сегментов в порядке дерева со структурой, запланированной мощностью и запланированными устройствами с их состоянием на схеме
+Lists the simulation scenarios of the project with their steps	Выводит список сценариев симуляции проекта с их шагами
 Lists the source and target languages of the project texts with the number of untranslated lines	Выводит исходный и целевые языки текстов проекта с числом непереведённых строк
 Lists the structure management: aspects of the pages, defined and used identifiers, work areas	Выводит управление структурой: аспекты листов, определённые и используемые идентификаторы, рабочие области
 Lists the subprojects taken out of the project, or the project it was taken from	Выводит список подпроектов, вынесенных из проекта, или проект, из которого он был вынесен
@@ -510,6 +517,7 @@ Lists the terminations chosen for wire ends and the kinds there are	Перечи
 Lists the title blocks (built-in and the project's own) with their elements, the project default and the placeholders	Перечисляет основные надписи (встроенные и собственные проекта) с их элементами, надпись по умолчанию и заполнители
 Lists the translation dictionary of the project texts (source line and translations)	Выводит словарь переводов текстов проекта (исходная строка и переводы)
 Lists the window macros placed on the pages (macro boxes) with macro, variant, placeholder values and number of items	Выводит список оконных макросов, размещённых на листах (рамки макросов), с макросом, вариантом, значениями заполнителей и числом элементов
+Lists what the circuit moves in the simulation: the motions of the project and those made for the cylinders of the fluid plan, with the devices that move them and their position switches	Выводит список того, что схема перемещает в симуляции: движения проекта и созданные для цилиндров схемы гидропневматики, с устройствами, которые их двигают, и их позиционными выключателями
 Lists where an accessory part fits in an enclosure: the free fields of a meter or distribution cabinet (part data Fields and Rows), the free openings of its side walls for a frame that joins enclosures (part data Opening and Side openings), the faces of the enclosure it is an accessory of, the devices whose part it fits	Перечисляет, куда принадлежность подходит в корпусе: свободные поля счётчикового или распределительного шкафа (данные изделия Fields и Rows), свободные проёмы в его боковых стенках для рамки, соединяющей шкафы (данные изделия Opening и Side openings), стороны корпуса, принадлежностью которого она является, устройства, к изделию которых она подходит
 Load losses of the transformer in W (0: typical)	Потери короткого замыкания трансформатора в W (0: типовые)
 Loads of the mains, load of each protective device, demand with the diversity factor, phase balance and power supply budgets	Нагрузки сети, нагрузка каждого защитного устройства, расчётная нагрузка с коэффициентом одновременности, симметрия фаз и баланс нагрузки блоков питания
@@ -550,6 +558,7 @@ Middle of the PV array in the floor plan of the building (freestanding: in the p
 Middle of the PV array in the floor plan of the building (freestanding: in the plant), z in mm	Середина фотоэлектрического поля на плане здания (наземное поле: в установке), z в мм
 Milling feed, mm/min	Подача при фрезеровании, мм/мин
 Mirror the symbol	Отразить символ
+Motions of the simulation	Движения симуляции
 Mounting height above the floor in mm (default: that of the part)	Высота монтажа над полом в mm (по умолчанию: из изделия)
 Mounting plane: its name or its number in the cabinet (1 is the first)	Монтажная плоскость: её имя или номер в шкафу (1 — первая)
 Mounting plate size as width and height; empty object restores the centred plate	Размер монтажной панели как ширина и высота; пустой объект восстанавливает панель по центру
@@ -566,6 +575,7 @@ Name (default E1, E2, …)	Имя (по умолчанию E1, E2, …)
 Name (default F1, F2, …)	Имя (по умолчанию F1, F2, …)
 Name both the building and the roof, or neither for a freestanding PV array	Укажите и здание, и крышу или ни то ни другое для наземного фотоэлектрического поля
 Name in the list of templates	Имя в списке шаблонов
+Name of a scenario of the project to play	Имя сценария проекта для воспроизведения
 Name of the assembly	Имя сборки
 Name of the bar, e.g. L1 -Q1	Имя шины, например L1 -Q1
 Name of the check	Имя проверки
@@ -573,11 +583,13 @@ Name of the customer rule set to remove	Имя удаляемого набора
 Name of the frame	Имя рамки
 Name of the machine	Имя станка
 Name of the main earthing terminal	Имя главной заземляющей шины
+Name of the motion	Имя движения
 Name of the mounting plane	Имя монтажной плоскости
 Name of the page	Имя листа
 Name of the placeholder, e.g. POWER_KW for {POWER_KW}: letters, digits and _	Имя заполнителя, например POWER_KW для {POWER_KW}: буквы, цифры и _
 Name of the prompt	Имя промпта
 Name of the safety function to remove	Имя удаляемой функции безопасности
+Name of the scenario	Имя сценария
 Name of the segment	Имя сегмента
 Name of the title block	Имя основной надписи
 Name of the title block (with page_type: empty removes the choice)	Имя основной надписи (с page_type: пусто удаляет выбор)
@@ -611,6 +623,7 @@ No freestanding PV array {}	Нет наземного фотоэлектриче
 No hose {}	Нет шланга {}
 No identifier {} in the project	В проекте нет идентификатора {}
 No item {}	Нет элемента {}
+No motion named {}	Нет движения с именем {}
 No page template named {}	Нет шаблона листа с именем {}
 No panel item with id {}	Нет элемента компоновки с идентификатором {}
 No planned device {}	Нет запланированного устройства {}
@@ -697,6 +710,7 @@ Outer lengths of the straight segments, mm, e.g. 200, 150, 300	Наружные 
 Overlap of nibbling hits (0 … 0.9)	Перекрытие ударов высечки (0 … 0.9)
 PCT loop {} already exists	Контур КИПиА {} уже существует
 PLC hardware: stations, cards, bus systems and port connections	Аппаратная часть ПЛК: станции, платы, шинные системы и соединения портов
+PLC program of the simulation	Программа ПЛК для симуляции
 PV arrays on roofs are mounted parallel, tilted or east_west	Фотоэлектрические поля на крышах монтируются parallel, tilted или east_west
 Page (svg: required, dxf, dwg: default all pages)	Лист (svg: обязательно, dxf, dwg: по умолчанию все листы)
 Page macro name	Имя макроса листа
@@ -780,6 +794,7 @@ Port {} is not connected	Порт {} не подключён
 Position down in metres	Положение вниз в метрах
 Position of the neutral fibre (0 … 1, 0: DIN 6935)	Положение нейтрального слоя (0 … 1, 0: DIN 6935)
 Position right in metres	Положение вправо в метрах
+Position switches: tag and the part of the way in percent, e.g. -BG1 95-100, -BG2 0-5	Позиционные выключатели: обозначение и участок пути в процентах, например -BG1 95-100, -BG2 0-5
 Position {} / {} mm lies outside the page ({} x {} mm)	Позиция {} / {} мм за пределами страницы ({} x {} мм)
 Potential definitions, wire defaults and wire colours	Определения потенциалов, параметры проводов по умолчанию и цвета проводов
 Potential kinds whose connections get no number, separated by commas (l, n, pe, dc_plus, dc_minus, signal)	Виды потенциалов, соединения которых не получают номера, через запятую (l, n, pe, dc_plus, dc_minus, signal)
@@ -858,6 +873,7 @@ Report scheme: its filter, sort order and columns	Схема отчёта: её 
 Reserves space over the mounting plate: kept free of routes, or for one class only	Резервирует пространство над монтажной панелью: свободное от трасс или только для одного класса
 Rest (mm)	Остаток (мм)
 Returns a native macro made of items of a page (window macro) or of the whole page (page macro), with the symbol definitions, devices, cables and parts it uses	Возвращает нативный макрос из элементов листа (макрос окна) или из всего листа (макрос листа) с используемыми им определениями символов, устройствами, кабелями и изделиями
+Returns the program the PLC runs in the simulation (Structured Text), its cycle time, the inputs and outputs it can name and what is wrong with it	Возвращает программу, которую ПЛК выполняет в симуляции (структурированный текст), время её цикла, входы и выходы, которые она может называть, и ошибки в ней
 Reuse failed searches during one routing calculation	Повторно использовать неудачные поиски в рамках одного расчёта трасс
 Review the project	Проверить проект
 Right side bayed (no side panel)	Правая сторона пристыкована (без боковой стенки)
@@ -884,6 +900,7 @@ Saves the planned devices of a segment as a template	Сохраняет запл
 Saves the properties placed at a symbol as a placement scheme	Сохраняет свойства, размещённые у символа, как схему размещения
 Saw cut	Пропил
 Second port as station:port	Второй порт в виде станция:порт
+Seconds for the whole way (default: 1)	Секунд на весь путь (по умолчанию: 1)
 Segment path, e.g. Plant/Area 1	Путь сегмента, например Plant/Area 1
 Segment {} already exists	Сегмент {} уже существует
 Segments not to use, comma separated	Участки, которые нельзя использовать, через запятую
@@ -904,7 +921,9 @@ Sets the height of the enclosure's bottom above the floor (heights of devices, t
 Sets the level (multi-level terminals) or jumper number of a terminal	Задаёт ярус (многоярусные клеммы) или номер перемычки клеммы
 Sets the levels of the page tree (navigator, PDF bookmarks, table of contents, sorting) and what page numbers count in	Задаёт уровни дерева листов (навигатор, закладки PDF, содержание, сортировка) и то, в пределах чего считаются номера листов
 Sets the numbering scheme of the wires (only the given settings) and shows it	Задаёт схему нумерации проводов (только указанные настройки) и показывает её
+Sets the options of the simulation: whether the contacts bounce when they close. Returns the options	Задаёт параметры симуляции: дребезжат ли контакты при замыкании. Возвращает параметры
 Sets the plot frame of all pages that do not choose one	Задаёт рамку всех листов, для которых она не выбрана
+Sets the program the PLC runs in the simulation: Structured Text (IEC 61131-3) with the inputs and outputs of the project by name or address, timers, counters and edges; an empty program leaves the outputs to what is forced. Returns what is wrong with it	Задаёт программу, которую ПЛК выполняет в симуляции: структурированный текст (IEC 61131-3) с входами и выходами проекта по имени или адресу, таймерами, счётчиками и детекторами фронтов; при пустой программе выходы определяются тем, что задано принудительно. Возвращает ошибки в ней
 Sets the shield and the outer diameter of a cable	Задаёт экран и наружный диаметр кабеля
 Sets the source language of the project texts and the target languages (ISO 639-1 codes)	Задаёт исходный язык текстов проекта и целевые языки (коды ISO 639-1)
 Sets the spare terminals of a strip and whether its accessories are added automatically	Задаёт резервные клеммы колодки и то, добавляются ли её принадлежности автоматически
@@ -945,6 +964,17 @@ Shows the settings of the project check: checks switched off, changed message le
 Side of the plug the cable leaves: socket or pin (default: socket)	Сторона разъёма, с которой уходит кабель: socket или pin (по умолчанию: socket)
 Side of the rack the part is mounted from: front (default) or rear (on the rear rails)	Сторона стойки, с которой монтируется деталь: front (по умолчанию) или rear (на задних профилях)
 Side the connection comes from: left, right, up or down (default up)	Сторона, с которой приходит соединение: left, right, up или down (по умолчанию up)
+Simulates the circuits of the project: plays a scenario or steps on the circuit at rest and returns what the expectations found and the state after the last step (devices with voltage, current and power, potentials, events)	Симулирует цепи проекта: воспроизводит сценарий или шаги на схеме в состоянии покоя и возвращает результаты проверки ожиданий и состояние после последнего шага (устройства с напряжением, током и мощностью, потенциалы, события)
+Simulation scenarios	Сценарии симуляции
+Simulation: assumed values	Симуляция: принятые значения
+Simulation: page in the simulated state (SVG)	Симуляция: лист с состоянием симуляции (SVG)
+Simulation: pages in the simulated state (PDF)	Симуляция: листы с состоянием симуляции (PDF)
+Simulation: pressures and flows	Симуляция: давления и расходы
+Simulation: recorded values (CSV)	Симуляция: записанные значения (CSV)
+Simulation: scenarios	Симуляция: сценарии
+Simulation: timing diagram (SVG)	Симуляция: временная диаграмма (SVG)
+Simulation: voltage drop of the cables	Симуляция: падение напряжения в кабелях
+Simulation: voltages and currents	Симуляция: напряжения и токи
 Single-line diagrams	Однолинейные схемы
 Single-line pages and their multi-line counterparts	Однолинейные листы и соответствующие им многолинейные
 Size of a symbol of the symbol library as a factor (1 = as drawn); its texts keep their size and connected wire ends follow	Размер символа из библиотеки символов как коэффициент (1 = как нарисован); его тексты сохраняют размер, концы подключенных проводов следуют за ним
@@ -967,6 +997,7 @@ State of the jobs handed off to production: progress, failures, rework, programs
 Station name (empty: unassigned)	Имя станции (пусто: без назначения)
 Station name, e.g. PLC1	Имя станции, например PLC1
 Station {} exists already	Станция {} уже существует
+Steps separated by ; or line breaks: press <tag>, release <tag>, set <tag> on|off, wait <seconds>, expect <tag> on|off|works|idle, expect <tag> voltage|current|power >|< <value>; for a variable of the PLC (name or address) also set <variable> on|off|<number>, free <variable>, expect <variable> on|off, expect <variable> =|>|< <number>; fault <tag> short|open|earth, repair <tag>, expect <tag> forward|reverse; for a motion (its name) set <motion> on|off|<percent>, expect <motion> on|off|forward|reverse, expect <motion> =|>|< <percent>	Шаги через ; или с новой строки: press <обозначение>, release <обозначение>, set <обозначение> on|off, wait <секунды>, expect <обозначение> on|off|works|idle, expect <обозначение> voltage|current|power >|< <значение>; для переменной ПЛК (имя или адрес) также set <переменная> on|off|<число>, free <переменная>, expect <переменная> on|off, expect <переменная> =|>|< <число>; fault <обозначение> short|open|earth, repair <обозначение>, expect <обозначение> forward|reverse; для движения (его имя) set <движение> on|off|<процент>, expect <движение> on|off|forward|reverse, expect <движение> =|>|< <процент>
 Stock bar	Складская заготовка
 Stock length of rails, ducts and busbars	Складская длина реек, каналов и сборных шин
 Stock length of the bars	Складская длина шин
@@ -989,6 +1020,8 @@ Symbols, wires, texts, cable and connection definitions on schematic pages	Си�
 T-connections: dot, large_dot or none	T-соединения: dot, large_dot или none
 T-junction: direction of the stem; bridge: side the connection comes from (left, right, up or down)	Т-образный узел: направление ножки; мост: сторона, с которой приходит соединение (left, right, up или down)
 Tag of the terminal strip, e.g. -X1	Обозначение клеммной колодки, например -X1
+Tags of the devices that move it back	Обозначения устройств, которые двигают его назад
+Tags of the devices that move it forward while they are on or work, separated by spaces; a motor that turns in reverse moves it back	Обозначения устройств, которые двигают его вперёд, пока они включены или работают, через пробел; двигатель, вращающийся в обратном направлении, двигает его назад
 Take the cut lengths over as cable lengths	Принять длины отрезков как длины кабелей
 Takes over an enclosure configured in the configurator of the enclosure maker (JSON): system, size, components, accessories and cutouts	Принимает корпус, сконфигурированный в конфигураторе производителя корпусов (JSON): система, размер, компоненты, принадлежности и вырезы
 Takes over feedback of the production (CSV or JSON): job, program, operation, item, status, deviations, time, message	Принимает обратную связь от производства (CSV или JSON): задание, программа, операция, элемент, статус, отклонения, время, сообщение
@@ -1015,10 +1048,12 @@ The arms of a corner are one vertical and one horizontal direction, e.g. down le
 The cable definition line crosses no wire	Линия определения кабеля не пересекает ни одного провода
 The cable definition line has no length	Линия определения кабеля не имеет длины
 The cable has an overall shield	У кабеля общий экран
+The circuits simulated: buttons, relays, lamps and motors with their voltages and currents, scenarios with expectations	Симуляция цепей: кнопки, реле, лампы и двигатели с их напряжениями и токами, сценарии с ожиданиями
 The classes may overlap (no collision)	Классы могут перекрываться (нет коллизии)
 The configuration (JSON)	Конфигурация (JSON)
 The copies would leave the page	Копии вышли бы за пределы листа
 The counting step must be at least 1	Шаг счёта должен быть не меньше 1
+The cycle time has to be between 1 and 10000 ms	Время цикла должно быть от 1 до 10000 ms
 The devices do not fit onto rail {}	Устройства не помещаются на рейку {}
 The end: from or to	Конец: from или to
 The feedback (CSV with header or JSON)	Обратная связь (CSV со строкой заголовка или JSON)
@@ -1035,10 +1070,12 @@ The plinth height must not be negative	Высота цоколя не может
 The plot frame {} is in use	Рамка листа {} используется
 The plugin program did not answer within {} s and was stopped	Программа плагина не ответила за {} с и была остановлена
 The plugin program failed: {}	Сбой программы плагина: {}
+The program as Structured Text	Программа в виде структурированного текста
 The project has no letter codes: choose a scheme or set the codes of the classes	У проекта нет буквенных кодов: выберите систему или задайте коды классов
 The rotation must be 0, 90, 180 or 270	Поворот должен быть 0, 90, 180 или 270
 The straight line of a crossing: vertical or horizontal (default vertical)	Прямая линия пересечения: vertical или horizontal (по умолчанию vertical)
 The text height must be at least 0.5 mm	Высота текста должна быть не меньше 0,5 мм
+The time of a motion has to be between 0.01 and 3600 s	Время движения должно быть от 0,01 до 3600 s
 The two arms of a corner, vertical and horizontal, e.g. down left (default: from the wires there, else down right)	Два плеча угла, вертикальное и горизонтальное, например down left (по умолчанию: по проводам в этой точке, иначе down right)
 The value must be a number	Значение должно быть числом
 The width factor must be from 0.1 to 10	Коэффициент ширины должен быть от 0,1 до 10
@@ -1212,6 +1249,7 @@ plate (on stand-offs), partition or swing_frame	plate (на стойках), par
 plate, door, left, right, rear, roof or bottom	plate, door, left, right, rear, roof или bottom
 plate, door, left, right, rear, roof, bottom or a side of a mounting plane (plane1a, plane1b)	plate, door, left, right, rear, roof, bottom или сторона монтажной плоскости (plane1a, plane1b)
 plug_in, saddle or wire	plug_in, saddle или wire
+plug_in, saddle, wire or busbar	plug_in, saddle, busbar или wire
 profinet, ethercat, ethernet_ip, profibus_dp, modbus_tcp or canopen	profinet, ethercat, ethernet_ip, profibus_dp, modbus_tcp или canopen
 project, page, device, function, terminal, plc or cable	project, page, device, function, terminal, plc или cable
 project, page, device, function, terminal, plc, cable or part	project, page, device, function, terminal, plc, cable или part

@@ -122,7 +122,9 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path Beckhoff --part
   (`parts_search`), manage catalogs, files, favorites and users (`parts_catalog_save`,
   `parts_attach`, `parts_favorites`, `parts_user_save`, …), compare the project parts
   with the server (`parts_check_updates`) and share the company's forms
-  (`parts_company_forms` (`publish`)).
+  (`parts_company_forms` (`publish`)). Behind Cloudflare Access,
+  `parts_sign_in_access` signs in with the web browser and saves the sign-in for the
+  Windows user, which later requests use; `parts_sign_out_access` removes it.
 - Help and messages follow `--lang` or the system language; the MCP server answers in
   English unless `--lang` is given.
 
@@ -152,6 +154,10 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path Beckhoff --part
   parts for a number it does not know.
 - `new_project --path` does not replace an existing file unless `overwrite` is given.
   `search_projects` searches the current folder unless a database or folder is given.
+- **Simulation**: `simulate` plays steps (`--steps "press -S3; wait 0.5; expect -M1 forward"`)
+  or a scenario of the project (`--scenario`) on the circuit at rest and answers with
+  what the expectations found and the state of the devices; `simulation_step` goes on
+  from where the call before ended ([circuit simulation](features/simulation.md)).
 
 The MCP server is `openecraft-cli` of the packages: on Windows the setup component
 *Command line and MCP server* (installation type *Full*, not part of *Editor*), in

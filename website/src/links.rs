@@ -12,6 +12,10 @@ pub const SETTINGS: [(&str, &str); 7] = [
     ("community", "OPENECRAFT_COMMUNITY_URL"),
 ];
 
+/// The servers the web editor of the site starts with (read by the editor, not by
+/// the page) with their variables.
+pub const SERVERS: [(&str, &str); 2] = [("partsServer", "OPENECRAFT_PARTS_SERVER_URL"), ("projectServer", "OPENECRAFT_PROJECT_SERVER_URL")];
+
 /// The fields of the legal notice (`legal` of `config.js`) with their variables.
 pub const LEGAL: [(&str, &str); 10] = [
     ("name", "OPENECRAFT_LEGAL_NAME"),

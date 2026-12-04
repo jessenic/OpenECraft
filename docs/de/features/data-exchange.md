@@ -154,7 +154,7 @@ Zusatzoptionen des gesetzten Symbols.
 | --- | --- |
 | Anlage | Funktion (`=`) ihrer Seiten; eine einzige Anlage ohne Kennzeichen braucht keine |
 | Schaltplanblatt | Schaltplanseite (A4, so viele Spalten wie die Anlage Strompfade hat) mit ihrem Ort (`+`) |
-| Deckblatt, Inhaltsverzeichnis, Querverweise, Klemmenplan, Sicherungsübersicht, Artikelliste | Deckblatt und Berichtsseiten, von OpenECraft gefüllt: die Querverweise als Betriebsmittelliste, die Sicherungsübersicht als Bericht *Sicherungsübersicht* |
+| Deckblatt, Inhaltsverzeichnis, Querverweise, Klemmenplan, Sicherungsübersicht, Artikelliste | Deckblatt und Berichtsseiten, von OpenECraft gefüllt: die Querverweise als Betriebsmittelliste, die Sicherungsübersicht als Bericht *Verteilerübersicht* |
 | Schriftfeld | Schriftfeld der Seiten mit denselben Linien, Texten und Platzhaltern; Erstellt, Geändert, Bearbeiter, Zeichnungsnummer, Eigentümer und Kunde sind Eigenschaften des Projekts und seiner Seiten |
 | Gesetztes Symbol | Projektsymbol mit BMK, Funktionstext, Wert (*Technische Kenngrößen*) und Artikel |
 | Kontakt mit dem BMK einer Spule oder eines anderen Betriebsmittels | Nebenfunktion dieses Betriebsmittels, in seinem Kontaktspiegel aufgeführt |

@@ -169,6 +169,11 @@ pub fn page_svg(prj: &Project, page_i: usize) -> String {
 
 /// One page as SVG, drawn with the host's analysis (its reports, its index).
 pub fn page_svg_with(prj: &Project, an: &Analysis, page_i: usize) -> String {
+    page_svg_drawn(prj, an, page_i, &Opts::default(), &|_| {})
+}
+
+/// One page as SVG, drawn with `opts` and with what `over` draws on top of it.
+pub fn page_svg_drawn(prj: &Project, an: &Analysis, page_i: usize, opts: &Opts, over: &dyn Fn(&mut dyn Draw)) -> String {
     let idx = &an.index;
     let mut d = SvgDraw { out: String::new() };
     let (w, h) = crate::frame::of_page(prj, page_i).size();
@@ -177,7 +182,8 @@ pub fn page_svg_with(prj: &Project, an: &Analysis, page_i: usize) -> String {
         "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"{w}mm\" height=\"{h}mm\" viewBox=\"0 0 {w} {h}\" font-family=\"Arial, Helvetica, sans-serif\">"
     );
     let _ = writeln!(d.out, "<rect x=\"0\" y=\"0\" width=\"{w}\" height=\"{h}\" fill=\"#fff\"/>");
-    draw_page(&mut d, prj, idx, an, page_i, &Opts::default());
+    draw_page(&mut d, prj, idx, an, page_i, opts);
+    over(&mut d);
     d.out.push_str("</svg>\n");
     d.out
 }

@@ -39,6 +39,7 @@ Choose Insert as report page to put the diagram into the project. The pages upda
 Choose a file first	先にファイルを選択してください
 Circuit diagram	回路図
 Classes of objects and their letter codes	オブジェクトのクラスとその英字コード
+Click a push button or a switch, on the page or in the list. A scenario plays its steps and tells whether the circuit did what it expects.	ページ上またはリストで押しボタンやスイッチをクリックします。シナリオはステップを再生し、回路が期待どおりに動作したかを示します。
 Click to explore the panel	クリックして盤を見る
 Click to work in the editor	クリックしてエディターで作業
 Coil	コイル
@@ -284,6 +285,8 @@ Short guides for common tasks in OpenECraft: terminal diagram, wire list, bill o
 Short guides for the documents a control cabinet needs. Each opens the live demo at the step it describes, so you can try it before you install anything.	制御盤に必要なドキュメントのための短いガイドです。それぞれ、説明している手順の場所でライブデモが開くので、何もインストールせずに試せます。
 Short guides: terminal diagram, wire list, bill of materials, DXF and DWG export.	短いガイド: 端子図、電線リスト、部品表、DXF と DWG のエクスポート。
 Sign	記号
+Simulate	シミュレーション
+Simulate runs the circuit: press its push buttons and watch relays, lamps, the motor and the PLC react.	シミュレーションは回路を動かします。押しボタンを押して、リレー、ランプ、モーター、PLC の反応を確認できます。
 Single functions of OpenECraft for a value or a file of your own. They run in your browser with the code of the editor: nothing is uploaded, and nothing needs an account.	自分の値やファイルに使える OpenECraft の個別機能です。エディターのコードを使ってお使いのブラウザーで動作します: 何もアップロードされず、アカウントも不要です。
 Single-phase or DC	単相または DC
 Size of the drawing	図面のサイズ

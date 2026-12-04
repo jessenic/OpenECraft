@@ -283,3 +283,18 @@ fn rows_of_plugin_reports_lead_to_their_pages_in_the_pdf() {
     assert_eq!(pdf.matches("/Subtype /Link").count(), 2);
     assert_eq!(log.lock().unwrap().last().unwrap()["method"], "report");
 }
+
+#[test]
+fn external_plugins_declare_device_models() {
+    let plugin = |paths: Value| {
+        let info = Info { id: "lamps".into(), name: Text::Owned("Lamps".into()), version: "1".into(), description: Text::Owned(String::new()) };
+        External::new(info, Arc::new(move |_: &Value| Ok(json!({ "device_models": [{ "name": "beacon", "title": "Beacon", "symbols": ["lamp"], "kind": "Signal", "paths": paths, "power": 12 }] }))))
+    };
+    let mut p = Plugins::default();
+    p.add(&plugin(json!([{ "type": "load", "a": "X1", "b": 1 }])), Origin::External("lamps".into())).unwrap();
+    let models: Vec<&str> = p.device_models().map(|m| m.name.as_str()).collect();
+    assert_eq!(models, ["beacon"]);
+    let mut p = Plugins::default();
+    let e = p.add(&plugin(json!([])), Origin::External("lamps".into())).unwrap_err();
+    assert!(e.contains("Device model beacon"), "{e}");
+}

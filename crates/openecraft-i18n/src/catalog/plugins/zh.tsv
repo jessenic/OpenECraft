@@ -100,7 +100,6 @@ Cable tag, e.g. -W1	电缆标识符，例如 -W1
 Cable type (default: NYM-J for its cores and cross-section)	电缆类型（默认：按芯数和截面积选用 NYM-J）
 Calibrates the time estimate of the machines from the actual times of the production feedback	根据生产反馈的实际时间校准机器的时间估算
 Cannot read the plugin folder {}	无法读取插件文件夹 {}
-Cannot start {}: {}	无法启动 {}：{}
 Card tag, e.g. -A1	卡件标识符，例如 -A1
 Category, e.g. coils, contacts, terminals, plc	类别，例如 coils、contacts、terminals、plc
 Centre from the rear wall in mm	距后板的中心距离 (mm)
@@ -170,9 +169,11 @@ Creates or changes a bus system (PROFINET, EtherCAT, …)	创建或更改总线�
 Creates or changes a configurator option	创建或更改配置器选项
 Creates or changes a fluid device group	创建或更改流体设备组
 Creates or changes a formula of the template: a value worked out from the parameters and the formulas before it, filling {NAME}	创建或更改模板的公式：由参数和之前的公式计算出的值，用于填入 {NAME}
+Creates or changes a motion of the simulation: something the circuit moves (a cylinder, a slide, a part on a conveyor, a level), the devices that move it and the position switches actuated on a part of the way; a motion with the tag of a cylinder replaces the one made for it	创建或更改仿真的运动：电路所驱动的对象（气缸、滑台、输送机上的工件、液位）、驱动它的设备以及在行程某一段上动作的位置开关；带有气缸标识符的运动会替换为该气缸生成的运动
 Creates or changes a parameter of the template: a value asked for when a project is started from it, filling {NAME} in the texts of the project	创建或更改模板的参数：从模板新建项目时询问的值，用于填入项目文本中的 {NAME}
 Creates or changes a plot frame of the project (built-in frames are copied under a new name)	创建或更改项目的图框（内置图框以新名称复制）
 Creates or changes a potential definition; its wires take the colour and cross-section unless set on the wire	创建或更改电位定义；除非在导线上另行设置，其导线将采用该颜色和截面积
+Creates or changes a simulation scenario: steps that operate devices, let time pass and say what is expected; the project check plays the scenarios and reports what they did not expect	创建或更改仿真场景：操作设备、等待时间经过并说明预期结果的步骤；项目检查会运行这些场景并报告不符合预期的情况
 Creates or changes a title block of the project (built-in ones are copied under a new name)	创建或修改项目的标题栏（内置标题栏以新名称复制）
 Creates or changes a work area: only the pages and devices of its structure are shown	创建或更改工作区：只显示其结构中的页和设备
 Cross reference placed by hand: X offset from the insertion point in mm	手动放置的交叉引用：相对于插入点的 X 偏移（mm）
@@ -193,6 +194,7 @@ Cut lengths of wires rounded up to this step in mm	导线下料长度向上取�
 Cut lengths rounded up to this step in metres	下料长度按此步长向上取整，单位为米
 Cut threads on the machine	在机器上攻丝
 Cutting allowance per tube end in mm	每个管端的下料余量 (mm)
+Cycle time in ms (default: 10)	周期时间，单位 ms（默认：10）
 Date (YYYY-MM-DD)	日期 (YYYY-MM-DD)
 Date of the acceptance	接受日期
 Default property values	属性的默认值
@@ -209,10 +211,12 @@ Deletes a configurator option	删除配置器选项
 Deletes a configurator rule	删除配置器规则
 Deletes a device from the whole project: its functions on all pages, its places in the panel layout and its device data	从整个项目中删除一个设备：它在所有页面上的功能、在柜体布局中的位置以及设备数据
 Deletes a fluid device group	删除流体设备组
+Deletes a motion of the simulation	删除仿真的运动
 Deletes a page	删除页
 Deletes a page template of the project	删除项目的页模板
 Deletes a plot frame of the project that no page uses	删除项目中没有页使用的图框
 Deletes a potential definition	删除电位定义
+Deletes a simulation scenario	删除仿真场景
 Deletes a title block of the project; pages using it get the project default	删除项目的标题栏；使用它的页改用项目默认标题栏
 Deletes a work area	删除工作区
 Deletes symbols, wires, texts and shapes	删除符号、导线、文本和形状
@@ -410,6 +414,7 @@ Interruption points refer to: all (default), star, pairs or chain	中断点引�
 Invalid answer of the plugin: {}	插件的应答无效：{}
 Invalid segment name: {}	无效的规划段名称：{}
 Invalid title block elements: {}	无效的标题栏元素：{}
+It goes back by itself while nothing moves it forward	没有设备使其前进时，它会自行返回
 Item id	元素 ID
 Item id of the frame	框架的项目 ID
 Item ids	元素 ID
@@ -466,6 +471,7 @@ Lists the checks of the project check (built-in and of plugins) and whether they
 Lists the copper bars developed flat: length, bends in their order, holes, problems, and the cutting from stock lengths	列出展开的铜排：长度、按顺序排列的折弯、孔、问题以及从库存长度下料
 Lists the device descriptions of PLC hardware: imported ones, from the project parts and the built-in generic ones	列出 PLC 硬件的设备描述：导入的、来自项目部件的以及内置的通用设备描述
 Lists the devices by their type (%, the type aspect of IEC 81346-1): the type set for them (property device.type_designation), else the type number of their part	按类型列出设备（%，IEC 81346-1 的类型方面）：为其设置的类型（属性 device.type_designation），否则为其部件的型号
+Lists the devices of the simulated circuit: what moves them, whether they can be operated by hand, and the values assumed without data	列出仿真电路的设备：由什么驱动、能否手动操作，以及在没有数据时假定的值
 Lists the devices of the single-line diagram and the power devices of the schematic with their status: planned, engineered, not in the single-line diagram or not matching	列出单线图中的设备和原理图中的动力设备及其状态：已规划、已设计、不在单线图中或不匹配
 Lists the devices with cross references and assigned parts	列出带有交叉引用和已分配部件的设备
 Lists the devices with their letter-code class (set for the device in device.letter_class, from its symbol or from the product group of its part) and whether their letters fit the project's scheme	列出设备及其字母代码类别（在 device.letter_class 中为设备设置、来自其符号或来自其部件的产品组），以及其字母是否符合项目的方案
@@ -495,6 +501,7 @@ Lists the report schemes (named report forms) with their settings	列出报表�
 Lists the reports (built-in and of plugins): name for report and title	列出报表（内置和插件的）：用于 report 的名称和标题
 Lists the routed wires of the panel layout as a wiring checklist with end treatment, state and progress	以接线检查清单的形式列出安装板布局中已布线的导线，包括线端处理、状态和进度
 Lists the segments in tree order with structure, planned power and the planned devices with their state in the schematic	按树形顺序列出规划段及其结构、规划功率，以及已规划设备及其在原理图中的状态
+Lists the simulation scenarios of the project with their steps	列出项目的仿真场景及其步骤
 Lists the source and target languages of the project texts with the number of untranslated lines	列出项目文本的源语言和目标语言以及未翻译的行数
 Lists the structure management: aspects of the pages, defined and used identifiers, work areas	列出结构标识符管理：页的方面、已定义和已使用的标识符、工作区
 Lists the subprojects taken out of the project, or the project it was taken from	列出从项目中移出的子项目，或其来源项目
@@ -504,6 +511,7 @@ Lists the terminations chosen for wire ends and the kinds there are	列出为导
 Lists the title blocks (built-in and the project's own) with their elements, the project default and the placeholders	列出标题栏（内置和项目自有）及其元素、项目默认标题栏和占位符
 Lists the translation dictionary of the project texts (source line and translations)	列出项目文本的翻译词典（源行和翻译）
 Lists the window macros placed on the pages (macro boxes) with macro, variant, placeholder values and number of items	列出页上放置的窗口宏（宏边框）及其宏、变体、占位符值和元素数量
+Lists what the circuit moves in the simulation: the motions of the project and those made for the cylinders of the fluid plan, with the devices that move them and their position switches	列出电路在仿真中驱动的对象：项目的运动和为流体原理图中的气缸生成的运动，以及驱动它们的设备和它们的位置开关
 Lists where an accessory part fits in an enclosure: the free fields of a meter or distribution cabinet (part data Fields and Rows), the free openings of its side walls for a frame that joins enclosures (part data Opening and Side openings), the faces of the enclosure it is an accessory of, the devices whose part it fits	列出附件部件在机柜中适合的位置：电表箱或配电柜的空闲列（部件数据 Fields 和 Rows）、用于连接机柜的框架的侧壁空闲开口（部件数据 Opening 和 Side openings）、以其为附件的机柜的各面、其部件与之匹配的设备
 Load losses of the transformer in W (0: typical)	变压器负载损耗，单位 W（0：典型值）
 Loads of the mains, load of each protective device, demand with the diversity factor, phase balance and power supply budgets	电网的负载、每个保护设备的负载、按同时系数计算的需求、相平衡以及电源装置的负载预算
@@ -544,6 +552,7 @@ Middle of the PV array in the floor plan of the building (freestanding: in the p
 Middle of the PV array in the floor plan of the building (freestanding: in the plant), z in mm	光伏阵列在建筑物平面图中的中心（地面安装：在设施中），z，单位 mm
 Milling feed, mm/min	铣削进给，mm/min
 Mirror the symbol	镜像符号
+Motions of the simulation	仿真的运动
 Mounting height above the floor in mm (default: that of the part)	距地面的安装高度，单位 mm（默认：部件的高度）
 Mounting plane: its name or its number in the cabinet (1 is the first)	安装平面：其名称或在机柜中的编号（1 为第一个）
 Mounting plate size as width and height; empty object restores the centred plate	安装板尺寸（宽度和高度）；空对象恢复居中的安装板
@@ -560,6 +569,7 @@ Name (default E1, E2, …)	名称（默认 E1、E2、…）
 Name (default F1, F2, …)	名称（默认 F1、F2、…）
 Name both the building and the roof, or neither for a freestanding PV array	请同时指定建筑物和屋顶，或者对地面光伏阵列两者都不指定
 Name in the list of templates	模板列表中的名称
+Name of a scenario of the project to play	要运行的项目场景的名称
 Name of the assembly	组件名称
 Name of the bar, e.g. L1 -Q1	铜排名称，例如 L1 -Q1
 Name of the check	检查的名称
@@ -567,11 +577,13 @@ Name of the customer rule set to remove	要移除的客户规则集的名称
 Name of the frame	图框名称
 Name of the machine	机器名称
 Name of the main earthing terminal	总接地端子的名称
+Name of the motion	运动名称
 Name of the mounting plane	安装平面的名称
 Name of the page	页名称
 Name of the placeholder, e.g. POWER_KW for {POWER_KW}: letters, digits and _	占位符名称，例如 POWER_KW 对应 {POWER_KW}：字母、数字和 _
 Name of the prompt	提示词名称
 Name of the safety function to remove	要移除的安全功能的名称
+Name of the scenario	场景名称
 Name of the segment	规划段名称
 Name of the title block	标题栏名称
 Name of the title block (with page_type: empty removes the choice)	标题栏名称（与 page_type 一起使用时：空 = 删除选择）
@@ -605,6 +617,7 @@ No freestanding PV array {}	没有地面光伏阵列 {}
 No hose {}	没有软管 {}
 No identifier {} in the project	项目中没有标识符 {}
 No item {}	没有元素 {}
+No motion named {}	没有名为 {} 的运动
 No page template named {}	没有名为 {} 的页模板
 No panel item with id {}	不存在 ID 为 {} 的布局元件
 No planned device {}	已规划设备 {} 不存在
@@ -691,6 +704,7 @@ Outer lengths of the straight segments, mm, e.g. 200, 150, 300	直线段的外�
 Overlap of nibbling hits (0 … 0.9)	步冲冲程的重叠率 (0 … 0.9)
 PCT loop {} already exists	PCT 回路 {} 已存在
 PLC hardware: stations, cards, bus systems and port connections	PLC 硬件：站、卡件、总线系统和端口连接
+PLC program of the simulation	仿真的 PLC 程序
 PV arrays on roofs are mounted parallel, tilted or east_west	屋顶上的光伏阵列以 parallel、tilted 或 east_west 方式安装
 Page (svg: required, dxf, dwg: default all pages)	页（svg：必需；dxf、dwg：默认所有页）
 Page macro name	页宏名称
@@ -773,6 +787,7 @@ Port {} is not connected	端口 {} 未连接
 Position down in metres	向下的位置，单位为米
 Position of the neutral fibre (0 … 1, 0: DIN 6935)	中性层位置（0 … 1，0：DIN 6935）
 Position right in metres	向右的位置，单位为米
+Position switches: tag and the part of the way in percent, e.g. -BG1 95-100, -BG2 0-5	位置开关：标识符和行程区段（百分比），例如 -BG1 95-100, -BG2 0-5
 Position {} / {} mm lies outside the page ({} x {} mm)	位置 {} / {} mm 位于页面之外 ({} x {} mm)
 Potential definitions, wire defaults and wire colours	电位定义、导线默认值和导线颜色
 Potential kinds whose connections get no number, separated by commas (l, n, pe, dc_plus, dc_minus, signal)	其连接不编号的电位类型，以逗号分隔（l, n, pe, dc_plus, dc_minus, signal）
@@ -851,6 +866,7 @@ Report scheme: its filter, sort order and columns	报表方案：其筛选、排
 Reserves space over the mounting plate: kept free of routes, or for one class only	在安装板上方预留空间：不允许布线或仅供一个类别使用
 Rest (mm)	剩余 (mm)
 Returns a native macro made of items of a page (window macro) or of the whole page (page macro), with the symbol definitions, devices, cables and parts it uses	返回由页上元素（窗口宏）或整页（页宏）构成的原生宏，包含其使用的符号定义、设备、电缆和部件
+Returns the program the PLC runs in the simulation (Structured Text), its cycle time, the inputs and outputs it can name and what is wrong with it	返回 PLC 在仿真中运行的程序（结构化文本）、其周期时间、它可以引用的输入和输出以及程序中的错误
 Reuse failed searches during one routing calculation	在同一次布线计算中复用失败的搜索结果
 Review the project	审查项目
 Right side bayed (no side panel)	右侧并柜（无侧板）
@@ -877,6 +893,7 @@ Saves the planned devices of a segment as a template	将规划段的已规划设
 Saves the properties placed at a symbol as a placement scheme	将放置在符号处的属性保存为放置方案
 Saw cut	锯切
 Second port as station:port	第二个端口，格式为 station:port
+Seconds for the whole way (default: 1)	走完整个行程所需的秒数（默认：1）
 Segment path, e.g. Plant/Area 1	规划段路径，例如 Plant/Area 1
 Segment {} already exists	规划段 {} 已存在
 Segments not to use, comma separated	不得使用的布线段，以逗号分隔
@@ -897,7 +914,9 @@ Sets the height of the enclosure's bottom above the floor (heights of devices, t
 Sets the level (multi-level terminals) or jumper number of a terminal	设置端子的层（多层端子）或跳线编号
 Sets the levels of the page tree (navigator, PDF bookmarks, table of contents, sorting) and what page numbers count in	设置页树的层级（导航器、PDF 书签、目录、排序）以及页码在什么范围内计数
 Sets the numbering scheme of the wires (only the given settings) and shows it	设置导线的编号方案（仅设置给定的项）并显示
+Sets the options of the simulation: whether the contacts bounce when they close. Returns the options	设置仿真选项：触点闭合时是否弹跳。返回选项
 Sets the plot frame of all pages that do not choose one	设置所有未选择图框的页的图框
+Sets the program the PLC runs in the simulation: Structured Text (IEC 61131-3) with the inputs and outputs of the project by name or address, timers, counters and edges; an empty program leaves the outputs to what is forced. Returns what is wrong with it	设置 PLC 在仿真中运行的程序：结构化文本 (IEC 61131-3)，可按名称或地址使用项目的输入和输出，以及定时器、计数器和边沿；程序为空时输出保持强制设置的值。返回程序中的错误
 Sets the shield and the outer diameter of a cable	设置电缆的屏蔽和外径
 Sets the source language of the project texts and the target languages (ISO 639-1 codes)	设置项目文本的源语言和目标语言（ISO 639-1 代码）
 Sets the spare terminals of a strip and whether its accessories are added automatically	设置端子排的备用端子以及是否自动添加其附件
@@ -938,6 +957,17 @@ Shows the settings of the project check: checks switched off, changed message le
 Side of the plug the cable leaves: socket or pin (default: socket)	电缆引出的插头侧：socket 或 pin（默认：socket）
 Side of the rack the part is mounted from: front (default) or rear (on the rear rails)	部件从机架的哪一侧安装：front（默认）或 rear（安装在后导轨上）
 Side the connection comes from: left, right, up or down (default up)	连接进入的一侧：left、right、up 或 down（默认 up）
+Simulates the circuits of the project: plays a scenario or steps on the circuit at rest and returns what the expectations found and the state after the last step (devices with voltage, current and power, potentials, events)	仿真项目的电路：在初始状态的电路上运行一个场景或若干步骤，并返回预期检查的结果和最后一步之后的状态（设备及其电压、电流和功率，电位，变化）
+Simulation scenarios	仿真场景
+Simulation: assumed values	仿真：假定值
+Simulation: page in the simulated state (SVG)	仿真：仿真状态下的页 (SVG)
+Simulation: pages in the simulated state (PDF)	仿真：仿真状态下的页 (PDF)
+Simulation: pressures and flows	仿真：压力和流量
+Simulation: recorded values (CSV)	仿真：记录的值 (CSV)
+Simulation: scenarios	仿真：场景
+Simulation: timing diagram (SVG)	仿真：时序图 (SVG)
+Simulation: voltage drop of the cables	仿真：电缆的电压降
+Simulation: voltages and currents	仿真：电压和电流
 Single-line diagrams	单线图
 Single-line pages and their multi-line counterparts	单线页及其对应的多线页
 Size of a symbol of the symbol library as a factor (1 = as drawn); its texts keep their size and connected wire ends follow	符号库中符号的大小系数（1 = 原始大小）；其文字保持大小，连接的导线端随之移动
@@ -960,6 +990,7 @@ State of the jobs handed off to production: progress, failures, rework, programs
 Station name (empty: unassigned)	站名（空：未分配）
 Station name, e.g. PLC1	站名，例如 PLC1
 Station {} exists already	站 {} 已存在
+Steps separated by ; or line breaks: press <tag>, release <tag>, set <tag> on|off, wait <seconds>, expect <tag> on|off|works|idle, expect <tag> voltage|current|power >|< <value>; for a variable of the PLC (name or address) also set <variable> on|off|<number>, free <variable>, expect <variable> on|off, expect <variable> =|>|< <number>; fault <tag> short|open|earth, repair <tag>, expect <tag> forward|reverse; for a motion (its name) set <motion> on|off|<percent>, expect <motion> on|off|forward|reverse, expect <motion> =|>|< <percent>	步骤以 ; 或换行分隔：press <标识符>, release <标识符>, set <标识符> on|off, wait <秒数>, expect <标识符> on|off|works|idle, expect <标识符> voltage|current|power >|< <值>；对于 PLC 的变量（名称或地址）还有 set <变量> on|off|<数值>, free <变量>, expect <变量> on|off, expect <变量> =|>|< <数值>；fault <标识符> short|open|earth, repair <标识符>, expect <标识符> forward|reverse；对于运动（其名称）有 set <运动> on|off|<百分比>, expect <运动> on|off|forward|reverse, expect <运动> =|>|< <百分比>
 Stock bar	原料铜排
 Stock length of rails, ducts and busbars	导轨、线槽和母线的库存长度
 Stock length of the bars	铜排的库存长度
@@ -982,6 +1013,8 @@ Symbols, wires, texts, cable and connection definitions on schematic pages	原�
 T-connections: dot, large_dot or none	T 形连接：dot、large_dot 或 none
 T-junction: direction of the stem; bridge: side the connection comes from (left, right, up or down)	T型节点：主干方向；桥接：连接进入的一侧（left、right、up 或 down）
 Tag of the terminal strip, e.g. -X1	端子排的标识符，例如 -X1
+Tags of the devices that move it back	使其后退的设备的标识符
+Tags of the devices that move it forward while they are on or work, separated by spaces; a motor that turns in reverse moves it back	接通或工作时使其前进的设备的标识符，以空格分隔；反转的电机使其后退
 Take the cut lengths over as cable lengths	将下料长度采用为电缆长度
 Takes over an enclosure configured in the configurator of the enclosure maker (JSON): system, size, components, accessories and cutouts	采用在机柜制造商配置器中配置的机柜 (JSON)：系统、尺寸、组件、附件和开孔
 Takes over feedback of the production (CSV or JSON): job, program, operation, item, status, deviations, time, message	采用生产反馈（CSV 或 JSON）：作业、程序、工序、元素、状态、偏差、时间、消息
@@ -1008,10 +1041,12 @@ The arms of a corner are one vertical and one horizontal direction, e.g. down le
 The cable definition line crosses no wire	电缆定义线未穿过任何导线
 The cable definition line has no length	电缆定义线没有长度
 The cable has an overall shield	电缆有总屏蔽
+The circuits simulated: buttons, relays, lamps and motors with their voltages and currents, scenarios with expectations	电路仿真：按钮、继电器、指示灯和电机及其电压和电流，带预期的场景
 The classes may overlap (no collision)	这些类别允许重叠（无碰撞）
 The configuration (JSON)	配置 (JSON)
 The copies would leave the page	副本将移出页面
 The counting step must be at least 1	计数步长必须至少为 1
+The cycle time has to be between 1 and 10000 ms	周期时间必须在 1 到 10000 ms 之间
 The devices do not fit onto rail {}	设备无法放入导轨 {}
 The end: from or to	端点：from 或 to
 The feedback (CSV with header or JSON)	反馈（带标题行的 CSV 或 JSON）
@@ -1028,10 +1063,12 @@ The plinth height must not be negative	底座高度不能为负数
 The plot frame {} is in use	图框 {} 正在使用中
 The plugin program did not answer within {} s and was stopped	插件程序在 {} 秒内没有响应，已被停止
 The plugin program failed: {}	插件程序失败：{}
+The program as Structured Text	结构化文本形式的程序
 The project has no letter codes: choose a scheme or set the codes of the classes	项目没有字母代码：请选择方案或设定各类别的代码
 The rotation must be 0, 90, 180 or 270	旋转角度必须为 0、90、180 或 270
 The straight line of a crossing: vertical or horizontal (default vertical)	交叉的直线：vertical 或 horizontal（默认 vertical）
 The text height must be at least 0.5 mm	文字高度必须至少为 0.5 mm
+The time of a motion has to be between 0.01 and 3600 s	运动的时间必须在 0.01 到 3600 s 之间
 The two arms of a corner, vertical and horizontal, e.g. down left (default: from the wires there, else down right)	拐角的两个分支，垂直和水平，例如 down left（默认：按该处的连接线，否则 down right）
 The value must be a number	值必须是数字
 The width factor must be from 0.1 to 10	宽度系数必须在 0.1 到 10 之间
@@ -1205,6 +1242,7 @@ plate (on stand-offs), partition or swing_frame	plate（支座上）、partition
 plate, door, left, right, rear, roof or bottom	plate、door、left、right、rear、roof 或 bottom
 plate, door, left, right, rear, roof, bottom or a side of a mounting plane (plane1a, plane1b)	plate、door、left、right、rear、roof、bottom 或安装平面的一侧（plane1a、plane1b）
 plug_in, saddle or wire	plug_in, saddle 或 wire
+plug_in, saddle, wire or busbar	plug_in, saddle, busbar 或 wire
 profinet, ethercat, ethernet_ip, profibus_dp, modbus_tcp or canopen	profinet、ethercat、ethernet_ip、profibus_dp、modbus_tcp 或 canopen
 project, page, device, function, terminal, plc or cable	project, page, device, function, terminal, plc 或 cable
 project, page, device, function, terminal, plc, cable or part	project, page, device, function, terminal, plc, cable 或 part

@@ -4,7 +4,8 @@
 //!
 //! - [`provider`]: the services a user connects (Anthropic, OpenAI, Gemini, a local
 //!   model, …) and the requests for them; [`anthropic`] and [`openai`] are the two
-//!   wire formats, [`sse`] reads their streamed answers.
+//!   wire formats, [`sse`] reads their streamed answers; [`program`] runs the agent
+//!   program of a subscription (Claude Code, Codex, Gemini CLI) instead.
 //! - [`chat`]: the conversation in a form of its own, written in either format;
 //!   [`context`]: what the editor adds to a request (page, selection, check).
 //! - [`agent`]: the loop of a request: the model asks for tools, the host runs them
@@ -21,5 +22,6 @@ pub mod endpoint;
 pub mod host;
 pub mod mcp;
 pub mod openai;
+pub mod program;
 pub mod provider;
 pub mod sse;

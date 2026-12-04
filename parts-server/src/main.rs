@@ -21,6 +21,7 @@
 
 mod auth;
 mod bundled;
+mod cloudflare;
 mod groups;
 mod routes;
 mod settings;
@@ -132,12 +133,21 @@ async fn main() {
     for d in &access.config.directories {
         log::info!("sign-in with directory {} ({})", d.id, d.url);
     }
+    if let Some(cf) = &access.config.cloudflare_access {
+        log::info!("sign-in with Cloudflare Access ({}, users as {}:…)", cf.issuer(), cf.id);
+        if !args.bind.ip().is_loopback() {
+            log::warn!("Cloudflare Access is set up but the server listens on {}: clients reaching it directly sign in with its own accounts only", args.bind);
+        }
+    }
+    for p in &args.trusted_proxies {
+        log::info!("client addresses of requests from {p} are taken from CF-Connecting-IP / X-Forwarded-For");
+    }
     adopt_groups(&mut store, &mut access);
     let token = args.token;
     if openecraft_auth::server_config::secret_on_command_line(std::env::args(), "--token") {
         log::warn!("--token on the command line can be read by other users of this machine: use OPENECRAFT_TOKEN or the configuration file");
     }
-    if token.is_none() && store.accounts().is_empty() && access.config.directories.is_empty() {
+    if token.is_none() && store.accounts().is_empty() && access.config.directories.is_empty() && access.config.cloudflare_access.is_none() {
         log::warn!("no access token, users or directories: the server is read-only");
     }
     let registration = args.registration.unwrap_or(access.config.registration);
@@ -147,14 +157,20 @@ async fn main() {
     if let Some(shown) = args.dashboard {
         log::info!("dashboard {} (start options)", if shown { "shown" } else { "hidden" });
     }
-    let state = routes::AppState::new(store, token, access).with_registration(args.registration).with_dashboard(args.dashboard).with_legal(args.legal);
+    let state = routes::AppState::new(store, token, access).with_registration(args.registration).with_dashboard(args.dashboard).with_legal(args.legal).with_trusted_proxies(args.trusted_proxies);
+    if let Some(verifier) = state.cloudflare.clone() {
+        tokio::spawn(async move { verifier.prefetch().await });
+    }
     let listener = tokio::net::TcpListener::bind(args.bind).await.unwrap_or_else(|e| fail(format!("cannot listen on {}: {e}", args.bind)));
-    log::info!("listening on http://{}", args.bind);
+    match &args.base_path {
+        Some(base) => log::info!("listening on http://{} (also under {base})", args.bind),
+        None => log::info!("listening on http://{}", args.bind),
+    }
     let shutdown = async {
         tokio::signal::ctrl_c().await.ok();
         log::info!("shutting down");
     };
-    let app = routes::router(state).into_make_service_with_connect_info::<std::net::SocketAddr>();
+    let app = openecraft_web::base_path::under(args.base_path.as_deref(), routes::router(state)).into_make_service_with_connect_info::<std::net::SocketAddr>();
     if let Err(e) = axum::serve(listener, app).with_graceful_shutdown(shutdown).await {
         fail(format!("server error: {e}"));
     }

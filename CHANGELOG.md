@@ -3,8 +3,114 @@
 The notable changes of each OpenECraft release. The section of a version is the text of
 its GitHub release ([docs/releasing.md](docs/releasing.md)).
 
-## [0.1.5] - unreleased
+## [0.1.5] - 2026-12-04
 
+- **Circuit simulation** (#263): the circuits of a project are simulated. Push buttons,
+  switches and protective devices are operated, relays pick up and drop out after their
+  times, on- and off-delay contacts follow, lamps light, motors run, power supplies and
+  transformers feed their circuits; every potential has its voltage and every device its
+  current and power (direct, single- and three-phase circuits). Values the project has no
+  data for are assumed and listed (report *Simulation: assumed values*). A project keeps
+  **scenarios**: steps that operate devices, let time pass and say what is expected
+  (`press -S1; wait 0.2; release -S1; expect -K1 on; expect -P1 current > 0.05`); the
+  check *Simulation scenarios* plays them and reports what they did not expect, the
+  reports *Simulation: voltages and currents* and *Simulation: scenarios* list the
+  results. Command line and MCP: `simulate`, `list_simulation_devices`,
+  `set_simulation_scenario`, `list_simulation_scenarios`, `delete_simulation_scenario`
+  and, step by step, `simulation_step`, `get_simulation_state`, `stop_simulation`.
+  Plugins add **device models** that tell the simulation what a symbol is in the circuit
+  (`Registry::device_model`, `device_models` of external plugins). The editor has a
+  **Simulation workspace** (Tools › Simulation, F5 runs and ends it): the page shows the
+  running simulation, live wires red, the return path blue, dead wires grey, working
+  loads orange and actuated contacts green with the paths they close. A click on a push
+  button presses it for a moment (Shift+click keeps it pressed), a click on a switch, a
+  protective device or a sensor changes it over. The time can be paused, stepped by
+  10 ms, reset and slowed down to 1/100; the pane *Simulation control* lists the devices
+  with their state, voltage and current and the scenarios of the project, which are
+  written, played and checked there. While the simulation runs the pages cannot be
+  edited; a changed project starts at rest again. The pointer over a wire or a symbol
+  reads **voltage, current and power** there, beads run along the wires in the
+  direction of the current, and the pane *Timing diagram* shows the states of the
+  devices over the time; Alt+click on a wire or a symbol adds its voltage or current as
+  a probe. Export saves the page or all pages in the simulated state (SVG, PDF), the
+  timing diagram (SVG) and the recorded values (CSV); the same are the exports
+  `simulation_svg`, `simulation_pdf`, `simulation_timing` and `simulation_traces` of
+  the command line, after a scenario or steps. The **PLC runs a program in Structured
+  Text** (IEC 61131-3: assignments, IF, CASE, FOR, WHILE, REPEAT, the timers TON, TOF
+  and TP, the counters CTU and CTD, the edges R_TRIG and F_TRIG, SR and RS) cycle by
+  cycle: its inputs read the voltages of the circuit, its outputs feed it. The pane
+  *PLC program* holds the program and its cycle time and lists the inputs, outputs and
+  variables to watch and to set by hand; a click on an input or output on the page
+  sets it too. Scenarios set and expect variables of the PLC (`set Reset on`,
+  `expect Count = 3`), the project check reports a program that cannot be read, and
+  the commands `get_plc_program` and `set_plc_program` read and write it from the
+  command line and for AI agents. **Protective devices trip**: a circuit breaker, a
+  fuse or a motor protection switch with a part carries an overload for the time of
+  its characteristic and opens a short circuit at once; the short-circuit current of
+  the supply point limits what the mains deliver. **Faults** are put into a device
+  with the right mouse button in the pane *Simulation control* or by the steps of a
+  scenario (`fault -M1 short`, `fault -K1 open`, `fault -P1 earth`, `repair -M1`): a
+  short circuit, an interruption or an earth fault. **Diodes and LEDs** conduct in one
+  direction only, and a motor that runs shows whether it turns forward or in reverse
+  (`expect -M1 forward`). **Motions**: what the circuit moves takes its time and
+  actuates its position switches. A cylinder of the fluid plan extends while the coil
+  of its valve is on and goes back by its spring or by the second coil; the position
+  switches linked to it are actuated at the ends of its way. A project adds motions of
+  its own (a slide, a part on a conveyor, a level: pane *Simulation control* ›
+  *Motions*, commands `set_simulation_motion`, `list_simulation_motions`,
+  `delete_simulation_motion`) with the devices that move them, the time for the way
+  and the part of the way each position switch is actuated on. The pane shows where a
+  motion is and puts it there by hand, the timing diagram draws its way, and scenarios
+  put and expect it (`set -MM1 100`, `expect -MM1 on`, `expect Slide > 50`). A position
+  switch put by hand stays until its motion passes it.
+  **Cables lose voltage**: a core of a cable with a length and a cross-section has the
+  resistance of its conductor, what it feeds gets less voltage and a relay behind too
+  long a cable does not pick up; the pointer reads the loss in volts and percent, and
+  the report *Simulation: voltage drop of the cables* lists it. **Motors start**: a
+  motor takes its starting current (property *Starting current ratio* or `Locked rotor
+  current` of its part, otherwise 5 times the rated one) until it has come to its speed
+  in its *Run-up time*, and a motor that is **blocked** (`fault -M1 blocked`) keeps it
+  until its protective device trips. **Contacts bounce** with the option *Contacts
+  bounce when they close* (pane *Simulation control*, command `set_simulation_options`):
+  a contact that closes opens and closes twice more within the *Bounce time* of its
+  device. **Pressures and flows**: the fluid power plans are calculated with the
+  circuit. Sources, pumps and compressors feed their lines, 3/2, 4/2 and 5/2 valves
+  follow their coils, non-return valves, flow control valves and pressure regulators do
+  their work, and a cylinder moves by the pressures on its piston as fast as its valves
+  and hoses let it (properties *Piston diameter*, *Piston rod diameter*, *Stroke*, *Flow
+  rate*, *Operating pressure*). Hoses under pressure are red and vented ones blue, the
+  pointer reads pressure, flow and the speed of a piston, Alt+click records the pressure
+  of a hose, and the report *Simulation: pressures and flows* lists them. The symbol of
+  the 5/2 directional valve shows its positions by its port numbers (1 to 2 at rest).
+  The **demo project** (example
+  *4 · Conveyor with PLC and control cabinet*) has a PLC program, a part that travels
+  on the conveyor past the proximity switch and four scenarios; the **website** runs
+  the simulation live (*Simulate* in the schematic demo: click the push buttons on the
+  page, read voltages and currents under the pointer, play the scenarios). The
+  documentation has a chapter [Circuit simulation](docs/features/simulation.md), and
+  the texts of the simulation are translated into all 20 languages.
+- **AI subscriptions in the assistant**: the AI assistant of the desktop editor also
+  works with a Claude, ChatGPT or Gemini subscription instead of an API key. *Settings ›
+  AI assistant › Add an AI service* offers *Claude subscription (Claude Code)*,
+  *ChatGPT subscription (Codex)* and *Gemini subscription (Gemini CLI)*: the editor runs
+  the agent program installed and signed in on this computer for each request, so it
+  never sees the account. The program reaches the open project only through the tools of
+  the editor (an MCP endpoint of its own), its changes wait for approval like those of
+  the assistant, each request stays one undo step, and a chat goes on with the session
+  of the program.
+- **Split projects in the web editor**: opening the index file (`.oecp`) of a split
+  project asks for its folder, and the browser reads the files of the project from it
+  (other files and hidden folders such as `.git` are not read); a browser that cannot
+  hand over folders says so as before.
+- **Saving back in the web editor**: in Chromium browsers (Chrome, Edge) *Save* writes a
+  project opened in the browser back where it came from: a project file (`.oec`), an
+  archive (`.oecz`, written anew) or the folder of a split project, where only the
+  changed files are written and those of deleted pages and records removed. The
+  browser asks for the right to write at the first save. A save into a folder is
+  refused when another program (git) changed a file it would write or remove since
+  the project was opened, and a folder with a stopped save of the desktop program is
+  not opened. After *Save as*, *Save* no longer writes to the file opened before.
+  Other browsers download a project file.
 - **Macros of EPLAN catalogs in folders below**: a parts XML file that lists the
   parts of several folders (such as a vendor's catalog of a product family next to the
   folders of its products) finds the macros and pictures it names in those folders by
@@ -33,6 +139,9 @@ its GitHub release ([docs/releasing.md](docs/releasing.md)).
   for many minutes.
   Imports get faster for the same reason: a change of many parts with attachments
   makes one pass instead of one per file.
+- **3D macros of current EPLAN versions** (#398): the meshes of EPLAN 3D macros with
+  normals, as most macros saved by EPLAN 2026 and 2027 have, are read. Their parts got
+  no 3D model before, and the import said their bodies had no mesh this version reads.
 - **History retention of the parts server**: how much history each part keeps is a
   setting now, `--history-keep` (default 20, as before) and `--history-max-age-days`
   (no limit by default), also as `OPENECRAFT_HISTORY_KEEP` /
@@ -102,6 +211,53 @@ its GitHub release ([docs/releasing.md](docs/releasing.md)).
   signal type (digital or analog input or output), which a copy keeps and the symbol
   editor sets for a symbol of the function *PLC connection point*. Copies made before
   get theirs back there.
+- **Parts server behind Cloudflare Access**: with `cloudflare_access` in the access
+  settings the parts server signs users in with the token of a Cloudflare Access
+  application (Entra ID or another identity provider): it checks the signature with
+  the team's keys, creates the account of the user at the first request and takes its
+  groups from the token; the users list shows when Access last signed each one in.
+  `--trusted-proxy` (`trusted_proxies`) counts failed sign-ins
+  for the client a reverse proxy such as cloudflared names. See
+  [docs/access-control.md](docs/access-control.md). The project server takes the same
+  setting and `--trusted-proxy`: its web page and a web editor on the same host sign in
+  through Access, and the desktop editor signs in with *Sign in with Cloudflare Access*
+  in the project server settings; a user the server knows needs no user name for
+  locks. The servers fetch the keys of Access at the start, refuse changes that
+  pages of other sites send with the cookie of Access (behind a trusted proxy that
+  rewrites `Host`, its `X-Forwarded-Host` names the host asked for), and keep email
+  addresses for the users of Access when users register themselves.
+- **Remembered parts-server sign-ins**: the editor and the parts manager save the sign-in
+  of a parts server in Windows Credential Manager (*Remember sign-in*, removed by
+  *Sign out*); the command line and the MCP server use it when no token is given.
+- **Sign-in with Cloudflare Access** (managed OAuth): the editor and the parts manager
+  show *Sign in with Cloudflare Access* when Access in front of the parts server asks for
+  a sign-in (in the data portal and in the server settings of the parts management,
+  which also gained the user name and password of the data portal); the web browser
+  opens the sign-in of the identity provider (e.g. Entra ID),
+  and the sign-in is kept in Windows Credential Manager and renewed, one program at a
+  time. *Cancel* ends the wait for the web browser, and the other functions stay usable
+  meanwhile. The saved sign-in comes before a token typed in, as Access lets no other
+  token through. The command line and MCP sign in with `parts_sign_in_access`
+  (`parts_sign_out_access`) and use it for every request, also when a token of the
+  server is given (`OPENECRAFT_TOKEN`); a refusal of Access says to sign in. The sign-in pages must be
+  https, and a sign-in is never sent to another server when its address is edited.
+- **Servers and web editor under a path**: `--base-path /parts` (`base_path`) lets the
+  parts server and the project server answer under a path, for a reverse proxy that sends
+  the whole address on (one Cloudflare Tunnel hostname for all of them), and still at the
+  root. Their web pages and the web builds of the editor and the parts manager use
+  relative addresses; the editor's Docker image takes `OPENECRAFT_BASE_PATH`.
+- **Server pages behind caches**: the web pages of both servers name their scripts,
+  styles and logo with the hash of their content (`common.js?v=…`), so browsers and a
+  cache in front such as Cloudflare keep them for a year and never mix a new page with
+  old scripts; a version that is not the one of the file served is not kept. Behind Cloudflare Access the page shows the user Access signed in
+  instead of its sign-in form; *Sign out* ends the sign-in of Access.
+- **Servers of a hosted web editor**: `partsServer` and `projectServer` in `config.js`
+  beside the page (`OPENECRAFT_PARTS_SERVER_URL`, `OPENECRAFT_PROJECT_SERVER_URL` in the
+  Docker image) are the servers the web editor and the web parts manager start with,
+  e.g. `/parts` for a parts server on the same host. A server address the user never
+  changed gives way to them, and the requests of the web builds send the cookies of
+  their own site, so servers behind the same Cloudflare Access as the page work with
+  its sign-in.
 - **Part pictures in symbols** (#367): the symbol editor's tool *Part picture* draws a
   placeholder for the product picture of a part of the device, as fields are for texts:
   the picture of its main part, of the part at a position of its parts list or of the
@@ -364,6 +520,61 @@ its GitHub release ([docs/releasing.md](docs/releasing.md)).
   symbol names the copyright of its drawing (`copyrightNotice`, the line of
   `LICENSE-MIT`) beside its license; Google Search Console reported the field as
   missing ([website](docs/website.md#search-engines-and-link-previews)).
+- **Distribution board overview, terminal diagram with the wiring:** the report *Distribution
+  board overview* (`board_overview`) lists board by board (the cabinet a device is
+  placed in, else the location of its tag) every protective device of the mains, every
+  residual current and surge protective device and the main switches and switches on
+  the mains as a tree – every device below the one it is fed from, so that it shows what
+  a residual current device cuts off – with kind (circuit breaker, fuse, RCBO, arc fault
+  detection device by the tech data `Arc fault detection: yes` of its part, …),
+  type (`B 16 A`, `40 A RCD 30 mA`), phases, the residual current device protecting it,
+  function text, *Spare* or what it feeds, the rooms of its circuit, its outgoing
+  cables and where it is drawn; what it lists the part decides (its tech data
+  `Distribution board overview: Show | Hide`, else its functions), the new device
+  property *Distribution board overview* (tab *Device*) overrides it. The terminal diagram also names the devices wired directly to each
+  terminal with cable and core (by default only those; a page can name all devices of
+  the potential), its conductor – the outer conductor of the circuit breaker's pole a
+  terminal is wired from, every N of a residual current device by its own potential –
+  and the kind of its jumper, the devices as links to their page in the blue of cross
+  references; a page can hide the numbers of the jumpers (`set_report_page
+  jumper_numbers`) and draw the conductors in the colours of IEC 60445
+  (black as printed without, the conductor written at every terminal), the jumpers lie
+  on the terminals, every kind by its shape, with a legend. The new jumper kind *Busbar
+  bridge* (`busbar`) is the N or PE busbar terminals sit on (PE terminals allowed, no
+  jumper part); an interrupted N busbar is one busbar per section, a busbar passing a
+  terminal not on it is reported, and the bill of materials counts busbars by their
+  length (tech data `Busbar` of the terminal part, new part `GEN.TB-BUSBAR-10X3`).
+  *Renumber jumpers 1 … n* (`renumber_jumpers`) numbers the jumpers of a strip in its order. The strip option *PE over the mounting rail* (`set_strip pe_rail`)
+  connects the PE terminals of such strips of a board (the cabinet they are placed in, else
+  their tags without the last product aspect); the check *Wires at terminal
+  clamps* gives a hint where more wires end at one clamp of a terminal than it takes;
+  the new symbol *Terminal with four connection points* (`term_4`) takes two wires a side.
+  The import of Elektroplanung makes its fuse overview sheets pages of the distribution
+  board overview, which replaces the report *Fuse overview* of the import (pages of it
+  in saved projects open as the overview) ([#277](https://github.com/nilres/OpenECraft/issues/277)).
+- **Translations of terminal texts:** "Strip" is the terminal strip, not the stripping of
+  a wire, "Level" of a terminal no fill level (the measured variable of process
+  engineering has a text of its own) and the saddle jumper no plug-in jumper in German,
+  French, Spanish and further languages.
+- **Report pages show what is wanted:** the page properties of a report page choose the
+  groups shown (boards, strips … ticked one by one or as a pattern), the columns (a
+  tick each; with the graphical form, chosen first, those the graphic can leave out), the
+  aspects of the device tags, the tree of a report that has one and the graphical form
+  or the table (`set_report_page`), each page its own; a tree is drawn with lines from
+  branch to branch, texts too long for their column are wrapped (long words between
+  their syllables with a hyphen, by the rules of the language). The rows of the
+  distribution board overview link to their device by its cell only, in the blue of
+  cross references. The page properties open as a tab beside the properties at the
+  right and show the page chosen.
+  *Continue on following pages* (`continue_report_page`) adds pages for the rows that do
+  not fit and removes them when the rows shrink, optionally every group on pages of its
+  own; a page after the first is named after it (`S3`, `S3.1`, `S3.2` …). Report blocks can follow the project the same way (*Follows the project*): they
+  are generated again after every change that changes their pages, in the undo step of
+  that change, and their pages stay where the user moved them.
+- **The start page after discarded changes:** with *Settings › On startup › Show the start
+  page* the editor no longer opens the project of the last session behind File › Start
+  when its changes were discarded on closing. Unsaved work the editor kept (the window
+  was not closed through the dialog) still stays behind it.
 
 ## [0.1.4] - 2026-11-29
 

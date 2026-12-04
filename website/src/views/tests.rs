@@ -34,3 +34,22 @@ fn views_have_names() {
     assert_eq!(Kind::from_name("layout"), Some(Kind::Layout));
     assert_eq!(Kind::from_name("x"), None);
 }
+
+#[test]
+fn the_page_editor_shows_the_running_simulation() {
+    let ctx = egui::Context::default();
+    setup(&ctx);
+    let mut studio = Studio::default();
+    studio.settle();
+    frame(&ctx, Kind::Schematic, &mut studio);
+    assert!(studio.editor.live.is_none() && !studio.editor.read_only);
+    studio.simulate(true).unwrap();
+    let before = studio.session.prj.clone();
+    frame(&ctx, Kind::Schematic, &mut studio);
+    frame(&ctx, Kind::Schematic, &mut studio);
+    assert!(studio.editor.live.is_some() && studio.editor.read_only);
+    assert!(studio.session.prj == before && !studio.session.history.can_undo(), "simulating changes nothing");
+    studio.simulate(false).unwrap();
+    frame(&ctx, Kind::Schematic, &mut studio);
+    assert!(studio.editor.live.is_none() && !studio.editor.read_only);
+}

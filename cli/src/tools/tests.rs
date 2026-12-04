@@ -26,7 +26,7 @@ fn tool_and_parameter_names_are_unique_snake_case() {
     // Built-in tools are the ones that need the session or the machine (files, parts
     // server, Autodesk Vault, undo, the registry of the plugins); everything else is a
     // plugin command.
-    assert!(all().count() <= 100, "the project commands are plugin commands");
+    assert!(all().count() <= 105, "the project commands are plugin commands: {}", all().count());
 }
 
 #[test]

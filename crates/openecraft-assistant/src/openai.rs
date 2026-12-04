@@ -41,6 +41,8 @@ fn message(m: &Message) -> Vec<Value> {
     match m.role {
         Role::User if !text.is_empty() => out.push(json!({ "role": "user", "content": text.join("\n\n") })),
         Role::User => {}
+        // Only tools an agent program ran: nothing for the model.
+        Role::Assistant if text.is_empty() && calls.is_empty() => {}
         Role::Assistant => {
             let mut msg = json!({ "role": "assistant", "content": if text.is_empty() { Value::Null } else { Value::String(text.join("\n\n")) } });
             if !calls.is_empty() {

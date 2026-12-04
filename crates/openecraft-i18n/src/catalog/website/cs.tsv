@@ -52,6 +52,7 @@ Choose a file first	Nejprve vyberte soubor
 Circuit diagram	Schéma zapojení
 Circuits as a single-line diagram	Obvody jako jednopólové schéma
 Classes of objects and their letter codes	Třídy objektů a jejich písmenné kódy
+Click a push button or a switch, on the page or in the list. A scenario plays its steps and tells whether the circuit did what it expects.	Klikněte na tlačítko nebo spínač, na stránce nebo v seznamu. Scénář přehraje své kroky a řekne, zda obvod udělal, co očekává.
 Click to explore the panel	Klikněte a prozkoumejte rozváděč
 Click to work in the editor	Klikněte a pracujte v editoru
 Climate of the enclosure	Klima skříně
@@ -387,6 +388,8 @@ Short guides for common tasks in OpenECraft: terminal diagram, wire list, bill o
 Short guides for the documents a control cabinet needs. Each opens the live demo at the step it describes, so you can try it before you install anything.	Krátké návody k dokumentům, které rozváděč potřebuje. Každý otevře živou ukázku v kroku, který popisuje, takže si vše můžete vyzkoušet dříve, než cokoli nainstalujete.
 Short guides: terminal diagram, wire list, bill of materials, DXF and DWG export.	Krátké návody: schéma svorkovnice, seznam vodičů, kusovník, export DXF a DWG.
 Sign	Znak
+Simulate	Simulovat
+Simulate runs the circuit: press its push buttons and watch relays, lamps, the motor and the PLC react.	Simulace spustí obvod: mačkejte tlačítka a sledujte, jak reagují relé, kontrolky, motor a PLC.
 Single functions of OpenECraft for a value or a file of your own. They run in your browser with the code of the editor: nothing is uploaded, and nothing needs an account.	Jednotlivé funkce OpenECraft pro vaši vlastní hodnotu nebo soubor. Běží ve vašem prohlížeči s kódem editoru: nic se nikam nenahrává a nic nevyžaduje účet.
 Single-phase or DC	Jednofázově nebo DC
 Size of the drawing	Velikost výkresu

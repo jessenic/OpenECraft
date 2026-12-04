@@ -35,6 +35,26 @@ fn checked(key: &str) -> (Project, Analysis) {
 }
 
 #[test]
+fn the_demo_is_simulated_with_a_program_a_part_and_scenarios() {
+    use crate::simulation::{scenario, Circuit, Run};
+    let prj = demo_project();
+    let nl = crate::netlist::Netlist::build(&prj, true);
+    let circuit = Circuit::build(&prj, &nl);
+    assert_eq!(prj.simulation.program, DEMO_PROGRAM);
+    assert!(Run::new(circuit.clone()).plc().error().is_none(), "the program is read");
+    let part = circuit.motion("Part").expect("the part on the conveyor");
+    assert_eq!(circuit.motions[part].cams.len(), 1, "the proximity switch is on its way");
+    let names: Vec<&str> = prj.simulation.scenarios.iter().map(|s| s.name.as_str()).collect();
+    assert_eq!(names, ["Start and stop", "Emergency stop", "Part ejected", "Part stuck"]);
+    for s in &prj.simulation.scenarios {
+        assert!(s.steps.len() > 5, "{}: the steps are read", s.name);
+        let outcome = scenario::play(circuit.clone(), &s.steps);
+        let failed: Vec<String> = outcome.steps.iter().zip(&s.steps).filter(|(p, _)| p.failure.is_some()).map(|(p, step)| format!("{} at {} s", scenario::step_text(step), p.time)).collect();
+        assert!(failed.is_empty(), "{}: {failed:?}", s.name);
+    }
+}
+
+#[test]
 fn examples_are_consistent() {
     let mut keys: Vec<&str> = EXAMPLES.iter().map(|e| e.key).collect();
     keys.dedup();

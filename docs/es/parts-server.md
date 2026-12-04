@@ -253,6 +253,12 @@ ghcr.io/nilres/openecraft-parts-server` (véase [instalación](installation.md))
   sin cifrar. Manténgalo en `127.0.0.1` detrás de un proxy inverso con TLS cuando sea
   accesible desde otras máquinas, p. ej. con [Caddy](https://caddyserver.com/), que obtiene
   el certificado: `caddy reverse-proxy --from parts.example.com --to 127.0.0.1:8090`.
+- Detrás de un proxy inverso que pasa la dirección entera, como un Cloudflare Tunnel con
+  `https://example.com/parts`, inicie el servidor con `--base-path /parts`
+  (`OPENECRAFT_BASE_PATH`, `base_path` en el archivo de configuración): responde bajo la
+  ruta y también en la raíz, para los clientes de la red; los clientes usan
+  `https://example.com/parts`. Así un nombre de host puede llevar el servidor de
+  artículos, el servidor de proyectos (`/projects`) y el editor web (`/editor/`).
 
 ## Servidor de artículos público
 

@@ -59,6 +59,53 @@ configurado; los metadatos y las clasificaciones locales tienen prioridad para l
 números de artículo repetidos. `list_cable_parts` expone las opciones del proyecto y las
 integradas a los plugins y a CLI/MCP.
 
+**Resumen de los cuadros de distribución** (informe *Resumen de los cuadros de
+distribución*, `board_overview`): cuadro por cuadro – el armario en el que está
+colocado un dispositivo, si no la ubicación de su identificador (`+UV1`) – cada
+dispositivo de protección alimentado por la red, cada diferencial y protector contra
+sobretensiones, los interruptores principales e interruptores en la red del cuadro,
+como árbol: cada dispositivo bajo el que lo alimenta en el mismo cuadro (los
+automáticos bajo su interruptor diferencial), en el orden del esquema, para ver qué
+corta la apertura de un diferencial; en la página, dibujado con líneas de rama en rama,
+las referencias justo después de las líneas. Un dispositivo que no está en ningún armario pertenece al cuadro
+de los dispositivos de la misma función y ubicación que sí lo están. Cada fila indica la clase (interruptor
+automático, fusible, guardamotor, interruptor diferencial combinado para un automático
+con función diferencial, detector de arco eléctrico (AFDD) por los datos técnicos
+`Arc fault detection: yes` de su artículo (p. ej. `GEN.AFDD-MCB-1PN-B16`, un interruptor
+automático con detección de arco; `no` prevalece sobre la descripción) o, para
+artículos sin ellos, `AFDD` / `arc fault` en la descripción o los datos técnicos, interruptor diferencial, protector contra
+sobretensiones, interruptor principal, interruptor), el tipo (`B 16 A`,
+`40 A RCD 30 mA`, el *Tipo de protección contra sobretensiones*), las fases, el
+diferencial que lo protege, el texto de función (*Reserva* cuando no hay nada
+conectado detrás; sin texto, lo que alimenta: `Toma de corriente: -XD1 – -XD5`), las
+salas de su circuito, los cables que salen del cuadro con su tipo y dónde está
+dibujado (un clic en el panel *Informes* lleva allí). En las propiedades del
+dispositivo (pestaña *Dispositivo*), *Resumen de los cuadros de distribución* añade
+con *Mostrar* cualquier otro dispositivo que se maniobra en un cuadro (p. ej. un
+temporizador de escalera) y quita uno con *Ocultar*; con *Automático* decide el
+artículo: sus datos técnicos `Distribution board overview: Show` o `Hide`, si no sus
+funciones (aparatos de protección, diferenciales y protectores contra sobretensiones,
+interruptores en la acometida de un cuadro).
+
+**Páginas de informe** (*Propiedades de la página* de una página de informe,
+`set_report_page`): los grupos mostrados – cuadros, regletas, cables … de la primera
+columna, marcados uno a uno o con un patrón (`+UV1`, `-X*`) –, las columnas mostradas
+(una casilla por columna), los aspectos de los identificadores (*Identificadores mostrados como*:
+identificador completo, ubicación y dispositivo …), el árbol de un informe que lo tiene
+(*Como árbol*) y la forma gráfica o la tabla; estos ajustes son propios de la página, también en las
+páginas de un bloque de informes. *Forma* va primero: con el gráfico solo se ofrecen las
+columnas que puede omitir (en el plano de bornes, el potencial, el texto de
+función y la ubicación), y las ocultas faltan también en el gráfico. Los textos demasiado largos para su columna se parten
+(hasta tres líneas). *Continuar en las
+páginas siguientes* (`continue_report_page`) añade tras la página páginas para las
+filas que no caben y las quita cuando hay menos filas (la página se convierte en un
+bloque de informes que sigue el proyecto); *Cada grupo en sus propias páginas* da a
+cada cuadro o regleta sus propias páginas, que se activa y desactiva en las propiedades
+de cualquiera de sus páginas (`set_report_page per_group= follow=`). Un bloque así se
+actualiza tras cada cambio, los demás bloques de informes con *Sigue el proyecto*
+también. Sus páginas se quedan donde se han movido (p. ej. la página de un cuadro en la
+sección de su planta); las páginas nuevas siguen a la página anterior.
+
 ## Formularios
 
 Los cajetines son listas de líneas, rectángulos, textos con marcadores de posición

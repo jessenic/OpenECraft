@@ -78,6 +78,200 @@ Windows). Usa un servidor de proyectos desechable en la interfaz de bucle local,
 sintéticas, su propia carpeta de metadatos y claves de credenciales únicas, que la prueba
 elimina después.
 
+## Inicios de sesión recordados del servidor de artículos
+
+El panel de artículos del editor y el gestor de artículos tienen **Recordar el inicio de
+sesión** junto a los campos de inicio de sesión (activado por defecto, solo en Windows).
+Tras un inicio de sesión correcto, el token de sesión del servidor de artículos va al
+Administrador de credenciales de Windows bajo el esquema, el host, el puerto y la ruta del
+servidor (HTTP y HTTPS siguen siendo distintos; nunca la contraseña). **Cerrar sesión** lo
+elimina, igual que iniciar sesión con la casilla desmarcada.
+
+- El editor comprueba la conexión al abrir el portal de datos y el gestor de artículos al
+  iniciarse: si no se ha escrito ningún token, usan el inicio de sesión guardado. Un inicio
+  de sesión que el servidor rechaza (la sesión terminó, `401`) se elimina y la comprobación
+  continúa sin él.
+- La línea de comandos y el servidor MCP usan el inicio de sesión guardado del servidor con
+  el que hablan cuando ni `--token` ni `OPENECRAFT_TOKEN` dan uno, para leer y para hacer
+  cambios. Nunca lo guardan ni lo eliminan.
+- El navegador conserva los inicios de sesión solo durante la sesión (ningún token en el
+  almacenamiento local); detrás de Cloudflare Access, su propia cookie mantiene la sesión
+  del usuario iniciada.
+
+Código: `openecraft_client::credentials` (`*_sign_in` de `CredentialStore`), el cliente
+de `openecraft-ui` y `cli/src/parts_server.rs`.
+
+## Cloudflare Access (servidor de artículos)
+
+El servidor de artículos puede funcionar detrás de una aplicación de [Cloudflare Access](https://developers.cloudflare.com/cloudflare-one/access-controls/),
+que inicia la sesión de los usuarios con Entra ID u otro proveedor de identidad. Access
+envía cada petición que deja pasar con su token firmado en `Cf-Access-Jwt-Assertion` y
+elimina la cabecera `Authorization` de los clientes que iniciaron sesión con el OAuth
+gestionado de Access, de modo que el servidor toma el usuario de ese token:
+
+```json
+"cloudflare_access": {
+  "id": "cf",
+  "team_domain": "yourteam.cloudflareaccess.com",
+  "audience": ["<Application Audience (AUD) tag>"],
+  "groups_claim": "groups"
+}
+```
+
+| Clave | Significado |
+| --- | --- |
+| `id` | proveedor de las cuentas y calificador de sus grupos (`cf:Engineering`); por defecto `cf` |
+| `team_domain` | dominio del equipo de Cloudflare Zero Trust; el `iss` del token |
+| `audience` | etiquetas AUD de la(s) aplicación(es) de Access |
+| `groups_claim` | claim bajo `custom` con los grupos (un claim OIDC o un atributo SAML configurado en la aplicación de Access); vacío: sin grupos |
+| `title` | se muestra para el proveedor (por defecto *Cloudflare Access*) |
+
+- El servidor comprueba el token: firma RS256 con las claves públicas del equipo
+  (`https://<team_domain>/cdn-cgi/access/certs`, que se vuelven a obtener como mucho cada
+  30 segundos cuando un token nombra una clave desconocida), emisor, audiencia, `type`
+  `app`, `exp` y `nbf` (60 segundos de diferencia de reloj). Una petición con un token que
+  no supera la comprobación se rechaza con `401`; nunca se confía en la cabecera
+  `Cf-Access-Authenticated-User-Email`.
+- El usuario es el correo electrónico del token (en minúsculas); para un token de servicio,
+  su id de cliente (`common_name`). La primera petición crea la cuenta (proveedor `cf`, rol
+  lector, sin contraseña); las peticiones posteriores actualizan sus grupos a partir del
+  token. Los administradores dan roles y asignaciones como a otros usuarios, p. ej. el rol
+  `editor` al usuario `anna@example.com` o asignaciones al grupo `cf:Engineering`. Un
+  nombre que pertenece a una cuenta local o de directorio se rechaza.
+- Access solo conserva los grupos en el token cuando están configurados como claim, y
+  recorta los claims personalizados a aproximadamente 1 KB: con muchos grupos, es
+  preferible usar grupos del servidor.
+- Una sesión o el token de administrador del servidor siguen teniendo prioridad cuando un
+  cliente envía uno: en la red local los clientes llegan directamente al servidor e inician
+  sesión como antes. Un servidor al que solo se llega a través de Access escucha en
+  `127.0.0.1`, para que nadie más le envíe tokens.
+- Detrás de cloudflared todas las peticiones proceden de `127.0.0.1`: inicie cada servidor
+  con `--trusted-proxy 127.0.0.1` (`trusted_proxies` en el archivo de configuración) para
+  que los inicios de sesión fallidos se cuenten para el cliente de `CF-Connecting-IP` (o la
+  última dirección de `X-Forwarded-For`).
+- Las páginas web de otros sitios no pueden cambiar nada para un usuario de Access: sus
+  peticiones (`Sec-Fetch-Site` u `Origin` de otro origen) se rechazan, para que la cookie
+  de Access no actúe por el usuario. Un proxy que reescribe `Host` (`httpHostHeader` de
+  cloudflared, `proxy_set_header Host` de nginx) tiene que ser un proxy de confianza: su
+  `X-Forwarded-Host` nombra entonces el host que pidió el navegador. Mientras `cloudflare_access` esté definido, nadie
+  registra un nombre con `@`: las direcciones de correo quedan reservadas a los usuarios
+  de Access.
+- El servidor de proyectos toma el mismo `cloudflare_access` en sus ajustes de acceso.
+  Sus usuarios de Access reciben una cuenta sin rol integrado, como los usuarios de un
+  directorio, así que solo las asignaciones (p. ej. al grupo `cf:Engineering`) les abren
+  proyectos. Su página web y un editor web en el mismo host usan el inicio de sesión del
+  navegador. El editor de escritorio ofrece *Iniciar sesión con Cloudflare Access* en
+  los ajustes del servidor de proyectos cuando Access lo pide y después envía el token
+  de Access con cada petición (renovado a tiempo, guardado para este usuario de
+  Windows); en la red local llega al servidor directamente con el inicio de sesión
+  propio del servidor.
+- **Inicio de sesión con Cloudflare Access** (editor, gestor de artículos,
+  `parts_sign_in_access`): OpenECraft lee los metadatos OAuth que publica Access
+  (`/.well-known/oauth-protected-resource`, `/.well-known/oauth-authorization-server`),
+  se registra como cliente con una redirección a un puerto de `127.0.0.1`, abre la
+  página de inicio de sesión en el navegador web (PKCE S256) y cambia la respuesta por
+  un token de acceso y un token de actualización. Se guardan en el Administrador de
+  credenciales de Windows bajo el host, el puerto y la ruta del servidor (solo HTTPS) y
+  se renuevan poco antes de que caduque el token de acceso; una renovación rechazada
+  elimina el inicio de sesión. Cada solicitud envía el token de acceso como
+  `Authorization: Bearer`, que Access sustituye por su token del usuario.
+  **Cerrar sesión** y `parts_sign_out_access` lo eliminan. Código:
+  `openecraft_client::access`.
+
+### Ejemplo: parts.example.com con Entra ID
+
+El servidor de artículos se ejecuta en un host Linux junto a cloudflared, que le reenvía
+`https://parts.example.com`. Los usuarios inician sesión con sus cuentas de Microsoft 365.
+
+1. **Proveedor de identidad.** En Cloudflare One, en *Settings › Authentication*, añada
+   [Microsoft Entra ID](https://developers.cloudflare.com/cloudflare-one/integrations/identity-providers/entra-id/)
+   (un registro de aplicación en Entra con la URL de redirección
+   `https://<team>.cloudflareaccess.com/cdn-cgi/access/callback`). Para tener grupos en el
+   token, active *Support groups* y añada `groups` en *OIDC claims*. El token lleva
+   entonces los id de objeto de los grupos (`cf:3f2a…`), salvo que Entra esté configurado
+   para enviar nombres.
+2. **Túnel.** Cree un [Cloudflare Tunnel](https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/)
+   en el host con un nombre de host público `parts.example.com` → `http://127.0.0.1:8090`,
+   ya sea en el panel de control o en el
+   [archivo de configuración](https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/do-more-with-tunnels/local-management/configuration-file/)
+   de un túnel gestionado localmente:
+
+   ```yaml
+   # /etc/cloudflared/config.yml
+   tunnel: <tunnel id>
+   credentials-file: /etc/cloudflared/<tunnel id>.json
+   ingress:
+     - hostname: parts.example.com
+       service: http://127.0.0.1:8090
+     - service: http_status:404
+   ```
+
+   Un nombre de host puede llevar varios servicios: una regla con `path: ^/parts(/|$)`
+   antes de las demás envía `https://example.com/parts` al servidor, que entonces se
+   ejecuta con `base_path = "/parts"`; los clientes usan la dirección con la ruta.
+3. **Aplicación de Access.** Añada una
+   [aplicación autoalojada](https://developers.cloudflare.com/cloudflare-one/access-controls/applications/http-apps/self-hosted-public-app/)
+   para `parts.example.com` con Entra ID como método de inicio de sesión y una directiva
+   *Allow* para los usuarios o grupos de Entra que puedan usar el servidor de artículos.
+   Copie la *Application Audience (AUD) tag* de la aplicación desde su vista general.
+4. **Clientes que no son navegadores.** Active el
+   [OAuth gestionado](https://developers.cloudflare.com/cloudflare-one/access-controls/applications/http-apps/managed-oauth/)
+   en los ajustes avanzados de la aplicación, con *Allow loopback clients*. El editor y
+   el gestor de artículos muestran entonces **Iniciar sesión con Cloudflare Access**
+   cuando Access pide un inicio de sesión, y la línea de comandos y MCP tienen la
+   herramienta `parts_sign_in_access`: el navegador web abre el inicio de sesión con
+   Entra ID, y el inicio de sesión se guarda para el usuario de Windows en el
+   Administrador de credenciales, compartido por todos (véase abajo). Los demás clientes
+   MCP inician sesión con OAuth por su cuenta. Los scripts pueden usar un
+   [token de servicio](https://developers.cloudflare.com/cloudflare-one/access-controls/service-credentials/service-tokens/)
+   con una directiva *Service Auth*: envían `CF-Access-Client-Id` y
+   `CF-Access-Client-Secret`, y el usuario del servidor es el id de cliente del token.
+5. **Servidor de artículos.** Si solo se llega a él a través de Access, escucha en la
+   dirección de bucle local (para que también el editor de la red local llegue a él,
+   enlace `0.0.0.0:8090`: esos clientes inician sesión con las cuentas propias del
+   servidor, y el servidor advierte de ello). Confía en la dirección de cliente de
+   cloudflared:
+
+   ```toml
+   # parts-server.toml
+   bind = "127.0.0.1:8090"
+   data = "/var/lib/openecraft-parts-server/parts-db.sqlite"
+   access = "/var/lib/openecraft-parts-server/parts-db.access.json"
+   trusted_proxies = ["127.0.0.1"]
+   ```
+
+   y el archivo de ajustes de acceso nombra la aplicación de Access:
+
+   ```json
+   {
+     "cloudflare_access": {
+       "id": "cf",
+       "title": "Microsoft 365",
+       "team_domain": "yourteam.cloudflareaccess.com",
+       "audience": ["<Application Audience (AUD) tag>"],
+       "groups_claim": "groups"
+     },
+     "grants": [
+       { "subject": { "user": "jane@example.com" }, "role": "admin", "scope": "*" },
+       { "subject": { "group": "cf:<object id of an Entra group>" }, "role": "editor", "scope": "*" }
+     ]
+   }
+   ```
+
+   La forma de `grants` y las demás claves del archivo se describen en
+   [El archivo de ajustes](#el-archivo-de-ajustes). Reinicie el servidor; el registro
+   muestra `sign-in with Cloudflare Access (https://yourteam.cloudflareaccess.com, users as cf:…)`.
+6. **Comprobación.** Abra `https://parts.example.com` en un navegador e inicie sesión con
+   Entra ID: el servidor registra `jane@example.com signed in with Cloudflare Access` en la
+   primera petición, y *Administración › Usuarios* muestra la cuenta con el proveedor `cf`.
+
+Cómo se comprueban los tokens de Access:
+[Validate JWTs](https://developers.cloudflare.com/cloudflare-one/access-controls/applications/http-apps/authorization-cookie/validating-json/)
+y [Application token](https://developers.cloudflare.com/cloudflare-one/access-controls/applications/http-apps/authorization-cookie/application-token/).
+
+Código: `openecraft_auth::cloudflare` (comprobación del token) y `parts-server/src/cloudflare.rs`
+(cuentas).
+
 ## Derechos y roles integrados
 
 Servidor de proyectos (el ámbito de una asignación es un nombre de proyecto):

@@ -83,6 +83,9 @@ Check flap	Зворотна заслінка
 Chimney	Димова труба
 Choose logo…	Вибрати логотип…
 Closed	Закрито
+Cloudflare Access did not issue a token ({})	Cloudflare Access не видав токен ({})
+Cloudflare Access did not register OpenECraft ({})	Cloudflare Access не зареєстрував OpenECraft ({})
+Cloudflare Access refused the sign-in: {}	Cloudflare Access відхилив вхід: {}
 Compact	Стиснути
 Compact database	Стиснути базу даних
 Compact database…	Стиснути базу даних…
@@ -482,11 +485,13 @@ Sign out everywhere	Вийти всюди
 Sign out {} on all devices?	Завершити сеанси {} на всіх пристроях?
 Sign-in needed to read	Для читання потрібен вхід
 Sign-in needed to view	Для перегляду потрібен вхід
+Sign-in with Cloudflare Access is not available on this system	Вхід через Cloudflare Access недоступний у цій системі
 Signal device	Сигнальний пристрій
 Signal device, acoustic	Сигнальний пристрій, звуковий
 Signal device, optical	Сигнальний пристрій, світловий
 Signature	Підпис
 Signed in	Увійшли
+Signed in with Cloudflare Access. You can close this window and go back to OpenECraft.	Виконано вхід через Cloudflare Access. Можна закрити це вікно й повернутися до OpenECraft.
 Silencers	Глушники
 Silo	Силос
 Single-phase motor	Однофазний двигун
@@ -528,6 +533,8 @@ The ZIP archive is no enclosure package: it has no bill of materials (bill-of-ma
 The access settings would leave nobody who manages users	З такими параметрами доступу ніхто не зможе керувати користувачами
 The access token is only needed for changes; it is not stored.	Токен доступу потрібен лише для змін; він не зберігається.
 The address must start with ldap:// or ldaps://	Адреса має починатися з ldap:// або ldaps://
+The answer does not belong to this sign-in	Відповідь не належить до цього входу
+The answer of the sign-in has no code	У відповіді на вхід немає коду
 The bill of materials of the enclosure package lists no parts	Специфікація пакета корпусу не містить виробів
 The catalogs with their manufacturer, version and description.	Каталоги з виробником, версією та описом.
 The checksum of {} does not match: the download is damaged	Контрольна сума {} не збігається: завантаження пошкоджене
@@ -553,9 +560,15 @@ The roles given here apply to this project; deny takes the rights of the role aw
 The roles, the grants, the groups and the access without sign-in, with the version of the server. Restoring replaces the roles and grants and adds the groups; the directories stay as set up on the server.	Ролі, призначення, групи та доступ без входу, з версією сервера. Відновлення замінює ролі та призначення й додає групи; служби каталогів залишаються такими, як налаштовано на сервері.
 The server cannot be reached	Сервер недоступний
 The server keeps the last {} ended sessions.	Сервер зберігає останні завершені сеанси, не більше {}.
+The server offers no sign-in with Cloudflare Access ({})	Сервер не пропонує вхід через Cloudflare Access ({})
 The server records who changed a part and when (the history of the part).	Сервер записує, хто і коли змінив виріб (журнал виробу).
 The server records who works on which project and when: the open sessions, the locked pages and the latest ended sessions with their saves. The other users of a project see who has locked a page; administrators see the sessions.	Сервер записує, хто, коли і над яким проєктом працює: відкриті сеанси, заблоковані сторінки та останні завершені сеанси з їхніми збереженнями. Інші користувачі проєкту бачать, хто заблокував сторінку; адміністратори бачать сеанси.
 The server sent no text	Сервер не надіслав тексту
+The sign-in in the web browser was not finished in time	Вхід у веббраузері не завершено вчасно
+The sign-in server of Cloudflare Access does not register clients	Сервер входу Cloudflare Access не реєструє клієнтів
+The sign-in server of Cloudflare Access does not support PKCE (S256)	Сервер входу Cloudflare Access не підтримує PKCE (S256)
+The sign-in server of Cloudflare Access names an address that is not https: {}	Сервер входу Cloudflare Access вказує адресу не за https: {}
+The sign-in with Cloudflare Access cannot be saved for this server	Вхід через Cloudflare Access не можна зберегти для цього сервера
 The test failed	Перевірка не вдалася
 The test succeeded	Перевірка пройшла успішно
 The upload is finished	Передавання завершено

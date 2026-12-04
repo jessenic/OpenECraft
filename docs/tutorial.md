@@ -39,10 +39,11 @@ panel layout. Most steps below can be tried on it.
   one after the current page, *Home › New page* the other kinds: cover sheet, overview,
   graphics, document (an embedded PDF or image), report and mounting layout pages.
   The pages opened lately are tabs above the page (Ctrl+Tab switches).
-- *Home › Page properties…* (or a right click on a page) gives a page its description
+- *Home › Page properties* (or a right click on a page) gives a page its description
   and its structure: the function (`=A1`) and location (`+CAB1`). Devices placed on
   the page take this structure (`=A1+CAB1-K1`); on the page only the part that
-  differs is shown.
+  differs is shown. The page properties open as a tab beside the
+  properties at the right, and they always show the page chosen.
 - The tree button of the *Pages* navigator groups the pages by structure; *Home ›
   Renumber pages…* renumbers them. *Home › New sub-page* inserts `3.1`, `3.2`, …
   after the current page; renumbering keeps them sub-pages of their page.

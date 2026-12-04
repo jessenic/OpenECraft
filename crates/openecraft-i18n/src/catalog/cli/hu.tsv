@@ -32,6 +32,7 @@ Changes project properties in many project files at once (fields name, descripti
 Changes the number of a part on the parts server	Módosítja egy alkatrész számát az alkatrészszerveren
 Check scheme file (JSON)	Ellenőrzésiséma-fájl (JSON)
 Check-in comment	Beadási megjegyzés
+Cloudflare Access is only in front of an OpenECraft parts server	A Cloudflare Access csak egy OpenECraft alkatrészkiszolgáló előtt áll
 Column mapping {field code: column name} (added to the profile's)	Oszlop-hozzárendelés {mezőkód: oszlopnév} (kiegészíti a profilét)
 Comment stored in the archive	Az archívumban tárolt megjegyzés
 Compares the project parts with the parts server: newer versions, phase-out, discontinued and removed parts	Összehasonlítja a projektalkatrészeket az alkatrészszerverrel: újabb verziók, kifutó, megszűnt és eltávolított alkatrészek
@@ -60,6 +61,7 @@ Discard unsaved changes of the open project	A megnyitott projekt nem mentett vá
 Downloads a file of a part from the parts server	Letölti egy alkatrész fájlját az alkatrészszerverről
 Downloads a file version from the vault	Letölt egy fájlverziót a vaultból
 Embeds a file (PDF, Office document, image …) as a document page; the PDF export attaches it to the page	Fájlt (PDF, Office-dokumentum, kép …) ágyaz be dokumentumoldalként; a PDF-export csatolja az oldalhoz
+Ends the running simulation	Befejezi a futó szimulációt
 Error: {}	Hiba: {}
 Export name as shown by list_exports, e.g. pdf or step	Az export neve, ahogy a list_exports megjeleníti, pl. pdf vagy step
 Exports all parts of the parts server as CSV or EPLAN parts XML	Az alkatrészszerver összes alkatrészét exportálja CSV vagy EPLAN-alkatrész-XML formátumban
@@ -152,6 +154,7 @@ No importer named {} (importers: {})	Nincs {} nevű importáló (importálók: {
 No importer reads {} (importers: {})	Egyik importáló sem olvassa: {} (importálók: {})
 No profile named {}	Nincs ilyen nevű profil: {}
 No role {} defined	Nincs definiálva {} szerepkör
+No simulation is running: simulation_step starts one	Nem fut szimuláció: a simulation_step indít egyet
 No templates folder: pass --templates <folder> or set OPENECRAFT_TEMPLATES	Nincs sablonmappa: adja meg a --templates <mappa> kapcsolót, vagy állítsa be az OPENECRAFT_TEMPLATES változót
 Not a valid catalog: {}	Nem érvényes katalógus: {}
 Not a valid part: {}	Nem érvényes alkatrész: {}
@@ -162,6 +165,7 @@ Only show the changes, write nothing	Csak a változások megjelenítése, semmi 
 Only the pages of this report block; default all report pages	Csak ennek a kimutatásblokknak az oldalai; alapértelmezés: az összes kimutatásoldal
 Only the projects that match these search terms	Csak az ezeknek a keresési kifejezéseknek megfelelő projektek
 Only this block	Csak ez a blokk
+Only this device	Csak ez a készülék
 Only this further variant (default: the whole macro)	Csak ez a további változat (alapértelmezés: a teljes makró)
 Open (true) or close (false) the registration	A regisztráció megnyitása (true) vagy lezárása (false)
 Open the template itself to change it: placeholders, parameters and page conditions stay (save_project_template saves it)	Magának a sablonnak a megnyitása a módosításához: a helyőrzők, paraméterek és oldalfeltételek megmaradnak (a save_project_template menti)
@@ -187,6 +191,7 @@ Password (needed for new users; empty keeps the current one)	Jelszó (új felhas
 Password of the Vault user	A Vault-felhasználó jelszava
 Password of the user	A felhasználó jelszava
 Path of the file in the project (%P of git): its name says how it is merged	A fájl útvonala a projektben (git %P): a neve határozza meg az egyesítés módját
+Plays steps on the simulation of the open project and returns what they found and the state after them. The first call starts the simulation at rest, every further one goes on where the last one ended; changes of the project show when it starts anew	Lépéseket játszik le a megnyitott projekt szimulációján, és visszaadja az eredményüket, valamint az utánuk fennálló állapotot. Az első hívás nyugalmi állapotból indítja a szimulációt, minden további ott folytatja, ahol az előző véget ért; a projekt módosításai akkor jelennek meg, amikor a szimuláció újraindul
 Product top group: Electrical, Fluid, Mechanics or Process	Termék-főcsoport: Electrical, Fluid, Mechanics vagy Process
 Profile whose column mapping is used	Profil, amelynek oszlop-hozzárendelése használatos
 Project database file (JSON)	Projektadatbázis-fájl (JSON)
@@ -209,6 +214,7 @@ Remove the grants of the user or group (only of this role and scope, if given)	A
 Remove the parts assigned so far	Az eddig hozzárendelt alkatrészek eltávolítása
 Removes a file from a part on the parts server	Eltávolít egy fájlt egy alkatrészből az alkatrészszerveren
 Removes a macro, or one of its further variants, from a macro library file	Eltávolít egy makrót vagy annak egyik további változatát egy makrókönyvtár-fájlból
+Removes the sign-in with Cloudflare Access saved for the parts server	Eltávolítja az alkatrészkiszolgálóhoz mentett Cloudflare Access-bejelentkezést
 Replace a template of the same name	Azonos nevű sablon cseréje
 Replace the file at path if it exists	A path helyén lévő fájl cseréje, ha létezik
 Replace the project parts by their newer server versions	A projektalkatrészek lecserélése újabb szerververzióikra
@@ -241,6 +247,9 @@ Shows the manifest of a project archive	Megjeleníti egy projektarchívum manife
 Shows the project properties, file, number of pages and devices and the check result	Megjeleníti a projekttulajdonságokat, a fájlt, az oldalak és készülékek számát, valamint az ellenőrzés eredményét
 Shows the roles, grants and directories of the parts server, optionally setting the role of anonymous requests (administrators only)	Megjeleníti az alkatrészszerver szerepköreit, hozzárendeléseit és címtárait, és igény szerint beállítja a névtelen kérések szerepkörét (csak rendszergazdák)
 Shows whether users may register themselves on the parts server (as readers), optionally opening or closing the registration (administrators only)	Megmutatja, hogy a felhasználók maguk regisztrálhatnak-e az alkatrészszerveren (olvasóként), és igény szerint megnyitja vagy lezárja a regisztrációt (csak rendszergazdák)
+Sign in in the web browser: {}	Jelentkezzen be a webböngészőben: {}
+Signs in to the parts server behind Cloudflare Access in the web browser (managed OAuth) and saves the sign-in for this Windows user; OpenECraft, the command line and MCP use it	Bejelentkezik a Cloudflare Access mögötti alkatrészkiszolgálóra a webböngészőben (felügyelt OAuth), és menti a bejelentkezést ehhez a Windows-felhasználóhoz; az OpenECraft, a parancssor és az MCP ezt használja
+Start anew at rest before the steps	A lépések előtt újraindítás nyugalmi állapotból
 Start from a project template (list_project_templates: the bundled ones such as Machine or Motor starter direct on line, and those of the templates folder) or a template file	Indítás projektsablonból (list_project_templates: a mellékeltek, például Gép vagy Közvetlen motorindító, és a sablonmappában lévők) vagy sablonfájlból
 Start from a project template: a built-in one (Machine, Distribution board (IEC 61439), Empty (IEC 60204-1)) or a project file	Indítás projektsablonból: beépítettből (Machine, Distribution board (IEC 61439), Empty (IEC 60204-1)) vagy projektfájlból
 Start from an example project (names: list_examples)	Indulás egy mintaprojektből (nevek: list_examples)
@@ -266,6 +275,7 @@ The part number must not be empty	A cikkszám nem lehet üres
 The parts server has no form library yet	Az alkatrészkiszolgálón még nincs űrlapkönyvtár
 The project has no file yet: pass a path	A projektnek még nincs fájlja: adjon meg elérési utat
 The project has no title blocks, report schemes or plot frames of its own	A projektnek nincsenek saját szövegmezői, jelentéssémái vagy rajzkeretei
+The state of the running simulation: devices with voltage, current and power, potentials and the changes of state so far	A futó szimuláció állapota: készülékek feszültséggel, árammal és teljesítménnyel, potenciálok és az eddigi állapotváltozások
 This command needs a project: --project <file>	Ehhez a parancshoz projekt szükséges: --project <fájl>
 Title block of the project (list_title_blocks)	A projekt szövegmezője (list_title_blocks)
 Top edge in mm from the top of the title block area	Felső szél mm-ben a szövegmező területének tetejétől
@@ -309,4 +319,5 @@ undo and redo work in an MCP session only: the command line opens the project an
 user or group	user vagy group
 {} is an archive and stays unchanged: save the project as a project file (save_project --path <file>.oec) or convert the archive (convert_project)	A(z) {} archívum, és nem változik: mentse a projektet projektfájlként (save_project --path <file>.oec), vagy alakítsa át az archívumot (convert_project)
 {} is an archive: pass a path to save the project as a project file	A(z) {} archívum: adjon meg egy elérési utat a projekt projektfájlként való mentéséhez
+{} is not a device of the circuit	A(z) {} nem az áramkör készüléke
 {}: {} conflicts, the values of this side were kept: {}	{}: {} ütközés, ennek az oldalnak az értékei megmaradtak: {}

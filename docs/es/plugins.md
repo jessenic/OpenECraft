@@ -134,6 +134,30 @@ los dispositivos las reciben como las integradas, por la clase asignada a ellos
 productos de su pieza; la comprobación notifica un dispositivo de una clase que el
 proyecto no conoce.
 
+Un **modelo de dispositivo** dice a la simulación qué es un símbolo colocado en el
+circuito: las rutas entre sus puntos de conexión (contactos, cargas, fuentes) y qué mueve
+su dispositivo. Es una función del símbolo colocado a su `Shape`, `None` para un símbolo
+que no conoce:
+
+```rust
+use openecraft_api::DeviceModel;
+use openecraft_core::parts::FnKind;
+use openecraft_core::simulation::{Drive, Path, Shape};
+
+reg.device_model(DeviceModel::new("beacons", "Beacons of company X", |_, symbol, _| {
+    let lamp = Shape::new(FnKind::Signal, vec![Path::Load { a: 0, b: 1 }], Drive::None);
+    (symbol.sym == "x_beacon").then(|| Shape { power: Some(12.0), voltage: Some(24.0), ..lamp })
+}));
+```
+
+La simulación pregunta primero al modelo registrado en último lugar, de modo que un
+plugin puede sustituir lo que un modelo integrado hace de un símbolo (plugin
+`simulation`: `contacts`, `switches`, `protective_devices`, `loads`, `sources`,
+`passing_devices`). `power` (W) y `voltage` (V) valen donde el proyecto no tiene datos
+del dispositivo. El comando `simulate`, la comprobación *Escenarios de simulación*, los
+informes de la simulación y la herramienta `simulation_step` construyen el circuito con
+los modelos de todos los plugins activados.
+
 ## Plugins externos
 
 Un plugin externo es un programa en cualquier lenguaje en una carpeta propia:
@@ -177,13 +201,14 @@ modelo del anfitrión en ejecución (`PROJECT_FEATURES` en `openecraft-api`); ca
 característica se describe con los datos a los que afecta, por ejemplo
 `directional_pin_contacts`, `explicit_wire_junctions`,
 `directed_junction_paths`, `fluid_port_roles`, `wire_hide_labels` y
-`scoped_connections`. Los importadores pueden exigir características antes de devolver un
+`scoped_connections`; con `simulation_scenarios`, el proyecto guarda los escenarios de la
+simulación (`simulation.scenarios`). Los importadores pueden exigir características antes de devolver un
 proyecto modificado; usar una CLI actualizada aparte no da estas características a un
 editor más antiguo.
 
 | Petición | Respuesta |
 | --- | --- |
-| `{"method": "describe"}` | `{"commands": [{"name", "help", "params": [{"name", "kind", "required", "help"}], "effect"}], "checks": [{"name", "title"}], "reports": [{"name", "title", "keywords": ["…"]}], "exporters": [{"name", "title", "extension", "params"}], "importers": [{"name", "title", "extensions": ["…"], "params", "notes"}], "letter_schemes": [{"name", "title", "description", "codes": {"<class>": "QA\|FC"}, "classes": {"<class>": "<title>"}, "one_letter"}], "prompts": [{"name", "title", "help", "params"}]}` (todas las listas son opcionales, también `params` de los exportadores y `keywords` de los informes; `notes` de un importador es `true` cuando el plugin responde a `import_notes`; los esquemas de códigos de letras son solo datos, no sigue ninguna petición) |
+| `{"method": "describe"}` | `{"commands": [{"name", "help", "params": [{"name", "kind", "required", "help"}], "effect"}], "checks": [{"name", "title"}], "reports": [{"name", "title", "keywords": ["…"]}], "exporters": [{"name", "title", "extension", "params"}], "importers": [{"name", "title", "extensions": ["…"], "params", "notes"}], "letter_schemes": [{"name", "title", "description", "codes": {"<class>": "QA\|FC"}, "classes": {"<class>": "<title>"}, "one_letter"}], "prompts": [{"name", "title", "help", "params"}], "device_models": [{"name", "title", "symbols": ["…"], "kind", "drive", "latching", "paths": [{"type", "a", "b"}], "power", "voltage"}]}` (todas las listas son opcionales, también `params` de los exportadores y `keywords` de los informes; `notes` de un importador es `true` cuando el plugin responde a `import_notes`; los esquemas de códigos de letras son solo datos, no sigue ninguna petición) |
 | `{"method": "command", "name", "params": {…}, "project": {…}}` | `{"result": <any JSON>, "project": {…}}` – `project` solo si el comando lo modificó |
 | `{"method": "check", "name", "project"}` | `{"issues": [{"severity": "error" \| "warning" \| "info", "message", "page": <page index>, "item": <item id>}]}` – `page` / `item` opcionales; `page` sola señala la página, una página que el proyecto no tiene no señala nada |
 | `{"method": "report", "name", "project"}` | `{"headers": ["…"], "rows": [["…"]], "targets": [{"page": <page index>, "item": <item id>}]}` – `targets` opcional, uno por fila (`null`: ninguno): adónde lleva la fila, un enlace en la página de informe y en el PDF; `item` opcional, una página que el proyecto no tiene no lleva a ninguna parte |
@@ -195,6 +220,20 @@ editor más antiguo.
 Clases de parámetros: `str`, `int`, `num`, `bool`, `ids` (lista de identificadores de
 elemento), `points` (lista de `[x, y]` en mm), `object` (objeto JSON). `required` es `true`
 por defecto.
+
+Un modelo de dispositivo de `device_models` son datos: los `symbols` (claves) que
+representa, el `kind` de la función como en las piezas (`Coil`, `Signal`, `No`, …), el
+`drive` (`none`, `hand`, `sensor`, `overload`, `protection` o `coil`: sus cargas son la
+bobina que mueve el dispositivo), `latching` para un dispositivo accionado a mano que se
+queda donde se puso, y las `paths` entre puntos de conexión, cada uno dado por su índice
+o su designación: `{"type": "pole", "a": "13", "b": "14", "closes": true}` (un contacto,
+cerrado mientras el dispositivo está activado, con `"closes": false` mientras está
+desactivado), `{"type": "link", "a", "b"}` (siempre conductor),
+`{"type": "load", "a", "b"}`, `{"type": "source", "plus", "minus"}` y
+`{"type": "diode", "anode", "cathode"}` (conductor solo del ánodo al cátodo). `power`
+(W) y `voltage` (V) valen donde el proyecto no tiene datos del dispositivo. Un símbolo cuyos
+puntos de conexión el modelo no encuentra se deja a los demás modelos; no sigue ninguna
+petición.
 
 Un comando que responde con un error deja el proyecto sin cambios, también en el editor y
 en el servidor MCP.

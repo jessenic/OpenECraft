@@ -7,13 +7,16 @@
 3D model	3D-модель
 3D routing	3D-прокладання
 3D view	3D-вигляд
+A motion named {} already exists	Рух із назвою {} вже існує
 A routing path needs {} points at least	Траса прокладання потребує щонайменше {} точок
+A scenario named {} already exists	Сценарій із назвою {} вже існує
 A section cannot be moved into itself	Розділ не можна перемістити в самого себе
 Above	Зверху
 Above {} V: no SELV or PELV	Понад {} В: не БННН і не ЗННН
 Access token	Токен доступу
 Accessories	Аксесуари
 Accessory	Аксесуар
+Actuated	Задіяно
 Add	Додати
 Add a PDF of all pages	Додати PDF усіх сторінок
 Add an item	Додати пункт
@@ -29,6 +32,7 @@ Approve	Погодити
 Approvers	Погоджувачі
 As with every website, the server that delivers this page receives the IP address of your device in order to answer.	Як і на будь-якому сайті, сервер, що віддає цю сторінку, отримує IP-адресу вашого пристрою, щоб відповісти.
 Aspect	Аспект
+At rest	У спокої
 Automatic	Автоматично
 Automation	Автоматизація
 Aux	Доп.
@@ -56,6 +60,7 @@ Cable tag, e.g. -W20	Позначення кабелю, напр. -W20
 Cables	Кабелі
 Cancel	Скасувати
 Cannot read {}: {}	Не вдалося прочитати {}: {}
+Cannot start {}: {}	Не вдається запустити {}: {}
 Cannot write {}: {}	Не вдалося записати {}: {}
 Catalog	Каталог
 Catalog id	Ідентифікатор каталогу
@@ -80,6 +85,7 @@ Clearance top	Відстань згори
 Clearances	Відстані
 Client	Замовник
 Close	Закрити
+Cloudflare Access asks for a sign-in: use Sign in with Cloudflare Access	Cloudflare Access вимагає входу: використайте Увійти через Cloudflare Access
 Code	Код
 Coding: {}	Кодування: {}
 Coil voltage	Напруга котушки
@@ -103,6 +109,7 @@ Connections	З’єднання
 Connector	Роз’єм
 Contact voltage UB (V)	Напруга дотику UB (В)
 Contactor	Контактор
+Contacts bounce when they close	Контакти брязкотять під час замикання
 Content	Вміст
 Control	Керування
 Control voltage	Напруга керування
@@ -383,6 +390,8 @@ No plug {}	Немає штекера {}
 No project is open: use open_project or new_project first	Жоден проєкт не відкрито: спочатку використайте open_project або new_project
 No protective measure of its own	Без власного заходу захисту
 No report block named {}	Немає блоку звітів з назвою {}
+No report block {}	Немає блоку звітів {}
+No scenario named {}	Немає сценарію з назвою {}
 No segment {}	Немає сегмента {}
 No station {}	Немає станції {}
 No such PV array	Немає такого фотоелектричного поля
@@ -412,6 +421,8 @@ Number of down conductors (0: as many as the class needs for the walls)	Кіль
 Number the sections 1, 2, 3 … on every level first	Спочатку пронумерувати розділи 1, 2, 3 … на кожному рівні
 Numbers the device tags per structure and identifying letter in schematic order (page, column, top to bottom)	Нумерує позначення пристроїв за структурою та літерним кодом у порядку схеми (сторінка, стовпець, згори донизу)
 OK	OK
+Off	Вимк.
+On	Увімк.
 Only rows containing this text	Лише рядки з цим текстом
 OpenECraft	OpenECraft
 OpenECraft comes without warranty. Its calculations and checks support the planning; a qualified person has to verify the results against the standards and regulations that apply.	OpenECraft надається без гарантій. Його розрахунки та перевірки допомагають у проєктуванні; кваліфікований фахівець має перевірити результати на відповідність чинним стандартам і нормам.
@@ -449,6 +460,7 @@ Page {} is locked	Сторінку {} заблоковано
 Page {} of {}	Сторінка {} з {}
 Page {}: {}	Сторінка {}: {}
 Pages	Сторінки
+Pages: names and ranges, e.g. 1-3, 5 (default: all pages)	Сторінки: назви та діапазони, напр. 1-3, 5 (за замовчуванням: усі сторінки)
 Panel layout	Компонування шафи
 Parameter {} has the wrong type	Параметр {} має неправильний тип
 Part	Виріб
@@ -487,6 +499,7 @@ Poles	Полюси
 Ports	Порти
 Position	Положення
 Position switch, proximity sensor	Кінцевий вимикач, безконтактний датчик
+Position switches	Кінцеві вимикачі
 Potential	Потенціал
 Potential name	Назва потенціалу
 Potential overview	Огляд потенціалів
@@ -599,6 +612,7 @@ Saved catalog {}	Каталог {} збережено
 Saved user {}	Користувача {} збережено
 Saved {}	Збережено {}
 Scale	Масштаб
+Scenarios	Сценарії
 Schematic	Схема
 Screw	Гвинт
 Search	Пошук
@@ -622,6 +636,8 @@ Show the logos of the catalogs	Показувати логотипи катал�
 Show the row after the column	Показувати рядок після стовпця
 Side	Сторона
 Sign in	Увійти
+Sign in with Cloudflare Access	Увійти через Cloudflare Access
+Sign in with Cloudflare Access in the web browser…	Вхід через Cloudflare Access у веббраузері…
 Sign out	Вийти
 Sign the report	Підписати протокол
 Signal lamp	Сигнальна лампа
@@ -630,8 +646,10 @@ Signed	Підписано
 Signed by {} on {}	Підписав {} {}
 Signed in as {}	Ви ввійшли як {}
 Signed in as {} ({})	Ви ввійшли як {} ({})
+Signed in with Cloudflare Access	Виконано вхід через Cloudflare Access
 Signed out	Ви вийшли
 Signing in…	Вхід…
+Simulation	Симуляція
 Single-line / multi-line	Однолінійна / багатолінійна
 Single-line diagram	Однолінійна схема
 Site	Ділянка
@@ -650,7 +668,7 @@ State	Стан
 Status	Стан
 Stop	Стоп
 String	Ланцюжок
-Strip	Зачищення
+Strip	Клемник
 Structure	Структура
 Subproject name	Назва підпроєкту
 Subsystem	Підсистема
@@ -669,7 +687,6 @@ T-junction	Т-подібний вузол
 Table of contents	Зміст
 Tables	Таблиці
 Tag	Позначення
-Technical characteristics	Технічні характеристики
 Technical data	Технічні дані
 Terminal	Клема
 Terminal diagram	Схема клем
@@ -690,7 +707,9 @@ The identifier must not be empty	Позначення не може бути п�
 The long side of the modules along the rows	Довга сторона модулів уздовж рядів
 The macro needs a name	Макросу потрібна назва
 The page is released	Сторінку затверджено
+The project changed: the simulation starts at rest again	Проєкт змінено: симуляція знову починається зі стану спокою
 The project has no circuits fed from the mains	У проєкті немає кіл, що живляться від мережі
+The sign-in was cancelled	Вхід скасовано
 The template has no parameter {}	Шаблон не має параметра {}
 There is a connection symbol at this point already	У цій точці вже є символ з'єднання
 Thermal	Тепловий режим
@@ -713,6 +732,7 @@ Unexpected argument: {}	Неочікуваний аргумент: {}
 Unit	Одиниця
 Unknown column: {}	Невідомий стовпець: {}
 Unknown connector: {}	Невідомий конектор: {}
+Unknown device: {}	Невідомий пристрій: {}
 Unknown enclosure system: {}	Невідома система корпусів: {}
 Unknown face: {}	Невідома грань: {}
 Unknown field: {}	Невідоме поле: {}
@@ -787,6 +807,7 @@ this is a folder	це папка
 yes	так
 {} ({})	{} ({})
 {} already has a mounting plane {}	{} вже має монтажну площину {}
+{} cannot be operated by hand	{} не можна привести в дію вручну
 {} circuits	Кіл: {}
 {} does not stand on the floor: choose a part marked for floor mounting	{} не встановлюється на підлогу: виберіть виріб із позначкою монтажу на підлогу
 {} exists already	{} вже існує

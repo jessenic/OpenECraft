@@ -277,6 +277,12 @@ impl Session {
         self.saved = Some(self.history.state());
     }
 
+    /// A save that finished later (the browser writes in the background) saved the
+    /// project as it was at `state` ([`History::state`]); changes since stay unsaved.
+    pub fn mark_saved_at(&mut self, state: u64) {
+        self.saved = Some(state);
+    }
+
     /// The project has changes no file holds (e.g. restored after the app was closed
     /// with unsaved changes).
     pub fn mark_unsaved(&mut self) {
@@ -338,6 +344,15 @@ impl Session {
                 self.analysis = analyse(&self.prj, &mut self.cache, before.as_ref(), plugins.reports().cloned(), |p, a| plugins.check(p, a), &|_| {});
                 self.analysis_rev = self.history.rev;
                 self.analysis_lang = lang;
+                // Report blocks that follow the project get pages for the rows added or
+                // removed, in the undo step of the change (or the undo) that moved the rows:
+                // a step of their own would come back after every undo.
+                if self.prj.report_blocks.iter().any(|b| b.auto) {
+                    let clean = self.prj == *self.history.committed();
+                    if openecraft_core::report_blocks::follow(&mut self.prj, &self.analysis) > 0 && clean {
+                        self.history.amend(&self.prj);
+                    }
+                }
                 if self.analysis.routes_pending && self.routing.is_none() && self.threaded {
                     self.route_in_background();
                 }

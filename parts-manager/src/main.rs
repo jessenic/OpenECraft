@@ -25,6 +25,7 @@ fn main() -> eframe::Result {
 fn main() {
     use wasm_bindgen::JsCast;
     eframe::WebLogger::init(log::LevelFilter::Info).ok();
+    openecraft_ui::io::send_site_cookies();
     if let Some(lang) = web_sys::window().and_then(|w| w.navigator().language()).and_then(|code| openecraft_i18n::Lang::from_code(&code)) {
         openecraft_i18n::set_lang(lang);
     }

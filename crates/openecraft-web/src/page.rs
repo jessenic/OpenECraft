@@ -1,6 +1,6 @@
 //! The shared scripts, styles and texts of the servers' web pages and their routes.
 
-use axum::http::header;
+use axum::http::{header, Uri};
 use axum::response::{Html, IntoResponse};
 use axum::routing::get;
 use axum::Router;
@@ -135,23 +135,61 @@ pub const TEXTS: &[&str] = &[
     tr_const!("To slow down the guessing of passwords, the server remembers failed sign-ins for a short time; they are not written to disk."),
 ];
 
-/// A page with the policy of [`PAGE_CSP`].
+/// The page is checked at every visit. It names its scripts, styles and logo with the
+/// hash of their content (`common.js?v=…`, [`versioned`]): a new server gives them new
+/// addresses, so they are kept for a year by browsers and by a cache in front
+/// (Cloudflare), and a new page never meets old scripts.
+pub const NO_CACHE: &str = "no-cache";
+/// A file asked for under the hash of its content.
+pub const IMMUTABLE: &str = "public, max-age=31536000, immutable";
+
+/// The files the pages share, under the names they link them with.
+pub const SHARED_FILES: [(&str, &str); 4] = [("common.js", COMMON_SCRIPT), ("access.js", ACCESS_SCRIPT), ("web.css", STYLE), ("logo.svg", LOGO)];
+
+/// The version of a file in its address: a hash of its content (FNV-1a, 64 bits).
+pub fn version(content: &str) -> String {
+    let hash = content.bytes().fold(0xcbf2_9ce4_8422_2325_u64, |h, b| (h ^ u64::from(b)).wrapping_mul(0x0000_0100_0000_01b3));
+    format!("{:012x}", hash >> 16)
+}
+
+/// The page with every link to one of its own files (`src="portal.js"`) and to the
+/// shared files ([`SHARED_FILES`]) carrying the version of the file (`portal.js?v=…`).
+pub fn versioned(html: &str, own: &[(&str, &str)]) -> String {
+    own.iter().chain(SHARED_FILES.iter()).fold(html.to_string(), |page, (name, content)| {
+        let v = version(content);
+        page.replace(&format!("src=\"{name}\""), &format!("src=\"{name}?v={v}\"")).replace(&format!("href=\"{name}\""), &format!("href=\"{name}?v={v}\""))
+    })
+}
+
+/// How long a file of a page may be kept: a year under the version of the `content`
+/// served, else checked at every visit (a page of an older server, or a version that
+/// is not this one: a cache in front must not keep this content under it).
+pub fn file_cache(uri: &Uri, content: &str) -> &'static str {
+    let current = version(content);
+    if uri.query().is_some_and(|q| q.split('&').any(|p| p.strip_prefix("v=") == Some(current.as_str()))) {
+        IMMUTABLE
+    } else {
+        NO_CACHE
+    }
+}
+
+/// A page with the policy of [`PAGE_CSP`]; built with [`versioned`].
 pub fn page(html: &'static str) -> impl IntoResponse {
-    ([(header::CONTENT_SECURITY_POLICY, PAGE_CSP)], Html(html))
+    ([(header::CONTENT_SECURITY_POLICY, PAGE_CSP), (header::CACHE_CONTROL, NO_CACHE)], Html(html))
 }
 
 /// A script of a page.
-pub fn script(js: &'static str) -> impl IntoResponse {
-    ([(header::CONTENT_TYPE, "text/javascript; charset=utf-8")], js)
+pub fn script(js: &'static str, uri: &Uri) -> impl IntoResponse {
+    ([(header::CONTENT_TYPE, "text/javascript; charset=utf-8"), (header::CACHE_CONTROL, file_cache(uri, js))], js)
 }
 
 /// `/common.js`, `/access.js`, `/web.css` and `/logo.svg`.
 pub fn routes<S: Clone + Send + Sync + 'static>() -> Router<S> {
     Router::new()
-        .route("/common.js", get(|| async { script(COMMON_SCRIPT) }))
-        .route("/access.js", get(|| async { script(ACCESS_SCRIPT) }))
-        .route("/web.css", get(|| async { ([(header::CONTENT_TYPE, "text/css; charset=utf-8")], STYLE) }))
-        .route("/logo.svg", get(|| async { ([(header::CONTENT_TYPE, "image/svg+xml"), (header::CACHE_CONTROL, "max-age=86400")], LOGO) }))
+        .route("/common.js", get(|uri: Uri| async move { script(COMMON_SCRIPT, &uri) }))
+        .route("/access.js", get(|uri: Uri| async move { script(ACCESS_SCRIPT, &uri) }))
+        .route("/web.css", get(|uri: Uri| async move { ([(header::CONTENT_TYPE, "text/css; charset=utf-8"), (header::CACHE_CONTROL, file_cache(&uri, STYLE))], STYLE) }))
+        .route("/logo.svg", get(|uri: Uri| async move { ([(header::CONTENT_TYPE, "image/svg+xml"), (header::CACHE_CONTROL, file_cache(&uri, LOGO))], LOGO) }))
 }
 
 /// `GET /api/v1/legal`: the legal notice of the operator and what they add to the

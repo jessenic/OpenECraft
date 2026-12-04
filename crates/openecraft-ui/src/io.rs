@@ -12,10 +12,106 @@ pub fn background(work: impl FnOnce() + Send + 'static) {
     work();
 }
 
+/// Sends a request and waits for the answer (renewing a sign-in in the background).
+/// The browser cannot wait: there it fails.
+pub fn fetch_blocking(request: &openecraft_client::ehttp::Request) -> openecraft_client::ehttp::Result<openecraft_client::ehttp::Response> {
+    #[cfg(not(target_arch = "wasm32"))]
+    return openecraft_client::ehttp::fetch_blocking(request);
+    #[cfg(target_arch = "wasm32")]
+    {
+        let _ = request;
+        Err("blocking requests are not available in the browser".into())
+    }
+}
+
+/// Lets the requests of a web page send the cookies of its own site, as `fetch` of the
+/// browser does (`ehttp` sends none): the sign-in of Cloudflare Access in front of the
+/// servers beside the page. Called once at the start; nothing to do on the desktop.
+pub fn send_site_cookies() {
+    #[cfg(target_arch = "wasm32")]
+    openecraft_client::set_prepare(|request| request.credentials = openecraft_client::ehttp::Credentials::SameOrigin);
+}
+
 /// What a file is opened for; provides the file dialog filter.
 pub trait FileKind: Copy + Send + 'static {
     /// Filter name and extensions.
     fn filter(self) -> (&'static str, &'static [&'static str]);
+
+    /// A file of this kind can be saved back where it was opened: a browser that
+    /// allows it ([`can_write_back`]) hands over a [`Handle`] with it.
+    fn writable(self) -> bool {
+        false
+    }
+}
+
+/// A file or folder opened in the browser that the program may write back to
+/// (the File System Access of Chromium browsers): [`Loaded::handle`],
+/// [`FileIo::write_back`].
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub struct Handle(usize);
+
+/// What [`FileIo::write_back`] writes.
+pub enum Write {
+    /// The whole file.
+    File(Vec<u8>),
+    /// Files of a folder to write, in this order, and to remove after them (paths
+    /// below it, separated by `/`). Nothing is written when a file of `guards` is
+    /// no longer as it was.
+    Folder { writes: Vec<(String, Vec<u8>)>, removes: Vec<String>, guards: Vec<Guard> },
+}
+
+/// A file of a folder as it was when it was read (none: there was none). A write
+/// back may find it so, or as the write leaves it ([`changed_files`]).
+#[derive(Clone, Debug, PartialEq)]
+pub struct Guard {
+    pub path: String,
+    pub was: Option<Vec<u8>>,
+}
+
+/// Why a write back failed.
+#[derive(Clone, Debug, PartialEq)]
+pub enum WriteError {
+    /// Files of [`Write::Folder::guards`] that another program changed: nothing was
+    /// written.
+    Changed(Vec<String>),
+    Failed(String),
+}
+
+/// The files of the guards of `write` that `disk` (path and content now) holds
+/// neither as they were nor as the write leaves them.
+pub fn changed_files(write: &Write, disk: &[(String, Option<Vec<u8>>)]) -> Vec<String> {
+    let Write::Folder { writes, removes, guards } = write else { return Vec::new() };
+    let now = |path: &str| disk.iter().find(|(p, _)| p == path).and_then(|(_, content)| content.as_deref());
+    guards
+        .iter()
+        .filter(|guard| {
+            let is = now(&guard.path);
+            let after = match writes.iter().find(|(path, _)| *path == guard.path) {
+                Some((_, content)) => Some(content.as_slice()),
+                None if removes.contains(&guard.path) => None,
+                None => guard.was.as_deref(),
+            };
+            is != guard.was.as_deref() && is != after
+        })
+        .map(|guard| guard.path.clone())
+        .collect()
+}
+
+/// Releases the files and folders the browser opened to write back to, except
+/// `keep` (and the browser's permission with them).
+pub fn keep_handles(keep: &[Handle]) {
+    #[cfg(target_arch = "wasm32")]
+    web_files::keep_only(keep);
+    #[cfg(not(target_arch = "wasm32"))]
+    let _ = keep;
+}
+
+/// The browser lets the program write back to the files and folders it opens.
+pub fn can_write_back() -> bool {
+    #[cfg(target_arch = "wasm32")]
+    return web_files::can_pick();
+    #[cfg(not(target_arch = "wasm32"))]
+    false
 }
 
 pub struct Loaded<K> {
@@ -24,6 +120,11 @@ pub struct Loaded<K> {
     pub name: String,
     /// Raw file content (binary STL files are not text).
     pub bytes: Vec<u8>,
+    /// The files of a folder picked in the browser ([`FileIo::open_folder`]): every
+    /// path below it (separated by `/`) with the content of those it selected.
+    pub folder: Option<Vec<(String, Vec<u8>)>>,
+    /// The file or folder to write back to ([`FileKind::writable`]).
+    pub handle: Option<Handle>,
 }
 
 impl<K> Loaded<K> {
@@ -34,17 +135,24 @@ impl<K> Loaded<K> {
 
 pub struct FileIo<K> {
     inbox: Arc<Mutex<Vec<Loaded<K>>>>,
+    /// Writes back that finished ([`FileIo::write_back`]).
+    written: Arc<Mutex<Vec<Written>>>,
+    /// Why opening failed in the browser (not when the user cancelled).
+    failed: Arc<Mutex<Vec<String>>>,
 }
+
+/// A finished write back: the file or folder and whether it was written.
+pub type Written = (Handle, Result<(), WriteError>);
 
 impl<K> Default for FileIo<K> {
     fn default() -> Self {
-        FileIo { inbox: Arc::default() }
+        FileIo { inbox: Arc::default(), written: Arc::default(), failed: Arc::default() }
     }
 }
 
 impl<K> Clone for FileIo<K> {
     fn clone(&self) -> Self {
-        FileIo { inbox: self.inbox.clone() }
+        FileIo { inbox: self.inbox.clone(), written: self.written.clone(), failed: self.failed.clone() }
     }
 }
 
@@ -63,6 +171,9 @@ impl<K: FileKind> FileIo<K> {
 
     #[cfg(target_arch = "wasm32")]
     pub fn open(&self, ctx: &egui::Context, purpose: K) {
+        if purpose.writable() && web_files::can_pick() {
+            return self.open_writable(ctx, purpose);
+        }
         let inbox = self.inbox.clone();
         let ctx = ctx.clone();
         wasm_bindgen_futures::spawn_local(async move {
@@ -76,11 +187,139 @@ impl<K: FileKind> FileIo<K> {
             };
             let bytes = file.read().await;
             if let Ok(mut inbox) = inbox.lock() {
-                inbox.push(Loaded { purpose, name: file.file_name(), bytes });
+                inbox.push(Loaded { purpose, name: file.file_name(), bytes, folder: None, handle: None });
             }
             ctx.request_repaint();
         });
     }
+
+    /// [`FileIo::open`] with a handle to write the file back to.
+    #[cfg(target_arch = "wasm32")]
+    fn open_writable(&self, ctx: &egui::Context, purpose: K) {
+        let (name, ext) = purpose.filter();
+        let accept: Vec<String> = ext.iter().filter(|e| **e != "*").map(|e| format!(".{e}")).collect();
+        let types = if accept.is_empty() { serde_json::json!([]) } else { serde_json::json!([{ "description": name, "accept": { "application/octet-stream": accept } }]) };
+        let types = js_sys::JSON::parse(&types.to_string()).unwrap_or(wasm_bindgen::JsValue::UNDEFINED);
+        let picked = match web_files::pick_file(&types) {
+            Ok(picked) => picked,
+            Err(e) => return self.fail(ctx, web_files::failure(e)),
+        };
+        let (io, ctx) = (self.clone(), ctx.clone());
+        wasm_bindgen_futures::spawn_local(async move {
+            let handle = match wasm_bindgen_futures::JsFuture::from(picked).await {
+                Ok(handle) => handle,
+                Err(e) => return io.fail(&ctx, web_files::failure(e)),
+            };
+            let name = web_files::name(&handle);
+            let bytes = match wasm_bindgen_futures::JsFuture::from(web_files::read_handle(&handle)).await {
+                Ok(bytes) => bytes,
+                Err(e) => return io.fail(&ctx, Some(openecraft_i18n::tr_fmt!("Cannot read {}: {}", name, web_files::text(e)))),
+            };
+            let inbox = io.inbox;
+            if let Ok(mut inbox) = inbox.lock() {
+                inbox.push(Loaded { purpose, name, bytes: js_sys::Uint8Array::new(&bytes).to_vec(), folder: None, handle: Some(web_files::keep(handle)) });
+            }
+            ctx.request_repaint();
+        });
+    }
+}
+
+impl<K: FileKind> FileIo<K> {
+    /// Asks for a folder in the browser and reads the files `select` picks from the
+    /// paths below it (the others are listed without content); the result comes as a
+    /// [`Loaded`] named `name` with [`Loaded::folder`], and a [`Handle`] to write to
+    /// where the browser allows it (the picker then starts at `start`). Desktop
+    /// programs open the files of a folder by path, so there it does nothing (see
+    /// [`can_open_folder`]).
+    #[cfg(target_arch = "wasm32")]
+    pub fn open_folder(&self, ctx: &egui::Context, purpose: K, name: &str, start: Option<Handle>, select: impl Fn(&[String]) -> Vec<usize> + 'static) {
+        use wasm_bindgen::JsValue;
+        use wasm_bindgen_futures::JsFuture;
+        let (io, name) = (self.clone(), name.to_string());
+        if web_files::can_pick() {
+            // Read access only: writing is asked for at the first save.
+            let start = start.and_then(web_files::get).unwrap_or(JsValue::UNDEFINED);
+            let picked = match web_files::pick_folder(&start) {
+                Ok(picked) => picked,
+                Err(e) => return self.fail(ctx, web_files::failure(e)),
+            };
+            let ctx = ctx.clone();
+            wasm_bindgen_futures::spawn_local(async move {
+                let root = match JsFuture::from(picked).await {
+                    Ok(root) => root,
+                    Err(e) => return io.fail(&ctx, web_files::failure(e)),
+                };
+                let listed = match JsFuture::from(web_files::list_folder(&root)).await {
+                    Ok(listed) => listed,
+                    Err(e) => return io.fail(&ctx, Some(openecraft_i18n::tr_fmt!("Cannot read {}: {}", web_files::name(&root), web_files::text(e)))),
+                };
+                let listed: Vec<(String, JsValue)> = js_sys::Array::from(&listed)
+                    .iter()
+                    .map(|entry| {
+                        let entry = js_sys::Array::from(&entry);
+                        (entry.get(0).as_string().unwrap_or_default(), entry.get(1))
+                    })
+                    .collect();
+                let paths: Vec<String> = listed.iter().map(|(path, _)| path.clone()).collect();
+                let wanted = select(&paths);
+                let mut folder: Vec<(String, Vec<u8>)> = paths.into_iter().map(|path| (path, Vec::new())).collect();
+                for at in wanted {
+                    let (Some((_, file)), Some((path, content))) = (listed.get(at), folder.get_mut(at)) else { continue };
+                    match JsFuture::from(web_files::read_handle(file)).await {
+                        Ok(bytes) => *content = js_sys::Uint8Array::new(&bytes).to_vec(),
+                        Err(e) => return io.fail(&ctx, Some(openecraft_i18n::tr_fmt!("Cannot read {}: {}", path, web_files::text(e)))),
+                    }
+                }
+                let handle = web_files::keep(root);
+                if let Ok(mut inbox) = io.inbox.lock() {
+                    inbox.push(Loaded { purpose, name, bytes: Vec::new(), folder: Some(folder), handle: Some(handle) });
+                }
+                ctx.request_repaint();
+            });
+            return;
+        }
+        // The input element of the picker is removed when it answers, also when cancelled.
+        let picked = web_files::pick_files();
+        let ctx = ctx.clone();
+        wasm_bindgen_futures::spawn_local(async move {
+            let list = match JsFuture::from(picked).await {
+                Ok(list) if !list.is_null() => js_sys::Array::from(&list),
+                _ => return,
+            };
+            let files: Vec<web_sys::File> = list.iter().filter_map(|f| wasm_bindgen::JsCast::dyn_into(f).ok()).collect();
+            let paths: Vec<String> = files
+                .iter()
+                .map(|f| js_sys::Reflect::get(f, &"webkitRelativePath".into()).ok().and_then(|v| v.as_string()).filter(|p| !p.is_empty()).unwrap_or_else(|| f.name()))
+                .collect();
+            let wanted = select(&paths);
+            let mut folder: Vec<(String, Vec<u8>)> = paths.into_iter().map(|path| (path, Vec::new())).collect();
+            for at in wanted {
+                let (Some(file), Some((path, content))) = (files.get(at), folder.get_mut(at)) else { continue };
+                match JsFuture::from(file.array_buffer()).await {
+                    Ok(buffer) => *content = js_sys::Uint8Array::new(&buffer).to_vec(),
+                    Err(e) => return io.fail(&ctx, Some(openecraft_i18n::tr_fmt!("Cannot read {}: {}", path, web_files::text(e)))),
+                }
+            }
+            if let Ok(mut inbox) = io.inbox.lock() {
+                inbox.push(Loaded { purpose, name, bytes: Vec::new(), folder: Some(folder), handle: None });
+            }
+            ctx.request_repaint();
+        });
+    }
+
+    #[cfg(not(target_arch = "wasm32"))]
+    pub fn open_folder(&self, _ctx: &egui::Context, _purpose: K, _name: &str, _start: Option<Handle>, _select: impl Fn(&[String]) -> Vec<usize> + 'static) {}
+}
+
+/// The browser can hand over the files of a folder ([`FileIo::open_folder`]).
+pub fn can_open_folder() -> bool {
+    #[cfg(target_arch = "wasm32")]
+    {
+        let input = web_sys::window().and_then(|w| w.document()).and_then(|d| d.create_element("input").ok());
+        input.is_some_and(|input| js_sys::Reflect::has(&input, &"webkitdirectory".into()).unwrap_or(false))
+    }
+    #[cfg(not(target_arch = "wasm32"))]
+    false
 }
 
 impl<K> FileIo<K> {
@@ -89,12 +328,57 @@ impl<K> FileIo<K> {
         self.inbox.lock().ok()?.pop()
     }
 
+    /// Takes the message of an open that failed in the browser.
+    pub fn poll_failed(&self) -> Option<String> {
+        self.failed.lock().ok()?.pop()
+    }
+
+    /// An open failed (none: the user cancelled it).
+    #[cfg(target_arch = "wasm32")]
+    fn fail(&self, ctx: &egui::Context, message: Option<String>) {
+        if let (Some(message), Ok(mut failed)) = (message, self.failed.lock()) {
+            failed.push(message);
+            ctx.request_repaint();
+        }
+    }
+
+    /// Writes back to a file or folder the browser opened; the result comes from
+    /// [`FileIo::poll_written`].
+    pub fn write_back(&self, ctx: &egui::Context, handle: Handle, write: Write) {
+        #[cfg(target_arch = "wasm32")]
+        {
+            let (written, ctx) = (self.written.clone(), ctx.clone());
+            wasm_bindgen_futures::spawn_local(async move {
+                let result = match web_files::get(handle) {
+                    Some(target) => web_files::write(&target, write).await,
+                    None => Err(WriteError::Failed("the file is no longer open".to_string())),
+                };
+                if let Ok(mut written) = written.lock() {
+                    written.push((handle, result));
+                }
+                ctx.request_repaint();
+            });
+        }
+        #[cfg(not(target_arch = "wasm32"))]
+        {
+            let _ = (ctx, write);
+            if let Ok(mut written) = self.written.lock() {
+                written.push((handle, Err(WriteError::Failed("no file handles on the desktop".to_string()))));
+            }
+        }
+    }
+
+    /// Takes a write back that finished ([`FileIo::write_back`]).
+    pub fn poll_written(&self) -> Option<Written> {
+        self.written.lock().ok()?.pop()
+    }
+
     /// Reads a file by path, e.g. a project passed on the command line (desktop only).
     pub fn open_path(&self, path: &str, purpose: K) {
         match read_file(path) {
             Ok(bytes) => {
                 if let Ok(mut inbox) = self.inbox.lock() {
-                    inbox.push(Loaded { purpose, name: path.to_string(), bytes });
+                    inbox.push(Loaded { purpose, name: path.to_string(), bytes, folder: None, handle: None });
                 }
             }
             Err(e) => log::error!("Could not read {path}: {e}"),
@@ -370,6 +654,42 @@ pub fn site_legal() -> openecraft_parts::legal::LegalNotice {
         }
     }
     notice
+}
+
+/// The server a web page starts with: the address the user chose (stored), else the
+/// one its operator set ([`site_server`]). A stored built-in `default` was never chosen:
+/// it was saved before the operator set one.
+pub fn site_or_stored(site: Option<String>, stored: Option<String>, default: &str) -> Option<String> {
+    match stored {
+        Some(url) if site.is_some() && url.trim() == default => site,
+        Some(url) => Some(url),
+        None => site,
+    }
+}
+
+/// The address of a server the operator of this web page set (`partsServer` or
+/// `projectServer` of `window.OPENECRAFT_SITE` in `config.js`), resolved against the
+/// address of the page, so that `/parts` names the parts server of the same host;
+/// `None` when it is empty and on the desktop, which nobody hosts.
+pub fn site_server(name: &str) -> Option<String> {
+    #[cfg(target_arch = "wasm32")]
+    {
+        let window = web_sys::window()?;
+        let site = js_sys::Reflect::get(&window, &wasm_bindgen::JsValue::from_str("OPENECRAFT_SITE")).ok()?;
+        let value = js_sys::Reflect::get(&site, &wasm_bindgen::JsValue::from_str(name)).ok()?.as_string()?;
+        let value = value.trim();
+        if value.is_empty() {
+            return None;
+        }
+        let page = window.location().href().ok()?;
+        let url = web_sys::Url::new_with_base(value, &page).ok()?.href();
+        Some(url.trim_end_matches('/').to_string())
+    }
+    #[cfg(not(target_arch = "wasm32"))]
+    {
+        let _ = name;
+        None
+    }
 }
 
 /// A value an application stored with its settings: JSON. The desktop reads RON as
@@ -684,6 +1004,193 @@ impl Store {
 #[cfg(not(target_arch = "wasm32"))]
 fn data_dir(app: &str) -> std::path::PathBuf {
     openecraft_client::places::data_dir(app).unwrap_or_else(|| std::env::temp_dir().join(app).join("data"))
+}
+
+/// Files and folders opened with the File System Access API (Chromium browsers):
+/// the program keeps their handles and writes back to them.
+#[cfg(target_arch = "wasm32")]
+mod web_files {
+    use super::{changed_files, Handle, Write, WriteError};
+    use std::cell::RefCell;
+    use wasm_bindgen::prelude::*;
+    use wasm_bindgen_futures::JsFuture;
+
+    #[wasm_bindgen(inline_js = r#"
+export function can_pick() {
+  return typeof window.showOpenFilePicker === "function" && typeof window.showDirectoryPicker === "function";
+}
+export function pick_file(types) {
+  return window.showOpenFilePicker({ id: "openecraft-open", types }).then((handles) => handles[0]);
+}
+export function pick_folder(start) {
+  const options = { id: "openecraft-folder" };
+  if (start) options.startIn = start;
+  return window.showDirectoryPicker(options);
+}
+export function pick_files() {
+  return new Promise((resolve) => {
+    const input = document.createElement("input");
+    input.type = "file";
+    input.webkitdirectory = true;
+    input.style.display = "none";
+    const done = (files) => {
+      input.remove();
+      resolve(files);
+    };
+    input.addEventListener("change", () => done(Array.from(input.files || [])), { once: true });
+    input.addEventListener("cancel", () => done(null), { once: true });
+    document.body.appendChild(input);
+    input.click();
+  });
+}
+export async function read_handle(handle) {
+  const file = await handle.getFile();
+  return new Uint8Array(await file.arrayBuffer());
+}
+export async function list_folder(root) {
+  const out = [];
+  const walk = async (dir, prefix) => {
+    for await (const [name, entry] of dir.entries()) {
+      // Hidden files are skipped, but not the journal of a stopped save.
+      if (name.startsWith(".") && !(name === ".oecp-save" && entry.kind === "file")) continue;
+      if (entry.kind === "directory") await walk(entry, prefix + name + "/");
+      else out.push([prefix + name, entry]);
+    }
+  };
+  await walk(root, root.name + "/");
+  return out;
+}
+async function allowed(handle) {
+  if ((await handle.queryPermission({ mode: "readwrite" })) === "granted") return;
+  if ((await handle.requestPermission({ mode: "readwrite" })) !== "granted") throw new Error("the browser did not allow writing");
+}
+async function write_to(file, bytes) {
+  const out = await file.createWritable();
+  await out.write(bytes);
+  await out.close();
+}
+export async function write_file(handle, bytes) {
+  await allowed(handle);
+  await write_to(handle, bytes);
+}
+async function folder(root, parts, create) {
+  let dir = root;
+  for (const part of parts) dir = await dir.getDirectoryHandle(part, { create });
+  return dir;
+}
+export async function allow_folder(root) {
+  await allowed(root);
+}
+export async function read_paths(root, paths) {
+  const out = [];
+  for (const path of paths) {
+    const parts = path.split("/");
+    try {
+      const file = await (await folder(root, parts.slice(0, -1), false)).getFileHandle(parts[parts.length - 1]);
+      out.push(new Uint8Array(await (await file.getFile()).arrayBuffer()));
+    } catch (e) {
+      if (e.name !== "NotFoundError") throw e;
+      out.push(null);
+    }
+  }
+  return out;
+}
+export async function write_folder(root, paths, contents, removes) {
+  for (let i = 0; i < paths.length; i++) {
+    const parts = paths[i].split("/");
+    const dir = await folder(root, parts.slice(0, -1), true);
+    await write_to(await dir.getFileHandle(parts[parts.length - 1], { create: true }), contents[i]);
+  }
+  for (const path of removes) {
+    const parts = path.split("/");
+    try {
+      await (await folder(root, parts.slice(0, -1), false)).removeEntry(parts[parts.length - 1]);
+    } catch (e) {
+      if (e.name !== "NotFoundError") throw e;
+    }
+  }
+}
+"#)]
+    extern "C" {
+        pub fn can_pick() -> bool;
+        #[wasm_bindgen(catch)]
+        pub fn pick_file(types: &JsValue) -> Result<js_sys::Promise, JsValue>;
+        #[wasm_bindgen(catch)]
+        pub fn pick_folder(start: &JsValue) -> Result<js_sys::Promise, JsValue>;
+        pub fn pick_files() -> js_sys::Promise;
+        pub fn read_handle(handle: &JsValue) -> js_sys::Promise;
+        pub fn list_folder(root: &JsValue) -> js_sys::Promise;
+        fn write_file(handle: &JsValue, bytes: &js_sys::Uint8Array) -> js_sys::Promise;
+        fn allow_folder(root: &JsValue) -> js_sys::Promise;
+        fn read_paths(root: &JsValue, paths: &js_sys::Array) -> js_sys::Promise;
+        fn write_folder(root: &JsValue, paths: &js_sys::Array, contents: &js_sys::Array, removes: &js_sys::Array) -> js_sys::Promise;
+    }
+
+    thread_local! {
+        /// The handles the program was given, by [`Handle`]; released by [`keep_only`].
+        static HANDLES: RefCell<Vec<Option<JsValue>>> = const { RefCell::new(Vec::new()) };
+    }
+
+    pub fn keep(handle: JsValue) -> Handle {
+        HANDLES.with_borrow_mut(|handles| {
+            handles.push(Some(handle));
+            Handle(handles.len() - 1)
+        })
+    }
+
+    pub fn get(handle: Handle) -> Option<JsValue> {
+        HANDLES.with_borrow(|handles| handles.get(handle.0).cloned().flatten())
+    }
+
+    pub fn keep_only(keep: &[Handle]) {
+        HANDLES.with_borrow_mut(|handles| {
+            for (at, handle) in handles.iter_mut().enumerate() {
+                if !keep.contains(&Handle(at)) {
+                    *handle = None;
+                }
+            }
+        });
+    }
+
+    pub fn name(handle: &JsValue) -> String {
+        js_sys::Reflect::get(handle, &"name".into()).ok().and_then(|n| n.as_string()).unwrap_or_default()
+    }
+
+    pub fn text(error: JsValue) -> String {
+        js_sys::Reflect::get(&error, &"message".into()).ok().and_then(|m| m.as_string()).unwrap_or_else(|| format!("{error:?}"))
+    }
+
+    /// The message of a picker that failed; none when the user cancelled it.
+    pub fn failure(error: JsValue) -> Option<String> {
+        let name = js_sys::Reflect::get(&error, &"name".into()).ok().and_then(|n| n.as_string());
+        (name.as_deref() != Some("AbortError")).then(|| text(error))
+    }
+
+    pub async fn write(target: &JsValue, write: Write) -> Result<(), WriteError> {
+        let failed = |e: JsValue| WriteError::Failed(text(e));
+        let done = match &write {
+            Write::File(bytes) => write_file(target, &js_sys::Uint8Array::from(&bytes[..])),
+            Write::Folder { writes, removes, guards } => {
+                JsFuture::from(allow_folder(target)).await.map_err(failed)?;
+                // The files as they are now: none may have changed since they were read.
+                let wanted: js_sys::Array = guards.iter().map(|guard| JsValue::from(guard.path.as_str())).collect();
+                let now = js_sys::Array::from(&JsFuture::from(read_paths(target, &wanted)).await.map_err(failed)?);
+                let disk: Vec<(String, Option<Vec<u8>>)> = guards.iter().zip(now.iter()).map(|(guard, content)| (guard.path.clone(), (!content.is_null()).then(|| js_sys::Uint8Array::new(&content).to_vec()))).collect();
+                let changed = changed_files(&write, &disk);
+                if !changed.is_empty() {
+                    return Err(WriteError::Changed(changed));
+                }
+                let (paths, contents) = (js_sys::Array::new(), js_sys::Array::new());
+                for (path, bytes) in writes {
+                    paths.push(&path.into());
+                    contents.push(&js_sys::Uint8Array::from(&bytes[..]));
+                }
+                let gone: js_sys::Array = removes.iter().map(|path| JsValue::from(path.as_str())).collect();
+                write_folder(target, &paths, &contents, &gone)
+            }
+        };
+        JsFuture::from(done).await.map(|_| ()).map_err(failed)
+    }
 }
 
 /// The key-value store of [`Store`] in IndexedDB: one object store of byte arrays.

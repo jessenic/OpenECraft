@@ -62,7 +62,7 @@ Candidate issues to open first (they are suggestions, none exists yet):
   try `wasm-opt`, `twiggy` analysis, feature-gating heavy crates (STEP import, DWG) in
   the web build.
 - **[medium] A missing symbol set** – GB, GOST and JIS sets are partial
-  (`docs/eplan-gap-analysis.md`, section 7).
+  (`docs/roadmap/baseline.md`).
 
 ## Option 3: nothing else
 

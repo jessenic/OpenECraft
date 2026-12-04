@@ -7,13 +7,16 @@
 3D model	3D-model
 3D routing	3D-routering
 3D view	3D-weergave
+A motion named {} already exists	Er bestaat al een beweging met de naam {}
 A routing path needs {} points at least	Een routeringspad heeft minstens {} punten nodig
+A scenario named {} already exists	Er bestaat al een scenario met de naam {}
 A section cannot be moved into itself	Een sectie kan niet in zichzelf worden verplaatst
 Above	Boven
 Above {} V: no SELV or PELV	Boven {} V: geen SELV of PELV
 Access token	Toegangstoken
 Accessories	Toebehoren
 Accessory	Toebehoren
+Actuated	Bediend
 Add	Toevoegen
 Add a PDF of all pages	Een PDF van alle pagina's toevoegen
 Add an item	Punt toevoegen
@@ -29,6 +32,7 @@ Approve	Goedkeuren
 Approvers	Goedkeurders
 As with every website, the server that delivers this page receives the IP address of your device in order to answer.	Zoals bij elke website ontvangt de server die deze pagina levert het IP-adres van uw apparaat om te kunnen antwoorden.
 Aspect	Aspect
+At rest	In rust
 Automatic	Automatisch
 Automation	Automatisering
 Aux	Hulp
@@ -56,6 +60,7 @@ Cable tag, e.g. -W20	Kabelcode, bijv. -W20
 Cables	Kabels
 Cancel	Annuleren
 Cannot read {}: {}	Kan {} niet lezen: {}
+Cannot start {}: {}	Kan {} niet starten: {}
 Cannot write {}: {}	Kan {} niet schrijven: {}
 Catalog	Catalogus
 Catalog id	Catalogus-ID
@@ -80,6 +85,7 @@ Clearance top	Afstand boven
 Clearances	Afstanden
 Client	Opdrachtgever
 Close	Sluiten
+Cloudflare Access asks for a sign-in: use Sign in with Cloudflare Access	Cloudflare Access vraagt om aanmelding: gebruik Aanmelden met Cloudflare Access
 Code	Code
 Coding: {}	Codering: {}
 Coil voltage	Spoelspanning
@@ -103,6 +109,7 @@ Connections	Verbindingen
 Connector	Connector
 Contact voltage UB (V)	Aanraakspanning UB (V)
 Contactor	Magneetschakelaar
+Contacts bounce when they close	Contacten denderen bij het sluiten
 Content	Inhoud
 Control	Besturing
 Control voltage	Stuurspanning
@@ -383,6 +390,8 @@ No plug {}	Geen stekker {}
 No project is open: use open_project or new_project first	Er is geen project geopend: gebruik eerst open_project of new_project
 No protective measure of its own	Geen eigen beschermingsmaatregel
 No report block named {}	Geen rapportblok met de naam {}
+No report block {}	Geen rapportblok {}
+No scenario named {}	Geen scenario met de naam {}
 No segment {}	Geen segment {}
 No station {}	Geen station {}
 No such PV array	Geen dergelijk PV-veld
@@ -412,6 +421,8 @@ Number of down conductors (0: as many as the class needs for the walls)	Aantal a
 Number the sections 1, 2, 3 … on every level first	Eerst de secties op elk niveau nummeren met 1, 2, 3 …
 Numbers the device tags per structure and identifying letter in schematic order (page, column, top to bottom)	Nummert de apparaataanduidingen per structuur en kenletter in schemavolgorde (pagina, kolom, van boven naar beneden)
 OK	OK
+Off	Uit
+On	Aan
 Only rows containing this text	Alleen rijen die deze tekst bevatten
 OpenECraft	OpenECraft
 OpenECraft comes without warranty. Its calculations and checks support the planning; a qualified person has to verify the results against the standards and regulations that apply.	OpenECraft wordt zonder garantie geleverd. De berekeningen en controles ondersteunen het ontwerp; een gekwalificeerd persoon moet de resultaten toetsen aan de geldende normen en voorschriften.
@@ -449,6 +460,7 @@ Page {} is locked	Pagina {} is vergrendeld
 Page {} of {}	Pagina {} van {}
 Page {}: {}	Pagina {}: {}
 Pages	Pagina's
+Pages: names and ranges, e.g. 1-3, 5 (default: all pages)	Pagina's: namen en bereiken, bijv. 1-3, 5 (standaard: alle pagina's)
 Panel layout	Kastlay-out
 Parameter {} has the wrong type	Parameter {} heeft het verkeerde type
 Part	Artikel
@@ -487,6 +499,7 @@ Poles	Polen
 Ports	Poorten
 Position	Positie
 Position switch, proximity sensor	Positieschakelaar, naderingsschakelaar
+Position switches	Positieschakelaars
 Potential	Potentiaal
 Potential name	Potentiaalnaam
 Potential overview	Potentiaaloverzicht
@@ -599,6 +612,7 @@ Saved catalog {}	Catalogus {} opgeslagen
 Saved user {}	Gebruiker {} opgeslagen
 Saved {}	{} opgeslagen
 Scale	Schaal
+Scenarios	Scenario's
 Schematic	Schema
 Screw	Schroef
 Search	Zoeken
@@ -622,6 +636,8 @@ Show the logos of the catalogs	De logo's van de catalogi weergeven
 Show the row after the column	De rij na de kolom weergeven
 Side	Zijde
 Sign in	Aanmelden
+Sign in with Cloudflare Access	Aanmelden met Cloudflare Access
+Sign in with Cloudflare Access in the web browser…	Aanmelden met Cloudflare Access in de webbrowser…
 Sign out	Afmelden
 Sign the report	Rapport ondertekenen
 Signal lamp	Signaallamp
@@ -630,8 +646,10 @@ Signed	Ondertekend
 Signed by {} on {}	Ondertekend door {} op {}
 Signed in as {}	Aangemeld als {}
 Signed in as {} ({})	Aangemeld als {} ({})
+Signed in with Cloudflare Access	Aangemeld met Cloudflare Access
 Signed out	Afgemeld
 Signing in…	Aanmelden…
+Simulation	Simulatie
 Single-line / multi-line	Eenlijnig / meerlijnig
 Single-line diagram	Eenlijnschema
 Site	Terrein
@@ -650,7 +668,7 @@ State	Status
 Status	Status
 Stop	Stop
 String	String
-Strip	Strippen
+Strip	Klemmenstrook
 Structure	Structuur
 Subproject name	Naam van het deelproject
 Subsystem	Subsysteem
@@ -669,7 +687,6 @@ T-junction	T-stuk
 Table of contents	Inhoudsopgave
 Tables	Tabellen
 Tag	Aanduiding
-Technical characteristics	Technische kenmerken
 Technical data	Technische gegevens
 Terminal	Klem
 Terminal diagram	Klemmenplan
@@ -690,7 +707,9 @@ The identifier must not be empty	De aanduiding mag niet leeg zijn
 The long side of the modules along the rows	De lange zijde van de modules langs de rijen
 The macro needs a name	De macro heeft een naam nodig
 The page is released	De pagina is vrijgegeven
+The project changed: the simulation starts at rest again	Het project is gewijzigd: de simulatie begint weer in rust
 The project has no circuits fed from the mains	Het project heeft geen stroomkringen die door het net worden gevoed
+The sign-in was cancelled	De aanmelding is geannuleerd
 The template has no parameter {}	De sjabloon heeft geen parameter {}
 There is a connection symbol at this point already	Op dit punt is al een verbindingssymbool
 Thermal	Thermisch
@@ -712,6 +731,7 @@ Unexpected argument: {}	Onverwacht argument: {}
 Unit	Eenheid
 Unknown column: {}	Onbekende kolom: {}
 Unknown connector: {}	Onbekende connector: {}
+Unknown device: {}	Onbekend apparaat: {}
 Unknown enclosure system: {}	Onbekend behuizingssysteem: {}
 Unknown face: {}	Onbekend vlak: {}
 Unknown field: {}	Onbekend veld: {}
@@ -786,6 +806,7 @@ this is a folder	dit is een map
 yes	ja
 {} ({})	{} ({})
 {} already has a mounting plane {}	{} heeft al een montagevlak {}
+{} cannot be operated by hand	{} kan niet handmatig worden bediend
 {} circuits	{} stroomkringen
 {} does not stand on the floor: choose a part marked for floor mounting	{} staat niet op de vloer: kies een artikel dat voor vloermontage is gemarkeerd
 {} exists already	{} bestaat al

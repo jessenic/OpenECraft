@@ -102,3 +102,77 @@ fn the_worker_of_the_web_page_searches_with_the_module() {
     // The routings of the examples come with a release build of the page.
     assert!(read("Trunk.toml").contains("command_arguments = [\"run\", \"--release\", \"-p\", \"openecraft-core\", \"--example\", \"routings\"]"));
 }
+
+#[test]
+fn a_folder_picked_in_the_browser_opens_its_split_project() {
+    let prj = openecraft_core::sample::demo_project();
+    let mut files: Vec<(String, Vec<u8>)> = openecraft_core::storage::split(&prj).unwrap().into_iter()
+        .map(|(name, content)| (if name == openecraft_core::storage::INDEX { "plant/plant.oecp".into() } else { format!("plant/{name}") }, content))
+        .collect();
+    files.push(("plant/report.pdf".into(), b"%PDF".to_vec()));
+    let paths: Vec<String> = files.iter().map(|(path, _)| path.clone()).collect();
+    let wanted = folder_files("plant.oecp", &paths);
+    assert!(!wanted.contains(&(paths.len() - 1)), "other files are not read");
+    // Unread files come without content.
+    let read: Vec<(String, Vec<u8>)> = files.into_iter().enumerate().map(|(at, (path, content))| (path, if wanted.contains(&at) { content } else { Vec::new() })).collect();
+    assert_eq!(open_folder("plant.oecp", read).unwrap().0.pages.len(), prj.pages.len());
+    // Without a project only the index files would be read, and opening says why.
+    assert!(folder_files("plant.oecp", &["docs/a.txt".into()]).is_empty());
+    assert!(open_folder("plant.oecp", vec![("docs/a.txt".into(), Vec::new())]).unwrap_err().contains(".oecp"));
+}
+
+#[test]
+fn a_folder_opened_in_the_browser_is_saved_back_file_by_file() {
+    let prj = openecraft_core::sample::demo_project();
+    let files: Vec<(String, Vec<u8>)> = openecraft_core::storage::split(&prj).unwrap().into_iter()
+        .map(|(name, content)| (if name == openecraft_core::storage::INDEX { "repo/plant/plant.oecp".into() } else { format!("repo/plant/{name}") }, content))
+        .collect();
+    let handle = openecraft_ui::io::Handle::default();
+    let (opened, _, target) = open_folder_target("plant.oecp", files, handle).unwrap();
+    assert!(matches!(&target, WebTarget::Folder { dir, index, .. } if dir == "plant/" && index == "plant.oecp"));
+    // Unchanged: nothing to write.
+    let (write, _) = target.write(&opened, Vec::new).unwrap();
+    assert!(matches!(&write, Write::Folder { writes, removes, .. } if writes.is_empty() && removes.is_empty()));
+    let mut edited = opened.clone();
+    edited.info.description = "Saved back".into();
+    edited.pages.pop();
+    let (write, after) = target.write(&edited, Vec::new).unwrap();
+    let Write::Folder { writes, removes, guards } = &write else { panic!("a folder is written file by file") };
+    // The index under its own name, after the files it lists.
+    assert_eq!(writes.last().map(|(path, _)| path.as_str()), Some("plant/plant.oecp"));
+    assert!(writes.iter().all(|(path, _)| path.starts_with("plant/")) && !removes.is_empty() && removes.iter().all(|path| path.starts_with("plant/pages/")), "{removes:?}");
+    assert_eq!(after.unwrap(), openecraft_core::storage::split(&edited).unwrap());
+    // Every file written or removed is checked first, and the journal of a stopped save.
+    assert_eq!(guards[0], openecraft_ui::io::Guard { path: "plant/.oecp-save".into(), was: None });
+    assert!(writes.iter().map(|(path, _)| path).chain(removes).all(|path| guards.iter().any(|g| &g.path == path)));
+    let WebTarget::Folder { files: known, .. } = &target else { unreachable!() };
+    assert!(guards.iter().skip(1).all(|g| g.was.as_ref() == known.get(g.path.trim_start_matches("plant/").replace("plant.oecp", openecraft_core::storage::INDEX).as_str())));
+    // Another program changed a page the project removes, or left a stopped save.
+    let disk: Vec<(String, Option<Vec<u8>>)> = guards.iter().map(|g| (g.path.clone(), g.was.clone())).collect();
+    assert!(openecraft_ui::io::changed_files(&write, &disk).is_empty());
+    let mut pulled = disk.clone();
+    let page = removes[0].clone();
+    pulled.iter_mut().find(|(path, _)| *path == page).unwrap().1 = Some(b"{}".to_vec());
+    let changed = openecraft_ui::io::changed_files(&write, &pulled);
+    assert_eq!(changed, std::slice::from_ref(&page));
+    assert!(folder_changed("plant/", &changed).contains(page.trim_start_matches("plant/")));
+    assert!(!folder_changed("plant/", &changed).contains("plant/pages"), "names below the project folder");
+    assert_eq!(folder_changed("plant/", &["plant/.oecp-save".into()]), openecraft_core::storage::folder::save_stopped());
+    // A project file is written whole, an archive as an archive.
+    let file = WebTarget::File { handle, archive: false };
+    assert!(matches!(file.write(&edited, Vec::new).unwrap(), (Write::File(bytes), None) if bytes == edited.to_json().into_bytes()));
+    let archive = WebTarget::File { handle, archive: true };
+    assert!(matches!(archive.write(&edited, || b"PK".to_vec()).unwrap(), (Write::File(bytes), None) if bytes == b"PK"));
+}
+
+#[test]
+fn embedded_files_stay_when_a_folder_is_saved_back_from_the_browser() {
+    let old: Files = [("pages/a.json", b"a".to_vec()), ("files/x.pdf", b"x".to_vec())].into_iter().map(|(n, c)| (n.to_string(), c)).collect();
+    let new: Files = [("pages/a.json".to_string(), b"b".to_vec())].into_iter().collect();
+    let (write, after) = folder_write("", "p.oecp", &old, new);
+    let Write::Folder { writes, removes, guards } = write else { unreachable!() };
+    assert_eq!(writes, [("pages/a.json".to_string(), b"b".to_vec())]);
+    // A page another program added may use it.
+    assert!(removes.is_empty() && !guards.iter().any(|g| g.path.starts_with("files/")));
+    assert!(after.contains_key("files/x.pdf"), "known as before, so that the next save leaves it too");
+}

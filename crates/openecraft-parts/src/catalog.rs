@@ -521,6 +521,9 @@ Breaking capacity: 10 kA".into();
     p.tech_data = "Power loss: 9 W
 Utilisation category: gG
 Breaking capacity: 100 kA".into();
+    let p = c.add("GEN.AFDD-MCB-1PN-B16", "Arc fault detection device with circuit breaker 1P+N B16 (N not switched)", sd, "Arc fault detection device", "F", 98.0, (36.0, 90.0, 70.0, 0.22), &[(Breaker1, "1 2")]);
+    p.current = "16 A".into();
+    p.tech_data = "Characteristic: B\nBreaking capacity: 10 kA\nArc fault detection: yes".into();
     let p = c.add("GEN.SPD-T2-275", "Surge protective device type 2, 1P, 275 V AC, 20 kA", sd, "Surge protection", "F", 42.0, (18.0, 90.0, 68.0, 0.12), &[(SurgeProtection, "L PE")]);
     p.voltage = "275 V AC".into();
     let p = c.add("GEN.MS-3P-40A", "Main switch 3P 40 A, red / yellow handle, lockable", sd, "Main switch", "Q", 56.0, (48.0, 64.0, 85.0, 0.3), &[(Disconnector3, main3)]);
@@ -772,11 +775,18 @@ Breaking capacity: 100 kA".into();
     p.tech_data = "End bracket: GEN.EB-35\nEnd plate: GEN.TB-END\nJumper: GEN.JMP-2.5-2, GEN.JMP-2.5-3, GEN.JMP-2.5-10".into();
     p.accessories = vec!["GEN.TB-END".into(), "GEN.EB-35".into(), "GEN.JMP-2.5-2".into(), "GEN.JMP-2.5-3".into(), "GEN.JMP-2.5-10".into()];
     let p = c.add("GEN.TB-PE-2.5", "Protective earth terminal 2.5 mm², green-yellow", "Terminals", "PE terminal", "X", 1.8, (5.2, 48.5, 29.3, 0.01), &[(Terminal, "")]);
-    p.tech_data = "Terminal type: PE\nEnd bracket: GEN.EB-35\nEnd plate: GEN.TB-END".into();
-    p.accessories = vec!["GEN.TB-END".into(), "GEN.EB-35".into()];
+    p.tech_data = "Terminal type: PE\nEnd bracket: GEN.EB-35\nEnd plate: GEN.TB-END\nBusbar: GEN.TB-BUSBAR-10X3".into();
+    p.accessories = vec!["GEN.TB-END".into(), "GEN.EB-35".into(), "GEN.TB-BUSBAR-10X3".into()];
+    let p = c.add("GEN.TB-INST-3L-2.5", "Installation terminal 2.5 mm², three levels L / N / PE (one designation, PE contacting the rail)", "Terminals", "Installation terminal", "X", 4.6, (5.2, 75.0, 52.0, 0.02), &[(Terminal, "")]);
+    p.tech_data = "Levels: 3\nEnd bracket: GEN.EB-35\nEnd plate: GEN.TB-END\nJumper: GEN.JMP-2.5-2, GEN.JMP-2.5-3, GEN.JMP-2.5-10".into();
+    p.accessories = vec!["GEN.TB-END".into(), "GEN.EB-35".into(), "GEN.JMP-2.5-2".into(), "GEN.JMP-2.5-3".into(), "GEN.JMP-2.5-10".into()];
     let p = c.add("GEN.TB-N-2.5", "Neutral terminal 2.5 mm², blue", "Terminals", "N terminal", "X", 1.0, (5.2, 48.6, 29.3, 0.006), &[(Terminal, "")]);
-    p.tech_data = "Terminal type: N\nEnd bracket: GEN.EB-35\nEnd plate: GEN.TB-END".into();
-    p.accessories = vec!["GEN.TB-END".into(), "GEN.EB-35".into()];
+    p.tech_data = "Terminal type: N\nEnd bracket: GEN.EB-35\nEnd plate: GEN.TB-END\nBusbar: GEN.TB-BUSBAR-10X3".into();
+    p.accessories = vec!["GEN.TB-END".into(), "GEN.EB-35".into(), "GEN.TB-BUSBAR-10X3".into()];
+    // The busbar N terminals sit on in a distribution board, cut to length.
+    let p = c.add("GEN.TB-BUSBAR-10X3", "Busbar Cu 10 x 3 mm for N and PE terminals, cut to length", "Terminals", "Terminal busbar", "", 9.5, (1000.0, 10.0, 3.0, 0.27), &[]);
+    p.quantity_unit = "m".into();
+    p.mounting.clear();
     let p = c.add("GEN.TB-DISC-4", "Disconnect terminal 4 mm², knife disconnect, grey", "Terminals", "Disconnect terminal", "X", 2.6, (6.2, 60.0, 42.0, 0.01), &[(Terminal, "")]);
     p.tech_data = "Terminal type: Disconnect\nEnd bracket: GEN.EB-35".into();
     p.accessories = vec!["GEN.EB-35".into()];

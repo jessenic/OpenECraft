@@ -83,6 +83,9 @@ Check flap	Kontraspjæld
 Chimney	Skorsten
 Choose logo…	Vælg logo…
 Closed	Lukket
+Cloudflare Access did not issue a token ({})	Cloudflare Access udstedte ikke et token ({})
+Cloudflare Access did not register OpenECraft ({})	Cloudflare Access registrerede ikke OpenECraft ({})
+Cloudflare Access refused the sign-in: {}	Cloudflare Access afviste login: {}
 Compact	Komprimer
 Compact database	Komprimer database
 Compact database…	Komprimer database…
@@ -482,11 +485,13 @@ Sign out everywhere	Log af overalt
 Sign out {} on all devices?	Log {} af på alle enheder?
 Sign-in needed to read	Login kræves for at læse
 Sign-in needed to view	Login kræves for at se
+Sign-in with Cloudflare Access is not available on this system	Login med Cloudflare Access er ikke tilgængelig på dette system
 Signal device	Signalenhed
 Signal device, acoustic	Signalenhed, akustisk
 Signal device, optical	Signalenhed, optisk
 Signature	Underskrift
 Signed in	Logget på
+Signed in with Cloudflare Access. You can close this window and go back to OpenECraft.	Logget ind med Cloudflare Access. Du kan lukke dette vindue og gå tilbage til OpenECraft.
 Silencers	Lyddæmpere
 Silo	Silo
 Single-phase motor	Enfasemotor
@@ -528,6 +533,8 @@ The ZIP archive is no enclosure package: it has no bill of materials (bill-of-ma
 The access settings would leave nobody who manages users	Med disse adgangsindstillinger ville ingen kunne administrere brugere
 The access token is only needed for changes; it is not stored.	Adgangstokenet er kun nødvendigt for ændringer; det gemmes ikke.
 The address must start with ldap:// or ldaps://	Adressen skal begynde med ldap:// eller ldaps://
+The answer does not belong to this sign-in	Svaret hører ikke til dette login
+The answer of the sign-in has no code	Svaret fra login har ingen kode
 The bill of materials of the enclosure package lists no parts	Kapslingspakkens stykliste indeholder ingen artikler
 The catalogs with their manufacturer, version and description.	Katalogerne med producent, version og beskrivelse.
 The checksum of {} does not match: the download is damaged	Kontrolsummen for {} passer ikke: overførslen er beskadiget
@@ -553,9 +560,15 @@ The roles given here apply to this project; deny takes the rights of the role aw
 The roles, the grants, the groups and the access without sign-in, with the version of the server. Restoring replaces the roles and grants and adds the groups; the directories stay as set up on the server.	Rollerne, tildelingerne, grupperne og adgangen uden login, med serverens version. Gendannelse erstatter rollerne og tildelingerne og tilføjer grupperne; katalogtjenesterne forbliver som opsat på serveren.
 The server cannot be reached	Serveren kan ikke nås
 The server keeps the last {} ended sessions.	Serveren gemmer de seneste {} afsluttede sessioner.
+The server offers no sign-in with Cloudflare Access ({})	Serveren tilbyder ikke login med Cloudflare Access ({})
 The server records who changed a part and when (the history of the part).	Serveren registrerer, hvem der har ændret en artikel og hvornår (artiklens historik).
 The server records who works on which project and when: the open sessions, the locked pages and the latest ended sessions with their saves. The other users of a project see who has locked a page; administrators see the sessions.	Serveren registrerer, hvem der arbejder på hvilket projekt og hvornår: de åbne sessioner, de låste sider og de senest afsluttede sessioner med deres lagringer. De andre brugere af et projekt kan se, hvem der har låst en side; administratorer kan se sessionerne.
 The server sent no text	Serveren sendte ingen tekst
+The sign-in in the web browser was not finished in time	Login i webbrowseren blev ikke afsluttet i tide
+The sign-in server of Cloudflare Access does not register clients	Loginserveren for Cloudflare Access registrerer ikke klienter
+The sign-in server of Cloudflare Access does not support PKCE (S256)	Loginserveren for Cloudflare Access understøtter ikke PKCE (S256)
+The sign-in server of Cloudflare Access names an address that is not https: {}	Loginserveren for Cloudflare Access angiver en adresse, der ikke er https: {}
+The sign-in with Cloudflare Access cannot be saved for this server	Login med Cloudflare Access kan ikke gemmes for denne server
 The test failed	Testen mislykkedes
 The test succeeded	Testen lykkedes
 The upload is finished	Uploaden er fuldført

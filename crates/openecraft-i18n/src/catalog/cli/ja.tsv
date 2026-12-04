@@ -31,6 +31,7 @@ Changes project properties in many project files at once (fields name, descripti
 Changes the number of a part on the parts server	部品サーバー上の部品の番号を変更します
 Check scheme file (JSON)	チェックスキームファイル (JSON)
 Check-in comment	チェックインのコメント
+Cloudflare Access is only in front of an OpenECraft parts server	Cloudflare Access は OpenECraft 部品サーバーの前にのみあります
 Column mapping {field code: column name} (added to the profile's)	列マッピング {フィールドコード: 列名} (プロファイルのマッピングに追加)
 Comment stored in the archive	アーカイブに保存するコメント
 Compares the project parts with the parts server: newer versions, phase-out, discontinued and removed parts	プロジェクト部品を部品サーバーと比較します: 新しいバージョン、生産終了予定、生産終了、削除された部品
@@ -59,6 +60,7 @@ Discard unsaved changes of the open project	開いているプロジェクトの
 Downloads a file of a part from the parts server	部品のファイルを部品サーバーからダウンロードします
 Downloads a file version from the vault	ファイルバージョンを Vault からダウンロードします
 Embeds a file (PDF, Office document, image …) as a document page; the PDF export attaches it to the page	ファイル (PDF、Office ドキュメント、画像 …) をドキュメントページとして埋め込みます。PDF エクスポートでページに添付されます
+Ends the running simulation	実行中のシミュレーションを終了します
 Error: {}	エラー: {}
 Export name as shown by list_exports, e.g. pdf or step	list_exports で表示されるエクスポート名 (例: pdf、step)
 Exports all parts of the parts server as CSV or EPLAN parts XML	部品サーバーのすべての部品を CSV または EPLAN 部品 XML としてエクスポートします
@@ -147,6 +149,7 @@ No importer named {} (importers: {})	{} という名前のインポーターは�
 No importer reads {} (importers: {})	{} を読み取れるインポーターがありません (インポーター: {})
 No profile named {}	{} という名前のプロファイルはありません
 No role {} defined	ロール {} は定義されていません
+No simulation is running: simulation_step starts one	実行中のシミュレーションがありません: simulation_step で開始します
 No templates folder: pass --templates <folder> or set OPENECRAFT_TEMPLATES	テンプレートフォルダーがありません: --templates <フォルダー> を指定するか OPENECRAFT_TEMPLATES を設定してください
 Not a valid catalog: {}	有効なカタログではありません: {}
 Not a valid part: {}	有効な部品ではありません: {}
@@ -157,6 +160,7 @@ Only show the changes, write nothing	変更内容を表示するだけで書き�
 Only the pages of this report block; default all report pages	このレポートブロックのページのみ。既定はすべてのレポートページ
 Only the projects that match these search terms	これらの検索条件に一致するプロジェクトのみ
 Only this block	このブロックのみ
+Only this device	このデバイスのみ
 Only this further variant (default: the whole macro)	この追加バリアントのみ (既定: マクロ全体)
 Open (true) or close (false) the registration	登録の受け付けを開始 (true) または停止 (false)
 Open the template itself to change it: placeholders, parameters and page conditions stay (save_project_template saves it)	テンプレート自体を開いて変更します: プレースホルダー、パラメーター、ページ条件は保持されます (save_project_template で保存)
@@ -181,6 +185,7 @@ Pass files or a folder	ファイルまたはフォルダーを指定してくだ
 Password (needed for new users; empty keeps the current one)	パスワード (新規ユーザーには必須。空欄の場合は現在のパスワードを維持)
 Password of the Vault user	Vault ユーザーのパスワード
 Password of the user	ユーザーのパスワード
+Plays steps on the simulation of the open project and returns what they found and the state after them. The first call starts the simulation at rest, every further one goes on where the last one ended; changes of the project show when it starts anew	開いているプロジェクトのシミュレーションでステップを実行し、その結果と実行後の状態を返します。最初の呼び出しでシミュレーションを初期状態から開始し、以降の呼び出しは前回の終了時点から続行します。プロジェクトの変更は、シミュレーションを新たに開始したときに反映されます
 Product top group: Electrical, Fluid, Mechanics or Process	製品トップグループ: Electrical、Fluid、Mechanics または Process
 Profile whose column mapping is used	列マッピングを使用するプロファイル
 Project database file (JSON)	プロジェクトデータベースファイル (JSON)
@@ -202,6 +207,7 @@ Remove the grants of the user or group (only of this role and scope, if given)	�
 Remove the parts assigned so far	これまでに割り当てた部品を削除
 Removes a file from a part on the parts server	部品サーバー上の部品からファイルを削除します
 Removes a macro, or one of its further variants, from a macro library file	マクロ、またはその追加バリアントの 1 つをマクロライブラリファイルから削除します
+Removes the sign-in with Cloudflare Access saved for the parts server	部品サーバー用に保存された Cloudflare Access サインインを削除します
 Replace a template of the same name	同じ名前のテンプレートを置き換える
 Replace the file at path if it exists	path のファイルが存在する場合は置き換える
 Replace the project parts by their newer server versions	プロジェクト部品をサーバーの新しいバージョンに置き換える
@@ -234,6 +240,9 @@ Shows the manifest of a project archive	プロジェクトアーカイブのマ�
 Shows the project properties, file, number of pages and devices and the check result	プロジェクトプロパティ、ファイル、ページ数、デバイス数、チェック結果を表示します
 Shows the roles, grants and directories of the parts server, optionally setting the role of anonymous requests (administrators only)	部品サーバーのロール、付与、ディレクトリを表示し、必要に応じて匿名リクエストのロールを設定します (管理者のみ)
 Shows whether users may register themselves on the parts server (as readers), optionally opening or closing the registration (administrators only)	ユーザーが部品サーバーに自分で登録できるか (閲覧者として) を表示し、必要に応じて登録の受け付けを開始または停止します (管理者のみ)
+Sign in in the web browser: {}	Web ブラウザーでサインインしてください: {}
+Signs in to the parts server behind Cloudflare Access in the web browser (managed OAuth) and saves the sign-in for this Windows user; OpenECraft, the command line and MCP use it	Web ブラウザーで Cloudflare Access の背後にある部品サーバーにサインインし (マネージド OAuth)、この Windows ユーザーのサインインを保存します。OpenECraft、コマンド ライン、MCP が使用します
+Start anew at rest before the steps	ステップの前に初期状態から新たに開始する
 Start from a project template (list_project_templates: the bundled ones such as Machine or Motor starter direct on line, and those of the templates folder) or a template file	プロジェクトテンプレート (list_project_templates: 「機械」や「モーター始動器 (直入れ始動)」などの組み込みのものと、テンプレートフォルダーのもの) またはテンプレートファイルから開始します
 Start from a project template: a built-in one (Machine, Distribution board (IEC 61439), Empty (IEC 60204-1)) or a project file	プロジェクトテンプレートから開始します: 組み込みテンプレート (Machine、Distribution board (IEC 61439)、Empty (IEC 60204-1)) またはプロジェクトファイル
 Start from an example project (names: list_examples)	サンプルプロジェクトから開始（名前：list_examples）
@@ -259,6 +268,7 @@ The part number must not be empty	部品番号は空にできません
 The parts server has no form library yet	部品サーバーにはまだフォームライブラリがありません
 The project has no file yet: pass a path	プロジェクトにはまだファイルがありません: パスを指定してください
 The project has no title blocks, report schemes or plot frames of its own	プロジェクトに独自の表題欄、レポートスキーム、図枠はありません
+The state of the running simulation: devices with voltage, current and power, potentials and the changes of state so far	実行中のシミュレーションの状態: デバイス (電圧、電流、電力)、電位、これまでの状態変化
 This command needs a project: --project <file>	このコマンドにはプロジェクトが必要です: --project <ファイル>
 Title block of the project (list_title_blocks)	プロジェクトの表題欄（list_title_blocks）
 Top edge in mm from the top of the title block area	上端。表題欄領域の上端からの mm
@@ -302,3 +312,4 @@ undo and redo work in an MCP session only: the command line opens the project an
 user or group	user または group
 {} is an archive and stays unchanged: save the project as a project file (save_project --path <file>.oec) or convert the archive (convert_project)	{} はアーカイブのため変更されません: プロジェクトをプロジェクトファイルとして保存する (save_project --path <file>.oec) か、アーカイブを変換してください (convert_project)
 {} is an archive: pass a path to save the project as a project file	{} はアーカイブです: プロジェクトをプロジェクトファイルとして保存するにはパスを指定してください
+{} is not a device of the circuit	{} は回路のデバイスではありません

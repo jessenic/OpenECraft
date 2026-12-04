@@ -32,6 +32,7 @@ Changes project properties in many project files at once (fields name, descripti
 Changes the number of a part on the parts server	Parça sunucusundaki bir parçanın numarasını değiştirir
 Check scheme file (JSON)	Kontrol şeması dosyası (JSON)
 Check-in comment	İade açıklaması
+Cloudflare Access is only in front of an OpenECraft parts server	Cloudflare Access yalnızca bir OpenECraft parça sunucusunun önünde bulunur
 Column mapping {field code: column name} (added to the profile's)	Sütun eşlemesi {alan kodu: sütun adı} (profilinkine eklenir)
 Comment stored in the archive	Arşivde saklanan yorum
 Compares the project parts with the parts server: newer versions, phase-out, discontinued and removed parts	Proje parçalarını parça sunucusuyla karşılaştırır: daha yeni sürümler, üretimden kalkan, üretimi durdurulan ve kaldırılan parçalar
@@ -60,6 +61,7 @@ Discard unsaved changes of the open project	Açık projenin kaydedilmemiş deği
 Downloads a file of a part from the parts server	Bir parçanın dosyasını parça sunucusundan indirir
 Downloads a file version from the vault	Kasadan bir dosya sürümünü indirir
 Embeds a file (PDF, Office document, image …) as a document page; the PDF export attaches it to the page	Bir dosyayı (PDF, Office belgesi, görüntü …) belge sayfası olarak gömer; PDF dışa aktarımı dosyayı sayfaya ekler
+Ends the running simulation	Çalışan simülasyonu sonlandırır
 Error: {}	Hata: {}
 Export name as shown by list_exports, e.g. pdf or step	list_exports tarafından gösterilen dışa aktarım adı, ör. pdf veya step
 Exports all parts of the parts server as CSV or EPLAN parts XML	Parça sunucusunun tüm parçalarını CSV veya EPLAN parça XML'i olarak dışa aktarır
@@ -152,6 +154,7 @@ No importer named {} (importers: {})	{} adında içe aktarıcı yok (içe aktar�
 No importer reads {} (importers: {})	Hiçbir içe aktarıcı {} dosyasını okumuyor (içe aktarıcılar: {})
 No profile named {}	{} adlı profil yok
 No role {} defined	{} rolü tanımlanmamış
+No simulation is running: simulation_step starts one	Çalışan simülasyon yok: simulation_step bir tane başlatır
 No templates folder: pass --templates <folder> or set OPENECRAFT_TEMPLATES	Şablon klasörü yok: --templates <klasör> verin veya OPENECRAFT_TEMPLATES ayarlayın
 Not a valid catalog: {}	Geçerli bir katalog değil: {}
 Not a valid part: {}	Geçerli bir parça değil: {}
@@ -162,6 +165,7 @@ Only show the changes, write nothing	Yalnızca değişiklikleri göster, hiçbir
 Only the pages of this report block; default all report pages	Yalnızca bu rapor bloğunun sayfaları; varsayılan tüm rapor sayfaları
 Only the projects that match these search terms	Yalnızca bu arama terimleriyle eşleşen projeler
 Only this block	Yalnızca bu blok
+Only this device	Yalnızca bu cihaz
 Only this further variant (default: the whole macro)	Yalnızca bu ek varyant (varsayılan: makronun tamamı)
 Open (true) or close (false) the registration	Kaydı aç (true) veya kapat (false)
 Open the template itself to change it: placeholders, parameters and page conditions stay (save_project_template saves it)	Değiştirmek için şablonun kendisini açın: yer tutucular, parametreler ve sayfa koşulları korunur (save_project_template onu kaydeder)
@@ -187,6 +191,7 @@ Password (needed for new users; empty keeps the current one)	Parola (yeni kullan
 Password of the Vault user	Vault kullanıcısının parolası
 Password of the user	Kullanıcının parolası
 Path of the file in the project (%P of git): its name says how it is merged	Dosyanın projedeki yolu (git %P): adı nasıl birleştirileceğini belirler
+Plays steps on the simulation of the open project and returns what they found and the state after them. The first call starts the simulation at rest, every further one goes on where the last one ended; changes of the project show when it starts anew	Açık projenin simülasyonunda adımları oynatır ve bunların sonuçlarını ve sonraki durumu döndürür. İlk çağrı simülasyonu durağan durumda başlatır, sonraki her çağrı bir öncekinin bittiği yerden devam eder; projedeki değişiklikler simülasyon yeniden başladığında görünür
 Product top group: Electrical, Fluid, Mechanics or Process	Ürün ana grubu: Electrical, Fluid, Mechanics veya Process
 Profile whose column mapping is used	Sütun eşlemesi kullanılan profil
 Project database file (JSON)	Proje veritabanı dosyası (JSON)
@@ -209,6 +214,7 @@ Remove the grants of the user or group (only of this role and scope, if given)	K
 Remove the parts assigned so far	Şimdiye kadar atanan parçaları kaldır
 Removes a file from a part on the parts server	Parça sunucusundaki bir parçadan dosyayı kaldırır
 Removes a macro, or one of its further variants, from a macro library file	Bir makroyu veya ek varyantlarından birini bir makro kütüphanesi dosyasından kaldırır
+Removes the sign-in with Cloudflare Access saved for the parts server	Parça sunucusu için kaydedilen Cloudflare Access oturumunu kaldırır
 Replace a template of the same name	Aynı adlı bir şablonun üzerine yaz
 Replace the file at path if it exists	path konumundaki dosya varsa değiştir
 Replace the project parts by their newer server versions	Proje parçalarını daha yeni sunucu sürümleriyle değiştir
@@ -241,6 +247,9 @@ Shows the manifest of a project archive	Bir proje arşivinin manifestosunu göst
 Shows the project properties, file, number of pages and devices and the check result	Proje özelliklerini, dosyayı, sayfa ve cihaz sayısını ve kontrol sonucunu gösterir
 Shows the roles, grants and directories of the parts server, optionally setting the role of anonymous requests (administrators only)	Parça sunucusunun rollerini, yetki atamalarını ve dizin hizmetlerini gösterir, isteğe bağlı olarak anonim isteklerin rolünü ayarlar (yalnızca yöneticiler)
 Shows whether users may register themselves on the parts server (as readers), optionally opening or closing the registration (administrators only)	Kullanıcıların parça sunucusuna kendilerinin kayıt olup olamayacağını (okuyucu olarak) gösterir, isteğe bağlı olarak kaydı açar veya kapatır (yalnızca yöneticiler)
+Sign in in the web browser: {}	Web tarayıcısında oturum açın: {}
+Signs in to the parts server behind Cloudflare Access in the web browser (managed OAuth) and saves the sign-in for this Windows user; OpenECraft, the command line and MCP use it	Web tarayıcısında Cloudflare Access arkasındaki parça sunucusunda oturum açar (yönetilen OAuth) ve oturumu bu Windows kullanıcısı için kaydeder; OpenECraft, komut satırı ve MCP bunu kullanır
+Start anew at rest before the steps	Adımlardan önce durağan durumda yeniden başlat
 Start from a project template (list_project_templates: the bundled ones such as Machine or Motor starter direct on line, and those of the templates folder) or a template file	Bir proje şablonuyla (list_project_templates: Machine veya Motor starter direct on line gibi birlikte gelenler ve şablon klasöründekiler) veya bir şablon dosyasıyla başlayın
 Start from a project template: a built-in one (Machine, Distribution board (IEC 61439), Empty (IEC 60204-1)) or a project file	Bir proje şablonuyla başlayın: yerleşik bir şablon (Machine, Distribution board (IEC 61439), Empty (IEC 60204-1)) veya bir proje dosyası
 Start from an example project (names: list_examples)	Bir örnek projeden başla (adlar: list_examples)
@@ -266,6 +275,7 @@ The part number must not be empty	Parça numarası boş olamaz
 The parts server has no form library yet	Parça sunucusunda henüz form kütüphanesi yok
 The project has no file yet: pass a path	Projenin henüz dosyası yok: bir yol verin
 The project has no title blocks, report schemes or plot frames of its own	Projenin kendi antetleri, rapor şemaları veya çizim çerçeveleri yok
+The state of the running simulation: devices with voltage, current and power, potentials and the changes of state so far	Çalışan simülasyonun durumu: gerilim, akım ve güçleriyle cihazlar, potansiyeller ve şimdiye kadarki durum değişiklikleri
 This command needs a project: --project <file>	Bu komut bir proje gerektirir: --project <dosya>
 Title block of the project (list_title_blocks)	Projenin antedi (list_title_blocks)
 Top edge in mm from the top of the title block area	Antet alanının üstünden mm cinsinden üst kenar
@@ -309,4 +319,5 @@ undo and redo work in an MCP session only: the command line opens the project an
 user or group	user veya group
 {} is an archive and stays unchanged: save the project as a project file (save_project --path <file>.oec) or convert the archive (convert_project)	{} bir arşiv ve değişmeden kalır: projeyi proje dosyası olarak kaydedin (save_project --path <file>.oec) veya arşivi dönüştürün (convert_project)
 {} is an archive: pass a path to save the project as a project file	{} bir arşiv: projeyi proje dosyası olarak kaydetmek için bir yol belirtin
+{} is not a device of the circuit	{} devrenin bir cihazı değil
 {}: {} conflicts, the values of this side were kept: {}	{}: {} çakışma, bu tarafın değerleri korundu: {}

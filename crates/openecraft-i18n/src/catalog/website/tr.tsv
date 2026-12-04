@@ -52,6 +52,7 @@ Choose a file first	Önce bir dosya seçin
 Circuit diagram	Devre şeması
 Circuits as a single-line diagram	Tek hat şeması olarak devreler
 Classes of objects and their letter codes	Nesne sınıfları ve harf kodları
+Click a push button or a switch, on the page or in the list. A scenario plays its steps and tells whether the circuit did what it expects.	Sayfada veya listede bir butona ya da anahtara tıklayın. Bir senaryo adımlarını oynatır ve devrenin beklediğini yapıp yapmadığını söyler.
 Click to explore the panel	Panoyu keşfetmek için tıklayın
 Click to work in the editor	Düzenleyicide çalışmak için tıklayın
 Climate of the enclosure	Pano iklimi
@@ -387,6 +388,8 @@ Short guides for common tasks in OpenECraft: terminal diagram, wire list, bill o
 Short guides for the documents a control cabinet needs. Each opens the live demo at the step it describes, so you can try it before you install anything.	Bir kumanda panosunun ihtiyaç duyduğu belgeler için kısa kılavuzlar. Her biri canlı demoyu anlattığı adımda açar; böylece herhangi bir şey kurmadan önce deneyebilirsiniz.
 Short guides: terminal diagram, wire list, bill of materials, DXF and DWG export.	Kısa kılavuzlar: klemens şeması, tel listesi, malzeme listesi, DXF ve DWG dışa aktarımı.
 Sign	İşaret
+Simulate	Simüle et
+Simulate runs the circuit: press its push buttons and watch relays, lamps, the motor and the PLC react.	Simülasyon devreyi çalıştırır: butonlara basın ve rölelerin, lambaların, motorun ve PLC'nin tepkisini izleyin.
 Single functions of OpenECraft for a value or a file of your own. They run in your browser with the code of the editor: nothing is uploaded, and nothing needs an account.	Kendi değeriniz veya dosyanız için OpenECraft'ın tekil işlevleri. Düzenleyicinin koduyla tarayıcınızda çalışırlar: hiçbir şey yüklenmez ve hiçbiri hesap gerektirmez.
 Single-phase or DC	Tek fazlı veya DC
 Size of the drawing	Çizimin boyutu

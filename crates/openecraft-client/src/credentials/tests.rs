@@ -100,3 +100,54 @@ fn optional_save_failure_does_not_invalidate_a_working_connection() {
     let (_, warning) = remember_verified(Ok(ServerInfo::default()), None, &store).unwrap();
     assert!(warning.is_none());
 }
+
+#[derive(Default)]
+struct SignInStore(RefCell<HashMap<String, String>>);
+impl CredentialStore for SignInStore {
+    fn load(&self, _: &str) -> Result<Option<String>, CredentialError> { Ok(None) }
+    fn save(&self, _: &str, _: &str) -> Result<bool, CredentialError> { Ok(false) }
+    fn forget(&self, _: &str) -> Result<bool, CredentialError> { Ok(false) }
+    fn load_sign_in(&self, url: &str) -> Result<Option<String>, CredentialError> {
+        Ok(sign_in_target(url).and_then(|key| self.0.borrow().get(&key).cloned()))
+    }
+    fn save_sign_in(&self, url: &str, token: &str) -> Result<bool, CredentialError> {
+        Ok(sign_in_target(url).map(|key| self.0.borrow_mut().insert(key, token.into())).is_some())
+    }
+    fn forget_sign_in(&self, url: &str) -> Result<bool, CredentialError> {
+        Ok(sign_in_target(url).and_then(|key| self.0.borrow_mut().remove(&key)).is_some())
+    }
+}
+
+#[test]
+fn a_saved_parts_server_sign_in_is_used_when_no_token_is_given() {
+    let store = SignInStore::default();
+    let url = "http://parts.example:8090";
+    store.save_sign_in(url, "session-1").unwrap();
+    assert_eq!(token(connection_with_store(PortalKind::OpenECraft, url, "", &store).unwrap()), "session-1");
+    assert_eq!(token(connection_with_store(PortalKind::OpenECraft, "http://PARTS.example:8090/", "", &store).unwrap()), "session-1", "same server");
+    assert_eq!(token(connection_with_store(PortalKind::OpenECraft, url, "explicit", &store).unwrap()), "explicit", "explicit tokens win");
+    assert_eq!(token(connection_with_store(PortalKind::OpenECraft, "https://parts.example:8090", "", &store).unwrap()), "", "HTTPS is another server");
+    assert_eq!(token(connection_with_store(PortalKind::Eplan, url, "", &store).unwrap()), "", "not an EPLAN PAT");
+    store.forget_sign_in(url).unwrap();
+    assert_eq!(token(connection_with_store(PortalKind::OpenECraft, url, "", &store).unwrap()), "");
+}
+
+#[test]
+fn sign_ins_are_kept_apart_from_pats() {
+    assert_ne!(sign_in_target("https://dataportal.eplan.com/api"), target_name("https://dataportal.eplan.com/api"));
+    assert!(sign_in_target("http://srv:8090/parts").unwrap().starts_with("OpenECraft/PartsServer/SignIn/v1/http/srv/8090/"));
+    assert_eq!(sign_in_target("http://srv:8090?x"), None);
+    assert_eq!(sign_in_target("ftp://srv"), None);
+    assert!(!valid_token("with space") && valid_token("abc.DEF-1"));
+}
+
+#[cfg(windows)]
+#[test]
+fn windows_sign_in_roundtrip_uses_a_unique_dummy_entry_and_removes_it() {
+    let url = format!("http://openecraft-test-{}.invalid:8090", std::process::id());
+    let store = SystemCredentialStore;
+    assert!(store.save_sign_in(&url, "dummy-session").unwrap());
+    assert_eq!(store.load_sign_in(&url).unwrap().as_deref(), Some("dummy-session"));
+    assert!(store.forget_sign_in(&url).unwrap());
+    assert_eq!(store.load_sign_in(&url).unwrap(), None);
+}

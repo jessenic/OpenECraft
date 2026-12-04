@@ -32,6 +32,7 @@ Changes project properties in many project files at once (fields name, descripti
 Changes the number of a part on the parts server	Ændrer nummeret på en artikel på artikelserveren
 Check scheme file (JSON)	Kontrolskemafil (JSON)
 Check-in comment	Kommentar til indtjekning
+Cloudflare Access is only in front of an OpenECraft parts server	Cloudflare Access står kun foran en OpenECraft-artikelserver
 Column mapping {field code: column name} (added to the profile's)	Kolonnetilknytning {feltkode: kolonnenavn} (føjes til profilens)
 Comment stored in the archive	Kommentar, der gemmes i arkivet
 Compares the project parts with the parts server: newer versions, phase-out, discontinued and removed parts	Sammenligner projektartiklerne med artikelserveren: nyere versioner, udfasede, udgåede og fjernede artikler
@@ -60,6 +61,7 @@ Discard unsaved changes of the open project	Kassér ikke-gemte ændringer i det 
 Downloads a file of a part from the parts server	Downloader en fil for en artikel fra artikelserveren
 Downloads a file version from the vault	Downloader en filversion fra vaulten
 Embeds a file (PDF, Office document, image …) as a document page; the PDF export attaches it to the page	Integrerer en fil (PDF, Office-dokument, billede …) som en dokumentside; PDF-eksporten vedhæfter den til siden
+Ends the running simulation	Afslutter den kørende simulering
 Error: {}	Fejl: {}
 Export name as shown by list_exports, e.g. pdf or step	Eksportnavn som vist af list_exports, f.eks. pdf eller step
 Exports all parts of the parts server as CSV or EPLAN parts XML	Eksporterer alle artikler på artikelserveren som CSV eller EPLAN-artikel-XML
@@ -152,6 +154,7 @@ No importer named {} (importers: {})	Ingen importør med navnet {} (importører:
 No importer reads {} (importers: {})	Ingen importør læser {} (importører: {})
 No profile named {}	Ingen profil med navnet {}
 No role {} defined	Ingen rolle {} defineret
+No simulation is running: simulation_step starts one	Ingen simulering kører: simulation_step starter en
 No templates folder: pass --templates <folder> or set OPENECRAFT_TEMPLATES	Ingen skabelonmappe: angiv --templates <mappe> eller sæt OPENECRAFT_TEMPLATES
 Not a valid catalog: {}	Ikke et gyldigt katalog: {}
 Not a valid part: {}	Ikke en gyldig artikel: {}
@@ -162,6 +165,7 @@ Only show the changes, write nothing	Vis kun ændringerne, skriv intet
 Only the pages of this report block; default all report pages	Kun siderne i denne rapportblok; standard alle rapportsider
 Only the projects that match these search terms	Kun de projekter, der matcher disse søgetermer
 Only this block	Kun denne blok
+Only this device	Kun denne enhed
 Only this further variant (default: the whole macro)	Kun denne yderligere variant (standard: hele makroen)
 Open (true) or close (false) the registration	Åbn (true) eller luk (false) registreringen
 Open the template itself to change it: placeholders, parameters and page conditions stay (save_project_template saves it)	Åbn selve skabelonen for at ændre den: pladsholdere, parametre og sidebetingelser bevares (save_project_template gemmer den)
@@ -187,6 +191,7 @@ Password (needed for new users; empty keeps the current one)	Adgangskode (påkr�
 Password of the Vault user	Vault-brugerens adgangskode
 Password of the user	Brugerens adgangskode
 Path of the file in the project (%P of git): its name says how it is merged	Filens sti i projektet (%P i git): navnet afgør, hvordan den flettes
+Plays steps on the simulation of the open project and returns what they found and the state after them. The first call starts the simulation at rest, every further one goes on where the last one ended; changes of the project show when it starts anew	Afspiller trin i simuleringen af det åbne projekt og returnerer, hvad de fandt, og tilstanden bagefter. Det første kald starter simuleringen i hvile, hvert følgende fortsætter, hvor det forrige sluttede; ændringer i projektet viser sig, når den starter forfra
 Product top group: Electrical, Fluid, Mechanics or Process	Produkthovedgruppe: Electrical, Fluid, Mechanics eller Process
 Profile whose column mapping is used	Profil, hvis kolonnetilknytning bruges
 Project database file (JSON)	Projektdatabasefil (JSON)
@@ -209,6 +214,7 @@ Remove the grants of the user or group (only of this role and scope, if given)	F
 Remove the parts assigned so far	Fjern de hidtil tildelte artikler
 Removes a file from a part on the parts server	Fjerner en fil fra en artikel på artikelserveren
 Removes a macro, or one of its further variants, from a macro library file	Fjerner en makro eller en af dens yderligere varianter fra en makrobiblioteksfil
+Removes the sign-in with Cloudflare Access saved for the parts server	Fjerner det login med Cloudflare Access, der er gemt for artikelserveren
 Replace a template of the same name	Erstat en skabelon med samme navn
 Replace the file at path if it exists	Erstat filen på path, hvis den findes
 Replace the project parts by their newer server versions	Erstat projektartiklerne med deres nyere serverversioner
@@ -241,6 +247,9 @@ Shows the manifest of a project archive	Viser manifestet for et projektarkiv
 Shows the project properties, file, number of pages and devices and the check result	Viser projektegenskaber, fil, antal sider og enheder samt kontrolresultatet
 Shows the roles, grants and directories of the parts server, optionally setting the role of anonymous requests (administrators only)	Viser artikelserverens roller, tildelinger og katalogtjenester og angiver eventuelt rollen for anonyme anmodninger (kun administratorer)
 Shows whether users may register themselves on the parts server (as readers), optionally opening or closing the registration (administrators only)	Viser, om brugere selv må registrere sig på artikelserveren (som læsere), og åbner eller lukker eventuelt registreringen (kun administratorer)
+Sign in in the web browser: {}	Log ind i webbrowseren: {}
+Signs in to the parts server behind Cloudflare Access in the web browser (managed OAuth) and saves the sign-in for this Windows user; OpenECraft, the command line and MCP use it	Logger ind på artikelserveren bag Cloudflare Access i webbrowseren (administreret OAuth) og gemmer login for denne Windows-bruger; OpenECraft, kommandolinjen og MCP bruger det
+Start anew at rest before the steps	Start forfra i hvile før trinnene
 Start from a project template (list_project_templates: the bundled ones such as Machine or Motor starter direct on line, and those of the templates folder) or a template file	Start fra en projektskabelon (list_project_templates: de medfølgende som Maskine eller Motorstarter direkte start og dem i skabelonmappen) eller en skabelonfil
 Start from a project template: a built-in one (Machine, Distribution board (IEC 61439), Empty (IEC 60204-1)) or a project file	Start fra en projektskabelon: en indbygget (Machine, Distribution board (IEC 61439), Empty (IEC 60204-1)) eller en projektfil
 Start from an example project (names: list_examples)	Start fra et eksempelprojekt (navne: list_examples)
@@ -266,6 +275,7 @@ The part number must not be empty	Artikelnummeret må ikke være tomt
 The parts server has no form library yet	Komponentserveren har endnu intet formularbibliotek
 The project has no file yet: pass a path	Projektet har endnu ingen fil: Angiv en sti
 The project has no title blocks, report schemes or plot frames of its own	Projektet har ingen egne tegningshoveder, rapportskemaer eller tegningsrammer
+The state of the running simulation: devices with voltage, current and power, potentials and the changes of state so far	Tilstanden for den kørende simulering: enheder med spænding, strøm og effekt, potentialer og de hidtidige tilstandsskift
 This command needs a project: --project <file>	Denne kommando kræver et projekt: --project <fil>
 Title block of the project (list_title_blocks)	Tegningshoved i projektet (list_title_blocks)
 Top edge in mm from the top of the title block area	Øverste kant i mm fra tegningshovedets top
@@ -309,4 +319,5 @@ undo and redo work in an MCP session only: the command line opens the project an
 user or group	user eller group
 {} is an archive and stays unchanged: save the project as a project file (save_project --path <file>.oec) or convert the archive (convert_project)	{} er et arkiv og forbliver uændret: gem projektet som projektfil (save_project --path <file>.oec), eller konvertér arkivet (convert_project)
 {} is an archive: pass a path to save the project as a project file	{} er et arkiv: angiv en sti for at gemme projektet som projektfil
+{} is not a device of the circuit	{} er ikke en enhed i kredsløbet
 {}: {} conflicts, the values of this side were kept: {}	{}: {} konflikter, denne sides værdier blev bevaret: {}

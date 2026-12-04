@@ -83,6 +83,9 @@ Check flap	Takaiskuläppä
 Chimney	Savupiippu
 Choose logo…	Valitse logo…
 Closed	Suljettu
+Cloudflare Access did not issue a token ({})	Cloudflare Access ei myöntänyt tunnusta ({})
+Cloudflare Access did not register OpenECraft ({})	Cloudflare Access ei rekisteröinyt OpenECraftia ({})
+Cloudflare Access refused the sign-in: {}	Cloudflare Access hylkäsi kirjautumisen: {}
 Compact	Tiivistä
 Compact database	Tiivistä tietokanta
 Compact database…	Tiivistä tietokanta…
@@ -485,11 +488,13 @@ Sign out everywhere	Kirjaa ulos kaikkialta
 Sign out {} on all devices?	Kirjataanko {} ulos kaikilla laitteilla?
 Sign-in needed to read	Lukeminen vaatii kirjautumisen
 Sign-in needed to view	Katselu vaatii kirjautumisen
+Sign-in with Cloudflare Access is not available on this system	Cloudflare Access-kirjautuminen ei ole käytettävissä tässä järjestelmässä
 Signal device	Merkinantolaite
 Signal device, acoustic	Merkinantolaite, akustinen
 Signal device, optical	Merkinantolaite, optinen
 Signature	Allekirjoitus
 Signed in	Kirjautuneet
+Signed in with Cloudflare Access. You can close this window and go back to OpenECraft.	Kirjauduttu Cloudflare Access-palvelulla. Voit sulkea tämän ikkunan ja palata OpenECraftiin.
 Silencers	Äänenvaimentimet
 Silo	Siilo
 Single-phase motor	Yksivaihemoottori
@@ -531,6 +536,8 @@ The ZIP archive is no enclosure package: it has no bill of materials (bill-of-ma
 The access settings would leave nobody who manages users	Näillä käyttöoikeusasetuksilla kukaan ei voisi hallita käyttäjiä
 The access token is only needed for changes; it is not stored.	Käyttöoikeustokenia tarvitaan vain muutoksiin; sitä ei tallenneta.
 The address must start with ldap:// or ldaps://	Osoitteen on alettava ldap:// tai ldaps://
+The answer does not belong to this sign-in	Vastaus ei kuulu tähän kirjautumiseen
+The answer of the sign-in has no code	Kirjautumisen vastauksessa ei ole koodia
 The bill of materials of the enclosure package lists no parts	Kotelopaketin osaluettelossa ei ole osia
 The catalogs with their manufacturer, version and description.	Luettelot valmistajineen, versioineen ja kuvauksineen.
 The checksum of {} does not match: the download is damaged	Tiedoston {} tarkistussumma ei täsmää: lataus on vioittunut
@@ -556,9 +563,15 @@ The roles given here apply to this project; deny takes the rights of the role aw
 The roles, the grants, the groups and the access without sign-in, with the version of the server. Restoring replaces the roles and grants and adds the groups; the directories stay as set up on the server.	Roolit, myönnöt, ryhmät ja käyttö ilman kirjautumista palvelimen versiolla. Palautus korvaa roolit ja myönnöt ja lisää ryhmät; hakemistopalvelut pysyvät palvelimelle määritettyinä.
 The server cannot be reached	Palvelimeen ei saada yhteyttä
 The server keeps the last {} ended sessions.	Palvelin säilyttää {} viimeisintä päättynyttä istuntoa.
+The server offers no sign-in with Cloudflare Access ({})	Palvelin ei tarjoa Cloudflare Access-kirjautumista ({})
 The server records who changed a part and when (the history of the part).	Palvelin kirjaa, kuka muutti osaa ja milloin (osan historia).
 The server records who works on which project and when: the open sessions, the locked pages and the latest ended sessions with their saves. The other users of a project see who has locked a page; administrators see the sessions.	Palvelin kirjaa, kuka työskentelee minkä projektin parissa ja milloin: avoimet istunnot, lukitut sivut ja viimeisimmät päättyneet istunnot tallennuksineen. Projektin muut käyttäjät näkevät, kuka on lukinnut sivun; järjestelmänvalvojat näkevät istunnot.
 The server sent no text	Palvelin ei lähettänyt tekstiä
+The sign-in in the web browser was not finished in time	Kirjautumista verkkoselaimessa ei saatu valmiiksi ajoissa
+The sign-in server of Cloudflare Access does not register clients	Cloudflare Accessin kirjautumispalvelin ei rekisteröi asiakkaita
+The sign-in server of Cloudflare Access does not support PKCE (S256)	Cloudflare Accessin kirjautumispalvelin ei tue PKCE:tä (S256)
+The sign-in server of Cloudflare Access names an address that is not https: {}	Cloudflare Accessin kirjautumispalvelin ilmoittaa osoitteen, joka ei ole https: {}
+The sign-in with Cloudflare Access cannot be saved for this server	Cloudflare Access-kirjautumista ei voi tallentaa tälle palvelimelle
 The test failed	Testi epäonnistui
 The test succeeded	Testi onnistui
 The upload is finished	Lataus palvelimelle on valmis

@@ -7,13 +7,16 @@
 3D model	Model 3D
 3D routing	Pozare 3D
 3D view	Vedere 3D
+A motion named {} already exists	Există deja o mișcare cu numele {}
 A routing path needs {} points at least	O cale de pozare necesită cel puțin {} puncte
+A scenario named {} already exists	Există deja un scenariu cu numele {}
 A section cannot be moved into itself	O secțiune nu poate fi mutată în ea însăși
 Above	Deasupra
 Above {} V: no SELV or PELV	Peste {} V: nici SELV, nici PELV
 Access token	Token de acces
 Accessories	Accesorii
 Accessory	Accesoriu
+Actuated	Acționat
 Add	Adăugare
 Add a PDF of all pages	Adăugare PDF cu toate paginile
 Add an item	Adaugă un punct
@@ -29,6 +32,7 @@ Approve	Avizare
 Approvers	Avizatori
 As with every website, the server that delivers this page receives the IP address of your device in order to answer.	Ca la orice site web, serverul care livrează această pagină primește adresa IP a dispozitivului dvs. pentru a putea răspunde.
 Aspect	Aspect
+At rest	În repaus
 Automatic	Automat
 Automation	Automatizare
 Aux	Aux
@@ -56,6 +60,7 @@ Cable tag, e.g. -W20	Identificatorul cablului, de ex. -W20
 Cables	Cabluri
 Cancel	Anulare
 Cannot read {}: {}	{} nu poate fi citit: {}
+Cannot start {}: {}	{} nu poate fi pornit: {}
 Cannot write {}: {}	{} nu poate fi scris: {}
 Catalog	Catalog
 Catalog id	ID catalog
@@ -80,6 +85,7 @@ Clearance top	Distanță sus
 Clearances	Distanțe
 Client	Beneficiar
 Close	Închidere
+Cloudflare Access asks for a sign-in: use Sign in with Cloudflare Access	Cloudflare Access cere autentificarea: folosiți Autentificare cu Cloudflare Access
 Code	Cod
 Coding: {}	Codificare: {}
 Coil voltage	Tensiunea bobinei
@@ -103,6 +109,7 @@ Connections	Conexiuni
 Connector	Conector
 Contact voltage UB (V)	Tensiune de atingere UB (V)
 Contactor	Contactor
+Contacts bounce when they close	Contactele vibrează la închidere
 Content	Conținut
 Control	Comandă
 Control voltage	Tensiune de comandă
@@ -383,6 +390,8 @@ No plug {}	Niciun conector {}
 No project is open: use open_project or new_project first	Niciun proiect deschis: folosiți mai întâi open_project sau new_project
 No protective measure of its own	Fără măsură de protecție proprie
 No report block named {}	Niciun bloc de raport cu numele {}
+No report block {}	Niciun bloc de raport {}
+No scenario named {}	Niciun scenariu cu numele {}
 No segment {}	Nu există segmentul {}
 No station {}	Nicio stație {}
 No such PV array	Nu există un astfel de câmp fotovoltaic
@@ -412,6 +421,8 @@ Number of down conductors (0: as many as the class needs for the walls)	Numărul
 Number the sections 1, 2, 3 … on every level first	Numerotează mai întâi secțiunile 1, 2, 3 … pe fiecare nivel
 Numbers the device tags per structure and identifying letter in schematic order (page, column, top to bottom)	Numerotează identificatorii de dispozitiv pe structură și literă de identificare, în ordinea schemei (pagină, coloană, de sus în jos)
 OK	OK
+Off	Dezactivat
+On	Activat
 Only rows containing this text	Doar rândurile care conțin acest text
 OpenECraft	OpenECraft
 OpenECraft comes without warranty. Its calculations and checks support the planning; a qualified person has to verify the results against the standards and regulations that apply.	OpenECraft este oferit fără garanție. Calculele și verificările sale sprijină proiectarea; o persoană calificată trebuie să verifice rezultatele în raport cu standardele și reglementările aplicabile.
@@ -449,6 +460,7 @@ Page {} is locked	Pagina {} este blocată
 Page {} of {}	Pagina {} din {}
 Page {}: {}	Pagina {}: {}
 Pages	Pagini
+Pages: names and ranges, e.g. 1-3, 5 (default: all pages)	Pagini: nume și intervale, de ex. 1-3, 5 (implicit: toate paginile)
 Panel layout	Amplasare în tablou
 Parameter {} has the wrong type	Parametrul {} are tipul greșit
 Part	Articol
@@ -487,6 +499,7 @@ Poles	Poli
 Ports	Porturi
 Position	Poziție
 Position switch, proximity sensor	Limitator de cursă, senzor de proximitate
+Position switches	Limitatoare de cursă
 Potential	Potențial
 Potential name	Nume potențial
 Potential overview	Prezentare potențiale
@@ -599,6 +612,7 @@ Saved catalog {}	Catalogul {} a fost salvat
 Saved user {}	Utilizatorul {} a fost salvat
 Saved {}	S-a salvat {}
 Scale	Scară
+Scenarios	Scenarii
 Schematic	Schemă
 Screw	Șurub
 Search	Căutare
@@ -622,6 +636,8 @@ Show the logos of the catalogs	Afișare logouri ale cataloagelor
 Show the row after the column	Afișare rând după coloană
 Side	Parte
 Sign in	Conectare
+Sign in with Cloudflare Access	Autentificare cu Cloudflare Access
+Sign in with Cloudflare Access in the web browser…	Autentificare cu Cloudflare Access în browserul web…
 Sign out	Deconectare
 Sign the report	Semnează raportul
 Signal lamp	Lampă de semnalizare
@@ -630,8 +646,10 @@ Signed	Semnat
 Signed by {} on {}	Semnat de {} la {}
 Signed in as {}	Conectat ca {}
 Signed in as {} ({})	Conectat ca {} ({})
+Signed in with Cloudflare Access	Autentificat cu Cloudflare Access
 Signed out	Deconectat
 Signing in…	Se conectează…
+Simulation	Simulare
 Single-line / multi-line	Monofilar / multifilar
 Single-line diagram	Schemă monofilară
 Site	Teren
@@ -650,7 +668,7 @@ State	Stare
 Status	Stare
 Stop	Oprire
 String	Șir
-Strip	Dezizolare
+Strip	Șir de cleme
 Structure	Structură
 Subproject name	Nume subproiect
 Subsystem	Subsistem
@@ -669,7 +687,6 @@ T-junction	Piesă T
 Table of contents	Cuprins
 Tables	Tabele
 Tag	Identificator
-Technical characteristics	Caracteristici tehnice
 Technical data	Date tehnice
 Terminal	Bornă
 Terminal diagram	Schemă de borne
@@ -690,7 +707,9 @@ The identifier must not be empty	Identificatorul nu poate fi gol
 The long side of the modules along the rows	Latura lungă a modulelor de-a lungul rândurilor
 The macro needs a name	Macro-ul are nevoie de un nume
 The page is released	Pagina este aprobată
+The project changed: the simulation starts at rest again	Proiectul s-a modificat: simularea pornește din nou din repaus
 The project has no circuits fed from the mains	Proiectul nu are circuite alimentate din rețea
+The sign-in was cancelled	Autentificarea a fost anulată
 The template has no parameter {}	Șablonul nu are parametrul {}
 There is a connection symbol at this point already	Există deja un simbol de conexiune în acest punct
 Thermal	Termic
@@ -713,6 +732,7 @@ Unexpected argument: {}	Argument neașteptat: {}
 Unit	Unitate
 Unknown column: {}	Coloană necunoscută: {}
 Unknown connector: {}	Conector necunoscut: {}
+Unknown device: {}	Aparat necunoscut: {}
 Unknown enclosure system: {}	Sistem de carcase necunoscut: {}
 Unknown face: {}	Față necunoscută: {}
 Unknown field: {}	Câmp necunoscut: {}
@@ -787,6 +807,7 @@ this is a folder	acesta este un folder
 yes	da
 {} ({})	{} ({})
 {} already has a mounting plane {}	{} are deja un plan de montaj {}
+{} cannot be operated by hand	{} nu poate fi acționat manual
 {} circuits	{} circuite
 {} does not stand on the floor: choose a part marked for floor mounting	{} nu stă pe pardoseală: alegeți un articol marcat pentru montaj pe pardoseală
 {} exists already	{} există deja

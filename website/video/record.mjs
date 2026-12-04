@@ -18,9 +18,12 @@ import { spawn } from "node:child_process";
 import { writeFileSync, readFileSync, mkdirSync, rmSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
+import { inflateSync } from "node:zlib";
 
 const here = dirname(fileURLToPath(import.meta.url));
-const [site = "http://localhost:8083/", outDir = here, mode = "", scaleArg = "1.5", NAME = "first-circuit"] = process.argv.slice(2);
+const [site = "http://localhost:8083/", outDir = here, modeArg = "", scaleArg = "1.5", NAME = "first-circuit"] = process.argv.slice(2);
+// "fast" is a check run that does not wait for the texts to be said.
+const [mode, FAST] = modeArg === "fast" ? ["check", true] : [modeArg, false];
 const [TEXTS, AUDIO] = NAME === "first-circuit" ? ["narration.json", "audio"] : [NAME + ".json", "audio-" + NAME];
 const SCALE = Number(scaleArg);
 // The entries of the UI scale menu, from its top.
@@ -121,11 +124,13 @@ let mouse = { x: 640, y: 420 };
 let zoom = 1;
 const patient = promise => Promise.race([promise, sleep(3000)]);
 const dispatch = (type, extra = {}) => patient(page.call("Input.dispatchMouseEvent", { type, x: mouse.x * zoom, y: mouse.y * zoom, button: "none", ...extra }));
+// The pointer is where the time says, however long the editor takes for a frame: a
+// move lasts `ms` (and the frame of its last step), with fewer steps on a slow page.
 async function move(x, y, ms = 550, held = null) {
-    const from = { ...mouse };
-    const steps = Math.max(2, Math.round(ms / 16));
-    for (let i = 1; i <= steps; i++) {
-        const t = i / steps, e = t < 0.5 ? 2 * t * t : 1 - (-2 * t + 2) ** 2 / 2;
+    const from = { ...mouse }, began = Date.now();
+    for (let t = 0; t < 1;) {
+        t = Math.min(1, (Date.now() - began + 16) / ms);
+        const e = t < 0.5 ? 2 * t * t : 1 - (-2 * t + 2) ** 2 / 2;
         mouse = { x: from.x + (x - from.x) * e, y: from.y + (y - from.y) * e };
         await dispatch("mouseMoved", held ? { button: held, buttons: held === "left" ? 1 : 2 } : {});
         await sleep(16);
@@ -170,9 +175,50 @@ async function zoomAt(x, y, steps, each = 5) {
     }
     await sleep(300);
 }
+// The mouse wheel alone moves the page: `dy` pixels up (the view goes down), in small
+// steps so that it is seen moving.
+async function scroll(x, y, dy, each = 10) {
+    await move(x, y, 400);
+    for (let i = 0; i < Math.round(Math.abs(dy) / each); i++) {
+        await patient(page.call("Input.dispatchMouseEvent", { type: "mouseWheel", x: x * zoom, y: y * zoom, deltaX: 0, deltaY: dy > 0 ? each : -each }));
+        await sleep(30);
+    }
+    await sleep(300);
+}
 async function shot(name) {
     const { data } = await page.call("Page.captureScreenshot", { format: "png" });
     writeFileSync(join(outDir, name + ".png"), Buffer.from(data, "base64"));
+}
+// How many pixels of a part of the window have a colour, each channel within `near` of
+// it: for a step that waits for what the editor shows, e.g. a coil of the simulation
+// that picks up. The part is given in the pixels the steps are written in.
+async function count(x, y, w, h, rgb, near = 50) {
+    const { data } = await page.call("Page.captureScreenshot", { format: "png", clip: { x: x * zoom, y: y * zoom, width: w * zoom, height: h * zoom, scale: 1 } });
+    const png = Buffer.from(data, "base64");
+    let [width, height, type] = [0, 0, 0];
+    const packed = [];
+    for (let i = 8; i < png.length;) {
+        const length = png.readUInt32BE(i), name = png.toString("latin1", i + 4, i + 8), body = png.subarray(i + 8, i + 8 + length);
+        if (name === "IHDR") [width, height, type] = [body.readUInt32BE(0), body.readUInt32BE(4), body[9]];
+        if (name === "IDAT") packed.push(body);
+        i += 12 + length;
+    }
+    // The lines of a PNG: a filter and the bytes of the pixels, each taken from its
+    // neighbours to the left and above.
+    const raw = inflateSync(Buffer.concat(packed)), n = type === 6 ? 4 : 3, row = width * n;
+    const lines = Buffer.alloc(row * height);
+    let found = 0;
+    for (let line = 0; line < height; line++) {
+        const filter = raw[line * (row + 1)], at = line * (row + 1) + 1, out = line * row;
+        for (let i = 0; i < row; i++) {
+            const a = i >= n ? lines[out + i - n] : 0, b = line ? lines[out + i - row] : 0, c = i >= n && line ? lines[out + i - row - n] : 0;
+            const p = a + b - c, [pa, pb, pc] = [Math.abs(p - a), Math.abs(p - b), Math.abs(p - c)];
+            const guess = [0, a, b, (a + b) >> 1, pa <= pb && pa <= pc ? a : pb <= pc ? b : c][filter];
+            lines[out + i] = (raw[at + i] + guess) & 255;
+        }
+        for (let i = 0; i < row; i += n) if (rgb.every((v, k) => Math.abs(lines[out + i + k] - v) <= near)) found++;
+    }
+    return found;
 }
 
 // Before the recording: the UI scale of the editor (in a window wider than 1280 the
@@ -189,18 +235,25 @@ if (SCALE !== 1) {
     await click(69, 37, 200);
     await sleep(400);
 }
-// ... and the Messages pane makes room for the page.
+// ... and the Messages pane makes room for the page. The editor opens with its start
+// page, which has no panes: a new project shows them, and File brings the start page
+// back, now without the ribbon above it.
+await click(325, 300, 200);
+await sleep(2500);
 await click(998, 597, 200);
+await sleep(400);
 await click(1032, 648, 200);
+await sleep(400);
+await click(24, 37, 200);
 await move(640, 420, 200);
-await sleep(600);
+await sleep(800);
 
 // The steps of the video, and what it sets up before the camera starts (`prepare`).
 const video = await import(pathToFileURL(join(here, "video-" + NAME + ".mjs")).href);
 // For a video that shows more than the editor: scripts in its page (`js`) and the
 // protocol of the browser (`call`), e.g. to give a file to the dialog of File > Open.
 const browser = { js: page.js, call: page.call, here };
-if (video.prepare) await video.prepare({ ...browser, move, click, drag, key, type, zoomAt, sleep, shot, mode });
+if (video.prepare) await video.prepare({ ...browser, move, click, drag, key, type, zoomAt, scroll, sleep, shot, count, log, mode });
 
 // ---- the recording --------------------------------------------------------------------------
 const frames = [];
@@ -233,14 +286,16 @@ async function say(name, actions = async () => {}) {
     cues.push({ name, at });
     log("say", name, at.toFixed(1));
     await actions();
+    // How long the step took beside its text: a step far longer runs on in silence.
+    log("   ", name, `${((Date.now() - began) / 1000 - at).toFixed(1)} s, text ${sounds[name].seconds} s`);
     const left = at + sounds[name].seconds + 0.5 - (Date.now() - began) / 1000;
-    if (left > 0) await sleep(left * 1000);
+    if (left > 0 && !FAST) await sleep(left * 1000);
 }
 
 // The last frame the browser sent: what the recording shows at this moment.
 const frame = name => writeFileSync(join(outDir, name + ".jpg"), frames.at(-1).data);
 await sleep(700);
-await video.play({ ...browser, say, move, click, drag, key, type, zoomAt, sleep, shot, frame, mode, lengths });
+await video.play({ ...browser, say, move, click, drag, key, type, zoomAt, scroll, sleep, shot, count, log, frame, mode, lengths });
 await sleep(800);
 await page.call("Page.stopScreencast");
 if (mode === "check") await shot("check-end");

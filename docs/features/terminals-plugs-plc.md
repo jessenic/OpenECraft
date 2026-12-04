@@ -62,7 +62,38 @@ like one between two terminals of the strip. **Jumper kinds**: plug-in
 jumpers (tech data `Jumper`), saddle jumpers (`Saddle jumper`) and wire jumpers (any
 level, no part); plug-in and saddle jumpers must stay on one level. Commands:
 `list_strips`, `get_strip`, `set_terminal`, `set_jumper_kind`, `set_strip`,
-`renumber_strip`.
+`renumber_strip`, `renumber_jumpers`.
+
+**Terminal diagram: wiring, busbars, colours.** Beside every device of its potential the
+terminal diagram names the devices wired directly to each side with cable and core
+(*External wired*, *Internal wired*), the conductor (*Conductor kind*: `L1`, `L2`, `L3`,
+`N`, `PE`) and the kind of its jumper (*Jumper kind*, as a code: `plug_in`, `saddle`, `wire`, `busbar`, `rail`). The graphic reads these columns; the table form leaves them out unless the report form names them; a terminal wired from a circuit breaker
+gets the outer conductor of its pole, and every N of a residual current device keeps
+its own potential name (`N.FI1`). The devices named are links to their page, in the blue
+of cross references. By default only the devices wired directly are named: in the page
+properties *Only the devices wired directly* switched off names all devices of the
+potential, *Jumper numbers* switched off hides the numbers of the jumpers, and with
+the graphical form *Conductors in the colours of IEC 60445* draws L1 brown, L2 black,
+L3 grey, N blue and PE green and yellow; without, everything is black as printed and
+loses nothing, as the conductor is written at every terminal. The jumpers lie on the
+terminal boxes, every kind by its shape (busbar and mounting rail a thick bar, plug-in
+jumper a bar, saddle jumper a double bar, wire jumper dashed), with a legend.
+**Busbars**: the jumper kind *Busbar bridge* (`set_jumper_kind kind=busbar`) is the bar
+N or PE terminals of a distribution board sit on – one level, PE terminals allowed, no
+jumper part; an interrupted N busbar is one busbar per section. A busbar touches every
+terminal it lies on: one passing a terminal that is not on it is reported by the check of
+the strips; the bill of materials counts its length in metres (tech data `Busbar` of the
+terminal part: the busbar part, the widths of the terminals its length). *Renumber
+jumpers 1 … n* in the strip window numbers the jumpers in strip order from 1. **PE over the mounting
+rail** (strip window, `set_strip pe_rail=true`): the PE terminals of the strip contact
+the mounting rail and are connected with each other and with those of the other such
+strips of the same board (the cabinet they are placed in, else their tags without the
+last product aspect: `=HV+HWR-XPE`, `=HV+HWR-X1`: board `=HV+HWR`); the diagram
+names them *mounting rail*. The check *Wires at terminal clamps* gives a hint when more
+than one wire ends at one clamp of a terminal whose part tells nothing about its clamps
+(a terminal with more connection points, a jumper or a twin ferrule is wanted). The
+symbol *Terminal with four connection points* has two clamps on each side: one wire at
+each, the terminal diagram names both wires of a side.
 
 ## Plugs
 

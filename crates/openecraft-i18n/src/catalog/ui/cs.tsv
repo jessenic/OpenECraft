@@ -109,6 +109,7 @@ Place by clicking into the view	Umístit kliknutím do pohledu
 Placing	Umístění
 Prices / other	Ceny / ostatní
 Rear	Zadní
+Remember sign-in	Zapamatovat přihlášení
 Remove all	Odebrat vše
 Remove picture	Odebrat obrázek
 Remove screenshot	Odebrat snímek obrazovky
@@ -127,6 +128,7 @@ Save screenshot…	Uložit snímek obrazovky…
 Save the file	Uložit soubor
 Saved part {}	Artikl {} uložen
 Saved the library {}	Knihovna {} uložena
+Saves the sign-in securely for this Windows user; OpenECraft, the command line and MCP use it. Signing out removes it.	Bezpečně uloží přihlášení pro tohoto uživatele Windows; používají ho OpenECraft, příkazový řádek a MCP. Odhlášení ho odstraní.
 Saving favorites…	Ukládání oblíbených…
 Saving {}…	Ukládání {}…
 Scale ×	Měřítko ×
@@ -139,6 +141,7 @@ Select a row, then click into the view to place it.	Vyberte řádek a pak jej kl
 Server revision	Revize serveru
 Show everything (Home)	Zobrazit vše (Home)
 Signing out…	Odhlašování…
+Signs in with Cloudflare Access in the web browser and saves the sign-in for this Windows user; OpenECraft, the command line and MCP use it. Signing out removes it.	Přihlásí se přes Cloudflare Access ve webovém prohlížeči a uloží přihlášení pro tohoto uživatele Windows; OpenECraft, příkazový řádek a MCP ho používají. Odhlášení ho odstraní.
 Smallest conductor the clamp takes (0: not known)	Nejmenší vodič, který svorka pojme (0: neznámý)
 Stands on the floor of a room	Stojí na podlaze místnosti
 Stands on the floor of a room, like pumps, tanks and compressors	Stojí na podlaze místnosti, jako čerpadla, nádrže a kompresory

@@ -56,6 +56,7 @@ pub mod panel;
 pub mod ops;
 pub mod functions;
 pub mod safety;
+pub mod simulation;
 pub mod rules;
 pub mod electrofluid;
 pub mod frame;
@@ -228,6 +229,9 @@ pub struct Project {
     /// Links to ERP, PDM, PLM, ECAD, MCAD, procurement and wiring machines.
     #[serde(skip_serializing_if = "integration::Integration::is_empty")]
     pub integration: integration::Integration,
+    /// Scenarios of the simulation (`crate::simulation`).
+    #[serde(skip_serializing_if = "simulation::Simulation::is_empty")]
+    pub simulation: simulation::Simulation,
     pub next_id: u64,
     /// First id this working copy of a split project gives to a new object (not
     /// stored, never compared; 0: none): see [`Project::scatter_ids`].
@@ -289,6 +293,7 @@ impl Default for Project {
             check_settings: Default::default(),
             xref: Default::default(),
             integration: Default::default(),
+            simulation: Default::default(),
             next_id: 1,
             id_floor: IdFloor::default(),
             symbol_cache: Default::default(),
@@ -460,10 +465,13 @@ pub enum ReportKind {
     CableTotals,
     /// Wiring ducts and mounting rails summed per part, with the stock bars needed.
     DuctsRailsTotals,
+    /// The devices of each distribution board the user operates (protective, residual
+    /// current and surge protective devices, switches) as a tree.
+    BoardOverview,
 }
 
 impl ReportKind {
-    pub const ALL: [ReportKind; 51] = [
+    pub const ALL: [ReportKind; 52] = [
         ReportKind::TableOfContents,
         ReportKind::StructureOverview,
         ReportKind::DeviceList,
@@ -515,6 +523,7 @@ impl ReportKind {
         ReportKind::RackElevation,
         ReportKind::PvStrings,
         ReportKind::InstallationCircuits,
+        ReportKind::BoardOverview,
     ];
 
     /// English catalog key of the title.
@@ -571,6 +580,7 @@ impl ReportKind {
             ReportKind::StructureOverview => tr_const!("Structure overview"),
             ReportKind::CableTotals => tr_const!("Cable totals per type"),
             ReportKind::DuctsRailsTotals => tr_const!("Duct and rail totals (stock bars)"),
+            ReportKind::BoardOverview => tr_const!("Distribution board overview"),
         }
     }
 
@@ -633,12 +643,18 @@ impl ReportKind {
             ReportKind::StructureOverview => "structure_overview",
             ReportKind::CableTotals => "cable_totals",
             ReportKind::DuctsRailsTotals => "ducts_rails_totals",
+            ReportKind::BoardOverview => "board_overview",
         }
     }
 
     /// The built-in kind of a name ([`ReportKind::name`]) or of the variant name that
-    /// files written before format 2 hold (`DeviceList`).
+    /// files written before format 2 hold (`DeviceList`); `fuse_overview`, the report the
+    /// import of Elektroplanung made its fuse overview sheets before, is the distribution
+    /// board overview.
     pub fn from_name(name: &str) -> Option<ReportKind> {
+        if name == "fuse_overview" {
+            return Some(ReportKind::BoardOverview);
+        }
         ReportKind::ALL.into_iter().find(|k| k.name() == name || format!("{k:?}") == name)
     }
 }
@@ -1777,6 +1793,10 @@ pub struct StripData {
     /// Jumper number -> kind of jumper (missing = plug-in jumper).
     #[serde(skip_serializing_if = "BTreeMap::is_empty")]
     pub jumper_kinds: BTreeMap<u32, JumperKind>,
+    /// The PE terminals of the strip contact the mounting rail: they are connected with
+    /// each other and with the PE terminals of the other such strips of the same board.
+    #[serde(skip_serializing_if = "std::ops::Not::not")]
+    pub pe_rail: bool,
 }
 
 /// How the terminals of a jumper are bridged.
@@ -1789,6 +1809,41 @@ pub enum JumperKind {
     Saddle,
     /// Wire jumper: a wire from terminal to terminal, any level, no jumper part.
     Wire,
+    /// Busbar the terminals sit on (N or PE busbar of a distribution board): one level,
+    /// PE terminals too, no jumper part. An interrupted busbar is two of them.
+    Busbar,
+}
+
+impl JumperKind {
+    pub const ALL: [JumperKind; 4] = [JumperKind::PlugIn, JumperKind::Saddle, JumperKind::Wire, JumperKind::Busbar];
+
+    /// The name of the kind in the current language.
+    pub fn title(self) -> &'static str {
+        match self {
+            JumperKind::PlugIn => tr("Plug-in jumper"),
+            JumperKind::Saddle => tr("Saddle jumper"),
+            JumperKind::Wire => tr("Wire jumper"),
+            JumperKind::Busbar => tr("Busbar bridge"),
+        }
+    }
+
+    /// The jumper kind of a PE terminal on the mounting rail in the terminal diagram: a
+    /// code like [`JumperKind::code`], not translated.
+    pub const RAIL: &'static str = "rail";
+
+    /// Name in commands, files and the hidden columns of reports (not translated).
+    pub fn code(self) -> &'static str {
+        match self {
+            JumperKind::PlugIn => "plug_in",
+            JumperKind::Saddle => "saddle",
+            JumperKind::Wire => "wire",
+            JumperKind::Busbar => "busbar",
+        }
+    }
+
+    pub fn from_code(code: &str) -> Option<JumperKind> {
+        JumperKind::ALL.into_iter().find(|k| k.code() == code)
+    }
 }
 
 /// PLC card (I/O module) data.

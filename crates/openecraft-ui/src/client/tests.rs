@@ -45,6 +45,23 @@ fn signing_in_and_out_changes_the_token() {
 }
 
 #[test]
+fn a_sign_in_does_not_follow_the_address_to_another_server() {
+    use openecraft_parts::api::Session;
+    let mut client = ServerClient { pending: 1, url: "http://parts-a:8090".into(), ..Default::default() };
+    client.inbox.lock().unwrap().push(Reply::SignedIn(Ok(Session { token: "session-a".into(), ..Default::default() })));
+    client.poll();
+    client.url = "http://parts-a:8090/api".into();
+    assert_eq!(client.endpoint().token, "session-a", "the same server");
+    client.url = "http://parts-b:8090".into();
+    assert_eq!(client.endpoint().token, "", "not sent to another server");
+    client.poll();
+    assert!(client.token.is_empty(), "nor shown for it");
+    client.token = "typed".into();
+    client.poll();
+    assert_eq!(client.endpoint().token, "typed", "a token typed for the new address is sent");
+}
+
+#[test]
 fn the_public_parts_server_is_preconfigured() {
     let client = ServerClient::default();
     assert_eq!((client.kind, client.url.as_str(), client.token.as_str()), (PortalKind::OpenECraft, openecraft_parts::api::PUBLIC_URL, ""));
@@ -84,6 +101,9 @@ fn checked(client: &ServerClient, warning: Option<String>) -> Reply {
         generation: client.check_generation,
         result: Ok(ServerInfo { parts: 17, ..Default::default() }),
         warning,
+        saved_token: None,
+        challenge: false,
+        via_access: false,
     }))
 }
 
@@ -129,20 +149,20 @@ fn session_cache_is_endpoint_specific_and_explicit_tokens_win() {
     assert!(!client.remember_pat);
     let first = client.request_credentials();
     assert_eq!(store.reads(), 0, "preparing a request on the UI thread does not read credentials");
-    let saved = first.resolve(&store).unwrap();
+    let saved = first.resolve(&store).unwrap().0;
     assert_eq!(saved, Connection::new(client.kind, &client.url, "saved-fixture"));
-    assert_eq!(client.request_credentials().resolve(&store).unwrap(), saved);
+    assert_eq!(client.request_credentials().resolve(&store).unwrap().0, saved);
     assert_eq!(store.reads(), 1);
     client.token = "explicit-fixture".into();
-    assert_eq!(client.request_credentials().resolve(&store).unwrap(), client.connection());
+    assert_eq!(client.request_credentials().resolve(&store).unwrap().0, client.connection());
     assert_eq!(store.reads(), 1, "explicit tokens bypass the store");
     client.token.clear();
     client.url = "https://other.test/api".into();
-    assert_eq!(client.request_credentials().resolve(&store).unwrap(), client.connection());
+    assert_eq!(client.request_credentials().resolve(&store).unwrap().0, client.connection());
     assert_eq!(store.reads(), 2);
-    assert_eq!(first.resolve(&store).unwrap(), saved, "old workers retain only their own selection");
+    assert_eq!(first.resolve(&store).unwrap().0, saved, "old workers retain only their own selection");
     client.set_kind(PortalKind::OpenECraft);
-    assert_eq!(client.request_credentials().resolve(&store).unwrap(), client.connection());
+    assert_eq!(client.request_credentials().resolve(&store).unwrap().0, client.connection());
     assert_eq!(store.reads(), 2, "the OpenECraft server does not read EPLAN credentials");
 }
 
@@ -162,7 +182,7 @@ fn save_warning_keeps_info_and_a_usable_session_without_exposing_the_token() {
     assert_eq!(client.info.as_ref().unwrap().parts, 17);
     assert!(client.status.contains("Connected:") && client.status.contains("Could not save"));
     assert!(!client.status.contains("private-fixture"));
-    assert_eq!(client.request_credentials().resolve(&MemoryCredentials::default()).unwrap(), Connection::new(client.kind, &client.url, "private-fixture"));
+    assert_eq!(client.request_credentials().resolve(&MemoryCredentials::default()).unwrap().0, Connection::new(client.kind, &client.url, "private-fixture"));
 }
 
 struct ForgetStore(bool);
@@ -185,7 +205,7 @@ fn forgetting_reports_absence_and_invalidates_pending_checks() {
         previous.resolve(&MemoryCredentials::saved()).unwrap();
         client.poll();
         assert!(client.info.is_none() && client.cached_connection.is_none());
-        assert_eq!(client.request_credentials().resolve(&MemoryCredentials::default()).unwrap(), client.connection());
+        assert_eq!(client.request_credentials().resolve(&MemoryCredentials::default()).unwrap().0, client.connection());
     }
 }
 
@@ -210,13 +230,13 @@ fn missing_tokens_and_read_errors_are_cached_until_a_refresh() {
         store.fail.store(fail, std::sync::atomic::Ordering::SeqCst);
         let result = client.request_credentials().resolve(&store);
         if fail { assert!(result.as_ref().unwrap_err().contains("1312")); }
-        else { assert_eq!(result.as_ref().unwrap(), &client.connection()); }
+        else { assert_eq!(&result.as_ref().unwrap().0, &client.connection()); }
         assert_eq!(client.request_credentials().resolve(&store), result);
         assert_eq!(store.reads(), 1);
         store.fail.store(false, std::sync::atomic::Ordering::SeqCst);
         store.tokens.lock().unwrap().insert(TEST_URL.into(), "replacement-fixture".into());
         assert_eq!(client.request_credentials().resolve(&store), result);
-        let refreshed = client.refresh_credentials().resolve(&store).unwrap();
+        let refreshed = client.refresh_credentials().resolve(&store).unwrap().0;
         assert_eq!(refreshed, Connection::new(PortalKind::Eplan, TEST_URL, "replacement-fixture"));
         assert_eq!(store.reads(), 2);
     }
@@ -267,7 +287,7 @@ fn the_first_download_waits_off_thread_and_concurrent_requests_share_one_lookup(
     release.send(()).unwrap();
     for _ in 0..2 { assert_eq!(completed.recv_timeout(Duration::from_secs(5)).unwrap().unwrap(), b"fixture"); }
     assert_eq!(store.memory.reads(), 1);
-    assert_eq!(cache.resolve(store.as_ref()).unwrap(), Connection::new(PortalKind::Eplan, TEST_URL, "saved-fixture"));
+    assert_eq!(cache.resolve(store.as_ref()).unwrap().0, Connection::new(PortalKind::Eplan, TEST_URL, "saved-fixture"));
     assert!(started.try_recv().is_err(), "the second request reuses the first lookup");
 }
 
@@ -278,4 +298,82 @@ fn credential_read_failure_prevents_building_an_unauthenticated_request() {
     store.fail.store(true, std::sync::atomic::Ordering::SeqCst);
     let error = client.request_credentials().call::<Vec<u8>>(&store, |_| panic!("must not construct a request after a credential error"));
     assert!(error.err().unwrap().contains("1312"));
+}
+
+#[test]
+fn a_challenge_of_cloudflare_access_offers_its_sign_in() {
+    let mut client = ServerClient { url: "https://parts.example.com".into(), ..Default::default() };
+    let challenged = Reply::Checked(Box::new(CheckedConnection {
+        selection: client.connection(),
+        generation: client.check_generation,
+        result: Err("HTTP 401".into()),
+        warning: None,
+        saved_token: None,
+        challenge: true,
+        via_access: false,
+    }));
+    client.inbox.lock().unwrap().push(challenged);
+    client.pending += 1;
+    client.poll();
+    assert!(client.access_offered && !client.via_access);
+    assert!(client.failed() && client.status.contains(tr("Sign in with Cloudflare Access")), "the status names the sign-in, not invalid_token: {}", client.status);
+
+    let signed_in = Reply::Checked(Box::new(CheckedConnection {
+        selection: client.connection(),
+        generation: client.check_generation,
+        result: Ok(ServerInfo::default()),
+        warning: None,
+        saved_token: None,
+        challenge: false,
+        via_access: true,
+    }));
+    client.inbox.lock().unwrap().extend([signed_in]);
+    client.pending += 1;
+    client.poll();
+    assert!(!client.access_offered && client.via_access);
+    assert!(client.token.is_empty(), "the access token is never kept as the client's token");
+
+    client.inbox.lock().unwrap().push(Reply::SignedOut);
+    client.pending += 1;
+    client.poll();
+    assert!(!client.via_access);
+}
+
+#[test]
+fn an_ended_sign_in_with_access_is_reported() {
+    let mut client = ServerClient::default();
+    let cancel = Arc::new(AtomicBool::new(false));
+    client.access_sign_in = Some(cancel.clone());
+    assert!(!client.busy() && client.signing_in_access(), "the sign-in in the browser keeps no buttons disabled");
+    client.cancel_access_sign_in();
+    assert!(cancel.load(Ordering::SeqCst), "the wait for the browser ends");
+    client.inbox.lock().unwrap().push(Reply::AccessSignedIn(Err("The sign-in was cancelled".into())));
+    let replies = client.poll();
+    assert!(!client.signing_in_access() && !client.busy());
+    assert!(matches!(replies[0], Reply::AccessSignedIn(Err(_))));
+    assert!(client.failed() && client.status.contains("cancelled"));
+    client.inbox.lock().unwrap().push(Reply::AccessSignedIn(Ok(())));
+    client.poll();
+    assert!(!client.failed());
+}
+
+#[test]
+fn a_saved_sign_in_with_access_wins_over_a_typed_token() {
+    struct Access;
+    impl CredentialStore for Access {
+        fn load(&self, _: &str) -> Result<Option<String>, credentials::CredentialError> { Ok(None) }
+        fn save(&self, _: &str, _: &str) -> Result<bool, credentials::CredentialError> { panic!("must not save") }
+        fn forget(&self, _: &str) -> Result<bool, credentials::CredentialError> { panic!("must not forget") }
+        fn load_access(&self, _: &str) -> Result<Option<String>, credentials::CredentialError> {
+            let grant = access::Grant { client_id: "c".into(), token_endpoint: "https://auth.invalid/token".into(), resource: String::new(), access_token: "oauth-fixture".into(), expires_at: u64::MAX / 2, refresh_token: String::new() };
+            Ok(Some(serde_json::to_string(&grant).unwrap()))
+        }
+    }
+    // The administrator token still typed in would get a challenge of Access again and again.
+    let mut client = ServerClient { url: "https://parts.example.com".into(), token: "admin-fixture".into(), ..Default::default() };
+    let (connection, source) = client.request_credentials().resolve(&Access).unwrap();
+    assert_eq!(source, Source::Access);
+    assert_eq!(connection, Connection::new(PortalKind::OpenECraft, &client.url, "oauth-fixture"));
+    let (connection, source) = client.request_credentials().resolve(&MemoryCredentials::default()).unwrap();
+    assert_eq!((connection, source), (client.connection(), Source::Given), "without a sign-in with Access the typed token");
 }

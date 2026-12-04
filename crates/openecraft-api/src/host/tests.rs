@@ -96,6 +96,8 @@ fn built_in_plugins_are_loaded() {
     assert!(p.errors.is_empty(), "{:?}", p.errors);
     assert!(p.list().iter().all(|l| l.origin == Origin::BuiltIn));
     assert!(p.command("project_statistics").is_some());
+    let models: Vec<&str> = p.device_models().map(|m| m.name.as_str()).collect();
+    assert!(models.contains(&"contacts") && models.contains(&"loads"), "{models:?}");
 }
 
 #[test]

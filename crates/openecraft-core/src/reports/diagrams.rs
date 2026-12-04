@@ -82,11 +82,86 @@ pub(super) fn terminal_connections(prj: &Project, conns: &[Connection]) -> Table
     for strip in crate::strips::strip_tags(prj) {
         for term in crate::strips::terminals(prj, &strip) {
             let pin = |pin| PinRef { page: term.page, sym: term.sym, pin };
-            let sides = [(pin(0), tr("External")), (pin(1), tr("Internal"))];
+            let def = prj.symbol(&prj.pages[term.page].symbols[term.sym].sym);
+            let side = |bottom: bool| def.as_ref().map_or(vec![usize::from(bottom)], |d| d.side_pins(bottom));
+            let sides: Vec<_> = side(false).into_iter().map(|i| (pin(i), tr("External"))).chain(side(true).into_iter().map(|i| (pin(i), tr("Internal")))).collect();
             push_point(&mut t, prj, conns, vec![strip.clone(), term.key.clone()], &sides);
         }
     }
     t
+}
+
+/// The conductor a terminal carries: `PE` and `N` for PE and N terminals, otherwise by
+/// the kind of its potential (`L`, `N`, `PE`, `+`, `-`; empty for other potentials).
+fn conductor(prj: &Project, sym: &str, potential: &str) -> &'static str {
+    use crate::model::potentials::PotentialKind as K;
+    match sym {
+        "term_pe" => "PE",
+        "term_n" => "N",
+        _ if potential.is_empty() => "",
+        _ => match crate::electrical::net_kind(prj, potential) {
+            // The phase of an outer conductor by its name (L1, L2.FI1 …), for the colours
+            // of IEC 60445.
+            K::L if potential.starts_with("L1") => "L1",
+            K::L if potential.starts_with("L2") => "L2",
+            K::L if potential.starts_with("L3") => "L3",
+            K::L => "L",
+            K::N => "N",
+            K::Pe => "PE",
+            K::DcPlus => "+",
+            K::DcMinus => "-",
+            _ => "",
+        },
+    }
+}
+
+/// The outer conductor (`L1` …) of each net leaving a pole of a protective device on its
+/// load side (designation 2 on the first phase it is fed from, 4 on the second …): an L
+/// terminal behind a circuit breaker has a conductor without a named potential.
+pub(super) fn phases_by_net(prj: &Project, nl: &crate::netlist::Netlist) -> std::collections::BTreeMap<usize, String> {
+    let mut out = std::collections::BTreeMap::new();
+    for f in crate::electrical::feeds(prj, nl) {
+        let phases: Vec<&String> = f.phases.iter().collect();
+        for s in prj.pages.iter().filter(|p| p.kind == PageKind::Schematic).flat_map(|p| p.symbols.iter()).filter(|s| s.tag == f.device) {
+            for pin in 0..s.pins.len() {
+                let Some(d) = crate::sizing::designation_number(s, pin).filter(|d| *d > 0 && d % 2 == 0) else { continue };
+                if let (Some(ph), Some(&n)) = (phases.get((d / 2 - 1) as usize), nl.pin_net.get(&(s.id, pin))) {
+                    out.entry(n).or_insert_with(|| (*ph).clone());
+                }
+            }
+        }
+    }
+    out
+}
+
+/// What the terminal diagram adds to a row of a strip: the kind of its jumper (code of
+/// [`JumperKind`]; [`JumperKind::RAIL`] for a PE terminal on the rail), its conductor (`L1`, `N`,
+/// `PE` …) and the device and connection point wired directly to its external and
+/// internal side with cable and core (`-F11:2 -W1 BN`, not every device of the
+/// potential). These columns are read by the graphic, the table form leaves them out.
+pub(super) fn terminal_extras(prj: &Project, conns: &[Connection], strip: &str, r: &crate::strips::Row, jumpers: &[crate::strips::Jumper], phase: Option<&str>) -> [String; 4] {
+    let kind = match jumpers.iter().find(|j| r.jumper > 0 && j.number == r.jumper) {
+        Some(j) => j.kind.code().to_string(),
+        None if r.terminal.as_ref().is_some_and(|t| crate::strips::on_rail(prj, strip, &t.key)) => JumperKind::RAIL.to_string(),
+        None => String::new(),
+    };
+    let Some(term) = &r.terminal else { return [kind, String::new(), String::new(), String::new()] };
+    let sym = prj.pages[term.page].symbols[term.sym].sym.as_str();
+    // Every connection point of the side: a terminal can have two clamps on a side.
+    let pins = |bottom: bool| prj.symbol(sym).map_or(vec![usize::from(bottom)], |d| d.side_pins(bottom));
+    let side = |bottom: bool| -> String {
+        let ats: Vec<PinRef> = pins(bottom).into_iter().map(|pin| PinRef { page: term.page, sym: term.sym, pin }).collect();
+        conns
+            .iter()
+            .filter_map(|c| if ats.contains(&c.a) { Some((c.b, c)) } else if ats.contains(&c.b) { Some((c.a, c)) } else { None })
+            .filter(|(other, _)| (other.page, other.sym) != (term.page, term.sym))
+            .map(|(other, c)| [pin_designation(prj, other), c.cable.clone(), c.core.clone()].iter().filter(|s| !s.is_empty()).cloned().collect::<Vec<_>>().join(" "))
+            .collect::<Vec<_>>()
+            .join(", ")
+    };
+    let named = conductor(prj, sym, &r.potential);
+    let conductor = if named.is_empty() { phase.unwrap_or("").to_string() } else { named.to_string() };
+    [kind, conductor, side(false), side(true)]
 }
 
 /// Every pin of every plug with what is connected on its socket and pin side.

@@ -20,7 +20,7 @@ use super::{join, sha256, split, split_since, Files, EMBEDDED, INDEX, INDEX_EXT}
 use crate::archive::Conversion;
 use crate::model::Project;
 use crate::parallel::par_map;
-use openecraft_i18n::{io_error, tr_fmt};
+use openecraft_i18n::{io_error, tr, tr_fmt};
 use serde::{Deserialize, Serialize};
 use std::collections::{BTreeMap, BTreeSet};
 use std::path::{Path, PathBuf};
@@ -30,7 +30,7 @@ use std::time::SystemTime;
 const FOLDERS: [&str; 3] = ["pages", "data", "files"];
 const TMP: &str = ".tmp";
 /// Names the files of a save that are written but not in their places yet.
-const JOURNAL: &str = ".oecp-save";
+pub const JOURNAL: &str = ".oecp-save";
 /// Written into a project folder that has none: git must not convert line ends (a
 /// saved project would differ from its files, embedded files would be damaged) and
 /// merges the JSON files with the merge driver, once it is set up (`merge`).
@@ -61,6 +61,73 @@ pub fn place(chosen: &Path) -> PathBuf {
         (false, Some(stem), Some(name)) => dir.join(stem).join(name),
         _ => index,
     }
+}
+
+/// The files of a split project among those of a folder the user picked (a browser
+/// hands over a folder as paths below it, separated by `/`): the index named like
+/// `index` nearest to the top (any index if none is), and the files of the format
+/// next to it, each with its name in [`Files`]. Hidden folders (`.git`) are skipped.
+/// A folder with the journal of a stopped save ([`JOURNAL`] next to the index) is
+/// refused: only the desktop program finishes that save.
+pub fn pick(index: &str, paths: &[String]) -> Result<Vec<(usize, String)>, String> {
+    let file_name = |path: &str| path.rsplit('/').next().unwrap_or(path).to_string();
+    let depth = |at: usize| paths[at].matches('/').count();
+    let indexes: Vec<usize> = (0..paths.len()).filter(|&at| is_index(Path::new(&paths[at])) && !paths[at].split('/').any(|part| part.starts_with('.'))).collect();
+    let named: Vec<usize> = indexes.iter().copied().filter(|&at| file_name(&paths[at]).eq_ignore_ascii_case(&file_name(index))).collect();
+    let candidates = if named.is_empty() { indexes } else { named };
+    let Some(top) = candidates.iter().map(|&at| depth(at)).min() else {
+        return Err(tr("The folder holds no split project (.oecp file).").to_string());
+    };
+    let found: Vec<usize> = candidates.into_iter().filter(|&at| depth(at) == top).collect();
+    if found.len() > 1 {
+        return Err(tr("The folder holds several split projects: choose the folder of one of them.").to_string());
+    }
+    let at = found[0];
+    let dir = paths[at].rsplit_once('/').map(|(dir, _)| format!("{dir}/")).unwrap_or_default();
+    if paths.iter().any(|path| path.strip_prefix(&dir) == Some(JOURNAL)) {
+        return Err(save_stopped());
+    }
+    let mut picked = vec![(at, INDEX.to_string())];
+    for (i, path) in paths.iter().enumerate() {
+        if let Some(name) = path.strip_prefix(&dir).filter(|name| i != at && *name != INDEX && confined(name)) {
+            picked.push((i, name.to_string()));
+        }
+    }
+    Ok(picked)
+}
+
+/// The project of the files of a picked folder (path and content, see [`pick`]).
+pub fn open_picked(index: &str, files: Vec<(String, Vec<u8>)>) -> Result<(Project, Conversion), String> {
+    join(&read_picked(index, files)?.1)
+}
+
+/// The path of the index among the files of a picked folder and the files of its
+/// project (see [`pick`]).
+pub fn read_picked(index: &str, files: Vec<(String, Vec<u8>)>) -> Result<(String, Files), String> {
+    let paths: Vec<String> = files.iter().map(|(path, _)| path.clone()).collect();
+    let names = pick(index, &paths)?;
+    let found = names.first().map(|(at, _)| paths[*at].clone()).unwrap_or_default();
+    let mut contents: Vec<Option<Vec<u8>>> = files.into_iter().map(|(_, content)| Some(content)).collect();
+    Ok((found, names.into_iter().filter_map(|(at, name)| Some((name, contents[at].take()?))).collect()))
+}
+
+/// A save of the project in the folder was stopped and has not been finished.
+pub fn save_stopped() -> String {
+    tr("A save of this project was stopped before it was finished. Open the project once in the desktop program, which finishes the save, then open it here again.").to_string()
+}
+
+/// Files that another program changed in the folder and the open project changed too.
+pub fn changed_by_both(names: &[&str]) -> String {
+    let more = if names.len() > 5 { ", \u{2026}" } else { "" };
+    tr_fmt!("Changed in the project folder by another program and also in the open project: {}{}. Save the project under another name, or open it again and repeat the changes", names.iter().take(5).copied().collect::<Vec<_>>().join(", "), more)
+}
+
+/// What a save of the files `new` changes in a folder that holds `old`: the names of
+/// the files to write (new or changed) and of those to remove.
+pub fn changes(old: &Files, new: &Files) -> (Vec<String>, Vec<String>) {
+    let writes = new.iter().filter(|(name, content)| old.get(*name) != Some(content)).map(|(name, _)| name.clone()).collect();
+    let removes = old.keys().filter(|name| !new.contains_key(*name)).cloned().collect();
+    (writes, removes)
 }
 
 /// The files of a project folder as a working copy knows them: as they were when it
@@ -225,8 +292,7 @@ pub fn save_tracked(index: &Path, prj: &Project, tracked: &mut Option<Tracked>) 
         }
     }
     if !both.is_empty() {
-        let more = if both.len() > 5 { ", \u{2026}" } else { "" };
-        return Err(tr_fmt!("Changed in the project folder by another program and also in the open project: {}{}. Save the project under another name, or open it again and repeat the changes", both.iter().take(5).copied().collect::<Vec<_>>().join(", "), more));
+        return Err(changed_by_both(&both));
     }
     check_folder(dir, index)?;
     let (mut writes, mut removes) = (Vec::new(), Vec::new());

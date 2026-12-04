@@ -33,6 +33,20 @@ fn edits_make_the_session_dirty_until_saved_or_undone() {
 }
 
 #[test]
+fn a_save_that_finishes_later_keeps_the_changes_since_it_began() {
+    let mut s = Session::new(demo_project(), None);
+    s.prj.info.name = "Saving".into();
+    s.commit(true);
+    let began = s.history.state();
+    s.prj.info.name = "Edited meanwhile".into();
+    s.commit(true);
+    s.mark_saved_at(began);
+    assert!(s.dirty(), "the edit made while saving is not saved");
+    s.undo();
+    assert!(!s.dirty());
+}
+
+#[test]
 fn a_commit_is_reported_so_the_shell_repaints() {
     let mut s = Session::new(demo_project(), None);
     assert!(!s.commit(true), "nothing changed");
@@ -532,4 +546,39 @@ fn files_of_another_program_are_taken_over_and_undo_keeps_them() {
     file.restore_tracked(Some(stamps));
     assert!(file.tracked.is_none());
     let _ = std::fs::remove_dir_all(&dir);
+}
+
+#[test]
+fn pages_a_report_block_follows_with_belong_to_the_undo_step_of_the_change() {
+    use openecraft_core::model::ReportKind;
+    let plugins = Plugins::new(Vec::<String>::new());
+    let mut s = Session::new(demo_project(), None);
+    s.refresh(&plugins, false);
+    opened(&mut s, &plugins);
+    let at = s.prj.pages.len();
+    openecraft_core::ops::add_page(&mut s.prj, PageKind::Report(ReportKind::DeviceList.into()), at);
+    openecraft_core::report_blocks::continue_page(&mut s.prj, &s.analysis, at, true).unwrap();
+    s.commit(true);
+    s.refresh(&plugins, false);
+    let mine = |s: &Session| s.prj.pages.iter().filter(|p| p.report.as_ref().is_some_and(|r| !r.block.is_empty())).count();
+    let pages = mine(&s);
+    assert!(pages > 1, "a page per group");
+    // A page of the block removed by hand: the block puts it back in the same undo step.
+    let last = s.prj.pages.iter().rposition(|p| p.report.as_ref().is_some_and(|r| !r.block.is_empty())).unwrap();
+    s.prj.pages.remove(last);
+    s.commit(true);
+    let steps = s.history.undo_steps();
+    s.refresh(&plugins, false);
+    assert_eq!((mine(&s), s.history.undo_steps()), (pages, steps), "the page is back without an undo step of its own");
+    assert!(!s.commit(true), "nothing left to commit");
+    // Undo goes back past the change; nothing comes back and redo stays.
+    s.undo();
+    s.refresh(&plugins, false);
+    s.commit(true);
+    assert_eq!((mine(&s), s.history.undo_steps()), (pages, steps - 1));
+    assert!(s.history.can_redo());
+    s.undo();
+    s.refresh(&plugins, false);
+    s.commit(true);
+    assert_eq!(mine(&s), 0, "back before the block");
 }

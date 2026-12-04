@@ -10,8 +10,9 @@ with the narration as the sound track. Needs Edge, Node and Python; no ffmpeg.
 | File | What it is |
 | --- | --- |
 | `record.mjs` | Recorder of a tutorial (16:9): browser, mouse and keys, the narration, the encoding |
-| `video-<name>.mjs` | A tutorial: its steps (`play`), each said with one text, and what it sets up before the camera starts (`prepare`). `first-circuit` draws the first example project, `self-holding-relay` the second; `ai-symbol` shows an AI agent making the symbol of a part |
-| `narration.json`, `self-holding-relay.json`, `ai-symbol.json` | The texts of the tutorials, one per step (`narration.json`: "first circuit") |
+| `video-<name>.mjs` | A tutorial: its steps (`play`), each said with one text, and what it sets up before the camera starts (`prepare`). `first-circuit` draws the first example project, `self-holding-relay` the second; `star-delta` and `conveyor` walk through the third and the fourth and run them in the simulation; `ai-symbol` shows an AI agent making the symbol of a part |
+| `narration.json`, `self-holding-relay.json`, `star-delta.json`, `conveyor.json`, `ai-symbol.json` | The texts of the tutorials, one per step (`narration.json`: "first circuit") |
+| `walk.mjs` | What the videos that walk through an example share: the places of the window, the views of a page (`near`), a pointer that keeps time with the text of its step (`point`) and a step that waits for what the simulation shows (`shows`); the Shorts of the simulation use it too |
 | `ai-symbol/` | The session of the agent of `ai-symbol`: `symbols.py` (the symbol definitions, from the data sheet of the part), `session.py` (sends the tool calls to `openecraft-cli mcp` and writes the project, its page and `transcript.json` into `session/`), `replay.html` (shows the transcript in the video) |
 | `make_short.py` | Writes `short.mjs`: the head of `record.mjs` with the engine of the Shorts |
 | `short.mjs` | Recorder of a Short (1080 × 1920); generated, do not edit |
@@ -41,7 +42,9 @@ again by the steps below. All commands are run in `website/video/`.
    - tutorial: `node --max-old-space-size=6000 record.mjs http://localhost:8083/ <folder> record 1.5 <name>`
      (1920 × 1080; without a name "first circuit")
    - Short: `node --max-old-space-size=6000 short.mjs http://localhost:8083/ <folder> record 2 <name>`
-   - `check` instead of `record` runs the steps without encoding and writes screenshots.
+   - `check` instead of `record` runs the steps without encoding and writes screenshots;
+     `fast` is a check that does not wait for the texts of a tutorial to be said. The log
+     has the seconds each step took beside the length of its text.
 6. Look at frames of the result at every step before it goes anywhere: a take can be
    wrong although the script ran through. `node frames.mjs <video> <folder> <seconds> …`
    writes them; the seconds of the steps are in `cues.json` and in the log.
@@ -67,6 +70,39 @@ recorder:
   it (`Page.setInterceptFileChooserDialog`, `DOM.setFileInputFiles` on `#rfd-input`).
 - What the agent read (the product page and the data sheet of the manufacturer) is not
   in the repository and not shown: the replay names the documents and the pages.
+
+## A video that walks through an example
+
+From the third example on, the projects are too large to be drawn in a video:
+`star-delta` and `conveyor` open the finished example from the start page, look at it
+and run it in the simulation (`walk.mjs`).
+
+- **The camera** is Ctrl and the mouse wheel on a fitted page: `near(FIT, at, steps)` is
+  the view after `zoomAt(...at, steps)`, in mm of the page, and the same number back
+  gives the fitted page again. No right drag, so the views are the same in every take.
+  The view stays when another page is shown; `scroll` moves it with the wheel alone.
+- **The pointer keeps time.** `point(view, places, until)` shows the places one after
+  the other and is done when the text of the step is (`said(name)`), so a text that
+  gets longer or shorter needs no new pauses.
+- **The simulation** starts when its workspace opens and ends when it is left. The
+  Timing diagram of the workspace takes a third of the page: `setup` closes it before
+  the camera starts, and its command shows it as a window. A relay time of three
+  seconds is too short to say anything in: *Pause* holds it.
+- **The time of the simulation is not the time of the video.** The editor moves the
+  simulation on with every frame it draws, a tenth of a second at most: in the
+  recorder a second of the simulation takes between one and a half and two seconds,
+  and twice that at *Simulation speed* 1/2. A step that is to go on when a timer has
+  run out or a part has arrived waits for the colour of it: `shows(name, place, colour)`
+  of `walk.mjs` looks at the window around a place (`count` of the recorders) until
+  a coil is orange or a state in the device table green, and the log says how long
+  that took. What starts the wait is clicked late enough in the step before, so that
+  it ends while its text is said (`scene-plc.mjs`).
+- **The pointer reads values.** In the simulation a symbol or a wire under the pointer
+  shows its voltage, current and power in a box that covers what is beside it: the
+  pointer waits beside a symbol unless the box is what the step shows
+  (`scene-meter.mjs`), and `shows` looks at a place the box does not cover.
+- **The panes of a workspace** are its own: the Messages pane is closed in each
+  workspace a video shows (`prepare` of `video-conveyor.mjs`).
 
 ## What the steps are written in
 
@@ -145,6 +181,27 @@ The status bar of a screenshot shows the coordinates of the pointer on the page.
 - **Fit page depends on the pane.** In the wide page pane of the window as it opens
   the page is fitted at 42 %, beside the 3D view at 30 %: the same number of *Zoom in*
   gives another size, and the pan after it another place.
+- **The start page is a backstage.** The editor opens with it and without a project,
+  so there is no Messages pane to close: the recorders open a new project, close the
+  pane and bring the start page back with *File*. It then has no ribbon above it, and
+  the examples are 71 pixels higher than on the first start page.
+- **A pointer move took as long as the editor needed.** At the size of a video a frame
+  of the start page takes 80 ms, and a move of 50 steps four seconds instead of one.
+  `move` of `record.mjs` now goes by the clock and takes fewer steps on a slow page.
+- **A part that comes later.** A message of the status bar is not there when the
+  video begins, and its place shows something else until then: `scene-fault.mjs` gives
+  the part a view of its own that changes nothing in the window and brings it to the
+  front once (`show`), when the message is there. The part keeps that picture.
+- **The right mouse button** is a `drag` with the button "right" that ends where it
+  began (`scene-fault.mjs`).
+- **One take at a time.** A recorder deletes the profile folder of its browser when it
+  starts: a second one of the same kind ends the take of the first, or fails because
+  a headless Edge of the take before is still there (`EPERM`). Before a take, no
+  `node short.mjs` and no Edge with `edge-profile-short` in its command line is left.
+- **Scenes from before the start page** (those whose `prepare` opens no example)
+  were written for an editor that opened with the demo project: to record one of
+  them again, its `prepare` first opens the fourth example from the start page, as
+  the scenes of the simulation do (`scene-plc.mjs`).
 - **Seeking** in the recorded file needs a player that reads it whole; YouTube
   encodes it again.
 
@@ -162,4 +219,6 @@ The status bar of a screenshot shows the coordinates of the pointer on the page.
   the upload does not get past its first step.
 - Several Shorts are scheduled, one a day: *Schedule* in the last step of the upload
   takes the date and the time as text ("Dec 1, 2026", "5:00 PM").
+- The circuit simulation came with version 0.1.5: a video that shows a function the
+  public web editor does not have yet says so in its description.
 - The website lists the videos by itself (`installer/docker/website-videos.sh`).

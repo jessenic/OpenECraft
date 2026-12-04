@@ -7,13 +7,16 @@
 3D model	Model 3D
 3D routing	Prowadzenie 3D
 3D view	Widok 3D
+A motion named {} already exists	Ruch o nazwie {} już istnieje
 A routing path needs {} points at least	Ścieżka prowadzenia wymaga co najmniej {} punktów
+A scenario named {} already exists	Scenariusz o nazwie {} już istnieje
 A section cannot be moved into itself	Sekcji nie można przenieść do niej samej
 Above	Powyżej
 Above {} V: no SELV or PELV	Powyżej {} V: ani SELV, ani PELV
 Access token	Token dostępu
 Accessories	Akcesoria
 Accessory	Akcesorium
+Actuated	Przełączony
 Add	Dodaj
 Add a PDF of all pages	Dodaj PDF wszystkich stron
 Add an item	Dodaj punkt
@@ -29,6 +32,7 @@ Approve	Zatwierdź
 Approvers	Zatwierdzający
 As with every website, the server that delivers this page receives the IP address of your device in order to answer.	Jak w przypadku każdej witryny, serwer dostarczający tę stronę otrzymuje adres IP Twojego urządzenia, aby móc odpowiedzieć.
 Aspect	Aspekt
+At rest	W spoczynku
 Automatic	Automatycznie
 Automation	Automatyzacja
 Aux	Pomocn.
@@ -56,6 +60,7 @@ Cable tag, e.g. -W20	Oznaczenie kabla, np. -W20
 Cables	Kable
 Cancel	Anuluj
 Cannot read {}: {}	Nie można odczytać {}: {}
+Cannot start {}: {}	Nie można uruchomić {}: {}
 Cannot write {}: {}	Nie można zapisać {}: {}
 Catalog	Katalog
 Catalog id	Identyfikator katalogu
@@ -80,6 +85,7 @@ Clearance top	Odstęp górny
 Clearances	Odstępy
 Client	Zleceniodawca
 Close	Zamknij
+Cloudflare Access asks for a sign-in: use Sign in with Cloudflare Access	Cloudflare Access wymaga zalogowania: użyj Zaloguj przez Cloudflare Access
 Code	Kod
 Coding: {}	Kodowanie: {}
 Coil voltage	Napięcie cewki
@@ -103,6 +109,7 @@ Connections	Połączenia
 Connector	Złącze
 Contact voltage UB (V)	Napięcie dotykowe UB (V)
 Contactor	Stycznik
+Contacts bounce when they close	Styki drgają przy zamykaniu
 Content	Zawartość
 Control	Sterowanie
 Control voltage	Napięcie sterowania
@@ -383,6 +390,8 @@ No plug {}	Brak wtyku {}
 No project is open: use open_project or new_project first	Żaden projekt nie jest otwarty: najpierw użyj open_project lub new_project
 No protective measure of its own	Brak własnego środka ochrony
 No report block named {}	Brak bloku raportu o nazwie {}
+No report block {}	Brak bloku raportu {}
+No scenario named {}	Brak scenariusza o nazwie {}
 No segment {}	Brak segmentu {}
 No station {}	Brak stacji {}
 No such PV array	Brak takiej instalacji PV
@@ -412,6 +421,8 @@ Number of down conductors (0: as many as the class needs for the walls)	Liczba p
 Number the sections 1, 2, 3 … on every level first	Najpierw numeruj sekcje 1, 2, 3 … na każdym poziomie
 Numbers the device tags per structure and identifying letter in schematic order (page, column, top to bottom)	Numeruje oznaczenia urządzeń według struktury i litery kodu w kolejności schematu (strona, kolumna, od góry do dołu)
 OK	OK
+Off	Wył.
+On	Wł.
 Only rows containing this text	Tylko wiersze zawierające ten tekst
 OpenECraft	OpenECraft
 OpenECraft comes without warranty. Its calculations and checks support the planning; a qualified person has to verify the results against the standards and regulations that apply.	OpenECraft jest dostarczany bez gwarancji. Jego obliczenia i kontrole wspomagają projektowanie; wykwalifikowana osoba musi sprawdzić wyniki pod kątem obowiązujących norm i przepisów.
@@ -449,6 +460,7 @@ Page {} is locked	Strona {} jest zablokowana
 Page {} of {}	Strona {} z {}
 Page {}: {}	Strona {}: {}
 Pages	Strony
+Pages: names and ranges, e.g. 1-3, 5 (default: all pages)	Strony: nazwy i zakresy, np. 1-3, 5 (domyślnie: wszystkie strony)
 Panel layout	Zabudowa szafy
 Parameter {} has the wrong type	Parametr {} ma nieprawidłowy typ
 Part	Artykuł
@@ -487,6 +499,7 @@ Poles	Bieguny
 Ports	Porty
 Position	Pozycja
 Position switch, proximity sensor	Łącznik pozycyjny, czujnik zbliżeniowy
+Position switches	Łączniki pozycyjne
 Potential	Potencjał
 Potential name	Nazwa potencjału
 Potential overview	Przegląd potencjałów
@@ -599,6 +612,7 @@ Saved catalog {}	Zapisano katalog {}
 Saved user {}	Zapisano użytkownika {}
 Saved {}	Zapisano {}
 Scale	Skala
+Scenarios	Scenariusze
 Schematic	Schemat
 Screw	Śruba
 Search	Wyszukaj
@@ -622,6 +636,8 @@ Show the logos of the catalogs	Pokaż loga katalogów
 Show the row after the column	Pokaż wiersz po kolumnie
 Side	Strona
 Sign in	Zaloguj się
+Sign in with Cloudflare Access	Zaloguj przez Cloudflare Access
+Sign in with Cloudflare Access in the web browser…	Logowanie przez Cloudflare Access w przeglądarce…
 Sign out	Wyloguj się
 Sign the report	Podpisz protokół
 Signal lamp	Lampka sygnalizacyjna
@@ -630,8 +646,10 @@ Signed	Podpisany
 Signed by {} on {}	Podpisał {} dnia {}
 Signed in as {}	Zalogowano jako {}
 Signed in as {} ({})	Zalogowano jako {} ({})
+Signed in with Cloudflare Access	Zalogowano przez Cloudflare Access
 Signed out	Wylogowano
 Signing in…	Logowanie…
+Simulation	Symulacja
 Single-line / multi-line	Jednokreskowy / wielokreskowy
 Single-line diagram	Schemat jednokreskowy
 Site	Działka
@@ -650,7 +668,7 @@ State	Stan
 Status	Stan
 Stop	Stop
 String	Łańcuch
-Strip	Odizolowanie
+Strip	Listwa zaciskowa
 Structure	Struktura
 Subproject name	Nazwa podprojektu
 Subsystem	Podsystem
@@ -669,7 +687,6 @@ T-junction	Trójnik
 Table of contents	Spis treści
 Tables	Tabele
 Tag	Oznaczenie
-Technical characteristics	Charakterystyki techniczne
 Technical data	Dane techniczne
 Terminal	Zacisk
 Terminal diagram	Schemat zacisków
@@ -690,7 +707,9 @@ The identifier must not be empty	Identyfikator nie może być pusty
 The long side of the modules along the rows	Dłuższy bok modułów wzdłuż rzędów
 The macro needs a name	Makro wymaga nazwy
 The page is released	Strona jest wydana
+The project changed: the simulation starts at rest again	Projekt się zmienił: symulacja ponownie zaczyna od stanu spoczynku
 The project has no circuits fed from the mains	Projekt nie ma obwodów zasilanych z sieci
+The sign-in was cancelled	Logowanie zostało anulowane
 The template has no parameter {}	Szablon nie ma parametru {}
 There is a connection symbol at this point already	W tym punkcie jest już symbol połączenia
 Thermal	Termika
@@ -713,6 +732,7 @@ Unexpected argument: {}	Nieoczekiwany argument: {}
 Unit	Jednostka
 Unknown column: {}	Nieznana kolumna: {}
 Unknown connector: {}	Nieznany konektor: {}
+Unknown device: {}	Nieznane urządzenie: {}
 Unknown enclosure system: {}	Nieznany system obudów: {}
 Unknown face: {}	Nieznana ściana: {}
 Unknown field: {}	Nieznane pole: {}
@@ -787,6 +807,7 @@ this is a folder	to jest folder
 yes	tak
 {} ({})	{} ({})
 {} already has a mounting plane {}	{} ma już płaszczyznę montażową {}
+{} cannot be operated by hand	{} nie można przełączyć ręcznie
 {} circuits	Obwody: {}
 {} does not stand on the floor: choose a part marked for floor mounting	{} nie stoi na podłodze: wybierz artykuł oznaczony do montażu na podłodze
 {} exists already	{} już istnieje

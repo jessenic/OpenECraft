@@ -14,3 +14,5 @@
 # Local parts server databases
 parts-db.json
 *.tmp
+# Python caches (docs/roadmap/tools)
+__pycache__/

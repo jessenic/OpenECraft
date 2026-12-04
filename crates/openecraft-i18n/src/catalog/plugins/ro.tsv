@@ -102,7 +102,6 @@ Cable tag, e.g. -W1	Identificator cablu, de ex. -W1
 Cable type (default: NYM-J for its cores and cross-section)	Tipul cablului (implicit: NYM-J pentru firele și secțiunea sa)
 Calibrates the time estimate of the machines from the actual times of the production feedback	Calibrează estimarea de timp a mașinilor pe baza timpilor reali din confirmările producției
 Cannot read the plugin folder {}	Folderul de pluginuri {} nu poate fi citit
-Cannot start {}: {}	{} nu poate fi pornit: {}
 Card tag, e.g. -A1	Identificator card, de ex. -A1
 Category, e.g. coils, contacts, terminals, plc	Categorie, de ex. coils, contacts, terminals, plc
 Centre from the rear wall in mm	Centrul de la peretele din spate în mm
@@ -172,9 +171,11 @@ Creates or changes a bus system (PROFINET, EtherCAT, …)	Creează sau modifică
 Creates or changes a configurator option	Creează sau modifică o opțiune de configurator
 Creates or changes a fluid device group	Creează sau modifică un grup de dispozitive de fluid
 Creates or changes a formula of the template: a value worked out from the parameters and the formulas before it, filling {NAME}	Creează sau modifică o formulă a șablonului: o valoare calculată din parametri și din formulele dinaintea ei, care completează {NAME}
+Creates or changes a motion of the simulation: something the circuit moves (a cylinder, a slide, a part on a conveyor, a level), the devices that move it and the position switches actuated on a part of the way; a motion with the tag of a cylinder replaces the one made for it	Creează sau modifică o mișcare a simulării: ceva ce circuitul mișcă (un cilindru, o sanie, o piesă pe un transportor, un nivel), dispozitivele care îl mișcă și limitatoarele de cursă acționate pe o parte a cursei; o mișcare cu identificatorul unui cilindru o înlocuiește pe cea creată pentru el
 Creates or changes a parameter of the template: a value asked for when a project is started from it, filling {NAME} in the texts of the project	Creează sau modifică un parametru al șablonului: o valoare cerută la pornirea unui proiect din șablon, care completează {NAME} în textele proiectului
 Creates or changes a plot frame of the project (built-in frames are copied under a new name)	Creează sau modifică un chenar al proiectului (chenarele integrate se copiază sub un nume nou)
 Creates or changes a potential definition; its wires take the colour and cross-section unless set on the wire	Creează sau modifică o definiție de potențial; conductoarele sale preiau culoarea și secțiunea, dacă nu sunt setate pe conductor
+Creates or changes a simulation scenario: steps that operate devices, let time pass and say what is expected; the project check plays the scenarios and reports what they did not expect	Creează sau modifică un scenariu de simulare: pași care acționează dispozitive, lasă timpul să treacă și spun ce se așteaptă; verificarea proiectului redă scenariile și raportează ceea ce ele nu așteptau
 Creates or changes a title block of the project (built-in ones are copied under a new name)	Creează sau modifică un cartuș al proiectului (cele încorporate se copiază sub un nume nou)
 Creates or changes a work area: only the pages and devices of its structure are shown	Creează sau modifică o zonă de lucru: se afișează doar paginile și dispozitivele structurii sale
 Cross reference placed by hand: X offset from the insertion point in mm	Referință încrucișată plasată manual: decalaj X față de punctul de inserare în mm
@@ -195,6 +196,7 @@ Cut lengths of wires rounded up to this step in mm	Lungimile de tăiere ale cond
 Cut lengths rounded up to this step in metres	Lungimi de tăiere rotunjite în sus la acest pas în metri
 Cut threads on the machine	Executarea filetelor pe mașină
 Cutting allowance per tube end in mm	Adaos de tăiere pe capăt de tub în mm
+Cycle time in ms (default: 10)	Timp de ciclu în ms (implicit: 10)
 Date (YYYY-MM-DD)	Data (AAAA-LL-ZZ)
 Date of the acceptance	Data acceptării
 Default property values	Valori implicite ale proprietăților
@@ -211,10 +213,12 @@ Deletes a configurator option	Șterge o opțiune de configurator
 Deletes a configurator rule	Șterge o regulă de configurator
 Deletes a device from the whole project: its functions on all pages, its places in the panel layout and its device data	Șterge un dispozitiv din întregul proiect: funcțiile sale de pe toate paginile, locurile sale în dispunerea dulapului și datele sale de dispozitiv
 Deletes a fluid device group	Șterge un grup de dispozitive de fluid
+Deletes a motion of the simulation	Șterge o mișcare a simulării
 Deletes a page	Șterge o pagină
 Deletes a page template of the project	Șterge un șablon de pagină al proiectului
 Deletes a plot frame of the project that no page uses	Șterge un chenar al proiectului pe care nu îl folosește nicio pagină
 Deletes a potential definition	Șterge o definiție de potențial
+Deletes a simulation scenario	Șterge un scenariu de simulare
 Deletes a title block of the project; pages using it get the project default	Șterge un cartuș al proiectului; paginile care îl folosesc primesc cartușul implicit al proiectului
 Deletes a work area	Șterge o zonă de lucru
 Deletes symbols, wires, texts and shapes	Șterge simboluri, conductoare, texte și forme
@@ -412,6 +416,7 @@ Interruption points refer to: all (default), star, pairs or chain	Punctele de î
 Invalid answer of the plugin: {}	Răspuns nevalid al pluginului: {}
 Invalid segment name: {}	Nume de segment nevalid: {}
 Invalid title block elements: {}	Elemente de cartuș nevalide: {}
+It goes back by itself while nothing moves it forward	Ea revine singură cât timp nimic nu o mișcă înainte
 Item id	ID element
 Item id of the frame	Id-ul elementului cadrului
 Item ids	ID-uri elemente
@@ -472,6 +477,7 @@ Lists the checks of the project check (built-in and of plugins) and whether they
 Lists the copper bars developed flat: length, bends in their order, holes, problems, and the cutting from stock lengths	Listează barele de cupru desfășurate: lungime, îndoiri în ordinea lor, găuri, probleme și debitarea din lungimile de stoc
 Lists the device descriptions of PLC hardware: imported ones, from the project parts and the built-in generic ones	Listează descrierile de dispozitiv ale hardware-ului PLC: cele importate, cele din articolele proiectului și cele generice integrate
 Lists the devices by their type (%, the type aspect of IEC 81346-1): the type set for them (property device.type_designation), else the type number of their part	Listează dispozitivele după tip (%, aspectul de tip din IEC 81346-1): tipul setat pentru ele (proprietatea device.type_designation), altfel numărul de tip al articolului lor
+Lists the devices of the simulated circuit: what moves them, whether they can be operated by hand, and the values assumed without data	Listează dispozitivele circuitului simulat: ce le acționează, dacă pot fi acționate manual și valorile presupuse în lipsa datelor
 Lists the devices of the single-line diagram and the power devices of the schematic with their status: planned, engineered, not in the single-line diagram or not matching	Listează dispozitivele schemei monofilare și dispozitivele de putere ale schemei cu starea lor: planificat, proiectat, nu este în schema monofilară sau nu corespunde
 Lists the devices with cross references and assigned parts	Listează dispozitivele cu referințe încrucișate și articolele atribuite
 Lists the devices with their letter-code class (set for the device in device.letter_class, from its symbol or from the product group of its part) and whether their letters fit the project's scheme	Listează dispozitivele cu clasa lor de cod de litere (setată pentru dispozitiv în device.letter_class, din simbolul său sau din grupa de produse a articolului său) și dacă literele lor se potrivesc cu schema proiectului
@@ -501,6 +507,7 @@ Lists the report schemes (named report forms) with their settings	Listează sche
 Lists the reports (built-in and of plugins): name for report and title	Listează rapoartele (integrate și ale pluginurilor): numele pentru report și titlul
 Lists the routed wires of the panel layout as a wiring checklist with end treatment, state and progress	Listează conductoarele pozate din amplasarea în tablou ca listă de verificare a cablării, cu tratarea capetelor, starea și progresul
 Lists the segments in tree order with structure, planned power and the planned devices with their state in the schematic	Listează segmentele în ordinea arborelui, cu structura, puterea planificată și dispozitivele planificate cu starea lor în schemă
+Lists the simulation scenarios of the project with their steps	Listează scenariile de simulare ale proiectului cu pașii lor
 Lists the source and target languages of the project texts with the number of untranslated lines	Listează limbile sursă și țintă ale textelor proiectului cu numărul de rânduri netraduse
 Lists the structure management: aspects of the pages, defined and used identifiers, work areas	Listează gestionarea structurii: aspectele paginilor, identificatorii definiți și utilizați, zonele de lucru
 Lists the subprojects taken out of the project, or the project it was taken from	Listează subproiectele extrase din proiect sau proiectul din care a fost extras
@@ -510,6 +517,7 @@ Lists the terminations chosen for wire ends and the kinds there are	Listează te
 Lists the title blocks (built-in and the project's own) with their elements, the project default and the placeholders	Listează cartușele (încorporate și ale proiectului) cu elementele lor, cartușul implicit și substituenții
 Lists the translation dictionary of the project texts (source line and translations)	Listează dicționarul de traduceri al textelor proiectului (rândul sursă și traducerile)
 Lists the window macros placed on the pages (macro boxes) with macro, variant, placeholder values and number of items	Listează macro-urile de fereastră plasate pe pagini (casete macro) cu macro-ul, varianta, valorile substituenților și numărul de elemente
+Lists what the circuit moves in the simulation: the motions of the project and those made for the cylinders of the fluid plan, with the devices that move them and their position switches	Listează ce mișcă circuitul în simulare: mișcările proiectului și cele create pentru cilindrii schemei fluidice, cu dispozitivele care le mișcă și limitatoarele lor de cursă
 Lists where an accessory part fits in an enclosure: the free fields of a meter or distribution cabinet (part data Fields and Rows), the free openings of its side walls for a frame that joins enclosures (part data Opening and Side openings), the faces of the enclosure it is an accessory of, the devices whose part it fits	Listează unde se potrivește o piesă accesorie într-o carcasă: câmpurile libere ale unui dulap de contoare sau de distribuție (datele piesei Fields și Rows), deschiderile libere din pereții laterali pentru un cadru care unește carcasele (datele piesei Opening și Side openings), fețele carcasei căreia îi este accesoriu, echipamentele la a căror piesă se potrivește
 Load losses of the transformer in W (0: typical)	Pierderile în sarcină ale transformatorului în W (0: tipice)
 Loads of the mains, load of each protective device, demand with the diversity factor, phase balance and power supply budgets	Consumatorii rețelei, sarcina fiecărui dispozitiv de protecție, necesarul cu factorul de simultaneitate, echilibrul fazelor și bilanțurile surselor de alimentare
@@ -550,6 +558,7 @@ Middle of the PV array in the floor plan of the building (freestanding: in the p
 Middle of the PV array in the floor plan of the building (freestanding: in the plant), z in mm	Mijlocul câmpului PV în planul clădirii (la sol: în instalație), z în mm
 Milling feed, mm/min	Avans de frezare, mm/min
 Mirror the symbol	Oglindire simbol
+Motions of the simulation	Mișcările simulării
 Mounting height above the floor in mm (default: that of the part)	Înălțimea de montaj deasupra pardoselii în mm (implicit: cea a articolului)
 Mounting plane: its name or its number in the cabinet (1 is the first)	Plan de montaj: numele său sau numărul său în dulap (1 este primul)
 Mounting plate size as width and height; empty object restores the centred plate	Dimensiunea plăcii de montaj ca lățime și înălțime; un obiect gol restabilește placa centrată
@@ -566,6 +575,7 @@ Name (default E1, E2, …)	Nume (implicit E1, E2, …)
 Name (default F1, F2, …)	Nume (implicit F1, F2, …)
 Name both the building and the roof, or neither for a freestanding PV array	Indicați atât clădirea, cât și acoperișul, sau niciuna dintre ele pentru un câmp PV la sol
 Name in the list of templates	Numele din lista de șabloane
+Name of a scenario of the project to play	Numele unui scenariu al proiectului de redat
 Name of the assembly	Numele ansamblului
 Name of the bar, e.g. L1 -Q1	Numele barei, de ex. L1 -Q1
 Name of the check	Numele verificării
@@ -573,11 +583,13 @@ Name of the customer rule set to remove	Numele setului de reguli al clientului d
 Name of the frame	Numele chenarului
 Name of the machine	Numele mașinii
 Name of the main earthing terminal	Numele bornei principale de împământare
+Name of the motion	Numele mișcării
 Name of the mounting plane	Numele planului de montaj
 Name of the page	Numele paginii
 Name of the placeholder, e.g. POWER_KW for {POWER_KW}: letters, digits and _	Numele substituentului, de ex. POWER_KW pentru {POWER_KW}: litere, cifre și _
 Name of the prompt	Numele promptului
 Name of the safety function to remove	Numele funcției de securitate de eliminat
+Name of the scenario	Numele scenariului
 Name of the segment	Numele segmentului
 Name of the title block	Numele cartușului
 Name of the title block (with page_type: empty removes the choice)	Numele cartușului (cu page_type: gol elimină alegerea)
@@ -611,6 +623,7 @@ No freestanding PV array {}	Niciun câmp PV la sol {}
 No hose {}	Niciun furtun {}
 No identifier {} in the project	Niciun identificator {} în proiect
 No item {}	Niciun element {}
+No motion named {}	Nicio mișcare cu numele {}
 No page template named {}	Niciun șablon de pagină cu numele {}
 No panel item with id {}	Niciun element de tablou cu ID-ul {}
 No planned device {}	Nu există dispozitivul planificat {}
@@ -697,6 +710,7 @@ Outer lengths of the straight segments, mm, e.g. 200, 150, 300	Lungimile exterio
 Overlap of nibbling hits (0 … 0.9)	Suprapunerea loviturilor de nibelare (0 … 0.9)
 PCT loop {} already exists	Bucla AMC {} există deja
 PLC hardware: stations, cards, bus systems and port connections	Hardware PLC: stații, carduri, sisteme de magistrală și conexiuni de port
+PLC program of the simulation	Programul PLC al simulării
 PV arrays on roofs are mounted parallel, tilted or east_west	Câmpurile PV pe acoperișuri se montează parallel, tilted sau east_west
 Page (svg: required, dxf, dwg: default all pages)	Pagină (svg: obligatoriu, dxf, dwg: implicit toate paginile)
 Page macro name	Nume macro de pagină
@@ -780,6 +794,7 @@ Port {} is not connected	Portul {} nu este conectat
 Position down in metres	Poziție în jos în metri
 Position of the neutral fibre (0 … 1, 0: DIN 6935)	Poziția fibrei neutre (0 … 1, 0: DIN 6935)
 Position right in metres	Poziție spre dreapta în metri
+Position switches: tag and the part of the way in percent, e.g. -BG1 95-100, -BG2 0-5	Limitatoare de cursă: identificator și partea din cursă în procente, de ex. -BG1 95-100, -BG2 0-5
 Position {} / {} mm lies outside the page ({} x {} mm)	Poziția {} / {} mm este în afara paginii ({} x {} mm)
 Potential definitions, wire defaults and wire colours	Definiții de potențial, valori implicite și culori ale conductoarelor
 Potential kinds whose connections get no number, separated by commas (l, n, pe, dc_plus, dc_minus, signal)	Tipuri de potențial ale căror conexiuni nu primesc număr, separate prin virgule (l, n, pe, dc_plus, dc_minus, signal)
@@ -858,6 +873,7 @@ Report scheme: its filter, sort order and columns	Schemă de raport: filtrul, or
 Reserves space over the mounting plate: kept free of routes, or for one class only	Rezervă spațiu deasupra plăcii de montaj: păstrat liber de trasee sau doar pentru o clasă
 Rest (mm)	Rest (mm)
 Returns a native macro made of items of a page (window macro) or of the whole page (page macro), with the symbol definitions, devices, cables and parts it uses	Returnează un macro nativ format din elemente ale unei pagini (macro de fereastră) sau din întreaga pagină (macro de pagină), cu definițiile de simboluri, dispozitivele, cablurile și articolele pe care le folosește
+Returns the program the PLC runs in the simulation (Structured Text), its cycle time, the inputs and outputs it can name and what is wrong with it	Returnează programul pe care PLC-ul îl rulează în simulare (Text structurat), timpul său de ciclu, intrările și ieșirile pe care le poate numi și ce este greșit în el
 Reuse failed searches during one routing calculation	Reutilizează căutările nereușite în cadrul aceluiași calcul de traseu
 Review the project	Revizuiește proiectul
 Right side bayed (no side panel)	Partea dreaptă alăturată (fără perete lateral)
@@ -884,6 +900,7 @@ Saves the planned devices of a segment as a template	Salvează dispozitivele pla
 Saves the properties placed at a symbol as a placement scheme	Salvează proprietățile plasate la un simbol ca schemă de plasare
 Saw cut	Tăietură de ferăstrău
 Second port as station:port	Al doilea port ca stație:port
+Seconds for the whole way (default: 1)	Secunde pentru întreaga cursă (implicit: 1)
 Segment path, e.g. Plant/Area 1	Calea segmentului, de ex. Plant/Area 1
 Segment {} already exists	Segmentul {} există deja
 Segments not to use, comma separated	Segmente care nu trebuie folosite, separate prin virgule
@@ -904,7 +921,9 @@ Sets the height of the enclosure's bottom above the floor (heights of devices, t
 Sets the level (multi-level terminals) or jumper number of a terminal	Setează nivelul (borne multinivel) sau numărul de punte al unei borne
 Sets the levels of the page tree (navigator, PDF bookmarks, table of contents, sorting) and what page numbers count in	Setează nivelurile arborelui paginilor (navigator, marcaje PDF, cuprins, sortare) și în cadrul a ce se numără paginile
 Sets the numbering scheme of the wires (only the given settings) and shows it	Setează schema de numerotare a conductoarelor (numai setările indicate) și o afișează
+Sets the options of the simulation: whether the contacts bounce when they close. Returns the options	Setează opțiunile simulării: dacă contactele vibrează la închidere. Returnează opțiunile
 Sets the plot frame of all pages that do not choose one	Setează chenarul tuturor paginilor care nu își aleg unul propriu
+Sets the program the PLC runs in the simulation: Structured Text (IEC 61131-3) with the inputs and outputs of the project by name or address, timers, counters and edges; an empty program leaves the outputs to what is forced. Returns what is wrong with it	Setează programul pe care PLC-ul îl rulează în simulare: Text structurat (IEC 61131-3) cu intrările și ieșirile proiectului după nume sau adresă, temporizatoare, numărătoare și fronturi; un program gol lasă ieșirile la ceea ce este forțat. Returnează ce este greșit în el
 Sets the shield and the outer diameter of a cable	Setează ecranul și diametrul exterior al unui cablu
 Sets the source language of the project texts and the target languages (ISO 639-1 codes)	Setează limba sursă a textelor proiectului și limbile țintă (coduri ISO 639-1)
 Sets the spare terminals of a strip and whether its accessories are added automatically	Setează bornele de rezervă ale unui șir și dacă accesoriile sale sunt adăugate automat
@@ -945,6 +964,17 @@ Shows the settings of the project check: checks switched off, changed message le
 Side of the plug the cable leaves: socket or pin (default: socket)	Partea conectorului din care pleacă cablul: socket sau pin (implicit: socket)
 Side of the rack the part is mounted from: front (default) or rear (on the rear rails)	Partea rackului din care se montează piesa: front (implicit) sau rear (pe profilele din spate)
 Side the connection comes from: left, right, up or down (default up)	Latura de pe care vine conexiunea: left, right, up sau down (implicit up)
+Simulates the circuits of the project: plays a scenario or steps on the circuit at rest and returns what the expectations found and the state after the last step (devices with voltage, current and power, potentials, events)	Simulează circuitele proiectului: redă un scenariu sau pași pe circuitul în repaus și returnează rezultatul așteptărilor și starea de după ultimul pas (dispozitive cu tensiune, curent și putere, potențiale, evenimente)
+Simulation scenarios	Scenarii de simulare
+Simulation: assumed values	Simulare: valori presupuse
+Simulation: page in the simulated state (SVG)	Simulare: pagină în starea simulată (SVG)
+Simulation: pages in the simulated state (PDF)	Simulare: pagini în starea simulată (PDF)
+Simulation: pressures and flows	Simulare: presiuni și debite
+Simulation: recorded values (CSV)	Simulare: valori înregistrate (CSV)
+Simulation: scenarios	Simulare: scenarii
+Simulation: timing diagram (SVG)	Simulare: diagramă de timp (SVG)
+Simulation: voltage drop of the cables	Simulare: căderea de tensiune a cablurilor
+Simulation: voltages and currents	Simulare: tensiuni și curenți
 Single-line diagrams	Scheme monofilare
 Single-line pages and their multi-line counterparts	Pagini monofilare și corespondentele lor multifilare
 Size of a symbol of the symbol library as a factor (1 = as drawn); its texts keep their size and connected wire ends follow	Mărimea unui simbol din biblioteca de simboluri ca factor (1 = cum este desenat); textele lui își păstrează mărimea, iar capetele conductoarelor conectate îl urmează
@@ -967,6 +997,7 @@ State of the jobs handed off to production: progress, failures, rework, programs
 Station name (empty: unassigned)	Nume stație (gol: neatribuit)
 Station name, e.g. PLC1	Nume stație, de ex. PLC1
 Station {} exists already	Stația {} există deja
+Steps separated by ; or line breaks: press <tag>, release <tag>, set <tag> on|off, wait <seconds>, expect <tag> on|off|works|idle, expect <tag> voltage|current|power >|< <value>; for a variable of the PLC (name or address) also set <variable> on|off|<number>, free <variable>, expect <variable> on|off, expect <variable> =|>|< <number>; fault <tag> short|open|earth, repair <tag>, expect <tag> forward|reverse; for a motion (its name) set <motion> on|off|<percent>, expect <motion> on|off|forward|reverse, expect <motion> =|>|< <percent>	Pași separați prin ; sau salturi de rând: press <identificator>, release <identificator>, set <identificator> on|off, wait <secunde>, expect <identificator> on|off|works|idle, expect <identificator> voltage|current|power >|< <valoare>; pentru o variabilă a PLC-ului (nume sau adresă) și set <variabilă> on|off|<număr>, free <variabilă>, expect <variabilă> on|off, expect <variabilă> =|>|< <număr>; fault <identificator> short|open|earth, repair <identificator>, expect <identificator> forward|reverse; pentru o mișcare (numele ei) set <mișcare> on|off|<procent>, expect <mișcare> on|off|forward|reverse, expect <mișcare> =|>|< <procent>
 Stock bar	Bară de stoc
 Stock length of rails, ducts and busbars	Lungimea de stoc a șinelor, canalelor și barelor colectoare
 Stock length of the bars	Lungimea de stoc a barelor
@@ -989,6 +1020,8 @@ Symbols, wires, texts, cable and connection definitions on schematic pages	Simbo
 T-connections: dot, large_dot or none	Joncțiuni în T: dot, large_dot sau none
 T-junction: direction of the stem; bridge: side the connection comes from (left, right, up or down)	Piesă T: direcția tijei; punte: latura de pe care vine conexiunea (left, right, up sau down)
 Tag of the terminal strip, e.g. -X1	Identificatorul șirului de borne, de ex. -X1
+Tags of the devices that move it back	Identificatorii dispozitivelor care o mișcă înapoi
+Tags of the devices that move it forward while they are on or work, separated by spaces; a motor that turns in reverse moves it back	Identificatorii dispozitivelor care o mișcă înainte cât timp sunt activate sau funcționează, separați prin spații; un motor care se rotește în sens invers o mișcă înapoi
 Take the cut lengths over as cable lengths	Preluare lungimi de tăiere ca lungimi de cablu
 Takes over an enclosure configured in the configurator of the enclosure maker (JSON): system, size, components, accessories and cutouts	Preia o carcasă configurată în configuratorul producătorului de carcase (JSON): sistem, mărime, componente, accesorii și decupaje
 Takes over feedback of the production (CSV or JSON): job, program, operation, item, status, deviations, time, message	Preia confirmările producției (CSV sau JSON): comandă de lucru, program, operație, element, stare, abateri, timp, mesaj
@@ -1015,10 +1048,12 @@ The arms of a corner are one vertical and one horizontal direction, e.g. down le
 The cable definition line crosses no wire	Linia de definire a cablului nu intersectează niciun conductor
 The cable definition line has no length	Linia de definire a cablului nu are lungime
 The cable has an overall shield	Cablul are un ecran general
+The circuits simulated: buttons, relays, lamps and motors with their voltages and currents, scenarios with expectations	Circuitele simulate: butoane, relee, lămpi și motoare cu tensiunile și curenții lor, scenarii cu așteptări
 The classes may overlap (no collision)	Clasele se pot suprapune (fără coliziune)
 The configuration (JSON)	Configurația (JSON)
 The copies would leave the page	Copiile ar ieși din pagină
 The counting step must be at least 1	Pasul de numărare trebuie să fie cel puțin 1
+The cycle time has to be between 1 and 10000 ms	Timpul de ciclu trebuie să fie între 1 și 10000 ms
 The devices do not fit onto rail {}	Dispozitivele nu încap pe șina {}
 The end: from or to	Capătul: from sau to
 The feedback (CSV with header or JSON)	Confirmarea (CSV cu antet sau JSON)
@@ -1035,10 +1070,12 @@ The plinth height must not be negative	Înălțimea soclului nu trebuie să fie 
 The plot frame {} is in use	Chenarul {} este în uz
 The plugin program did not answer within {} s and was stopped	Programul pluginului nu a răspuns în {} s și a fost oprit
 The plugin program failed: {}	Programul pluginului a eșuat: {}
+The program as Structured Text	Programul ca Text structurat
 The project has no letter codes: choose a scheme or set the codes of the classes	Proiectul nu are coduri de litere: alegeți o schemă sau stabiliți codurile claselor
 The rotation must be 0, 90, 180 or 270	Rotația trebuie să fie 0, 90, 180 sau 270
 The straight line of a crossing: vertical or horizontal (default vertical)	Linia dreaptă a unei încrucișări: vertical sau horizontal (implicit vertical)
 The text height must be at least 0.5 mm	Înălțimea textului trebuie să fie de cel puțin 0,5 mm
+The time of a motion has to be between 0.01 and 3600 s	Timpul unei mișcări trebuie să fie între 0,01 și 3600 s
 The two arms of a corner, vertical and horizontal, e.g. down left (default: from the wires there, else down right)	Cele două brațe ale unui colț, vertical și orizontal, de ex. down left (implicit: după firele de acolo, altfel down right)
 The value must be a number	Valoarea trebuie să fie un număr
 The width factor must be from 0.1 to 10	Factorul de lățime trebuie să fie între 0,1 și 10
@@ -1212,6 +1249,7 @@ plate (on stand-offs), partition or swing_frame	plate (pe distanțiere), partiti
 plate, door, left, right, rear, roof or bottom	plate, door, left, right, rear, roof sau bottom
 plate, door, left, right, rear, roof, bottom or a side of a mounting plane (plane1a, plane1b)	plate, door, left, right, rear, roof, bottom sau o parte a unui plan de montaj (plane1a, plane1b)
 plug_in, saddle or wire	plug_in, saddle sau wire
+plug_in, saddle, wire or busbar	plug_in, saddle, busbar sau wire
 profinet, ethercat, ethernet_ip, profibus_dp, modbus_tcp or canopen	profinet, ethercat, ethernet_ip, profibus_dp, modbus_tcp sau canopen
 project, page, device, function, terminal, plc or cable	project, page, device, function, terminal, plc sau cable
 project, page, device, function, terminal, plc, cable or part	project, page, device, function, terminal, plc, cable sau part

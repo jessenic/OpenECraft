@@ -32,6 +32,7 @@ Changes project properties in many project files at once (fields name, descripti
 Changes the number of a part on the parts server	Změní číslo artiklu na serveru artiklů
 Check scheme file (JSON)	Soubor schématu kontroly (JSON)
 Check-in comment	Komentář k vrácení se změnami
+Cloudflare Access is only in front of an OpenECraft parts server	Cloudflare Access stojí jen před serverem dílů OpenECraft
 Column mapping {field code: column name} (added to the profile's)	Mapování sloupců {kód pole: název sloupce} (přidá se k mapování profilu)
 Comment stored in the archive	Komentář uložený v archivu
 Compares the project parts with the parts server: newer versions, phase-out, discontinued and removed parts	Porovná artikly projektu se serverem artiklů: novější verze, dobíhající, s ukončenou výrobou a odebrané artikly
@@ -60,6 +61,7 @@ Discard unsaved changes of the open project	Zahodit neuložené změny otevřen�
 Downloads a file of a part from the parts server	Stáhne soubor artiklu ze serveru artiklů
 Downloads a file version from the vault	Stáhne verzi souboru z trezoru
 Embeds a file (PDF, Office document, image …) as a document page; the PDF export attaches it to the page	Vloží soubor (PDF, dokument Office, obrázek …) jako stránku dokumentu; export do PDF jej připojí ke stránce
+Ends the running simulation	Ukončí běžící simulaci
 Error: {}	Chyba: {}
 Export name as shown by list_exports, e.g. pdf or step	Název exportu, jak jej zobrazuje list_exports, např. pdf nebo step
 Exports all parts of the parts server as CSV or EPLAN parts XML	Exportuje všechny artikly serveru artiklů jako CSV nebo XML artiklů EPLAN
@@ -152,6 +154,7 @@ No importer named {} (importers: {})	Žádný importér s názvem {} (importéry
 No importer reads {} (importers: {})	Žádný importér nečte {} (importéry: {})
 No profile named {}	Žádný profil s názvem {}
 No role {} defined	Není definována žádná role {}
+No simulation is running: simulation_step starts one	Žádná simulace neběží: simulation_step ji spustí
 No templates folder: pass --templates <folder> or set OPENECRAFT_TEMPLATES	Žádná složka šablon: zadejte --templates <složka> nebo nastavte OPENECRAFT_TEMPLATES
 Not a valid catalog: {}	Není platný katalog: {}
 Not a valid part: {}	Neplatný artikl: {}
@@ -162,6 +165,7 @@ Only show the changes, write nothing	Pouze zobrazit změny, nic nezapisovat
 Only the pages of this report block; default all report pages	Jen stránky tohoto bloku výkazů; výchozí všechny stránky výkazů
 Only the projects that match these search terms	Pouze projekty odpovídající těmto hledaným výrazům
 Only this block	Jen tento blok
+Only this device	Pouze tento přístroj
 Only this further variant (default: the whole macro)	Pouze tato další varianta (výchozí: celé makro)
 Open (true) or close (false) the registration	Otevřít (true) nebo uzavřít (false) registraci
 Open the template itself to change it: placeholders, parameters and page conditions stay (save_project_template saves it)	Otevřít samotnou šablonu a změnit ji: zástupné symboly, parametry a podmínky stránek zůstanou (save_project_template ji uloží)
@@ -187,6 +191,7 @@ Password (needed for new users; empty keeps the current one)	Heslo (nutné pro n
 Password of the Vault user	Heslo uživatele Vault
 Password of the user	Heslo uživatele
 Path of the file in the project (%P of git): its name says how it is merged	Cesta k souboru v projektu (%P v gitu): jeho název určuje, jak se slučuje
+Plays steps on the simulation of the open project and returns what they found and the state after them. The first call starts the simulation at rest, every further one goes on where the last one ended; changes of the project show when it starts anew	Přehraje kroky v simulaci otevřeného projektu a vrátí, co zjistily, a stav po nich. První volání spustí simulaci v klidu, každé další pokračuje tam, kde předchozí skončilo; změny projektu se projeví, až se simulace spustí znovu
 Product top group: Electrical, Fluid, Mechanics or Process	Hlavní skupina produktů: Electrical, Fluid, Mechanics nebo Process
 Profile whose column mapping is used	Profil, jehož mapování sloupců se použije
 Project database file (JSON)	Soubor databáze projektů (JSON)
@@ -209,6 +214,7 @@ Remove the grants of the user or group (only of this role and scope, if given)	O
 Remove the parts assigned so far	Odebrat dosud přiřazené artikly
 Removes a file from a part on the parts server	Odebere soubor z artiklu na serveru artiklů
 Removes a macro, or one of its further variants, from a macro library file	Odstraní makro nebo jednu z jeho dalších variant ze souboru knihovny maker
+Removes the sign-in with Cloudflare Access saved for the parts server	Odstraní přihlášení přes Cloudflare Access uložené pro server dílů
 Replace a template of the same name	Nahradit šablonu stejného názvu
 Replace the file at path if it exists	Nahradit soubor v path, pokud existuje
 Replace the project parts by their newer server versions	Nahradit artikly projektu jejich novějšími verzemi ze serveru
@@ -241,6 +247,9 @@ Shows the manifest of a project archive	Zobrazí manifest archivu projektu
 Shows the project properties, file, number of pages and devices and the check result	Zobrazí vlastnosti projektu, soubor, počet stránek a přístrojů a výsledek kontroly
 Shows the roles, grants and directories of the parts server, optionally setting the role of anonymous requests (administrators only)	Zobrazí role, přidělení a adresářové služby serveru artiklů, volitelně nastaví roli anonymních požadavků (pouze správci)
 Shows whether users may register themselves on the parts server (as readers), optionally opening or closing the registration (administrators only)	Ukazuje, zda se uživatelé mohou sami registrovat na serveru artiklů (jako čtenáři), a volitelně registraci otevře nebo uzavře (jen správci)
+Sign in in the web browser: {}	Přihlaste se ve webovém prohlížeči: {}
+Signs in to the parts server behind Cloudflare Access in the web browser (managed OAuth) and saves the sign-in for this Windows user; OpenECraft, the command line and MCP use it	Přihlásí se k serveru dílů za Cloudflare Access ve webovém prohlížeči (spravovaný OAuth) a uloží přihlášení pro tohoto uživatele Windows; OpenECraft, příkazový řádek a MCP ho používají
+Start anew at rest before the steps	Před kroky spustit znovu v klidu
 Start from a project template (list_project_templates: the bundled ones such as Machine or Motor starter direct on line, and those of the templates folder) or a template file	Začít ze šablony projektu (list_project_templates: dodávané jako Machine nebo Motor starter direct on line a ty ze složky šablon) nebo ze souboru šablony
 Start from a project template: a built-in one (Machine, Distribution board (IEC 61439), Empty (IEC 60204-1)) or a project file	Začít ze šablony projektu: vestavěné (Machine, Distribution board (IEC 61439), Empty (IEC 60204-1)) nebo projektového souboru
 Start from an example project (names: list_examples)	Začít z ukázkového projektu (názvy: list_examples)
@@ -266,6 +275,7 @@ The part number must not be empty	Číslo artiklu nesmí být prázdné
 The parts server has no form library yet	Server dílů zatím nemá knihovnu formulářů
 The project has no file yet: pass a path	Projekt zatím nemá soubor: zadejte cestu
 The project has no title blocks, report schemes or plot frames of its own	Projekt nemá vlastní razítka, schémata sestav ani rámečky
+The state of the running simulation: devices with voltage, current and power, potentials and the changes of state so far	Stav běžící simulace: přístroje s napětím, proudem a výkonem, potenciály a dosavadní změny stavu
 This command needs a project: --project <file>	Tento příkaz vyžaduje projekt: --project <soubor>
 Title block of the project (list_title_blocks)	Rohové razítko projektu (list_title_blocks)
 Top edge in mm from the top of the title block area	Horní okraj v mm od horní strany oblasti razítka
@@ -309,4 +319,5 @@ undo and redo work in an MCP session only: the command line opens the project an
 user or group	user nebo group
 {} is an archive and stays unchanged: save the project as a project file (save_project --path <file>.oec) or convert the archive (convert_project)	{} je archiv a zůstává beze změny: uložte projekt jako projektový soubor (save_project --path <file>.oec) nebo archiv převeďte (convert_project)
 {} is an archive: pass a path to save the project as a project file	{} je archiv: zadejte cestu pro uložení projektu jako projektového souboru
+{} is not a device of the circuit	{} není přístrojem obvodu
 {}: {} conflicts, the values of this side were kept: {}	{}: {} konfliktů, hodnoty této strany byly zachovány: {}

@@ -83,6 +83,9 @@ Check flap	Çek klape
 Chimney	Baca
 Choose logo…	Logo seç…
 Closed	Kapatıldı
+Cloudflare Access did not issue a token ({})	Cloudflare Access belirteç vermedi ({})
+Cloudflare Access did not register OpenECraft ({})	Cloudflare Access OpenECraft'ı kaydetmedi ({})
+Cloudflare Access refused the sign-in: {}	Cloudflare Access oturum açmayı reddetti: {}
 Compact	Sıkıştır
 Compact database	Veritabanını sıkıştır
 Compact database…	Veritabanını sıkıştır…
@@ -482,11 +485,13 @@ Sign out everywhere	Her yerde oturumu kapat
 Sign out {} on all devices?	{} kullanıcısının tüm cihazlardaki oturumu kapatılsın mı?
 Sign-in needed to read	Okumak için oturum açmak gerekir
 Sign-in needed to view	Görüntülemek için oturum açmak gerekir
+Sign-in with Cloudflare Access is not available on this system	Cloudflare Access ile oturum açma bu sistemde kullanılamıyor
 Signal device	Sinyal cihazı
 Signal device, acoustic	Sinyal cihazı, akustik
 Signal device, optical	Sinyal cihazı, optik
 Signature	İmza
 Signed in	Oturum açmış
+Signed in with Cloudflare Access. You can close this window and go back to OpenECraft.	Cloudflare Access ile oturum açıldı. Bu pencereyi kapatıp OpenECraft'a dönebilirsiniz.
 Silencers	Susturucular
 Silo	Silo
 Single-phase motor	Tek fazlı motor
@@ -528,6 +533,8 @@ The ZIP archive is no enclosure package: it has no bill of materials (bill-of-ma
 The access settings would leave nobody who manages users	Bu erişim ayarlarıyla kullanıcıları yönetebilecek kimse kalmaz
 The access token is only needed for changes; it is not stored.	Erişim belirteci yalnızca değişiklikler için gereklidir; saklanmaz.
 The address must start with ldap:// or ldaps://	Adres ldap:// veya ldaps:// ile başlamalıdır
+The answer does not belong to this sign-in	Yanıt bu oturum açmaya ait değil
+The answer of the sign-in has no code	Oturum açma yanıtında kod yok
 The bill of materials of the enclosure package lists no parts	Pano paketinin malzeme listesinde parça yok
 The catalogs with their manufacturer, version and description.	Üreticisi, sürümü ve açıklamasıyla kataloglar.
 The checksum of {} does not match: the download is damaged	{} sağlama toplamı eşleşmiyor: indirilen dosya bozuk
@@ -553,9 +560,15 @@ The roles given here apply to this project; deny takes the rights of the role aw
 The roles, the grants, the groups and the access without sign-in, with the version of the server. Restoring replaces the roles and grants and adds the groups; the directories stay as set up on the server.	Roller, yetki atamaları, gruplar ve oturum açmadan erişim, sunucunun sürümüyle. Geri yükleme rolleri ve yetki atamalarını değiştirir ve grupları ekler; dizin hizmetleri sunucuda ayarlandığı gibi kalır.
 The server cannot be reached	Sunucuya ulaşılamıyor
 The server keeps the last {} ended sessions.	Sunucu sona eren son {} oturumu saklar.
+The server offers no sign-in with Cloudflare Access ({})	Sunucu Cloudflare Access ile oturum açma sunmuyor ({})
 The server records who changed a part and when (the history of the part).	Sunucu bir parçayı kimin ne zaman değiştirdiğini kaydeder (parçanın geçmişi).
 The server records who works on which project and when: the open sessions, the locked pages and the latest ended sessions with their saves. The other users of a project see who has locked a page; administrators see the sessions.	Sunucu kimin hangi proje üzerinde ne zaman çalıştığını kaydeder: açık oturumlar, kilitli sayfalar ve kaydetme işlemleriyle birlikte en son sona eren oturumlar. Bir projenin diğer kullanıcıları bir sayfayı kimin kilitlediğini görür; yöneticiler oturumları görür.
 The server sent no text	Sunucu metin göndermedi
+The sign-in in the web browser was not finished in time	Web tarayıcısında oturum açma zamanında tamamlanmadı
+The sign-in server of Cloudflare Access does not register clients	Cloudflare Access oturum açma sunucusu istemci kaydetmiyor
+The sign-in server of Cloudflare Access does not support PKCE (S256)	Cloudflare Access oturum açma sunucusu PKCE (S256) desteklemiyor
+The sign-in server of Cloudflare Access names an address that is not https: {}	Cloudflare Access oturum açma sunucusu https olmayan bir adres bildiriyor: {}
+The sign-in with Cloudflare Access cannot be saved for this server	Cloudflare Access ile oturum açma bu sunucu için kaydedilemiyor
 The test failed	Test başarısız oldu
 The test succeeded	Test başarılı oldu
 The upload is finished	Karşıya yükleme tamamlandı

@@ -31,6 +31,7 @@ Changes project properties in many project files at once (fields name, descripti
 Changes the number of a part on the parts server	更改部件服务器上部件的编号
 Check scheme file (JSON)	检查方案文件 (JSON)
 Check-in comment	签入注释
+Cloudflare Access is only in front of an OpenECraft parts server	Cloudflare Access 只位于 OpenECraft 部件服务器前面
 Column mapping {field code: column name} (added to the profile's)	列映射 {字段代码: 列名}（添加到配置文件的映射中）
 Comment stored in the archive	存储在归档中的注释
 Compares the project parts with the parts server: newer versions, phase-out, discontinued and removed parts	将项目部件与部件服务器进行比较：更新版本、即将停产、已停产和已删除的部件
@@ -59,6 +60,7 @@ Discard unsaved changes of the open project	放弃已打开项目中未保存的
 Downloads a file of a part from the parts server	从部件服务器下载部件的文件
 Downloads a file version from the vault	从 Vault 下载文件版本
 Embeds a file (PDF, Office document, image …) as a document page; the PDF export attaches it to the page	将文件（PDF、Office 文档、图像 …）作为文档页嵌入；PDF 导出会将其附加到该页
+Ends the running simulation	结束正在运行的仿真
 Error: {}	错误：{}
 Export name as shown by list_exports, e.g. pdf or step	list_exports 显示的导出名称，例如 pdf 或 step
 Exports all parts of the parts server as CSV or EPLAN parts XML	将部件服务器的所有部件导出为 CSV 或 EPLAN 部件 XML
@@ -147,6 +149,7 @@ No importer named {} (importers: {})	没有名为 {} 的导入器（导入器：
 No importer reads {} (importers: {})	没有可读取 {} 的导入器（导入器：{}）
 No profile named {}	没有名为 {} 的配置文件
 No role {} defined	未定义角色 {}
+No simulation is running: simulation_step starts one	没有正在运行的仿真：simulation_step 会启动一个
 No templates folder: pass --templates <folder> or set OPENECRAFT_TEMPLATES	没有模板文件夹：请指定 --templates <文件夹> 或设置 OPENECRAFT_TEMPLATES
 Not a valid catalog: {}	不是有效的目录：{}
 Not a valid part: {}	不是有效的部件：{}
@@ -157,6 +160,7 @@ Only show the changes, write nothing	仅显示更改，不写入
 Only the pages of this report block; default all report pages	仅限此报表块的页；默认为所有报表页
 Only the projects that match these search terms	仅限与这些搜索条件匹配的项目
 Only this block	仅此块
+Only this device	仅此设备
 Only this further variant (default: the whole macro)	仅此附加变体（默认：整个宏）
 Open (true) or close (false) the registration	开放 (true) 或关闭 (false) 注册
 Open the template itself to change it: placeholders, parameters and page conditions stay (save_project_template saves it)	打开模板本身以进行更改：占位符、参数和页条件保持不变（由 save_project_template 保存）
@@ -181,6 +185,7 @@ Pass files or a folder	请指定文件或文件夹
 Password (needed for new users; empty keeps the current one)	密码（新用户必填；留空则保留当前密码）
 Password of the Vault user	Vault 用户的密码
 Password of the user	用户的密码
+Plays steps on the simulation of the open project and returns what they found and the state after them. The first call starts the simulation at rest, every further one goes on where the last one ended; changes of the project show when it starts anew	在已打开项目的仿真上运行步骤，并返回其结果和之后的状态。第一次调用从初始状态启动仿真，之后每次调用都从上次结束处继续；项目的更改在仿真重新启动时生效
 Product top group: Electrical, Fluid, Mechanics or Process	产品主组：Electrical, Fluid, Mechanics 或 Process
 Profile whose column mapping is used	使用其列映射的配置文件
 Project database file (JSON)	项目数据库文件 (JSON)
@@ -202,6 +207,7 @@ Remove the grants of the user or group (only of this role and scope, if given)	�
 Remove the parts assigned so far	移除迄今已分配的部件
 Removes a file from a part on the parts server	从部件服务器上的部件中删除文件
 Removes a macro, or one of its further variants, from a macro library file	从宏库文件中删除宏或其某个附加变体
+Removes the sign-in with Cloudflare Access saved for the parts server	删除为部件服务器保存的 Cloudflare Access 登录
 Replace a template of the same name	替换同名模板
 Replace the file at path if it exists	如果 path 处的文件已存在则替换
 Replace the project parts by their newer server versions	用服务器上的更新版本替换项目部件
@@ -234,6 +240,9 @@ Shows the manifest of a project archive	显示项目归档的清单
 Shows the project properties, file, number of pages and devices and the check result	显示项目属性、文件、页数和设备数以及检查结果
 Shows the roles, grants and directories of the parts server, optionally setting the role of anonymous requests (administrators only)	显示部件服务器的角色、授权和目录服务，可选择设置匿名请求的角色（仅限管理员）
 Shows whether users may register themselves on the parts server (as readers), optionally opening or closing the registration (administrators only)	显示用户是否可以在部件服务器上自行注册（作为读者），并可选择开放或关闭注册（仅限管理员）
+Sign in in the web browser: {}	在网页浏览器中登录：{}
+Signs in to the parts server behind Cloudflare Access in the web browser (managed OAuth) and saves the sign-in for this Windows user; OpenECraft, the command line and MCP use it	在网页浏览器中登录 Cloudflare Access 后面的部件服务器（托管 OAuth），并为此 Windows 用户保存登录；OpenECraft、命令行和 MCP 会使用它
+Start anew at rest before the steps	在步骤之前从初始状态重新开始
 Start from a project template (list_project_templates: the bundled ones such as Machine or Motor starter direct on line, and those of the templates folder) or a template file	从项目模板（list_project_templates：内置模板，如“机器”或“电机启动器（直接启动）”，以及模板文件夹中的模板）或模板文件开始
 Start from a project template: a built-in one (Machine, Distribution board (IEC 61439), Empty (IEC 60204-1)) or a project file	从项目模板开始：内置模板（Machine、Distribution board (IEC 61439)、Empty (IEC 60204-1)）或项目文件
 Start from an example project (names: list_examples)	从示例项目开始（名称：list_examples）
@@ -259,6 +268,7 @@ The part number must not be empty	部件编号不能为空
 The parts server has no form library yet	零件服务器上还没有表单库
 The project has no file yet: pass a path	项目尚无文件：请传递路径
 The project has no title blocks, report schemes or plot frames of its own	项目没有自有的标题栏、报表方案或图框
+The state of the running simulation: devices with voltage, current and power, potentials and the changes of state so far	正在运行的仿真的状态：设备及其电压、电流和功率，电位以及到目前为止的状态变化
 This command needs a project: --project <file>	此命令需要一个项目：--project <文件>
 Title block of the project (list_title_blocks)	项目的标题栏（list_title_blocks）
 Top edge in mm from the top of the title block area	上边缘，从标题栏区域顶部起（毫米）
@@ -302,3 +312,4 @@ undo and redo work in an MCP session only: the command line opens the project an
 user or group	user 或 group
 {} is an archive and stays unchanged: save the project as a project file (save_project --path <file>.oec) or convert the archive (convert_project)	{} 是归档文件，保持不变：请将项目另存为项目文件 (save_project --path <file>.oec) 或转换归档 (convert_project)
 {} is an archive: pass a path to save the project as a project file	{} 是归档文件：请指定路径以将项目另存为项目文件
+{} is not a device of the circuit	{} 不是电路中的设备

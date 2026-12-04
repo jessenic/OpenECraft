@@ -7,13 +7,16 @@
 3D model	3D 模型
 3D routing	3D 布线
 3D view	3D 视图
+A motion named {} already exists	名为 {} 的运动已存在
 A routing path needs {} points at least	布线路径至少需要 {} 个点
+A scenario named {} already exists	名为 {} 的场景已存在
 A section cannot be moved into itself	分节不能移到其自身中
 Above	上方
 Above {} V: no SELV or PELV	超过 {} V：不是 SELV 或 PELV
 Access token	访问令牌
 Accessories	附件
 Accessory	附件
+Actuated	已动作
 Add	添加
 Add a PDF of all pages	添加所有页的 PDF
 Add an item	添加项目
@@ -29,6 +32,7 @@ Approve	批准
 Approvers	审批人
 As with every website, the server that delivers this page receives the IP address of your device in order to answer.	与所有网站一样，提供本页面的服务器会收到您设备的 IP 地址以便作出响应。
 Aspect	方面
+At rest	初始状态
 Automatic	自动
 Automation	自动化
 Aux	辅助
@@ -54,6 +58,7 @@ Cable tag, e.g. -W20	电缆标识，例如 -W20
 Cables	电缆
 Cancel	取消
 Cannot read {}: {}	无法读取 {}：{}
+Cannot start {}: {}	无法启动 {}：{}
 Cannot write {}: {}	无法写入 {}：{}
 Catalog	目录
 Catalog id	目录 ID
@@ -101,6 +106,7 @@ Connections	连接
 Connector	连接器
 Contact voltage UB (V)	接触电压 UB (V)
 Contactor	接触器
+Contacts bounce when they close	触点闭合时弹跳
 Content	内容
 Control	控制
 Control voltage	控制电压
@@ -380,6 +386,8 @@ No plug {}	没有插头 {}
 No project is open: use open_project or new_project first	未打开项目：请先使用 open_project 或 new_project
 No protective measure of its own	没有自身的保护措施
 No report block named {}	没有名为 {} 的报表块
+No report block {}	没有报表块 {}
+No scenario named {}	没有名为 {} 的场景
 No segment {}	规划段 {} 不存在
 No station {}	没有站 {}
 No such PV array	没有此光伏阵列
@@ -409,6 +417,8 @@ Number of down conductors (0: as many as the class needs for the walls)	引下�
 Number the sections 1, 2, 3 … on every level first	先在每一级将分节编号为 1, 2, 3 …
 Numbers the device tags per structure and identifying letter in schematic order (page, column, top to bottom)	按结构和标识字母以原理图顺序（页、列、从上到下）为设备标识符编号
 OK	OK
+Off	关
+On	开
 Only rows containing this text	仅包含此文本的行
 OpenECraft	OpenECraft
 OpenECraft comes without warranty. Its calculations and checks support the planning; a qualified person has to verify the results against the standards and regulations that apply.	OpenECraft 不提供任何担保。其计算和检查用于辅助设计；必须由具备资质的人员对照适用的标准和法规核实结果。
@@ -446,6 +456,7 @@ Page {} is locked	页 {} 已锁定
 Page {} of {}	第 {} 页，共 {} 页
 Page {}: {}	页 {}：{}
 Pages	页
+Pages: names and ranges, e.g. 1-3, 5 (default: all pages)	页：名称和范围，例如 1-3, 5（默认：所有页）
 Panel layout	安装板布局
 Parameter {} has the wrong type	参数 {} 的类型错误
 Part	部件
@@ -484,6 +495,7 @@ Poles	极数
 Ports	端口
 Position	位置
 Position switch, proximity sensor	位置开关、接近开关
+Position switches	位置开关
 Potential	电位
 Potential name	电位名称
 Potential overview	电位概览
@@ -595,6 +607,7 @@ Saved catalog {}	已保存目录 {}
 Saved user {}	已保存用户 {}
 Saved {}	已保存 {}
 Scale	比例
+Scenarios	场景
 Schematic	原理图
 Screw	螺钉
 Search	搜索
@@ -618,6 +631,8 @@ Show the logos of the catalogs	显示目录的标志
 Show the row after the column	在列后显示行
 Side	侧
 Sign in	登录
+Sign in with Cloudflare Access	使用 Cloudflare Access 登录
+Sign in with Cloudflare Access in the web browser…	正在网页浏览器中使用 Cloudflare Access 登录…
 Sign out	注销
 Sign the report	在报告上签名
 Signal lamp	信号灯
@@ -626,8 +641,10 @@ Signed	已签名
 Signed by {} on {}	由 {} 于 {} 签名
 Signed in as {}	已作为 {} 登录
 Signed in as {} ({})	已作为 {} ({}) 登录
+Signed in with Cloudflare Access	已使用 Cloudflare Access 登录
 Signed out	已注销
 Signing in…	正在登录…
+Simulation	仿真
 Single-line / multi-line	单线 / 多线
 Single-line diagram	单线图
 Site	场地
@@ -665,7 +682,6 @@ T-junction	T型节点
 Table of contents	目录
 Tables	表格
 Tag	标识符
-Technical characteristics	技术特性
 Technical data	技术数据
 Terminal	端子
 Terminal diagram	端子图
@@ -686,7 +702,9 @@ The identifier must not be empty	标识符不能为空
 The long side of the modules along the rows	组件长边沿行方向
 The macro needs a name	宏需要名称
 The page is released	该页已发布
+The project changed: the simulation starts at rest again	项目已更改：仿真重新从初始状态开始
 The project has no circuits fed from the mains	项目中没有由电网供电的回路
+The sign-in was cancelled	登录已取消
 The template has no parameter {}	模板没有参数 {}
 There is a connection symbol at this point already	此处已有连接符号
 Thermal	热
@@ -709,6 +727,7 @@ Unexpected argument: {}	意外的参数：{}
 Unit	单位
 Unknown column: {}	未知列：{}
 Unknown connector: {}	未知接口：{}
+Unknown device: {}	未知设备：{}
 Unknown enclosure system: {}	未知机柜系统：{}
 Unknown face: {}	未知面：{}
 Unknown field: {}	未知字段：{}
@@ -782,6 +801,7 @@ this is a folder	这是一个文件夹
 yes	是
 {} ({})	{} ({})
 {} already has a mounting plane {}	{} 已有安装平面 {}
+{} cannot be operated by hand	{} 无法手动操作
 {} circuits	{} 个回路
 {} does not stand on the floor: choose a part marked for floor mounting	{} 不是落地式：请选择标记为落地安装的部件
 {} exists already	{} 已存在

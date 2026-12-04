@@ -109,6 +109,7 @@ Place by clicking into the view	Розмістіть клацанням у ви�
 Placing	Розміщення
 Prices / other	Ціни / інше
 Rear	Ззаду
+Remember sign-in	Запам'ятати вхід
 Remove all	Вилучити все
 Remove picture	Вилучити зображення
 Remove screenshot	Вилучити знімок екрана
@@ -127,6 +128,7 @@ Save screenshot…	Зберегти знімок екрана…
 Save the file	Зберегти файл
 Saved part {}	Виріб {} збережено
 Saved the library {}	Бібліотеку {} збережено
+Saves the sign-in securely for this Windows user; OpenECraft, the command line and MCP use it. Signing out removes it.	Надійно зберігає вхід для цього користувача Windows; його використовують OpenECraft, командний рядок і MCP. Вихід видаляє його.
 Saving favorites…	Збереження вибраного…
 Saving {}…	Збереження {}…
 Scale ×	Масштаб ×
@@ -139,6 +141,7 @@ Select a row, then click into the view to place it.	Виберіть рядок,
 Server revision	Ревізія сервера
 Show everything (Home)	Показати все (Home)
 Signing out…	Вихід…
+Signs in with Cloudflare Access in the web browser and saves the sign-in for this Windows user; OpenECraft, the command line and MCP use it. Signing out removes it.	Виконує вхід через Cloudflare Access у веббраузері й зберігає вхід для цього користувача Windows; його використовують OpenECraft, командний рядок і MCP. Вихід видаляє його.
 Smallest conductor the clamp takes (0: not known)	Найменший провідник, який приймає клема (0: невідомо)
 Stands on the floor of a room	Стоїть на підлозі приміщення
 Stands on the floor of a room, like pumps, tanks and compressors	Стоїть на підлозі приміщення, як насоси, баки та компресори

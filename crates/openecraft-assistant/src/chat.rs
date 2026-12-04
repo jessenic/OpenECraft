@@ -34,6 +34,9 @@ pub enum Block {
     /// A block of the provider passed back as it came, in the format `wire` (the
     /// thinking of a model with its signature): other formats leave it out.
     Opaque { wire: Wire, raw: Value },
+    /// A tool an agent program called and ran itself ([`crate::program`]): shown, never
+    /// sent to a model of a service.
+    Ran { id: String, name: String, input: Value, result: Option<String>, is_error: bool },
 }
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]

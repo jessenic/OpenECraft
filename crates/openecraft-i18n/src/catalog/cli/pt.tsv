@@ -32,6 +32,7 @@ Changes project properties in many project files at once (fields name, descripti
 Changes the number of a part on the parts server	Altera o número de uma peça no servidor de peças
 Check scheme file (JSON)	Arquivo de esquema de verificação (JSON)
 Check-in comment	Comentário de check-in
+Cloudflare Access is only in front of an OpenECraft parts server	O Cloudflare Access só fica na frente de um servidor de peças do OpenECraft
 Column mapping {field code: column name} (added to the profile's)	Mapeamento de colunas {código do campo: nome da coluna} (acrescentado ao do perfil)
 Comment stored in the archive	Comentário armazenado no arquivo compactado
 Compares the project parts with the parts server: newer versions, phase-out, discontinued and removed parts	Compara as peças do projeto com o servidor de peças: versões mais recentes, peças em descontinuação, descontinuadas e removidas
@@ -60,6 +61,7 @@ Discard unsaved changes of the open project	Descartar as alterações não salva
 Downloads a file of a part from the parts server	Baixa um arquivo de uma peça do servidor de peças
 Downloads a file version from the vault	Baixa uma versão de arquivo do vault
 Embeds a file (PDF, Office document, image …) as a document page; the PDF export attaches it to the page	Incorpora um arquivo (PDF, documento do Office, imagem …) como página de documento; a exportação PDF o anexa à página
+Ends the running simulation	Encerra a simulação em andamento
 Error: {}	Erro: {}
 Export name as shown by list_exports, e.g. pdf or step	Nome da exportação conforme mostrado por list_exports, por exemplo, pdf ou step
 Exports all parts of the parts server as CSV or EPLAN parts XML	Exporta todas as peças do servidor de peças como CSV ou XML de peças EPLAN
@@ -152,6 +154,7 @@ No importer named {} (importers: {})	Nenhum importador chamado {} (importadores:
 No importer reads {} (importers: {})	Nenhum importador lê {} (importadores: {})
 No profile named {}	Nenhum perfil com o nome {}
 No role {} defined	Nenhuma função {} definida
+No simulation is running: simulation_step starts one	Nenhuma simulação em andamento: simulation_step inicia uma
 No templates folder: pass --templates <folder> or set OPENECRAFT_TEMPLATES	Nenhuma pasta de modelos: informe --templates <pasta> ou defina OPENECRAFT_TEMPLATES
 Not a valid catalog: {}	Não é um catálogo válido: {}
 Not a valid part: {}	Não é uma peça válida: {}
@@ -162,6 +165,7 @@ Only show the changes, write nothing	Somente mostrar as alterações, não grava
 Only the pages of this report block; default all report pages	Apenas as páginas deste bloco de relatório; padrão: todas as páginas de relatório
 Only the projects that match these search terms	Somente os projetos que correspondem a estes termos de pesquisa
 Only this block	Apenas este bloco
+Only this device	Somente este dispositivo
 Only this further variant (default: the whole macro)	Somente esta outra variante (padrão: a macro inteira)
 Open (true) or close (false) the registration	Abrir (true) ou fechar (false) o cadastro
 Open the template itself to change it: placeholders, parameters and page conditions stay (save_project_template saves it)	Abrir o próprio modelo para alterá-lo: espaços reservados, parâmetros e condições de página são mantidos (save_project_template o salva)
@@ -187,6 +191,7 @@ Password (needed for new users; empty keeps the current one)	Senha (necessária 
 Password of the Vault user	Senha do usuário do Vault
 Password of the user	Senha do usuário
 Path of the file in the project (%P of git): its name says how it is merged	Caminho do arquivo no projeto (%P do git): seu nome indica como ele é mesclado
+Plays steps on the simulation of the open project and returns what they found and the state after them. The first call starts the simulation at rest, every further one goes on where the last one ended; changes of the project show when it starts anew	Executa passos na simulação do projeto aberto e retorna o resultado deles e o estado posterior. A primeira chamada inicia a simulação em repouso, cada chamada seguinte continua de onde a anterior terminou; as alterações do projeto aparecem quando ela é reiniciada
 Product top group: Electrical, Fluid, Mechanics or Process	Grupo principal de produtos: Electrical, Fluid, Mechanics ou Process
 Profile whose column mapping is used	Perfil cujo mapeamento de colunas é usado
 Project database file (JSON)	Arquivo do banco de dados de projetos (JSON)
@@ -209,6 +214,7 @@ Remove the grants of the user or group (only of this role and scope, if given)	R
 Remove the parts assigned so far	Remover as peças atribuídas até agora
 Removes a file from a part on the parts server	Remove um arquivo de uma peça no servidor de peças
 Removes a macro, or one of its further variants, from a macro library file	Remove uma macro, ou uma de suas outras variantes, de um arquivo de biblioteca de macros
+Removes the sign-in with Cloudflare Access saved for the parts server	Remove o login com Cloudflare Access salvo para o servidor de peças
 Replace a template of the same name	Substituir um modelo com o mesmo nome
 Replace the file at path if it exists	Substituir o arquivo em path se existir
 Replace the project parts by their newer server versions	Substituir as peças do projeto por suas versões mais recentes do servidor
@@ -241,6 +247,9 @@ Shows the manifest of a project archive	Mostra o manifesto de um arquivo compact
 Shows the project properties, file, number of pages and devices and the check result	Mostra as propriedades do projeto, o arquivo, o número de páginas e dispositivos e o resultado da verificação
 Shows the roles, grants and directories of the parts server, optionally setting the role of anonymous requests (administrators only)	Mostra as funções, concessões e serviços de diretório do servidor de peças, opcionalmente definindo a função das solicitações anônimas (somente administradores)
 Shows whether users may register themselves on the parts server (as readers), optionally opening or closing the registration (administrators only)	Mostra se os usuários podem se cadastrar sozinhos no servidor de peças (como leitores), abrindo ou fechando opcionalmente o cadastro (somente administradores)
+Sign in in the web browser: {}	Faça login no navegador: {}
+Signs in to the parts server behind Cloudflare Access in the web browser (managed OAuth) and saves the sign-in for this Windows user; OpenECraft, the command line and MCP use it	Faz login no servidor de peças por trás do Cloudflare Access no navegador (OAuth gerenciado) e salva o login para este usuário do Windows; o OpenECraft, a linha de comando e o MCP o usam
+Start anew at rest before the steps	Reiniciar em repouso antes dos passos
 Start from a project template (list_project_templates: the bundled ones such as Machine or Motor starter direct on line, and those of the templates folder) or a template file	Começar a partir de um modelo de projeto (list_project_templates: os incluídos, como Machine ou Motor starter direct on line, e os da pasta de modelos) ou um arquivo de modelo
 Start from a project template: a built-in one (Machine, Distribution board (IEC 61439), Empty (IEC 60204-1)) or a project file	Começar a partir de um modelo de projeto: um integrado (Machine, Distribution board (IEC 61439), Empty (IEC 60204-1)) ou um arquivo de projeto
 Start from an example project (names: list_examples)	Começar a partir de um projeto de exemplo (nomes: list_examples)
@@ -266,6 +275,7 @@ The part number must not be empty	O número da peça não pode ficar vazio
 The parts server has no form library yet	O servidor de peças ainda não tem biblioteca de formulários
 The project has no file yet: pass a path	O projeto ainda não tem arquivo: informe um caminho
 The project has no title blocks, report schemes or plot frames of its own	O projeto não tem selos, esquemas de relatório ou molduras próprios
+The state of the running simulation: devices with voltage, current and power, potentials and the changes of state so far	O estado da simulação em andamento: dispositivos com tensão, corrente e potência, potenciais e as mudanças de estado até o momento
 This command needs a project: --project <file>	Este comando requer um projeto: --project <arquivo>
 Title block of the project (list_title_blocks)	Selo do projeto (list_title_blocks)
 Top edge in mm from the top of the title block area	Borda superior em mm a partir do topo da área do selo
@@ -309,4 +319,5 @@ undo and redo work in an MCP session only: the command line opens the project an
 user or group	user ou group
 {} is an archive and stays unchanged: save the project as a project file (save_project --path <file>.oec) or convert the archive (convert_project)	{} é um arquivo compactado e permanece inalterado: salve o projeto como arquivo de projeto (save_project --path <file>.oec) ou converta o arquivo (convert_project)
 {} is an archive: pass a path to save the project as a project file	{} é um arquivo compactado: informe um caminho para salvar o projeto como arquivo de projeto
+{} is not a device of the circuit	{} não é um dispositivo do circuito
 {}: {} conflicts, the values of this side were kept: {}	{}: {} conflitos, os valores deste lado foram mantidos: {}

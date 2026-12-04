@@ -357,6 +357,74 @@ fn eplan_uses_shared_pat_without_caching_it_or_requiring_a_token_argument() {
     assert!(saved.lock().unwrap().is_empty(), "MCP does not persist explicit session credentials");
 }
 
+#[test]
+fn changes_use_the_sign_in_saved_by_the_editor() {
+    struct SavedSignIn;
+    impl openecraft_client::credentials::CredentialStore for SavedSignIn {
+        fn load(&self, _: &str) -> Result<Option<String>, openecraft_client::credentials::CredentialError> { Ok(None) }
+        fn save(&self, _: &str, _: &str) -> Result<bool, openecraft_client::credentials::CredentialError> { Ok(false) }
+        fn forget(&self, _: &str) -> Result<bool, openecraft_client::credentials::CredentialError> { Ok(false) }
+        fn load_sign_in(&self, url: &str) -> Result<Option<String>, openecraft_client::credentials::CredentialError> {
+            assert_eq!(url, URL);
+            Ok(Some(crate::testing::TOKEN.into()))
+        }
+        fn save_sign_in(&self, _: &str, _: &str) -> Result<bool, openecraft_client::credentials::CredentialError> { panic!("MCP must not save credentials") }
+    }
+    let srv = server();
+    let mut s = Session::new(Server { endpoint: Endpoint { url: URL.into(), token: String::new() }, kind: PortalKind::OpenECraft, credentials: Box::new(SavedSignIn), transport: Box::new(srv.clone()) });
+    run(&mut s, "parts_save", json!({ "part": { "number": "ACME.X2", "description": "Saved sign-in" } })).unwrap();
+    assert!(srv.parts.borrow().iter().any(|p| p.number == "ACME.X2"));
+    assert!(s.server.endpoint.token.is_empty(), "the saved sign-in is not cached as an explicit token");
+}
+
+#[test]
+fn requests_use_the_sign_in_with_cloudflare_access() {
+    use openecraft_client::credentials::{CredentialError, CredentialStore};
+    #[derive(Default)]
+    struct AccessGrant(std::sync::Mutex<Option<String>>);
+    impl CredentialStore for AccessGrant {
+        fn load(&self, _: &str) -> Result<Option<String>, CredentialError> { Ok(None) }
+        fn save(&self, _: &str, _: &str) -> Result<bool, CredentialError> { Ok(false) }
+        fn forget(&self, _: &str) -> Result<bool, CredentialError> { Ok(false) }
+        fn load_access(&self, _: &str) -> Result<Option<String>, CredentialError> { Ok(self.0.lock().unwrap().clone()) }
+        fn forget_access(&self, _: &str) -> Result<bool, CredentialError> { Ok(self.0.lock().unwrap().take().is_some()) }
+    }
+    let grant = openecraft_client::access::Grant {
+        client_id: "client".into(),
+        token_endpoint: format!("{URL}/token"),
+        resource: URL.into(),
+        // Access swaps its token for the user's; the fake server takes it as a session.
+        access_token: crate::testing::TOKEN.into(),
+        expires_at: openecraft_client::access::now() + 600,
+        refresh_token: String::new(),
+    };
+    let store = AccessGrant(std::sync::Mutex::new(Some(serde_json::to_string(&grant).unwrap())));
+    let srv = server();
+    // A token of the server itself (OPENECRAFT_TOKEN) gives way to the sign-in.
+    let mut s = Session::new(Server { endpoint: Endpoint { url: URL.into(), token: "from-the-environment".into() }, kind: PortalKind::OpenECraft, credentials: Box::new(store), transport: Box::new(srv.clone()) });
+    run(&mut s, "parts_save", json!({ "part": { "number": "ACME.X3", "description": "Cloudflare Access" } })).unwrap();
+    assert!(srv.parts.borrow().iter().any(|p| p.number == "ACME.X3"));
+    assert_eq!(run(&mut s, "parts_sign_out_access", json!({})).unwrap()["removed"], true);
+    assert!(run(&mut s, "parts_save", json!({ "part": { "number": "ACME.X4" } })).is_err(), "signed out");
+}
+
+#[test]
+fn a_refusal_of_cloudflare_access_says_how_to_sign_in() {
+    struct Access;
+    impl crate::parts_server::Transport for Access {
+        fn fetch(&self, request: &ehttp::Request) -> ehttp::Result<ehttp::Response> {
+            let mut headers = ehttp::Headers::default();
+            headers.insert("WWW-Authenticate", "Bearer error=\"invalid_token\"");
+            Ok(ehttp::Response { url: request.url.clone(), ok: false, status: 401, status_text: String::new(), headers, bytes: b"Missing or invalid access token".to_vec() })
+        }
+    }
+    let mut s = Session::new(Server { endpoint: Endpoint { url: URL.into(), token: "from-the-environment".into() }, kind: PortalKind::OpenECraft, credentials: Box::new(crate::testing::NoCredentials), transport: Box::new(Access) });
+    let err = run(&mut s, "parts_save", json!({ "part": { "number": "ACME.X5" } })).unwrap_err();
+    assert!(err.contains("parts_sign_in_access"), "{err}");
+    let found = run(&mut s, "parts_search", json!({ "query": "x" })).unwrap();
+    assert!(found["server_error"].as_str().unwrap_or_default().contains("parts_sign_in_access"), "{found}");
+}
+
 /// A folder with an EPLAN parts XML of several parts, each with its macro (two share
 /// one): `known` (order number, manufacturer) is a part of a shipped catalog under
 /// another number, one number is listed twice.

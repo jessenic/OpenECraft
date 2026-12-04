@@ -82,6 +82,9 @@ Check flap	止回挡板
 Chimney	烟囱
 Choose logo…	选择标志…
 Closed	已关闭
+Cloudflare Access did not issue a token ({})	Cloudflare Access 未提供令牌 ({})
+Cloudflare Access did not register OpenECraft ({})	Cloudflare Access 未注册 OpenECraft ({})
+Cloudflare Access refused the sign-in: {}	Cloudflare Access 拒绝了登录：{}
 Compact	压缩
 Compact database	压缩数据库
 Compact database…	压缩数据库…
@@ -481,11 +484,13 @@ Sign out everywhere	全部注销
 Sign out {} on all devices?	是否在所有设备上注销 {}？
 Sign-in needed to read	需要登录才能读取
 Sign-in needed to view	需要登录才能查看
+Sign-in with Cloudflare Access is not available on this system	此系统不支持使用 Cloudflare Access 登录
 Signal device	信号设备
 Signal device, acoustic	信号装置，声响
 Signal device, optical	信号装置，光
 Signature	签名
 Signed in	已登录
+Signed in with Cloudflare Access. You can close this window and go back to OpenECraft.	已使用 Cloudflare Access 登录。可以关闭此窗口并返回 OpenECraft。
 Silencers	消声器
 Silo	筒仓
 Single-phase motor	单相电机
@@ -527,6 +532,8 @@ The ZIP archive is no enclosure package: it has no bill of materials (bill-of-ma
 The access settings would leave nobody who manages users	这些访问设置将导致没有人可以管理用户
 The access token is only needed for changes; it is not stored.	访问令牌仅在更改时需要；不会被存储。
 The address must start with ldap:// or ldaps://	地址必须以 ldap:// 或 ldaps:// 开头
+The answer does not belong to this sign-in	该响应不属于此次登录
+The answer of the sign-in has no code	登录响应中没有代码
 The bill of materials of the enclosure package lists no parts	机柜包的物料清单中没有部件
 The catalogs with their manufacturer, version and description.	目录及其制造商、版本和说明。
 The checksum of {} does not match: the download is damaged	{} 的校验和不匹配：下载已损坏
@@ -552,9 +559,14 @@ The roles given here apply to this project; deny takes the rights of the role aw
 The roles, the grants, the groups and the access without sign-in, with the version of the server. Restoring replaces the roles and grants and adds the groups; the directories stay as set up on the server.	角色、授权、组以及无需登录的访问，附带服务器版本。恢复会替换角色和授权并添加组；目录服务保持服务器上的设置。
 The server cannot be reached	无法连接到服务器
 The server keeps the last {} ended sessions.	服务器保留最近 {} 个已结束的会话。
+The server offers no sign-in with Cloudflare Access ({})	服务器不提供 Cloudflare Access 登录 ({})
 The server records who changed a part and when (the history of the part).	服务器会记录谁在何时更改了部件（部件的历史记录）。
 The server records who works on which project and when: the open sessions, the locked pages and the latest ended sessions with their saves. The other users of a project see who has locked a page; administrators see the sessions.	服务器会记录谁在何时处理哪个项目：打开的会话、已锁定的页以及最近结束的会话及其保存操作。项目的其他用户可以看到谁锁定了某一页；管理员可以看到会话。
 The server sent no text	服务器未发送文本
+The sign-in in the web browser was not finished in time	未能及时在网页浏览器中完成登录
+The sign-in server of Cloudflare Access does not register clients	Cloudflare Access 的登录服务器不注册客户端
+The sign-in server of Cloudflare Access does not support PKCE (S256)	Cloudflare Access 的登录服务器不支持 PKCE (S256)
+The sign-in with Cloudflare Access cannot be saved for this server	无法为此服务器保存 Cloudflare Access 登录
 The test failed	测试失败
 The test succeeded	测试成功
 The upload is finished	上传已完成

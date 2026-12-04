@@ -151,3 +151,47 @@ fn the_rounds_of_a_request_are_limited() {
     assert!(agent.request(&provider, "k", "", &[]).is_none());
     assert!(agent.notice.as_deref().unwrap().contains("Stopped after"));
 }
+
+#[test]
+fn a_program_turn_fills_the_chat_and_keeps_its_session() {
+    let mut agent = Agent::new(Mode::Agent);
+    agent.ask(Some("Page 2 is shown".into()), "List the pages".into());
+    let (input, session) = agent.program_request(Kind::ClaudeCode, "Rules.").unwrap();
+    assert_eq!(session, None);
+    assert!(input.starts_with("Rules.") && input.contains("Page 2 is shown") && input.ends_with("List the pages"));
+    assert!(agent.busy() && agent.program_request(Kind::ClaudeCode, "Rules.").is_none());
+    agent.program_line(r#"{"type":"system","subtype":"init","session_id":"s1"}"#);
+    agent.program_line(r#"{"type":"stream_event","event":{"type":"content_block_delta","index":0,"delta":{"type":"text_delta","text":"Look"}}}"#);
+    assert_eq!(agent.partial().unwrap().0, "Look");
+    agent.program_line(r#"{"type":"assistant","message":{"content":[{"type":"text","text":"Looking."}]}}"#);
+    agent.program_line(r#"{"type":"assistant","message":{"content":[{"type":"tool_use","id":"t1","name":"mcp__openecraft__list_pages","input":{}}]}}"#);
+    assert_eq!(agent.result("t1"), None);
+    agent.program_line(r#"{"type":"user","message":{"content":[{"type":"tool_result","tool_use_id":"t1","content":"3 pages"}]}}"#);
+    agent.program_line(r#"{"type":"assistant","message":{"content":[{"type":"text","text":"Three."}]}}"#);
+    agent.program_line(r#"{"type":"result","subtype":"success","is_error":false,"session_id":"s1"}"#);
+    agent.program_end(None);
+    assert!(!agent.busy() && agent.notice.is_none());
+    assert_eq!(agent.result("t1"), Some(("3 pages", false)));
+    assert_eq!(agent.messages.len(), 2);
+    assert_eq!(agent.messages[1].text(), "Looking.\n\nThree.");
+    assert_eq!(agent.session, Some(Session { kind: Kind::ClaudeCode, id: "s1".into() }));
+    // The tools the program ran are not sent to the model of a service.
+    let body = anthropic::body(&Request { model: "m", system: "s", tools: &[], messages: &agent.messages });
+    assert!(!body.to_string().contains("list_pages"));
+
+    agent.ask(None, "And now?".into());
+    let (input, session) = agent.program_request(Kind::ClaudeCode, "Rules.").unwrap();
+    assert_eq!(session.as_deref(), Some("s1"));
+    assert!(!input.contains("Earlier in this chat"));
+    agent.program_end(Some("crashed".into()));
+    assert_eq!(agent.notice.as_deref(), Some("crashed"));
+    assert_eq!(agent.session, None, "a failed session is not resumed");
+
+    // Another program starts a new session with the chat so far.
+    agent.ask(None, "Once more".into());
+    let (input, session) = agent.program_request(Kind::Codex, "Rules.").unwrap();
+    assert_eq!(session, None);
+    assert!(input.contains("Earlier in this chat:\nUser: List the pages\n\nAssistant: Looking.\n\nThree."));
+    agent.stop();
+    assert!(!agent.busy());
+}

@@ -1656,3 +1656,32 @@ fn devices_and_walls_are_dragged_on_an_installation_plan_page() {
     drag(&mut ed, &ctx, &mut prj, page, a, b);
     assert_eq!(socket_at(&prj), at);
 }
+
+#[test]
+fn a_running_simulation_colours_the_wires_and_draws_the_conducting_paths() {
+    use openecraft_core::simulation::{live, Circuit, Run};
+    let mut prj = openecraft_core::sample::example("self_holding_relay").unwrap();
+    let page = prj.pages.iter().position(|p| p.kind == PageKind::Schematic).unwrap();
+    let idx = Index::build(&prj);
+    let an = Analysis::build(&prj);
+    let run = Run::new(Circuit::build(&prj, &an.netlist));
+    let state = live::page(&run, &prj, &an.netlist, page);
+    assert!(!state.paths.is_empty(), "the stop button conducts at rest");
+    let (mut ed, ctx) = (Editor::default(), egui::Context::default());
+    let color = |c: [u8; 3]| Color32::from_rgb(c[0], c[1], c[2]);
+    let lines = |ed: &mut Editor, prj: &mut Project, c: [u8; 3], wide: bool| {
+        let input = RawInput { screen_rect: Some(Rect::from_min_size(Pos2::ZERO, vec2(1200.0, 800.0))), ..Default::default() };
+        let mut out = ctx.run_ui(input, |ui| {
+            ed.ui(ui, prj, page, &idx, &an);
+        });
+        out.textures_delta.clear();
+        let width = render::WIRE_W * ed.zoom * 1.5;
+        out.shapes.iter().filter(|s| matches!(&s.shape, egui::Shape::LineSegment { stroke, .. } if stroke.color == color(c) && (stroke.width > width) == wide)).count()
+    };
+    assert_eq!(lines(&mut ed, &mut prj, live::LIVE, false), 0);
+    ed.selection = prj.pages[page].wires.iter().map(|w| w.id).collect();
+    ed.live = Some(state.clone());
+    assert!(lines(&mut ed, &mut prj, live::LIVE, false) > 0, "live wires, also the selected ones");
+    assert!(lines(&mut ed, &mut prj, live::RETURN, false) > 0);
+    assert_eq!(lines(&mut ed, &mut prj, live::LIVE, true), state.paths.iter().filter(|p| p.2 == Ink::Color(live::LIVE)).count());
+}

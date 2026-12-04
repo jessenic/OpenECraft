@@ -82,7 +82,7 @@ impl App {
     /// one there (asking before unsaved changes are dropped).
     fn server_projects(&mut self, ui: &mut egui::Ui) {
         ui.label(RichText::new(tr_fmt!("Projects on the project server {}", self.remote.url)).strong());
-        let has_user = !self.remote.user.trim().is_empty();
+        let has_user = self.remote.named();
         ui.horizontal(|ui| {
             if ui.add_enabled_ui(!self.remote.busy(), |ui| icons::text_button(ui, Icon::Rotate, tr("List projects"))).inner.clicked() {
                 self.remote.list();

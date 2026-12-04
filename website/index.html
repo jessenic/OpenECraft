@@ -192,6 +192,7 @@
                 <button data-tool="lamp" data-t>Lamp</button>
                 <button data-tool="pb_no" data-t>Push button</button>
                 <button data-tool="text" data-t>Text</button>
+                <button data-call="simulate" id="simulate" data-t>Simulate</button>
                 <span class="gap"></span>
                 <button data-call="undo" id="undo" data-t>Undo</button>
                 <button data-call="redo" id="redo" data-t>Redo</button>
@@ -206,14 +207,25 @@
             <p class="tip for-touch" data-t>On a touch screen one finger works like the left mouse button; two fingers move and zoom the view.</p>
         </div>
         <aside class="pane">
-            <h3><span data-t>Project check</span> <span class="count" id="issue-count"></span></h3>
-            <ul class="list issues" id="issues"></ul>
-            <div class="stats">
-                <div><b id="stat-devices">–</b><span data-t>Devices</span></div>
-                <div><b id="stat-connections">–</b><span data-t>Connections</span></div>
-                <div><b id="stat-pages">–</b><span data-t>Pages</span></div>
+            <div id="check">
+                <h3><span data-t>Project check</span> <span class="count" id="issue-count"></span></h3>
+                <ul class="list issues" id="issues"></ul>
+                <div class="stats">
+                    <div><b id="stat-devices">–</b><span data-t>Devices</span></div>
+                    <div><b id="stat-connections">–</b><span data-t>Connections</span></div>
+                    <div><b id="stat-pages">–</b><span data-t>Pages</span></div>
+                </div>
+                <p class="tip" data-t>Tip: delete a wire and see the check react. Undo brings it back.</p>
+                <p class="tip" data-t>Simulate runs the circuit: press its push buttons and watch relays, lamps, the motor and the PLC react.</p>
             </div>
-            <p class="tip" data-t>Tip: delete a wire and see the check react. Undo brings it back.</p>
+            <div id="simulation" hidden>
+                <h3><span data-t>Simulation</span> <span class="count" id="sim-time"></span></h3>
+                <ul class="list states" id="sim-devices"></ul>
+                <ul class="list states" id="sim-motions"></ul>
+                <h3 data-t>Scenarios</h3>
+                <ul class="list states" id="sim-scenarios"></ul>
+                <p class="tip" data-t>Click a push button or a switch, on the page or in the list. A scenario plays its steps and tells whether the circuit did what it expects.</p>
+            </div>
         </aside>
     </div>
 </section>

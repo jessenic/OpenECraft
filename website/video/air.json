@@ -1,0 +1,7 @@
+{
+  "hook": "Compressed air, simulated.",
+  "clamp": "Switch on the clamp valve. The cylinder extends, and its position switch reports: part clamped.",
+  "hoses": "Red hoses are under pressure, blue ones are vented.",
+  "release": "Switch the valve off, and the cylinder goes back.",
+  "end": "Open E Craft. Free, open source, and it runs in your browser."
+}

@@ -496,6 +496,13 @@ impl Netlist {
                     uf.union(w[0], w[1]);
                 }
             }
+            // PE terminals on the mounting rail of a board.
+            for group in crate::strips::rail_groups(prj) {
+                let nodes: Vec<usize> = group.iter().filter_map(|k| terminals.get(k).copied()).collect();
+                for w in nodes.windows(2) {
+                    uf.union(w[0], w[1]);
+                }
+            }
         }
 
         let wired_views = join_views(&mut uf, &offsets);

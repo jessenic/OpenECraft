@@ -52,6 +52,7 @@ Choose a file first	Kies eerst een bestand
 Circuit diagram	Stroomschema
 Circuits as a single-line diagram	Stroomkringen als eenlijnschema
 Classes of objects and their letter codes	Objectklassen en hun lettercodes
+Click a push button or a switch, on the page or in the list. A scenario plays its steps and tells whether the circuit did what it expects.	Klik op een drukknop of een schakelaar, op de pagina of in de lijst. Een scenario speelt zijn stappen af en zegt of de schakeling deed wat het verwacht.
 Click to explore the panel	Klik om de kast te verkennen
 Click to work in the editor	Klik om in de editor te werken
 Climate of the enclosure	Kastklimaat
@@ -386,6 +387,8 @@ Short guides for common tasks in OpenECraft: terminal diagram, wire list, bill o
 Short guides for the documents a control cabinet needs. Each opens the live demo at the step it describes, so you can try it before you install anything.	Korte handleidingen voor de documenten die een schakelkast nodig heeft. Elke handleiding opent de livedemo bij de stap die ze beschrijft, zodat u het kunt proberen voordat u iets installeert.
 Short guides: terminal diagram, wire list, bill of materials, DXF and DWG export.	Korte handleidingen: klemmenplan, draadlijst, stuklijst, DXF- en DWG-export.
 Sign	Teken
+Simulate	Simuleren
+Simulate runs the circuit: press its push buttons and watch relays, lamps, the motor and the PLC react.	Simuleren laat de schakeling werken: druk op de drukknoppen en zie relais, lampen, de motor en de PLC reageren.
 Single functions of OpenECraft for a value or a file of your own. They run in your browser with the code of the editor: nothing is uploaded, and nothing needs an account.	Losse functies van OpenECraft voor een eigen waarde of een eigen bestand. Ze draaien in uw browser met de code van de editor: er wordt niets geüpload en nergens is een account voor nodig.
 Single-phase or DC	Eenfasig of DC
 Size of the drawing	Grootte van de tekening

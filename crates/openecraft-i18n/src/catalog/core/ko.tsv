@@ -20,6 +20,8 @@
 9 · Electrical room	9 · 전기실
 A device tag must not be empty	장치 태그는 비워 둘 수 없습니다
 A letter code has the letters A to Z only: {}	문자 코드에는 A부터 Z까지의 문자만 쓸 수 있습니다: {}
+A name expected at the end of the program	프로그램 끝에 이름이 필요합니다
+A name expected instead of {}	{} 대신 이름이 필요합니다
 A pipe run turns at right angles	배관 경로는 직각으로 꺾입니다
 A plot boundary has at least three corners	부지 경계에는 꼭짓점이 3개 이상 있어야 합니다
 A port cannot be connected to itself	포트는 자신에게 연결할 수 없습니다
@@ -30,6 +32,9 @@ A section number must not be empty or contain a dot	구역 번호는 비어 있�
 A three-phase motor in both directions with interlocked contactors: power and control circuit sized from the motor power, optional report pages	인터록된 접촉기로 양방향 운전하는 3상 모터: 모터 전력에 따라 선정한 전력 회로와 제어 회로, 선택적 보고서 페이지
 A three-phase motor started in star and run in delta: power and control circuit sized from the motor power, optional report pages	스타로 기동하고 델타로 운전하는 3상 모터: 모터 전력에 따라 선정한 전력 회로와 제어 회로, 선택적 보고서 페이지
 A three-phase motor switched on directly: power and control circuit sized from the motor power, optional terminal diagram, connection list, device list and bill of materials	직입 기동하는 3상 모터: 모터 전력에 따라 선정한 전력 회로와 제어 회로, 선택적 단자 다이어그램, 연결 목록, 장치 목록 및 자재 명세서
+A value expected at the end of the program	프로그램 끝에 값이 필요합니다
+A value expected instead of {}	{} 대신 값이 필요합니다
+A whole number expected instead of {}	{} 대신 정수가 필요합니다
 A0 landscape	A0 가로
 A1 landscape	A1 가로
 A2 landscape	A2 가로
@@ -66,6 +71,7 @@ All devices of page {} are in the schematic already	{} 페이지의 모든 장�
 Ammeter	전류계
 Ammeter, reactive current	전류계, 무효 전류
 Ampere-hour meter	암페어시 계량기
+An address expected instead of {}	{} 대신 주소가 필요합니다
 An option cannot hide all pages	옵션으로 모든 페이지를 숨길 수는 없습니다
 Analog input module	아날로그 입력 모듈
 Analog output module	아날로그 출력 모듈
@@ -80,6 +86,7 @@ Approvals	인증
 Approved by	승인자
 Arms {} and {}	가지 {}과(와) {}
 Asset number	자산 번호
+Assumed	가정됨
 Author of the last revision	마지막 개정 작성자
 Autotransformer 1-phase	단상 단권 변압기
 Autotransformer 1-phase, adjustable	단상 단권 변압기, 조정 가능
@@ -119,6 +126,7 @@ Bonding conductor {} refers to the unknown bonding point {}	본딩 도체 {}이(
 Bonding conductor {} – {} has no cross-section	본딩 도체 {} – {}에 단면적이 없습니다
 Bonding conductor {} – {} has {} mm², at least {} mm² are required	본딩 도체 {} – {}의 단면적은 {} mm²이며, 최소 {} mm²가 필요합니다
 Both ends	양쪽 끝
+Bounce time	바운스 시간
 Brake (electromagnetic)	브레이크(전자식)
 Brake torque	제동 토크
 Brake voltage	브레이크 전압
@@ -186,6 +194,8 @@ Cam switch NC	캠 스위치 b접점
 Cam switch NO	캠 스위치 a접점
 Cannot delete {}: {}	{}을(를) 삭제할 수 없음: {}
 Cannot read the DWG file: {}	DWG 파일을 읽을 수 없습니다: {}
+Cannot read the position switch: {}	위치 스위치를 읽을 수 없습니다: {}
+Cannot read the simulation step: {}	시뮬레이션 단계를 읽을 수 없습니다: {}
 Capacitive sensor, 2-wire	정전용량형 센서, 2선식
 Capacitive sensor, 3-wire	정전용량형 센서, 3선식
 Capacitor	커패시터
@@ -227,6 +237,7 @@ Circuit breaker 3-pole QF (GB)	차단기 3극 QF(GB)
 Circuit breaker 3-pole QF (GOST)	차단기 3극 QF(GOST)
 Circuit breaker 3-pole, thermal-magnetic	차단기 3극, 열동-전자식
 Circuit breaker 4-pole	차단기 4극
+Circuit breakers, fuses, disconnectors and overload relays	차단기, 퓨즈, 단로기 및 과부하 계전기
 Circuit diagrams	회로도
 Circuits, protective devices, switches and terminals labelled	회로, 보호 장치, 스위치 및 단자 표시됨
 Circular milling	원형 밀링
@@ -239,6 +250,7 @@ Clutch (electromagnetic)	클러치(전자식)
 Coil and timing	코일 및 타이밍
 Coil voltage type	코일 전압 유형
 Coils / Relays	코일 / 릴레이
+Coils, valves, lamps, heaters and motors	코일, 밸브, 램프, 히터 및 모터
 Collision	충돌
 Column Segment is missing	Segment 열이 없습니다
 Column {} cannot be changed	열 {}은(는) 변경할 수 없습니다
@@ -280,6 +292,7 @@ Contactor main contacts KM (GB)	접촉기 주접점 KM(GB)
 Contactor main contacts KM (GOST)	접촉기 주접점 KM(GOST)
 Contactor main contacts MC (JIS)	접촉기 주접점 MC(JIS)
 Contacts	접점
+Contacts of relays, contactors and timers	릴레이, 접촉기 및 타이머의 접점
 Contents	내용
 Continued on the next page	다음 페이지에 계속
 Contour milling	윤곽 밀링
@@ -392,6 +405,7 @@ Device group {}: {} is not a valve	장치 그룹 {0}: {1}은(는) 밸브가 아�
 Device group {}: {} is not in the schematic	장치 그룹 {0}: {1}이(가) 회로도에 없습니다
 Device list	장치 목록
 Device marker	장치 마커
+Device model {}: the symbols or the paths are missing	장치 모델 {}: 심볼 또는 경로가 없습니다
 Device tag {} must not contain blanks or the separators ; | ,	장치 태그 {}에는 공백이나 구분 기호 ; | , 를 사용할 수 없습니다
 Device tag {} must start with -, = or +	장치 태그 {}은(는) -, = 또는 +로 시작해야 합니다
 Device {} already exists	장치 {}이(가) 이미 있습니다
@@ -408,6 +422,7 @@ Digital input / output module	디지털 입력 / 출력 모듈
 Digital input module	디지털 입력 모듈
 Digital output module	디지털 출력 모듈
 Dimmer (installation)	디머(옥내 배선)
+Diodes and LEDs	다이오드 및 LED
 Directional valve	방향 밸브
 Disconnect switch 3-pole (NFPA)	단로 스위치 3극(NFPA)
 Disconnect terminal	단로 단자
@@ -924,6 +939,7 @@ Medium voltage switchgear	중전압 개폐 장치
 Message levels	메시지 수준
 Metal cable carrier	금속 케이블 지지대
 Meter	계량기
+Meters, current transformers and drives in the main circuit	주회로의 계측기, 변류기 및 드라이브
 Minimum ambient temperature	최소 주위 온도
 Minimum bending radius	최소 굽힘 반경
 Minimum clearance	최소 이격 거리
@@ -936,6 +952,8 @@ Moisture	습도
 Moment of inertia	관성 모멘트
 Monitoring and protection	감시 및 보호
 Motion detector	동작 감지기
+Motion {} of the simulation: no device {} in the circuit	시뮬레이션의 모션 {}: 회로에 장치 {}이(가) 없습니다
+Motion {} of the simulation: nothing moves it	시뮬레이션의 모션 {}: 이를 움직이는 것이 없습니다
 Motor (NFPA)	모터(NFPA)
 Motor (single-line)	모터(단선)
 Motor 1-phase	모터 단상
@@ -1022,7 +1040,6 @@ No option {}	옵션 {}이(가) 없습니다
 No page or page item with id {}	ID가 {}인 페이지 또는 페이지 항목이 없습니다
 No page with id {}	ID가 {}인 페이지가 없습니다
 No plugs	플러그 없음
-No report block {}	보고서 블록 {} 없음
 No routed wire, cable or tube {}	배선된 전선, 케이블 또는 튜브 {} 없음
 No segment template named {}	이름이 {}인 세그먼트 템플릿이 없습니다
 No subproject {}	하위 프로젝트 {}이(가) 없습니다
@@ -1051,6 +1068,7 @@ Not a terminal key: {} (the level after @ is 2 to 9)	단자 키가 아닙니다:
 Not a valid JSON file: {}	유효한 JSON 파일이 아닙니다: {}
 Not a valid project file: {}	유효한 프로젝트 파일이 아님: {}
 Not a valid property library: {}	유효한 속성 라이브러리가 아닙니다: {}
+Not actuated	작동 안 됨
 Not an Excel workbook (.xlsx)	Excel 통합 문서(.xlsx)가 아닙니다
 Not connected	연결되지 않음
 Not in the single-line diagram	단선도에 없음
@@ -1156,6 +1174,7 @@ PLC global variable list for Beckhoff TwinCAT 3 (TcGVL)	Beckhoff TwinCAT 3용 PL
 PLC global variables (IEC 61131-3)	PLC 전역 변수(IEC 61131-3)
 PLC hardware	PLC 하드웨어
 PLC hardware (AutomationML)	PLC 하드웨어(AutomationML)
+PLC program, line {}: {}	PLC 프로그램, 줄 {}: {}
 PLC symbol table (CSV)	PLC 심볼 테이블(CSV)
 PLC symbol table for Siemens STEP 7 classic (SDF)	Siemens STEP 7 classic용 PLC 심볼 테이블(SDF)
 PLC tag table for Siemens TIA Portal (Excel)	Siemens TIA Portal용 PLC 태그 테이블(Excel)
@@ -1181,7 +1200,6 @@ Page {}: its enclosure no longer exists	페이지 {}: 해당 외함이 더 이�
 Page {}: mounting layout pages stay in the main project	{} 페이지: 패널 레이아웃 페이지는 주 프로젝트에 남습니다
 Page {}: unknown symbol {}	{} 페이지: 알 수 없는 심볼 {}
 Pages of subproject {} cannot be taken out again	하위 프로젝트 {}의 페이지는 다시 반출할 수 없습니다
-Pages: names and ranges, e.g. 1-3, 5 (default: all pages)	페이지: 이름 및 범위(예: 1-3, 5, 기본값: 모든 페이지)
 Panel 1	패널 1
 Panel 2	패널 2
 Panel layout in 3D (IFC)	3D 패널 레이아웃(IFC)
@@ -1289,6 +1307,7 @@ Power factor meter	역률계
 Power loss (W)	전력 손실(W)
 Power module	전원 모듈
 Power supplies, transformers	전원 공급 장치, 변압기
+Power supplies, transformers and batteries	전원 공급 장치, 변압기 및 배터리
 Power supply	전원 공급
 Power supply AC/DC	전원 공급 장치 AC/DC
 Power supply and transformers	전원 공급 장치 및 변압기
@@ -1371,6 +1390,7 @@ Push button NO SB (GOST)	푸시버튼 a접점 SB(GOST)
 Push button NO, latching	푸시버튼 a접점, 래칭
 Push button with key NC, latching	키 푸시버튼 b접점, 래칭
 Push button with key NO, latching	키 푸시버튼 a접점, 래칭
+Push buttons, switches and sensors	푸시 버튼, 스위치 및 센서
 Pushbutton NC	푸시 버튼 b접점
 Pushbutton NO	푸시 버튼 a접점
 Pyramid roof	피라미드 지붕
@@ -1467,6 +1487,7 @@ Rule {}: no macro {}	규칙 {}: 매크로 {} 없음
 Rule {}: {}	규칙 {}: {}
 Rule {}: {} has no variant {}	규칙 {0}: {1}에 변형 {2}이(가) 없습니다
 Rule {}: {} is no page macro	규칙 {}: {}은(는) 페이지 매크로가 아닙니다
+Run-up time	기동 시간
 SELV, PELV, Electrical separation or none	SELV, PELV, 전기적 분리 또는 없음
 SVG image (one page)	SVG 이미지(한 페이지)
 Saddle jumper	새들 점퍼
@@ -1491,6 +1512,8 @@ Scale of the floor plans, 1 : n (default: what a text of the sheet says, such as
 Scale sheets whose drawing is larger than the drawing area of the page down to fit	도면이 페이지의 도면 영역보다 큰 시트를 맞도록 축소
 Scaling maximum	스케일링 최대값
 Scaling minimum	스케일링 최소값
+Scenario	시나리오
+Scenario step	시나리오 단계
 Schematic (multi-line)	회로도(복선)
 Schematic A4 portrait	회로도 A4 세로
 Second end only	두 번째 끝만
@@ -1564,6 +1587,23 @@ Signal range	신호 범위
 Signed by	서명자
 Signed on	서명일
 Silencer	소음기
+Simulation {}, step {}: the current of {} is {} A, expected less than {} A	시뮬레이션 {}, 단계 {}: {}의 전류가 {} A입니다(예상: {} A 미만)
+Simulation {}, step {}: the current of {} is {} A, expected more than {} A	시뮬레이션 {}, 단계 {}: {}의 전류가 {} A입니다(예상: {} A 초과)
+Simulation {}, step {}: the power of {} is {} W, expected less than {} W	시뮬레이션 {}, 단계 {}: {}의 전력이 {} W입니다(예상: {} W 미만)
+Simulation {}, step {}: the power of {} is {} W, expected more than {} W	시뮬레이션 {}, 단계 {}: {}의 전력이 {} W입니다(예상: {} W 초과)
+Simulation {}, step {}: the voltage of {} is {} V, expected less than {} V	시뮬레이션 {}, 단계 {}: {}의 전압이 {} V입니다(예상: {} V 미만)
+Simulation {}, step {}: the voltage of {} is {} V, expected more than {} V	시뮬레이션 {}, 단계 {}: {}의 전압이 {} V입니다(예상: {} V 초과)
+Simulation {}, step {}: {} cannot be operated by hand	시뮬레이션 {}, 단계 {}: {}은(는) 수동으로 조작할 수 없습니다
+Simulation {}, step {}: {} does not turn forward	시뮬레이션 {}, 단계 {}: {}이(가) 정회전하지 않습니다
+Simulation {}, step {}: {} does not turn in reverse	시뮬레이션 {}, 단계 {}: {}이(가) 역회전하지 않습니다
+Simulation {}, step {}: {} does not work, expected to work	시뮬레이션 {}, 단계 {}: {}이(가) 동작하지 않습니다(예상: 동작)
+Simulation {}, step {}: {} is not a device of the circuit	시뮬레이션 {}, 단계 {}: {}은(는) 회로의 장치가 아닙니다
+Simulation {}, step {}: {} is off, expected on	시뮬레이션 {}, 단계 {}: {}이(가) 꺼져 있습니다(예상: 켜짐)
+Simulation {}, step {}: {} is on, expected off	시뮬레이션 {}, 단계 {}: {}이(가) 켜져 있습니다(예상: 꺼짐)
+Simulation {}, step {}: {} is {}, expected less than {}	시뮬레이션 {}, 단계 {}: {}은(는) {}입니다(예상: {} 미만)
+Simulation {}, step {}: {} is {}, expected more than {}	시뮬레이션 {}, 단계 {}: {}은(는) {}입니다(예상: {} 초과)
+Simulation {}, step {}: {} is {}, expected {}	시뮬레이션 {}, 단계 {}: {}은(는) {}입니다(예상: {})
+Simulation {}, step {}: {} works, expected not to work	시뮬레이션 {}, 단계 {}: {}이(가) 동작합니다(예상: 동작 안 함)
 Single, free-standing	단독, 독립형
 Single, wall mounted	단독, 벽면 장착
 Single-line / overview	단선 / 개요
@@ -1686,6 +1726,7 @@ Tap	탭
 Tapped hole	탭 구멍
 Tapping	탭핑
 Target	대상
+Technical characteristics	기술 특성
 Temperature	온도
 Temperature controller	온도 컨트롤러
 Temperature range	온도 범위
@@ -1714,6 +1755,7 @@ Text file	텍스트 파일
 Texts of symbols that show a parameter of the placed symbol	배치된 심볼의 매개 변수를 표시하는 심볼 텍스트
 The DXF file contains nothing that can be imported	DXF 파일에 가져올 수 있는 내용이 없습니다
 The PDF has no pages that can be read	PDF에 읽을 수 있는 페이지가 없습니다
+The PLC has no input or output {}	PLC에 입력 또는 출력 {}이(가) 없습니다
 The answer is OK, Not OK or Not applicable, not {}	답은 OK, 불합격 또는 해당 없음이어야 합니다. {}은(는) 아닙니다
 The archive contains no project	아카이브에 프로젝트가 없습니다
 The archive has no manifest	아카이브에 매니페스트가 없습니다
@@ -1724,6 +1766,7 @@ The assembly manufacturer must be named (IEC 61439-1, 6.1)	조립품 제조업�
 The cabinet line-up in its room: L-shaped floor plan, inner wall, door and window, the line-up at its place, a mounting rail with a socket outlet on a wall, a wall-mounted emergency light and a cable tray under the ceiling.	방 안의 외함 열: L자형 평면도, 내벽, 문과 창문, 제자리에 놓인 외함 열, 벽의 콘센트가 있는 레일, 벽에 설치된 비상등 및 천장 아래의 케이블 트레이.
 The cable of {} needs at least {} cores	{}의 케이블에는 최소 {}개의 심선이 필요합니다
 The codes set class by class for this project; a project template passes them on	이 프로젝트에서 클래스별로 설정한 코드. 프로젝트 템플릿이 이를 전달합니다
+The comment does not end	주석이 끝나지 않았습니다
 The configuration is not a JSON object	구성이 JSON 개체가 아닙니다
 The conveyor after its first release: a released and locked revision, changes marked since, review comments with redlining, a change request, revision B in the approval workflow and a baseline to compare with.	첫 릴리스 이후의 컨베이어: 릴리스되어 잠긴 개정, 그 이후 표시된 변경 사항, 레드라인이 있는 검토 의견, 변경 요청, 승인 워크플로 중인 개정 B 및 비교할 기준선.
 The coordinates of the reference point must be numbers	기준점의 좌표는 숫자여야 합니다
@@ -1737,6 +1780,7 @@ The file is empty	파일이 비어 있습니다
 The file was written by a newer version (format {}): data this version does not know is lost when saving	이 파일은 최신 버전(형식 {})에서 작성되었습니다. 이 버전에서 알 수 없는 데이터는 저장할 때 손실됩니다
 The file was written by a newer version of OpenECraft (format {}) that this version cannot read. Update OpenECraft to open it. ({})	이 파일은 이 버전에서 읽을 수 없는 최신 버전의 OpenECraft(형식 {})로 작성되었습니다. 열려면 OpenECraft를 업데이트하십시오. ({})
 The first column must be Key	첫 번째 열은 Key여야 합니다
+The first value of a variable has to be a constant	변수의 초기값은 상수여야 합니다
 The folder {} already holds the project {}: a split project needs a folder of its own	폴더 {}에 이미 프로젝트 {}이(가) 있습니다. 분할 프로젝트에는 전용 폴더가 필요합니다
 The formula ends too early	수식이 너무 일찍 끝납니다
 The function definition needs a key and a name	기능 정의에는 키와 이름이 필요합니다
@@ -1746,6 +1790,7 @@ The last page cannot be deleted	마지막 페이지는 삭제할 수 없습니�
 The letter code scheme needs a name	문자 코드 스키마에 이름이 필요합니다
 The levels of multi-level terminals: terminals with the same number were put on levels in their order	다단 단자의 단: 번호가 같은 단자를 순서대로 단에 배치했습니다
 The library holds {} macros; name one	라이브러리에 매크로가 {}개 있습니다. 하나를 지정하세요
+The loop does not end within a cycle	루프가 한 사이클 안에 끝나지 않습니다
 The macro box has no items left	매크로 박스에 남은 항목이 없습니다
 The next free id is already in use	다음 사용 가능한 ID가 이미 사용 중입니다
 The option needs a name	옵션에는 이름이 필요합니다
@@ -1872,10 +1917,11 @@ UL listed	UL 등록
 UV resistant	내자외선성
 Unbalance {} %	불평형 {} %
 Undervoltage relay	부족 전압 릴레이
+Unexpected {}	예기치 않은 {}
 Unit of measurement	측정 단위
 Unit price	단가
 Unknown cable {}	알 수 없는 케이블 {}
-Unknown device: {}	알 수 없는 장치: {}
+Unknown function {}	알 수 없는 함수 {}
 Unknown function {} in the formula	수식에 알 수 없는 함수 {}이(가) 있습니다
 Unknown job {}	알 수 없는 작업 {}
 Unknown letter-code class: {}	알 수 없는 문자 코드 클래스: {}
@@ -1886,6 +1932,8 @@ Unknown object: {}	알 수 없는 개체: {}
 Unknown revision	알 수 없는 개정
 Unknown symbol '{}'	알 수 없는 심볼 '{}'
 Unknown tool {}	알 수 없는 공구 {}
+Unknown type {}	알 수 없는 유형 {}
+Unknown variable {}	알 수 없는 변수 {}
 Unused connection points	사용하지 않는 연결 지점
 Upper limit of the setting range	설정 범위의 상한
 Upstream	상위
@@ -2084,8 +2132,13 @@ yellow	노랑
 {} cannot be removed	{}을(를) 제거할 수 없습니다
 {} cannot be renamed	{}의 이름을 바꿀 수 없습니다
 {} differences taken over	차이점 {}개 가져옴
+{} does not take these values	{}은(는) 이러한 값을 받지 않습니다
+{} does not take {} and {}	{}은(는) {} 및 {}을(를) 받지 않습니다
 {} duplicate ids renumbered	중복 ID {}개의 번호를 다시 매겼습니다
+{} expected at the end of the program	프로그램 끝에 {}이(가) 필요합니다
+{} expected instead of {}	{1} 대신 {0}이(가) 필요합니다
 {} fits none of the parts of {}	{0}은(는) {1}의 어떤 부품에도 맞지 않습니다
+{} found where {} is expected	{1}이(가) 필요한 위치에 {0}이(가) 있습니다
 {} from above	{}(위에서)
 {} from behind	{}(후면에서)
 {} from below	{}(아래에서)
@@ -2095,6 +2148,8 @@ yellow	노랑
 {} frozen routes changed their length	고정된 경로 {}개의 길이가 변경됨
 {} has no MTTFd, B10d, PL or PFHd	{}에 MTTFd, B10d, PL 또는 PFHd가 없습니다
 {} has no door or window {}	{0}에 문 또는 창 {1}이(가) 없습니다
+{} has no input or output {}	{}에 입력 또는 출력 {}이(가) 없습니다
+{} has no input {}	{}에 입력 {}이(가) 없습니다
 {} has nothing to manufacture	{}에는 제작할 항목이 없습니다
 {} has three phases: it needs a three-phase protective device	{}은(는) 3상입니다: 3상 보호 장치가 필요합니다
 {} is a built-in function definition	{}은(는) 기본 제공 기능 정의입니다
@@ -2102,6 +2157,7 @@ yellow	노랑
 {} is a built-in scheme	{}은(는) 기본 제공 스키마입니다
 {} is a busbar machine and makes no sheets	{}은(는) 부스바 가공기이므로 판금을 가공하지 않습니다
 {} is above the last step	{}이(가) 마지막 단계보다 큽니다
+{} is declared twice	{}이(가) 두 번 선언되었습니다
 {} is defined twice	{}이(가) 두 번 정의됨
 {} is neither the protective device nor a device of the circuit of {}	{}은(는) 보호 장치도 아니고 {} 회로의 장치도 아닙니다
 {} is no cabinet: only cabinets have mounting planes	{}은(는) 외함이 아님: 외함에만 장착면이 있음
@@ -2109,6 +2165,8 @@ yellow	노랑
 {} is not a busbar machine	{}은(는) 부스바 가공기가 아닙니다
 {} is not a number	{}은(는) 숫자가 아닙니다
 {} is not a property of {}	{}은(는) {}의 속성이 아닙니다
+{} is not a time	{}은(는) 시간이 아닙니다
+{} is not a variable for whole numbers	{}은(는) 정수 변수가 아닙니다
 {} is not an approver of this project	{}은(는) 이 프로젝트의 승인자가 아닙니다
 {} is not connected to the mains: place it without a protective device	{}은(는) 전원에 연결되지 않습니다: 보호 장치 없이 배치하십시오
 {} is not placed in the plant layout	{}이(가) 플랜트 레이아웃에 배치되지 않았습니다
@@ -2138,6 +2196,7 @@ yellow	노랑
 {} single part assignments converted to part lists	단일 부품 할당 {}개를 부품 목록으로 변환했습니다
 {} stands outside the plot boundary	{}이(가) 부지 경계 밖에 있습니다
 {} symbols, {} wires, {} texts / graphics	심볼 {}개, 전선 {}개, 텍스트 / 그래픽 {}개
+{} takes {} values	{}은(는) 값 {}개를 받습니다
 {} texts are not translated into {}	텍스트 {0}개가 {1}(으)로 번역되지 않았습니다
 {} unused device data records removed	사용하지 않는 장치 데이터 레코드 {}개를 제거했습니다
 {} wiring marks belong to wires that no longer exist	배선 작업 표시 {}개가 더 이상 없는 전선에 속합니다

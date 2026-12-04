@@ -2,7 +2,8 @@
 
 How the crates fit together, where a new feature goes, and which rules are enforced
 by tests. The analysis that led to the current structure, with the refactoring plan,
-is in [architecture-analysis.md](architecture-analysis.md).
+is in [architecture-analysis.md](architecture-analysis.md). The architecture the code is moving to is in
+[architecture/](architecture/README.md), the plan in [roadmap/](roadmap/README.md).
 
 ## Crates and their direction
 
@@ -49,6 +50,9 @@ openecraft-api ─► openecraft-assistant (AI providers, agent loop, tools for 
   approvals, the tools a host offers agents (`Host`: the editor's open project, the
   command line's project file) and the MCP protocol both serve. The editor sends its
   requests and keeps keys and chats; the command line serves MCP on stdin / stdout.
+  The agent program of a subscription (Claude Code, Codex, Gemini CLI) runs a request
+  itself (`program`): the editor starts it with an MCP endpoint of its own and reads
+  its JSON lines into the chat.
 - `openecraft-site` writes the pages of the website that come from the library crates
   and the repository instead of from a hand: the symbol library, the example
   projects, the documentation, the release notes and the content files of
@@ -118,7 +122,31 @@ Layers, bottom up (a module may use its own layer and the layers below):
    `inspection` (the inspection and test report: its data, visual inspection and
    signature, the circuits with their limits and results, the verdicts; shared projects
    merge the header and the results of each circuit as records, like the review),
-   `report_blocks`, `revision`, `review`, `compare`, …
+   `report_blocks`, `revision`, `review`, `compare`, `simulation` (the circuits of the
+   project simulated: `Circuit` with the nets as nodes and the paths through the symbols
+   as branches, `Run` with the states of the devices, the time, and the voltages and
+   currents of the present switching state; `simulation::models` are the device models
+   that tell what a symbol is, the built-in ones of `simulation::devices` and those of
+   plugins, `simulation::ratings` reads the data of the devices, `simulation::scenario`
+   plays the scenarios stored in the project (`model::simulation`: steps that operate
+   devices, let time pass and say what is expected), `simulation::reports` makes the
+   tables and the issues of the project check of them and `simulation::live` is what a
+   page shows of a run: the colours of its wires and symbols, the conducting paths and
+   the currents of its wires (`simulation::flow`), drawn through `render::Draw`;
+   `simulation::probe` is what an instrument reads at a wire or a symbol,
+   `simulation::trace` records states and values over the time and draws the timing
+   diagram, `simulation::snapshot` makes pages in the simulated state and the timing
+   diagram as SVG and PDF; `simulation::st` reads and runs Structured Text and
+   `simulation::plc` is the PLC of a run: its inputs and outputs as points of the
+   circuit, the cycles of its program and the values set by hand; `simulation::trip`
+   is how the protective devices of a run trip by their characteristics of
+   `protection`; `simulation::motion` is what the circuit moves: the cylinders of
+   the fluid plan (`electrofluid`) and the motions of the project with the position
+   switches they actuate; `simulation::leads` are the cores of the cables with a
+   length, whose resistance parts a net into the nodes they join, and
+   `simulation::pressure` are the pressures and flows of the fluid power plans
+   (`fluid`): the hose lines as nodes with the valves, fittings and cylinders between
+   them, solved like the circuit (`simulation::solve`)), …
 6. Derived data and the registry: `analysis` (`Analysis`: index, netlists,
    connections, wire ends, panel wiring, routing, field plan, report tables on demand), `checks`
    (the built-in checks as `Check` entries), `reports` (the built-in tables as `Report`
@@ -160,10 +188,24 @@ refer to each other (the registry kinds take an `&Analysis`).
   (`netlist::Scans`, keyed by page id and a fingerprint of its wires and symbols), so
   a change scans only the changed pages again; the checks run on several threads where
   the platform has them (`analysis::par_map`, sequential in the browser).
+- `crates/openecraft-session/src/simulator.rs` holds the running simulation of the open
+  project (`Simulator`): built from the analysis with the device models of the plugins,
+  advanced with the clock, operated by clicks (a push button is released by itself) and
+  started anew when the project changes; it records the states of the devices and the
+  values at the probes (`Simulator::diagram`). It is not part of the project and not
+  saved. `openecraft/src/app/simulation_ui.rs` adds the Simulation workspace: the page
+  shows `Simulator::live` through `Editor::live` and cannot be edited meanwhile, the
+  pointer reads `Simulator::reading`, the pane *Timing diagram* draws the recorded
+  values and the pane *PLC program* edits the program of the project
+  (`Project::simulation`, written by the command `set_plc_program`) and lists
+  `Simulator::watch`.
 - `openecraft/src/autosave.rs` keeps the autosaved project and parts database in the
   app's `openecraft_ui::io::Store` (a file per key on the desktop, IndexedDB in the
   browser) and decides when a value read back at start-up may replace the start-up
   one; once the store works, it packs and writes on another thread.
+- `crates/openecraft-canvas/src/simulation.rs` is what the page editor shows of a running
+  simulation (the live page, the reading under the pointer); the simulation itself is
+  `openecraft_session::simulator`, so the editor and the website run the same one.
 - `crates/openecraft-canvas/src/jobs.rs` runs work that would hold up the window on another thread
   (exports with an analysis of their own from `Session::snapshot`, reading model and
   parts files); `App` applies the results when they are there. After an edit that
@@ -248,8 +290,9 @@ refer to each other (the registry kinds take an `&Analysis`).
 - **Long functions.** `clippy.toml` sets `too-many-lines-threshold = 150` and the editor
   and core enable `clippy::too_many_lines` outside tests. Existing offenders carry an
   explicit `#[allow(clippy::too_many_lines)]`; remove the allow when you split one.
-- **Undo** stays snapshot based (`history.rs`): mutate the project freely, the history
-  commits by comparison. Heavy payloads (part models, embedded documents) are shared
+- **Undo** is snapshot based today (`history.rs`): the history commits by comparison. It is
+  being replaced by typed operations ([ADR 0002](adr/0002-operations-write-path.md), roadmap
+  item 2.3); new code writes through operations or `Ctx::edit`. Heavy payloads (part models, embedded documents) are shared
   with `Arc` so that comparison and cloning stay cheap.
 - **No crate split (2026-10-24).** After the layering, `cargo check -p openecraft-core`
   from a clean build of the crate takes 16 s on the development machine, and the

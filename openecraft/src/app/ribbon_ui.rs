@@ -35,6 +35,7 @@ impl RibbonUi {
         match w {
             Workspace::Panel => self.tab = TabId::LayoutSpace,
             Workspace::Wiring | Workspace::Mounting => self.tab = TabId::Wiring,
+            Workspace::Simulation => self.tab = TabId::Simulation,
             _ if ribbon::tab(self.tab).context => self.tab = TabId::Home,
             _ => {}
         }
@@ -47,11 +48,13 @@ const LARGE_W: f32 = 54.0;
 
 impl App {
     /// Context tabs shown: the layout space while the panel layout is open, the wiring
-    /// tab while the assistants are open.
+    /// tab while the assistants are open, the simulation tab in its workspace and
+    /// while the simulation runs.
     fn tab_visible(&self, id: TabId) -> bool {
         match id {
             TabId::LayoutSpace => self.workspace == Workspace::Panel || [Pane::LayoutView, Pane::LayoutSpaces].iter().any(|p| self.pane_shown(*p)),
             TabId::Wiring => self.workspace.is_workshop() || [Pane::WiringChecklist, Pane::WiringWorkbench].iter().any(|p| self.pane_shown(*p)),
+            TabId::Simulation => self.workspace == Workspace::Simulation || self.simulation.sim.running() || self.pane_shown(Pane::Tool(crate::dock::ToolPane::Simulation)),
             _ => true,
         }
     }

@@ -66,7 +66,41 @@ ponts enfichables (données techniques `Jumper`), ponts à cavalier (`Saddle jum
 ponts filaires (n'importe quel étage, sans article) ; les ponts enfichables et à cavalier
 doivent rester sur un seul étage. Commandes :
 `list_strips`, `get_strip`, `set_terminal`, `set_jumper_kind`, `set_strip`,
-`renumber_strip`.
+`renumber_strip`, `renumber_jumpers`.
+
+**Plan de bornes : câblage, barres, couleurs.** À côté de tous les appareils de son
+potentiel, le plan de bornes nomme les appareils câblés directement à chaque côté avec
+câble et conducteur (*Câblé externe*, *Câblé interne*), le conducteur (*Type de
+conducteur* : `L1`, `L2`, `L3`, `N`, `PE`) et le type de son pont (*Type de pont*, sous forme de code : `plug_in`, `saddle`, `wire`, `busbar`, `rail`). Le graphique lit ces colonnes ; la forme de tableau les omet, sauf si le formulaire du rapport les nomme ; une borne câblée depuis un
+disjoncteur reçoit le conducteur de phase de son pôle, et chaque N d'un interrupteur
+différentiel garde son propre nom de potentiel (`N.FI1`). Les appareils nommés sont des
+liens vers leur page, dans le bleu des renvois. Par défaut seuls les appareils câblés
+directement sont nommés : dans les propriétés de la page, *Seulement les appareils câblés
+directement* désactivé nomme tous les appareils du potentiel, *Numéros des ponts*
+désactivé masque les numéros des ponts, et avec la forme graphique *Conducteurs aux
+couleurs de la CEI 60445* dessine L1 marron, L2 noir, L3 gris, N bleu et PE vert-jaune ;
+sans, tout est noir comme imprimé et rien ne se perd, car le conducteur est écrit à
+chaque borne. Les ponts reposent sur les bornes, chaque type reconnaissable à sa forme
+(barre et rail de montage une barre épaisse, pont enfichable une barre, pont à cavalier
+une double barre, pont filaire en tirets), avec une légende. **Barres** : le type de pont
+*Barre de pontage* (`set_jumper_kind kind=busbar`) est la barre sur laquelle sont
+montées les bornes N ou PE d'un tableau – un seul étage, bornes PE permises, pas
+d'article de pont ; une barre N interrompue est une barre par section. Une barre touche
+chaque borne sur laquelle elle repose : une barre qui passe une borne qui n'en fait pas
+partie est signalée par la vérification des borniers ; la nomenclature compte sa longueur
+en mètres (donnée technique `Busbar` de l'article de borne : l'article de la barre, les
+largeurs des bornes sa longueur). *Renuméroter les ponts 1 … n* dans la fenêtre du
+bornier numérote les ponts dans l'ordre du bornier à partir de 1. **PE par le rail
+de montage** (fenêtre du bornier, `set_strip pe_rail=true`) : les bornes PE du bornier
+touchent le rail de montage et sont reliées entre elles et à celles des autres borniers
+de ce type du même tableau (l'armoire où ils sont placés, sinon leurs repères sans le
+dernier aspect produit : `=HV+HWR-XPE`, `=HV+HWR-X1` : tableau `=HV+HWR`) ; le plan
+les nomme *rail de montage*. La vérification *Conducteurs aux points de serrage des
+bornes* donne une indication lorsque plus d'un conducteur aboutit à un point de serrage
+d'une borne dont l'article ne dit rien de ses points de serrage (il faut une borne avec
+plus de points de raccordement, un pont ou un embout double). Le symbole *Borne à quatre
+points de raccordement* a deux points de serrage de chaque côté : un conducteur à chacun,
+le plan de bornes nomme les deux conducteurs d'un côté.
 
 ## Connecteurs
 

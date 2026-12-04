@@ -52,6 +52,7 @@ Choose a file first	Először válasszon fájlt
 Circuit diagram	Kapcsolási rajz
 Circuits as a single-line diagram	Áramkörök egyvonalas rajzként
 Classes of objects and their letter codes	Objektumosztályok és betűkódjaik
+Click a push button or a switch, on the page or in the list. A scenario plays its steps and tells whether the circuit did what it expects.	Kattintson egy nyomógombra vagy kapcsolóra az oldalon vagy a listában. Egy forgatókönyv lejátssza a lépéseit, és megmondja, hogy az áramkör azt tette-e, amit elvár.
 Click to explore the panel	Kattintson a szekrény felfedezéséhez
 Click to work in the editor	Kattintson a szerkesztőben való munkához
 Climate of the enclosure	Szekrényklíma
@@ -387,6 +388,8 @@ Short guides for common tasks in OpenECraft: terminal diagram, wire list, bill o
 Short guides for the documents a control cabinet needs. Each opens the live demo at the step it describes, so you can try it before you install anything.	Rövid útmutatók azokhoz a dokumentumokhoz, amelyekre egy kapcsolószekrénynek szüksége van. Mindegyik az általa leírt lépésnél nyitja meg az élő bemutatót, így kipróbálhatja, mielőtt bármit telepítene.
 Short guides: terminal diagram, wire list, bill of materials, DXF and DWG export.	Rövid útmutatók: sorkapocsterv, vezetéklista, anyagjegyzék, DXF- és DWG-exportálás.
 Sign	Jel
+Simulate	Szimuláció
+Simulate runs the circuit: press its push buttons and watch relays, lamps, the motor and the PLC react.	A szimuláció működteti az áramkört: nyomja meg a nyomógombokat, és figyelje, hogyan reagálnak a relék, a lámpák, a motor és a PLC.
 Single functions of OpenECraft for a value or a file of your own. They run in your browser with the code of the editor: nothing is uploaded, and nothing needs an account.	Az OpenECraft egyes funkciói saját értékhez vagy saját fájlhoz. A böngészőjében futnak a szerkesztő kódjával: semmi nem töltődik fel, és semmihez nem kell fiók.
 Single-phase or DC	Egyfázisú vagy DC
 Size of the drawing	A rajz mérete

@@ -27,6 +27,8 @@ pub enum TabId {
     LayoutSpace,
     /// Context tab of the wiring and mounting assistants.
     Wiring,
+    /// Context tab of the simulation.
+    Simulation,
 }
 
 /// An entry of a group.
@@ -234,6 +236,7 @@ pub static TABS: &[Tab] = &[
         context: false,
         groups: &[
             g("calculations", tr_const!("Calculations"), &[L(C::Electrical), L(C::Inspection)]),
+            g("simulation", tr_const!("Simulation"), &[L(C::WorkspaceSimulation)]),
             g("fluid", tr_const!("Fluid and process"), &[L(C::Process)]),
             g("integration", tr_const!("Integration"), &[L(C::Integration)]),
             g("collaboration", tr_const!("Collaboration"), &[L(C::ProjectServer), S(C::Vault), S(C::CheckInVault)]),
@@ -305,6 +308,18 @@ pub static TABS: &[Tab] = &[
             g("mode", tr_const!("Mode"), &[L(C::WiringMode), L(C::MountingMode)]),
             g("panes", tr_const!("Panes"), &[S(C::WiringChecklist), S(C::WiringWorkbench)]),
             g("output", tr_const!("Export"), &[L(C::WiringExport), S(C::TabletMode)]),
+        ],
+    },
+    Tab {
+        id: TabId::Simulation,
+        key: "simulation",
+        title: tr_const!("Simulation"),
+        key_tip: 'S',
+        context: true,
+        groups: &[
+            g("run", tr_const!("Run"), &[L(C::SimulationRun), S(C::SimulationPause), S(C::SimulationStep), S(C::SimulationReset), S(C::SimulationSpeed)]),
+            g("panes", tr_const!("Panes"), &[S(C::SimulationPane), S(C::SimulationTiming), S(C::SimulationPlc)]),
+            g("output", tr_const!("Export"), &[L(C::SimulationExport)]),
         ],
     },
 ];

@@ -52,6 +52,7 @@ Choose a file first	Välj en fil först
 Circuit diagram	Kretsschema
 Circuits as a single-line diagram	Kretsar som enlinjeschema
 Classes of objects and their letter codes	Objektklasser och deras bokstavskoder
+Click a push button or a switch, on the page or in the list. A scenario plays its steps and tells whether the circuit did what it expects.	Klicka på en tryckknapp eller en brytare, på sidan eller i listan. Ett scenario spelar upp sina steg och säger om kretsen gjorde det som förväntas.
 Click to explore the panel	Klicka för att utforska skåpet
 Click to work in the editor	Klicka för att arbeta i editorn
 Climate of the enclosure	Skåpklimat
@@ -387,6 +388,8 @@ Short guides for common tasks in OpenECraft: terminal diagram, wire list, bill o
 Short guides for the documents a control cabinet needs. Each opens the live demo at the step it describes, so you can try it before you install anything.	Korta guider för de dokument som ett apparatskåp behöver. Var och en öppnar livedemon vid det steg den beskriver, så att du kan prova innan du installerar något.
 Short guides: terminal diagram, wire list, bill of materials, DXF and DWG export.	Korta guider: plintschema, ledningslista, stycklista, DXF- och DWG-export.
 Sign	Tecken
+Simulate	Simulera
+Simulate runs the circuit: press its push buttons and watch relays, lamps, the motor and the PLC react.	Simulera kör kretsen: tryck på tryckknapparna och se reläer, lampor, motorn och PLC:n reagera.
 Single functions of OpenECraft for a value or a file of your own. They run in your browser with the code of the editor: nothing is uploaded, and nothing needs an account.	Enskilda funktioner i OpenECraft för ett eget värde eller en egen fil. De körs i din webbläsare med editorns kod: ingenting laddas upp och inget kräver ett konto.
 Single-phase or DC	Enfas eller DC
 Size of the drawing	Ritningens storlek

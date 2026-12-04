@@ -1,13 +1,15 @@
 //! Extension points: what a plugin or a built-in area adds to a [`Registry`]. The
 //! front ends (editor, command line, MCP server) take commands, checks, reports,
-//! exporters, importers, letter code schemes and prompts from the registries of
-//! `openecraft_api::Plugins`, so an extension is available everywhere at once.
+//! exporters, importers, letter code schemes, prompts and device models of the
+//! simulation from the registries of `openecraft_api::Plugins`, so an extension is
+//! available everywhere at once.
 
 pub use crate::model::structure::LetterScheme;
 use crate::model::Project;
 use crate::params::{Args, Param, Text};
 use crate::analysis::Analysis;
 use crate::issue::Issue;
+use crate::simulation::Model;
 use crate::table::Table;
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
@@ -202,6 +204,8 @@ pub struct Registry {
     /// Letter codes of device tags a project can choose (`crate::letter_codes`).
     pub letter_schemes: Vec<LetterScheme>,
     pub prompts: Vec<Prompt>,
+    /// How symbols behave in the simulation (`crate::simulation::models`).
+    pub device_models: Vec<Model>,
 }
 
 impl Registry {
@@ -303,6 +307,13 @@ impl Registry {
         self
     }
 
+    /// A device model of the simulation: what a placed symbol is in the circuit. The
+    /// model registered last is asked first.
+    pub fn device_model(&mut self, model: Model) -> &mut Self {
+        self.device_models.push(model);
+        self
+    }
+
     /// Names of everything registered, with the kind (for the uniqueness check).
     pub fn names(&self) -> impl Iterator<Item = (&'static str, &str)> {
         let c = self.commands.iter().map(|x| ("command", x.name.as_str()));
@@ -312,7 +323,8 @@ impl Registry {
         let i = self.importers.iter().map(|x| ("importer", x.name.as_str()));
         let l = self.letter_schemes.iter().map(|x| ("letter_scheme", x.name.as_str()));
         let p = self.prompts.iter().map(|x| ("prompt", x.name.as_str()));
-        c.chain(k).chain(r).chain(e).chain(i).chain(l).chain(p)
+        let m = self.device_models.iter().map(|x| ("device_model", x.name.as_str()));
+        c.chain(k).chain(r).chain(e).chain(i).chain(l).chain(p).chain(m)
     }
 }
 

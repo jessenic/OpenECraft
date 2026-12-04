@@ -52,6 +52,7 @@ Choose a file first	Escolha primeiro um arquivo
 Circuit diagram	Esquema elétrico
 Circuits as a single-line diagram	Circuitos em diagrama unifilar
 Classes of objects and their letter codes	Classes de objetos e seus códigos de letras
+Click a push button or a switch, on the page or in the list. A scenario plays its steps and tells whether the circuit did what it expects.	Clique em um botão ou em uma chave, na página ou na lista. Um cenário executa seus passos e diz se o circuito fez o que ele espera.
 Click to explore the panel	Clique para explorar o painel
 Click to work in the editor	Clique para trabalhar no editor
 Climate of the enclosure	Clima do gabinete
@@ -387,6 +388,8 @@ Short guides for common tasks in OpenECraft: terminal diagram, wire list, bill o
 Short guides for the documents a control cabinet needs. Each opens the live demo at the step it describes, so you can try it before you install anything.	Guias curtos para os documentos de que um painel de comando precisa. Cada um abre a demonstração ao vivo no passo que descreve, para que você possa experimentar antes de instalar qualquer coisa.
 Short guides: terminal diagram, wire list, bill of materials, DXF and DWG export.	Guias curtos: diagrama de bornes, lista de fios, lista de materiais, exportação DXF e DWG.
 Sign	Sinal
+Simulate	Simular
+Simulate runs the circuit: press its push buttons and watch relays, lamps, the motor and the PLC react.	Simular põe o circuito a funcionar: pressione os botões e veja relés, lâmpadas, o motor e o CLP reagirem.
 Single functions of OpenECraft for a value or a file of your own. They run in your browser with the code of the editor: nothing is uploaded, and nothing needs an account.	Funções isoladas do OpenECraft para um valor ou um arquivo seu. Elas rodam no seu navegador com o código do editor: nada é enviado e nada exige uma conta.
 Single-phase or DC	Monofásico ou CC
 Size of the drawing	Tamanho do desenho

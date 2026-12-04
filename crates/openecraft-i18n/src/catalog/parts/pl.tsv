@@ -83,6 +83,9 @@ Check flap	Klapa zwrotna
 Chimney	Komin
 Choose logo…	Wybierz logo…
 Closed	Zamknięta
+Cloudflare Access did not issue a token ({})	Cloudflare Access nie wydał tokenu ({})
+Cloudflare Access did not register OpenECraft ({})	Cloudflare Access nie zarejestrował OpenECraft ({})
+Cloudflare Access refused the sign-in: {}	Cloudflare Access odrzucił logowanie: {}
 Compact	Kompaktuj
 Compact database	Kompaktuj bazę danych
 Compact database…	Kompaktuj bazę danych…
@@ -482,11 +485,13 @@ Sign out everywhere	Wyloguj wszędzie
 Sign out {} on all devices?	Wylogować {} na wszystkich urządzeniach?
 Sign-in needed to read	Odczyt wymaga zalogowania
 Sign-in needed to view	Przeglądanie wymaga zalogowania
+Sign-in with Cloudflare Access is not available on this system	Logowanie przez Cloudflare Access nie jest dostępne w tym systemie
 Signal device	Urządzenie sygnalizacyjne
 Signal device, acoustic	Urządzenie sygnalizacyjne, akustyczne
 Signal device, optical	Urządzenie sygnalizacyjne, optyczne
 Signature	Podpis
 Signed in	Zalogowani
+Signed in with Cloudflare Access. You can close this window and go back to OpenECraft.	Zalogowano przez Cloudflare Access. Możesz zamknąć to okno i wrócić do OpenECraft.
 Silencers	Tłumiki
 Silo	Silos
 Single-phase motor	Silnik jednofazowy
@@ -528,6 +533,8 @@ The ZIP archive is no enclosure package: it has no bill of materials (bill-of-ma
 The access settings would leave nobody who manages users	Przy tych ustawieniach dostępu nikt nie mógłby zarządzać użytkownikami
 The access token is only needed for changes; it is not stored.	Token dostępu jest potrzebny tylko do wprowadzania zmian; nie jest zapisywany.
 The address must start with ldap:// or ldaps://	Adres musi zaczynać się od ldap:// lub ldaps://
+The answer does not belong to this sign-in	Odpowiedź nie należy do tego logowania
+The answer of the sign-in has no code	Odpowiedź logowania nie zawiera kodu
 The bill of materials of the enclosure package lists no parts	Zestawienie materiałów pakietu obudowy nie zawiera artykułów
 The catalogs with their manufacturer, version and description.	Katalogi wraz z producentem, wersją i opisem.
 The checksum of {} does not match: the download is damaged	Suma kontrolna {} się nie zgadza: pobrany plik jest uszkodzony
@@ -553,9 +560,15 @@ The roles given here apply to this project; deny takes the rights of the role aw
 The roles, the grants, the groups and the access without sign-in, with the version of the server. Restoring replaces the roles and grants and adds the groups; the directories stay as set up on the server.	Role, przydziały, grupy i dostęp bez logowania, z wersją serwera. Przywrócenie zastępuje role i przydziały oraz dodaje grupy; usługi katalogowe pozostają, jak skonfigurowano na serwerze.
 The server cannot be reached	Serwer jest nieosiągalny
 The server keeps the last {} ended sessions.	Serwer przechowuje ostatnie zakończone sesje, maksymalnie {}.
+The server offers no sign-in with Cloudflare Access ({})	Serwer nie oferuje logowania przez Cloudflare Access ({})
 The server records who changed a part and when (the history of the part).	Serwer rejestruje, kto i kiedy zmienił artykuł (historia artykułu).
 The server records who works on which project and when: the open sessions, the locked pages and the latest ended sessions with their saves. The other users of a project see who has locked a page; administrators see the sessions.	Serwer rejestruje, kto i kiedy pracuje nad którym projektem: otwarte sesje, zablokowane strony oraz ostatnie zakończone sesje wraz z ich zapisami. Pozostali użytkownicy projektu widzą, kto zablokował stronę; administratorzy widzą sesje.
 The server sent no text	Serwer nie wysłał tekstu
+The sign-in in the web browser was not finished in time	Logowanie w przeglądarce nie zostało ukończone na czas
+The sign-in server of Cloudflare Access does not register clients	Serwer logowania Cloudflare Access nie rejestruje klientów
+The sign-in server of Cloudflare Access does not support PKCE (S256)	Serwer logowania Cloudflare Access nie obsługuje PKCE (S256)
+The sign-in server of Cloudflare Access names an address that is not https: {}	Serwer logowania Cloudflare Access podaje adres, który nie jest https: {}
+The sign-in with Cloudflare Access cannot be saved for this server	Nie można zapisać logowania przez Cloudflare Access dla tego serwera
 The test failed	Test nie powiódł się
 The test succeeded	Test powiódł się
 The upload is finished	Przekazywanie zostało zakończone

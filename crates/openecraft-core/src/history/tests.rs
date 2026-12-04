@@ -127,3 +127,22 @@ fn undo_inside_a_group_starts_a_new_step() {
     h.undo(&mut prj);
     assert_eq!(prj.info.name, initial);
 }
+
+#[test]
+fn an_amended_change_is_undone_with_the_step_before() {
+    let mut prj = Project::default();
+    let mut h = History::new(&prj);
+    let saved = h.state();
+    prj.info.name = "A".into();
+    h.track(&prj, true);
+    let rev = h.rev;
+    prj.info.description = "follows from A".into();
+    h.amend(&prj);
+    assert_eq!(h.undo_steps(), 1, "no step of its own");
+    assert!(h.rev > rev && h.state() != saved);
+    assert!(!h.track(&prj, true), "nothing left to commit");
+    h.undo(&mut prj);
+    assert_eq!(prj.info, Project::default().info, "the change and what followed from it");
+    h.redo(&mut prj);
+    assert_eq!(prj.info.description, "follows from A");
+}

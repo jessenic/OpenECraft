@@ -6,7 +6,7 @@
 
 use super::*;
 use openecraft_parts::FnKind;
-use std::collections::HashMap;
+use std::collections::{HashMap, HashSet};
 use Anchor::*;
 use Category as C;
 use FnKind as K;
@@ -348,6 +348,8 @@ struct Lib<'a> {
     v: &'a mut Vec<SymbolDef>,
     b: B,
     kinds: HashMap<&'static str, FnKind>,
+    /// Hand-operated switches that stay in their position.
+    latching: HashSet<&'static str>,
 }
 
 impl Lib<'_> {
@@ -361,6 +363,13 @@ impl Lib<'_> {
 }
 
 static KINDS: OnceLock<HashMap<&'static str, FnKind>> = OnceLock::new();
+static LATCHING: OnceLock<HashSet<&'static str>> = OnceLock::new();
+
+/// A switch of this library with a detent: it stays where it was put.
+pub fn latching(key: &str) -> bool {
+    library();
+    LATCHING.get().is_some_and(|l| l.contains(key))
+}
 
 /// Function kind of a symbol of this library.
 pub fn kind(key: &str) -> Option<FnKind> {
@@ -449,7 +458,7 @@ fn positions(b: &mut B, actuated: &[bool]) {
 }
 
 pub(super) fn add(v: &mut Vec<SymbolDef>) {
-    let mut lib = Lib { v, b: B::new(), kinds: HashMap::new() };
+    let mut lib = Lib { v, b: B::new(), kinds: HashMap::new(), latching: HashSet::new() };
     coils(&mut lib);
     contacts(&mut lib);
     switches(&mut lib);
@@ -459,6 +468,7 @@ pub(super) fn add(v: &mut Vec<SymbolDef>) {
     measuring(&mut lib);
     power(&mut lib);
     let _ = KINDS.set(lib.kinds);
+    let _ = LATCHING.set(lib.latching);
 }
 
 fn coils(lib: &mut Lib) {
@@ -673,6 +683,9 @@ fn switches(lib: &mut Lib) {
     for &(key, name, nc, op, latch, letter, kind) in SWITCHES {
         let bx = lib.b.contact(nc);
         lib.b.op(bx, op, latch);
+        if latch {
+            lib.latching.insert(key);
+        }
         if nc {
             lib.b.pins2("11", "12");
         } else {
@@ -691,6 +704,9 @@ fn switches(lib: &mut Lib) {
     ] {
         let bx = lib.b.contact(nc);
         lib.b.op(bx, Op::Turn, latch);
+        if latch {
+            lib.latching.insert(key);
+        }
         positions(&mut lib.b, &actuated);
         let (a, b, kind) = if nc { ("11", "12", K::SwitchNc) } else { ("13", "14", K::SwitchNo) };
         lib.b.pins2(a, b);
@@ -698,6 +714,7 @@ fn switches(lib: &mut Lib) {
     }
     // Three positions: per position a detent (latching) or a return mark.
     for &(key, name, nc, latch, actuated) in SELECTORS3 {
+        lib.latching.insert(key);
         let bx = lib.b.contact(nc);
         lib.b.dl(bx, 0.0, -11.0, 0.0).turn_at(-11.0);
         for (i, l) in latch.iter().enumerate() {

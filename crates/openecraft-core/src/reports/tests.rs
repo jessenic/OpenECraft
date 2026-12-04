@@ -380,3 +380,215 @@ fn the_drilling_pattern_lists_every_hole_and_cutout_from_the_bottom_left() {
     assert!(t.rows.iter().any(|r| r[5] == "Ø4.2" && r[6] == "M5" && r[7] == crate::panel::Fastening::Tapped.title()));
     assert!(crate::reports::builtin().iter().any(|r| r.name == "drilling_pattern"));
 }
+
+/// Board +UV1: main switch -Q0, surge protective device -F9 (type 2), residual
+/// current device -Q1 (40 A, 30 mA) feeding -F1 (B16, a socket outlet through cable -W1),
+/// the spare -F2 and the arc fault detection device -F4, and a staircase timer -K1
+/// shown by its property; board +UV2 with -F3 (hidden by its property) and the RCBO -F5
+/// straight from L1; a switch -Q9 of a room on the mains.
+fn boards() -> crate::testkit::Kit {
+    use crate::parts::FnKind;
+    let mut k = crate::testkit::Kit::new();
+    let l1 = k.sym("pot_l1", 100.0, 20.0, "", "L1");
+    let q0 = k.sym("disc3", 40.0, 60.0, "+UV1-Q0", "");
+    let f9 = k.sym("spd", 70.0, 60.0, "+UV1-F9", "");
+    let q1 = k.sym("rcd4", 100.0, 40.0, "+UV1-Q1", "");
+    let f1 = k.sym("cb1", 100.0, 80.0, "+UV1-F1", "");
+    let f2 = k.sym("cb1", 140.0, 80.0, "+UV1-F2", "");
+    let f4 = k.sym("cb1", 180.0, 80.0, "+UV1-F4", "");
+    k.sym("coil", 220.0, 80.0, "+UV1-K1", "");
+    let x1 = k.sym("socket", 100.0, 140.0, "+R1-XD1", "");
+    let f3 = k.sym("cb1", 300.0, 40.0, "+UV2-F3", "");
+    let f5 = k.sym("cb1", 340.0, 40.0, "+UV2-F5", "");
+    let q9 = k.sym("disc3", 400.0, 60.0, "+R1-Q9", "");
+    for (sym, pin) in [(q0, "1"), (f9, "L"), (q1, "1"), (f3, "1"), (f5, "1"), (q9, "1")] {
+        k.wire((l1, ""), (sym, pin));
+    }
+    for f in [f1, f2, f4] {
+        k.wire((q1, "2"), (f, "1"));
+    }
+    let socket = k.prj.symbol("socket").unwrap().pins[0].label.to_string();
+    k.core((f1, "2"), (x1, &socket), "+UV1-W1", "1");
+    k.cable("+UV1-W1", "1 2 3", "1.5 mm\u{b2}", 12.0);
+    k.prj.cables.last_mut().unwrap().cable_type = "NYM-J 3x1.5".into();
+    // A second socket outlet behind the first: its cable does not leave the board.
+    let x2 = k.sym("socket", 60.0, 180.0, "+R1-XD2", "");
+    k.core((x1, &socket), (x2, &socket), "+R1-W2", "1");
+    k.cable("+R1-W2", "1 2 3", "1.5 mm\u{b2}", 4.0);
+    k.part("+UV1-Q1", FnKind::ResidualCurrent, "1 3 5 N 2 4 6 N'", |p| {
+        p.current = "40 A".into();
+        p.tech_data = "Rated residual current: 30 mA".into();
+    });
+    for t in ["+UV1-F1", "+UV1-F2", "+UV2-F3", "+UV2-F5"] {
+        k.part(t, FnKind::Breaker1, "1 2", |p| p.current = "16 A".into());
+    }
+    // The AFDD: a breaker whose part says it detects arc faults.
+    k.part("+UV1-F4", FnKind::Breaker1, "1 2", |p| {
+        p.current = "16 A".into();
+        p.tech_data = "Arc fault detection: yes".into();
+    });
+    k.part("+UV1-K1", FnKind::Coil, "A1 A2", |_| {});
+    // The RCBO: a breaker with a residual current function.
+    let rcbo = k.prj.parts.iter_mut().find(|p| p.number.contains("UV2-F5")).unwrap();
+    rcbo.functions.push(crate::parts::FunctionTemplate::new(FnKind::ResidualCurrent, "1 2"));
+    let device = |t: &str| crate::properties::Object::Device(t.into());
+    crate::properties::set(&mut k.prj, &device("+UV1-F9"), "device.spd_type", "Type 2").unwrap();
+    crate::properties::set(&mut k.prj, &device("+UV1-K1"), "device.board_overview", "Show").unwrap();
+    crate::properties::set(&mut k.prj, &device("+UV2-F3"), "device.board_overview", "Hide").unwrap();
+    let page = &mut k.prj.pages[0];
+    page.symbols.iter_mut().find(|s| s.tag == "+UV1-F1").unwrap().function_text = "Kitchen sockets".into();
+    k
+}
+
+#[test]
+fn board_overview_lists_the_devices_of_each_board() {
+    let k = boards();
+    let an = Analysis::checked(&k.prj);
+    let t = an.report(&k.prj, ReportKind::BoardOverview).unwrap();
+    assert!(t.rows.iter().all(|r| r.len() == t.headers.len()));
+    let devices: Vec<(&str, &str)> = t.rows.iter().map(|r| (r[0].as_str(), r[1].as_str())).collect();
+    assert_eq!(
+        devices,
+        [("+UV1", "+UV1-Q0"), ("+UV1", "+UV1-F9"), ("+UV1", "+UV1-Q1"), ("+UV1", "+UV1-F1"), ("+UV1", "+UV1-F2"), ("+UV1", "+UV1-F4"), ("+UV1", "+UV1-K1"), ("+UV2", "+UV2-F5")]
+    );
+    let row = |tag: &str| t.rows.iter().find(|r| r[1] == tag).unwrap();
+    let kind = |tag: &str| row(tag)[2].clone();
+    assert_eq!(kind("+UV1-Q0"), "Main switch");
+    assert_eq!(kind("+UV1-F9"), "Surge protective device");
+    assert_eq!(kind("+UV1-Q1"), "Residual current device");
+    assert_eq!(kind("+UV1-F1"), "Circuit breaker");
+    assert_eq!(kind("+UV1-F4"), "Arc fault detection device");
+    assert_eq!(kind("+UV1-K1"), "Coil");
+    assert_eq!(kind("+UV2-F5"), "RCBO");
+    assert_eq!(row("+UV1-Q1")[3], "40 A RCD 30 mA");
+    assert_eq!(row("+UV1-F9")[3], "Type 2");
+    let f1 = row("+UV1-F1");
+    assert!(f1[3].ends_with("16 A"), "{f1:?}");
+    assert_eq!((f1[4].as_str(), f1[5].as_str(), f1[6].as_str()), ("L1", "+UV1-Q1", "Kitchen sockets"));
+    assert_eq!(f1[8], "+UV1-W1 NYM-J 3x1.5", "only the cable leaving the board");
+    assert!(!f1[9].is_empty(), "where it is drawn");
+    // The spare breaker and the one without residual current device.
+    assert_eq!(row("+UV1-F2")[6], "Spare");
+    assert_eq!(row("+UV2-F5")[5], "");
+    assert!(t.targets.iter().all(|t| t.is_some()), "every row jumps to its device");
+    // Found by the words of practice.
+    assert!(keywords(ReportKind::BoardOverview).contains(&"Panel schedule"));
+}
+
+/// The part says what the board overview shows: its tech data `Arc fault detection: yes`
+/// (or its description for parts without it) and `Distribution board overview: Show |
+/// Hide`, which the device property overrides.
+#[test]
+fn board_overview_takes_afdd_and_listing_from_the_part() {
+    let mut k = boards();
+    let f1 = k.prj.parts.iter_mut().find(|p| p.number.contains("UV1-F1")).unwrap();
+    f1.description = "AFDD with circuit breaker".into();
+    // A protective device its part leaves out.
+    let f2 = k.prj.parts.iter_mut().find(|p| p.number.contains("UV1-F2")).unwrap();
+    f2.tech_data = format!("{}: Hide", crate::reports::electrical_reports::BOARD_OVERVIEW_DATA);
+    let t = Analysis::checked(&k.prj).report(&k.prj, ReportKind::BoardOverview).unwrap();
+    assert_eq!(t.rows.iter().find(|r| r[1] == "+UV1-F1").unwrap()[2], "Arc fault detection device", "named in the description");
+    assert!(!t.rows.iter().any(|r| r[1] == "+UV1-F2"), "hidden by its part");
+    // The device property wins over the part.
+    crate::properties::set(&mut k.prj, &crate::properties::Object::Device("+UV1-F2".into()), "device.board_overview", "Show").unwrap();
+    let t = Analysis::checked(&k.prj).report(&k.prj, ReportKind::BoardOverview).unwrap();
+    assert_eq!(t.rows.iter().find(|r| r[1] == "+UV1-F2").unwrap()[2], "Circuit breaker", "shown by the device, no AFDD");
+    // `Arc fault detection: no` wins over the description.
+    let f1 = k.prj.parts.iter_mut().find(|p| p.number.contains("UV1-F1")).unwrap();
+    f1.tech_data = "Arc fault detection: no".into();
+    let t = Analysis::checked(&k.prj).report(&k.prj, ReportKind::BoardOverview).unwrap();
+    assert_eq!(t.rows.iter().find(|r| r[1] == "+UV1-F1").unwrap()[2], "Circuit breaker");
+}
+
+/// The board of a protective device is the cabinet it is placed in.
+#[test]
+fn board_overview_takes_the_board_from_the_layout() {
+    let prj = crate::sample::example("electrical_room").unwrap();
+    let an = Analysis::checked(&prj);
+    let t = an.report(&prj, ReportKind::BoardOverview).unwrap();
+    assert!(!t.rows.is_empty());
+    for r in &t.rows {
+        if let Some(ei) = crate::installation::board_of(&prj, &r[1]) {
+            assert_eq!(r[0], prj.layout.enclosures[ei].name, "{r:?}");
+        }
+    }
+    assert!(t.rows.iter().any(|r| crate::installation::board_of(&prj, &r[1]).is_some()), "{:?}", t.rows);
+}
+
+/// Only the cables leaving the board: not those between the devices of the rooms.
+#[test]
+fn board_overview_names_the_cables_leaving_the_board() {
+    use crate::installation::{Circuit, Kind, Leg, SchematicDevice};
+    let leg = |from: &str, to: &str, cable: &str| Leg { from: from.into(), to: to.into(), cable: cable.into(), cable_type: "NYM-J 3x1.5".into(), mm2: 1.5, length: None, routed: false };
+    let device = |tag: &str| SchematicDevice { tag: tag.into(), kind: Kind::Socket, text: String::new(), part: None, placed: None };
+    let c = Circuit {
+        breaker: "-F1".into(),
+        text: String::new(),
+        rated: 16.0,
+        characteristic: "B".into(),
+        three_phase: false,
+        board: None,
+        devices: vec![device("-XD1"), device("-XD2")],
+        legs: vec![leg("-X1", "-XD1", "-W1"), leg("-XD1", "-XD2", "-W2")],
+        page: None,
+    };
+    let prj = Project::default();
+    assert_eq!(electrical_reports::outgoing_cables(&prj, &[], "-F1", Some(&c)), ["-W1 NYM-J 3x1.5"]);
+}
+
+/// The devices below the residual current device they are fed from, and what a breaker
+/// without function text feeds.
+#[test]
+fn board_overview_is_a_tree_with_the_texts_of_what_is_fed() {
+    let mut k = boards();
+    k.prj.pages[0].symbols.iter_mut().find(|s| s.tag == "+UV1-F1").unwrap().function_text.clear();
+    let an = Analysis::checked(&k.prj);
+    let t = an.report(&k.prj, ReportKind::BoardOverview).unwrap();
+    assert_eq!(t.tree_column, Some(1));
+    let depth = |tag: &str| t.depth[t.rows.iter().position(|r| r[1] == tag).unwrap()];
+    assert_eq!((depth("+UV1-Q1"), depth("+UV1-F1"), depth("+UV1-F2"), depth("+UV1-F4")), (0, 1, 1, 1));
+    assert_eq!((depth("+UV1-Q0"), depth("+UV2-F5")), (0, 0));
+    let f1 = t.rows.iter().find(|r| r[1] == "+UV1-F1").unwrap();
+    assert_eq!(f1[6], "Socket outlet: +R1-XD1, +R1-XD2", "{f1:?}");
+    assert_eq!(electrical_reports::tag_ranges(&["-XD1", "-XD2", "-XD3", "-XD5", "-XD6", "-E1"]), "-XD1 – -XD3, -XD5, -XD6, -E1");
+    // As a page shows it: the tags shortened, the tree only when asked for.
+    let view = crate::model::report_blocks::ReportView { tree: true, tag_parts: Some(TagParts { product: true, ..TagParts::NONE }), ..Default::default() };
+    let shown = crate::report_blocks::view_table(&t, &view);
+    let row = |tag: &str| shown.rows[t.rows.iter().position(|r| r[1] == tag).unwrap()].clone();
+    assert_eq!(row("+UV1-F1")[1], "-F1");
+    assert_eq!(row("+UV1-F1")[5], "-Q1", "the residual current device column is shortened too");
+    assert_eq!(shown.depth, t.depth);
+    assert!(crate::report_blocks::view_table(&t, &Default::default()).tree_column.is_none(), "no tree unless asked for");
+    assert_eq!(row("+UV1-Q1")[0], "+UV1", "the board column is no tag column");
+}
+
+/// A switch on the mains with the location of a board but placed in a room (a light
+/// switch beside the board) is none of the board.
+#[test]
+fn board_overview_leaves_out_switches_of_rooms() {
+    use crate::parts::FnKind;
+    let mut k = boards();
+    let q = k.sym("disc3", 440.0, 60.0, "+UV1-Q8", "");
+    let l1 = k.prj.pages[0].symbols.iter().find(|s| s.label == "L1").unwrap().id;
+    k.wire((l1, ""), (q, "1"));
+    k.part("+UV1-Q8", FnKind::Disconnector3, "1 3 5 2 4 6", |_| {});
+    let an = Analysis::checked(&k.prj);
+    assert!(an.report(&k.prj, ReportKind::BoardOverview).unwrap().rows.iter().any(|r| r[1] == "+UV1-Q8"), "not placed: of the board of its location");
+    let room = crate::panel::buildings::add_room(&mut k.prj, "+R1", None).unwrap();
+    crate::panel::place_device_on(&mut k.prj, room, "+UV1-Q8", crate::geom::p(200.0, 200.0), crate::panel::Face::Wall(0)).unwrap();
+    let an = Analysis::checked(&k.prj);
+    assert!(!an.report(&k.prj, ReportKind::BoardOverview).unwrap().rows.iter().any(|r| r[1] == "+UV1-Q8"));
+}
+
+/// An L terminal behind a circuit breaker has no named potential: the terminal diagram
+/// takes its conductor from the pole of the breaker it is wired to (review R13).
+#[test]
+fn terminals_behind_a_breaker_name_their_outer_conductor() {
+    let mut k = boards();
+    let x = k.sym("term", 140.0, 120.0, "+UV1-X1", "1");
+    let f2 = k.prj.pages[0].symbols.iter().find(|s| s.tag == "+UV1-F2").unwrap().id;
+    k.wire((f2, "2"), (x, ""));
+    let t = Analysis::checked(&k.prj).report(&k.prj, ReportKind::TerminalDiagram).unwrap();
+    let row = t.rows.iter().find(|r| r[0] == "+UV1-X1" && r[1] == "1").expect("terminal row");
+    assert_eq!(row[10], "L1", "{row:?}");
+}

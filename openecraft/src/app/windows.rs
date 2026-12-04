@@ -138,6 +138,7 @@ impl App {
         });
         if cancel {
             self.shutdown = None;
+            self.shell.discarded = false;
             self.updater.restart = false;
         } else if complete && !credentials_busy {
             self.closing = true;
@@ -151,13 +152,14 @@ impl App {
         self.reconnect_window(ctx);
         self.server_project_window(ctx);
         self.delete_page_window(ctx);
+        self.pick_folder_window(ctx);
         self.remove_layout_window(ctx);
         self.export_form_window(ctx);
         self.import_form_window(ctx);
         self.save_layout_window(ctx);
         self.project_properties_window(ctx);
         self.parts_management_and_part_selection_window(ctx);
-        self.page_properties_window(ctx);
+        self.page_properties_request();
         self.section_properties_window(ctx);
         self.whats_new_window(ctx);
         self.template_windows(ctx);
@@ -242,6 +244,35 @@ impl App {
             }
             Some(None) => self.discard.cancel(),
             None => {}
+        }
+    }
+
+    /// Asks for the folder of a split project whose index was picked in the browser
+    /// (a picker opens only on a click).
+    fn pick_folder_window(&mut self, ctx: &egui::Context) {
+        let Some((index, start)) = self.pick_folder.clone() else { return };
+        let mut answer = None;
+        egui::Modal::new(egui::Id::unique("pick_project_folder")).show(ctx, |ui| {
+            ui.set_width(380.0);
+            ui.label(tr_fmt!("{} belongs to a split project, a folder of files. Choose that folder to open the project; the browser asks to read its files.", crate::io::short_name(&index)));
+            ui.add_space(8.0);
+            ui.horizontal(|ui| {
+                if ui.button(tr("Choose folder…")).clicked() {
+                    answer = Some(true);
+                }
+                if ui.button(tr("Cancel")).clicked() || ui.input(|i| i.key_pressed(egui::Key::Escape)) {
+                    answer = Some(false);
+                }
+            });
+        });
+        if let Some(choose) = answer {
+            self.pick_folder = None;
+            if choose {
+                let name = index.clone();
+                self.io.open_folder(ctx, crate::io::Purpose::Project, &index, start, move |paths| crate::io::folder_files(&name, paths));
+            }
+            // The picker took the folder to start at already.
+            self.release_handles();
         }
     }
 
@@ -483,15 +514,28 @@ impl App {
         self.parts_actions(&ctx, actions);
     }
 
-    /// Page properties.
-    pub(super) fn page_properties_window(&mut self, ctx: &egui::Context) {
-    if let Some(pi) = self.page_props {
-        let (window, esc) = self.dialogs.window(ctx, tr("Page properties"), "page_properties", None);
-        let mut open = !esc;
+    /// Page properties asked for a page (navigator, page tabs, properties): that page
+    /// is opened and the pane shows it.
+    pub(super) fn page_properties_request(&mut self) {
+        if let Some(pi) = self.page_props.take() {
+            if pi != self.session.page {
+                self.goto(pi, 0);
+            }
+            self.show_pane(Pane::Tool(ToolPane::PageProperties));
+        }
+    }
+
+    /// Page properties of the current page, as a tab beside the properties at the right:
+    /// choosing another page shows its properties.
+    pub(super) fn page_properties_pane(&mut self, ui: &mut egui::Ui) {
+    let ctx = &ui.ctx().clone();
+    {
+        let pi = self.session.page;
         let mut apply_structure = None;
         let mut apply_code = None;
         let mut document_action = None;
         let mut move_to = None;
+        let (report_info, mut report_action) = (report_page_ui::report_info(&self.session.prj, &self.session.analysis, pi), None);
         if pi < self.session.prj.pages.len() {
             let tb_names = openecraft_core::forms::names(&self.session.prj);
             let frame_names = openecraft_core::frame::names(&self.session.prj);
@@ -501,7 +545,7 @@ impl App {
             let reports = self.report_list("");
             let levels: Vec<(u64, String)> = self.session.prj.layout.buildings.iter().flat_map(|b| b.levels.iter().map(move |l| (l.id, format!("{} {}", b.name, l.name)))).collect();
             let sections = (!self.session.prj.sections.is_empty()).then(|| (self.section_choices(), openecraft_core::sections::of_page(&self.session.prj, pi)));
-            window.open(&mut open).resizable(false).show(ctx, |ui| {
+            egui::ScrollArea::vertical().id_salt("page_properties").show(ui, |ui| {
                 let pg = &mut self.session.prj.pages[pi];
                 egui::Grid::new("pgprops").num_columns(2).show(ui, |ui| {
                     ui.label(tr("Page name / number"));
@@ -572,6 +616,7 @@ impl App {
                 if let PageKind::InstallationPlan(level) = pg.kind {
                     plan_page_options(ui, pg, &self.session.prj.layout, level);
                 }
+                report_action = report_info.as_ref().and_then(|info| report_page_ui::report_page_options(ui, pg, info)).or(report_action.take());
                 if pg.kind == PageKind::Document {
                     ui.horizontal(|ui| {
                         match &pg.document {
@@ -604,8 +649,6 @@ impl App {
                 apply_structure = page_structure_ui(ui, pg, pi, &page_aspects, &structure_entries);
                 apply_code = page_aspects_ui(ui, pg, pi, &structures);
             });
-        } else {
-            open = false;
         }
         match document_action {
             Some(true) => {
@@ -627,8 +670,8 @@ impl App {
         if let Some(id) = move_to {
             self.section_action(ctx, sections_ui::SectionAction::MovePage(pi, id));
         }
-        if !open {
-            self.page_props = None;
+        if let Err(e) = report_page_ui::follow_page(&mut self.session.prj, &self.session.analysis, pi, report_action) {
+            self.notify_error(ctx, e);
         }
     }
 

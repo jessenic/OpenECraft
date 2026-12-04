@@ -123,6 +123,29 @@ devices get them as they get the built-in ones, from the class set for them (pro
 `device.letter_class`), from a user symbol or from the product group of their part; the
 check reports a device of a class the project does not know.
 
+A **device model** tells the simulation what a placed symbol is in the circuit: the
+paths between its connection points (contacts, loads, sources) and what moves its
+device. It is a function from the placed symbol to its `Shape`, `None` for a symbol it
+does not know:
+
+```rust
+use openecraft_api::DeviceModel;
+use openecraft_core::parts::FnKind;
+use openecraft_core::simulation::{Drive, Path, Shape};
+
+reg.device_model(DeviceModel::new("beacons", "Beacons of company X", |_, symbol, _| {
+    let lamp = Shape::new(FnKind::Signal, vec![Path::Load { a: 0, b: 1 }], Drive::None);
+    (symbol.sym == "x_beacon").then(|| Shape { power: Some(12.0), voltage: Some(24.0), ..lamp })
+}));
+```
+
+The simulation asks the model registered last first, so a plugin can replace what a
+built-in model makes of a symbol (plugin `simulation`: `contacts`, `switches`,
+`protective_devices`, `loads`, `sources`, `passing_devices`). `power` (W) and `voltage`
+(V) stand in where the project has no data of the device. The command `simulate`, the
+check *Simulation scenarios*, the reports of the simulation and the tool
+`simulation_step` build the circuit with the models of all enabled plugins.
+
 ## External plugins
 
 An external plugin is a program in any language in a folder of its own:
@@ -164,12 +187,13 @@ Requests also include `project_features`, an array advertising model support in 
 running host (`PROJECT_FEATURES` in `openecraft-api`); each is described with the data
 it concerns, for example `directional_pin_contacts`, `explicit_wire_junctions`,
 `directed_junction_paths`, `fluid_port_roles`, `wire_hide_labels` and
-`scoped_connections`. Importers can require features before returning a changed
+`scoped_connections`; with `simulation_scenarios` the project keeps the scenarios of the
+simulation (`simulation.scenarios`). Importers can require features before returning a changed
 project; using a separate updated CLI does not give an older editor these features.
 
 | Request | Answer |
 | --- | --- |
-| `{"method": "describe"}` | `{"commands": [{"name", "help", "params": [{"name", "kind", "required", "help"}], "effect"}], "checks": [{"name", "title"}], "reports": [{"name", "title", "keywords": ["…"]}], "exporters": [{"name", "title", "extension", "params"}], "importers": [{"name", "title", "extensions": ["…"], "params", "notes"}], "letter_schemes": [{"name", "title", "description", "codes": {"<class>": "QA\|FC"}, "classes": {"<class>": "<title>"}, "one_letter"}], "prompts": [{"name", "title", "help", "params"}]}` (all lists optional, `params` of exporters and `keywords` of reports too; `notes` of an importer is `true` when the plugin answers `import_notes`; letter schemes are data only, no request follows) |
+| `{"method": "describe"}` | `{"commands": [{"name", "help", "params": [{"name", "kind", "required", "help"}], "effect"}], "checks": [{"name", "title"}], "reports": [{"name", "title", "keywords": ["…"]}], "exporters": [{"name", "title", "extension", "params"}], "importers": [{"name", "title", "extensions": ["…"], "params", "notes"}], "letter_schemes": [{"name", "title", "description", "codes": {"<class>": "QA\|FC"}, "classes": {"<class>": "<title>"}, "one_letter"}], "prompts": [{"name", "title", "help", "params"}], "device_models": [{"name", "title", "symbols": ["…"], "kind", "drive", "latching", "paths": [{"type", "a", "b"}], "power", "voltage"}]}` (all lists optional, `params` of exporters and `keywords` of reports too; `notes` of an importer is `true` when the plugin answers `import_notes`; letter schemes are data only, no request follows) |
 | `{"method": "command", "name", "params": {…}, "project": {…}}` | `{"result": <any JSON>, "project": {…}}` – `project` only if the command changed it |
 | `{"method": "check", "name", "project"}` | `{"issues": [{"severity": "error" \| "warning" \| "info", "message", "page": <page index>, "item": <item id>}]}` – `page` / `item` optional; `page` alone points at the page, a page the project does not have at nothing |
 | `{"method": "report", "name", "project"}` | `{"headers": ["…"], "rows": [["…"]], "targets": [{"page": <page index>, "item": <item id>}]}` – `targets` optional, one per row (`null`: none): where the row leads, a link on the report page and in the PDF; `item` optional, a page the project does not have leads nowhere |
@@ -180,6 +204,19 @@ project; using a separate updated CLI does not give an older editor these featur
 
 Parameter kinds: `str`, `int`, `num`, `bool`, `ids` (list of item ids), `points`
 (list of `[x, y]` in mm), `object` (JSON object). `required` defaults to `true`.
+
+A device model of `device_models` is data: the `symbols` (keys) it stands for, the
+`kind` of function as in the parts (`Coil`, `Signal`, `No`, …), the `drive` (`none`,
+`hand`, `sensor`, `overload`, `protection` or `coil`: its loads are the coil that moves
+the device), `latching` for a device operated by hand that stays where it was put, and
+the `paths` between connection points, each given by its index or its designation:
+`{"type": "pole", "a": "13", "b": "14", "closes": true}` (a contact, closed while the
+device is on, with `"closes": false` while it is off), `{"type": "link", "a", "b"}`
+(always conducting), `{"type": "load", "a", "b"}`, `{"type": "source", "plus",
+"minus"}` and `{"type": "diode", "anode", "cathode"}` (conducting from the anode to
+the cathode only). `power` (W) and `voltage` (V) are taken where the project has no
+data of the device. A symbol whose connection points the model does not find is left to the other
+models; no request follows.
 
 A command that answers with an error leaves the project unchanged, also in the editor
 and the MCP server.

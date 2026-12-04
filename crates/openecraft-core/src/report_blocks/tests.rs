@@ -67,6 +67,8 @@ fn blocks_generate_one_page_set_per_group_and_replace_them() {
     assert_eq!(pages.len(), 2);
     assert_eq!(prj.pages.len(), before + 2);
     let names: Vec<String> = pages.iter().map(|&i| prj.pages[i].name.clone()).collect();
+    // The page after the first is named after it.
+    assert_eq!(names[1], format!("{}.1", names[0]));
     assert_eq!(prj.pages[pages[0]].function, "A1");
     let an = Analysis::checked(&prj);
     let first = page_table(&prj, &an, pages[0]).unwrap();
@@ -212,6 +214,7 @@ fn totals_sum_numbers_with_their_unit() {
         widths: vec![1.0; 3],
         rows: vec![vec!["-W1".into(), "1.5 m".into(), "x".into()], vec!["-W2".into(), "2,25 m".into(), "".into()], vec!["-W3".into(), "".into(), "".into()]],
         targets: vec![None; 3],
+        ..Default::default()
     };
     let totals = total_row(&table, &[0, 1, 2], &[0, 1, 2], &["Length".into()]);
     assert_eq!(totals, vec!["Total", "3.75 m", ""]);
@@ -244,4 +247,201 @@ fn frozen_tables_keep_where_their_rows_lead() {
     let mut target = Project::default();
     output_to_project(&prj, &Analysis::default(), &[prj.pages.len() - 1], &mut target).unwrap();
     assert!(target.pages[1].report.as_ref().and_then(|r| r.frozen.as_ref()).is_some_and(|f| f.links.is_empty()));
+}
+
+/// A report page added on its own.
+fn report_page(prj: &mut Project, kind: ReportKind) -> usize {
+    let id = prj.new_id();
+    let page = Page::new(id, "R1", "", PageKind::Report(kind.into()));
+    prj.pages.push(page);
+    prj.pages.len() - 1
+}
+
+#[test]
+fn a_page_shows_some_groups_and_columns() {
+    let mut prj = demo_project();
+    let pi = report_page(&mut prj, ReportKind::DeviceList);
+    let an = Analysis::checked(&prj);
+    let table = an.report(&prj, ReportKind::DeviceList).unwrap();
+    let all = page_table(&prj, &an, pi).unwrap();
+    let names = groups(&table, 0);
+    assert!(names.len() > 2, "{names:?}");
+    let hide = table.header_keys()[1].to_string();
+    let part = prj.pages[pi].report.get_or_insert_with(Default::default);
+    part.groups = format!("{}, {}", names[0], names[2]);
+    part.view.hidden = vec![hide.clone()];
+    let t = page_table(&prj, &an, pi).unwrap();
+    assert!(!t.rows.is_empty());
+    assert!(t.rows.iter().all(|r| r[0] == names[0] || r[0] == names[2]), "{:?}", t.rows);
+    assert_eq!(t.headers.len() + 1, all.headers.len());
+    assert!(!t.headers.contains(&hide));
+}
+
+/// A page draws the terminal diagram graphically or as a table, as it says; with
+/// *direct* only the devices wired to each terminal, and a hidden column the graphic can
+/// leave out stays empty there.
+#[test]
+fn the_terminal_diagram_page_chooses_form_targets_and_columns() {
+    let mut prj = demo_project();
+    let data = prj.strips.entry("-X1".into()).or_default();
+    data.jumpers.insert("1".into(), 1);
+    data.jumpers.insert("2".into(), 1);
+    let pi = report_page(&mut prj, ReportKind::TerminalDiagram);
+    let an = Analysis::checked(&prj);
+    let view = &mut prj.pages[pi].report.get_or_insert_with(Default::default).view;
+    view.graphic = Some(true);
+    view.potential = true;
+    view.hidden = vec!["Potential".into(), "Function text".into()];
+    let t = page_table(&prj, &an, pi).unwrap();
+    assert!(t.graphic);
+    let all = an.report(&prj, ReportKind::TerminalDiagram).unwrap();
+    assert_eq!(t.headers.len(), all.headers.len(), "the graphic keeps every column");
+    assert!(t.rows.iter().filter(|r| r[1] != "Plug-in jumper").all(|r| r[6].is_empty()), "the potential left out");
+    assert_eq!(t.headers[6], "", "nor its header");
+    assert!(!t.headers[7].is_empty(), "the location keeps its header");
+    // The row of the jumper keeps its terminals (they stand in the function text column).
+    let jumper = t.rows.iter().find(|r| r[1] == "Plug-in jumper").expect("jumper row");
+    assert!(!jumper[8].is_empty(), "{jumper:?}");
+    // Only the devices wired directly (the default): the external column holds the wired one.
+    prj.pages[pi].report.as_mut().unwrap().view.potential = false;
+    let t = page_table(&prj, &an, pi).unwrap();
+    let one = t.rows.iter().position(|r| r[0] == "-X1" && r[1] == "1").unwrap();
+    let full = all.rows.iter().find(|r| r[0] == "-X1" && r[1] == "1").unwrap();
+    assert_eq!(t.rows[one][4], full[11]);
+    // End brackets and end plates keep their part.
+    let mut kept = 0;
+    for (row, all) in t.rows.iter().zip(&all.rows) {
+        if all[6].is_empty() && all[11].is_empty() && all[12].is_empty() && !all[4].is_empty() {
+            assert_eq!(row[4], all[4], "{row:?}");
+            kept += 1;
+        }
+    }
+    assert!(kept > 0, "an end bracket, end plate or jumper row was checked");
+    prj.pages[pi].report.as_mut().unwrap().view.graphic = Some(false);
+    let t = page_table(&prj, &an, pi).unwrap();
+    assert!(!t.graphic);
+    assert_eq!(t.per_page, ROWS_PER_PAGE);
+    // Reports without a graphical form stay tables.
+    let pi = report_page(&mut prj, ReportKind::DeviceList);
+    prj.pages[pi].report.get_or_insert_with(Default::default).view.graphic = Some(true);
+    assert!(!page_table(&prj, &an, pi).unwrap().graphic);
+}
+
+#[test]
+fn a_page_continues_on_following_pages_that_follow_the_rows() {
+    let mut prj = demo_project();
+    prj.forms.schemes.push(ReportScheme { name: "Short".into(), kind: ReportKind::ConnectionList.into(), form: ReportForm { rows: 3, ..Default::default() } });
+    let pi = report_page(&mut prj, ReportKind::ConnectionList);
+    prj.pages[pi].report.get_or_insert_with(Default::default).scheme = "Short".into();
+    let an = Analysis::checked(&prj);
+    let rows = an.report(&prj, ReportKind::ConnectionList).unwrap().rows.len();
+    assert!(rows > 3);
+    assert!(page_table(&prj, &an, pi).unwrap().more > 0);
+    let name = continue_page(&mut prj, &an, pi, false).unwrap();
+    assert_eq!(name, "R1");
+    let pages = report_pages(&prj, Some("R1"));
+    assert_eq!(pages.len(), rows.div_ceil(3));
+    assert_eq!(prj.pages[pages[0]].name, "R1", "the page keeps its name and place");
+    assert_eq!(pages[0], pi);
+    let an = Analysis::checked(&prj);
+    assert!(page_table(&prj, &an, pages[0]).unwrap().continued);
+    // Fewer rows per page: the block follows with more pages; nothing to do when unchanged.
+    assert_eq!(follow(&mut prj, &an), 0);
+    prj.forms.schemes[0].form.rows = 2;
+    assert_eq!(follow(&mut prj, &an), 1);
+    assert_eq!(report_pages(&prj, Some("R1")).len(), rows.div_ceil(2));
+    assert_eq!(follow(&mut prj, &an), 0);
+    // A page moved elsewhere by the user stays there, with its own view.
+    let pages = report_pages(&prj, Some("R1"));
+    let moved = prj.pages.remove(pages[0]);
+    let moved_name = moved.name.clone();
+    prj.pages.insert(0, moved);
+    prj.pages[0].report.as_mut().unwrap().view.hidden = vec!["Colour".into()];
+    prj.forms.schemes[0].form.rows = 3;
+    assert_eq!(follow(&mut prj, &an), 1);
+    assert_eq!(prj.pages[0].name, moved_name, "the moved page kept its place");
+    assert_eq!(prj.pages[0].report.as_ref().unwrap().view.hidden, ["Colour"], "and its own view");
+    assert_eq!(report_pages(&prj, Some("R1")).len(), rows.div_ceil(3));
+    // Saved with the project.
+    let back = Project::from_json(&prj.to_json()).unwrap();
+    assert!(back.report_blocks.iter().any(|b| b.name == "R1" && b.auto));
+}
+
+/// The targets of a graphic link to their device also when the page shows shortened
+/// tags, unless two devices are shown the same (self-review before the pull request).
+#[test]
+fn shortened_tags_find_the_page_of_their_device() {
+    let mut prj = demo_project();
+    let (pi, ids): (usize, Vec<usize>) = prj.pages.iter().enumerate().filter(|(_, p)| p.kind == PageKind::Schematic).map(|(pi, p)| (pi, p.symbols.iter().enumerate().filter(|(_, s)| !s.tag.is_empty()).map(|(i, _)| i).take(3).collect::<Vec<_>>())).find(|(_, ids)| ids.len() == 3).unwrap();
+    for (&i, tag) in ids.iter().zip(["+A-F91", "+B-F91", "+A-K91"]) {
+        prj.pages[pi].symbols[i].tag = tag.into();
+    }
+    let parts = crate::model::TagParts { product: true, ..crate::model::TagParts::NONE };
+    let pages = tag_pages(&prj, Some(parts));
+    assert_eq!(pages.get("-K91"), Some(&pi));
+    assert_eq!(pages.get("+A-K91"), Some(&pi));
+    assert_eq!(pages.get("-F91"), None, "two devices shown as -F91");
+    assert_eq!(tag_pages(&prj, None).get("-K91"), None);
+}
+
+/// A block of a report the analysis does not know (a plugin's report, read without its
+/// plugins, as by the command line) keeps its pages instead of shrinking to one.
+#[test]
+fn blocks_of_unknown_reports_keep_their_pages() {
+    let mut prj = demo_project();
+    prj.forms.schemes.push(ReportScheme { name: "Short".into(), kind: ReportKind::ConnectionList.into(), form: ReportForm { rows: 3, ..Default::default() } });
+    let pi = report_page(&mut prj, ReportKind::ConnectionList);
+    prj.pages[pi].report.get_or_insert_with(Default::default).scheme = "Short".into();
+    let an = Analysis::checked(&prj);
+    let name = continue_page(&mut prj, &an, pi, false).unwrap();
+    let pages = report_pages(&prj, Some(&name)).len();
+    assert!(pages > 1);
+    let unknown = Analysis::build(&prj);
+    assert!(unknown.report(&prj, ReportKind::ConnectionList).is_none());
+    assert_eq!(follow(&mut prj, &unknown), 0);
+    let i = prj.report_blocks.iter().position(|b| b.name == name).unwrap();
+    assert_eq!(generate(&mut prj, &unknown, i), Ok(pages));
+    assert_eq!(report_pages(&prj, Some(&name)).len(), pages);
+}
+
+/// The groups chosen on a page of a block are the block's: every page shows them, the
+/// next generate keeps them and the block counts the rows the pages show.
+#[test]
+fn groups_of_a_block_page_are_the_blocks() {
+    let mut prj = demo_project();
+    let pi = report_page(&mut prj, ReportKind::ConnectionList);
+    let an = Analysis::checked(&prj);
+    let name = continue_page(&mut prj, &an, pi, false).unwrap();
+    let table = an.report(&prj, ReportKind::ConnectionList).unwrap();
+    let first = groups(&table, 0).into_iter().find(|g| !g.is_empty()).unwrap();
+    set_groups(&mut prj, &an, &name, &first).unwrap();
+    let i = prj.report_blocks.iter().position(|b| b.name == name).unwrap();
+    assert_eq!(prj.report_blocks[i].groups, first);
+    generate(&mut prj, &an, i).unwrap();
+    let pages = report_pages(&prj, Some(&name));
+    assert!(pages.iter().all(|&p| prj.pages[p].report.as_ref().unwrap().groups == first));
+    let rows = table.rows.iter().filter(|r| r[0] == first).count();
+    assert_eq!(pages.len(), rows.div_ceil(page_rows(ReportKind::ConnectionList.into(), None, false)).max(1));
+    assert!(set_groups(&mut prj, &an, "Nope", "").is_err());
+}
+
+/// The table form of the terminal diagram leaves out the columns only its graphic reads,
+/// and the page properties do not offer them; a report form naming one shows it.
+#[test]
+fn the_table_form_leaves_out_the_columns_of_the_graphic() {
+    let mut prj = demo_project();
+    let pi = report_page(&mut prj, ReportKind::TerminalDiagram);
+    prj.pages[pi].report.get_or_insert_with(Default::default).view.graphic = Some(false);
+    let an = Analysis::checked(&prj);
+    let t = page_table(&prj, &an, pi).unwrap();
+    assert!(!t.graphic);
+    for h in helper_columns(ReportKind::TerminalDiagram) {
+        assert!(!t.headers.iter().any(|x| x == h), "{h}: {:?}", t.headers);
+    }
+    assert!(t.headers.iter().any(|x| x == "External (top)"));
+    assert!(t.rows.iter().all(|r| r.len() == t.headers.len()));
+    prj.forms.schemes.push(ReportScheme { name: "Kinds".into(), kind: ReportKind::TerminalDiagram.into(), form: ReportForm { columns: vec!["Terminal".into(), "Jumper kind".into()], ..Default::default() } });
+    prj.pages[pi].report.as_mut().unwrap().scheme = "Kinds".into();
+    let t = page_table(&prj, &an, pi).unwrap();
+    assert_eq!(t.headers, ["Terminal", "Jumper kind"]);
 }

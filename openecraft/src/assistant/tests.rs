@@ -48,3 +48,33 @@ fn an_error_answer_ends_the_request_with_its_message() {
     assert!(!a.agent.busy());
     assert!(a.agent.notice.as_deref().unwrap().contains("invalid x-api-key"));
 }
+
+#[test]
+fn a_chat_keeps_the_session_of_its_program() {
+    let mut a = Assistant::new(Settings::default());
+    a.agent.ask(None, "List the pages".into());
+    a.agent.session = Some(Session { kind: Kind::ClaudeCode, id: "s1".into() });
+    a.keep_chat();
+    let id = a.chat.unwrap();
+    a.new_chat();
+    assert_eq!(a.agent.session, None);
+    a.open_chat(id);
+    assert_eq!(a.agent.session, Some(Session { kind: Kind::ClaudeCode, id: "s1".into() }));
+    // Chats kept before programs existed have no session.
+    let old: Chat = serde_json::from_str(r#"{"id":1,"title":"t","when":"w","messages":[]}"#).unwrap();
+    assert_eq!(old.session, None);
+}
+
+#[test]
+fn a_program_that_is_missing_ends_the_request_with_a_message() {
+    let mut a = Assistant::new(Settings::default());
+    let id = a.settings.add(Kind::Codex);
+    a.settings.providers[0].program = "/nowhere/codex-missing".into();
+    let p = a.settings.providers.iter().find(|p| p.id == id).unwrap().clone();
+    a.agent.ask(None, "Hi".into());
+    let (input, session) = a.agent.program_request(p.kind, "Rules.").unwrap();
+    a.start_program(&egui::Context::default(), &p, input, session);
+    assert!(!a.agent.busy());
+    assert!(a.agent.notice.as_deref().is_some_and(|n| n.contains("/nowhere/codex-missing")));
+    a.stop();
+}

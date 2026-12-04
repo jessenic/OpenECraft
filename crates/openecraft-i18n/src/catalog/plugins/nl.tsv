@@ -102,7 +102,6 @@ Cable tag, e.g. -W1	Kabelaanduiding, bijv. -W1
 Cable type (default: NYM-J for its cores and cross-section)	Kabeltype (standaard: NYM-J voor zijn aders en doorsnede)
 Calibrates the time estimate of the machines from the actual times of the production feedback	Kalibreert de tijdschatting van de machines met de werkelijke tijden uit de productieterugmelding
 Cannot read the plugin folder {}	Kan de pluginmap {} niet lezen
-Cannot start {}: {}	Kan {} niet starten: {}
 Card tag, e.g. -A1	Kaartaanduiding, bijv. -A1
 Category, e.g. coils, contacts, terminals, plc	Categorie, bijv. coils, contacts, terminals, plc
 Centre from the rear wall in mm	Midden vanaf de achterwand in mm
@@ -172,9 +171,11 @@ Creates or changes a bus system (PROFINET, EtherCAT, …)	Maakt of wijzigt een b
 Creates or changes a configurator option	Maakt of wijzigt een configuratoroptie
 Creates or changes a fluid device group	Maakt of wijzigt een vloeistoftechnische apparaatgroep
 Creates or changes a formula of the template: a value worked out from the parameters and the formulas before it, filling {NAME}	Maakt of wijzigt een formule van de sjabloon: een waarde die wordt berekend uit de parameters en de formules daarvoor en {NAME} vult
+Creates or changes a motion of the simulation: something the circuit moves (a cylinder, a slide, a part on a conveyor, a level), the devices that move it and the position switches actuated on a part of the way; a motion with the tag of a cylinder replaces the one made for it	Maakt of wijzigt een beweging van de simulatie: iets wat de schakeling beweegt (een cilinder, een slede, een werkstuk op een transportband, een niveau), de apparaten die het bewegen en de positieschakelaars die op een deel van de weg bediend zijn; een beweging met de aanduiding van een cilinder vervangt de beweging die ervoor is aangemaakt
 Creates or changes a parameter of the template: a value asked for when a project is started from it, filling {NAME} in the texts of the project	Maakt of wijzigt een parameter van de sjabloon: een waarde die wordt gevraagd wanneer een project ermee wordt gestart en {NAME} in de teksten van het project vult
 Creates or changes a plot frame of the project (built-in frames are copied under a new name)	Maakt of wijzigt een plotkader van het project (ingebouwde kaders worden onder een nieuwe naam gekopieerd)
 Creates or changes a potential definition; its wires take the colour and cross-section unless set on the wire	Maakt of wijzigt een potentiaaldefinitie; de draden ervan nemen kleur en doorsnede over, tenzij die op de draad zijn ingesteld
+Creates or changes a simulation scenario: steps that operate devices, let time pass and say what is expected; the project check plays the scenarios and reports what they did not expect	Maakt of wijzigt een simulatiescenario: stappen die apparaten bedienen, tijd laten verstrijken en zeggen wat er wordt verwacht; de projectcontrole speelt de scenario's af en meldt wat ze niet verwachtten
 Creates or changes a title block of the project (built-in ones are copied under a new name)	Maakt of wijzigt een titelblok van het project (ingebouwde worden onder een nieuwe naam gekopieerd)
 Creates or changes a work area: only the pages and devices of its structure are shown	Maakt of wijzigt een werkgebied: alleen de pagina's en apparaten van de structuur ervan worden weergegeven
 Cross reference placed by hand: X offset from the insertion point in mm	Kruisverwijzing handmatig geplaatst: X-afstand tot het invoegpunt in mm
@@ -195,6 +196,7 @@ Cut lengths of wires rounded up to this step in mm	Snijlengtes van draden naar b
 Cut lengths rounded up to this step in metres	Snijlengten naar boven afgerond op deze stapgrootte in meter
 Cut threads on the machine	Schroefdraad op de machine tappen
 Cutting allowance per tube end in mm	Snijtoeslag per buiseinde in mm
+Cycle time in ms (default: 10)	Cyclustijd in ms (standaard: 10)
 Date (YYYY-MM-DD)	Datum (JJJJ-MM-DD)
 Date of the acceptance	Datum van de acceptatie
 Default property values	Standaardwaarden van de eigenschappen
@@ -211,10 +213,12 @@ Deletes a configurator option	Verwijdert een configuratoroptie
 Deletes a configurator rule	Verwijdert een configuratorregel
 Deletes a device from the whole project: its functions on all pages, its places in the panel layout and its device data	Verwijdert een apparaat uit het hele project: zijn functies op alle pagina's, zijn plaatsen in de kastindeling en zijn apparaatgegevens
 Deletes a fluid device group	Verwijdert een vloeistoftechnische apparaatgroep
+Deletes a motion of the simulation	Verwijdert een beweging van de simulatie
 Deletes a page	Verwijdert een pagina
 Deletes a page template of the project	Verwijdert een paginasjabloon van het project
 Deletes a plot frame of the project that no page uses	Verwijdert een plotkader van het project dat door geen enkele pagina wordt gebruikt
 Deletes a potential definition	Verwijdert een potentiaaldefinitie
+Deletes a simulation scenario	Verwijdert een simulatiescenario
 Deletes a title block of the project; pages using it get the project default	Verwijdert een titelblok van het project; pagina's die het gebruiken krijgen de projectstandaard
 Deletes a work area	Verwijdert een werkgebied
 Deletes symbols, wires, texts and shapes	Verwijdert symbolen, draden, teksten en vormen
@@ -412,6 +416,7 @@ Interruption points refer to: all (default), star, pairs or chain	Onderbrekingsp
 Invalid answer of the plugin: {}	Ongeldig antwoord van de plugin: {}
 Invalid segment name: {}	Ongeldige segmentnaam: {}
 Invalid title block elements: {}	Ongeldige titelblokelementen: {}
+It goes back by itself while nothing moves it forward	Het gaat vanzelf terug zolang niets het vooruit beweegt
 Item id	Element-id
 Item id of the frame	Element-id van het frame
 Item ids	Element-id's
@@ -472,6 +477,7 @@ Lists the checks of the project check (built-in and of plugins) and whether they
 Lists the copper bars developed flat: length, bends in their order, holes, problems, and the cutting from stock lengths	Toont de uitgeslagen koperrails: lengte, buigingen in volgorde, boringen, problemen en het zagen uit voorraadlengten
 Lists the device descriptions of PLC hardware: imported ones, from the project parts and the built-in generic ones	Geeft een lijst van de apparaatbeschrijvingen van PLC-hardware: geïmporteerde, uit de projectartikelen en de ingebouwde generieke
 Lists the devices by their type (%, the type aspect of IEC 81346-1): the type set for them (property device.type_designation), else the type number of their part	Toont de apparaten per type (%, het typeaspect van IEC 81346-1): het type dat voor ze is ingesteld (eigenschap device.type_designation), anders het typenummer van hun artikel
+Lists the devices of the simulated circuit: what moves them, whether they can be operated by hand, and the values assumed without data	Toont de apparaten van de gesimuleerde schakeling: wat ze bedient, of ze handmatig kunnen worden bediend, en de waarden die zonder gegevens zijn aangenomen
 Lists the devices of the single-line diagram and the power devices of the schematic with their status: planned, engineered, not in the single-line diagram or not matching	Toont de apparaten van het eenlijnschema en de vermogensapparaten van het schema met hun status: gepland, uitgewerkt, niet in het eenlijnschema of niet overeenkomend
 Lists the devices with cross references and assigned parts	Geeft een lijst van de apparaten met kruisverwijzingen en toegewezen artikelen
 Lists the devices with their letter-code class (set for the device in device.letter_class, from its symbol or from the product group of its part) and whether their letters fit the project's scheme	Toont de apparaten met hun lettercodeklasse (ingesteld voor het apparaat in device.letter_class, van hun symbool of uit de productgroep van hun artikel) en of hun letters bij het schema van het project passen
@@ -501,6 +507,7 @@ Lists the report schemes (named report forms) with their settings	Geeft een lijs
 Lists the reports (built-in and of plugins): name for report and title	Toont de rapporten (ingebouwd en van plugins): naam voor report en titel
 Lists the routed wires of the panel layout as a wiring checklist with end treatment, state and progress	Geeft een lijst van de gerouteerde draden van de kastlay-out als bedradingschecklist met eindbehandeling, status en voortgang
 Lists the segments in tree order with structure, planned power and the planned devices with their state in the schematic	Toont de segmenten in boomvolgorde met structuur, gepland vermogen en de geplande apparaten met hun status in het schema
+Lists the simulation scenarios of the project with their steps	Toont de simulatiescenario's van het project met hun stappen
 Lists the source and target languages of the project texts with the number of untranslated lines	Geeft een lijst van de bron- en doeltalen van de projectteksten met het aantal onvertaalde regels
 Lists the structure management: aspects of the pages, defined and used identifiers, work areas	Geeft het structuurbeheer weer: aspecten van de pagina's, gedefinieerde en gebruikte aanduidingen, werkgebieden
 Lists the subprojects taken out of the project, or the project it was taken from	Toont de uit het project afgesplitste deelprojecten, of het project waaruit het is afgesplitst
@@ -510,6 +517,7 @@ Lists the terminations chosen for wire ends and the kinds there are	Toont de gek
 Lists the title blocks (built-in and the project's own) with their elements, the project default and the placeholders	Toont de titelblokken (ingebouwde en die van het project) met hun elementen, de projectstandaard en de plaatshouders
 Lists the translation dictionary of the project texts (source line and translations)	Geeft een lijst van het vertaalwoordenboek van de projectteksten (bronregel en vertalingen)
 Lists the window macros placed on the pages (macro boxes) with macro, variant, placeholder values and number of items	Toont de op de pagina's geplaatste venstermacro's (macrokaders) met macro, variant, waarden van tijdelijke aanduidingen en aantal elementen
+Lists what the circuit moves in the simulation: the motions of the project and those made for the cylinders of the fluid plan, with the devices that move them and their position switches	Toont wat de schakeling in de simulatie beweegt: de bewegingen van het project en de bewegingen die voor de cilinders van het fluïdschema zijn aangemaakt, met de apparaten die ze bewegen en hun positieschakelaars
 Lists where an accessory part fits in an enclosure: the free fields of a meter or distribution cabinet (part data Fields and Rows), the free openings of its side walls for a frame that joins enclosures (part data Opening and Side openings), the faces of the enclosure it is an accessory of, the devices whose part it fits	Geeft aan waar een toebehorenartikel in een behuizing past: de vrije velden van een meter- of verdeelkast (artikelgegevens Fields en Rows), de vrije openingen in de zijwanden voor een frame dat behuizingen verbindt (artikelgegevens Opening en Side openings), de zijden van de behuizing waarvan het toebehoren is, de apparaten bij wier artikel het past
 Load losses of the transformer in W (0: typical)	Kortsluitverliezen van de transformator in W (0: typisch)
 Loads of the mains, load of each protective device, demand with the diversity factor, phase balance and power supply budgets	Belastingen van het net, belasting van elk beveiligingsapparaat, vraag met de gelijktijdigheidsfactor, fasebalans en belastingsbudgetten van de voedingen
@@ -550,6 +558,7 @@ Middle of the PV array in the floor plan of the building (freestanding: in the p
 Middle of the PV array in the floor plan of the building (freestanding: in the plant), z in mm	Midden van het PV-veld in de plattegrond van het gebouw (vrijstaand: in de installatie), z in mm
 Milling feed, mm/min	Freesvoeding, mm/min
 Mirror the symbol	Het symbool spiegelen
+Motions of the simulation	Bewegingen van de simulatie
 Mounting height above the floor in mm (default: that of the part)	Montagehoogte boven de vloer in mm (standaard: die van het artikel)
 Mounting plane: its name or its number in the cabinet (1 is the first)	Montagevlak: de naam of het nummer in de kast (1 is het eerste)
 Mounting plate size as width and height; empty object restores the centred plate	Grootte van de montageplaat als breedte en hoogte; een leeg object herstelt de gecentreerde plaat
@@ -566,6 +575,7 @@ Name (default E1, E2, …)	Naam (standaard E1, E2, …)
 Name (default F1, F2, …)	Naam (standaard F1, F2, …)
 Name both the building and the roof, or neither for a freestanding PV array	Geef zowel het gebouw als het dak op, of geen van beide voor een vrijstaand PV-veld
 Name in the list of templates	Naam in de lijst van sjablonen
+Name of a scenario of the project to play	Naam van een scenario van het project dat wordt afgespeeld
 Name of the assembly	Naam van het samenstel
 Name of the bar, e.g. L1 -Q1	Naam van de rail, bijv. L1 -Q1
 Name of the check	Naam van de controle
@@ -573,11 +583,13 @@ Name of the customer rule set to remove	Naam van de te verwijderen klantspecifie
 Name of the frame	Naam van het kader
 Name of the machine	Naam van de machine
 Name of the main earthing terminal	Naam van de hoofdaardrail
+Name of the motion	Naam van de beweging
 Name of the mounting plane	Naam van het montagevlak
 Name of the page	Naam van de pagina
 Name of the placeholder, e.g. POWER_KW for {POWER_KW}: letters, digits and _	Naam van de tijdelijke aanduiding, bijv. POWER_KW voor {POWER_KW}: letters, cijfers en _
 Name of the prompt	Naam van de prompt
 Name of the safety function to remove	Naam van de te verwijderen veiligheidsfunctie
+Name of the scenario	Naam van het scenario
 Name of the segment	Naam van het segment
 Name of the title block	Naam van het titelblok
 Name of the title block (with page_type: empty removes the choice)	Naam van het titelblok (met page_type: leeg verwijdert de keuze)
@@ -611,6 +623,7 @@ No freestanding PV array {}	Geen vrijstaand PV-veld {}
 No hose {}	Geen slang {}
 No identifier {} in the project	Geen aanduiding {} in het project
 No item {}	Geen element {}
+No motion named {}	Geen beweging met de naam {}
 No page template named {}	Geen paginasjabloon met de naam {}
 No panel item with id {}	Geen element met de ID {}
 No planned device {}	Geen gepland apparaat {}
@@ -697,6 +710,7 @@ Outer lengths of the straight segments, mm, e.g. 200, 150, 300	Buitenmaten van d
 Overlap of nibbling hits (0 … 0.9)	Overlapping van de nibbelslagen (0 … 0.9)
 PCT loop {} already exists	PCT-lus {} bestaat al
 PLC hardware: stations, cards, bus systems and port connections	PLC-hardware: stations, kaarten, bussystemen en poortverbindingen
+PLC program of the simulation	PLC-programma van de simulatie
 PV arrays on roofs are mounted parallel, tilted or east_west	PV-velden op daken worden parallel, tilted of east_west gemonteerd
 Page (svg: required, dxf, dwg: default all pages)	Pagina (svg: verplicht, dxf, dwg: standaard alle pagina's)
 Page macro name	Naam van de paginamacro
@@ -780,6 +794,7 @@ Port {} is not connected	Poort {} is niet verbonden
 Position down in metres	Positie naar beneden in meter
 Position of the neutral fibre (0 … 1, 0: DIN 6935)	Ligging van de neutrale lijn (0 … 1, 0: DIN 6935)
 Position right in metres	Positie naar rechts in meter
+Position switches: tag and the part of the way in percent, e.g. -BG1 95-100, -BG2 0-5	Positieschakelaars: aanduiding en het deel van de weg in procent, bijv. -BG1 95-100, -BG2 0-5
 Position {} / {} mm lies outside the page ({} x {} mm)	Positie {} / {} mm ligt buiten de pagina ({} x {} mm)
 Potential definitions, wire defaults and wire colours	Potentiaaldefinities, standaardwaarden en kleuren van draden
 Potential kinds whose connections get no number, separated by commas (l, n, pe, dc_plus, dc_minus, signal)	Potentiaalsoorten waarvan de verbindingen geen nummer krijgen, gescheiden door komma's (l, n, pe, dc_plus, dc_minus, signal)
@@ -858,6 +873,7 @@ Report scheme: its filter, sort order and columns	Rapportschema: het filter, de 
 Reserves space over the mounting plate: kept free of routes, or for one class only	Reserveert ruimte boven de montageplaat: vrij van routes, of alleen voor één klasse
 Rest (mm)	Rest (mm)
 Returns a native macro made of items of a page (window macro) or of the whole page (page macro), with the symbol definitions, devices, cables and parts it uses	Geeft een native macro terug uit elementen van een pagina (venstermacro) of van de hele pagina (paginamacro), met de symbooldefinities, apparaten, kabels en artikelen die hij gebruikt
+Returns the program the PLC runs in the simulation (Structured Text), its cycle time, the inputs and outputs it can name and what is wrong with it	Retourneert het programma dat de PLC in de simulatie uitvoert (gestructureerde tekst), de cyclustijd ervan, de ingangen en uitgangen die het kan benoemen en wat er mis mee is
 Reuse failed searches during one routing calculation	Mislukte zoekacties binnen één routeringsberekening hergebruiken
 Review the project	Project beoordelen
 Right side bayed (no side panel)	Rechterzijde gekoppeld (geen zijwand)
@@ -884,6 +900,7 @@ Saves the planned devices of a segment as a template	Slaat de geplande apparaten
 Saves the properties placed at a symbol as a placement scheme	Slaat de bij een symbool geplaatste eigenschappen op als plaatsingsschema
 Saw cut	Zaagsnede
 Second port as station:port	Tweede poort als station:poort
+Seconds for the whole way (default: 1)	Seconden voor de hele weg (standaard: 1)
 Segment path, e.g. Plant/Area 1	Segmentpad, bijv. Plant/Area 1
 Segment {} already exists	Segment {} bestaat al
 Segments not to use, comma separated	Niet te gebruiken segmenten, gescheiden door komma's
@@ -904,7 +921,9 @@ Sets the height of the enclosure's bottom above the floor (heights of devices, t
 Sets the level (multi-level terminals) or jumper number of a terminal	Stelt de etage (etageklemmen) of het brugnummer van een klem in
 Sets the levels of the page tree (navigator, PDF bookmarks, table of contents, sorting) and what page numbers count in	Stelt de niveaus van de paginaboom in (navigator, PDF-bladwijzers, inhoudsopgave, sortering) en waarbinnen paginanummers tellen
 Sets the numbering scheme of the wires (only the given settings) and shows it	Stelt het nummeringsschema van de draden in (alleen de opgegeven instellingen) en toont het
+Sets the options of the simulation: whether the contacts bounce when they close. Returns the options	Stelt de opties van de simulatie in: of de contacten denderen bij het sluiten. Geeft de opties terug
 Sets the plot frame of all pages that do not choose one	Stelt het plotkader in van alle pagina's die er geen kiezen
+Sets the program the PLC runs in the simulation: Structured Text (IEC 61131-3) with the inputs and outputs of the project by name or address, timers, counters and edges; an empty program leaves the outputs to what is forced. Returns what is wrong with it	Stelt het programma in dat de PLC in de simulatie uitvoert: gestructureerde tekst (IEC 61131-3) met de ingangen en uitgangen van het project op naam of adres, timers, tellers en flanken; een leeg programma laat de uitgangen over aan wat wordt geforceerd. Retourneert wat er mis mee is
 Sets the shield and the outer diameter of a cable	Stelt de afscherming en de buitendiameter van een kabel in
 Sets the source language of the project texts and the target languages (ISO 639-1 codes)	Stelt de brontaal van de projectteksten en de doeltalen in (ISO 639-1-codes)
 Sets the spare terminals of a strip and whether its accessories are added automatically	Stelt de reserveklemmen van een strook in en of de toebehoren ervan automatisch worden toegevoegd
@@ -945,6 +964,17 @@ Shows the settings of the project check: checks switched off, changed message le
 Side of the plug the cable leaves: socket or pin (default: socket)	Zijde van de connector waar de kabel vertrekt: socket of pin (standaard: socket)
 Side of the rack the part is mounted from: front (default) or rear (on the rear rails)	Zijde van het rack van waaruit het onderdeel wordt gemonteerd: front (standaard) of rear (op de achterste profielen)
 Side the connection comes from: left, right, up or down (default up)	Zijde waar de verbinding vandaan komt: left, right, up of down (standaard up)
+Simulates the circuits of the project: plays a scenario or steps on the circuit at rest and returns what the expectations found and the state after the last step (devices with voltage, current and power, potentials, events)	Simuleert de schakelingen van het project: speelt een scenario of stappen af op de schakeling in rust en retourneert wat de verwachtingen opleverden en de toestand na de laatste stap (apparaten met spanning, stroom en vermogen, potentialen, gebeurtenissen)
+Simulation scenarios	Simulatiescenario's
+Simulation: assumed values	Simulatie: aangenomen waarden
+Simulation: page in the simulated state (SVG)	Simulatie: pagina in de gesimuleerde toestand (SVG)
+Simulation: pages in the simulated state (PDF)	Simulatie: pagina's in de gesimuleerde toestand (PDF)
+Simulation: pressures and flows	Simulatie: drukken en debieten
+Simulation: recorded values (CSV)	Simulatie: geregistreerde waarden (CSV)
+Simulation: scenarios	Simulatie: scenario's
+Simulation: timing diagram (SVG)	Simulatie: tijddiagram (SVG)
+Simulation: voltage drop of the cables	Simulatie: spanningsval van de kabels
+Simulation: voltages and currents	Simulatie: spanningen en stromen
 Single-line diagrams	Eenlijnschema's
 Single-line pages and their multi-line counterparts	Eenlijnige pagina's en hun meerlijnige tegenhangers
 Size of a symbol of the symbol library as a factor (1 = as drawn); its texts keep their size and connected wire ends follow	Grootte van een symbool uit de symboolbibliotheek als factor (1 = zoals getekend); de teksten behouden hun grootte en aangesloten draadeinden volgen
@@ -967,6 +997,7 @@ State of the jobs handed off to production: progress, failures, rework, programs
 Station name (empty: unassigned)	Stationsnaam (leeg: niet toegewezen)
 Station name, e.g. PLC1	Stationsnaam, bijv. PLC1
 Station {} exists already	Station {} bestaat al
+Steps separated by ; or line breaks: press <tag>, release <tag>, set <tag> on|off, wait <seconds>, expect <tag> on|off|works|idle, expect <tag> voltage|current|power >|< <value>; for a variable of the PLC (name or address) also set <variable> on|off|<number>, free <variable>, expect <variable> on|off, expect <variable> =|>|< <number>; fault <tag> short|open|earth, repair <tag>, expect <tag> forward|reverse; for a motion (its name) set <motion> on|off|<percent>, expect <motion> on|off|forward|reverse, expect <motion> =|>|< <percent>	Stappen gescheiden door ; of regeleinden: press <aanduiding>, release <aanduiding>, set <aanduiding> on|off, wait <seconden>, expect <aanduiding> on|off|works|idle, expect <aanduiding> voltage|current|power >|< <waarde>; voor een variabele van de PLC (naam of adres) ook set <variabele> on|off|<getal>, free <variabele>, expect <variabele> on|off, expect <variabele> =|>|< <getal>; fault <aanduiding> short|open|earth, repair <aanduiding>, expect <aanduiding> forward|reverse; voor een beweging (de naam ervan) set <beweging> on|off|<procent>, expect <beweging> on|off|forward|reverse, expect <beweging> =|>|< <procent>
 Stock bar	Voorraadstaaf
 Stock length of rails, ducts and busbars	Voorraadlengte van rails, goten en stroomrails
 Stock length of the bars	Voorraadlengte van de rails
@@ -989,6 +1020,8 @@ Symbols, wires, texts, cable and connection definitions on schematic pages	Symbo
 T-connections: dot, large_dot or none	T-verbindingen: dot, large_dot of none
 T-junction: direction of the stem; bridge: side the connection comes from (left, right, up or down)	T-stuk: richting van de steel; brug: zijde waar de verbinding vandaan komt (left, right, up of down)
 Tag of the terminal strip, e.g. -X1	Aanduiding van de klemmenstrook, bijv. -X1
+Tags of the devices that move it back	Aanduidingen van de apparaten die het terug bewegen
+Tags of the devices that move it forward while they are on or work, separated by spaces; a motor that turns in reverse moves it back	Aanduidingen van de apparaten die het vooruit bewegen zolang ze aan zijn of werken, gescheiden door spaties; een motor die linksom draait beweegt het terug
 Take the cut lengths over as cable lengths	Snijlengten overnemen als kabellengten
 Takes over an enclosure configured in the configurator of the enclosure maker (JSON): system, size, components, accessories and cutouts	Neemt een in de configurator van de behuizingsfabrikant geconfigureerde behuizing over (JSON): systeem, maat, componenten, toebehoren en uitsparingen
 Takes over feedback of the production (CSV or JSON): job, program, operation, item, status, deviations, time, message	Neemt terugmeldingen van de productie over (CSV of JSON): opdracht, programma, bewerking, element, status, afwijkingen, tijd, melding
@@ -1015,10 +1048,12 @@ The arms of a corner are one vertical and one horizontal direction, e.g. down le
 The cable definition line crosses no wire	De kabeldefinitielijn kruist geen draad
 The cable definition line has no length	De kabeldefinitielijn heeft geen lengte
 The cable has an overall shield	De kabel heeft een totale afscherming
+The circuits simulated: buttons, relays, lamps and motors with their voltages and currents, scenarios with expectations	De schakelingen gesimuleerd: drukknoppen, relais, lampen en motoren met hun spanningen en stromen, scenario's met verwachtingen
 The classes may overlap (no collision)	De klassen mogen overlappen (geen botsing)
 The configuration (JSON)	De configuratie (JSON)
 The copies would leave the page	De kopieën zouden buiten de pagina komen
 The counting step must be at least 1	De telstap moet minstens 1 zijn
+The cycle time has to be between 1 and 10000 ms	De cyclustijd moet tussen 1 en 10000 ms liggen
 The devices do not fit onto rail {}	De apparaten passen niet op rail {}
 The end: from or to	Het uiteinde: from of to
 The feedback (CSV with header or JSON)	De terugmelding (CSV met koprij of JSON)
@@ -1035,10 +1070,12 @@ The plinth height must not be negative	De sokkelhoogte mag niet negatief zijn
 The plot frame {} is in use	Het plotkader {} is in gebruik
 The plugin program did not answer within {} s and was stopped	Het pluginprogramma heeft niet binnen {} s geantwoord en is gestopt
 The plugin program failed: {}	Het pluginprogramma is mislukt: {}
+The program as Structured Text	Het programma als gestructureerde tekst
 The project has no letter codes: choose a scheme or set the codes of the classes	Het project heeft geen lettercodes: kies een schema of stel de codes van de klassen in
 The rotation must be 0, 90, 180 or 270	De draaiing moet 0, 90, 180 of 270 zijn
 The straight line of a crossing: vertical or horizontal (default vertical)	De rechte lijn van een kruising: vertical of horizontal (standaard vertical)
 The text height must be at least 0.5 mm	De teksthoogte moet minstens 0,5 mm zijn
+The time of a motion has to be between 0.01 and 3600 s	De tijd van een beweging moet tussen 0,01 en 3600 s liggen
 The two arms of a corner, vertical and horizontal, e.g. down left (default: from the wires there, else down right)	De twee armen van een hoek, verticaal en horizontaal, bv. down left (standaard: volgens de draden daar, anders down right)
 The value must be a number	De waarde moet een getal zijn
 The width factor must be from 0.1 to 10	De breedtefactor moet tussen 0,1 en 10 liggen
@@ -1212,6 +1249,7 @@ plate (on stand-offs), partition or swing_frame	plate (op afstandsbouten), parti
 plate, door, left, right, rear, roof or bottom	plate, door, left, right, rear, roof of bottom
 plate, door, left, right, rear, roof, bottom or a side of a mounting plane (plane1a, plane1b)	plate, door, left, right, rear, roof, bottom of een zijde van een montagevlak (plane1a, plane1b)
 plug_in, saddle or wire	plug_in, saddle of wire
+plug_in, saddle, wire or busbar	plug_in, saddle, busbar of wire
 profinet, ethercat, ethernet_ip, profibus_dp, modbus_tcp or canopen	profinet, ethercat, ethernet_ip, profibus_dp, modbus_tcp of canopen
 project, page, device, function, terminal, plc or cable	project, page, device, function, terminal, plc of cable
 project, page, device, function, terminal, plc, cable or part	project, page, device, function, terminal, plc, cable of part

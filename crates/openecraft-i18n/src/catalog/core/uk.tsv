@@ -23,16 +23,22 @@
 9 · Electrical room	9 · Електрощитова
 A device tag must not be empty	Позначення пристрою не може бути порожнім
 A letter code has the letters A to Z only: {}	Літерний код містить лише літери від A до Z: {}
+A name expected at the end of the program	У кінці програми очікується ім’я
+A name expected instead of {}	Замість {} очікується ім’я
 A pipe run turns at right angles	Траса трубопроводу повертає під прямим кутом
 A plot boundary has at least three corners	Межа ділянки має щонайменше три кути
 A port cannot be connected to itself	Порт не можна з’єднати із самим собою
 A room goes before or after another room	Приміщення переміщується лише перед іншим приміщенням або після нього
 A room needs at least four walls	Приміщенню потрібні щонайменше чотири стіни
+A save of this project was stopped before it was finished. Open the project once in the desktop program, which finishes the save, then open it here again.	Збереження цього проєкту було перервано до завершення. Відкрийте проєкт один раз у настільній програмі, яка завершить збереження, а потім знову відкрийте його тут.
 A section number consists of letters and digits and does not start with 0	Номер розділу складається з літер і цифр і не починається з 0
 A section number must not be empty or contain a dot	Номер розділу не може бути порожнім або містити крапку
 A three-phase motor in both directions with interlocked contactors: power and control circuit sized from the motor power, optional report pages	Трифазний двигун з обертанням в обидва боки та взаємно заблокованими контакторами: силове коло та коло керування, розраховані за потужністю двигуна, за вибором сторінки звітів
 A three-phase motor started in star and run in delta: power and control circuit sized from the motor power, optional report pages	Трифазний двигун із пуском у зірці та роботою в трикутнику: силове коло та коло керування, розраховані за потужністю двигуна, за вибором сторінки звітів
 A three-phase motor switched on directly: power and control circuit sized from the motor power, optional terminal diagram, connection list, device list and bill of materials	Трифазний двигун із прямим увімкненням: силове коло та коло керування, розраховані за потужністю двигуна, за вибором схема клем, перелік з’єднань, перелік пристроїв і специфікація
+A value expected at the end of the program	У кінці програми очікується значення
+A value expected instead of {}	Замість {} очікується значення
+A whole number expected instead of {}	Замість {} очікується ціле число
 A0 landscape	A0 альбомна
 A1 landscape	A1 альбомна
 A2 landscape	A2 альбомна
@@ -70,6 +76,7 @@ All symbols of the library instead of those the project uses	Усі символ
 Ammeter	Амперметр
 Ammeter, reactive current	Амперметр, реактивний струм
 Ampere-hour meter	Лічильник ампер-годин
+An address expected instead of {}	Замість {} очікується адреса
 An option cannot hide all pages	Опція не може приховати всі сторінки
 Analog input module	Модуль аналогових входів
 Analog output module	Модуль аналогових виходів
@@ -84,6 +91,7 @@ Approvals	Допуски
 Approved by	Затвердив
 Arms {} and {}	Плечі {} і {}
 Asset number	Інвентарний номер
+Assumed	Прийнято
 Author of the last revision	Автор останньої ревізії
 Autotransformer 1-phase	Автотрансформатор однофазний
 Autotransformer 1-phase, adjustable	Автотрансформатор однофазний, регульований
@@ -123,6 +131,7 @@ Bonding conductor {} refers to the unknown bonding point {}	Провідник �
 Bonding conductor {} – {} has no cross-section	Провідник вирівнювання потенціалів {} – {} не має перерізу
 Bonding conductor {} – {} has {} mm², at least {} mm² are required	Провідник вирівнювання потенціалів {} – {} має {} мм², потрібно щонайменше {} мм²
 Both ends	Обидва кінці
+Bounce time	Час брязкоту
 Brake (electromagnetic)	Гальмо (електромагнітне)
 Brake torque	Гальмівний момент
 Brake voltage	Напруга гальма
@@ -194,6 +203,8 @@ Cam switch NC	Кулачковий вимикач, розмикальний
 Cam switch NO	Кулачковий вимикач, замикальний
 Cannot delete {}: {}	Не вдалося видалити {}: {}
 Cannot read the DWG file: {}	Не вдається прочитати файл DWG: {}
+Cannot read the position switch: {}	Не вдається прочитати кінцевий вимикач: {}
+Cannot read the simulation step: {}	Не вдається прочитати крок симуляції: {}
 Capacitive sensor, 2-wire	Ємнісний датчик, 2-провідний
 Capacitive sensor, 3-wire	Ємнісний датчик, 3-провідний
 Capacitor	Конденсатор
@@ -236,6 +247,7 @@ Circuit breaker 3-pole QF (GB)	Автоматичний вимикач, 3-пол
 Circuit breaker 3-pole QF (GOST)	Автоматичний вимикач, 3-полюсний QF (ГОСТ)
 Circuit breaker 3-pole, thermal-magnetic	Автоматичний вимикач, 3-полюсний, тепловий та електромагнітний
 Circuit breaker 4-pole	Автоматичний вимикач, 4-полюсний
+Circuit breakers, fuses, disconnectors and overload relays	Автоматичні вимикачі, запобіжники, роз’єднувачі та реле перевантаження
 Circuit diagrams	Принципові схеми
 Circuits, protective devices, switches and terminals labelled	Кола, захисні пристрої, вимикачі та клеми марковані
 Circular milling	Кругове фрезерування
@@ -248,6 +260,7 @@ Clutch (electromagnetic)	Муфта (електромагнітна)
 Coil and timing	Котушка та часові характеристики
 Coil voltage type	Рід струму котушки
 Coils / Relays	Котушки / реле
+Coils, valves, lamps, heaters and motors	Котушки, клапани, лампи, нагрівачі та двигуни
 Collision	Колізія
 Column Segment is missing	Відсутній стовпець Segment
 Column {} cannot be changed	Стовпець {} не можна змінити
@@ -289,6 +302,7 @@ Contactor main contacts KM (GB)	Головні контакти контакто
 Contactor main contacts KM (GOST)	Головні контакти контактора KM (ГОСТ)
 Contactor main contacts MC (JIS)	Головні контакти контактора MC (JIS)
 Contacts	Контакти
+Contacts of relays, contactors and timers	Контакти реле, контакторів і реле часу
 Contents	Вміст
 Continued on the next page	Продовження на наступній сторінці
 Contour milling	Контурне фрезерування
@@ -401,6 +415,7 @@ Device group {}: {} is not a valve	Група пристроїв {}: {} не є 
 Device group {}: {} is not in the schematic	Група пристроїв {}: {} немає на схемі
 Device list	Перелік пристроїв
 Device marker	Табличка пристрою
+Device model {}: the symbols or the paths are missing	Модель пристрою {}: відсутні символи або шляхи
 Device tag {} must not contain blanks or the separators ; | ,	Позначення {} не повинно містити пробіли та роздільники ; | ,
 Device tag {} must start with -, = or +	Позначення {} має починатися з -, = або +
 Device {} already exists	Пристрій {} вже існує
@@ -417,6 +432,7 @@ Digital input / output module	Модуль дискретних входів / �
 Digital input module	Модуль дискретних входів
 Digital output module	Модуль дискретних виходів
 Dimmer (installation)	Світлорегулятор (електроустановка)
+Diodes and LEDs	Діоди та світлодіоди
 Directional valve	Розподільник
 Disconnect switch 3-pole (NFPA)	Роз’єднувач, 3-полюсний (NFPA)
 Disconnect terminal	Роз’єднувальна клема
@@ -942,6 +958,7 @@ Medium voltage switchgear	Розподільний пристрій середн
 Message levels	Рівні повідомлень
 Metal cable carrier	Металева кабельна конструкція
 Meter	Лічильник
+Meters, current transformers and drives in the main circuit	Вимірювальні прилади, трансформатори струму та приводи в силовому колі
 Minimum ambient temperature	Мінімальна температура навколишнього середовища
 Minimum bending radius	Мінімальний радіус згину
 Minimum clearance	Мінімальна відстань
@@ -954,6 +971,8 @@ Moisture	Вологість
 Moment of inertia	Момент інерції
 Monitoring and protection	Контроль і захист
 Motion detector	Датчик руху
+Motion {} of the simulation: no device {} in the circuit	Рух {} симуляції: у схемі немає пристрою {}
+Motion {} of the simulation: nothing moves it	Рух {} симуляції: його ніщо не приводить у рух
 Motor (NFPA)	Двигун (NFPA)
 Motor (single-line)	Двигун (однолінійне зображення)
 Motor 1-phase	Двигун однофазний
@@ -1041,7 +1060,6 @@ No option {}	Немає опції {}
 No page or page item with id {}	Немає сторінки чи елемента сторінки з ідентифікатором {}
 No page with id {}	Немає сторінки з ідентифікатором {}
 No plugs	Немає роз'ємів
-No report block {}	Немає блоку звітів {}
 No routed wire, cable or tube {}	Немає прокладеного проводу, кабелю чи трубки {}
 No segment template named {}	Немає шаблону сегмента з назвою {}
 No subproject {}	Немає підпроєкту {}
@@ -1076,6 +1094,7 @@ Not a valid JSON file: {}	Недійсний файл JSON: {}
 Not a valid KiCad file (line {})	Недійсний файл KiCad (рядок {})
 Not a valid project file: {}	Недійсний файл проєкту: {}
 Not a valid property library: {}	Недійсна бібліотека властивостей: {}
+Not actuated	Не задіяно
 Not an Excel workbook (.xlsx)	Не є книгою Excel (.xlsx)
 Not connected	Не підключено
 Not in the single-line diagram	Немає в однолінійній схемі
@@ -1183,6 +1202,7 @@ PLC global variable list for Beckhoff TwinCAT 3 (TcGVL)	Список глоба�
 PLC global variables (IEC 61131-3)	Глобальні змінні ПЛК (IEC 61131-3)
 PLC hardware	Апаратне забезпечення ПЛК
 PLC hardware (AutomationML)	Апаратне забезпечення ПЛК (AutomationML)
+PLC program, line {}: {}	Програма ПЛК, рядок {}: {}
 PLC symbol table (CSV)	Таблиця символів ПЛК (CSV)
 PLC symbol table for Siemens STEP 7 classic (SDF)	Таблиця символів ПЛК для Siemens STEP 7 classic (SDF)
 PLC tag table for Siemens TIA Portal (Excel)	Таблиця тегів ПЛК для Siemens TIA Portal (Excel)
@@ -1208,7 +1228,6 @@ Page {}: its enclosure no longer exists	Сторінка {}: її корпус �
 Page {}: mounting layout pages stay in the main project	Сторінка {}: сторінки плану монтажу залишаються в основному проєкті
 Page {}: unknown symbol {}	Сторінка {}: невідомий символ {}
 Pages of subproject {} cannot be taken out again	Сторінки підпроєкту {} не можна винести повторно
-Pages: names and ranges, e.g. 1-3, 5 (default: all pages)	Сторінки: назви та діапазони, напр. 1-3, 5 (за замовчуванням: усі сторінки)
 Panel 1	Шафа 1
 Panel 2	Шафа 2
 Panel layout in 3D (IFC)	Компонування шафи в 3D (IFC)
@@ -1317,6 +1336,7 @@ Power factor meter	Вимірювач коефіцієнта потужност�
 Power loss (W)	Втрати потужності (W)
 Power module	Модуль живлення
 Power supplies, transformers	Блоки живлення, трансформатори
+Power supplies, transformers and batteries	Блоки живлення, трансформатори та батареї
 Power supply	Живлення
 Power supply AC/DC	Блок живлення AC/DC
 Power supply and transformers	Електроживлення і трансформатори
@@ -1400,6 +1420,7 @@ Push button NO SB (GOST)	Кнопка, замикальна SB (ГОСТ)
 Push button NO, latching	Кнопка, замикальна, з фіксацією
 Push button with key NC, latching	Кнопка з ключем, розмикальна, з фіксацією
 Push button with key NO, latching	Кнопка з ключем, замикальна, з фіксацією
+Push buttons, switches and sensors	Кнопки, вимикачі та датчики
 Pushbutton NC	Кнопка, розмикальна
 Pushbutton NO	Кнопка, замикальна
 Pyramid roof	Шатровий дах
@@ -1497,6 +1518,7 @@ Rule {}: no macro {}	Правило {}: немає макросу {}
 Rule {}: {}	Правило {}: {}
 Rule {}: {} has no variant {}	Правило {}: {} не має варіанта {}
 Rule {}: {} is no page macro	Правило {}: {} не є макросом сторінки
+Run-up time	Час розгону
 SELV, PELV, Electrical separation or none	БННН, ЗННН, Електричне розділення або немає
 SVG image (one page)	Зображення SVG (одна сторінка)
 Saddle jumper	Сідлоподібна перемичка
@@ -1521,6 +1543,8 @@ Scale of the floor plans, 1 : n (default: what a text of the sheet says, such as
 Scale sheets whose drawing is larger than the drawing area of the page down to fit	Зменшувати аркуші, креслення яких більше за область креслення сторінки, щоб вони вмістилися
 Scaling maximum	Максимум масштабування
 Scaling minimum	Мінімум масштабування
+Scenario	Сценарій
+Scenario step	Крок сценарію
 Schematic (multi-line)	Схема (багатолінійна)
 Schematic A4 portrait	Схема A4 книжкова
 Second end only	Лише другий кінець
@@ -1594,6 +1618,23 @@ Signal range	Діапазон сигналу
 Signed by	Підписав
 Signed on	Дата підпису
 Silencer	Глушник
+Simulation {}, step {}: the current of {} is {} A, expected less than {} A	Симуляція {}, крок {}: струм {} дорівнює {} A, очікувалося менше ніж {} A
+Simulation {}, step {}: the current of {} is {} A, expected more than {} A	Симуляція {}, крок {}: струм {} дорівнює {} A, очікувалося більше ніж {} A
+Simulation {}, step {}: the power of {} is {} W, expected less than {} W	Симуляція {}, крок {}: потужність {} дорівнює {} W, очікувалося менше ніж {} W
+Simulation {}, step {}: the power of {} is {} W, expected more than {} W	Симуляція {}, крок {}: потужність {} дорівнює {} W, очікувалося більше ніж {} W
+Simulation {}, step {}: the voltage of {} is {} V, expected less than {} V	Симуляція {}, крок {}: напруга {} дорівнює {} V, очікувалося менше ніж {} V
+Simulation {}, step {}: the voltage of {} is {} V, expected more than {} V	Симуляція {}, крок {}: напруга {} дорівнює {} V, очікувалося більше ніж {} V
+Simulation {}, step {}: {} cannot be operated by hand	Симуляція {}, крок {}: {} не можна привести в дію вручну
+Simulation {}, step {}: {} does not turn forward	Симуляція {}, крок {}: {} не обертається в прямому напрямку
+Simulation {}, step {}: {} does not turn in reverse	Симуляція {}, крок {}: {} не обертається у зворотному напрямку
+Simulation {}, step {}: {} does not work, expected to work	Симуляція {}, крок {}: {} не працює, а має працювати
+Simulation {}, step {}: {} is not a device of the circuit	Симуляція {}, крок {}: {} не є пристроєм схеми
+Simulation {}, step {}: {} is off, expected on	Симуляція {}, крок {}: {} вимкнено, а має бути ввімкнено
+Simulation {}, step {}: {} is on, expected off	Симуляція {}, крок {}: {} увімкнено, а має бути вимкнено
+Simulation {}, step {}: {} is {}, expected less than {}	Симуляція {}, крок {}: {} має значення {}, очікувалося менше ніж {}
+Simulation {}, step {}: {} is {}, expected more than {}	Симуляція {}, крок {}: {} має значення {}, очікувалося більше ніж {}
+Simulation {}, step {}: {} is {}, expected {}	Симуляція {}, крок {}: {} має значення {}, очікувалося {}
+Simulation {}, step {}: {} works, expected not to work	Симуляція {}, крок {}: {} працює, а не має працювати
 Single, free-standing	Окрема, окремостояча
 Single, wall mounted	Окрема, настінна
 Single-line / overview	Однолінійна / огляд
@@ -1716,6 +1757,7 @@ Tap	Мітчик
 Tapped hole	Різьбовий отвір
 Tapping	Нарізання різьби
 Target	Ціль
+Technical characteristics	Технічні характеристики
 Temperature	Температура
 Temperature controller	Регулятор температури
 Temperature range	Діапазон температур
@@ -1746,6 +1788,7 @@ The DXF file contains nothing that can be imported	Файл DXF не місти�
 The FreeCAD document has no devices of OpenECraft (objects with the property OEC_Tag)	Документ FreeCAD не містить пристроїв OpenECraft (об’єктів із властивістю OEC_Tag)
 The KiCad symbol library has no symbols	Бібліотека символів KiCad не містить символів
 The PDF has no pages that can be read	PDF не містить сторінок, які можна прочитати
+The PLC has no input or output {}	ПЛК не має входу або виходу {}
 The SolidCraft design has no bodies	У проєкті SolidCraft немає тіл
 The SolidCraft design is damaged	Проєкт SolidCraft пошкоджено
 The SolidCraft design was saved without its model: save it in SolidCraft with the model cache	Проєкт SolidCraft збережено без моделі: збережіть його в SolidCraft з кешем моделі
@@ -1760,6 +1803,7 @@ The board has no outline on the layer Edge.Cuts	Плата не має конт�
 The cabinet line-up in its room: L-shaped floor plan, inner wall, door and window, the line-up at its place, a mounting rail with a socket outlet on a wall, a wall-mounted emergency light and a cable tray under the ceiling.	Ряд шаф у своєму приміщенні: Г-подібний план, внутрішня стіна, двері та вікно, ряд шаф на своєму місці, рейка з розеткою на стіні, настінний аварійний світильник і кабельний лоток під стелею.
 The cable of {} needs at least {} cores	Кабелю {} потрібно щонайменше {} жил
 The codes set class by class for this project; a project template passes them on	Коди, задані за класами для цього проєкту; шаблон проєкту передає їх далі
+The comment does not end	Коментар не закрито
 The configuration is not a JSON object	Конфігурація не є об’єктом JSON
 The conveyor after its first release: a released and locked revision, changes marked since, review comments with redlining, a change request, revision B in the approval workflow and a baseline to compare with.	Конвеєр після першого випуску: випущена та заблокована ревізія, позначені відтоді зміни, коментарі перевірки з червоними позначками, запит на зміну, ревізія B у процесі погодження та базова версія для порівняння.
 The coordinates of the reference point must be numbers	Координати опорної точки мають бути числами
@@ -1773,6 +1817,7 @@ The file is empty	Файл порожній
 The file was written by a newer version (format {}): data this version does not know is lost when saving	Файл записано новішою версією (формат {}): дані, невідомі цій версії, буде втрачено під час збереження
 The file was written by a newer version of OpenECraft (format {}) that this version cannot read. Update OpenECraft to open it. ({})	Файл записано новішою версією OpenECraft (формат {}), яку ця версія не може прочитати. Оновіть OpenECraft, щоб відкрити його. ({})
 The first column must be Key	Перший стовпець має бути Key
+The first value of a variable has to be a constant	Початкове значення змінної має бути константою
 The folder {} already holds the project {}: a split project needs a folder of its own	Папка {} уже містить проєкт {}: розділеному проєкту потрібна власна папка
 The folder {} holds files that belong to no project ({}): a split project needs a folder of its own	Папка {} містить файли, що не належать до жодного проєкту ({}): розділеному проєкту потрібна власна папка
 The formula ends too early	Формула закінчується занадто рано
@@ -1784,6 +1829,7 @@ The last page cannot be deleted	Останню сторінку не можна 
 The letter code scheme needs a name	Системі літерних кодів потрібна назва
 The levels of multi-level terminals: terminals with the same number were put on levels in their order	Рівні багаторівневих клем: клеми з однаковим номером розміщено на рівнях у їхньому порядку
 The library holds {} macros; name one	Макросів у бібліотеці: {}; вкажіть один із них
+The loop does not end within a cycle	Оператор циклу не завершується за один цикл ПЛК
 The macro box has no items left	У рамці макросу не залишилося елементів
 The netlist has no component {} with connected pins	Список з’єднань не містить компонента {} з підключеними контактами
 The netlist has no connectors (references J, P, X, CN, TB): name the components whose pins are the connections of the board	Список з’єднань не містить роз’ємів (позначення J, P, X, CN, TB): укажіть компоненти, контакти яких є підключеннями плати
@@ -1915,10 +1961,11 @@ UL listed	Внесено до списку UL
 UV resistant	Стійкий до УФ
 Unbalance {} %	Несиметрія {} %
 Undervoltage relay	Реле мінімальної напруги
+Unexpected {}	Не очікувалося: {}
 Unit of measurement	Одиниця вимірювання
 Unit price	Ціна за одиницю
 Unknown cable {}	Невідомий кабель {}
-Unknown device: {}	Невідомий пристрій: {}
+Unknown function {}	Невідома функція {}
 Unknown function {} in the formula	Невідома функція {} у формулі
 Unknown job {}	Невідоме завдання {}
 Unknown letter-code class: {}	Невідомий клас літерного коду: {}
@@ -1929,6 +1976,8 @@ Unknown object: {}	Невідомий об’єкт: {}
 Unknown revision	Невідома ревізія
 Unknown symbol '{}'	Невідомий символ '{}'
 Unknown tool {}	Невідомий інструмент {}
+Unknown type {}	Невідомий тип {}
+Unknown variable {}	Невідома змінна {}
 Unused connection points	Невикористані точки підключення
 Upper limit of the setting range	Верхня межа діапазону налаштування
 Upstream	Вище за схемою
@@ -2128,8 +2177,13 @@ yellow	жовтий
 {} cannot be removed	{} не можна вилучити
 {} cannot be renamed	{} не можна перейменувати
 {} differences taken over	Перенесено відмінностей: {}
+{} does not take these values	{} не приймає такі значення
+{} does not take {} and {}	{} не приймає {} і {}
 {} duplicate ids renumbered	Перенумеровано дубльованих ідентифікаторів: {}
+{} expected at the end of the program	У кінці програми очікується {}
+{} expected instead of {}	Очікується {}, а не {}
 {} fits none of the parts of {}	{} не підходить до жодного виробу {}
+{} found where {} is expected	Знайдено {}, а очікується {}
 {} from above	{} – вигляд зверху
 {} from behind	{} – вигляд ззаду
 {} from below	{} – вигляд знизу
@@ -2139,6 +2193,8 @@ yellow	жовтий
 {} frozen routes changed their length	Зафіксованих трас, довжина яких змінилася: {}
 {} has no MTTFd, B10d, PL or PFHd	{} не має MTTFd, B10d, PL або PFHd
 {} has no door or window {}	{} не має дверей чи вікна {}
+{} has no input or output {}	{} не має входу або виходу {}
+{} has no input {}	{} не має входу {}
 {} has nothing to manufacture	{} не має що виготовляти
 {} has three phases: it needs a three-phase protective device	{} має три фази: йому потрібен трифазний захисний пристрій
 {} holds an unresolved merge conflict of git: the file was merged as text. Take one version of the file (git checkout --ours or --theirs), then set up the merge driver for split projects (merge_project_file) before merging again	{} містить нерозв'язаний конфлікт злиття git: файл було об'єднано як текст. Візьміть одну версію файлу (git checkout --ours або --theirs), потім налаштуйте драйвер злиття для розділених проєктів (merge_project_file) перед повторним злиттям
@@ -2147,6 +2203,7 @@ yellow	жовтий
 {} is a built-in scheme	{} – вбудована схема
 {} is a busbar machine and makes no sheets	{} – верстат для обробки шин і не виготовляє листові деталі
 {} is above the last step	{} вище останнього ступеня
+{} is declared twice	{} оголошено двічі
 {} is defined twice	Назву {} визначено двічі
 {} is neither the protective device nor a device of the circuit of {}	{} не є ні захисним пристроєм, ні пристроєм кола {}
 {} is no cabinet: only cabinets have mounting planes	{} не є шафою: монтажні площини мають лише шафи
@@ -2154,6 +2211,8 @@ yellow	жовтий
 {} is not a busbar machine	{} не є верстатом для обробки шин
 {} is not a number	{} не є числом
 {} is not a property of {}	{} не є властивістю {}
+{} is not a time	{} не є значенням часу
+{} is not a variable for whole numbers	{} не є цілочисельною змінною
 {} is not an approver of this project	{} не є погоджувачем цього проєкту
 {} is not connected to the mains: place it without a protective device	{} не підключається до мережі: розмістіть його без захисного пристрою
 {} is not placed in the plant layout	{} не розміщено на плані установки
@@ -2183,6 +2242,7 @@ yellow	жовтий
 {} single part assignments converted to part lists	Окремих призначень виробів, перетворених на списки виробів: {}
 {} stands outside the plot boundary	{} розташовано за межею ділянки
 {} symbols, {} wires, {} texts / graphics	Символів: {}, проводів: {}, текстів / графіки: {}
+{} takes {} values	{} приймає значень: {}
 {} texts are not translated into {}	{} текстів не перекладено мовою {}
 {} unused device data records removed	Вилучено невикористаних записів даних пристроїв: {}
 {} wiring marks belong to wires that no longer exist	Позначок монтажу проводів, що належать проводам, яких більше не існує: {}

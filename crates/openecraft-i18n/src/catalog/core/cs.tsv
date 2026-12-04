@@ -23,16 +23,22 @@
 9 · Electrical room	9 · Elektrická místnost
 A device tag must not be empty	Označení zařízení nesmí být prázdné
 A letter code has the letters A to Z only: {}	Písmenný kód obsahuje jen písmena A až Z: {}
+A name expected at the end of the program	Na konci programu se očekává název
+A name expected instead of {}	Místo {} se očekává název
 A pipe run turns at right angles	Potrubní trasa se lomí v pravém úhlu
 A plot boundary has at least three corners	Hranice pozemku má alespoň tři rohy
 A port cannot be connected to itself	Port nelze připojit sám k sobě
 A room goes before or after another room	Místnost se přesouvá před jinou místnost nebo za ni
 A room needs at least four walls	Místnost potřebuje alespoň čtyři stěny
+A save of this project was stopped before it was finished. Open the project once in the desktop program, which finishes the save, then open it here again.	Ukládání tohoto projektu bylo přerušeno před dokončením. Otevřete projekt jednou v desktopovém programu, který ukládání dokončí, a pak jej otevřete znovu zde.
 A section number consists of letters and digits and does not start with 0	Číslo oddílu se skládá z písmen a číslic a nezačíná číslicí 0
 A section number must not be empty or contain a dot	Číslo oddílu nesmí být prázdné ani obsahovat tečku
 A three-phase motor in both directions with interlocked contactors: power and control circuit sized from the motor power, optional report pages	Třífázový motor v obou směrech otáčení se vzájemně blokovanými stykači: silový a řídicí obvod dimenzovaný podle výkonu motoru, volitelně stránky výkazů
 A three-phase motor started in star and run in delta: power and control circuit sized from the motor power, optional report pages	Třífázový motor rozbíhaný do hvězdy a provozovaný v trojúhelníku: silový a řídicí obvod dimenzovaný podle výkonu motoru, volitelně stránky výkazů
 A three-phase motor switched on directly: power and control circuit sized from the motor power, optional terminal diagram, connection list, device list and bill of materials	Třífázový motor spínaný přímo: silový a řídicí obvod dimenzovaný podle výkonu motoru, volitelně schéma svorkovnice, seznam spojení, seznam přístrojů a kusovník
+A value expected at the end of the program	Na konci programu se očekává hodnota
+A value expected instead of {}	Místo {} se očekává hodnota
+A whole number expected instead of {}	Místo {} se očekává celé číslo
 A0 landscape	A0 na šířku
 A1 landscape	A1 na šířku
 A2 landscape	A2 na šířku
@@ -70,6 +76,7 @@ All symbols of the library instead of those the project uses	Všechny symboly kn
 Ammeter	Ampérmetr
 Ammeter, reactive current	Ampérmetr, jalový proud
 Ampere-hour meter	Elektroměr ampérhodin
+An address expected instead of {}	Místo {} se očekává adresa
 An option cannot hide all pages	Volba nemůže skrýt všechny stránky
 Analog input module	Modul analogových vstupů
 Analog output module	Modul analogových výstupů
@@ -84,6 +91,7 @@ Approvals	Certifikace
 Approved by	Schválil
 Arms {} and {}	Ramena {} a {}
 Asset number	Inventární číslo
+Assumed	Předpokládáno
 Author of the last revision	Autor poslední revize
 Autotransformer 1-phase	Autotransformátor 1fázový
 Autotransformer 1-phase, adjustable	Autotransformátor 1fázový, nastavitelný
@@ -123,6 +131,7 @@ Bonding conductor {} refers to the unknown bonding point {}	Vodič pospojování
 Bonding conductor {} – {} has no cross-section	Vodič pospojování {} – {} nemá průřez
 Bonding conductor {} – {} has {} mm², at least {} mm² are required	Vodič pospojování {} – {} má {} mm², vyžaduje se alespoň {} mm²
 Both ends	Oba konce
+Bounce time	Doba zákmitů
 Brake (electromagnetic)	Brzda (elektromagnetická)
 Brake torque	Brzdný moment
 Brake voltage	Napětí brzdy
@@ -194,6 +203,8 @@ Cam switch NC	Vačkový spínač, rozpínací
 Cam switch NO	Vačkový spínač, spínací
 Cannot delete {}: {}	{} nelze odstranit: {}
 Cannot read the DWG file: {}	Soubor DWG nelze přečíst: {}
+Cannot read the position switch: {}	Polohový spínač nelze přečíst: {}
+Cannot read the simulation step: {}	Krok simulace nelze přečíst: {}
 Capacitive sensor, 2-wire	Kapacitní senzor, 2vodičový
 Capacitive sensor, 3-wire	Kapacitní senzor, 3vodičový
 Capacitor	Kondenzátor
@@ -236,6 +247,7 @@ Circuit breaker 3-pole QF (GB)	Jistič 3pólový QF (GB)
 Circuit breaker 3-pole QF (GOST)	Jistič 3pólový QF (GOST)
 Circuit breaker 3-pole, thermal-magnetic	Jistič 3pólový, tepelně-magnetický
 Circuit breaker 4-pole	Jistič 4pólový
+Circuit breakers, fuses, disconnectors and overload relays	Jističe, pojistky, odpojovače a nadproudová relé
 Circuit diagrams	Schémata zapojení
 Circuits, protective devices, switches and terminals labelled	Obvody, jisticí přístroje, spínače a svorky označeny
 Circular milling	Kruhové frézování
@@ -248,6 +260,7 @@ Clutch (electromagnetic)	Spojka (elektromagnetická)
 Coil and timing	Cívka a časování
 Coil voltage type	Druh napětí cívky
 Coils / Relays	Cívky / relé
+Coils, valves, lamps, heaters and motors	Cívky, ventily, kontrolky, topná tělesa a motory
 Collision	Kolize
 Column Segment is missing	Chybí sloupec Segment
 Column {} cannot be changed	Sloupec {} nelze změnit
@@ -289,6 +302,7 @@ Contactor main contacts KM (GB)	Hlavní kontakty stykače KM (GB)
 Contactor main contacts KM (GOST)	Hlavní kontakty stykače KM (GOST)
 Contactor main contacts MC (JIS)	Hlavní kontakty stykače MC (JIS)
 Contacts	Kontakty
+Contacts of relays, contactors and timers	Kontakty relé, stykačů a časových relé
 Contents	Obsah
 Continued on the next page	Pokračování na další stránce
 Contour milling	Obrysové frézování
@@ -401,6 +415,7 @@ Device group {}: {} is not a valve	Skupina přístrojů {}: {} není ventil
 Device group {}: {} is not in the schematic	Skupina přístrojů {}: {} není ve schématu
 Device list	Seznam přístrojů
 Device marker	Štítek přístroje
+Device model {}: the symbols or the paths are missing	Model přístroje {}: chybí symboly nebo cesty
 Device tag {} must not contain blanks or the separators ; | ,	Označení {} nesmí obsahovat mezery ani oddělovače ; | ,
 Device tag {} must start with -, = or +	Označení {} musí začínat znakem -, = nebo +
 Device {} already exists	Přístroj {} již existuje
@@ -417,6 +432,7 @@ Digital input / output module	Modul digitálních vstupů / výstupů
 Digital input module	Modul digitálních vstupů
 Digital output module	Modul digitálních výstupů
 Dimmer (installation)	Stmívač (instalace)
+Diodes and LEDs	Diody a LED
 Directional valve	Cestný ventil
 Disconnect switch 3-pole (NFPA)	Odpojovač 3pólový (NFPA)
 Disconnect terminal	Rozpojovací svorka
@@ -942,6 +958,7 @@ Medium voltage switchgear	Rozváděč vysokého napětí
 Message levels	Úrovně hlášení
 Metal cable carrier	Kovová kabelová nosná konstrukce
 Meter	Elektroměr
+Meters, current transformers and drives in the main circuit	Měřicí přístroje, transformátory proudu a pohony v silovém obvodu
 Minimum ambient temperature	Minimální okolní teplota
 Minimum bending radius	Minimální poloměr ohybu
 Minimum clearance	Minimální odstup
@@ -954,6 +971,8 @@ Moisture	Vlhkost
 Moment of inertia	Moment setrvačnosti
 Monitoring and protection	Monitorování a ochrana
 Motion detector	Detektor pohybu
+Motion {} of the simulation: no device {} in the circuit	Pohyb {} simulace: v obvodu není přístroj {}
+Motion {} of the simulation: nothing moves it	Pohyb {} simulace: nic jím nepohybuje
 Motor (NFPA)	Motor (NFPA)
 Motor (single-line)	Motor (jednopólové zobrazení)
 Motor 1-phase	Motor 1fázový
@@ -1041,7 +1060,6 @@ No option {}	Žádná volba {}
 No page or page item with id {}	Žádná stránka ani prvek stránky s ID {}
 No page with id {}	Žádná stránka s ID {}
 No plugs	Žádné konektory
-No report block {}	Žádný blok výkazů {}
 No routed wire, cable or tube {}	Žádný vedený vodič, kabel ani trubka {}
 No segment template named {}	Žádná šablona segmentu s názvem {}
 No subproject {}	Žádný podprojekt {}
@@ -1076,6 +1094,7 @@ Not a valid JSON file: {}	Není platný soubor JSON: {}
 Not a valid KiCad file (line {})	Není platný soubor KiCad (řádek {})
 Not a valid project file: {}	Neplatný soubor projektu: {}
 Not a valid property library: {}	Není platná knihovna vlastností: {}
+Not actuated	Neaktivováno
 Not an Excel workbook (.xlsx)	Není sešit aplikace Excel (.xlsx)
 Not connected	Nepřipojeno
 Not in the single-line diagram	Není v jednopólovém schématu
@@ -1183,6 +1202,7 @@ PLC global variable list for Beckhoff TwinCAT 3 (TcGVL)	Seznam globálních prom
 PLC global variables (IEC 61131-3)	Globální proměnné PLC (IEC 61131-3)
 PLC hardware	Hardware PLC
 PLC hardware (AutomationML)	Hardware PLC (AutomationML)
+PLC program, line {}: {}	Program PLC, řádek {}: {}
 PLC symbol table (CSV)	Tabulka symbolů PLC (CSV)
 PLC symbol table for Siemens STEP 7 classic (SDF)	Tabulka symbolů PLC pro Siemens STEP 7 classic (SDF)
 PLC tag table for Siemens TIA Portal (Excel)	Tabulka proměnných PLC pro Siemens TIA Portal (Excel)
@@ -1208,7 +1228,6 @@ Page {}: its enclosure no longer exists	Stránka {}: její skříň již neexist
 Page {}: mounting layout pages stay in the main project	Stránka {}: stránky montážního plánu zůstávají v hlavním projektu
 Page {}: unknown symbol {}	Stránka {}: neznámý symbol {}
 Pages of subproject {} cannot be taken out again	Stránky podprojektu {} nelze znovu vyčlenit
-Pages: names and ranges, e.g. 1-3, 5 (default: all pages)	Stránky: názvy a rozsahy, např. 1-3, 5 (výchozí: všechny stránky)
 Panel 1	Rozváděč 1
 Panel 2	Rozváděč 2
 Panel layout in 3D (IFC)	Rozvržení rozváděče ve 3D (IFC)
@@ -1317,6 +1336,7 @@ Power factor meter	Měřič účiníku
 Power loss (W)	Ztrátový výkon (W)
 Power module	Napájecí modul
 Power supplies, transformers	Napájecí zdroje, transformátory
+Power supplies, transformers and batteries	Napájecí zdroje, transformátory a baterie
 Power supply	Napájení
 Power supply AC/DC	Napájecí zdroj AC/DC
 Power supply and transformers	Napájení a transformátory
@@ -1400,6 +1420,7 @@ Push button NO SB (GOST)	Tlačítko, spínací SB (GOST)
 Push button NO, latching	Tlačítko, spínací, s aretací
 Push button with key NC, latching	Tlačítko s klíčem, rozpínací, s aretací
 Push button with key NO, latching	Tlačítko s klíčem, spínací, s aretací
+Push buttons, switches and sensors	Tlačítka, spínače a snímače
 Pushbutton NC	Tlačítko rozpínací
 Pushbutton NO	Tlačítko spínací
 Pyramid roof	Stanová střecha
@@ -1497,9 +1518,10 @@ Rule {}: no macro {}	Pravidlo {}: žádné makro {}
 Rule {}: {}	Pravidlo {}: {}
 Rule {}: {} has no variant {}	Pravidlo {}: {} nemá variantu {}
 Rule {}: {} is no page macro	Pravidlo {}: {} není makro stránky
+Run-up time	Doba rozběhu
 SELV, PELV, Electrical separation or none	SELV, PELV, Elektrické oddělení nebo žádné
 SVG image (one page)	Obrázek SVG (jedna stránka)
-Saddle jumper	Zásuvná propojka
+Saddle jumper	Sedlová propojka
 Safe torque off (STO)	Bezpečně vypnutý moment (STO)
 Safety	Bezpečnost
 Safety and security	Bezpečnost a ochrana
@@ -1521,6 +1543,8 @@ Scale of the floor plans, 1 : n (default: what a text of the sheet says, such as
 Scale sheets whose drawing is larger than the drawing area of the page down to fit	Zmenšit listy, jejichž výkres je větší než kreslicí plocha stránky, aby se vešly
 Scaling maximum	Maximum škálování
 Scaling minimum	Minimum škálování
+Scenario	Scénář
+Scenario step	Krok scénáře
 Schematic (multi-line)	Schéma (vícepólové)
 Schematic A4 portrait	Schéma A4 na výšku
 Second end only	Jen druhý konec
@@ -1594,6 +1618,23 @@ Signal range	Rozsah signálu
 Signed by	Podepsal
 Signed on	Podepsáno dne
 Silencer	Tlumič hluku
+Simulation {}, step {}: the current of {} is {} A, expected less than {} A	Simulace {}, krok {}: proud {} je {} A, očekáváno méně než {} A
+Simulation {}, step {}: the current of {} is {} A, expected more than {} A	Simulace {}, krok {}: proud {} je {} A, očekáváno více než {} A
+Simulation {}, step {}: the power of {} is {} W, expected less than {} W	Simulace {}, krok {}: výkon {} je {} W, očekáváno méně než {} W
+Simulation {}, step {}: the power of {} is {} W, expected more than {} W	Simulace {}, krok {}: výkon {} je {} W, očekáváno více než {} W
+Simulation {}, step {}: the voltage of {} is {} V, expected less than {} V	Simulace {}, krok {}: napětí {} je {} V, očekáváno méně než {} V
+Simulation {}, step {}: the voltage of {} is {} V, expected more than {} V	Simulace {}, krok {}: napětí {} je {} V, očekáváno více než {} V
+Simulation {}, step {}: {} cannot be operated by hand	Simulace {}, krok {}: {} nelze ovládat ručně
+Simulation {}, step {}: {} does not turn forward	Simulace {}, krok {}: {} se netočí vpravo
+Simulation {}, step {}: {} does not turn in reverse	Simulace {}, krok {}: {} se netočí vlevo
+Simulation {}, step {}: {} does not work, expected to work	Simulace {}, krok {}: {} nepracuje, ačkoli má pracovat
+Simulation {}, step {}: {} is not a device of the circuit	Simulace {}, krok {}: {} není přístrojem obvodu
+Simulation {}, step {}: {} is off, expected on	Simulace {}, krok {}: {} je ve stavu vypnuto, očekáváno zapnuto
+Simulation {}, step {}: {} is on, expected off	Simulace {}, krok {}: {} je ve stavu zapnuto, očekáváno vypnuto
+Simulation {}, step {}: {} is {}, expected less than {}	Simulace {}, krok {}: {} je {}, očekáváno méně než {}
+Simulation {}, step {}: {} is {}, expected more than {}	Simulace {}, krok {}: {} je {}, očekáváno více než {}
+Simulation {}, step {}: {} is {}, expected {}	Simulace {}, krok {}: {} je {}, očekáváno {}
+Simulation {}, step {}: {} works, expected not to work	Simulace {}, krok {}: {} pracuje, ačkoli pracovat nemá
 Single, free-standing	Samostatně, volně stojící
 Single, wall mounted	Samostatně, montáž na stěnu
 Single-line / overview	Jednopólové / přehled
@@ -1716,6 +1757,7 @@ Tap	Závitník
 Tapped hole	Závitový otvor
 Tapping	Řezání závitů
 Target	Cíl
+Technical characteristics	Technické charakteristiky
 Temperature	Teplota
 Temperature controller	Regulátor teploty
 Temperature range	Teplotní rozsah
@@ -1746,6 +1788,7 @@ The DXF file contains nothing that can be imported	Soubor DXF neobsahuje nic, co
 The FreeCAD document has no devices of OpenECraft (objects with the property OEC_Tag)	Dokument FreeCAD neobsahuje žádné přístroje z OpenECraft (objekty s vlastností OEC_Tag)
 The KiCad symbol library has no symbols	Knihovna symbolů KiCad neobsahuje žádné symboly
 The PDF has no pages that can be read	PDF nemá žádné čitelné stránky
+The PLC has no input or output {}	PLC nemá vstup ani výstup {}
 The SolidCraft design has no bodies	Návrh SolidCraft neobsahuje žádná tělesa
 The SolidCraft design is damaged	Návrh SolidCraft je poškozený
 The SolidCraft design was saved without its model: save it in SolidCraft with the model cache	Návrh SolidCraft byl uložen bez svého modelu: uložte ho v SolidCraft s mezipamětí modelu
@@ -1760,6 +1803,7 @@ The board has no outline on the layer Edge.Cuts	Deska nemá obrys ve vrstvě Edg
 The cabinet line-up in its room: L-shaped floor plan, inner wall, door and window, the line-up at its place, a mounting rail with a socket outlet on a wall, a wall-mounted emergency light and a cable tray under the ceiling.	Řada rozvaděčů ve své místnosti: půdorys ve tvaru L, vnitřní stěna, dveře a okno, řada na svém místě, lišta se zásuvkou na stěně, nouzové svítidlo na stěně a kabelový žlab pod stropem.
 The cable of {} needs at least {} cores	Kabel {} potřebuje alespoň {} žil
 The codes set class by class for this project; a project template passes them on	Kódy nastavené třídu po třídě pro tento projekt; šablona projektu je předává dál
+The comment does not end	Komentář není ukončen
 The configuration is not a JSON object	Konfigurace není objekt JSON
 The conveyor after its first release: a released and locked revision, changes marked since, review comments with redlining, a change request, revision B in the approval workflow and a baseline to compare with.	Dopravník po prvním uvolnění: uvolněná a uzamčená revize, od té doby označené změny, komentáře z kontroly s červenými značkami, žádost o změnu, revize B ve schvalovacím procesu a základní stav k porovnání.
 The coordinates of the reference point must be numbers	Souřadnice referenčního bodu musí být čísla
@@ -1773,6 +1817,7 @@ The file is empty	Soubor je prázdný
 The file was written by a newer version (format {}): data this version does not know is lost when saving	Soubor byl zapsán novější verzí (formát {}): data, která tato verze nezná, se při uložení ztratí
 The file was written by a newer version of OpenECraft (format {}) that this version cannot read. Update OpenECraft to open it. ({})	Soubor byl zapsán novější verzí OpenECraft (formát {}), kterou tato verze neumí přečíst. Aktualizujte OpenECraft, abyste jej otevřeli. ({})
 The first column must be Key	První sloupec musí být Key
+The first value of a variable has to be a constant	Počáteční hodnota proměnné musí být konstanta
 The folder {} already holds the project {}: a split project needs a folder of its own	Složka {} již obsahuje projekt {}: rozdělený projekt potřebuje vlastní složku
 The folder {} holds files that belong to no project ({}): a split project needs a folder of its own	Složka {} obsahuje soubory, které nepatří k žádnému projektu ({}): rozdělený projekt potřebuje vlastní složku
 The formula ends too early	Vzorec končí příliš brzy
@@ -1784,6 +1829,7 @@ The last page cannot be deleted	Poslední stránku nelze odstranit
 The letter code scheme needs a name	Systém písmenných kódů potřebuje název
 The levels of multi-level terminals: terminals with the same number were put on levels in their order	Patra vícepatrových svorek: svorky se stejným číslem byly umístěny do pater v jejich pořadí
 The library holds {} macros; name one	Počet maker v knihovně: {}; zadejte název jednoho z nich
+The loop does not end within a cycle	Smyčka neskončí během jednoho cyklu
 The macro box has no items left	V rámečku makra nezůstaly žádné prvky
 The netlist has no component {} with connected pins	Seznam sítí neobsahuje součástku {} s připojenými piny
 The netlist has no connectors (references J, P, X, CN, TB): name the components whose pins are the connections of the board	Seznam sítí neobsahuje žádné konektory (reference J, P, X, CN, TB): uveďte součástky, jejichž piny jsou přípojkami desky
@@ -1915,10 +1961,11 @@ UL listed	Certifikace UL
 UV resistant	Odolný proti UV
 Unbalance {} %	Nesymetrie {} %
 Undervoltage relay	Podpěťové relé
+Unexpected {}	Neočekávané: {}
 Unit of measurement	Měrná jednotka
 Unit price	Jednotková cena
 Unknown cable {}	Neznámý kabel {}
-Unknown device: {}	Neznámý přístroj: {}
+Unknown function {}	Neznámá funkce {}
 Unknown function {} in the formula	Neznámá funkce {} ve vzorci
 Unknown job {}	Neznámá zakázka {}
 Unknown letter-code class: {}	Neznámá třída písmenného kódu: {}
@@ -1929,6 +1976,8 @@ Unknown object: {}	Neznámý objekt: {}
 Unknown revision	Neznámá revize
 Unknown symbol '{}'	Neznámý symbol '{}'
 Unknown tool {}	Neznámý nástroj {}
+Unknown type {}	Neznámý typ {}
+Unknown variable {}	Neznámá proměnná {}
 Unused connection points	Nepoužité připojovací body
 Upper limit of the setting range	Horní mez rozsahu nastavení
 Upstream	Předřazený
@@ -2128,8 +2177,13 @@ yellow	žlutá
 {} cannot be removed	{} nelze odebrat
 {} cannot be renamed	{} nelze přejmenovat
 {} differences taken over	Převzato rozdílů: {}
+{} does not take these values	{} tyto hodnoty nepřijímá
+{} does not take {} and {}	{} nepřijímá {} a {}
 {} duplicate ids renumbered	Přečíslováno {} duplicitních ID
+{} expected at the end of the program	Na konci programu se očekává {}
+{} expected instead of {}	Očekává se {} místo {}
 {} fits none of the parts of {}	{} se nehodí k žádnému dílu {}
+{} found where {} is expected	Nalezeno {} tam, kde se očekává {}
 {} from above	{} – pohled shora
 {} from behind	{} – pohled zezadu
 {} from below	{} – pohled zdola
@@ -2139,6 +2193,8 @@ yellow	žlutá
 {} frozen routes changed their length	Zmrazené trasy se změněnou délkou: {}
 {} has no MTTFd, B10d, PL or PFHd	{} nemá MTTFd, B10d, PL ani PFHd
 {} has no door or window {}	{} nemá dveře ani okno {}
+{} has no input or output {}	{} nemá vstup ani výstup {}
+{} has no input {}	{} nemá vstup {}
 {} has nothing to manufacture	{} nemá nic k výrobě
 {} has three phases: it needs a three-phase protective device	{} má tři fáze: potřebuje třípólový ochranný přístroj
 {} holds an unresolved merge conflict of git: the file was merged as text. Take one version of the file (git checkout --ours or --theirs), then set up the merge driver for split projects (merge_project_file) before merging again	{} obsahuje nevyřešený konflikt slučování gitu: soubor byl sloučen jako text. Převezměte jednu verzi souboru (git checkout --ours nebo --theirs) a poté před dalším slučováním nastavte slučovací ovladač pro rozdělené projekty (merge_project_file)
@@ -2147,6 +2203,7 @@ yellow	žlutá
 {} is a built-in scheme	{} je vestavěné schéma
 {} is a busbar machine and makes no sheets	{} je stroj na zpracování přípojnic a nevyrábí plechy
 {} is above the last step	{} je nad posledním stupněm
+{} is declared twice	{}: deklarováno dvakrát
 {} is defined twice	Název {} je definován dvakrát
 {} is neither the protective device nor a device of the circuit of {}	{} není ani ochranný přístroj, ani přístroj obvodu {}
 {} is no cabinet: only cabinets have mounting planes	{} není rozváděč: montážní roviny mají jen rozváděče
@@ -2154,6 +2211,8 @@ yellow	žlutá
 {} is not a busbar machine	{} není stroj na zpracování přípojnic
 {} is not a number	{} není číslo
 {} is not a property of {}	{} není vlastností {}
+{} is not a time	{} není čas
+{} is not a variable for whole numbers	{} není proměnná pro celá čísla
 {} is not an approver of this project	{} není schvalovatelem tohoto projektu
 {} is not connected to the mains: place it without a protective device	{} se nepřipojuje k síti: umístěte jej bez ochranného přístroje
 {} is not placed in the plant layout	{} není umístěno v dispozici zařízení
@@ -2183,6 +2242,7 @@ yellow	žlutá
 {} single part assignments converted to part lists	{} jednotlivých přiřazení artiklů převedeno na seznamy artiklů
 {} stands outside the plot boundary	{} stojí mimo hranici pozemku
 {} symbols, {} wires, {} texts / graphics	Symboly: {}, vodiče: {}, texty / grafika: {}
+{} takes {} values	Počet hodnot, které přijímá {}: {}
 {} texts are not translated into {}	Nepřeložené texty do jazyka {1}: {0}
 {} unused device data records removed	Odebráno {} nepoužitých záznamů dat přístrojů
 {} wiring marks belong to wires that no longer exist	Značky zapojení ({}) patří k vodičům, které již neexistují

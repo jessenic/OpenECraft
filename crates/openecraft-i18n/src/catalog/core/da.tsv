@@ -23,16 +23,22 @@
 9 · Electrical room	9 · Elrum
 A device tag must not be empty	En komponentbetegnelse må ikke være tom
 A letter code has the letters A to Z only: {}	En bogstavkode har kun bogstaverne A til Z: {}
+A name expected at the end of the program	Der forventes et navn i slutningen af programmet
+A name expected instead of {}	Der forventes et navn i stedet for {}
 A pipe run turns at right angles	Et rørtracé drejer i rette vinkler
 A plot boundary has at least three corners	En grundgrænse har mindst tre hjørner
 A port cannot be connected to itself	En port kan ikke forbindes med sig selv
 A room goes before or after another room	Et rum flyttes før eller efter et andet rum
 A room needs at least four walls	Et rum skal have mindst fire vægge
+A save of this project was stopped before it was finished. Open the project once in the desktop program, which finishes the save, then open it here again.	En gemning af projektet blev afbrudt, før den var færdig. Åbn projektet én gang i skrivebordsprogrammet, som fuldfører gemningen, og åbn det derefter her igen.
 A section number consists of letters and digits and does not start with 0	Et afsnitsnummer består af bogstaver og cifre og begynder ikke med 0
 A section number must not be empty or contain a dot	Et afsnitsnummer må ikke være tomt eller indeholde et punktum
 A three-phase motor in both directions with interlocked contactors: power and control circuit sized from the motor power, optional report pages	En trefasemotor i begge omløbsretninger med forriglede kontaktorer: kraft- og styrekreds dimensioneret ud fra motoreffekten, valgfrie rapportsider
 A three-phase motor started in star and run in delta: power and control circuit sized from the motor power, optional report pages	En trefasemotor, der starter i stjerne og kører i trekant: kraft- og styrekreds dimensioneret ud fra motoreffekten, valgfrie rapportsider
 A three-phase motor switched on directly: power and control circuit sized from the motor power, optional terminal diagram, connection list, device list and bill of materials	En direkte indkoblet trefasemotor: kraft- og styrekreds dimensioneret ud fra motoreffekten, valgfrit klemdiagram, forbindelsesliste, enhedsliste og stykliste
+A value expected at the end of the program	Der forventes en værdi i slutningen af programmet
+A value expected instead of {}	Der forventes en værdi i stedet for {}
+A whole number expected instead of {}	Der forventes et heltal i stedet for {}
 A0 landscape	A0 liggende
 A1 landscape	A1 liggende
 A2 landscape	A2 liggende
@@ -70,6 +76,7 @@ All symbols of the library instead of those the project uses	Alle bibliotekets s
 Ammeter	Amperemeter
 Ammeter, reactive current	Amperemeter, reaktiv strøm
 Ampere-hour meter	Amperetimetæller
+An address expected instead of {}	Der forventes en adresse i stedet for {}
 An option cannot hide all pages	En option kan ikke skjule alle sider
 Analog input module	Analogt indgangsmodul
 Analog output module	Analogt udgangsmodul
@@ -84,6 +91,7 @@ Approvals	Godkendelser
 Approved by	Godkendt af
 Arms {} and {}	Arme {} og {}
 Asset number	Aktivnummer
+Assumed	Antaget
 Author of the last revision	Forfatter til den seneste revision
 Autotransformer 1-phase	Autotransformer 1-faset
 Autotransformer 1-phase, adjustable	Autotransformer 1-faset, justerbar
@@ -123,6 +131,7 @@ Bonding conductor {} refers to the unknown bonding point {}	Udligningsleder {} h
 Bonding conductor {} – {} has no cross-section	Udligningsleder {} – {} har intet tværsnit
 Bonding conductor {} – {} has {} mm², at least {} mm² are required	Udligningsleder {} – {} har {} mm², mindst {} mm² er påkrævet
 Both ends	Begge ender
+Bounce time	Prelletid
 Brake (electromagnetic)	Bremse (elektromagnetisk)
 Brake torque	Bremsemoment
 Brake voltage	Bremsespænding
@@ -194,6 +203,8 @@ Cam switch NC	Kamafbryder, bryde
 Cam switch NO	Kamafbryder, slutte
 Cannot delete {}: {}	Kan ikke slette {}: {}
 Cannot read the DWG file: {}	Kan ikke læse DWG-filen: {}
+Cannot read the position switch: {}	Kan ikke læse positionsafbryderen: {}
+Cannot read the simulation step: {}	Kan ikke læse simuleringstrinnet: {}
 Capacitive sensor, 2-wire	Kapacitiv sensor, 2-leder
 Capacitive sensor, 3-wire	Kapacitiv sensor, 3-leder
 Capacitor	Kondensator
@@ -236,6 +247,7 @@ Circuit breaker 3-pole QF (GB)	Maksimalafbryder 3-polet QF (GB)
 Circuit breaker 3-pole QF (GOST)	Maksimalafbryder 3-polet QF (GOST)
 Circuit breaker 3-pole, thermal-magnetic	Maksimalafbryder 3-polet, termisk-magnetisk
 Circuit breaker 4-pole	Effektafbryder 4-polet
+Circuit breakers, fuses, disconnectors and overload relays	Automatsikringer, sikringer, adskillere og overbelastningsrelæer
 Circuit diagrams	Strømskemaer
 Circuits, protective devices, switches and terminals labelled	Kredse, beskyttelsesudstyr, afbrydere og klemmer mærket
 Circular milling	Cirkulær fræsning
@@ -248,6 +260,7 @@ Clutch (electromagnetic)	Kobling (elektromagnetisk)
 Coil and timing	Spole og tidsforløb
 Coil voltage type	Spolespændingstype
 Coils / Relays	Spoler / relæer
+Coils, valves, lamps, heaters and motors	Spoler, ventiler, lamper, varmelegemer og motorer
 Collision	Kollision
 Column Segment is missing	Kolonnen Segment mangler
 Column {} cannot be changed	Kolonnen {} kan ikke ændres
@@ -289,6 +302,7 @@ Contactor main contacts KM (GB)	Kontaktorhovedkontakter KM (GB)
 Contactor main contacts KM (GOST)	Kontaktorhovedkontakter KM (GOST)
 Contactor main contacts MC (JIS)	Kontaktorhovedkontakter MC (JIS)
 Contacts	Kontakter
+Contacts of relays, contactors and timers	Kontakter på relæer, kontaktorer og tidsrelæer
 Contents	Indhold
 Continued on the next page	Fortsættes på næste side
 Contour milling	Konturfræsning
@@ -401,6 +415,7 @@ Device group {}: {} is not a valve	Enhedsgruppe {}: {} er ikke en ventil
 Device group {}: {} is not in the schematic	Enhedsgruppe {}: {} er ikke i diagrammet
 Device list	Enhedsliste
 Device marker	Enhedsskilt
+Device model {}: the symbols or the paths are missing	Enhedsmodel {}: symbolerne eller stierne mangler
 Device tag {} must not contain blanks or the separators ; | ,	Betegnelsen {} må ikke indeholde mellemrum eller skilletegnene ; | ,
 Device tag {} must start with -, = or +	Betegnelsen {} skal begynde med -, = eller +
 Device {} already exists	Enheden {} findes allerede
@@ -417,6 +432,7 @@ Digital input / output module	Digitalt ind-/udgangsmodul
 Digital input module	Digitalt indgangsmodul
 Digital output module	Digitalt udgangsmodul
 Dimmer (installation)	Lysdæmper (installation)
+Diodes and LEDs	Dioder og LED'er
 Directional valve	Retningsventil
 Disconnect switch 3-pole (NFPA)	Adskiller 3-polet (NFPA)
 Disconnect terminal	Skilleklemme
@@ -942,6 +958,7 @@ Medium voltage switchgear	Mellemspændingsanlæg
 Message levels	Meddelelsesniveauer
 Metal cable carrier	Metallisk kabelbærer
 Meter	Måler
+Meters, current transformers and drives in the main circuit	Målere, strømtransformere og drev i hovedkredsen
 Minimum ambient temperature	Minimal omgivelsestemperatur
 Minimum bending radius	Minimal bøjningsradius
 Minimum clearance	Minimumsafstand
@@ -954,6 +971,8 @@ Moisture	Fugt
 Moment of inertia	Inertimoment
 Monitoring and protection	Overvågning og beskyttelse
 Motion detector	Bevægelsesmelder
+Motion {} of the simulation: no device {} in the circuit	Simuleringens bevægelse {}: ingen enhed {} i kredsløbet
+Motion {} of the simulation: nothing moves it	Simuleringens bevægelse {}: intet bevæger den
 Motor (NFPA)	Motor (NFPA)
 Motor (single-line)	Motor (enstreget)
 Motor 1-phase	Motor 1-faset
@@ -1041,7 +1060,6 @@ No option {}	Ingen option {}
 No page or page item with id {}	Ingen side eller sideelement med id {}
 No page with id {}	Ingen side med id {}
 No plugs	Ingen stik
-No report block {}	Ingen rapportblok {}
 No routed wire, cable or tube {}	Ingen ført ledning, kabel eller rør {}
 No segment template named {}	Ingen segmentskabelon med navnet {}
 No subproject {}	Intet delprojekt {}
@@ -1076,6 +1094,7 @@ Not a valid JSON file: {}	Ikke en gyldig JSON-fil: {}
 Not a valid KiCad file (line {})	Ikke en gyldig KiCad-fil (linje {})
 Not a valid project file: {}	Ikke en gyldig projektfil: {}
 Not a valid property library: {}	Ikke et gyldigt egenskabsbibliotek: {}
+Not actuated	Ikke aktiveret
 Not an Excel workbook (.xlsx)	Ikke en Excel-projektmappe (.xlsx)
 Not connected	Ikke tilsluttet
 Not in the single-line diagram	Ikke i enstregsdiagrammet
@@ -1183,6 +1202,7 @@ PLC global variable list for Beckhoff TwinCAT 3 (TcGVL)	Global PLC-variabelliste
 PLC global variables (IEC 61131-3)	Globale PLC-variabler (IEC 61131-3)
 PLC hardware	PLC-hardware
 PLC hardware (AutomationML)	PLC-hardware (AutomationML)
+PLC program, line {}: {}	PLC-program, linje {}: {}
 PLC symbol table (CSV)	PLC-symboltabel (CSV)
 PLC symbol table for Siemens STEP 7 classic (SDF)	PLC-symboltabel til Siemens STEP 7 classic (SDF)
 PLC tag table for Siemens TIA Portal (Excel)	PLC-tagtabel til Siemens TIA Portal (Excel)
@@ -1208,7 +1228,6 @@ Page {}: its enclosure no longer exists	Side {}: Dens kapsling findes ikke læng
 Page {}: mounting layout pages stay in the main project	Side {}: sider med monteringslayout forbliver i hovedprojektet
 Page {}: unknown symbol {}	Side {}: ukendt symbol {}
 Pages of subproject {} cannot be taken out again	Sider i delprojekt {} kan ikke udtages igen
-Pages: names and ranges, e.g. 1-3, 5 (default: all pages)	Sider: navne og intervaller, f.eks. 1-3, 5 (standard: alle sider)
 Panel 1	Tavle 1
 Panel 2	Tavle 2
 Panel layout in 3D (IFC)	Tavlelayout i 3D (IFC)
@@ -1317,6 +1336,7 @@ Power factor meter	Effektfaktormåler
 Power loss (W)	Effekttab (W)
 Power module	Strømforsyningsmodul
 Power supplies, transformers	Strømforsyninger, transformere
+Power supplies, transformers and batteries	Strømforsyninger, transformere og batterier
 Power supply	Strømforsyning
 Power supply AC/DC	Strømforsyning AC/DC
 Power supply and transformers	Strømforsyning og transformere
@@ -1400,6 +1420,7 @@ Push button NO SB (GOST)	Trykknap, slutte SB (GOST)
 Push button NO, latching	Trykknap, slutte, låsende
 Push button with key NC, latching	Trykknap med nøgle, bryde, låsende
 Push button with key NO, latching	Trykknap med nøgle, slutte, låsende
+Push buttons, switches and sensors	Trykknapper, afbrydere og sensorer
 Pushbutton NC	Trykknap brydekontakt
 Pushbutton NO	Trykknap sluttekontakt
 Pyramid roof	Pyramidetag
@@ -1497,9 +1518,10 @@ Rule {}: no macro {}	Regel {}: ingen makro {}
 Rule {}: {}	Regel {}: {}
 Rule {}: {} has no variant {}	Regel {}: {} har ingen variant {}
 Rule {}: {} is no page macro	Regel {}: {} er ikke en sidemakro
+Run-up time	Opstartstid
 SELV, PELV, Electrical separation or none	SELV, PELV, Elektrisk adskillelse eller ingen
 SVG image (one page)	SVG-billede (én side)
-Saddle jumper	Stikbro
+Saddle jumper	Sadelbro
 Safe torque off (STO)	Sikker momentfrakobling (STO)
 Safety	Sikkerhed
 Safety and security	Sikkerhed og sikring
@@ -1521,6 +1543,8 @@ Scale of the floor plans, 1 : n (default: what a text of the sheet says, such as
 Scale sheets whose drawing is larger than the drawing area of the page down to fit	Formindsk ark, hvis tegning er større end sidens tegneområde, så de passer
 Scaling maximum	Skalering maksimum
 Scaling minimum	Skalering minimum
+Scenario	Scenarie
+Scenario step	Scenarietrin
 Schematic (multi-line)	Diagram (flerstreget)
 Schematic A4 portrait	Diagram A4 stående
 Second end only	Kun anden ende
@@ -1594,6 +1618,23 @@ Signal range	Signalområde
 Signed by	Underskrevet af
 Signed on	Underskrevet den
 Silencer	Lyddæmper
+Simulation {}, step {}: the current of {} is {} A, expected less than {} A	Simulering {}, trin {}: strømmen for {} er {} A, forventet mindre end {} A
+Simulation {}, step {}: the current of {} is {} A, expected more than {} A	Simulering {}, trin {}: strømmen for {} er {} A, forventet mere end {} A
+Simulation {}, step {}: the power of {} is {} W, expected less than {} W	Simulering {}, trin {}: effekten for {} er {} W, forventet mindre end {} W
+Simulation {}, step {}: the power of {} is {} W, expected more than {} W	Simulering {}, trin {}: effekten for {} er {} W, forventet mere end {} W
+Simulation {}, step {}: the voltage of {} is {} V, expected less than {} V	Simulering {}, trin {}: spændingen for {} er {} V, forventet mindre end {} V
+Simulation {}, step {}: the voltage of {} is {} V, expected more than {} V	Simulering {}, trin {}: spændingen for {} er {} V, forventet mere end {} V
+Simulation {}, step {}: {} cannot be operated by hand	Simulering {}, trin {}: {} kan ikke betjenes manuelt
+Simulation {}, step {}: {} does not turn forward	Simulering {}, trin {}: {} drejer ikke forlæns
+Simulation {}, step {}: {} does not turn in reverse	Simulering {}, trin {}: {} drejer ikke baglæns
+Simulation {}, step {}: {} does not work, expected to work	Simulering {}, trin {}: {} er ikke i drift, forventet i drift
+Simulation {}, step {}: {} is not a device of the circuit	Simulering {}, trin {}: {} er ikke en enhed i kredsløbet
+Simulation {}, step {}: {} is off, expected on	Simulering {}, trin {}: {} er fra, forventet til
+Simulation {}, step {}: {} is on, expected off	Simulering {}, trin {}: {} er til, forventet fra
+Simulation {}, step {}: {} is {}, expected less than {}	Simulering {}, trin {}: {} er {}, forventet mindre end {}
+Simulation {}, step {}: {} is {}, expected more than {}	Simulering {}, trin {}: {} er {}, forventet mere end {}
+Simulation {}, step {}: {} is {}, expected {}	Simulering {}, trin {}: {} er {}, forventet {}
+Simulation {}, step {}: {} works, expected not to work	Simulering {}, trin {}: {} er i drift, forventet ikke i drift
 Single, free-standing	Enkelt, fritstående
 Single, wall mounted	Enkelt, vægmonteret
 Single-line / overview	Enstreget / oversigt
@@ -1716,6 +1757,7 @@ Tap	Gevindtap
 Tapped hole	Gevindhul
 Tapping	Gevindskæring
 Target	Mål
+Technical characteristics	Tekniske karakteristika
 Temperature	Temperatur
 Temperature controller	Temperaturregulator
 Temperature range	Temperaturområde
@@ -1746,6 +1788,7 @@ The DXF file contains nothing that can be imported	DXF-filen indeholder intet, d
 The FreeCAD document has no devices of OpenECraft (objects with the property OEC_Tag)	FreeCAD-dokumentet indeholder ingen enheder fra OpenECraft (objekter med egenskaben OEC_Tag)
 The KiCad symbol library has no symbols	KiCad-symbolbiblioteket indeholder ingen symboler
 The PDF has no pages that can be read	PDF'en har ingen sider, der kan læses
+The PLC has no input or output {}	PLC'en har ingen indgang eller udgang {}
 The SolidCraft design has no bodies	SolidCraft-designet har ingen legemer
 The SolidCraft design is damaged	SolidCraft-designet er beskadiget
 The SolidCraft design was saved without its model: save it in SolidCraft with the model cache	SolidCraft-designet blev gemt uden sin model: gem det i SolidCraft med modelcachen
@@ -1760,6 +1803,7 @@ The board has no outline on the layer Edge.Cuts	Printkortet har intet omrids på
 The cabinet line-up in its room: L-shaped floor plan, inner wall, door and window, the line-up at its place, a mounting rail with a socket outlet on a wall, a wall-mounted emergency light and a cable tray under the ceiling.	Tavlerækken i sit rum: L-formet plan, indervæg, dør og vindue, tavlerækken på sin plads, en skinne med en stikkontakt på en væg, en vægmonteret nødbelysning og en kabelbakke under loftet.
 The cable of {} needs at least {} cores	Kablet til {} skal have mindst {} ledere
 The codes set class by class for this project; a project template passes them on	Koderne angivet klasse for klasse for dette projekt; en projektskabelon giver dem videre
+The comment does not end	Kommentaren afsluttes ikke
 The configuration is not a JSON object	Konfigurationen er ikke et JSON-objekt
 The conveyor after its first release: a released and locked revision, changes marked since, review comments with redlining, a change request, revision B in the approval workflow and a baseline to compare with.	Transportbåndet efter den første frigivelse: en frigivet og låst revision, ændringer markeret siden, gennemgangskommentarer med rødmarkering, en ændringsanmodning, revision B i godkendelsesforløbet og en baseline at sammenligne med.
 The coordinates of the reference point must be numbers	Referencepunktets koordinater skal være tal
@@ -1773,6 +1817,7 @@ The file is empty	Filen er tom
 The file was written by a newer version (format {}): data this version does not know is lost when saving	Filen er skrevet af en nyere version (format {}): data, som denne version ikke kender, går tabt ved lagring
 The file was written by a newer version of OpenECraft (format {}) that this version cannot read. Update OpenECraft to open it. ({})	Filen er skrevet af en nyere version af OpenECraft (format {}), som denne version ikke kan læse. Opdater OpenECraft for at åbne den. ({})
 The first column must be Key	Den første kolonne skal være Key
+The first value of a variable has to be a constant	En variabels startværdi skal være en konstant
 The folder {} already holds the project {}: a split project needs a folder of its own	Mappen {} indeholder allerede projektet {}: et opdelt projekt skal have sin egen mappe
 The folder {} holds files that belong to no project ({}): a split project needs a folder of its own	Mappen {} indeholder filer, der ikke hører til noget projekt ({}): et opdelt projekt skal have sin egen mappe
 The formula ends too early	Formlen slutter for tidligt
@@ -1784,6 +1829,7 @@ The last page cannot be deleted	Den sidste side kan ikke slettes
 The letter code scheme needs a name	Skemaet for bogstavkoder skal have et navn
 The levels of multi-level terminals: terminals with the same number were put on levels in their order	Etagerne i etageklemmer: klemmer med samme nummer er lagt på etager i deres rækkefølge
 The library holds {} macros; name one	Biblioteket indeholder {} makroer; angiv en
+The loop does not end within a cycle	Løkken slutter ikke inden for en cyklus
 The macro box has no items left	Makroboksen har ikke flere elementer
 The netlist has no component {} with connected pins	Netlisten har ingen komponent {} med tilsluttede ben
 The netlist has no connectors (references J, P, X, CN, TB): name the components whose pins are the connections of the board	Netlisten har ingen stik (referencer J, P, X, CN, TB): angiv de komponenter, hvis ben er printkortets tilslutninger
@@ -1914,10 +1960,11 @@ UL listed	UL-listet
 UV resistant	UV-bestandig
 Unbalance {} %	Ubalance {} %
 Undervoltage relay	Underspændingsrelæ
+Unexpected {}	Uventet: {}
 Unit of measurement	Måleenhed
 Unit price	Stykpris
 Unknown cable {}	Ukendt kabel {}
-Unknown device: {}	Ukendt enhed: {}
+Unknown function {}	Ukendt funktion {}
 Unknown function {} in the formula	Ukendt funktion {} i formlen
 Unknown job {}	Ukendt ordre {}
 Unknown letter-code class: {}	Ukendt bogstavkodeklasse: {}
@@ -1928,6 +1975,8 @@ Unknown object: {}	Ukendt objekt: {}
 Unknown revision	Ukendt revision
 Unknown symbol '{}'	Ukendt symbol '{}'
 Unknown tool {}	Ukendt værktøj {}
+Unknown type {}	Ukendt type {}
+Unknown variable {}	Ukendt variabel {}
 Unused connection points	Ubenyttede tilslutningspunkter
 Upper limit of the setting range	Indstillingsområdets øvre grænse
 Upstream	Foranliggende
@@ -2127,8 +2176,13 @@ yellow	gul
 {} cannot be removed	{} kan ikke fjernes
 {} cannot be renamed	{} kan ikke omdøbes
 {} differences taken over	{} forskelle overtaget
+{} does not take these values	{} accepterer ikke disse værdier
+{} does not take {} and {}	{} accepterer ikke {} og {}
 {} duplicate ids renumbered	{} dublerede id'er omnummereret
+{} expected at the end of the program	Der forventes {} i slutningen af programmet
+{} expected instead of {}	Der forventes {} i stedet for {}
 {} fits none of the parts of {}	{} passer ikke til nogen artikel i {}
+{} found where {} is expected	{} fundet, hvor {} forventes
 {} from above	{} ovenfra
 {} from behind	{} bagfra
 {} from below	{} nedefra
@@ -2138,6 +2192,8 @@ yellow	gul
 {} frozen routes changed their length	{} fastlåste føringer har ændret længde
 {} has no MTTFd, B10d, PL or PFHd	{} har hverken MTTFd, B10d, PL eller PFHd
 {} has no door or window {}	{} har ingen dør eller vindue {}
+{} has no input or output {}	{} har ingen indgang eller udgang {}
+{} has no input {}	{} har ingen indgang {}
 {} has nothing to manufacture	{} har intet at producere
 {} has three phases: it needs a three-phase protective device	{} har tre faser: det skal have en trefaset beskyttelsesenhed
 {} holds an unresolved merge conflict of git: the file was merged as text. Take one version of the file (git checkout --ours or --theirs), then set up the merge driver for split projects (merge_project_file) before merging again	{} indeholder en uløst flettekonflikt fra git: filen blev flettet som tekst. Tag én version af filen (git checkout --ours eller --theirs), og sæt derefter flettedriveren til opdelte projekter op (merge_project_file), før du fletter igen
@@ -2146,6 +2202,7 @@ yellow	gul
 {} is a built-in scheme	{} er et indbygget skema
 {} is a busbar machine and makes no sheets	{} er en skinnebearbejdningsmaskine og fremstiller ingen plader
 {} is above the last step	{} ligger over det sidste trin
+{} is declared twice	{} er erklæret to gange
 {} is defined twice	{} er defineret to gange
 {} is neither the protective device nor a device of the circuit of {}	{} er hverken beskyttelsesenheden eller en enhed i gruppen for {}
 {} is no cabinet: only cabinets have mounting planes	{} er ikke et skab: kun skabe har monteringsplaner
@@ -2153,6 +2210,8 @@ yellow	gul
 {} is not a busbar machine	{} er ikke en skinnebearbejdningsmaskine
 {} is not a number	{} er ikke et tal
 {} is not a property of {}	{} er ikke en egenskab for {}
+{} is not a time	{} er ikke en tid
+{} is not a variable for whole numbers	{} er ikke en variabel for heltal
 {} is not an approver of this project	{} er ikke godkender af dette projekt
 {} is not connected to the mains: place it without a protective device	{} tilsluttes ikke nettet: placer den uden beskyttelsesenhed
 {} is not placed in the plant layout	{} er ikke placeret i anlægslayoutet
@@ -2182,6 +2241,7 @@ yellow	gul
 {} single part assignments converted to part lists	{} enkelte artikeltildelinger konverteret til artikellister
 {} stands outside the plot boundary	{} står uden for grundgrænsen
 {} symbols, {} wires, {} texts / graphics	{} symboler, {} ledninger, {} tekster / grafik
+{} takes {} values	{} tager {} værdier
 {} texts are not translated into {}	{} tekster er ikke oversat til {}
 {} unused device data records removed	{} ubrugte enhedsdataposter fjernet
 {} wiring marks belong to wires that no longer exist	{} ledningsføringsmarkeringer hører til ledninger, der ikke længere findes

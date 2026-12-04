@@ -4,6 +4,7 @@
 //! translated through [`texts`].
 
 use axum::extract::Query;
+use axum::http::Uri;
 use axum::response::IntoResponse;
 use axum::Json;
 use openecraft_i18n::{tr_const, Lang};
@@ -12,10 +13,10 @@ use openecraft_parts::{productgroups, AccessoryMount, FnKind, TopGroup, PRODUCT_
 use openecraft_web::{TextQuery, WebTexts};
 
 const PAGE: &str = include_str!("web/portal.html");
-const SCRIPT: &str = include_str!("web/portal.js");
-const ADMIN_SCRIPT: &str = include_str!("web/admin.js");
-const EDIT_SCRIPT: &str = include_str!("web/edit.js");
-const DASHBOARD_SCRIPT: &str = include_str!("web/dashboard.js");
+pub(crate) const SCRIPT: &str = include_str!("web/portal.js");
+pub(crate) const ADMIN_SCRIPT: &str = include_str!("web/admin.js");
+pub(crate) const EDIT_SCRIPT: &str = include_str!("web/edit.js");
+pub(crate) const DASHBOARD_SCRIPT: &str = include_str!("web/dashboard.js");
 
 /// Texts of the page besides those of the shared scripts (`{}`: placeholders filled in
 /// by the page).
@@ -247,24 +248,29 @@ const TEXTS: &[&str] = &[
     tr_const!("The roles, the grants, the groups and the access without sign-in, with the version of the server. Restoring replaces the roles and grants and adds the groups; the directories stay as set up on the server."),
 ];
 
+/// The page with the versions of its files in their addresses.
+static VERSIONED: std::sync::LazyLock<String> = std::sync::LazyLock::new(|| {
+    openecraft_web::versioned(PAGE, &[("portal.js", SCRIPT), ("admin.js", ADMIN_SCRIPT), ("edit.js", EDIT_SCRIPT), ("dashboard.js", DASHBOARD_SCRIPT)])
+});
+
 pub async fn index() -> impl IntoResponse {
-    openecraft_web::page(PAGE)
+    openecraft_web::page(VERSIONED.as_str())
 }
 
-pub async fn script() -> impl IntoResponse {
-    openecraft_web::script(SCRIPT)
+pub async fn script(uri: Uri) -> impl IntoResponse {
+    openecraft_web::script(SCRIPT, &uri)
 }
 
-pub async fn admin_script() -> impl IntoResponse {
-    openecraft_web::script(ADMIN_SCRIPT)
+pub async fn admin_script(uri: Uri) -> impl IntoResponse {
+    openecraft_web::script(ADMIN_SCRIPT, &uri)
 }
 
-pub async fn edit_script() -> impl IntoResponse {
-    openecraft_web::script(EDIT_SCRIPT)
+pub async fn edit_script(uri: Uri) -> impl IntoResponse {
+    openecraft_web::script(EDIT_SCRIPT, &uri)
 }
 
-pub async fn dashboard_script() -> impl IntoResponse {
-    openecraft_web::script(DASHBOARD_SCRIPT)
+pub async fn dashboard_script(uri: Uri) -> impl IntoResponse {
+    openecraft_web::script(DASHBOARD_SCRIPT, &uri)
 }
 
 pub fn web_texts(lang: Lang) -> WebTexts {

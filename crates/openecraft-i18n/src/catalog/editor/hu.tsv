@@ -65,6 +65,7 @@ A large text across every page, e.g. DRAFT while a revision is being prepared; t
 A level on top of the highest one	Egy szint a legfelső fölé
 A local file opens locally, a server project is opened on the project server again	A helyi fájl helyben nyílik meg, a kiszolgálóprojekt újra a projektkiszolgálón nyílik meg
 A local file or a project on the project server	Helyi fájl vagy projekt a projektkiszolgálón
+A motion is what the circuit moves: a cylinder extends while its valve is on, a part travels while the motor runs. Position switches are actuated on a part of the way.	A mozgás az, amit az áramkör mozgat: a henger kijár, amíg a szelepe be van kapcsolva, a munkadarab halad, amíg a motor jár. A helyzetkapcsolók az út egy szakaszán vannak működtetve.
 A mounting plane on stand-offs: click the mounting plate or a wall of the cabinet in the 3D view (or the face shown) to put it in front of it, then drag its grips to move it	Szerelősík távtartókon: kattintson a 3D nézetben a szerelőlapra vagy a szekrény egyik falára (vagy a megjelenített felületre), hogy elé kerüljön, majd a fogantyúk húzásával mozgassa
 A new enclosure of the same part, bayed at this frame	Ugyanannak a cikknek egy új szekrénye, ehhez a kerethez sorolva
 A new enclosure standing in this room	Új szekrény ebben a helyiségben
@@ -80,6 +81,7 @@ A project definition based on this one, with its own defaults and scheme	Erre é
 A project file opened from the file manager opens instead. Unsaved changes of the last session are never dropped without asking.	Ehelyett a fájlkezelőből megnyitott projektfájl nyílik meg. Az utolsó munkamenet nem mentett módosításait soha nem veti el kérdés nélkül.
 A reference point at the origin of the plant	Referenciapont a létesítmény origójában
 A report block generates the pages of a report, e.g. one terminal diagram per strip, and updates them.	A kimutatásblokk létrehozza egy kimutatás oldalait, pl. lécenként egy sorkapocstervet, és frissíti őket.
+A scenario operates devices, lets time pass and says what is expected; the project check plays every scenario.	A forgatókönyv készülékeket működtet, időt hagy eltelni, és megadja, mi az elvárt; a projektellenőrzés minden forgatókönyvet lejátszik.
 A schematic page 3.1, 3.2, … after the current page, kept as sub-page when renumbering	Egy 3.1, 3.2, … kapcsolásirajz-oldal az aktuális oldal után, amely újraszámozáskor aloldal marad
 A schematic page per planned device with a page macro that is not in the schematic yet (selected segment, otherwise all)	Oldalmakróval rendelkező, a kapcsolási rajzon még nem szereplő tervezett készülékenként egy kapcsolásirajz-oldal (a kijelölt szegmens, különben mind)
 A sheet that divides the cabinet: click a wall, the roof or the bottom in the 3D view (or the face shown) to put it parallel to it, then drag its grips to move it	A szekrényt felosztó lemez: kattintson a 3D nézetben egy falra, a tetőre vagy a fenékre (vagy a megjelenített felületre), hogy azzal párhuzamosan kerüljön be, majd a fogantyúk húzásával mozgassa
@@ -159,6 +161,7 @@ All levels of {}	{} minden szintje
 All objects	Összes objektum
 All other points of the name	A név összes többi pontja
 All pages	Összes oldal
+All pages in the simulated state (PDF)	Összes oldal szimulált állapotban (PDF)
 All report pages	Összes kimutatásoldal
 All user symbols as library file	Az összes felhasználói szimbólum könyvtárfájlként
 All wires of this potential are highlighted.	A potenciál összes vezetéke ki van emelve.
@@ -169,6 +172,7 @@ Along:	Mellékelve:
 Also copy revisions, baselines and review records	A revíziók, alapállapotok és felülvizsgálati bejegyzések másolása is
 Also for other devices with auxiliary contacts	Más, segédérintkezős készülékekhez is
 Also the groups that do not fit the function definition	A funkciódefiníciónak nem megfelelő csoportok is
+Alt+click follows this value in the timing diagram	Az Alt+kattintás követi ezt az értéket az idődiagramon
 Altitude	Tengerszint feletti magasság
 Always	Mindig
 Always allow	Engedélyezés mindig
@@ -176,6 +180,7 @@ Always allowed:	Mindig engedélyezett:
 An AI agent asks to change the project: see the AI assistant.	Egy MI-ügynök a projekt módosítását kéri: lásd az MI-asszisztenst.
 An AI agent connected over MCP wants to change the project: {}	Egy MCP-n keresztül kapcsolódó MI-ügynök módosítani szeretné a projektet: {}
 An archive (.oecz) is a ZIP file with the project, a manifest and the embedded documents and images as files of their own.	Az archívum (.oecz) egy ZIP-fájl, amely a projektet, egy manifestet, valamint a beágyazott dokumentumokat és képeket külön fájlokként tartalmazza.
+An input or output stays as it is set until it is let go, also with a click on its symbol on the page; a variable of the program is written once.	A bemenet vagy kimenet úgy marad, ahogy be van állítva, amíg fel nem szabadítják – ez az oldalon lévő szimbólumára kattintva is megtehető; a program változója egyszer íródik.
 An interruption point can have its own in its property Cross reference text	Egy megszakítási pontnak saját is lehet a Kereszthivatkozás szövege tulajdonságában
 An old drawing as graphics on a new schematic page (lines, arcs, texts, blocks)	Régi rajz grafikaként egy új kapcsolásirajz-oldalon (vonalak, ívek, szövegek, blokkok)
 An open electrical CAE editor in the spirit of EPLAN Electric P8.	Nyílt elektrotechnikai CAE-szerkesztő az EPLAN Electric P8 szellemében.
@@ -201,6 +206,7 @@ Archive and version	Archívum és verzió
 Archive project…	Projekt archiválása…
 Arms	Karok
 Array	Mező
+As a click on the page: a switch changes over, a push button is pressed for a moment	Mint egy kattintás az oldalon: a kapcsoló átvált, a nyomógomb rövid időre lenyomódik
 As defined by the check	Ahogy az ellenőrzés meghatározza
 As set for the project	A projekt beállítása szerint
 As the rules say ({})	A szabályok szerint ({})
@@ -265,6 +271,7 @@ Bend radius in drag chains	Hajlítási sugár energialáncokban
 Bend radius tubes	Hajlítási sugár, csövek
 Bend radius wires	Hajlítási sugár, vezetékek
 Block {}	{} blokk
+Blocked	Megszorult
 Bonding conductor	Potenciálkiegyenlítő vezető
 Bonding points	Potenciálkiegyenlítési pontok
 Border	Szegély
@@ -412,6 +419,7 @@ Click to show	Kattintson a megjelenítéshez
 Click to show the building in the site plan; right-click for new levels	Kattintson az épület megjelenítéséhez a helyszínrajzon; jobb kattintás új szintekhez
 Click to show the site plan of the buildings, or all of the plant in the 3D view	Kattintson az épületek helyszínrajzának megjelenítéséhez, vagy a teljes létesítményhez a 3D nézetben
 Click to show, right click for more	Kattintás: megjelenítés, jobb kattintás: továbbiak
+Click to take this probe away	Kattintson a mérőpont eltávolításához
 Click two corners	Kattintson két sarokra
 Click two corners of the area the picture of the device's part fills	Kattintson annak a területnek két sarkára, amelyet az eszköz alkatrészének képe kitölt
 Click two corners of the structure box, then set its identifiers in the properties · Esc or right click to finish	Kattintson a struktúrakeret két sarkára, majd adja meg azonosítóit a tulajdonságokban · Esc vagy jobb kattintás a befejezéshez
@@ -442,6 +450,7 @@ Closed / filled	Zárt / kitöltött
 Closed {} on the project server	{} bezárva a projektszerveren
 Closes OpenECraft, installs the downloaded update and starts it again	Bezárja az OpenECraftot, telepíti a letöltött frissítést, és újraindítja
 Closes the project, asking to save unsaved changes, and shows the start page	Bezárja a projektet, megkérdezi, mentse-e a nem mentett módosításokat, és megjeleníti a kezdőlapot
+Cloudflare Access: {}	Cloudflare Access: {}
 Codes of the classes	Az osztályok kódjai
 Codes of the structure management	A struktúrakezelés kódjai
 Collaboration	Együttműködés
@@ -550,6 +559,7 @@ Ctrl + click on the text opens it as well	A szövegre Ctrl + kattintás szintén
 Ctrl+A	Ctrl+A
 Current at maximum power	Áram maximális teljesítménynél
 Current-carrying capacity: {} × IEC 60204-1, table 6	Áramterhelhetőség: {} × IEC 60204-1, 6. táblázat
+Current: {} A	Áram: {} A
 Customer rule sets	Ügyfél-szabálykészletek
 Customer, plant or standard	Ügyfél, üzem vagy szabvány
 Customize the ribbon…	A menüszalag testreszabása…
@@ -561,6 +571,7 @@ Cut length step tubes	Vágási hossz lépésköze, csövek
 Cut length step wires	Vágási hossz lépésköze, vezetékek
 Cutout {} × {} mm	Kivágás {} × {} mm
 Cutting allowance per end	Vágási ráhagyás végenként
+Cycle time	Ciklusidő
 DC leads	DC vezetékek
 DRAFT	TERVEZET
 DRAFT, FOR APPROVAL and APPROVED in the current language; nothing once released	TERVEZET, JÓVÁHAGYÁSRA és JÓVÁHAGYVA az aktuális nyelven; kiadás után semmi
@@ -572,6 +583,7 @@ DXF imported as page {}: {} lines, {} texts	DXF importálva {}. oldalként: {} v
 DXF imported as page {}: {} lines, {} texts (not imported: {})	DXF importálva {}. oldalként: {} vonal, {} szöveg (nem importált: {})
 Dash-dot	Pontvonalas
 Dashed	Szaggatott
+Dead	Feszültségmentes
 Decimals	Tizedesjegyek
 Default	Alapértelmezett
 Default (part data or definition)	Alapértelmezés (alkatrészadatok vagy definíció)
@@ -651,6 +663,7 @@ Devices ({})	Készülékek ({})
 Devices are not copied: a device is placed once.	A készülékek nem másolódnak: egy készülék csak egyszer helyezhető el.
 Devices are planned with single-line symbols and engineered in the multi-line schematic; both share the device tag.	A készülékeket egyvonalas szimbólumokkal tervezik, és a többvonalas kapcsolási rajzon dolgozzák ki; mindkettő ugyanazt a készülékazonosítót használja.
 Devices back to the devices to place: {}	Az elhelyezendő készülékek közé visszakerült készülékek: {}
+Devices by their tags, separated by spaces: a motor that turns in reverse moves back. A position switch is its tag and the part of the way in percent it is actuated on.	Készülékek az azonosítóikkal, szóközzel elválasztva: a hátrafelé forgó motor visszafelé mozgat. A helyzetkapcsolót az azonosítója és az út azon szakasza adja meg százalékban, amelyen működtetve van.
 Devices go back to the devices to place	A készülékek visszakerülnek az elhelyezendő készülékek közé
 Devices in the box: {}	Készülékek a keretben: {}
 Devices of a channel	Egy csatorna készülékei
@@ -778,6 +791,7 @@ Each request can still be taken back with one undo or Restore	Minden kérés tov
 Earlier in the order of the pages	Előbbre az oldalak sorrendjében
 Earth electrodes	Földelők
 Earth electrodes of a building (foundation and ring earth electrodes, earth rods clicked into the site plan) and its lightning protection with the air-termination rods clicked onto its roofs	Egy épület földelői (alap- és körföldelő, a helyszínrajzra kattintott rúdföldelők) és villámvédelme a tetőkre kattintott felfogórudakkal
+Earth fault	Földzárlat
 Earth rod placed at building {}; click for the next one · Esc: stop	Rúdföldelő elhelyezve a(z) {} épületnél; kattintson a következőért · Esc: vége
 Earthing	Földelés
 Earthing and lightning protection	Földelés és villámvédelem
@@ -823,6 +837,7 @@ Every item of the scope that meets the conditions must meet the requirement.	A h
 Every request of the assistant is one undo step	Az asszisztens minden kérése egy visszavonási lépés
 Every tool is a pane: drag its tab beside the page, into the navigators or out as a window.	Minden eszköz egy panel: húzza a lapját az oldal mellé, a navigátorokhoz vagy ki ablakként.
 Every wire between two connection points gets its own number, e.g. for pre-cut wires: a connection looped from A over B to C gets two.	Két csatlakozási pont között minden vezeték saját számot kap, pl. előre levágott vezetékekhez: az A-tól B-n át C-ig hurkolt összeköttetés kettőt kap.
+Everything	Minden
 Example projects	Mintaprojektek
 Example: {}	Példa: {}
 Exchange log	Csereprotokoll
@@ -862,6 +877,7 @@ FOR APPROVAL	JÓVÁHAGYÁSRA
 Facing	Tájolás
 Fans, filters, cable glands, lights, handles: choose one, then click where it goes	Ventilátorok, szűrők, kábeltömszelencék, lámpák, fogantyúk: válasszon egyet, majd kattintson a beépítés helyére
 Fastening hardware in the bill of materials	Rögzítőelemek az anyagjegyzékben
+Fault	Hiba
 Favorite	Kedvenc
 Favorites (JSON)	Kedvencek (JSON)
 Field	Mező
@@ -905,6 +921,7 @@ Floor	Fenéklemez
 Floor above ground	Padló a terep felett
 Floor plan with {} walls	Alaprajz {} fallal
 Floor-standing part	Padlón álló cikk
+Flow: {} l/min	Áramlás: {} l/min
 Fluid and process	Fluid- és folyamattechnika
 Follows its condition: use Apply conditions	A feltételét követi: használja a Feltételek alkalmazása parancsot
 Font	Betűtípus
@@ -920,6 +937,7 @@ Forms	Űrlapok
 Formula	Képlet
 Formulas	Képletek
 Form…	Űrlap…
+Forward	Előre
 Frame	Keret
 Frame of all pages that do not choose one	Az összes olyan oldal kerete, amely nem választ sajátot
 Free air	Szabad vezetés
@@ -976,6 +994,7 @@ Global variable list with direct addresses for CODESYS, TwinCAT and others	Glob�
 Go back to before this request: the project and the chat	Visszatérés a kérés előtti állapotba: a projekt és a csevegés
 Go on working locally; Save saves to a local file	Munka folytatása helyben; a Mentés helyi fájlba ment
 Go to page	Ugrás az oldalra
+Goes back by itself while nothing moves it forward	Magától visszatér, amíg semmi sem mozgatja előre
 Graphic line	Grafikus vonal
 Graphic rectangle	Grafikus téglalap
 Graphical form	Grafikus űrlap
@@ -996,6 +1015,7 @@ Hardware configuration and PLC tags for TIA Portal and other PLC tools	Hardverko
 Head (CPU / coupler)	Fejegység (CPU / csatoló)
 Header row	Fejlécsor
 Heat map	Hőtérkép
+Heated to {} % of what trips it	A kioldási határ {} %-áig melegedett
 Heating elements, heating circuit manifolds and control boxes	Fűtőelemek, fűtőköri osztók és szabályozódobozok
 Height (mm)	Magasság (mm)
 Height above sea level	Tengerszint feletti magasság
@@ -1021,6 +1041,7 @@ Hinge	Zsanér
 Holder distance	Tartótávolság
 Holders on the roof	Tartók a tetőn
 Holders on the walls	Tartók a falakon
+Holds the time of the simulation; devices can still be operated	Megállítja a szimuláció idejét; a készülékek továbbra is működtethetők
 Hole to sheet edge	Furat a lemezszéltől
 Home	Kezdőlap
 Hook distance	Kampótávolság
@@ -1038,6 +1059,7 @@ Hoses rated below it are errors; 0 = not checked	Az ennél kisebb névleges nyom
 How far inside the outer walls	Mennyivel a külső falakon belül
 How far outside the outer walls	Mennyivel a külső falakon kívül
 How far the enclosure door opens in the 3D view of the panel layout	Milyen szélesre nyílik a szekrény ajtaja a szekrényelrendezés 3D nézetében
+How fast the time of the simulation runs: slower to watch relays and timers	Milyen gyorsan telik a szimuláció ideje: lassabban a relék és időrelék megfigyeléséhez
 How the leaf opens: hinged at its left or right edge (seen from inside the room), into or out of the room, or sliding along the wall	Hogyan nyílik a szárny: a bal vagy jobb élén zsanérral (a helyiség belsejéből nézve), a helyiség felé vagy kifelé, vagy a fal mentén tolva
 How the wire is terminated at this end; by default as chosen for the connection point or its device, otherwise as the layout sets ferrules	Hogyan van a vezeték ezen a végén lezárva; alapértelmezés szerint a csatlakozási ponthoz vagy eszközéhez választott módon, egyébként az elrendezés érvéghüvely-beállítása szerint
 How wires jump over the wires they cross, how T-connections are marked and whether moved items route their connections anew	Hogyan ugorják át a vezetékek az általuk keresztezett vezetékeket, hogyan jelölik a T-csatlakozásokat, és újravezetik-e az áthelyezett elemek a kapcsolataikat
@@ -1101,6 +1123,7 @@ Indices	Indexek
 Initial verification (IEC 60364-6, DIN VDE 0100-600): filled in from the schematic, the results entered here	Első ellenőrzés (IEC 60364-6, DIN VDE 0100-600): a kapcsolási rajzból kitöltve, az eredmények itt rögzítve
 Inner walls	Belső falak
 Input bytes	Bemeneti bájtok
+Input of the PLC	A PLC bemenete
 Inputs	Bemenetek
 Insert	Beszúrás
 Insert a group of items (anchored items go to their place, the others where you click)	Elemcsoport beszúrása (a horgonyzott elemek a helyükre, a többi a kattintás helyére kerül)
@@ -1124,6 +1147,7 @@ Installation zones	Szerelési zónák
 Installed plugins	Telepített bővítmények
 Instead of user name and password	Felhasználónév és jelszó helyett
 Instruments in the P&ID carry function letters and loop number in their label (TIC 101); their device tag links them with the schematic.	A P&ID műszerei funkcióbetűket és körszámot viselnek a feliratukban (TIC 101); a készülékazonosítójuk kapcsolja össze őket a kapcsolási rajzzal.
+Interruption	Szakadás
 Interruption points refer to	A megszakítási pontok hivatkozása
 Interval	Időköz
 Introduction	Bevezetés
@@ -1177,6 +1201,7 @@ Large dot	Nagy pont
 Larger texts and buttons for a touch screen at the workbench	Nagyobb szövegek és gombok a munkapad érintőképernyőjéhez
 Largest mesh	Legnagyobb háló
 Last save confirmed by the project server: {}	A projektszerver által utoljára megerősített mentés: {}
+Last {} s	Utolsó {} s
 Later in the order of the pages	Hátrébb az oldalak sorrendjében
 Latitude, longitude	Szélesség, hosszúság
 Layer	Réteg
@@ -1206,6 +1231,8 @@ Length of the rod	A rúdföldelő hossza
 Length of wires that are not routed in the panel layout	A szekrényelrendezésben nem vezetett vezetékek hossza
 Length {} mm	Hossz: {} mm
 Let AI agents use the open project	MI-ügynökök használhatják a megnyitott projektet
+Let go	Felszabadítás
+Lets 10 ms of the simulation pass while it is paused	A szüneteltetett szimulációt 10 ms-mal lépteti tovább
 Letter codes	Betűkódok
 Letters of the symbols	A szimbólumok betűi
 Letters of the symbols (not checked)	A szimbólumok betűi (nincs ellenőrzés)
@@ -1232,6 +1259,7 @@ Links between buildings	Épületek közötti kapcsolatok
 Links solenoid valves with the coil of the same number (-QM3 › -MB3) and copies function texts	Összekapcsolja a mágnesszelepeket az azonos számú tekerccsel (-QM3 › -MB3), és átmásolja a funkciószövegeket
 List projects	Projektek listázása
 Listening on {}	Figyel: {}
+Live	Feszültség alatt
 Load losses	Rövidzárási veszteségek
 Load models	Modellek betöltése
 Load preset	Előbeállítás betöltése
@@ -1324,6 +1352,7 @@ Modifier keys	Módosítóbillentyűk
 Module area	Modulfelület
 Module part; its size comes from the part	Modul alkatrész; mérete az alkatrészből származik
 Modules on top of each other on a table	Egymás fölötti modulok egy asztalon
+Motions	Mozgások
 Motor protection switches, circuit breakers and other main functions list their auxiliary contacts	A motorvédő kapcsolók, megszakítók és más fő funkciók felsorolják segédérintkezőiket
 Motors feed the short circuit	A motorok táplálják a zárlatot
 Mounted on	Szerelve erre
@@ -1353,7 +1382,11 @@ Move to section	Áthelyezés szakaszba
 Move to window	Áthelyezés ablakba
 Move up	Mozgatás felfelé
 Move up in the 3D view (held)	Fel a 3D nézetben (nyomva tartva)
+Moved back by	Visszafelé mozgatja
+Moved forward by	Előre mozgatja
 Moved symbols pull their wires along and moved wires stay on the connection points they end at. Alt held while dragging reverses it; drag an end of a selected wire to disconnect it	Az áthelyezett szimbólumok magukkal húzzák vezetékeiket, az áthelyezett vezetékek pedig azokon a csatlakozási pontokon maradnak, ahol végződnek. Húzás közben lenyomott Alt megfordítja ezt; egy kijelölt vezeték végének húzása leválasztja azt
+Moves back	Visszafelé mozog
+Moves forward	Előre mozog
 Moves to the top level as page {}	A legfelső szintre kerül {} oldalként
 Moves to {} as page {}	{} szakaszba kerül {} oldalként
 Moving	Áthelyezés
@@ -1394,6 +1427,7 @@ New enclosure…	Új szekrény…
 New graphics page	Új grafikus oldal
 New harness	Új kábelköteg
 New items go onto this layer	Az új elemek erre a rétegre kerülnek
+New motion	Új mozgás
 New mounting layout page	Új szerelésiterv-oldal
 New option	Új opció
 New overview page	Új áttekintő oldal
@@ -1417,6 +1451,7 @@ New revisions start as drafts, are submitted for review and can be released once
 New roof	Új tető
 New room	Új helyiség
 New room on this level	Új helyiség ezen a szinten
+New scenario	Új forgatókönyv
 New schematic page	Új kapcsolásirajz-oldal
 New scheme	Új séma
 New section	Új szakasz
@@ -1454,6 +1489,7 @@ No document embedded	Nincs beágyazott dokumentum
 No dot: plain T	Nincs pont: egyszerű T
 No earth electrode yet: a foundation earth electrode in the foundation slab, a ring earth electrode round the walls or earth rods.	Még nincs földelő: alapföldelő az alaplemezben, körföldelő a falak körül vagy rúdföldelők.
 No enclosure yet – create one with New enclosure, or a room for cabinets with New room.	Még nincs szekrény – hozzon létre egyet az Új szekrény paranccsal, vagy helyiséget a szekrényeknek az Új helyiség paranccsal.
+No fault	Nincs hiba
 No field cables: place the enclosures and field devices at nodes of the route network.	Nincsenek terepi kábelek: helyezze el a szekrényeket és a terepi készülékeket a nyomvonalhálózat csomópontjain.
 No filter fans: an air/air heat exchanger or a cooling unit	Nincsenek szűrős ventilátorok: levegő/levegő hőcserélő vagy hűtőkészülék
 No free place is left for {} in this enclosure	Ebben a szekrényben nem maradt szabad hely a(z) {} számára
@@ -1478,6 +1514,7 @@ No parts: assign the housings in the properties of a pin (parts with the functio
 No pin layout in the technical data of the part: the pins are shown in a row (Pin layout: circle 4, circle 7+1, row 8, zigzag 10, grid 2x8+PE, dsub 9).	Az alkatrész műszaki adataiban nincs lábelrendezés: a lábak egy sorban jelennek meg (Pin layout: circle 4, circle 7+1, row 8, zigzag 10, grid 2x8+PE, dsub 9).
 No plugs: place plug pins (symbol group Plugs) in a schematic first.	Nincsenek csatlakozódugók: először helyezzen el csatlakozódugó-tűket (Csatlakozódugók szimbólumcsoport) egy kapcsolási rajzon.
 No problems found	Nem található probléma
+No program: the outputs are what is set by hand.	Nincs program: a kimenetek értéke az, amit kézzel beállítanak.
 No project is open: open or create one	Nincs megnyitott projekt: nyisson meg vagy hozzon létre egyet
 No projects. Add a folder with project files.	Nincsenek projektek. Adjon hozzá egy projektfájlokat tartalmazó mappát.
 No report pages to output	Nincsenek kiadható kimutatásoldalak
@@ -1493,6 +1530,7 @@ No string yet: the modules are not connected.	Még nincs string: a modulok nincs
 No subprojects were taken out of this project.	Ebből a projektből nem emeltek ki alprojektet.
 No terminal strips: place terminals in a schematic first.	Nincsenek sorkapocslécek: először helyezzen el sorkapcsokat egy kapcsolási rajzon.
 No user symbols yet. Create one or copy a built-in symbol.	Még nincsenek felhasználói szimbólumok. Hozzon létre egyet, vagy másoljon egy beépített szimbólumot.
+No voltage: no source reaches this wire	Nincs feszültség: egyetlen forrás sem éri el ezt a vezetéket
 Node	Csomópont
 None – draw it with the redline / greenline tools of the toolbar.	Nincs – rajzolja meg az eszköztár redline / greenline eszközeivel.
 None – editing a page or the project data locks it.	Nincs – egy oldal vagy a projektadatok szerkesztése zárolja azokat.
@@ -1513,7 +1551,10 @@ Not saved, locked or changed by another user	Nincs mentve, egy másik felhaszná
 Not taken: the left button alone selects, draws and moves; hold a modifier or use another button.	Nincs átvéve: a bal gomb önmagában kijelöl, rajzol és mozgat; tartson nyomva egy módosítóbillentyűt, vagy használjon másik gombot.
 Not the shared project: changes are saved locally until it is opened on the project server again	Nem a megosztott projekt: a módosítások helyben mentődnek, amíg újra meg nem nyitják a projektkiszolgálón
 Not this time	Most nem
+Not working	Nem üzemel
 Nothing exchanged yet.	Még nem történt adatcsere.
+Nothing has changed yet. Operate a device, or Alt+click a wire or a symbol on the page to follow its voltage or current.	Még semmi sem változott. Működtessen egy készüléket, vagy Alt+kattintással válasszon egy vezetéket vagy szimbólumot az oldalon a feszültsége vagy árama követéséhez.
+Nothing is measured here	Itt nincs mérés
 Nothing left in this list.	Ebben a listában nem maradt semmi.
 Nothing to show	Nincs megjeleníthető elem
 Nothing to show.	Nincs megjeleníthető elem.
@@ -1529,7 +1570,6 @@ Numeric	Szám
 Object	Objektum
 Of the outer diameter, as laid fixed	A külső átmérő többszöröse, fix fektetésnél
 Of the outer diameter; pipes are bent with elbows of one and a half diameters	A külső átmérő többszöröse; a csöveket másfél átmérőjű ívekkel hajlítják
-Off	Ki
 Offer it again	Újbóli felajánlás
 Offset from one row to the next: downwards for lists, sideways for rows side by side	Eltolás egyik sortól a következőig: lefelé listáknál, oldalra az egymás melletti soroknál
 Older version: {}	Régebbi verzió: {}
@@ -1610,6 +1650,7 @@ Opens the page of the release	Megnyitja a kiadás oldalát
 Opens the pages for printing in the browser with its print dialog	Megnyitja az oldalakat nyomtatásra a böngészőben annak nyomtatási párbeszédablakával
 Opens the project file of another program, such as Elektroplanung (.epr), as a new project	Egy másik program, például az Elektroplanung (.epr) projektfájlját új projektként nyitja meg
 Open…	Megnyitás…
+Operate	Működtetés
 Operations / year	Kapcsolások / év
 Option	Opció
 Options	Opciók
@@ -1630,6 +1671,7 @@ Outline	Körvonal
 Outlines	Körvonalak
 Output bytes	Kimeneti bájtok
 Output failed: {}	Sikertelen kiadás: {}
+Output of the PLC	A PLC kimenete
 Output to another project	Kiadás másik projektbe
 Output to project…	Kiadás projektbe…
 Outputs	Kimenetek
@@ -1646,6 +1688,7 @@ PDF {}	PDF {}
 PLC channels	PLC-csatornák
 PLC hardware and bus topology	PLC-hardver és busztopológia
 PLC overview	PLC-áttekintés
+PLC program	PLC-program
 PNG or JPEG bitmap, e.g. a logo or a photo	PNG vagy JPEG bitkép, pl. logó vagy fénykép
 PV array {}	{} PV mező
 PV array {} lies outside the protection of the air-termination system	A(z) {} PV mező a felfogó rendszer védelmén kívül van
@@ -1716,6 +1759,7 @@ Path for cables, tubes or wires over the plate: click the corners, double-click 
 Path function text	Áramút-funkciószöveg
 Pattern	Minta
 Pattern…	Minta…
+Pause	Szünet
 Peak power	Csúcsteljesítmény
 Pick a part in the list.	Válasszon alkatrészt a listából.
 Picture of	Kép forrása
@@ -1723,6 +1767,7 @@ Pin-out	Lábkiosztás
 Pipe run	Csővezeték-nyomvonal
 Pipe run on a wall, the ceiling or the floor of the room, along which hoses, tubes and pipes are routed: click the corners, double-click or Enter to finish	Csővezeték-nyomvonal a helyiség falán, mennyezetén vagy padlóján, amely mentén a tömlők, csövek és csővezetékek haladnak: kattintson a sarkokra, a befejezéshez kattintson duplán vagy nyomja meg az Enter billentyűt
 Pipe run {} mm – double-click or Enter to finish	Csővezeték-nyomvonal {} mm – a befejezéshez kattintson duplán, vagy nyomja meg az Enter billentyűt
+Piston speed: {} m/s	Dugattyúsebesség: {} m/s
 Pitch	Hajlásszög
 Pitch X / Y	Osztás X / Y
 Place a comment on the page	Megjegyzés elhelyezése az oldalon
@@ -1766,6 +1811,7 @@ Plastic cover	Műanyag burkolat
 Plastic covers off	Műanyag burkolatok le
 Plate outline, holes per diameter, cutouts	Lap körvonala, furatok átmérőnként, kivágások
 Plates on stand-offs, partitions and swing frames inside the cabinet: show one of their sides or add a new one	Távtartókon álló lapok, válaszfalak és lengőkeretek a szekrényben: valamelyik oldaluk megjelenítése vagy új hozzáadása
+Play	Lejátszás
 Plot boundary	Telekhatár
 Plot boundary drawn: {} m²	Telekhatár megrajzolva: {} m²
 Plot boundary drawn: {} m²; outside it: {}	Telekhatár megrajzolva: {} m²; kívül: {}
@@ -1788,6 +1834,7 @@ Position in the parts list	Pozíció az alkatrészlistában
 Position of the cursor	A kurzor helyzete
 Position of the device tag (instead of the tag block)	A készülékazonosító pozíciója (az azonosítóblokk helyett)
 Position of the label (terminal number, address …)	A felirat pozíciója (sorkapocsszám, cím …)
+Position: {} %	Pozíció: {} %
 Positions are relative to the lower right corner of the symbol.	A pozíciók a szimbólum jobb alsó sarkához viszonyítottak.
 Post distance	Oszloptávolság
 Posts	Oszlopok
@@ -1795,9 +1842,11 @@ Potential {}	Potenciál: {}
 Potential: {}	Potenciál: {}
 Power and current of the loads of the mains (motors, drives, heaters, power supplies, transformers), the load of each protective device, the demand with the diversity factor and the load budget of the power supplies.	A hálózat fogyasztóinak (motorok, hajtások, fűtések, tápegységek, transzformátorok) teljesítménye és árama, az egyes védőkészülékek terhelése, az igény az egyidejűségi tényezővel és a tápegységek terhelési mérlege.
 Power loss not covered by the parts (tech data Power loss: 7.5 W)	Az alkatrészek által nem lefedett veszteségi teljesítmény (Power loss műszaki adat: 7.5 W)
+Power: {} W	Teljesítmény: {} W
 Pre-planning (CSV, Excel)	Előtervezés (CSV, Excel)
 Prefix	Előtag
 Press a key…	Nyomjon le egy billentyűt…
+Pressure: {} bar	Nyomás: {} bar
 Preview	Előnézet
 Previous item	Előző elem
 Previous page tab	Előző oldallap
@@ -1850,6 +1899,7 @@ Put into the schematic	Kapcsolási rajzra
 Put into the vault	Elhelyezés a vaultban
 Put the pane back into the main window	A panel visszahelyezése a főablakba
 Put the pane back into the workspace	A panel visszahelyezése a munkaterületre
+Puts every device of the simulation back to rest and its time to zero	A szimuláció minden készülékét nyugalmi állapotba, az idejét pedig nullára állítja vissza
 Puts the project into the folder it was opened from	A projektet abba a mappába helyezi, amelyből megnyitották
 Quick guide	Gyors útmutató
 Quit	Kilépés
@@ -1865,6 +1915,7 @@ Reading the parts file	Alkatrészfájl beolvasása
 Reading {}	{} beolvasása
 Real length per millimetre on the page, e.g. 10 for a 1:10 drawing	Valós hossz az oldal milliméterenként, pl. 10 egy 1:10 léptékű rajznál
 Real length per millimetre on the page: the sizes of shapes are shown in it, new dimensions measure in it	Valós hossz az oldal milliméterenként: ebben jelennek meg az alakzatok méretei, és ebben mérnek az új méretezések
+Real time	Valós idő
 Rear left corner of the line-up on the floor, as in the 3D view with all enclosures	A szekrénysor hátsó bal sarka a padlón, mint az összes szekrényt mutató 3D-nézetben
 Reason: {}	Ok: {}
 Recent projects	Legutóbbi projektek
@@ -1872,6 +1923,7 @@ Recently used	Legutóbb használt
 Recommended height of manual actuators (10.1.2)	Kézi kezelőelemek ajánlott magassága (10.1.2)
 Record	Rögzítés
 Record: do the gesture in the field that appears, holding a modifier if wanted (Esc cancels). Add keeps the gestures there are. Right click in the select tool opens the context menu.	Rögzítés: végezze el a kézmozdulatot a megjelenő mezőben, igény szerint módosítóbillentyűt nyomva tartva (Esc megszakítja). A Hozzáadás megtartja a meglévő kézmozdulatokat. A kijelölőeszközben a jobb kattintás a helyi menüt nyitja meg.
+Recorded values (CSV)	Rögzített értékek (CSV)
 Redline: to be changed · Greenline: changed as built	Redline: módosítandó · Greenline: kivitelezés szerint módosítva
 Reference point	Referenciapont
 Reference point placed at x {} m, z {} m; enter its coordinates in the Buildings pane	Referenciapont elhelyezve: x {} m, z {} m; adja meg koordinátáit az Épületek panelen
@@ -1978,6 +2030,8 @@ Restore down	Előző méret
 Resulting: {} · {} · {} · {} m	Eredmény: {} · {} · {} · {} m
 Results of the project check	A projekt ellenőrzésének eredményei
 Retry connection	Kapcsolódás újra
+Return path	Visszavezető
+Reverse	Hátra
 Review	Véleményezés
 Review ({})	Véleményezés ({})
 Revision marks	Revíziójelölések
@@ -2046,6 +2100,10 @@ Rules	Szabályok
 Rules insert page macros when their condition holds. Generating replaces the pages generated before; option values fill {OPTION} placeholders.	A szabályok oldalmakrókat szúrnak be, ha a feltételük teljesül. A generálás lecseréli a korábban generált oldalakat; az opcióértékek kitöltik az {OPTION} helyőrzőket.
 Run	Futtatás
 Run every change of the assistant without asking	Az asszisztens minden módosításának végrehajtása kérdés nélkül
+Run the simulation first	Előbb indítsa el a szimulációt
+Run the simulation to operate the push buttons and switches on the page and to see which wires are live.	Indítsa el a szimulációt, hogy működtethesse az oldalon lévő nyomógombokat és kapcsolókat, és lássa, mely vezetékek vannak feszültség alatt.
+Run the simulation to record its timing diagram.	Indítsa el a szimulációt az idődiagram rögzítéséhez.
+Run the simulation to watch the inputs, outputs and variables of the PLC and to set them by hand.	Indítsa el a szimulációt a PLC bemeneteinek, kimeneteinek és változóinak megfigyeléséhez és kézi beállításához.
 SVG drawing	SVG-rajz
 Safety functions of ISO 13849-1: each subsystem (input, logic, output) with the devices of a channel, its category, diagnostic coverage and operations per year. Devices count with PL / PFHd, MTTFd or B10d of their parts.	Az ISO 13849-1 biztonsági funkciói: minden alrendszer (bemenet, logika, kimenet) egy csatorna készülékeivel, a kategóriájával, diagnosztikai lefedettségével és évenkénti kapcsolási számával. A készülékek az alkatrészeik PL / PFHd, MTTFd vagy B10d értékével számítanak.
 Save a selection under this name with another variant to add one.	Változat hozzáadásához mentsen egy kijelölést ezen a néven egy másik változattal.
@@ -2092,6 +2150,7 @@ Saved workspaces	Mentett munkaterületek
 Saved {}, but the changes of another program could not be read: {}	{} mentve, de egy másik program módosításait nem sikerült beolvasni: {}
 Saved {}. Another program changed files of the project meanwhile ({}): the project was read again with their changes	{} mentve. Időközben egy másik program módosította a projekt fájljait ({}): a projekt újra be lett olvasva a módosításaikkal
 Saves the layers with their settings as a settings scheme for other projects	Elmenti a rétegeket a beállításaikkal együtt beállítássémaként más projektekhez
+Saves the pages in the simulated state, the timing diagram or the recorded values	Menti az oldalakat szimulált állapotban, az idődiagramot vagy a rögzített értékeket
 Saves the placed properties as a placement scheme of the project	Elmenti az elhelyezett tulajdonságokat a projekt elhelyezési sémájaként
 Saves the project without revisions, baselines, review and wiring marks as a template for new projects	Revíziók, alapállapotok, véleményezés és huzalozási jelölések nélkül menti a projektet sablonként új projektekhez
 Saves the project without revisions, baselines, review and wiring marks as a template for new projects, in the templates folder beside the bundled ones	Revíziók, alapállapotok, véleményezés és huzalozási jelölések nélkül menti a projektet sablonként új projektekhez, a sablonmappába a mellékeltek mellé
@@ -2164,6 +2223,7 @@ Server project properties	A szerverprojekt tulajdonságai
 Server type	Szervertípus
 Servers	Kiszolgálók
 Service space in front	Szervizterület elöl
+Set by hand	Kézi beállítás
 Set the cable lengths to the planned cut lengths	A kábelhosszak beállítása a tervezett vágási hosszakra
 Set value	Érték beállítása
 Sets the aspects of the pages and adds the template's identifiers	Beállítja az oldalak aspektusait, és hozzáadja a sablon azonosítóit
@@ -2181,6 +2241,7 @@ Shield pigtail	Árnyékolás-pigtail
 Shielded	Árnyékolt
 Shielded analogue cables	Árnyékolt analóg kábelek
 Shielded drive cables	Árnyékolt hajtáskábelek
+Short circuit	Rövidzárlat
 Short circuit and selectivity	Zárlat és szelektivitás
 Short circuit, selectivity, loads, EMC, functional safety and verification against rule sets	Zárlat, szelektivitás, terhelések, EMC, funkcionális biztonság és ellenőrzés szabálykészletek alapján
 Short-circuit currents	Zárlati áramok
@@ -2198,6 +2259,7 @@ Show in panel layout ({})	Megjelenítés a szekrényelrendezésben ({})
 Show in parts management	Megjelenítés az alkatrészkezelésben
 Show in schematic	Megjelenítés a kapcsolási rajzon
 Show in the schematic	Megjelenítés a kapcsolási rajzon
+Show on the page; the right mouse button puts a fault into the device	Megjelenítés az oldalon; a jobb egérgombbal hiba helyezhető a készülékbe
 Show on the pages	Megjelenítés az oldalakon
 Show or hide panes; drag a tab to dock it elsewhere	Panelek megjelenítése vagy elrejtése; húzzon egy lapot a máshová rögzítéshez
 Show the button of the Discord server	A Discord-szerver gombjának megjelenítése
@@ -2232,8 +2294,16 @@ Shows the window in use full screen; F11 again ends it	A használt ablakot telje
 Side walls, rear wall, roof and bottom seen from the outside: fans, cable glands, cutouts	Oldalfalak, hátfal, tető és fenék kívülről nézve: ventilátorok, kábeltömszelencék, kivágások
 Sign in in the Project server pane; the project opens afterwards	Jelentkezzen be a Projektkiszolgáló panelen; utána megnyílik a projekt
 Sign in…	Bejelentkezés…
+Sign out of Cloudflare Access	Kijelentkezés a Cloudflare Accessből
 Signed in to {} as {}	Bejelentkezve ide: {}, felhasználó: {}
+Signed out of Cloudflare Access	Kijelentkezve a Cloudflare Accessből
 Signed out of Vault	Kijelentkezve a Vaultból
+Signs in with Cloudflare Access in the web browser and saves the sign-in for this Windows user; signing out removes it.	Bejelentkezik a Cloudflare Accessszel a webböngészőben, és menti a bejelentkezést ehhez a Windows-felhasználóhoz; a kijelentkezés törli.
+Simulate the circuits of the project: operate the buttons and switches on the page and watch the wires, lamps and relays	A projekt áramköreinek szimulálása: az oldalon lévő nyomógombok és kapcsolók működtetése, a vezetékek, jelzőlámpák és relék megfigyelése
+Simulation control	Szimulációvezérlés
+Simulation speed	Szimulációs sebesség
+Simulation: click a push button or a switch to operate it, with Shift a push button stays pressed	Szimuláció: kattintson egy nyomógombra vagy kapcsolóra a működtetéséhez; a Shift billentyűvel a nyomógomb lenyomva marad
+Single step	Egy lépés
 Single-line	Egyvonalas
 Single-line symbols for the power devices of the schematic that have none yet, on a new overview page	Egyvonalas szimbólumok a kapcsolási rajz azon erősáramú készülékeihez, amelyeknek még nincs, új áttekintő oldalon
 Site plan, building {}	Helyszínrajz, {} épület
@@ -2262,6 +2332,7 @@ Space kept free of routes, or for one class only: click two corners	Nyomvonalakt
 Spare terminals	Tartalék sorkapcsok
 Special text	Speciális szöveg
 Special text: project and page properties such as {page} or {prop:Name} are filled in when the page is drawn	Speciális szöveg: a projekt- és oldaltulajdonságok, például {page} vagy {prop:Name}, az oldal rajzolásakor töltődnek ki
+Speed: {} %	Fordulatszám: {} %
 Split down	Felosztás lefelé
 Split right	Felosztás jobbra
 Stairs	Lépcsők
@@ -2276,6 +2347,7 @@ Start again when the page structure changes	Újrakezdés, ha az oldalstruktúra 
 Start at	Kezdőérték
 Start byte	Kezdőbájt
 Start of a move: Keep connections the other way round	Mozgatás kezdete: Kapcsolatok megtartása fordítva
+Starts the simulation of the project at rest, again ends it; while it runs the pages cannot be edited	Nyugalmi állapotból elindítja a projekt szimulációját, ismételten pedig befejezi; amíg fut, az oldalak nem szerkeszthetők
 Station	Állomás
 Stations and racks	Állomások és modultartók
 Stations for CPUs and bus couplers, bus systems, slots, start addresses, point addresses, IP addresses and a line topology	Állomások a CPU-khoz és buszcsatolókhoz, buszrendszerek, slotok, kezdőcímek, pontcímek, IP-címek és vonali topológia
@@ -2301,6 +2373,7 @@ Structure identifiers (IEC 81346), templates and work areas	Struktúraazonosít�
 Structure in the box	Struktúra a keretben
 Structure management	Struktúrakezelés
 Structure of the target page	A céloldal struktúrája
+Structured Text (IEC 61131-3): the inputs and outputs of the PLC by their name or address, timers, counters and edges declared between VAR and END_VAR.	Strukturált szöveg (IEC 61131-3): a PLC be- és kimenetei névvel vagy címmel; az időzítők, számlálók és élfigyelők a VAR és az END_VAR között deklarálandók.
 Style	Stílus
 Sub-segment	Alszegmens
 Submit again	Újbóli beküldés
@@ -2382,6 +2455,8 @@ Text offset	Szöveg eltolása
 Text size	Szövegméret
 The EPLAN Data Portal only offers searching and reading parts: open the data portal window to add its parts.	Az EPLAN Data Portal csak alkatrészek keresését és olvasását kínálja: alkatrészeinek hozzáadásához nyissa meg az adatportál ablakát.
 The Insert center finds symbols, macros, devices and unplaced functions; favorites and recently used ones come first.	A beszúrási központ szimbólumokat, makrókat, készülékeket és el nem helyezett funkciókat talál; a kedvencek és a legutóbb használtak kerülnek előre.
+The PLC runs: {} cycles of {} ms	A PLC fut: {} ciklus, egyenként {} ms
+The PLC stopped in line {}: {}	A PLC megállt a(z) {}. sorban: {}
 The accessory fits none of the device's parts	A tartozék a készülék egyik cikkéhez sem illeszkedik
 The address of the service must start with https:// or http://	A szolgáltatás címének https:// vagy http:// előtaggal kell kezdődnie
 The answer reached its length limit.	A válasz elérte a hosszkorlátot.
@@ -2400,6 +2475,7 @@ The crossed wires get free cores of the cable in order	A keresztezett vezetékek
 The current page belongs to option {}.	Az aktuális oldal a(z) {} opcióhoz tartozik.
 The device or junction box of the circuit the cable of the next device comes from: a circuit branches there	Az áramkör készüléke vagy kötődoboza, ahonnan a következő készülék kábele jön: ott ágazik el az áramkör
 The devices do not fit onto the rail	A készülékek nem férnek el a sínen
+The devices of the simulation with their state, voltage and current, and the scenarios of the project	A szimuláció készülékei állapotukkal, feszültségükkel és áramukkal, valamint a projekt forgatókönyvei
 The dictionary is empty: collect the texts from the project.	A szótár üres: gyűjtse össze a szövegeket a projektből.
 The door seen from the front: door devices and cutouts	Az ajtó elölről nézve: ajtókészülékek és kivágások
 The door seen from the inside (mirrored): cable ducts and the wiring behind the door	Az ajtó belülről nézve (tükrözve): kábelcsatornák és az ajtó mögötti huzalozás
@@ -2411,6 +2487,7 @@ The face of the cabinet the sheet is parallel to: its place and its distance are
 The file could not be imported as parts.	A fájlt nem sikerült alkatrészként importálni.
 The file is none of the formats parts are read from: CSV, JSON, BMEcat, EPLAN XML, EDZ or the ZIP package of an enclosure configurator.	A fájl egyik olyan formátumnak sem felel meg, amelyből alkatrészek olvashatók: CSV, JSON, BMEcat, EPLAN XML, EDZ vagy egy szekrénykonfigurátor ZIP-csomagja.
 The horizontal wire	A vízszintes vezeték
+The input reads its connection again, the output follows the program	A bemenet ismét a csatlakozását olvassa, a kimenet a programot követi
 The items are selected and moved together	Az elemek kijelölése és mozgatása együtt történik
 The items selected on the page go along with the request	Az oldalon kijelölt elemek a kéréssel együtt mennek
 The last save failed: {}. Your changes are not saved on the project server; the automatic save tries again.	Az utolsó mentés sikertelen volt: {}. A módosításai nincsenek mentve a projektszerverre; az automatikus mentés újra megpróbálja.
@@ -2442,8 +2519,10 @@ The parts database is shared by all projects. Parts are copied into a project wh
 The plastic cover of the panel; without it the frame, the rails and the wiring behind it are seen	A mező műanyag burkolata; nélküle látszik a keret, a sínek és a mögötte lévő huzalozás
 The plastic covers of all panels of the field grid of this enclosure	A szekrény mezőrácsa összes mezőjének műanyag burkolata
 The plastic covers of all panels of the field grids of every enclosure	Minden szekrény mezőrácsai összes mezőjének műanyag burkolata
+The plugin of the simulation is switched off	A szimuláció bővítménye ki van kapcsolva
 The point's coordinates in the coordinate reference system	A pont koordinátái a koordináta-rendszerben
 The post; its accessories are the table beams, rails and clamps	Az oszlop; tartozékai az asztalgerendák, a sínek és a szorítók
+The program the PLC runs in the simulation (Structured Text) and its inputs, outputs and variables to watch and to set by hand	A program, amelyet a PLC a szimulációban futtat (strukturált szöveg), valamint a PLC bemenetei, kimenetei és változói megfigyeléshez és kézi beállításhoz
 The project changed since the search.	A projekt a keresés óta megváltozott.
 The project check	A projekt ellenőrzése
 The project data is locked by {}: the properties cannot be changed now.	A projektadatokat {} zárolta: a tulajdonságok most nem módosíthatók.
@@ -2472,8 +2551,10 @@ The service is busy or the limit of the account is reached ({}): {}	A szolgálta
 The service refused the key ({}): {}	A szolgáltatás elutasította a kulcsot ({}): {}
 The side of {} is open	{} oldala nyitott
 The state of the save shows in the status bar and in the Project server pane: saved, not saved yet, saving, waiting for the server, failed or partly saved. The local recovery copy is kept besides; it is no save on the project server.	A mentés állapota az állapotsorban és a Projektszerver panelen látható: mentve, még nincs mentve, mentés folyamatban, várakozás a szerverre, sikertelen vagy részben mentve. A helyi helyreállítási másolat emellett készül; az nem mentés a projektszerverre.
+The states of the devices and the values at the probes over the time of the simulation	A készülékek állapotai és a mérőpontokon mért értékek a szimuláció ideje alatt
 The symbol is placed in the project	A szimbólum használatban van a projektben
 The terminal parts name no end brackets or end plates (tech data End bracket, End plate).	A sorkapocs-alkatrészek nem adnak meg végbakot vagy zárófedelet (End bracket, End plate műszaki adat).
+The timing diagram follows this value now	Az idődiagram mostantól ezt az értéket követi
 The update failed	A frissítés nem sikerült
 The vertical wire	A függőleges vezeték
 The web version is updated on its server.	A webes verzió a saját szerverén frissül.
@@ -2489,11 +2570,19 @@ This graphics driver draws a window without the title bar of the system shifted 
 This installation is updated by its package manager or by hand: OpenECraft only tells of a new release.	Ezt a telepítést a csomagkezelője vagy kézzel lehet frissíteni: az OpenECraft csak jelzi az új verziót.
 This page	Ez az oldal
 This page contains schematic content which is not evaluated on non-schematic pages.	Az oldal kapcsolásirajz-tartalmat tartalmaz, amely nem kapcsolási rajz típusú oldalakon nem kerül kiértékelésre.
+This page in the simulated state (SVG)	Ez az oldal szimulált állapotban (SVG)
 This project is subproject {} of {} (taken out {}). Save it and insert it into the main project when the work is done.	Ez a projekt a(z) {} alprojekt, szülőprojekt: {} (kiemelve: {}). Mentse, és a munka végeztével illessze be a főprojektbe.
+This value is no longer followed	Ennek az értéknek a követése megszűnt
+This value is set by hand	Ez az érték kézzel van beállítva
 Three fingers	Három ujj
 Three wires must meet here: one in its direction and two across. Until then the connection is chained in schematic order.	Itt három vezetéknek kell találkoznia: egynek az irányában és kettőnek keresztben. Addig a kapcsolat a kapcsolási rajz sorrendjében fűződik.
 Three-phase short-circuit current at the supply point	Háromfázisú zárlati áram a betáplálási pontnál
 Tilt	Dőlésszög
+Time for the way	Az út ideje
+Time span	Időtartam
+Time: {} s	Idő: {} s
+Timing diagram	Idődiagram
+Timing diagram (SVG)	Idődiagram (SVG)
 Title	Cím
 Title block by page type	Szövegmező oldaltípus szerint
 Title block of the pages with this frame that choose none, e.g. a narrower one for A4 portrait	Az e kerettel rendelkező, saját szövegmezőt nem választó oldalak szövegmezője, pl. keskenyebb A4 állóhoz
@@ -2516,6 +2605,8 @@ Turn about the vertical, counter-clockwise seen from above (90 °: the fronts fa
 Turn along a vertical conductor	Elforgatás a függőleges vezető mentén
 Turn on when the window has a black edge and clicks land beside the mouse pointer: some graphics drivers draw a window without the title bar of the system shifted	Kapcsolja be, ha az ablaknak fekete széle van, és a kattintások az egérmutató mellé esnek: egyes grafikus illesztőprogramok eltolva rajzolják a rendszer címsora nélküli ablakot
 Turn the 3D view to the point	A 3D nézet ráfordítása a pontra
+Turns forward	Előre forog
+Turns in reverse	Hátrafelé forog
 Twin ferrules where two wires share a connection point	Iker érvéghüvelyek, ahol két vezeték osztozik egy csatlakozási ponton
 Two fingers	Két ujj
 Two leaves, each hinged at its outer edge; devices on the door go with the leaf under their middle	Két szárny, mindegyik a külső élén zsanérozva; az ajtón lévő eszközök a közepük alatti szárnnyal mozognak
@@ -2563,6 +2654,8 @@ Values (KEY=value; …)	Értékek (KEY=érték; …)
 Values separated by commas	Vesszővel elválasztott értékek
 Values without a property definition (free project properties, removed definitions)	Tulajdonságdefiníció nélküli értékek (szabad projekttulajdonságok, eltávolított definíciók)
 Valve terminals, service units and manifolds: their fluid devices in slot order, separated by blanks.	Szelepszigetek, levegő-előkészítő egységek és elosztóblokkok: fluidkészülékeik helysorrendben, szóközzel elválasztva.
+Variable	Változó
+Variable of the program	A program változója
 Variant	Változat
 Variant {} of macro {} replaced	A(z) {1} makró {0} változata lecserélve
 Variant {} of macro {} saved	A(z) {1} makró {0} változata mentve
@@ -2588,6 +2681,9 @@ View buttons	Nézetgombok
 Visible	Látható
 Voltage (line to line)	Feszültség (vonali)
 Voltage at maximum power	Feszültség maximális teljesítménynél
+Voltage drop: {} V ({} %)	Feszültségesés: {} V ({} %)
+Voltage: {} V AC	Feszültség: {} V AC
+Voltage: {} V DC	Feszültség: {} V DC
 WGS 84, written into the site of IFC exports	WGS 84, az IFC-exportok telkébe kerül
 Waiting for the model…	Várakozás a modellre…
 Waiting for the server	Várakozás a szerverre
@@ -2611,6 +2707,7 @@ Wheel: zoom · drag: move · click on a room: its floor plan · drag a corner of
 Wheel: zoom · right click: cancel · graphics snap to 0.5 mm, connection points to the 4 mm grid	Görgő: nagyítás · jobb kattintás: mégse · a grafika 0,5 mm-re, a csatlakozási pontok a 4 mm-es rácsra illeszkednek
 When it differs from the page	Ha eltér az oldaltól
 Where	Hely
+Where it is on its way; drag to put it there by hand	Hol tart az útján; húzással kézzel oda állítható
 Where neither wire has a termination chosen for it	Ahol egyik vezetékhez sincs lezárás kiválasztva
 Where the point is in the plant; y: its height above the ground level of the plant	Hol van a pont a létesítményben; y: magassága a létesítmény terepszintje felett
 Where the roof was clicked in the 3D view	Ahol a 3D nézetben a tetőre kattintottak
@@ -2672,10 +2769,12 @@ Work area	Munkaterület
 Work area {}	{} munkaterület
 Work areas	Munkaterületek
 Workbench	Munkapad
+Working	Üzemel
 Workspaces	Munkaterületek
 Workspaces for the schematic, the panel layout, the wiring and mounting assistants, the review and the pre-planning.	Munkaterületek a kapcsolási rajzhoz, a szekrényelrendezéshez, a huzalozási és szerelési asszisztensekhez, a véleményezéshez és az előtervezéshez.
 Wrap width (mm)	Tördelési szélesség (mm)
 Write the file for the other system; later imports detect conflicts against this export	Fájl írása a másik rendszer számára; a későbbi importok ehhez az exporthoz képest észlelik az ütközéseket
+Writes the program into the project; a running simulation starts at rest with it	A programot a projektbe írja; a futó szimuláció ezzel nyugalmi állapotból indul újra
 Writing…	Írás…
 X {}  Y {} mm · {}	X {}  Y {} mm · {}
 YYYY-MM-DD	ÉÉÉÉ-HH-NN
@@ -2880,11 +2979,13 @@ x y	x y
 {} field wiring problems (see Check)	{} terepi huzalozási probléma (lásd: Ellenőrzés)
 {} fits neither this enclosure nor a device in it	{} nem illik sem ehhez a szekrényhez, sem a benne lévő eszközhöz
 {} fits on another face of this enclosure: {}	{} a szekrény egy másik oldalára illik: {}
+{} follows the PLC again	A(z) {} ismét a PLC-t követi
 {} found	{} találat
 {} function texts copied	{} funkciószöveg másolva
 {} generated pages in the project (changes on them are replaced)	{} generált oldal a projektben (a rajtuk végzett módosítások lecserélődnek)
 {} grants on the project	{} hozzárendelés a projekten
 {} has no function with a symbol; assign it to a device in its properties	A(z) {} alkatrésznek nincs szimbólummal rendelkező funkciója; rendelje egy készülékhez annak tulajdonságaiban
+{} has tripped at {} A	A(z) {} kioldott {} A-nél
 {} has unsaved changes. Discard them?	A(z) {} nem mentett módosításokat tartalmaz. Elveti őket?
 {} imported into the parts database and added as enclosure {}	{} importálva az alkatrész-adatbázisba és hozzáadva {} szekrényként
 {} imported into the parts database and placed as {}	{} bekerült az alkatrész-adatbázisba, elhelyezve: {}
@@ -2897,6 +2998,8 @@ x y	x y
 {} is not in the disk image	A(z) {} nincs a lemezképben
 {} is not in the parts database yet: import it, then drag it here	{} még nincs az alkatrész-adatbázisban: importálja, majd húzza ide
 {} is not made for wall mounting: place it on a mounting rail	{} nem falra szerelésre készült: helyezze szerelősínre
+{} is set off by hand; the next click lets it go	A(z) {} kézzel ki van kapcsolva; a következő kattintás felszabadítja
+{} is set on by hand; the next click lets it go	A(z) {} kézzel be van kapcsolva; a következő kattintás felszabadítja
 {} is used by: {}	{} használja: {}
 {} items copied	{} elem másolva
 {} items deleted	{} elem törölve
@@ -2970,6 +3073,7 @@ x y	x y
 {} structure identifiers added	{} struktúraazonosító hozzáadva
 {} symbols added, {} replaced	{} szimbólum hozzáadva, {} lecserélve
 {} symbols and {} wires generated on page {}	{} szimbólum és {} vezeték generálva a(z) {} oldalon
+{} takes a number: set it in the PLC program pane	A(z) {} számot vár: állítsa be a PLC-program panelen
 {} texts changed	{} szöveg módosítva
 {} translations imported	{} fordítás importálva
 {} undo steps	{} visszavonási lépés
