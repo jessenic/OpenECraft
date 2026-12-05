@@ -112,14 +112,15 @@ fn models_are_kept_with_the_part() {
 #[test]
 fn dashboard_reads_the_parts_one_at_a_time() {
     for mut store in stores() {
-        store.put_parts("u", vec![Part { manufacturer: "ACME".into(), ..part("TEST.1") }]).unwrap();
+        // One change, stored out of number order: the latest changes list it by number.
+        store.put_parts("u", vec![part("TEST.9"), part("TEST.10"), Part { manufacturer: "ACME".into(), ..part("TEST.1") }]).unwrap();
         let all = store.list(&PartQuery::default()).unwrap().1;
         assert!(all.iter().any(|p| p.model_2d.as_ref().is_some_and(|m| !m.prims.is_empty())));
         let now = 1_794_268_800;
         let d = store.dashboard(now).unwrap();
         assert_eq!(d, openecraft_parts::dashboard::dashboard(&all, now));
         assert!(d.coverage.model_2d > 0);
-        assert_eq!(d.recent[0].number, "TEST.1");
+        assert_eq!(d.recent.iter().take(3).map(|p| p.number.as_str()).collect::<Vec<_>>(), ["TEST.1", "TEST.9", "TEST.10"]);
     }
 }
 
@@ -253,6 +254,9 @@ impl Backend for Counting {
     }
     fn part(&self, number: &str) -> io::Result<Option<Part>> {
         self.0.part(number)
+    }
+    fn each_part(&self, f: &mut dyn FnMut(&Part)) -> io::Result<()> {
+        self.0.each_part(f)
     }
     fn catalog_counts(&self) -> io::Result<HashMap<String, usize>> {
         self.0.catalog_counts()

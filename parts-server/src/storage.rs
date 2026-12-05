@@ -120,11 +120,9 @@ pub trait Backend: Send {
     /// (any number if empty). The models are left out if `brief`.
     fn candidates(&self, words: &[String], numbers: &[String], brief: bool) -> io::Result<Vec<Part>>;
     fn part(&self, number: &str) -> io::Result<Option<Part>>;
-    /// Calls `f` with every part (with its models), one at a time.
-    fn each_part(&self, f: &mut dyn FnMut(&Part)) -> io::Result<()> {
-        self.candidates(&[], &[], false)?.iter().for_each(f);
-        Ok(())
-    }
+    /// Calls `f` with every part (with its models), one at a time, without holding
+    /// all of them in memory.
+    fn each_part(&self, f: &mut dyn FnMut(&Part)) -> io::Result<()>;
     /// Number of parts per catalog id.
     fn catalog_counts(&self) -> io::Result<HashMap<String, usize>>;
     fn catalogs(&self) -> io::Result<Vec<Catalog>>;

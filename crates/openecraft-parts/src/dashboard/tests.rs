@@ -54,8 +54,15 @@ fn parts_are_counted() {
 fn only_the_latest_changes_are_kept() {
     let parts: Vec<Part> = (1..=20).map(|i| Part { revision: i, ..part(&format!("P{i}"), "ABB", NOV_2026 - (i % 5) * 86_400) }).collect();
     let mut expected: Vec<&Part> = parts.iter().collect();
-    expected.sort_by(|a, b| b.modified.cmp(&a.modified).then_with(|| b.revision.cmp(&a.revision)));
+    expected.sort_by(|a, b| b.modified.cmp(&a.modified).then_with(|| b.revision.cmp(&a.revision)).then_with(|| crate::natural_cmp(&a.number, &b.number)));
     let d = dashboard(&parts, NOV_2026);
     assert_eq!(d.recent.len(), RECENT);
     assert_eq!(d.recent.iter().map(|p| p.number.as_str()).collect::<Vec<_>>(), expected.iter().take(RECENT).map(|p| p.number.as_str()).collect::<Vec<_>>());
+}
+
+#[test]
+fn parts_of_one_change_are_listed_by_number() {
+    let parts: Vec<Part> = ["P10", "P2", "P7", "P1"].iter().map(|n| Part { revision: 5, ..part(n, "ABB", NOV_2026) }).collect();
+    let d = dashboard(&parts, NOV_2026);
+    assert_eq!(d.recent.iter().map(|p| p.number.as_str()).collect::<Vec<_>>(), ["P1", "P2", "P7", "P10"]);
 }

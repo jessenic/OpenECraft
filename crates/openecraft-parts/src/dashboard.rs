@@ -163,7 +163,8 @@ impl Tally {
         d.files += p.attachments.len();
         d.file_size += p.attachments.iter().map(|a| a.size).sum::<u64>();
         if p.modified > 0 {
-            let newer = |q: &Part| (q.modified, q.revision) >= (p.modified, p.revision);
+            // Parts of one change share their time and revision: the lower number first.
+            let newer = |q: &Part| (q.modified, q.revision).cmp(&(p.modified, p.revision)).then_with(|| crate::natural_cmp(&p.number, &q.number)).is_ge();
             let at = self.recent.iter().take_while(|q| newer(q)).count();
             if at < RECENT {
                 self.recent.insert(at, crate::portal::brief(p));
