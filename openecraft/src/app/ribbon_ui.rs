@@ -47,6 +47,11 @@ const ROW: f32 = 22.0;
 const LARGE_W: f32 = 54.0;
 
 impl App {
+    /// The tabs drawn in the tab row, in order (also what the arrow keys and key tips reach).
+    fn shown_tabs(&self) -> Vec<TabId> {
+        TABS.iter().filter(|t| self.tab_visible(t.id) && (t.id != TabId::Plugins || !self.plugin_groups().is_empty())).map(|t| t.id).collect()
+    }
+
     /// Context tabs shown: the layout space while the panel layout is open, the wiring
     /// tab while the assistants are open, the simulation tab in its workspace and
     /// while the simulation runs.
@@ -61,7 +66,8 @@ impl App {
 
     /// The quick access row, the tabs and the groups of the active tab.
     pub(super) fn ribbon_bar(&mut self, ui: &mut egui::Ui) {
-        if !self.tab_visible(self.ribbon.tab) {
+        // A Plugins tab without plugin groups is not drawn either.
+        if !self.shown_tabs().contains(&self.ribbon.tab) {
             self.ribbon.tab = TabId::Home;
         }
         self.quick_access(ui);
@@ -170,6 +176,7 @@ impl App {
     }
 
     fn tab_row(&mut self, ui: &mut egui::Ui) {
+        let shown = self.shown_tabs();
         ui.horizontal(|ui| {
             let tips_on_tabs = self.ribbon.tips == Some(Tips::Tabs);
             let file = ui.add(egui::Button::new(RichText::new(tr("File")).strong().color(ui.visuals().selection.stroke.color)).selected(self.backstage.is_some()));
@@ -179,13 +186,7 @@ impl App {
             if file.on_hover_text(tr(commands::def(Cmd::Backstage).tip)).clicked() {
                 self.run(&ui.ctx().clone(), Cmd::Backstage);
             }
-            for t in TABS {
-                if !self.tab_visible(t.id) {
-                    continue;
-                }
-                if t.id == TabId::Plugins && self.plugin_groups().is_empty() {
-                    continue;
-                }
+            for t in shown.iter().map(|id| ribbon::tab(*id)) {
                 let selected = self.ribbon.tab == t.id && self.backstage.is_none();
                 let mut text = RichText::new(tr(t.title));
                 if t.context {
@@ -533,7 +534,7 @@ impl App {
     // ------------------------------------------------------------------ key tips
 
     /// Alt (released alone) or F10 shows the key tips; a letter picks a tab, a second
-    /// letter runs a command of it; Esc goes back.
+    /// letter runs a command of it; left and right arrows move to the next tab; Esc goes back.
     pub(super) fn key_tips(&mut self, ctx: &egui::Context) {
         let (alt, keys, f10, esc, clicked) = ctx.input(|i| {
             let keys: Vec<Key> = i.events.iter().filter_map(|e| if let egui::Event::Key { key, pressed: true, .. } = e { Some(*key) } else { None }).collect();
@@ -564,6 +565,28 @@ impl App {
             };
             return;
         }
+        let shown = self.shown_tabs();
+        let arrow = keys.iter().find_map(|k| match k {
+            Key::ArrowLeft => Some(-1),
+            Key::ArrowRight => Some(1),
+            _ => None,
+        });
+        if let Some(step) = arrow {
+            ctx.input_mut(|i| i.events.retain(|e| !matches!(e, egui::Event::Key { .. })));
+            let current = match tips {
+                Tips::Commands(id) => id,
+                Tips::Tabs => self.ribbon.tab,
+            };
+            if let Some(next) = ribbon::step_tab(&shown, current, step) {
+                self.ribbon.tab = next;
+                self.backstage = None;
+                self.ribbon.tips = Some(match tips {
+                    Tips::Commands(_) => Tips::Commands(next),
+                    Tips::Tabs => Tips::Tabs,
+                });
+            }
+            return;
+        }
         let Some(letter) = keys.iter().filter_map(|k| key_char(*k)).next() else { return };
         ctx.input_mut(|i| i.events.retain(|e| !matches!(e, egui::Event::Key { .. } | egui::Event::Text(_))));
         match tips {
@@ -571,7 +594,7 @@ impl App {
                 if letter == 'F' {
                     self.backstage = Some(crate::ribbon::Page::Start);
                     self.ribbon.tips = None;
-                } else if let Some(t) = TABS.iter().find(|t| t.key_tip == letter && self.tab_visible(t.id)) {
+                } else if let Some(t) = TABS.iter().find(|t| t.key_tip == letter && shown.contains(&t.id)) {
                     self.ribbon.tab = t.id;
                     self.backstage = None;
                     self.ribbon.tips = Some(Tips::Commands(t.id));

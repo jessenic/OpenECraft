@@ -51,7 +51,7 @@ fn exports_say_what_they_lack_and_name_their_language() {
     let an = Analysis::build(&prj);
     let all = builtin();
     let run = |name: &str| (all.iter().find(|e| e.name == name).unwrap().run)(&prj, &an, &Args(&serde_json::Map::new()));
-    for name in ["kbl", "kbl_zip", "harness_json", "harness_processing", "harness_gltf", "harness_jt"] {
+    for name in ["kbl", "kbl_zip", "harness_json", "harness_processing", "wire_komax", "wire_schleuniger", "wire_rittal", "harness_gltf", "harness_jt"] {
         assert_eq!(run(name).err().as_deref(), Some("The project has no harnesses"), "{name}");
     }
     let html = run("html").unwrap().text().unwrap();

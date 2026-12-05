@@ -69,6 +69,7 @@ All aspects (with product)	所有方面（含产品）
 All devices of page {} are in the schematic already	页 {} 的所有设备都已在原理图中
 Ammeter	电流表
 Ammeter, reactive current	电流表，无功电流
+Ampere	安
 Ampere-hour meter	安时计
 An address expected instead of {}	此处应为地址，而不是 {}
 An option cannot hide all pages	选项不能隐藏所有页
@@ -78,6 +79,7 @@ Analysis	分析
 Another section here has this number	此处另一个分节已使用此编号
 Antenna outlet	天线插座
 Anticlockwise	逆时针
+Apparent power	视在功率
 Apparent power (kVA)	视在功率 (kVA)
 Applied directives	适用的指令
 Approval date	批准日期
@@ -343,6 +345,8 @@ Creation date	创建日期
 Cross-section of the motor circuit	电机电路的截面积
 Cross-section {} carries {} A, less than the {} A of {}	截面积 {0} 的载流量为 {1} A，小于 {3} 的 {2} A
 Crossing on page {} does not fit its wires: it needs a wire in all four directions and no connection point there	第 {} 页上的交叉与其连接线不匹配：需要四个方向都有连接线，且该处不能有连接点
+Cubic metre per hour	立方米每小时
+Cubic metre per second	立方米每秒
 Current capacity (A)	载流量 (A)
 Current consumption	电流消耗
 Current of the mains and delta contactor	主接触器和三角形接触器的电流
@@ -378,6 +382,7 @@ Data sheet	数据表
 Date of the approval of the last revision	最新修订的批准日期
 Date of the last revision	最新修订的日期
 Default {} ({})	默认 {} ({})
+Degree	度
 Degree of protection	防护等级
 Delete projects	删除项目
 Delivery date	交货日期
@@ -526,6 +531,7 @@ End of a suite, wall mounted	柜列端部，壁挂式
 End plate	终端盖板
 End sleeve	冷压端子
 End treatment	线端处理
+Energy	能量
 Energy limitation class	能量限制等级
 Engineered	已设计
 Engineering unit	工程单位
@@ -675,6 +681,7 @@ Generic digital module 8 inputs / 8 outputs	通用数字量模块 8 输入 / 8 �
 Generic digital output module 16 channels	通用数字量输出模块 16 通道
 Generic digital output module 8 channels	通用数字量输出模块 8 通道
 Generic function	通用功能
+Gram	克
 Graphics A4 portrait	图形 A4 纵向
 Greenline	绿线
 Ground floor	一层
@@ -712,6 +719,7 @@ Horn / buzzer	喇叭 / 蜂鸣器
 Horn / buzzer HA (GB)	报警喇叭 / 蜂鸣器 HA (GB)
 Horn / buzzer HA (GOST)	报警喇叭 / 蜂鸣器 HA (GOST)
 Horn, buzzer, bell	喇叭、蜂鸣器、声响器
+Horsepower	英制马力
 Hose	软管
 Hose configuration	软管配置
 Hose defaults	软管默认值
@@ -723,6 +731,7 @@ Hose {}: different nominal sizes on its wires ({})	软管 {}：其导线上的�
 Hose {}: length {} m shorter than its 3D route of {} m	软管 {}：长度 {} m 短于其 3D 布线的 {} m
 Hose {}: pressure line {} connected to return / exhaust {}	软管 {}：压力管路 {} 连接到了回流 / 排气 {}
 Hose {}: rated for {} bar, operating pressure {} bar	软管 {}：额定压力 {} bar，工作压力 {} bar
+Hour	小时
 Hour meter	运行小时计
 House connection box	进户箱
 Housing colour	外壳颜色
@@ -753,6 +762,7 @@ In engineering	设计中
 In production	生产中
 In the ceiling, along the walls	顶棚内，沿墙
 In the floor, along the walls	地面内，沿墙
+Inch	英寸
 Incoming supply	进线电源
 Indicator lamp	指示灯
 Indicator lamp HL (GB)	指示灯 HL (GB)
@@ -795,6 +805,7 @@ Intermediate relay coil KA (GB)	中间继电器线圈 KA (GB)
 Intermediate switch, manually operated	交叉开关，手动操作
 Internal	内部
 Internal target	内部目标
+International foot	国际英尺
 Interruption point '{}' has no counterpart	中断点“{}”没有对应项
 Invalid bend {}	无效折弯 {}
 Invalid configuration: {}	无效配置：{}
@@ -813,6 +824,7 @@ JIS (JIS C 0617)	JIS (JIS C 0617)
 Jumpers	跳线
 Junction box	接线盒
 Keep free	保持空出
+Kelvin	开
 Key switch NC	钥匙开关，常闭
 Key switch NC, latching	钥匙开关，常闭，自锁
 Key switch NO	钥匙开关 常开触点
@@ -853,6 +865,8 @@ Limit switch NO (NFPA)	限位开关 常开触点 (NFPA)
 Line reactor	进线电抗器
 Linear motor 3-phase	三相直线电机
 Literal braces	大括号（原义）
+Litre per minute	升每分
+Litre per second	升每秒
 Load calculation	负载计算
 Loads and power supplies	负载和电源
 Loads behind it: {}	下游负载：{}
@@ -912,6 +926,7 @@ Manufacturer's table	制造商表
 Manufacturing line (stations as levels)	生产线（工位作为层级）
 Marking (CSV)	标记 (CSV)
 Marking (Excel)	标记 (Excel)
+Mass	质量
 Mating faces	插合面
 Max. pressure (bar)	最大压力 (bar)
 Maximum ambient temperature	最高环境温度
@@ -937,11 +952,18 @@ Message levels	消息级别
 Metal cable carrier	金属电缆桥架
 Meter	电表
 Meters, current transformers and drives in the main circuit	主电路中的测量仪表、电流互感器和驱动器
+Metre	米
+Metric horsepower	公制马力
+Milliampere	毫安
+Millimetre	毫米
+Millisecond	毫秒
+Millivolt	毫伏
 Minimum ambient temperature	最低环境温度
 Minimum bending radius	最小弯曲半径
 Minimum clearance	最小间距
 Minimum conductor cross-section	最小导体截面积
 Minimum operating temperature	最低工作温度
+Minute	分
 Mirror contacts	镜像触点
 Mirrored	已镜像
 Mission time	任务时间
@@ -1085,6 +1107,7 @@ Number of switch positions	开关挡位数
 Number of symbols	符号数
 Numbers (1, 2, 3)	数字（1、2、3）
 OK, Not OK or Not applicable	OK、不合格或不适用
+Ohm	欧姆
 Ohmmeter	欧姆表
 Oil resistant	耐油
 One number per connection (shared by its wires)	每个连接一个编号（其导线共用）
@@ -1176,6 +1199,7 @@ PLC symbol table (CSV)	PLC 符号表 (CSV)
 PLC symbol table for Siemens STEP 7 classic (SDF)	用于 Siemens STEP 7 classic 的 PLC 符号表 (SDF)
 PLC tag table for Siemens TIA Portal (Excel)	用于 Siemens TIA Portal 的 PLC 变量表 (Excel)
 PLC tags for Rockwell Studio 5000 (CSV)	用于 Rockwell Studio 5000 的 PLC 标签 (CSV)
+PLC variables for Phoenix Contact PLCnext Engineer (PLCopen XML)	用于 Phoenix Contact PLCnext Engineer 的 PLC 变量 (PLCopen XML)
 PLC variables for Schneider Control Expert (XSY)	用于 Schneider Control Expert 的 PLC 变量 (XSY)
 PLM	PLM
 PLM engineering BOM (JSON)	PLM 工程物料清单 (JSON)
@@ -1394,6 +1418,7 @@ Pyramid roof	攒尖屋顶
 QR code	二维码
 Qty	数量
 RCD {} mA	RCD {} mA
+Radian	弧度
 Radiation	辐射
 Rails, ducts and busbars	导轨、线槽和母线
 Ramp-down time	减速时间
@@ -1451,6 +1476,7 @@ Residual current device 2-pole	剩余电流保护装置，2 极
 Residual current device 3-pole	剩余电流保护装置，3 极
 Residual current device 4-pole	剩余电流保护装置 4 极
 Residual current type	剩余电流类型
+Resistance	电阻
 Response time	响应时间
 Return / exhaust line	回流 / 排气管路
 Revision overview (changes)	修订概览（更改）
@@ -1513,6 +1539,7 @@ Scenario	场景
 Scenario step	场景步骤
 Schematic (multi-line)	原理图（多线）
 Schematic A4 portrait	原理图 A4 纵向
+Second	秒
 Second end only	仅第二端
 Secondary voltage	二次电压
 Segregation: {} run together with power conductors over {} mm	隔离：{} 与动力导体并行敷设超过 {} mm
@@ -1636,6 +1663,8 @@ Spare part	备件
 Spare terminal	备用端子
 Speed	转速
 Spiral	螺旋
+Square metre	平方米
+Square millimetre	平方毫米
 Stainless steel	不锈钢
 Stainless steel V4A	不锈钢 V4A
 Star	星形
@@ -1695,6 +1724,7 @@ Supply network	电网类型
 Supply voltage	供电电压
 Supply {} V / 50 Hz, TN-S	供电 {} V / 50 Hz，TN-S
 Surface (m²)	表面积 (m²)
+Surface area	表面积
 Surface-mounted	明装
 Surge protection type	浪涌保护类型
 Surge protection where required	必要时的电涌保护
@@ -1956,6 +1986,8 @@ Vibration	振动
 Vibration resistance	抗振性
 View projects	查看项目
 Violations	违规
+Volt	伏特
+Volt-ampere	伏安
 Voltage drop (V)	电压降 (V)
 Voltage protection level	电压保护水平
 Voltage range	电压范围

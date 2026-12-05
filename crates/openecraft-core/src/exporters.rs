@@ -89,6 +89,7 @@ pub fn builtin() -> Vec<Exporter> {
     .exporter_with("plc_twincat", tr_const!("PLC global variable list for Beckhoff TwinCAT 3 (TcGVL)"), "TcGVL", false, vec![], text(|prj, an, _| Ok(crate::plc::twincat_gvl(prj, &an.netlist))))
     .exporter_with("plc_mitsubishi", tr_const!("PLC device comments for Mitsubishi GX Works (CSV)"), "csv", false, vec![], text(|prj, an, _| Ok(crate::plc::mitsubishi_comments(prj, &an.netlist))))
     .exporter_with("plc_schneider", tr_const!("PLC variables for Schneider Control Expert (XSY)"), "xsy", false, vec![], text(|prj, an, _| Ok(crate::plc::schneider_xsy(prj, &an.netlist))))
+    .exporter_with("plc_plcnext", tr_const!("PLC variables for Phoenix Contact PLCnext Engineer (PLCopen XML)"), "xml", false, vec![], text(|prj, an, _| Ok(crate::plc::plcnext_xml(prj, &an.netlist))))
     .exporter_with("aml", tr_const!("PLC hardware (AutomationML)"), "aml", false, vec![], text(|prj, an, _| Ok(crate::aml::export(prj, &an.netlist))))
     .exporter_with("kbl", tr_const!("Harness (KBL, VDA 4964)"), "kbl", false, vec![HARNESS_OPT], text(|prj, an, a| crate::kbl::export(prj, an, a.str("harness"))))
     .exporter_with("kbl_zip", tr_const!("All harnesses as KBL files (ZIP)"), "zip", true, vec![], |prj, an, _| {
@@ -102,6 +103,18 @@ pub fn builtin() -> Vec<Exporter> {
     .exporter_with("harness_processing", tr_const!("Wire processing list for cutting and crimping machines (CSV)"), "csv", false, vec![HARNESSES], text(|prj, an, a| {
         with_harnesses(prj)?;
         crate::harness_export::processing_list(prj, an, a.str("harness"))
+    }))
+    .exporter_with("wire_komax", tr_const!("Wire processing list for Komax machines (CSV)"), "csv", false, vec![HARNESSES], text(|prj, an, a| {
+        with_harnesses(prj)?;
+        crate::wire_machines::komax(prj, an, a.str("harness"))
+    }))
+    .exporter_with("wire_schleuniger", tr_const!("Wire processing list for Schleuniger machines (XML)"), "xml", false, vec![HARNESSES], text(|prj, an, a| {
+        with_harnesses(prj)?;
+        crate::wire_machines::schleuniger(prj, an, a.str("harness"))
+    }))
+    .exporter_with("wire_rittal", tr_const!("Wire processing list for Rittal Wire Terminal (CSV)"), "csv", false, vec![HARNESSES], text(|prj, an, a| {
+        with_harnesses(prj)?;
+        crate::wire_machines::rittal(prj, an, a.str("harness"))
     }))
     .exporter_with("harness_gltf", tr_const!("Harnesses in 3D (glTF)"), "gltf", false, vec![HARNESSES], text(|prj, an, a| {
         with_harnesses(prj)?;

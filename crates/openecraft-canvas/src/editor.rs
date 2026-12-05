@@ -26,7 +26,9 @@ use openecraft_core::grips::{self, Grip};
 use crate::handles::grip_cursor;
 use openecraft_core::{cabledef, conndef, graphics, routing, snap_lines, structure_boxes};
 use egui::{pos2, vec2, Align2, Color32, FontId, Key, Painter, PointerButton, Pos2, Rect, Sense, Shape as EShape, Stroke, Vec2};
+use openecraft_core::spatial::{Kind, PageIndex, Snap, SnapKind, SnapKinds};
 use std::collections::{BTreeSet, HashMap, HashSet};
+use std::sync::{Arc, Mutex};
 
 #[derive(Clone, Debug, PartialEq)]
 pub enum Tool {
@@ -170,6 +172,8 @@ enum Drag {
     /// pointer from its middle when the drag began, `deg` how far it is turned.
     Turn { turning: grips::Turning, start: f32, deg: f32 },
 }
+
+type PageIndexKey = (u64, u64, Option<u64>, [usize; 10]);
 
 struct SnapCache {
     page: usize,
@@ -558,6 +562,38 @@ pub struct PlacePayload {
     pub pins: Vec<String>,
 }
 
+/// The marker of an object snap at `at`, in the shape CAD programs use for its kind.
+fn snap_marker(painter: &Painter, at: Pos2, kind: SnapKind) {
+    let stroke = Stroke::new(1.8, crate::style::snap());
+    let r = 5.0;
+    match kind {
+        SnapKind::Endpoint => {
+            painter.rect_stroke(Rect::from_center_size(at, vec2(2.0 * r, 2.0 * r)), 0.0, stroke, egui::StrokeKind::Middle);
+        }
+        SnapKind::Midpoint => {
+            painter.add(EShape::closed_line(vec![at + vec2(0.0, -r), at + vec2(r, r), at + vec2(-r, r)], stroke));
+        }
+        SnapKind::Intersection => {
+            painter.line_segment([at + vec2(-r, -r), at + vec2(r, r)], stroke);
+            painter.line_segment([at + vec2(-r, r), at + vec2(r, -r)], stroke);
+        }
+        SnapKind::Perpendicular => {
+            painter.line_segment([at + vec2(-r, r), at + vec2(r, r)], stroke);
+            painter.line_segment([at + vec2(-r, r), at + vec2(-r, -r)], stroke);
+            painter.line_segment([at + vec2(-r, 0.0), at + vec2(0.0, 0.0)], stroke);
+            painter.line_segment([at + vec2(0.0, 0.0), at + vec2(0.0, r)], stroke);
+        }
+        SnapKind::Tangent => {
+            painter.circle_stroke(at, r, stroke);
+            painter.line_segment([at + vec2(-r - 2.0, -r), at + vec2(r + 2.0, -r)], stroke);
+        }
+        SnapKind::Centre => {
+            painter.circle_stroke(at, r, stroke);
+            painter.circle_filled(at, 1.2, crate::style::snap());
+        }
+    }
+}
+
 fn crosshair_segments(rect: Rect, center: Pos2, full_canvas: bool) -> [[Pos2; 2]; 2] {
     let (left, right, top, bottom) = if full_canvas {
         (rect.left(), rect.right(), rect.top(), rect.bottom())
@@ -671,6 +707,17 @@ pub struct Editor {
     /// Wire routing preview: from, to and the path.
     route_cache: Option<(P, P, Vec<P>)>,
     snap_cache: Option<SnapCache>,
+    /// The object snaps that are on (Edit > Object snap).
+    pub snap_kinds: SnapKinds,
+    /// The object snap the pointer is on: shown as a marker.
+    pub snap_found: Option<Snap>,
+    /// Analysis of the frame shown last: tells when `page_index` is out of date.
+    index_analysis: Option<u64>,
+    /// The frame shown last while an edit may not be committed yet (pointer down, a
+    /// field with the focus, a drag): the analysis stays the same then, so `page_index`
+    /// is built afresh once a frame.
+    index_frame: Option<u64>,
+    page_index: Mutex<Option<(PageIndexKey, Arc<PageIndex>)>>,
     /// The user's keyboard shortcuts.
     pub shortcuts: crate::shortcuts::Shortcuts,
     /// The user's mouse gestures and modifier keys.
@@ -740,6 +787,11 @@ impl Default for Editor {
             textures: HashMap::new(),
             route_cache: None,
             snap_cache: None,
+            snap_kinds: SnapKinds::default(),
+            snap_found: None,
+            index_analysis: None,
+            index_frame: None,
+            page_index: Mutex::new(None),
             text_proto: None,
             place_once: None,
             keys_active: true,
@@ -1106,17 +1158,19 @@ impl Editor {
         let page = &prj.pages[page_i];
         let tol = (8.0 / self.zoom).max(0.4);
         let usable = |layer: &str| graphics::shown(prj, layer, false) && !graphics::locked(prj, layer);
+        let ix = self.page_index(prj, page_i);
+        let near = ix.near(q, tol.max(1.2) + 0.01);
         if self.core_label_page == Some(page.id) {
             if let Some((id, _, _)) = self.core_label_hits.iter().find(|(_, _, r)| r.expand((2. / self.zoom).max(0.3)).contains(q)) { return Some(*id); }
         }
-        for t in page.texts.iter().rev().filter(|t| usable(&t.layer)) {
+        for t in near.of(Kind::Text).iter().map(|i| &page.texts[*i]).filter(|t| usable(&t.layer)) {
             if render::text_bounds(prj, page_i, t).expand(tol * 0.5).contains(q) {
                 return Some(t.id);
             }
         }
         let mut best: Option<(f32, u64)> = None;
         let mut graphic: Option<(f32, u64)> = None;
-        for s in page.symbols.iter().rev() {
+        for s in near.of(Kind::Symbol).iter().map(|i| &page.symbols[*i]) {
             let Some(def) = prj.symbol(&s.sym) else { continue };
             let b = s.bounds(&def);
             // A device box is picked at its outline: what is inside stays selectable.
@@ -1134,37 +1188,60 @@ impl Editor {
         if let Some((_, id)) = best {
             return Some(id);
         }
-        for c in page.cable_defs.iter().rev() {
+        for c in near.of(Kind::CableDef).iter().map(|i| &page.cable_defs[*i]) {
             if render::cable_def_text_bounds(prj, page, c).iter().any(|r| r.contains(q)) { return Some(c.id); }
         }
-        if let Some(c) = page.conn_defs.iter().rev().find(|c| c.pos.dist(q) <= tol.max(1.2)) {
+        if let Some(c) = near.of(Kind::ConnDef).iter().map(|i| &page.conn_defs[*i]).find(|c| c.pos.dist(q) <= tol.max(1.2)) {
             return Some(c.id);
         }
-        if let Some(j) = page.junctions.iter().rev().find(|j| j.pos.dist(q) <= tol.max(1.2)) {
+        if let Some(j) = near.of(Kind::Junction).iter().map(|i| &page.junctions[*i]).find(|j| j.pos.dist(q) <= tol.max(1.2)) {
             return Some(j.id);
         }
-        for w in page.wires.iter().rev() {
+        for w in near.of(Kind::Wire).iter().map(|i| &page.wires[*i]) {
             if w.distance_to(q) <= tol {
                 return Some(w.id);
             }
         }
-        if let Some(c) = page.cable_defs.iter().rev().find(|c| dist_to_segment(q, c.a, c.b) <= tol) {
+        if let Some(c) = near.of(Kind::CableDef).iter().map(|i| &page.cable_defs[*i]).find(|c| dist_to_segment(q, c.a, c.b) <= tol) {
             return Some(c.id);
         }
         if let Some((_, id)) = graphic {
             return Some(id);
         }
-        if let Some(d) = page.dimensions.iter().rev().find(|d| usable(&d.layer) && graphics::dim_hit(d, q, tol)) {
+        if let Some(d) = near.of(Kind::Dimension).iter().map(|i| &page.dimensions[*i]).find(|d| usable(&d.layer) && graphics::dim_hit(d, q, tol)) {
             return Some(d.id);
         }
-        if let Some(s) = page.shapes.iter().rev().find(|s| usable(&s.layer) && graphics::shape_hit(s, q, tol)) {
+        if let Some(s) = near.of(Kind::Shape).iter().map(|i| &page.shapes[*i]).find(|s| usable(&s.layer) && graphics::shape_hit(s, q, tol)) {
             return Some(s.id);
         }
         // A structure box is picked at its outline, so that clicks inside reach its devices.
-        if let Some(b) = page.structure_boxes.iter().rev().find(|b| structure_boxes::outline_distance(b, q) <= tol) {
+        if let Some(b) = near.of(Kind::StructureBox).iter().map(|i| &page.structure_boxes[*i]).find(|b| structure_boxes::outline_distance(b, q) <= tol) {
             return Some(b.id);
         }
-        page.images.iter().rev().find(|i| usable(&i.layer) && graphics::image_hit(i, q)).map(|i| i.id)
+        near.of(Kind::Image).iter().map(|i| &page.images[*i]).find(|i| usable(&i.layer) && graphics::image_hit(i, q)).map(|i| i.id)
+    }
+
+    /// The spatial index of page `page_i`: kept while the analysis of the project, the
+    /// page and the number of its items stay the same (and, while an edit may not be
+    /// committed yet, the frame), built afresh for every call when no analysis is known.
+    fn page_index(&self, prj: &Project, page_i: usize) -> Arc<PageIndex> {
+        let page = &prj.pages[page_i];
+        let Some(analysis) = self.index_analysis else { return Arc::new(PageIndex::of_page(prj, page_i)) };
+        let key = (
+            page.id,
+            analysis,
+            self.index_frame,
+            [page.texts.len(), page.symbols.len(), page.cable_defs.len(), page.conn_defs.len(), page.junctions.len(), page.wires.len(), page.dimensions.len(), page.shapes.len(), page.structure_boxes.len(), page.images.len()],
+        );
+        let mut cache = self.page_index.lock().unwrap_or_else(|e| e.into_inner());
+        match cache.as_ref().filter(|(k, _)| *k == key) {
+            Some((_, ix)) => ix.clone(),
+            None => {
+                let ix = Arc::new(PageIndex::of_page(prj, page_i));
+                *cache = Some((key, ix.clone()));
+                ix
+            }
+        }
     }
 
     /// Tag block or placed property of a selected symbol under `q`.
@@ -1356,9 +1433,16 @@ impl Editor {
             _ => None,
         });
         let drop_hover = resp.dnd_hover_payload::<PlacePayload>().is_some() || resp.dnd_hover_payload::<PartDrag>().is_some();
+        self.index_analysis = Some(an.id);
+        // The front ends commit an edit (and analyse it) only when the pointer is up and
+        // no field has the focus; until then the items may change under the same analysis.
+        let editing = ui.input(|i| i.pointer.any_down()) || ui.memory(|m| m.focused().is_some()) || self.busy();
+        self.index_frame = editing.then(|| ui.ctx().cumulative_pass_nr());
+        self.snap_found = None;
         let needs_snap = !self.tool.is_review() && (self.tool != Tool::Select || resp.clicked_by(PointerButton::Primary) || drop_hover);
         let snapped = if needs_snap {
-            world.map(|w| self.snap_pointer(prj, page_i, an.id, w, placing))
+            // A part dragged in is placed at its origin: no object snaps either.
+            world.map(|w| if resp.dnd_hover_payload::<PartDrag>().is_some() { self.grid_snap_pointer(prj, page_i, an.id, w, placing) } else { self.snap_pointer(prj, page_i, an.id, w, placing) })
         } else {
             None
         };
@@ -1531,6 +1615,12 @@ impl Editor {
                     guides.line_segment(segment, stroke);
                 }
             }
+        }
+        if let Some(found) = self.snap_found.filter(|_| editable) {
+            let at = self.w2s(rect, found.point);
+            snap_marker(&painter.with_clip_rect(rect), at, found.kind);
+            let label = tr(found.kind.name());
+            painter.with_clip_rect(rect).text(at + vec2(10.0, -10.0), Align2::LEFT_BOTTOM, label, FontId::proportional(11.0), crate::style::snap());
         }
         if let Drag::Box { start } = self.drag {
             if let Some(ptr) = ptr {
@@ -2176,8 +2266,24 @@ impl Editor {
     /// Where the pointer at `w` snaps: to the grid or an invisible grid line. A symbol
     /// being `placing` (by the tool, or dragged in unturned) snaps from its connection
     /// points instead, so they land on such lines; a device connection point snaps
-    /// itself, onto the outline of its box.
+    /// itself, onto the outline of its box. Otherwise the object snaps that are on
+    /// come first; a symbol being placed keeps the snap of its pins.
     fn snap_pointer(&mut self, prj: &Project, page_i: usize, analysis: u64, w: P, placing: Option<(&str, bool)>) -> P {
+        let grid_point = self.grid_snap_pointer(prj, page_i, analysis, w, placing);
+        if self.snap_kinds.is_empty() || placing.is_some() {
+            return grid_point;
+        }
+        let from = self.wire_start.or(self.pts.last().copied());
+        match self.page_index(prj, page_i).snap(w, 10.0 / self.zoom, from, self.snap_kinds) {
+            Some(found) => {
+                self.snap_found = Some(found);
+                found.point
+            }
+            None => grid_point,
+        }
+    }
+
+    fn grid_snap_pointer(&mut self, prj: &Project, page_i: usize, analysis: u64, w: P, placing: Option<(&str, bool)>) -> P {
         let page = &prj.pages[page_i];
         let rebuild = self.snap_cache.as_ref().is_none_or(|cache| {
             cache.page != page_i

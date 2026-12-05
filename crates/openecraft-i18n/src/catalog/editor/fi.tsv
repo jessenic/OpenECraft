@@ -112,6 +112,7 @@ Add filter	Lisää suodatin
 Add folder…	Lisää kansio…
 Add group	Lisää ryhmä
 Add missing parts of the example catalog	Lisää esimerkkiluettelosta puuttuvat osat
+Add pane	Lisää ruutu
 Add part…	Lisää osa…
 Add profile for this connector	Lisää profiili tälle konnektorille
 Add rule	Lisää sääntö
@@ -473,6 +474,8 @@ Columns × rows	Sarakkeet × rivit
 Columns, filter, sort order and rows of the report pages	Raporttisivujen sarakkeet, suodatin, lajittelujärjestys ja rivit
 Columns: {}	Sarakkeet: {}
 Comma	Pilkku
+Command line	Komentorivi
+Command…	Komento…
 Comment #{} – {} {}	Kommentti #{} – {} {}
 Comment on the current page	Kommentti nykyiselle sivulle
 Comments ({} open)	Kommentit ({} avoinna)
@@ -962,7 +965,6 @@ Freestanding PV array {}: {} modules, {} kWp	Maa-asennettu aurinkopaneelikenttä
 Freestanding PV arrays	Maa-asennetut aurinkopaneelikentät
 Freeze all routes	Lukitse kaikki reitit
 Freeze route	Lukitse reitti
-Frequency	Taajuus
 From / to	Mistä / mihin
 From a template file…	Mallitiedostosta…
 From row to row; 0: free of shade in winter	Rivistä riviin; 0: varjoton talvella
@@ -1549,7 +1551,7 @@ Node	Solmu
 None – draw it with the redline / greenline tools of the toolbar.	Ei mitään – piirrä ne työkalurivin redline- / greenline-työkaluilla.
 None – editing a page or the project data locks it.	Ei mitään – sivun tai projektin tietojen muokkaaminen lukitsee ne.
 Not a page template file: {}	Ei sivumallitiedosto: {}
-Not a point: type x y or @dx dy	Ei piste: kirjoita x y tai @dx dy
+Not a point: type x y, @dx dy or @length<angle	Ei piste: kirjoita x y, @dx dy tai @pituus<kulma
 Not a symbol library: {}	Ei symbolikirjasto: {}
 Not changed, the lock was refused: {}. Your version is kept in the Project server pane.	Ei muutettu, lukitus evättiin: {}. Versiosi säilyy Projektipalvelin-ruudussa.
 Not changed: {}	Ei muutettu: {}
@@ -2653,7 +2655,8 @@ Twin ferrules where two wires share a connection point	Kaksoispääteholkit, kun
 Two fingers	Kaksi sormea
 Two leaves, each hinged at its outer edge; devices on the door go with the leaf under their middle	Kaksi lehteä, kumpikin saranoitu ulkoreunastaan; oven laitteet kulkevat keskikohtansa alla olevan lehden mukana
 Two wires must meet here at a right angle. With Auto-connect on, connection points facing its arms are wired to it.	Tässä on kohdattava kaksi johdinta suorassa kulmassa. Automaattisen kytkennän ollessa päällä sen haaroja vastapäätä olevat liitäntäpisteet johdotetaan siihen.
-Type a point and press Enter: x y in mm, or @dx dy relative to the last point; it acts like a click of the current tool	Kirjoita piste ja paina Enter: x y millimetreinä tai @dx dy suhteessa edelliseen pisteeseen; toimii kuin nykyisen työkalun napsautus
+Type a command of the editor or of a plugin by its name or a short alias (l line, rec rectangle, sa save) in the status bar and press Enter	Kirjoita editorin tai lisäosan komento tilariville sen nimellä tai lyhyellä aliaksella (l viiva, rec suorakulmio, sa tallenna) ja paina Enter
+Type a point and press Enter: x y in mm, @dx dy relative to the last point, or @length<angle (degrees); it acts like a click of the current tool	Kirjoita piste ja paina Enter: x y millimetreinä, @dx dy suhteessa edelliseen pisteeseen tai @pituus<kulma (asteina); toimii kuin nykyisen työkalun napsautus
 U {} / {} / {} V, I {} A, {} kWp	U {} / {} / {} V, I {} A, {} kWp
 UI scale	Käyttöliittymän koko
 Understood	Selvä
@@ -3040,6 +3043,7 @@ x y	x y
 {} is in the schematic: cable {} from {}	{} on kaaviossa: kaapeli {} kohteesta {}
 {} is neither in the parts database nor on the parts server	{} ei ole osatietokannassa eikä osapalvelimella
 {} is not an enclosure: only enclosures can be dropped here	{} ei ole kotelo: tähän voi pudottaa vain koteloita
+{} is not available now	{} ei ole nyt käytettävissä
 {} is not in the disk image	{} ei ole levykuvassa
 {} is not in the parts database yet: import it, then drag it here	{} ei ole vielä osatietokannassa: tuo se ja vedä se sitten tähän
 {} is not made for wall mounting: place it on a mounting rail	{} ei ole tarkoitettu seinäasennukseen: aseta se asennuskiskoon

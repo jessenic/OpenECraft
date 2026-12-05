@@ -3260,3 +3260,145 @@ fn the_tool_of_a_mounting_plane_outlines_it_under_the_pointer_and_a_click_places
     assert_eq!((ui.selected_plane, frame(&mut ui, &mut prj, vec![])), (Some(id), 13));
     assert_eq!(prj.layout.enclosures[0].planes.len(), 1);
 }
+
+#[test]
+fn faces_of_objects_outside_the_view_are_left_out_and_none_in_view() {
+    let mut prj = openecraft_core::sample::example("pump_room").unwrap();
+    let an = openecraft_core::analysis::Analysis::build(&prj);
+    let mut ui = PanelUi::default();
+    room_shapes(&mut ui, &mut prj, &an, 0.5);
+    let scene = ui.scene.clone().unwrap();
+    let (eye, right, up, fwd) = ui.cam.unwrap().basis();
+    let size = egui::vec2(1200.0, 800.0);
+    // Zoomed in, so that part of the equipment is out of the view.
+    let camera = gpu3d::Camera { eye, right, up, fwd, f: size.y * 6.0 };
+    let rect = egui::Rect::from_min_size(egui::pos2(0.0, 0.0), size);
+    let seen = view3d::visible_objects(&scene, &camera, rect);
+    assert_eq!(seen.len(), scene.objects.len());
+    assert!(seen.iter().any(|&s| !s), "something is out of the view");
+    for face in scene.faces.iter().filter(|f| f.obj.is_some_and(|o| !seen[o])) {
+        let pts: Vec<_> = face.pts[..face.n as usize].iter().filter_map(|&q| camera.project(rect.center(), q)).collect();
+        if pts.len() == face.n as usize {
+            let hull = egui::Rect::from_points(&pts.iter().map(|p| p.0).collect::<Vec<_>>());
+            assert!(!hull.intersects(rect), "face {:?} is in view", face.pts);
+        }
+    }
+}
+
+/// A grid of `n * n` boxes of two faces each, seen from the side and above.
+pub(super) fn field_of_boxes(n: usize) -> scene3d::Scene3d {
+    let mut s = scene3d::Scene3d::default();
+    for i in 0..n * n {
+        let (x, z) = ((i % n) as f32 * 30.0, (i / n) as f32 * 30.0);
+        s.objects.push(([x, 0.0, z], [x + 20.0, 20.0, z + 20.0]));
+        s.ducts.push(false);
+        let top = [[x, 20.0, z], [x + 20.0, 20.0, z], [x + 20.0, 20.0, z + 20.0], [x, 20.0, z + 20.0]];
+        let front = [[x, 0.0, z], [x + 20.0, 0.0, z], [x + 20.0, 20.0, z], [x, 20.0, z]];
+        for (pts, normal) in [(top, [0.0, 1.0, 0.0]), (front, [0.0, 0.0, -1.0])] {
+            s.faces.push(scene3d::SceneFace { pts, n: 4, normal, color: egui::Color32::GRAY, layer: scene3d::EQUIPMENT, side: None, obj: Some(i), item: Some((0, i as u64)), outline: true, decal: false, pv: None });
+        }
+    }
+    s.reach = scene3d::reach(&s.objects, &s.faces);
+    s.bvh = openecraft_core::parts::bvh::Bvh::build(&s.reach);
+    s
+}
+
+#[test]
+fn projecting_a_field_of_boxes_leaves_out_those_outside_the_view() {
+    let scene = field_of_boxes(30);
+    let rect = egui::Rect::from_min_size(egui::pos2(0.0, 0.0), egui::vec2(800.0, 600.0));
+    let (right, up, fwd) = ([1.0, 0.0, 0.0], [0.0, 1.0, 0.0], [0.0, 0.0, 1.0]);
+    let camera = gpu3d::Camera { eye: [100.0, 30.0, -200.0], right, up, fwd, f: 1600.0 };
+    let shown = view3d::project(&scene, &camera, rect, 1.0, false);
+    assert!(!shown.is_empty());
+    assert!(shown.len() < scene.faces.len() / 2, "{} of {}", shown.len(), scene.faces.len());
+}
+
+/// `cargo test -p openecraft-canvas --release -- --ignored --nocapture bench_project`
+#[test]
+#[ignore]
+fn bench_project_of_a_large_layout() {
+    let scene = field_of_boxes(100);
+    let rect = egui::Rect::from_min_size(egui::pos2(0.0, 0.0), egui::vec2(1600.0, 900.0));
+    let (right, up, fwd) = ([1.0, 0.0, 0.0], [0.0, 1.0, 0.0], [0.0, 0.0, 1.0]);
+    // Zoomed in (a part of the field in view) and zoomed out (much of it).
+    for (what, f) in [("zoomed in", 5000.0), ("zoomed out", 900.0)] {
+        let camera = gpu3d::Camera { eye: [500.0, 120.0, -300.0], right, up, fwd, f };
+        let t = std::time::Instant::now();
+        let runs = 20;
+        let mut n = 0;
+        for _ in 0..runs {
+            n = view3d::project(&scene, &camera, rect, 1.0, false).len();
+        }
+        println!("{} objects, {what} (f {f}): {} primitives in view, project {:?}", scene.objects.len(), n, t.elapsed() / runs);
+    }
+}
+
+#[test]
+fn paint_order_of_overlapping_rectangles_keeps_the_order_of_all_pairs() {
+    use openecraft_core::parts::vec3;
+    let scene = field_of_boxes(12);
+    let rect = egui::Rect::from_min_size(egui::pos2(0.0, 0.0), egui::vec2(800.0, 600.0));
+    let (right, up, fwd) = ([1.0, 0.0, 0.0], [0.0, 1.0, 0.0], [0.0, 0.0, 1.0]);
+    for (eye, f) in [([100.0, 30.0, -200.0], 800.0), ([-80.0, 200.0, 150.0], 400.0), ([170.0, 20.0, -40.0], 1500.0)] {
+        let camera = gpu3d::Camera { eye, right, up, fwd, f };
+        let mut rects: Vec<Option<egui::Rect>> = scene.objects.iter().map(|&(lo, hi)| view3d::screen_rect(&camera, rect, lo, hi)).collect();
+        rects[5] = None; // a box behind the eye overlaps all
+        let mut pairs = view3d::overlapping_pairs(&rects);
+        pairs.sort();
+        let expect: Vec<(usize, usize)> = (0..rects.len()).flat_map(|i| (i + 1..rects.len()).map(move |j| (i, j))).filter(|&(i, j)| rects[i].zip(rects[j]).is_none_or(|(a, b)| a.intersects(b))).collect();
+        assert_eq!(pairs, expect);
+        // Every pair with a plane between the boxes is in the order, and the order is a permutation.
+        let order = vec3::paint_order_of(&scene.objects, eye, pairs.iter().copied());
+        let mut rank = vec![0; order.len()];
+        for (r, &i) in order.iter().enumerate() {
+            rank[i] = r;
+        }
+        let mut sorted = order.clone();
+        sorted.sort();
+        assert_eq!(sorted, (0..scene.objects.len()).collect::<Vec<_>>());
+        for &(i, j) in &pairs {
+            let (a, b) = (vec3::may_hide(&scene.objects[i], &scene.objects[j], eye), vec3::may_hide(&scene.objects[j], &scene.objects[i], eye));
+            if a && !b {
+                assert!(rank[j] < rank[i], "{j} before {i}");
+            } else if b && !a {
+                assert!(rank[i] < rank[j], "{i} before {j}");
+            }
+        }
+    }
+}
+
+#[test]
+fn a_model_sticking_out_of_its_box_is_painted_over_the_neighbour_it_covers() {
+    // Object 0 is long along the view and nearer to the eye; its far centre puts it first
+    // by distance. Its model sticks out in front of object 1: the item boxes are apart on
+    // the screen, the faces of 0 are not.
+    let face = |pts: [vec3::V3; 4], obj: usize| scene3d::SceneFace {
+        pts,
+        n: 4,
+        normal: [0.0, 0.0, -1.0],
+        color: egui::Color32::GRAY,
+        layer: scene3d::EQUIPMENT,
+        side: None,
+        obj: Some(obj),
+        item: Some((0, obj as u64)),
+        outline: true,
+        decal: false,
+        pv: None,
+    };
+    let front = |x0: f32, x1: f32, y0: f32, y1: f32, z: f32| [[x0, y0, z], [x1, y0, z], [x1, y1, z], [x0, y1, z]];
+    let mut scene = scene3d::Scene3d::default();
+    scene.objects = vec![([0.0, 0.0, 0.0], [20.0, 20.0, 400.0]), ([60.0, 0.0, 40.0], [80.0, 20.0, 60.0])];
+    scene.ducts = vec![false, false];
+    scene.faces = vec![face(front(0.0, 20.0, 0.0, 20.0, 0.0), 0), face(front(20.0, 70.0, 5.0, 15.0, 30.0), 0), face(front(60.0, 80.0, 0.0, 20.0, 40.0), 1)];
+    scene.reach = scene3d::reach(&scene.objects, &scene.faces);
+    scene.bvh = openecraft_core::parts::bvh::Bvh::build(&scene.reach);
+    let rect = egui::Rect::from_min_size(egui::pos2(0.0, 0.0), egui::vec2(800.0, 600.0));
+    let camera = gpu3d::Camera { eye: [10.0, 10.0, -200.0], right: [1.0, 0.0, 0.0], up: [0.0, 1.0, 0.0], fwd: [0.0, 0.0, 1.0], f: 1000.0 };
+    let screen = |(lo, hi): (vec3::V3, vec3::V3)| view3d::screen_rect(&camera, rect, lo, hi).unwrap();
+    assert!(!screen(scene.objects[0]).intersects(screen(scene.objects[1])), "the item boxes are apart");
+    assert!(screen(scene.reach[0]).intersects(screen(scene.objects[1])));
+    let prims = view3d::project(&scene, &camera, rect, 1.0, false);
+    let at = |obj: u64| prims.iter().position(|p| matches!(p, view3d::Prim::Face { item: Some((0, o)), .. } if *o == obj)).unwrap();
+    assert!(at(1) < at(0), "object 1 is painted before the model of object 0 that covers it");
+}

@@ -111,6 +111,7 @@ Add filter	添加筛选
 Add folder…	添加文件夹…
 Add group	添加组
 Add missing parts of the example catalog	添加示例目录中缺少的部件
+Add pane	添加窗格
 Add part…	添加部件…
 Add profile for this connector	为此接口添加配置文件
 Add rule	添加规则
@@ -463,6 +464,8 @@ Columns × rows	列 × 行
 Columns, filter, sort order and rows of the report pages	报表页的列、筛选、排序顺序和行
 Columns: {}	列：{}
 Comma	逗号
+Command line	命令行
+Command…	命令…
 Comment #{} – {} {}	批注 #{} – {} {}
 Comment on the current page	在当前页上批注
 Comments ({} open)	批注（{} 个未处理）
@@ -939,7 +942,6 @@ Freestanding PV array {}: {} modules, {} kWp	地面光伏阵列 {}：{} 块组�
 Freestanding PV arrays	地面光伏阵列
 Freeze all routes	冻结所有布线
 Freeze route	冻结布线
-Frequency	频率
 From / to	从 / 到
 From a template file…	来自模板文件…
 From row to row; 0: free of shade in winter	行与行之间；0：冬季无遮挡
@@ -1511,7 +1513,7 @@ Node	节点
 None – draw it with the redline / greenline tools of the toolbar.	无 – 使用工具栏中的红线 / 绿线工具绘制。
 None – editing a page or the project data locks it.	无 – 编辑页或项目数据时会将其锁定。
 Not a page template file: {}	不是页模板文件：{}
-Not a point: type x y or @dx dy	不是点：请输入 x y 或 @dx dy
+Not a point: type x y, @dx dy or @length<angle	不是点：请输入 x y、@dx dy 或 @长度<角度
 Not a symbol library: {}	不是符号库：{}
 Not changed, the lock was refused: {}. Your version is kept in the Project server pane.	未更改，锁定被拒绝：{}。你的版本保留在项目服务器窗格中。
 Not changed: {}	未更改：{}
@@ -2571,7 +2573,8 @@ Twin ferrules where two wires share a connection point	两根导线共用一个�
 Two fingers	双指
 Two leaves, each hinged at its outer edge; devices on the door go with the leaf under their middle	两扇门扇，各自在外侧边缘铰接；门上的设备随其中心下方的门扇一起转动
 Two wires must meet here at a right angle. With Auto-connect on, connection points facing its arms are wired to it.	此处必须有两条连接线直角相交。开启自动连接时，正对其分支的连接点会接到它上。
-Type a point and press Enter: x y in mm, or @dx dy relative to the last point; it acts like a click of the current tool	输入点并按 Enter：x y（单位 mm），或 @dx dy 表示相对于上一个点；其作用与当前工具的单击相同
+Type a command of the editor or of a plugin by its name or a short alias (l line, rec rectangle, sa save) in the status bar and press Enter	在状态栏中按名称或短别名（l 直线，rec 矩形，sa 保存）输入编辑器或插件的命令，然后按 Enter
+Type a point and press Enter: x y in mm, @dx dy relative to the last point, or @length<angle (degrees); it acts like a click of the current tool	输入点并按 Enter：x y（单位 mm），@dx dy 表示相对于上一个点，或 @长度<角度（度）；其作用与当前工具的单击相同
 U {} / {} / {} V, I {} A, {} kWp	U {} / {} / {} V，I {} A，{} kWp
 UI scale	界面缩放
 Understood	知道了
@@ -2946,6 +2949,7 @@ x y	x y
 {} is in the schematic: cable {} from {}	{} 已在原理图中：电缆 {} 来自 {}
 {} is neither in the parts database nor on the parts server	{} 不在部件数据库中，也不在部件服务器上
 {} is not an enclosure: only enclosures can be dropped here	{} 不是机柜：此处只能拖放机柜
+{} is not available now	{} 当前不可用
 {} is not in the disk image	磁盘映像中没有 {}
 {} is not in the parts database yet: import it, then drag it here	{} 尚不在部件数据库中：请先导入，然后拖到此处
 {} is not made for wall mounting: place it on a mounting rail	{} 不适合墙面安装：请将其放在安装导轨上

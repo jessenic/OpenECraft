@@ -112,6 +112,7 @@ Add filter	Adicionar filtro
 Add folder…	Adicionar pasta…
 Add group	Adicionar grupo
 Add missing parts of the example catalog	Adicionar peças ausentes do catálogo de exemplo
+Add pane	Adicionar painel
 Add part…	Adicionar peça…
 Add profile for this connector	Adicionar perfil para este conector
 Add rule	Adicionar regra
@@ -469,6 +470,8 @@ Columns × rows	Colunas × linhas
 Columns, filter, sort order and rows of the report pages	Colunas, filtro, ordem de classificação e linhas das páginas de relatório
 Columns: {}	Colunas: {}
 Comma	Vírgula
+Command line	Linha de comando
+Command…	Comando…
 Comment #{} – {} {}	Comentário nº {} – {} {}
 Comment on the current page	Comentário na página atual
 Comments ({} open)	Comentários ({} abertos)
@@ -951,7 +954,6 @@ Freestanding PV array {}: {} modules, {} kWp	Arranjo FV no solo {}: {} módulos,
 Freestanding PV arrays	Arranjos FV no solo
 Freeze all routes	Congelar todas as rotas
 Freeze route	Congelar rota
-Frequency	Frequência
 From / to	De / para
 From a template file…	A partir de um arquivo de modelo…
 From row to row; 0: free of shade in winter	De fileira a fileira; 0: sem sombra no inverno
@@ -1535,7 +1537,7 @@ Node	Nó
 None – draw it with the redline / greenline tools of the toolbar.	Nenhuma – desenhe-as com as ferramentas redline / greenline da barra de ferramentas.
 None – editing a page or the project data locks it.	Nenhum – editar uma página ou os dados do projeto os bloqueia.
 Not a page template file: {}	Não é um arquivo de modelos de página: {}
-Not a point: type x y or @dx dy	Não é um ponto: digite x y ou @dx dy
+Not a point: type x y, @dx dy or @length<angle	Não é um ponto: digite x y, @dx dy ou @comprimento<ângulo
 Not a symbol library: {}	Não é uma biblioteca de símbolos: {}
 Not changed, the lock was refused: {}. Your version is kept in the Project server pane.	Não alterado, o bloqueio foi recusado: {}. Sua versão fica guardada no painel Servidor de projetos.
 Not changed: {}	Não alterado: {}
@@ -2611,7 +2613,8 @@ Twin ferrules where two wires share a connection point	Terminais tubulares duplo
 Two fingers	Dois dedos
 Two leaves, each hinged at its outer edge; devices on the door go with the leaf under their middle	Duas folhas, cada uma com dobradiça na sua aresta exterior; os dispositivos na porta acompanham a folha sob o seu centro
 Two wires must meet here at a right angle. With Auto-connect on, connection points facing its arms are wired to it.	Aqui devem encontrar-se dois fios em ângulo reto. Com a autoconexão ativa, os pontos de conexão voltados para os seus braços são ligados a ele.
-Type a point and press Enter: x y in mm, or @dx dy relative to the last point; it acts like a click of the current tool	Digite um ponto e pressione Enter: x y em mm ou @dx dy em relação ao último ponto; funciona como um clique da ferramenta atual
+Type a command of the editor or of a plugin by its name or a short alias (l line, rec rectangle, sa save) in the status bar and press Enter	Digite na barra de status um comando do editor ou de um plugin pelo nome ou por um alias curto (l linha, rec retângulo, sa salvar) e pressione Enter
+Type a point and press Enter: x y in mm, @dx dy relative to the last point, or @length<angle (degrees); it acts like a click of the current tool	Digite um ponto e pressione Enter: x y em mm, @dx dy em relação ao último ponto ou @comprimento<ângulo (graus); funciona como um clique da ferramenta atual
 U {} / {} / {} V, I {} A, {} kWp	U {} / {} / {} V, I {} A, {} kWp
 UI scale	Escala da interface
 Understood	Entendi
@@ -2995,6 +2998,7 @@ x y	x y
 {} is in the schematic: cable {} from {}	{} está no esquema: cabo {} de {}
 {} is neither in the parts database nor on the parts server	{} não está no banco de dados de peças nem no servidor de peças
 {} is not an enclosure: only enclosures can be dropped here	{} não é um gabinete: só gabinetes podem ser soltos aqui
+{} is not available now	{} não está disponível agora
 {} is not in the disk image	{} não está na imagem de disco
 {} is not in the parts database yet: import it, then drag it here	{} ainda não está no banco de dados de peças: importe-o e depois arraste-o para cá
 {} is not made for wall mounting: place it on a mounting rail	{} não é feito para montagem na parede: coloque-o em um trilho

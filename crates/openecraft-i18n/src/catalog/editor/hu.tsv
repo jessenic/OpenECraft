@@ -112,6 +112,7 @@ Add filter	Szűrő hozzáadása
 Add folder…	Mappa hozzáadása…
 Add group	Csoport hozzáadása
 Add missing parts of the example catalog	A példakatalógus hiányzó alkatrészeinek hozzáadása
+Add pane	Panel hozzáadása
 Add part…	Alkatrész hozzáadása…
 Add profile for this connector	Profil hozzáadása ehhez az összekötőhöz
 Add rule	Szabály hozzáadása
@@ -469,6 +470,8 @@ Columns × rows	Oszlopok × sorok
 Columns, filter, sort order and rows of the report pages	A kimutatásoldalak oszlopai, szűrője, rendezése és sorai
 Columns: {}	Oszlopok: {}
 Comma	Vessző
+Command line	Parancssor
+Command…	Parancs…
 Comment #{} – {} {}	#{} megjegyzés – {} {}
 Comment on the current page	Megjegyzés az aktuális oldalon
 Comments ({} open)	Megjegyzések ({} nyitott)
@@ -951,7 +954,6 @@ Freestanding PV array {}: {} modules, {} kWp	{} szabadföldi PV-mező: {} modul,
 Freestanding PV arrays	Szabadföldi PV-mezők
 Freeze all routes	Összes nyomvonal rögzítése
 Freeze route	Nyomvonal rögzítése
-Frequency	Frekvencia
 From / to	Forrás / cél
 From a template file…	Sablonfájlból…
 From row to row; 0: free of shade in winter	Sortól sorig; 0: télen árnyékmentes
@@ -1535,7 +1537,7 @@ Node	Csomópont
 None – draw it with the redline / greenline tools of the toolbar.	Nincs – rajzolja meg az eszköztár redline / greenline eszközeivel.
 None – editing a page or the project data locks it.	Nincs – egy oldal vagy a projektadatok szerkesztése zárolja azokat.
 Not a page template file: {}	Nem oldalsablonfájl: {}
-Not a point: type x y or @dx dy	Nem pont: írja be: x y vagy @dx dy
+Not a point: type x y, @dx dy or @length<angle	Nem pont: írja be: x y, @dx dy vagy @hossz<szög
 Not a symbol library: {}	Nem szimbólumkönyvtár: {}
 Not changed, the lock was refused: {}. Your version is kept in the Project server pane.	Nem módosult, a zárolást elutasították: {}. Az Ön változata megmarad a Projektszerver panelen.
 Not changed: {}	Nem módosult: {}
@@ -2611,7 +2613,8 @@ Twin ferrules where two wires share a connection point	Iker érvéghüvelyek, ah
 Two fingers	Két ujj
 Two leaves, each hinged at its outer edge; devices on the door go with the leaf under their middle	Két szárny, mindegyik a külső élén zsanérozva; az ajtón lévő eszközök a közepük alatti szárnnyal mozognak
 Two wires must meet here at a right angle. With Auto-connect on, connection points facing its arms are wired to it.	Itt két vezetéknek kell derékszögben találkoznia. Bekapcsolt automatikus csatlakoztatással a karjaival szemközti csatlakozási pontok hozzá vezetékeződnek.
-Type a point and press Enter: x y in mm, or @dx dy relative to the last point; it acts like a click of the current tool	Írjon be egy pontot, és nyomja le az Enter billentyűt: x y mm-ben, vagy @dx dy az utolsó ponthoz képest; úgy működik, mint az aktuális eszközzel végzett kattintás
+Type a command of the editor or of a plugin by its name or a short alias (l line, rec rectangle, sa save) in the status bar and press Enter	Írja be az állapotsorba a szerkesztő vagy egy bővítmény parancsát a nevével vagy egy rövid álnévvel (l vonal, rec téglalap, sa mentés), és nyomja le az Enter billentyűt
+Type a point and press Enter: x y in mm, @dx dy relative to the last point, or @length<angle (degrees); it acts like a click of the current tool	Írjon be egy pontot, és nyomja le az Enter billentyűt: x y mm-ben, @dx dy az utolsó ponthoz képest, vagy @hossz<szög (fok); úgy működik, mint az aktuális eszközzel végzett kattintás
 U {} / {} / {} V, I {} A, {} kWp	U {} / {} / {} V, I {} A, {} kWp
 UI scale	A felület mérete
 Understood	Értem
@@ -2995,6 +2998,7 @@ x y	x y
 {} is in the schematic: cable {} from {}	A(z) {} a kapcsolási rajzon van: {} kábel innen: {}
 {} is neither in the parts database nor on the parts server	{} sem az alkatrész-adatbázisban, sem az alkatrészkiszolgálón nem található
 {} is not an enclosure: only enclosures can be dropped here	{} nem szekrény: ide csak szekrényeket lehet ejteni
+{} is not available now	{} most nem érhető el
 {} is not in the disk image	A(z) {} nincs a lemezképben
 {} is not in the parts database yet: import it, then drag it here	{} még nincs az alkatrész-adatbázisban: importálja, majd húzza ide
 {} is not made for wall mounting: place it on a mounting rail	{} nem falra szerelésre készült: helyezze szerelősínre

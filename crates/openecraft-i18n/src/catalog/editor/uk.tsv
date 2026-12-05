@@ -112,6 +112,7 @@ Add filter	Додати фільтр
 Add folder…	Додати папку…
 Add group	Додати групу
 Add missing parts of the example catalog	Додати відсутні вироби з прикладу каталогу
+Add pane	Додати панель
 Add part…	Додати виріб…
 Add profile for this connector	Додати профіль для цього конектора
 Add rule	Додати правило
@@ -468,6 +469,8 @@ Columns × rows	Стовпці × рядки
 Columns, filter, sort order and rows of the report pages	Стовпці, фільтр, порядок сортування та рядки сторінок звітів
 Columns: {}	Стовпці: {}
 Comma	Кома
+Command line	Командний рядок
+Command…	Команда…
 Comment #{} – {} {}	Коментар #{} – {} {}
 Comment on the current page	Коментар на поточній сторінці
 Comments ({} open)	Коментарі ({} відкрито)
@@ -950,7 +953,6 @@ Freestanding PV array {}: {} modules, {} kWp	Наземне фотоелектр
 Freestanding PV arrays	Наземні фотоелектричні поля
 Freeze all routes	Зафіксувати всі траси
 Freeze route	Зафіксувати трасу
-Frequency	Частота
 From / to	Від / до
 From a template file…	Із файлу шаблону…
 From row to row; 0: free of shade in winter	Від ряду до ряду; 0: без затінення взимку
@@ -1534,7 +1536,7 @@ Node	Вузол
 None – draw it with the redline / greenline tools of the toolbar.	Немає – малюйте її інструментами червоної / зеленої розмітки на панелі інструментів.
 None – editing a page or the project data locks it.	Немає – редагування сторінки або даних проєкту блокує їх.
 Not a page template file: {}	Не файл шаблонів сторінок: {}
-Not a point: type x y or @dx dy	Не є точкою: введіть x y або @dx dy
+Not a point: type x y, @dx dy or @length<angle	Не є точкою: введіть x y, @dx dy або @довжина<кут
 Not a symbol library: {}	Не бібліотека символів: {}
 Not changed, the lock was refused: {}. Your version is kept in the Project server pane.	Не змінено, блокування відхилено: {}. Вашу версію збережено на панелі «Сервер проєктів».
 Not changed: {}	Не змінено: {}
@@ -2610,7 +2612,8 @@ Twin ferrules where two wires share a connection point	Подвійні нако
 Two fingers	Два пальці
 Two leaves, each hinged at its outer edge; devices on the door go with the leaf under their middle	Дві стулки, кожна на завісах біля своєї зовнішньої кромки; прилади на дверях рухаються зі стулкою під їхньою серединою
 Two wires must meet here at a right angle. With Auto-connect on, connection points facing its arms are wired to it.	Тут мають сходитися два проводи під прямим кутом. За ввімкненого автоз'єднання точки підключення навпроти його плечей з'єднуються з ним.
-Type a point and press Enter: x y in mm, or @dx dy relative to the last point; it acts like a click of the current tool	Введіть точку й натисніть Enter: x y у мм або @dx dy відносно останньої точки; діє як клацання поточним інструментом
+Type a command of the editor or of a plugin by its name or a short alias (l line, rec rectangle, sa save) in the status bar and press Enter	Введіть у рядку стану команду редактора або плагіна за назвою чи коротким псевдонімом (l лінія, rec прямокутник, sa зберегти) і натисніть Enter
+Type a point and press Enter: x y in mm, @dx dy relative to the last point, or @length<angle (degrees); it acts like a click of the current tool	Введіть точку й натисніть Enter: x y у мм, @dx dy відносно останньої точки або @довжина<кут (градуси); діє як клацання поточним інструментом
 U {} / {} / {} V, I {} A, {} kWp	U {} / {} / {} В, I {} А, {} кВт пік
 UI scale	Масштаб інтерфейсу
 Understood	Зрозуміло
@@ -2994,6 +2997,7 @@ x y	x y
 {} is in the schematic: cable {} from {}	{} на схемі: кабель {} від {}
 {} is neither in the parts database nor on the parts server	{} немає ні в базі даних виробів, ні на сервері виробів
 {} is not an enclosure: only enclosures can be dropped here	{} не є корпусом: сюди можна перетягувати лише корпуси
+{} is not available now	{} зараз недоступно
 {} is not in the disk image	{} немає в образі диска
 {} is not in the parts database yet: import it, then drag it here	{} ще немає в базі виробів: імпортуйте його, потім перетягніть сюди
 {} is not made for wall mounting: place it on a mounting rail	{} не призначений для настінного монтажу: встановіть його на рейку

@@ -66,6 +66,7 @@ Catalog	Katalog
 Catalog id	ID katalogu
 Category	Kategorie
 Category, e.g. Motors	Kategorie, např. Motory
+Centre point	Střed
 Centred	Na střed
 Certificates	Certifikáty
 Change	Změna
@@ -219,6 +220,7 @@ Fluid device	Tekutinový přístroj
 Fluid device groups	Skupiny tekutinových přístrojů
 Fluid netlist	Seznam sítí tekutin
 Format	Formát
+Frequency	Kmitočet
 Frequency converter	Frekvenční měnič
 From	Od
 Full page name	Úplný název stránky
@@ -731,6 +733,7 @@ Undo	Zpět
 Unexpected argument: {}	Neočekávaný argument: {}
 Unit	Jednotka
 Unknown column: {}	Neznámý sloupec: {}
+Unknown command: {}	Neznámý příkaz: {}
 Unknown connector: {}	Neznámý konektor: {}
 Unknown device: {}	Neznámý přístroj: {}
 Unknown enclosure system: {}	Neznámý systém skříní: {}

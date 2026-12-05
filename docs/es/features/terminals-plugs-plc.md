@@ -193,7 +193,8 @@ variables de **Siemens TIA Portal** (hoja de Excel *PLC Tags*), la importación 
 de **Rockwell Studio 5000** (alias de los canales de los módulos), la tabla de símbolos
 de **Siemens STEP 7 classic** (SDF), una lista de variables globales para **Beckhoff
 TwinCAT 3** (TcGVL, `AT %I*` / `AT %Q*`), variables para **Schneider Control Expert**
-(XSY, `EBOOL` con direcciones topológicas), comentarios de dispositivo para **Mitsubishi
+(XSY, `EBOOL` con direcciones topológicas), variables para **Phoenix Contact PLCnext Engineer**
+(PLCopen XML, `%IX` / `%QX`), comentarios de dispositivo para **Mitsubishi
 GX Works** (CSV, `X` / `Y` en octal) y variables globales IEC 61131-3 (CODESYS); se
 notifican las direcciones usadas en varias tarjetas.
 

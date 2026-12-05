@@ -38,7 +38,9 @@ revisions, approvals, units, default tolerances and the 3D topology (exporters `
 For machines and tools ([harness-interface.md](../harness-interface.md)): the complete
 harness data as JSON (`harness_json`, command `harness_data`) and the wire processing
 list for cutting, stripping and crimping machines (`harness_processing`, CSV in
-processing order with cut lengths, stripping lengths, terminals and seals); the plugin
+processing order with cut lengths, stripping lengths, terminals and seals), also in the
+formats of Komax (`wire_komax`, CSV), Schleuniger (`wire_schleuniger`, XML) and Rittal
+Wire Terminal (`wire_rittal`, CSV); the plugin
 *Harnesses* edits topology, protections, fixings, end treatment and further parts from
 the command line and MCP.
 

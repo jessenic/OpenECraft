@@ -292,7 +292,7 @@ el hilo y arrastre el tirador cuadrado de ese extremo: solo se mueve ese extremo
 conecta a aquello sobre lo que se suelta y el hilo sigue ortogonal. Comandos:
 `move_items` (`keep_connections`), `move_wire_end`.
 
-Ayudas de edición: tamaños de rejilla de 1, 2, 4, 8 y 16 mm (Ver);
+Ayudas de edición: *Edición › Referencia a objetos* tiene seis interruptores (extremo, punto medio, intersección, centro, perpendicular, tangente) y muestra una marca en el punto capturado; perpendicular y tangente parten del último punto; tamaños de rejilla de 1, 2, 4, 8 y 16 mm (Ver);
 los puntos de conexión y los extremos de hilo fuera de esa rejilla (dibujos importados,
 cajas de dispositivo de cualquier tamaño) añaden líneas de rejilla invisibles que pasan
 por ellos, de modo que el puntero se ajusta a ellos donde están más cerca que la
@@ -301,7 +301,7 @@ hilos; un símbolo que se coloca o se mueve se ajusta desde sus propios puntos d
 conexión (y un hilo movido desde sus extremos), de modo que caen sobre tales líneas y la
 autoconexión los une; un
 campo de coordenadas en la barra de herramientas (`x y` absoluto o `@dx dy` relativo al
-último punto, Enter actúa como un clic de la herramienta actual); *Inicio › Alinear*
+último punto, `@longitud<ángulo` en grados, Enter actúa como un clic de la herramienta actual); *Inicio › Alinear*
 (bordes o centros), *Distribuir* (uniformemente, en horizontal o en vertical), *Mover la
 selección…* y *Copia múltiple…* (n copias a una distancia fija, identificadores y
 números de borne nuevos); los extremos de hilo unidos siguen. Comandos: `align_items`,

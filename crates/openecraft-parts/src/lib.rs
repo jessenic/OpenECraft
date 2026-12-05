@@ -24,6 +24,7 @@ pub mod api;
 pub mod base64;
 mod bmecat;
 pub mod bundled;
+pub mod bvh;
 pub mod cabinet;
 mod catalog;
 pub mod changelog;

@@ -75,6 +75,7 @@ All devices of page {} are in the schematic already	Все устройства 
 All symbols of the library instead of those the project uses	Все символы библиотеки вместо тех, что используются в проекте
 Ammeter	Амперметр
 Ammeter, reactive current	Амперметр реактивного тока
+Ampere	Ампер
 Ampere-hour meter	Счётчик ампер-часов
 An address expected instead of {}	Вместо {} ожидается адрес
 An option cannot hide all pages	Опция не может скрыть все листы
@@ -84,6 +85,7 @@ Analysis	Анализ
 Another section here has this number	Другой раздел здесь уже имеет этот номер
 Antenna outlet	Антенная розетка
 Anticlockwise	Вращение влево
+Apparent power	Полная мощность
 Apparent power (kVA)	Полная мощность (kVA)
 Applied directives	Применённые директивы
 Approval date	Дата утверждения
@@ -109,6 +111,7 @@ Auxiliary function: main contact	Вспомогательная функция: 
 Auxiliary relay coil R (JIS)	Катушка вспомогательного реле R (JIS)
 B10d	B10d
 Ball valve	Шаровой кран
+Bar	Бар
 Bare conductor	Зачищенная жила
 Bars needed	Требуется хлыстов
 Basis	Основание
@@ -211,6 +214,7 @@ Capacitor	Конденсатор
 Capacitor, polarized	Конденсатор, полярный
 Ceiling	Потолок
 Cell temperatures: {} °C (U max), {} °C (U mean), {} °C (U min)	Температуры элементов: {} °C (U макс.), {} °C (U средн.), {} °C (U мин.)
+Centimetre	Сантиметр
 Centre horizontally	Центрировать по горизонтали
 Centre vertically	Центрировать по вертикали
 Centrifugal pump	Центробежный насос
@@ -355,6 +359,8 @@ Creation date	Дата создания
 Cross-section of the motor circuit	Сечение цепи двигателя
 Cross-section {} carries {} A, less than the {} A of {}	Сечение {} выдерживает {} A, меньше, чем {} A у {}
 Crossing on page {} does not fit its wires: it needs a wire in all four directions and no connection point there	Пересечение на странице {} не соответствует своим проводам: нужен провод во всех четырёх направлениях и никакой точки подключения там
+Cubic metre per hour	Кубический метр в час
+Cubic metre per second	Кубический метр в секунду
 Current capacity (A)	Допустимый ток (A)
 Current consumption	Потребляемый ток
 Current of the mains and delta contactor	Ток сетевого контактора и контактора треугольника
@@ -390,6 +396,9 @@ Data sheet	Технический паспорт
 Date of the approval of the last revision	Дата утверждения последнего изменения
 Date of the last revision	Дата последней ревизии
 Default {} ({})	По умолчанию {} ({})
+Degree	Градус
+Degree Celsius	Градус Цельсия
+Degree Fahrenheit	Градус Фаренгейта
 Degree of protection	Степень защиты
 Delete projects	Удаление проектов
 Delivery date	Дата поставки
@@ -538,6 +547,7 @@ End of a suite, wall mounted	Крайний в ряду, настенный
 End plate	Концевая крышка
 End sleeve	Наконечник-гильза
 End treatment	Обработка концов
+Energy	Энергия
 Energy limitation class	Класс ограничения энергии
 Engineered	Спроектирован
 Engineering unit	Единица измерения
@@ -691,6 +701,7 @@ Generic digital module 8 inputs / 8 outputs	Типовой дискретный 
 Generic digital output module 16 channels	Типовой модуль дискретных выходов, 16 каналов
 Generic digital output module 8 channels	Типовой модуль дискретных выходов, 8 каналов
 Generic function	Общая функция
+Gram	Грамм
 Graphics A4 portrait	Графика A4 книжная
 Greenline	Зелёная правка
 Grid and system protection relay (voltage and frequency)	Реле защиты сети и установки (напряжение и частота)
@@ -713,6 +724,7 @@ Heating (W)	Обогрев (W)
 Heating element	Нагревательный элемент
 Heating element three-phase	Нагревательный элемент трёхфазный
 Heating, ventilation and air conditioning	Отопление, вентиляция и кондиционирование
+Hertz	Герц
 Higher-level product (-)	Вышестоящее изделие (-)
 Higher-level product of the page	Вышестоящий продукт листа
 Highest (°C)	Максимум (°C)
@@ -730,6 +742,7 @@ Horn / buzzer	Сирена / зуммер
 Horn / buzzer HA (GB)	Гудок / зуммер HA (GB)
 Horn / buzzer HA (GOST)	Гудок / зуммер HA (ГОСТ)
 Horn, buzzer, bell	Сирена, зуммер, звонок
+Horsepower	Лошадиная сила (механическая)
 Hose	Шланг
 Hose configuration	Конфигурация шлангов
 Hose defaults	Параметры шлангов по умолчанию
@@ -741,6 +754,7 @@ Hose {}: different nominal sizes on its wires ({})	Шланг {}: разные �
 Hose {}: length {} m shorter than its 3D route of {} m	Шланг {}: длина {} м меньше его 3D-трассы ({} м)
 Hose {}: pressure line {} connected to return / exhaust {}	Шланг {}: напорная линия {} соединена с возвратом / выпуском {}
 Hose {}: rated for {} bar, operating pressure {} bar	Шланг {}: рассчитан на {} bar, рабочее давление {} bar
+Hour	Час
 Hour meter	Счётчик моточасов
 House connection box	Вводной щит
 Housing colour	Цвет корпуса
@@ -771,6 +785,7 @@ In engineering	В проектировании
 In production	В производстве
 In the ceiling, along the walls	В потолке, вдоль стен
 In the floor, along the walls	В полу, вдоль стен
+Inch	Дюйм
 Incoming supply	Ввод питания
 Indicator lamp	Сигнальная лампа
 Indicator lamp HL (GB)	Сигнальная лампа HL (GB)
@@ -814,6 +829,7 @@ Intermediate relay coil KA (GB)	Катушка промежуточного ре
 Intermediate switch, manually operated	Перекрёстный переключатель с ручным приводом
 Internal	Внутренний
 Internal target	Внутренняя цель
+International foot	Международный фут
 Interruption point '{}' has no counterpart	У точки разрыва '{}' нет ответной точки
 Invalid bend {}	Недопустимый гиб {}
 Invalid configuration: {}	Недопустимая конфигурация: {}
@@ -829,9 +845,11 @@ Item	Элемент
 Item ID	ID позиции
 Items	Элементы
 JIS (JIS C 0617)	JIS (JIS C 0617)
+Joule	Джоуль
 Jumpers	Перемычки
 Junction box	Распределительная коробка
 Keep free	Оставить свободным
+Kelvin	Кельвин
 Key switch NC	Переключатель с ключом, размыкающий контакт
 Key switch NC, latching	Переключатель с ключом, размыкающий контакт, с фиксацией
 Key switch NO	Выключатель с ключом, замыкающий
@@ -840,6 +858,17 @@ Keywords	Ключевые слова
 KiCad netlist (.net)	Список цепей KiCad (.net)
 KiCad netlist of the devices and potentials (.net)	Список цепей KiCad для устройств и потенциалов (.net)
 KiCad symbol library (.kicad_sym)	Библиотека символов KiCad (.kicad_sym)
+Kiloampere	Килоампер
+Kilogram	Килограмм
+Kilohertz	Килогерц
+Kilojoule	Килоджоуль
+Kilometre	Километр
+Kiloohm	Килоом
+Kilopascal	Килопаскаль
+Kilovolt	Киловольт
+Kilovolt-ampere	Киловольт-ампер
+Kilowatt	Киловатт
+Kilowatt-hour	Киловатт-час
 LED	Светодиод
 Labeling scheme (default: the scheme selected in the project)	Схема маркировки (по умолчанию: схема, выбранная в проекте)
 Lamp voltage	Напряжение лампы
@@ -875,6 +904,8 @@ Limit switch NO (NFPA)	Концевой выключатель, замыкающ
 Line reactor	Сетевой дроссель
 Linear motor 3-phase	Линейный двигатель трёхфазный
 Literal braces	Фигурные скобки (буквально)
+Litre per minute	Литр в минуту
+Litre per second	Литр в секунду
 Load calculation	Расчёт нагрузок
 Loads and power supplies	Нагрузки и источники питания
 Loads behind it: {}	Нижестоящие нагрузки: {}
@@ -934,6 +965,7 @@ Manufacturer's table	Таблица производителя
 Manufacturing line (stations as levels)	Производственная линия (станции как уровни)
 Marking (CSV)	Маркировка (CSV)
 Marking (Excel)	Маркировка (Excel)
+Mass	Масса
 Mating faces	Стороны сочленения
 Max. pressure (bar)	Макс. давление (bar)
 Maximum ambient temperature	Максимальная температура окружающей среды
@@ -955,15 +987,28 @@ Mechanical endurance (operating cycles)	Механическая износос�
 Medium temperature range	Диапазон температуры среды
 Medium voltage	Среднее напряжение
 Medium voltage switchgear	Распределительное устройство среднего напряжения
+Megahertz	Мегагерц
+Megaohm	Мегаом
+Megavolt-ampere	Мегавольт-ампер
+Megawatt	Мегаватт
+Megawatt-hour	Мегаватт-час
 Message levels	Уровни сообщений
 Metal cable carrier	Металлическая кабельная конструкция
 Meter	Счётчик
 Meters, current transformers and drives in the main circuit	Измерительные приборы, трансформаторы тока и приводы в силовой цепи
+Metre	Метр
+Metric horsepower	Лошадиная сила (метрическая)
+Milliampere	Миллиампер
+Millibar	Миллибар
+Millimetre	Миллиметр
+Millisecond	Миллисекунда
+Millivolt	Милливольт
 Minimum ambient temperature	Минимальная температура окружающей среды
 Minimum bending radius	Минимальный радиус изгиба
 Minimum clearance	Минимальное расстояние
 Minimum conductor cross-section	Минимальное сечение проводника
 Minimum operating temperature	Минимальная рабочая температура
+Minute	Минута
 Mirror contacts	Зеркальные контакты
 Mirrored	Отражено
 Mission time	Срок эксплуатации
@@ -1114,6 +1159,7 @@ Number of switch positions	Число положений переключате�
 Number of symbols	Число символов
 Numbers (1, 2, 3)	Цифры (1, 2, 3)
 OK, Not OK or Not applicable	OK, Не OK или Не применимо
+Ohm	Ом
 Ohmmeter	Омметр
 Oil resistant	Маслостойкий
 One number per connection (shared by its wires)	Один номер на соединение (общий для его проводов)
@@ -1207,6 +1253,7 @@ PLC symbol table (CSV)	Таблица символов ПЛК (CSV)
 PLC symbol table for Siemens STEP 7 classic (SDF)	Таблица символов ПЛК для Siemens STEP 7 classic (SDF)
 PLC tag table for Siemens TIA Portal (Excel)	Таблица тегов ПЛК для Siemens TIA Portal (Excel)
 PLC tags for Rockwell Studio 5000 (CSV)	Теги ПЛК для Rockwell Studio 5000 (CSV)
+PLC variables for Phoenix Contact PLCnext Engineer (PLCopen XML)	Переменные ПЛК для Phoenix Contact PLCnext Engineer (PLCopen XML)
 PLC variables for Schneider Control Expert (XSY)	Переменные ПЛК для Schneider Control Expert (XSY)
 PLM	PLM
 PLM engineering BOM (JSON)	Конструкторская спецификация PLM (JSON)
@@ -1251,6 +1298,7 @@ Part {} is {} in the PLM system (used by {})	Изделие {} в системе
 Partial	Частично
 Partition {}	Перегородка {}
 Parts need power-loss data for the temperature-rise verification (IEC 61439-1, 10.10)	Изделиям нужны данные о потерях мощности для проверки превышения температуры (IEC 61439-1, 10.10)
+Pascal	Паскаль
 Passing NO contact, both directions	Кратковременно замыкающий контакт, в обоих направлениях
 Passing NO contact, on actuation	Кратковременно замыкающий контакт, при срабатывании
 Passing NO contact, on release	Кратковременно замыкающий контакт, при возврате
@@ -1327,6 +1375,8 @@ Potential {} defined {} times	Потенциал {} определён {} раз
 Potentials / Connectors	Потенциалы / разъёмы
 Potentials, interruption points	Потенциалы, точки разрыва
 Potentiometer	Потенциометр
+Pound	Фунт
+Pound per square inch	Фунт на квадратный дюйм
 Power (kWp)	Мощность (кВт пик)
 Power and control circuit on several pages: main switch, motor protection, three contactors with interlocks, on-delay timer, interruption points, potentials with wire colours, motor cable and cable reports.	Силовая цепь и цепь управления на нескольких страницах: главный выключатель, защита двигателя, три контактора с блокировками, реле времени с задержкой включения, точки разрыва, потенциалы с цветами проводов, кабель двигателя и отчёты по кабелям.
 Power circuit {}	Силовая цепь {}
@@ -1427,6 +1477,7 @@ Pyramid roof	Шатровая крыша
 QR code	QR-код
 Qty	Кол-во
 RCD {} mA	УЗО {} mA
+Radian	Радиан
 Radiation	Излучение
 Rails, ducts and busbars	Рейки, каналы и сборные шины
 Ramp-down time	Время торможения
@@ -1484,6 +1535,7 @@ Residual current device 2-pole	Устройство защитного откл�
 Residual current device 3-pole	Устройство защитного отключения 3-полюсное
 Residual current device 4-pole	Устройство защитного отключения 4-полюсное
 Residual current type	Тип по дифференциальному току
+Resistance	Сопротивление
 Response time	Время отклика
 Return / exhaust line	Линия возврата / выпуска
 Revision overview (changes)	Обзор ревизий (изменения)
@@ -1547,6 +1599,7 @@ Scenario	Сценарий
 Scenario step	Шаг сценария
 Schematic (multi-line)	Схема (многолинейное изображение)
 Schematic A4 portrait	Схема A4 книжная
+Second	Секунда
 Second end only	Только второй конец
 Secondary voltage	Вторичное напряжение
 Segregation: {} run together with power conductors over {} mm	Разделение: {} проходят вместе с силовыми проводниками на протяжении {} мм
@@ -1670,6 +1723,9 @@ Spare part	Запасная часть
 Spare terminal	Резервная клемма
 Speed	Частота вращения
 Spiral	Винтовая
+Square centimetre	Квадратный сантиметр
+Square metre	Квадратный метр
+Square millimetre	Квадратный миллиметр
 Stainless steel	Нержавеющая сталь
 Stainless steel V4A	Нержавеющая сталь V4A
 Star	Звезда
@@ -1729,6 +1785,7 @@ Supply network	Тип сети
 Supply voltage	Напряжение питания
 Supply {} V / 50 Hz, TN-S	Питание {} V / 50 Hz, TN-S
 Surface (m²)	Поверхность (м²)
+Surface area	Площадь поверхности
 Surface-mounted	Открытая прокладка
 Surge protection type	Тип защиты от перенапряжений
 Surge protection where required	Защита от перенапряжений, где требуется
@@ -1904,6 +1961,7 @@ Timer relay coil, off-delay	Катушка реле времени, с заде�
 Timer relay coil, on-delay	Катушка реле времени, с задержкой срабатывания
 Title blocks and report forms	Основные надписи и формы отчётов
 To order	Заказать
+Tonne	Тонна
 Total length (m)	Общая длина (м)
 Total length (mm)	Общая длина (мм)
 Total price	Общая стоимость
@@ -2003,6 +2061,8 @@ Vibration	Вибрация
 Vibration resistance	Вибростойкость
 View projects	Просмотр проектов
 Violations	Нарушения
+Volt	Вольт
+Volt-ampere	Вольт-ампер
 Voltage drop (V)	Падение напряжения (V)
 Voltage protection level	Уровень напряжения защиты
 Voltage range	Диапазон напряжения
@@ -2015,6 +2075,8 @@ Wall {} is shorter than {} mm	Стена {} короче {} мм
 Walls {} and {} cross	Стены {} и {} пересекаются
 Warranty until	Гарантия до
 Water	Вода
+Watt	Ватт
+Watt-hour	Ватт-час
 Watt-hour meter	Счётчик активной энергии
 Watt-hour meter with maximum demand indicator	Счётчик активной энергии с указателем максимума
 Watt-hour meter with maximum demand recorder	Счётчик активной энергии с регистратором максимума

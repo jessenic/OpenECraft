@@ -41,7 +41,9 @@ Für Maschinen und Werkzeuge ([harness-interface.md](../../harness-interface.md)
 vollständigen Kabelbaumdaten als JSON (`harness_json`, Befehl `harness_data`) und die
 Leitungsfertigungsliste für Schneide-, Abisolier- und Crimpautomaten
 (`harness_processing`, CSV in Fertigungsreihenfolge mit Zuschnittlängen,
-Abisolierlängen, Kontakten und Dichtungen); das Plugin *Kabelbäume* bearbeitet
+Abisolierlängen, Kontakten und Dichtungen), auch in den Formaten von Komax
+(`wire_komax`, CSV), Schleuniger (`wire_schleuniger`, XML) und Rittal Wire Terminal
+(`wire_rittal`, CSV); das Plugin *Kabelbäume* bearbeitet
 Topologie, Schutzelemente, Befestigungen, Endenbehandlung und weitere Teile von der
 Kommandozeile und über MCP.
 

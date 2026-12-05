@@ -111,6 +111,7 @@ Add filter	フィルターを追加
 Add folder…	フォルダーを追加…
 Add group	グループを追加
 Add missing parts of the example catalog	サンプルカタログの不足している部品を追加
+Add pane	ペインを追加
 Add part…	部品を追加…
 Add profile for this connector	このコネクターのプロファイルを追加
 Add rule	ルールを追加
@@ -463,6 +464,8 @@ Columns × rows	列 × 行
 Columns, filter, sort order and rows of the report pages	レポートページの列、フィルター、並べ替え順、行
 Columns: {}	列: {}
 Comma	カンマ
+Command line	コマンドライン
+Command…	コマンド…
 Comment #{} – {} {}	コメント #{} – {} {}
 Comment on the current page	現在のページにコメント
 Comments ({} open)	コメント (未解決 {})
@@ -938,7 +941,6 @@ Freestanding PV array {}: {} modules, {} kWp	野立てPVアレイ {}：{} 枚の
 Freestanding PV arrays	野立てPVアレイ
 Freeze all routes	すべてのルートを固定
 Freeze route	ルートを固定
-Frequency	周波数
 From / to	接続元 / 接続先
 From a template file…	テンプレートファイルから…
 From row to row; 0: free of shade in winter	列から列まで。0：冬に影ができない
@@ -1510,7 +1512,7 @@ Node	ノード
 None – draw it with the redline / greenline tools of the toolbar.	なし – ツールバーのレッドライン / グリーンラインツールで描画してください。
 None – editing a page or the project data locks it.	なし – ページまたはプロジェクトデータを編集するとロックされます。
 Not a page template file: {}	ページテンプレートファイルではありません: {}
-Not a point: type x y or @dx dy	点ではありません。x y または @dx dy を入力してください
+Not a point: type x y, @dx dy or @length<angle	点ではありません。x y、@dx dy または @長さ<角度 を入力してください
 Not a symbol library: {}	シンボルライブラリではありません: {}
 Not changed, the lock was refused: {}. Your version is kept in the Project server pane.	ロックが拒否されたため変更されていません: {}。あなたの版はプロジェクトサーバーのペインに保管されています。
 Not changed: {}	変更されていません: {}
@@ -2571,7 +2573,8 @@ Twin ferrules where two wires share a connection point	2本の電線が接続ポ
 Two fingers	2 本指
 Two leaves, each hinged at its outer edge; devices on the door go with the leaf under their middle	2 枚の扉板、それぞれ外側の端にヒンジ。扉上の機器は中心の下にある扉板と一緒に動きます
 Two wires must meet here at a right angle. With Auto-connect on, connection points facing its arms are wired to it.	ここで2本の接続線が直角に交わる必要があります。自動接続が有効なとき、その側に向き合う接続点がここへ配線されます。
-Type a point and press Enter: x y in mm, or @dx dy relative to the last point; it acts like a click of the current tool	点を入力して Enter キーを押します: x y (mm)、または最後の点からの相対位置 @dx dy。現在のツールでのクリックと同じように動作します
+Type a command of the editor or of a plugin by its name or a short alias (l line, rec rectangle, sa save) in the status bar and press Enter	ステータスバーにエディターまたはプラグインのコマンドを名前または短いエイリアス (l 線、rec 四角形、sa 保存) で入力して Enter キーを押します
+Type a point and press Enter: x y in mm, @dx dy relative to the last point, or @length<angle (degrees); it acts like a click of the current tool	点を入力して Enter キーを押します: x y (mm)、最後の点からの相対位置 @dx dy、または @長さ<角度 (度)。現在のツールでのクリックと同じように動作します
 U {} / {} / {} V, I {} A, {} kWp	U {} / {} / {} V、I {} A、{} kWp
 UI scale	UI の拡大率
 Understood	了解
@@ -2947,6 +2950,7 @@ x y	x y
 {} is in the schematic: cable {} from {}	{} は回路図にあります：ケーブル {}、接続元 {}
 {} is neither in the parts database nor on the parts server	{} は部品データベースにも部品サーバーにもありません
 {} is not an enclosure: only enclosures can be dropped here	{} はエンクロージャーではありません。ここにはエンクロージャーのみドロップできます
+{} is not available now	{} は現在使用できません
 {} is not in the disk image	ディスクイメージに {} がありません
 {} is not in the parts database yet: import it, then drag it here	{} はまだ部品データベースにありません。インポートしてからここにドラッグしてください
 {} is not made for wall mounting: place it on a mounting rail	{} は壁取付用ではありません: 取付レールに配置してください

@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<project xmlns="http://www.plcopen.org/xml/tc6_0201">
+  <fileHeader companyName="OpenECraft" productName="OpenECraft" productVersion="1" creationDateTime="2000-01-01T00:00:00"/>
+  <contentHeader name="Demo conveyor">
+    <coordinateInfo>
+      <fbd><scaling x="1" y="1"/></fbd>
+      <ld><scaling x="1" y="1"/></ld>
+      <sfc><scaling x="1" y="1"/></sfc>
+    </coordinateInfo>
+  </contentHeader>
+  <types>
+    <dataTypes/>
+    <pous/>
+  </types>
+  <instances>
+    <configurations>
+      <configuration name="Config">
+        <globalVars name="GVL_IO">
+          <variable name="Part_present" address="%IX0.0">
+            <type><BOOL/></type>
+            <documentation><xhtml xmlns="http://www.w3.org/1999/xhtml">-A1 Part present</xhtml></documentation>
+          </variable>
+          <variable name="Reset" address="%IX0.1">
+            <type><BOOL/></type>
+            <documentation><xhtml xmlns="http://www.w3.org/1999/xhtml">-A1 Reset</xhtml></documentation>
+          </variable>
+          <variable name="Motor_running" address="%IX0.2">
+            <type><BOOL/></type>
+            <documentation><xhtml xmlns="http://www.w3.org/1999/xhtml">-A1 Motor running</xhtml></documentation>
+          </variable>
+          <variable name="Valve" address="%QX0.0">
+            <type><BOOL/></type>
+            <documentation><xhtml xmlns="http://www.w3.org/1999/xhtml">-A2 Valve</xhtml></documentation>
+          </variable>
+          <variable name="Fault" address="%QX0.1">
+            <type><BOOL/></type>
+            <documentation><xhtml xmlns="http://www.w3.org/1999/xhtml">-A2 Fault</xhtml></documentation>
+          </variable>
+        </globalVars>
+      </configuration>
+    </configurations>
+  </instances>
+</project>

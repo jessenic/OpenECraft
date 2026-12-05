@@ -66,6 +66,7 @@ Catalog	Catalogus
 Catalog id	Catalogus-ID
 Category	Categorie
 Category, e.g. Motors	Categorie, bijv. Motoren
+Centre point	Centrum
 Centred	Gecentreerd
 Certificates	Certificaten
 Change	Wijziging
@@ -219,6 +220,7 @@ Fluid device	Vloeistoftechnisch apparaat
 Fluid device groups	Vloeistoftechnische apparaatgroepen
 Fluid netlist	Fluïdumnetlijst
 Format	Indeling
+Frequency	Frequentie
 Frequency converter	Frequentieomvormer
 From	Van
 Full page name	Volledige paginanaam
@@ -730,6 +732,7 @@ Undo	Ongedaan maken
 Unexpected argument: {}	Onverwacht argument: {}
 Unit	Eenheid
 Unknown column: {}	Onbekende kolom: {}
+Unknown command: {}	Onbekende opdracht: {}
 Unknown connector: {}	Onbekende connector: {}
 Unknown device: {}	Onbekend apparaat: {}
 Unknown enclosure system: {}	Onbekend behuizingssysteem: {}

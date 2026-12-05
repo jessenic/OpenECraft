@@ -8,6 +8,7 @@ use crate::commands::{self, Kind};
 use openecraft_core::arrange::{self, Align};
 use openecraft_core::review::{MarkupKind, Pen};
 use openecraft_core::{conndef, graphics, routing};
+use openecraft_core::spatial::SnapKind;
 
 impl App {
     /// Whether a command can run now.
@@ -97,6 +98,12 @@ impl App {
             Cmd::AutoConnect => self.editor.autoconnect,
             Cmd::KeepConnections => self.editor.keep_connections,
             Cmd::Route => self.editor.autoroute,
+            Cmd::SnapEndpoint => self.editor.snap_kinds.has(SnapKind::Endpoint),
+            Cmd::SnapMidpoint => self.editor.snap_kinds.has(SnapKind::Midpoint),
+            Cmd::SnapIntersection => self.editor.snap_kinds.has(SnapKind::Intersection),
+            Cmd::SnapPerpendicular => self.editor.snap_kinds.has(SnapKind::Perpendicular),
+            Cmd::SnapTangent => self.editor.snap_kinds.has(SnapKind::Tangent),
+            Cmd::SnapCentre => self.editor.snap_kinds.has(SnapKind::Centre),
             Cmd::Grid => self.editor.show_grid,
             Cmd::ConnectionPoints => self.editor.show_pins,
             Cmd::RevisionMarks => self.editor.show_revision_marks,
@@ -384,6 +391,7 @@ impl App {
             }
             Cmd::Find => self.find_ui.open = true,
             Cmd::CommandSearch => self.search.open(),
+            Cmd::CommandLine => self.search.line_focus = true,
             Cmd::SelectAll => {
                 let pg = &self.session.prj.pages[page];
                 self.editor.selection = ops::all_ids(pg).into_iter().filter(|id| graphics::item_layer(pg, *id).is_none_or(|l| !graphics::locked(&self.session.prj, l))).collect();
@@ -424,6 +432,12 @@ impl App {
             Cmd::CommentTool => self.set_tool(Tool::Comment),
             // ------------------------------------------------------------ edit
             Cmd::AutoConnect => self.editor.autoconnect = !self.editor.autoconnect,
+            Cmd::SnapEndpoint => self.editor.snap_kinds = self.editor.snap_kinds.toggled(SnapKind::Endpoint),
+            Cmd::SnapMidpoint => self.editor.snap_kinds = self.editor.snap_kinds.toggled(SnapKind::Midpoint),
+            Cmd::SnapIntersection => self.editor.snap_kinds = self.editor.snap_kinds.toggled(SnapKind::Intersection),
+            Cmd::SnapPerpendicular => self.editor.snap_kinds = self.editor.snap_kinds.toggled(SnapKind::Perpendicular),
+            Cmd::SnapTangent => self.editor.snap_kinds = self.editor.snap_kinds.toggled(SnapKind::Tangent),
+            Cmd::SnapCentre => self.editor.snap_kinds = self.editor.snap_kinds.toggled(SnapKind::Centre),
             Cmd::KeepConnections => self.editor.keep_connections = !self.editor.keep_connections,
             Cmd::Route => {
                 self.editor.autoroute = !self.editor.autoroute;

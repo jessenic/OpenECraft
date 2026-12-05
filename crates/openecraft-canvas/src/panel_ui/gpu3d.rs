@@ -9,11 +9,12 @@
 //! ducts are drawn after them where no wire is, by the stencil buffer), walls, ceilings
 //! and doors seen from the outside are translucent, the selected wire or route is on top.
 
-use super::scene3d::{Scene3d, SceneLine, SceneSide};
+use super::scene3d::{Scene3d, SceneFace, SceneLine, SceneSide};
 use super::OUTER_WALLS;
 use eframe::egui_glow;
 use eframe::glow::{self, HasContext};
 use egui::{Color32, Pos2, Rect, Vec2};
+use openecraft_core::parts::bvh::Frustum;
 use openecraft_core::parts::vec3::{dot, sub, V3};
 use std::sync::{Arc, Mutex};
 
@@ -57,6 +58,16 @@ impl Camera {
     /// one in depth.
     pub fn ray(&self, at: Vec2) -> V3 {
         std::array::from_fn(|i| self.fwd[i] + (self.right[i] * at.x - self.up[i] * at.y) / self.f)
+    }
+
+    /// What a view of `size` points sees from the nearest depth on, widened by `pad` points
+    /// on every side.
+    pub fn frustum(&self, size: Vec2, pad: f32) -> Frustum {
+        let (hx, hy) = ((size.x / 2.0 + pad) / self.f, (size.y / 2.0 + pad) / self.f);
+        let plane = |n: V3| (n, -dot(n, self.eye));
+        let side = |d: V3, h: f32, s: f32| plane(std::array::from_fn(|i| d[i] * s + self.fwd[i] * h));
+        let (n, d) = plane(self.fwd);
+        Frustum(vec![side(self.right, hx, 1.0), side(self.right, hx, -1.0), side(self.up, hy, 1.0), side(self.up, hy, -1.0), (n, d - NEAR)])
     }
 
     /// Matrix (column major) to the clip space of a view of `size` points that shows the
@@ -121,6 +132,41 @@ struct Spans {
     wires: Span,
     stripes: Span,
     top: Span,
+    /// Faces of each object of `base`, `decal` and `ducts`: grouped by object, after the
+    /// faces of no object (tubes, rails, ...), so that the objects in view are a few runs.
+    objects: [Vec<(usize, Span)>; 3],
+}
+
+/// Runs closer than this many vertices are drawn as one: a few extra vertices cost less
+/// than a draw call.
+const RUN_GAP: i32 = 2048;
+/// More runs than this, or more than this share (percent) of the vertices in them, and the
+/// whole part is drawn with one call, as before.
+const MAX_RUNS: usize = 64;
+const MAX_SHARE: i32 = 70;
+
+/// The runs of vertices to draw of a part (`whole`, its objects `grouped`): what belongs
+/// to no object and the objects `seen`, runs less than [`RUN_GAP`] apart merged into one;
+/// the whole part when that takes too many calls or hardly saves anything.
+fn runs(whole: Span, grouped: &[(usize, Span)], seen: &[bool]) -> Vec<Span> {
+    let loose = grouped.first().map_or(whole.count, |(_, s)| s.first - whole.first);
+    let mut out = vec![Span { first: whole.first, count: loose }];
+    for &(o, span) in grouped {
+        if !seen.get(o).copied().unwrap_or(true) {
+            continue;
+        }
+        match out.last_mut() {
+            Some(last) if span.first - (last.first + last.count) < RUN_GAP => last.count = span.first + span.count - last.first,
+            _ => out.push(span),
+        }
+    }
+    out.retain(|s| s.count > 0);
+    let drawn: i64 = out.iter().map(|s| s.count as i64).sum();
+    if out.len() > MAX_RUNS || drawn * 100 > whole.count as i64 * MAX_SHARE as i64 {
+        out = vec![whole];
+        out.retain(|s| s.count > 0);
+    }
+    out
 }
 
 /// Bytes per vertex of a face: position, normal (f32 × 3 each), colour (u8 × 4).
@@ -144,7 +190,7 @@ fn put(v: &mut Vec<u8>, xs: &[f32]) {
 
 fn geometry(scene: &Scene3d) -> Geometry {
     // Buckets: base, decal, ducts, then one per side.
-    let mut buckets: Vec<Vec<u8>> = vec![Vec::new(); 3 + scene.sides.len()];
+    let mut buckets: Vec<Vec<&SceneFace>> = vec![Vec::new(); 3 + scene.sides.len()];
     // The round tubes of the wires, cables and tubes with the other faces.
     for face in scene.faces.iter().chain(&scene.tubes) {
         let bucket = match face.side {
@@ -153,19 +199,34 @@ fn geometry(scene: &Scene3d) -> Geometry {
             None if face.decal => 1,
             None => 0,
         };
-        let b = &mut buckets[bucket];
-        let corners: &[usize] = if face.n == 4 { &[0, 1, 2, 0, 2, 3] } else { &[0, 1, 2] };
-        for &i in corners {
-            put(b, &face.pts[i]);
-            put(b, &face.normal);
-            b.extend_from_slice(&face.color.to_array());
-        }
+        buckets[bucket].push(face);
     }
     let mut faces = Vec::new();
     let mut spans: Vec<Span> = Vec::new();
-    for b in buckets {
-        spans.push(Span { first: faces.len() as i32 / FACE_STRIDE, count: b.len() as i32 / FACE_STRIDE });
-        faces.extend(b);
+    let mut objects: [Vec<(usize, Span)>; 3] = Default::default();
+    for (n, mut b) in buckets.into_iter().enumerate() {
+        if n < 3 {
+            // Faces of no object first, then each object's (stable: the order within stays).
+            b.sort_by_key(|f| f.obj);
+        }
+        let first = faces.len() as i32 / FACE_STRIDE;
+        for face in b {
+            let at = faces.len() as i32 / FACE_STRIDE;
+            let corners: &[usize] = if face.n == 4 { &[0, 1, 2, 0, 2, 3] } else { &[0, 1, 2] };
+            for &i in corners {
+                put(&mut faces, &face.pts[i]);
+                put(&mut faces, &face.normal);
+                faces.extend_from_slice(&face.color.to_array());
+            }
+            let count = corners.len() as i32;
+            if let (true, Some(o)) = (n < 3, face.obj) {
+                match objects[n].last_mut() {
+                    Some((last, span)) if *last == o => span.count += count,
+                    _ => objects[n].push((o, Span { first: at, count })),
+                }
+            }
+        }
+        spans.push(Span { first, count: faces.len() as i32 / FACE_STRIDE - first });
     }
     let mut lines = Vec::new();
     let add = |lines: &mut Vec<u8>, l: &SceneLine, color: Color32| {
@@ -192,7 +253,7 @@ fn geometry(scene: &Scene3d) -> Geometry {
             add(v, if l.tube { &thin } else { l }, l.color);
         }
     });
-    Geometry { faces, lines, spans: Spans { base: spans[0], decal: spans[1], ducts: spans[2], sides: spans[3..].to_vec(), wires, stripes, top } }
+    Geometry { faces, lines, spans: Spans { base: spans[0], decal: spans[1], ducts: spans[2], sides: spans[3..].to_vec(), wires, stripes, top, objects } }
 }
 
 /// The renderer shared with the paint callbacks; `failed` once it could not draw.
@@ -410,6 +471,32 @@ const L_SCALE: usize = 4;
 const L_BIAS: usize = 5;
 const L_NEAR: usize = 6;
 
+/// What a frame needs from the scene and the camera before it draws: the matrix, how the
+/// walls look, the translucent ones far to near, and the runs of faces to draw of the
+/// base, decals and ducts (only the objects in view).
+struct Plan {
+    matrix: [f32; 16],
+    looks: Vec<Look>,
+    translucent: Vec<usize>,
+    runs: [Vec<Span>; 3],
+}
+
+/// The processor's share of a frame, without the graphics card.
+fn plan(scene: &Scene3d, spans: &Spans, frame: &Frame, viewport: Rect) -> Plan {
+    let cam = &frame.camera;
+    let (near, far) = depth_range(scene.bounds, cam.eye);
+    let matrix = cam.matrix(viewport.size(), near, far);
+    // Walls and doors drawn opaque, and the translucent ones far to near.
+    let looks: Vec<Look> = scene.sides.iter().map(|s| look(s, cam.eye, frame.hide_front, frame.opacity)).collect();
+    let mut translucent: Vec<usize> = (0..looks.len()).filter(|&i| looks[i] == Look::Translucent).collect();
+    let distance = |i: usize| dot(sub(scene.sides[i].at, cam.eye), sub(scene.sides[i].at, cam.eye));
+    translucent.sort_by(|&a, &b| distance(b).total_cmp(&distance(a)));
+    // The boxes of the tree reach the faces of their objects, so nothing in view is left out.
+    let seen = super::view3d::visible_objects(scene, cam, viewport);
+    let part = |whole: Span, i: usize| runs(whole, &spans.objects[i], &seen);
+    Plan { matrix, looks, translucent, runs: [part(spans.base, 0), part(spans.decal, 1), part(spans.ducts, 2)] }
+}
+
 struct Renderer {
     faces: Program,
     lines: Program,
@@ -509,15 +596,8 @@ impl Renderer {
         let viewport = info.viewport_in_pixels();
         let size = (viewport.width_px.max(1), viewport.height_px.max(1));
         let cam = &frame.camera;
-        let (near, far) = depth_range(scene.bounds, cam.eye);
-        let matrix = cam.matrix(info.viewport.size(), near, far);
-        // Walls and doors drawn opaque, and the translucent ones far to near.
-        let looks: Vec<Look> = scene.sides.iter().map(|s| look(s, cam.eye, frame.hide_front, frame.opacity)).collect();
-        let mut translucent: Vec<usize> = (0..looks.len()).filter(|&i| looks[i] == Look::Translucent).collect();
-        let distance = |i: usize| dot(sub(scene.sides[i].at, cam.eye), sub(scene.sides[i].at, cam.eye));
-        translucent.sort_by(|&a, &b| distance(b).total_cmp(&distance(a)));
-        // SAFETY: plain OpenGL calls on the context egui paints with, on its thread; the
-        // state egui needs is set again after the callback.
+        // The scene is uploaded first: the parts the frame is planned from are known then.
+        // SAFETY: plain OpenGL calls on the context egui paints with, on its thread.
         unsafe {
             if self.uploaded != scene.id {
                 let g = geometry(scene);
@@ -528,6 +608,11 @@ impl Renderer {
                 gl.bind_buffer(glow::ARRAY_BUFFER, None);
                 (self.uploaded, self.spans) = (scene.id, g.spans);
             }
+        }
+        let Plan { matrix, looks, translucent, runs: seen_runs } = plan(scene, &self.spans, frame, info.viewport);
+        // SAFETY: plain OpenGL calls on the context egui paints with, on its thread; the
+        // state egui needs is set again after the callback.
+        unsafe {
             let target = self.target(gl, size)?;
             let (fbo, resolved, texture) = (target.fbo, target.resolved, target.texture);
             gl.bind_framebuffer(glow::FRAMEBUFFER, Some(fbo));
@@ -549,6 +634,7 @@ impl Renderer {
                     gl.draw_arrays(glow::TRIANGLES, span.first, span.count);
                 }
             };
+            let draw_all = |spans: &[Span]| spans.iter().for_each(|&s| draw(s));
             let decal = |on: bool| {
                 if on {
                     gl.enable(glow::POLYGON_OFFSET_FILL);
@@ -580,9 +666,9 @@ impl Renderer {
             let spans = &self.spans;
             // Everything solid but the ducts.
             use_faces(1.0);
-            draw(spans.base);
+            draw_all(&seen_runs[0]);
             decal(true);
-            draw(spans.decal);
+            draw_all(&seen_runs[1]);
             decal(false);
             for (i, span) in spans.sides.iter().enumerate().filter(|(i, _)| looks[*i] == Look::Opaque) {
                 decal(scene.sides[i].decal);
@@ -600,7 +686,7 @@ impl Renderer {
             gl.stencil_func(glow::NOTEQUAL, 1, 0xff);
             gl.stencil_op(glow::KEEP, glow::KEEP, glow::KEEP);
             use_faces(1.0);
-            draw(spans.ducts);
+            draw_all(&seen_runs[2]);
             gl.disable(glow::STENCIL_TEST);
             // Walls seen from the outside, far to near, over everything.
             if !translucent.is_empty() {

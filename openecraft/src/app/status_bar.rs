@@ -72,6 +72,17 @@ impl App {
                 }
                 ui.separator();
             }
+            if width > 700.0 {
+                self.command_line_field(ui);
+                ui.separator();
+            } else {
+                // Narrow windows: the field opens from a button, also for Ctrl + Shift + K.
+                let r = icons::button(ui, Icon::Terminal, tr("Command…"));
+                if self.search.line_focus {
+                    egui::Popup::open_id(ui.ctx(), egui::Popup::default_response_id(&r));
+                }
+                egui::Popup::menu(&r).close_behavior(egui::PopupCloseBehavior::CloseOnClickOutside).show(|ui| self.command_line_field(ui));
+            }
             if in_layout {
                 if let Some(z) = self.panel_ui.zoom_percent() {
                     if ui.add(egui::Button::new(format!("{z:.0} %")).frame(false)).on_hover_text(tr("Zoom: click fits the view.")).clicked() {

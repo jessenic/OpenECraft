@@ -196,7 +196,8 @@ commentaire) pour les outils de programmation d'API, la table des variables de
 **Rockwell Studio 5000** (alias des canaux de module), la table de symboles de
 **Siemens STEP 7 classic** (SDF), une liste de variables globales pour
 **Beckhoff TwinCAT 3** (TcGVL, `AT %I*` / `AT %Q*`), des variables pour
-**Schneider Control Expert** (XSY, `EBOOL` avec adresses topologiques), des commentaires
+**Schneider Control Expert** (XSY, `EBOOL` avec adresses topologiques), des variables pour **Phoenix Contact PLCnext Engineer**
+(PLCopen XML, `%IX` / `%QX`), des commentaires
 d'appareil pour **Mitsubishi GX Works** (CSV, `X` / `Y` en octal) et des variables
 globales IEC 61131-3 (CODESYS) ; les adresses
 utilisées sur plusieurs cartes sont signalées.

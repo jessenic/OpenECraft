@@ -7,6 +7,7 @@
 //! `openecraft-canvas` read the keys, gestures and colours, so that they behave the
 //! same wherever they are shown (the editor, the website).
 
+pub mod command_line;
 pub mod commands;
 pub mod dock;
 pub mod gestures;

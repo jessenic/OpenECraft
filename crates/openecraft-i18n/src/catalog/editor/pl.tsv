@@ -112,6 +112,7 @@ Add filter	Dodaj filtr
 Add folder…	Dodaj folder…
 Add group	Dodaj grupę
 Add missing parts of the example catalog	Dodaj brakujące artykuły katalogu przykładowego
+Add pane	Dodaj panel
 Add part…	Dodaj artykuł…
 Add profile for this connector	Dodaj profil dla tego konektora
 Add rule	Dodaj regułę
@@ -469,6 +470,8 @@ Columns × rows	Kolumny × wiersze
 Columns, filter, sort order and rows of the report pages	Kolumny, filtr, kolejność sortowania i wiersze stron raportów
 Columns: {}	Kolumny: {}
 Comma	Przecinek
+Command line	Wiersz poleceń
+Command…	Polecenie…
 Comment #{} – {} {}	Komentarz nr {} – {} {}
 Comment on the current page	Komentarz na bieżącej stronie
 Comments ({} open)	Komentarze (otwarte: {})
@@ -951,7 +954,6 @@ Freestanding PV array {}: {} modules, {} kWp	Naziemne pole PV {}: {} modułów, 
 Freestanding PV arrays	Naziemne pola PV
 Freeze all routes	Zamroź wszystkie trasy
 Freeze route	Zamroź trasę
-Frequency	Częstotliwość
 From / to	Od / do
 From a template file…	Z pliku szablonu…
 From row to row; 0: free of shade in winter	Od rzędu do rzędu; 0: bez zacienienia zimą
@@ -1536,7 +1538,7 @@ Node	Węzeł
 None – draw it with the redline / greenline tools of the toolbar.	Brak – narysuj je narzędziami redline / greenline z paska narzędzi.
 None – editing a page or the project data locks it.	Brak – edycja strony lub danych projektu blokuje je.
 Not a page template file: {}	To nie jest plik szablonów stron: {}
-Not a point: type x y or @dx dy	To nie jest punkt: wpisz x y lub @dx dy
+Not a point: type x y, @dx dy or @length<angle	To nie jest punkt: wpisz x y, @dx dy lub @długość<kąt
 Not a symbol library: {}	To nie jest biblioteka symboli: {}
 Not changed, the lock was refused: {}. Your version is kept in the Project server pane.	Nie zmieniono, blokada została odrzucona: {}. Twoja wersja jest przechowywana w panelu Serwer projektów.
 Not changed: {}	Nie zmieniono: {}
@@ -2613,7 +2615,8 @@ Twin ferrules where two wires share a connection point	Tulejki podwójne tam, gd
 Two fingers	Dwa palce
 Two leaves, each hinged at its outer edge; devices on the door go with the leaf under their middle	Dwa skrzydła, każde na zawiasach przy zewnętrznej krawędzi; urządzenia na drzwiach poruszają się ze skrzydłem pod ich środkiem
 Two wires must meet here at a right angle. With Auto-connect on, connection points facing its arms are wired to it.	Tutaj muszą spotkać się dwa przewody pod kątem prostym. Przy włączonym automatycznym łączeniu punkty przyłączenia naprzeciw jego ramion są z nim łączone.
-Type a point and press Enter: x y in mm, or @dx dy relative to the last point; it acts like a click of the current tool	Wpisz punkt i naciśnij Enter: x y w mm lub @dx dy względem ostatniego punktu; działa jak kliknięcie bieżącym narzędziem
+Type a command of the editor or of a plugin by its name or a short alias (l line, rec rectangle, sa save) in the status bar and press Enter	Wpisz na pasku stanu polecenie edytora lub wtyczki, podając jego nazwę lub krótki alias (l linia, rec prostokąt, sa zapisz), i naciśnij Enter
+Type a point and press Enter: x y in mm, @dx dy relative to the last point, or @length<angle (degrees); it acts like a click of the current tool	Wpisz punkt i naciśnij Enter: x y w mm, @dx dy względem ostatniego punktu lub @długość<kąt (stopnie); działa jak kliknięcie bieżącym narzędziem
 U {} / {} / {} V, I {} A, {} kWp	U {} / {} / {} V, I {} A, {} kWp
 UI scale	Skala interfejsu
 Understood	Rozumiem
@@ -2997,6 +3000,7 @@ x y	x y
 {} is in the schematic: cable {} from {}	{} jest na schemacie: kabel {} od {}
 {} is neither in the parts database nor on the parts server	{} nie ma ani w bazie danych artykułów, ani na serwerze artykułów
 {} is not an enclosure: only enclosures can be dropped here	{} nie jest obudową: tutaj można upuszczać tylko obudowy
+{} is not available now	{} nie jest teraz dostępne
 {} is not in the disk image	{} nie ma w obrazie dysku
 {} is not in the parts database yet: import it, then drag it here	{} nie ma jeszcze w bazie części: zaimportuj go, a potem przeciągnij tutaj
 {} is not made for wall mounting: place it on a mounting rail	{} nie jest przeznaczony do montażu naściennego: umieść go na szynie

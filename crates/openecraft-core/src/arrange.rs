@@ -152,20 +152,26 @@ pub fn multiple_copy(prj: &mut Project, page_i: usize, sel: &BTreeSet<u64>, coun
     out
 }
 
-/// A typed point: `x y` or `x, y` (absolute, mm), `@dx dy` relative to `last`.
+/// A typed point: `x y` or `x, y` (absolute, mm), `@dx dy` relative to `last`; with
+/// `length<angle` (degrees, counter-clockwise from the right) the point lies that far
+/// from `last` (`@50<30`) or from the origin (`50<30`). `nan` and `inf` give no point.
 pub fn parse_point(text: &str, last: Option<P>) -> Option<P> {
     let t = text.trim();
     let (relative, t) = match t.strip_prefix('@') {
         Some(rest) => (true, rest),
         None => (false, t),
     };
-    let nums: Vec<f32> = t.split(|c: char| c == ',' || c == ';' || c.is_whitespace()).filter(|s| !s.is_empty()).map(|s| s.replace(',', ".").parse::<f32>()).collect::<Result<_, _>>().ok()?;
-    let [x, y] = nums[..] else { return None };
-    if relative {
-        last.map(|l| l + p(x, y))
+    let q = if let Some((len, angle)) = t.split_once('<') {
+        let len: f32 = len.trim().replace(',', ".").parse().ok()?;
+        let angle = angle.trim().replace(',', ".").parse::<f32>().ok()?.to_radians();
+        let d = p(len * angle.cos(), -len * angle.sin());
+        if relative { last? + d } else { d }
     } else {
-        Some(p(x, y))
-    }
+        let nums: Vec<f32> = t.split(|c: char| c == ',' || c == ';' || c.is_whitespace()).filter(|s| !s.is_empty()).map(|s| s.replace(',', ".").parse::<f32>()).collect::<Result<_, _>>().ok()?;
+        let [x, y] = nums[..] else { return None };
+        if relative { last? + p(x, y) } else { p(x, y) }
+    };
+    (q.x.is_finite() && q.y.is_finite()).then_some(q)
 }
 
 #[cfg(test)]

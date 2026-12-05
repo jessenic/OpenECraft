@@ -66,6 +66,7 @@ Catalog	Katalog
 Catalog id	Katalog kimliği
 Category	Kategori
 Category, e.g. Motors	Kategori, ör. Motorlar
+Centre point	Merkez
 Centred	Ortalanmış
 Certificates	Sertifikalar
 Change	Değişiklik
@@ -219,6 +220,7 @@ Fluid device	Akışkan cihazı
 Fluid device groups	Akışkan cihaz grupları
 Fluid netlist	Akışkan ağ listesi
 Format	Format
+Frequency	Frekans
 Frequency converter	Frekans konvertörü
 From	Başlangıç
 Full page name	Tam sayfa adı
@@ -731,6 +733,7 @@ Undo	Geri al
 Unexpected argument: {}	Beklenmeyen bağımsız değişken: {}
 Unit	Birim
 Unknown column: {}	Bilinmeyen sütun: {}
+Unknown command: {}	Bilinmeyen komut: {}
 Unknown connector: {}	Bilinmeyen bağlayıcı: {}
 Unknown device: {}	Bilinmeyen cihaz: {}
 Unknown enclosure system: {}	Bilinmeyen pano sistemi: {}

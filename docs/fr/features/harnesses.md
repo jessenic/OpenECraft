@@ -42,7 +42,9 @@ Pour les machines et les outils ([harness-interface.md](../../harness-interface.
 les données complètes des faisceaux en JSON (`harness_json`, commande `harness_data`)
 et la liste de traitement des fils pour les machines de coupe, de dénudage et de
 sertissage (`harness_processing`, CSV dans l'ordre de traitement avec longueurs de
-coupe, longueurs de dénudage, contacts et joints) ; le plugin *Faisceaux* modifie la
+coupe, longueurs de dénudage, contacts et joints), aussi aux formats de Komax
+(`wire_komax`, CSV), Schleuniger (`wire_schleuniger`, XML) et Rittal Wire Terminal
+(`wire_rittal`, CSV) ; le plugin *Faisceaux* modifie la
 topologie, les protections, les fixations, le traitement d'extrémité et les autres
 pièces depuis la ligne de commande et MCP.
 

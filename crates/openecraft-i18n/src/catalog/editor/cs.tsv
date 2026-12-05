@@ -112,6 +112,7 @@ Add filter	Přidat filtr
 Add folder…	Přidat složku…
 Add group	Přidat skupinu
 Add missing parts of the example catalog	Přidat chybějící artikly ukázkového katalogu
+Add pane	Přidat panel
 Add part…	Přidat artikl…
 Add profile for this connector	Přidat profil pro tento konektor
 Add rule	Přidat pravidlo
@@ -469,6 +470,8 @@ Columns × rows	Sloupce × řádky
 Columns, filter, sort order and rows of the report pages	Sloupce, filtr, řazení a řádky stránek výkazů
 Columns: {}	Sloupce: {}
 Comma	Čárka
+Command line	Příkazový řádek
+Command…	Příkaz…
 Comment #{} – {} {}	Komentář #{} – {} {}
 Comment on the current page	Komentář na aktuální stránce
 Comments ({} open)	Komentáře ({} otevřených)
@@ -951,7 +954,6 @@ Freestanding PV array {}: {} modules, {} kWp	Pozemní FV pole {}: {} modulů, {}
 Freestanding PV arrays	Pozemní FV pole
 Freeze all routes	Zmrazit všechny trasy
 Freeze route	Zmrazit trasu
-Frequency	Kmitočet
 From / to	Od / do
 From a template file…	Ze souboru šablony…
 From row to row; 0: free of shade in winter	Od řady k řadě; 0: bez zastínění v zimě
@@ -1535,7 +1537,7 @@ Node	Uzel
 None – draw it with the redline / greenline tools of the toolbar.	Žádné – nakreslete je nástroji Redline / Greenline na panelu nástrojů.
 None – editing a page or the project data locks it.	Žádné – úprava stránky nebo dat projektu je uzamkne.
 Not a page template file: {}	Nejde o soubor šablon stránek: {}
-Not a point: type x y or @dx dy	Není bod: zadejte x y nebo @dx dy
+Not a point: type x y, @dx dy or @length<angle	Není bod: zadejte x y, @dx dy nebo @délka<úhel
 Not a symbol library: {}	Nejde o knihovnu symbolů: {}
 Not changed, the lock was refused: {}. Your version is kept in the Project server pane.	Nezměněno, zámek byl odmítnut: {}. Vaše verze zůstává v podokně Projektový server.
 Not changed: {}	Nezměněno: {}
@@ -2611,7 +2613,8 @@ Twin ferrules where two wires share a connection point	Dvojité dutinky tam, kde
 Two fingers	Dva prsty
 Two leaves, each hinged at its outer edge; devices on the door go with the leaf under their middle	Dvě křídla, každé zavěšené na své vnější hraně; přístroje na dveřích jdou s křídlem pod svým středem
 Two wires must meet here at a right angle. With Auto-connect on, connection points facing its arms are wired to it.	Zde se musí stýkat dva vodiče v pravém úhlu. Při zapnutém automatickém spojování se k němu připojí připojovací body naproti jeho ramenům.
-Type a point and press Enter: x y in mm, or @dx dy relative to the last point; it acts like a click of the current tool	Zadejte bod a stiskněte Enter: x y v mm nebo @dx dy relativně k poslednímu bodu; působí jako kliknutí aktuálním nástrojem
+Type a command of the editor or of a plugin by its name or a short alias (l line, rec rectangle, sa save) in the status bar and press Enter	Zadejte ve stavovém řádku příkaz editoru nebo pluginu jeho názvem nebo krátkým aliasem (l čára, rec obdélník, sa uložit) a stiskněte Enter
+Type a point and press Enter: x y in mm, @dx dy relative to the last point, or @length<angle (degrees); it acts like a click of the current tool	Zadejte bod a stiskněte Enter: x y v mm, @dx dy relativně k poslednímu bodu nebo @délka<úhel (stupně); působí jako kliknutí aktuálním nástrojem
 U {} / {} / {} V, I {} A, {} kWp	U {} / {} / {} V, I {} A, {} kWp
 UI scale	Měřítko rozhraní
 Understood	Rozumím
@@ -2995,6 +2998,7 @@ x y	x y
 {} is in the schematic: cable {} from {}	{} je ve schématu: kabel {} od {}
 {} is neither in the parts database nor on the parts server	{} není v databázi artiklů ani na serveru artiklů
 {} is not an enclosure: only enclosures can be dropped here	{} není skříň: sem lze pustit jen skříně
+{} is not available now	{} teď není k dispozici
 {} is not in the disk image	{} není v obrazu disku
 {} is not in the parts database yet: import it, then drag it here	{} ještě není v databázi dílů: importujte jej a pak jej sem přetáhněte
 {} is not made for wall mounting: place it on a mounting rail	{} není určen pro montáž na stěnu: umístěte jej na lištu

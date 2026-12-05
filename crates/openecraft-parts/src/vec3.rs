@@ -131,37 +131,76 @@ pub fn box_triangles(min: V3, max: V3) -> Vec<Tri> {
 /// cycles go by the distance of their centres.
 pub fn paint_order(boxes: &[(V3, V3)], eye: V3) -> Vec<usize> {
     let n = boxes.len();
+    paint_order_of(boxes, eye, (0..n).flat_map(|i| (i + 1..n).map(move |j| (i, j))))
+}
+
+/// [`paint_order`] with only the pairs `(i, j)`, `i < j`, that can be ordered: two boxes
+/// whose rectangles on the screen are apart cannot hide each other.
+pub fn paint_order_of(boxes: &[(V3, V3)], eye: V3, pairs: impl IntoIterator<Item = (usize, usize)>) -> Vec<usize> {
+    let n = boxes.len();
     let mut after: Vec<Vec<usize>> = vec![Vec::new(); n];
     let mut before = vec![0usize; n];
-    for i in 0..n {
-        for j in i + 1..n {
-            match (may_hide(&boxes[i], &boxes[j], eye), may_hide(&boxes[j], &boxes[i], eye)) {
-                (true, false) => {
-                    after[j].push(i);
-                    before[i] += 1;
-                }
-                (false, true) => {
-                    after[i].push(j);
-                    before[j] += 1;
-                }
-                _ => {}
+    for (i, j) in pairs {
+        match (may_hide(&boxes[i], &boxes[j], eye), may_hide(&boxes[j], &boxes[i], eye)) {
+            (true, false) => {
+                after[j].push(i);
+                before[i] += 1;
             }
+            (false, true) => {
+                after[i].push(j);
+                before[j] += 1;
+            }
+            _ => {}
         }
     }
-    let dist = |b: &(V3, V3)| {
-        let c = [0, 1, 2].map(|k| (b.0[k] + b.1[k]) / 2.0);
-        dot(sub(c, eye), sub(c, eye))
-    };
-    let far: Vec<f32> = boxes.iter().map(dist).collect();
+    let far: Vec<f32> = boxes
+        .iter()
+        .map(|b| {
+            let c = [0, 1, 2].map(|k| (b.0[k] + b.1[k]) / 2.0);
+            dot(sub(c, eye), sub(c, eye))
+        })
+        .collect();
+    // Farthest first, the last index among equals; `ready` holds the boxes nothing
+    // blocks, `all` every box (for a cycle), both emptied lazily of the painted ones.
+    struct Key(f32, usize);
+    impl Ord for Key {
+        fn cmp(&self, o: &Key) -> std::cmp::Ordering {
+            self.0.total_cmp(&o.0).then(self.1.cmp(&o.1))
+        }
+    }
+    impl PartialOrd for Key {
+        fn partial_cmp(&self, o: &Key) -> Option<std::cmp::Ordering> {
+            Some(self.cmp(o))
+        }
+    }
+    impl PartialEq for Key {
+        fn eq(&self, o: &Key) -> bool {
+            self.cmp(o).is_eq()
+        }
+    }
+    impl Eq for Key {}
+    let key = |i: usize| Key(far[i], i);
+    let mut all: std::collections::BinaryHeap<Key> = (0..n).map(key).collect();
+    let mut ready: std::collections::BinaryHeap<Key> = (0..n).filter(|&i| before[i] == 0).map(key).collect();
     let mut done = vec![false; n];
     let mut order = Vec::with_capacity(n);
-    for _ in 0..n {
-        let farthest = |ready: bool| (0..n).filter(|&i| !done[i] && (!ready || before[i] == 0)).max_by(|&a, &b| far[a].total_cmp(&far[b]));
-        let Some(i) = farthest(true).or_else(|| farthest(false)) else { break };
+    while order.len() < n {
+        let pick = |heap: &mut std::collections::BinaryHeap<Key>| {
+            while let Some(Key(_, i)) = heap.pop() {
+                if !done[i] {
+                    return Some(i);
+                }
+            }
+            None
+        };
+        let Some(i) = pick(&mut ready).or_else(|| pick(&mut all)) else { break };
         done[i] = true;
         order.push(i);
         for &j in &after[i] {
             before[j] = before[j].saturating_sub(1);
+            if before[j] == 0 && !done[j] {
+                ready.push(key(j));
+            }
         }
     }
     order

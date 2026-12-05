@@ -70,6 +70,7 @@ All aspects (with product)	すべてのアスペクト (製品を含む)
 All devices of page {} are in the schematic already	ページ {} のすべてのデバイスはすでに回路図にあります
 Ammeter	電流計
 Ammeter, reactive current	電流計 (無効電流)
+Ampere	アンペア
 Ampere-hour meter	アンペア時計
 An address expected instead of {}	{} ではなくアドレスが必要です
 An option cannot hide all pages	オプションですべてのページを非表示にすることはできません
@@ -79,6 +80,7 @@ Analysis	分析
 Another section here has this number	ここにある別のセクションがこの番号を使っています
 Antenna outlet	アンテナコンセント
 Anticlockwise	反時計回り
+Apparent power	皮相電力
 Apparent power (kVA)	皮相電力 (kVA)
 Applied directives	適用指令
 Approval date	承認日
@@ -104,6 +106,7 @@ Auxiliary function: main contact	補助機能: 主接点
 Auxiliary relay coil R (JIS)	補助リレーコイル R (JIS)
 B10d	B10d
 Ball valve	ボールバルブ
+Bar	バール
 Bare conductor	被覆除去した導体
 Bars needed	必要本数
 Basis	根拠
@@ -202,6 +205,7 @@ Capacitor	コンデンサー
 Capacitor, polarized	有極性コンデンサー
 Ceiling	天井
 Cell temperatures: {} °C (U max), {} °C (U mean), {} °C (U min)	セル温度：{} °C（U 最大）、{} °C（U 平均）、{} °C（U 最小）
+Centimetre	センチメートル
 Centre horizontally	左右中央揃え
 Centre vertically	上下中央揃え
 Centrifugal pump	遠心ポンプ
@@ -345,6 +349,8 @@ Creation date	作成日
 Cross-section of the motor circuit	モーター回路の断面積
 Cross-section {} carries {} A, less than the {} A of {}	断面積 {0} の許容電流は {1} A で、{3} の {2} A より小さくなっています
 Crossing on page {} does not fit its wires: it needs a wire in all four directions and no connection point there	ページ {} の交差がその接続線と合いません：4方向すべてに接続線が必要で、その位置に接続点があってはなりません
+Cubic metre per hour	立方メートル/時
+Cubic metre per second	立方メートル/秒
 Current capacity (A)	許容電流 (A)
 Current consumption	消費電流
 Current of the mains and delta contactor	主電磁接触器とデルタ電磁接触器の電流
@@ -380,6 +386,9 @@ Data sheet	データシート
 Date of the approval of the last revision	最終リビジョンの承認日
 Date of the last revision	最終リビジョンの日付
 Default {} ({})	既定値 {} ({})
+Degree	度
+Degree Celsius	セルシウス度
+Degree Fahrenheit	ファーレンハイト度
 Degree of protection	保護等級
 Delete projects	プロジェクトの削除
 Delivery date	納期
@@ -528,6 +537,7 @@ End of a suite, wall mounted	列盤の端、壁掛け型
 End plate	エンドカバー
 End sleeve	棒端子
 End treatment	端末処理
+Energy	エネルギー
 Energy limitation class	エネルギー制限クラス
 Engineered	設計済み
 Engineering unit	工学単位
@@ -677,6 +687,7 @@ Generic digital module 8 inputs / 8 outputs	汎用デジタルモジュール �
 Generic digital output module 16 channels	汎用デジタル出力モジュール 16 チャンネル
 Generic digital output module 8 channels	汎用デジタル出力モジュール 8 チャンネル
 Generic function	汎用機能
+Gram	グラム
 Graphics A4 portrait	図形 A4 縦
 Greenline	グリーンライン
 Ground floor	1 階
@@ -697,6 +708,7 @@ Heating (W)	ヒーター (W)
 Heating element	ヒーター素子
 Heating element three-phase	三相ヒーター素子
 Heating, ventilation and air conditioning	暖房、換気、空調
+Hertz	ヘルツ
 Higher-level product (-)	上位製品 (-)
 Higher-level product of the page	ページの上位製品
 Highest (°C)	最高 (°C)
@@ -725,6 +737,7 @@ Hose {}: different nominal sizes on its wires ({})	ホース {}: 電線ごとに
 Hose {}: length {} m shorter than its 3D route of {} m	ホース {}: 長さ {} m が 3D ルートの {} m より短くなっています
 Hose {}: pressure line {} connected to return / exhaust {}	ホース {}: 圧力ライン {} が戻り / 排気 {} に接続されています
 Hose {}: rated for {} bar, operating pressure {} bar	ホース {}: 定格 {} bar ですが、使用圧力は {} bar です
+Hour	時間
 Hour meter	稼働時間計
 House connection box	引込盤
 Housing colour	筐体の色
@@ -755,6 +768,7 @@ In engineering	設計中
 In production	製造中
 In the ceiling, along the walls	天井内、壁沿い
 In the floor, along the walls	床内、壁沿い
+Inch	インチ
 Incoming supply	受電
 Indicator lamp	表示灯
 Indicator lamp HL (GB)	表示灯 HL (GB)
@@ -797,6 +811,7 @@ Intermediate relay coil KA (GB)	補助リレーコイル KA (GB)
 Intermediate switch, manually operated	中間スイッチ (手動操作)
 Internal	内部
 Internal target	内部ターゲット
+International foot	フィート
 Interruption point '{}' has no counterpart	中断ポイント '{}' に対応する相手がありません
 Invalid bend {}	無効な曲げ {}
 Invalid configuration: {}	無効な構成: {}
@@ -812,14 +827,27 @@ Item	アイテム
 Item ID	アイテム ID
 Items	アイテム
 JIS (JIS C 0617)	JIS (JIS C 0617)
+Joule	ジュール
 Jumpers	ジャンパー
 Junction box	ジャンクションボックス
 Keep free	空けておく
+Kelvin	ケルビン
 Key switch NC	キースイッチ b接点
 Key switch NC, latching	キースイッチ b接点 (保持形)
 Key switch NO	キースイッチ a接点
 Key switch NO, latching	キースイッチ a接点 (保持形)
 Keywords	キーワード
+Kiloampere	キロアンペア
+Kilogram	キログラム
+Kilohertz	キロヘルツ
+Kilojoule	キロジュール
+Kilometre	キロメートル
+Kiloohm	キロオーム
+Kilopascal	キロパスカル
+Kilovolt	キロボルト
+Kilovolt-ampere	キロボルトアンペア
+Kilowatt	キロワット
+Kilowatt-hour	キロワット時
 LED	LED
 Labeling scheme (default: the scheme selected in the project)	ラベリングスキーム (既定: プロジェクトで選択されているスキーム)
 Lamp voltage	ランプ電圧
@@ -855,6 +883,8 @@ Limit switch NO (NFPA)	リミットスイッチ a接点 (NFPA)
 Line reactor	入力リアクトル
 Linear motor 3-phase	三相リニアモーター
 Literal braces	波かっこ (リテラル)
+Litre per minute	リットル/分
+Litre per second	リットル/秒
 Load calculation	負荷計算
 Loads and power supplies	負荷と電源
 Loads behind it: {}	下位の負荷: {}
@@ -914,6 +944,7 @@ Manufacturer's table	メーカーの表
 Manufacturing line (stations as levels)	製造ライン (ステーションを階層として)
 Marking (CSV)	マーキング (CSV)
 Marking (Excel)	マーキング (Excel)
+Mass	質量
 Mating faces	嵌合面
 Max. pressure (bar)	最大圧力 (bar)
 Maximum ambient temperature	最高周囲温度
@@ -935,15 +966,27 @@ Mechanical endurance (operating cycles)	機械的寿命 (開閉回数)
 Medium temperature range	媒体温度範囲
 Medium voltage	高圧
 Medium voltage switchgear	高圧開閉装置
+Megahertz	メガヘルツ
+Megaohm	メガオーム
+Megavolt-ampere	メガボルトアンペア
+Megawatt	メガワット
+Megawatt-hour	メガワット時
 Message levels	メッセージレベル
 Metal cable carrier	金属製ケーブル支持材
 Meter	メーター
 Meters, current transformers and drives in the main circuit	主回路の計測器、変流器、ドライブ
+Metre	メートル
+Milliampere	ミリアンペア
+Millibar	ミリバール
+Millimetre	ミリメートル
+Millisecond	ミリ秒
+Millivolt	ミリボルト
 Minimum ambient temperature	最低周囲温度
 Minimum bending radius	最小曲げ半径
 Minimum clearance	最小離隔距離
 Minimum conductor cross-section	最小導体断面積
 Minimum operating temperature	最低動作温度
+Minute	分
 Mirror contacts	ミラー接点
 Mirrored	反転
 Mission time	ミッションタイム
@@ -1087,6 +1130,7 @@ Number of switch positions	切替位置の数
 Number of symbols	シンボル数
 Numbers (1, 2, 3)	数字 (1、2、3)
 OK, Not OK or Not applicable	OK、不合格、該当なし
+Ohm	オーム
 Ohmmeter	抵抗計
 Oil resistant	耐油性
 One number per connection (shared by its wires)	接続ごとに 1 つの番号（その電線で共通）
@@ -1178,6 +1222,7 @@ PLC symbol table (CSV)	PLC シンボルテーブル (CSV)
 PLC symbol table for Siemens STEP 7 classic (SDF)	Siemens STEP 7 classic 用 PLC シンボルテーブル (SDF)
 PLC tag table for Siemens TIA Portal (Excel)	Siemens TIA Portal 用 PLC タグテーブル (Excel)
 PLC tags for Rockwell Studio 5000 (CSV)	Rockwell Studio 5000 用 PLC タグ (CSV)
+PLC variables for Phoenix Contact PLCnext Engineer (PLCopen XML)	Phoenix Contact PLCnext Engineer 用 PLC 変数 (PLCopen XML)
 PLC variables for Schneider Control Expert (XSY)	Schneider Control Expert 用 PLC 変数 (XSY)
 PLM	PLM
 PLM engineering BOM (JSON)	PLM 設計部品表 (JSON)
@@ -1221,6 +1266,7 @@ Part {} is {} in the PLM system (used by {})	部品 {} は PLM システムで {
 Partial	部分的
 Partition {}	仕切り板 {}
 Parts need power-loss data for the temperature-rise verification (IEC 61439-1, 10.10)	温度上昇の検証には部品の損失電力データが必要です (IEC 61439-1、10.10)
+Pascal	パスカル
 Passing NO contact, both directions	パッシング a接点 (両方向)
 Passing NO contact, on actuation	パッシング a接点 (動作時)
 Passing NO contact, on release	パッシング a接点 (復帰時)
@@ -1297,6 +1343,8 @@ Potential {} defined {} times	電位 {} が {} 回定義されています
 Potentials / Connectors	電位 / コネクター
 Potentials, interruption points	電位、中断ポイント
 Potentiometer	ポテンショメーター
+Pound	ポンド
+Pound per square inch	ポンド/平方インチ
 Power (kWp)	出力 (kWp)
 Power and control circuit on several pages: main switch, motor protection, three contactors with interlocks, on-delay timer, interruption points, potentials with wire colours, motor cable and cable reports.	複数ページにわたる主回路と制御回路：主開閉器、モータ保護、インターロック付きの3つの電磁接触器、オンディレイタイマ、中断点、線色付きの電位、モータケーブル、ケーブルレポート。
 Power circuit {}	動力回路 {}
@@ -1396,6 +1444,7 @@ Pyramid roof	方形屋根
 QR code	QR コード
 Qty	数量
 RCD {} mA	RCD {} mA
+Radian	ラジアン
 Radiation	放射線
 Rails, ducts and busbars	レール、ダクト、ブスバー
 Ramp-down time	減速時間
@@ -1453,6 +1502,7 @@ Residual current device 2-pole	漏電遮断器 2 極
 Residual current device 3-pole	漏電遮断器 3 極
 Residual current device 4-pole	漏電遮断器 4 極
 Residual current type	漏電電流タイプ
+Resistance	抵抗
 Response time	応答時間
 Return / exhaust line	戻り / 排気ライン
 Revision overview (changes)	リビジョン概要 (変更)
@@ -1515,6 +1565,7 @@ Scenario	シナリオ
 Scenario step	シナリオのステップ
 Schematic (multi-line)	回路図 (複線)
 Schematic A4 portrait	回路図 A4 縦
+Second	秒
 Second end only	第 2 端のみ
 Secondary voltage	二次電圧
 Segregation: {} run together with power conductors over {} mm	離隔: {} が動力導体と {} mm にわたって並走しています
@@ -1638,6 +1689,9 @@ Spare part	予備品
 Spare terminal	予備端子
 Speed	速度
 Spiral	らせん
+Square centimetre	平方センチメートル
+Square metre	平方メートル
+Square millimetre	平方ミリメートル
 Stainless steel	ステンレス鋼
 Stainless steel V4A	ステンレス鋼 V4A
 Star	スター
@@ -1697,6 +1751,7 @@ Supply network	系統接地方式
 Supply voltage	供給電圧
 Supply {} V / 50 Hz, TN-S	電源 {} V / 50 Hz、TN-S
 Surface (m²)	表面積 (m²)
+Surface area	表面積
 Surface-mounted	露出配線
 Surge protection type	サージ保護タイプ
 Surge protection where required	必要な箇所のサージ保護
@@ -1859,6 +1914,7 @@ Timer relay coil, off-delay	タイマーリレーコイル (オフディレー)
 Timer relay coil, on-delay	タイマーリレーコイル (オンディレー)
 Title blocks and report forms	表題欄とレポートフォーム
 To order	発注数
+Tonne	トン
 Total length (m)	全長 (m)
 Total length (mm)	全長 (mm)
 Total price	合計価格
@@ -1958,6 +2014,8 @@ Vibration	振動
 Vibration resistance	耐振動性
 View projects	プロジェクトの閲覧
 Violations	違反
+Volt	ボルト
+Volt-ampere	ボルトアンペア
 Voltage drop (V)	電圧降下 (V)
 Voltage protection level	電圧防護レベル
 Voltage range	電圧範囲
@@ -1970,6 +2028,8 @@ Wall {} is shorter than {} mm	壁 {} は {} mm より短いです
 Walls {} and {} cross	壁 {} と {} が交差しています
 Warranty until	保証期限
 Water	水
+Watt	ワット
+Watt-hour	ワット時
 Watt-hour meter	電力量計
 Watt-hour meter with maximum demand indicator	最大需要電力表示器付き電力量計
 Watt-hour meter with maximum demand recorder	最大需要電力記録器付き電力量計

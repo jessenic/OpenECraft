@@ -7,6 +7,7 @@ use crate::{Edz, EdzFile};
 use openecraft_core::symlib::ema;
 use openecraft_parts::portal::AttachmentKind;
 use openecraft_parts::Part;
+use std::collections::{HashMap, HashSet};
 use std::path::{Path, PathBuf};
 
 #[derive(Default)]
@@ -88,28 +89,58 @@ fn catalog_root(path: &Path) -> Option<&Path> {
     }
 }
 
+/// Whether `name` is one plain folder or file name: not empty, `.` or `..`, and no drive
+/// or root (on Windows `C:` replaces the whole path in `join`).
+fn plain(name: &str) -> bool {
+    matches!(Path::new(name).components().collect::<Vec<_>>().as_slice(), [std::path::Component::Normal(c)] if *c == name)
+}
+
+/// The names in the folders [`below`] looks through, each folder listed once: the
+/// references of a catalog lead through the same folders again and again, and on a slow
+/// file system (a network share, a mounted folder) every listing takes long.
+#[derive(Default)]
+struct Listings {
+    /// The names in a folder; `None` for one that cannot be listed.
+    names: HashMap<PathBuf, Option<Vec<String>>>,
+    /// How many folders were listed.
+    listed: usize,
+}
+
+impl Listings {
+    /// The entry of `dir` named `name`: of that very name, otherwise the first whose name
+    /// differs only in case. In a folder that cannot be listed, only that very name.
+    fn child(&mut self, dir: &Path, name: &str) -> Option<PathBuf> {
+        if !self.names.contains_key(dir) {
+            self.listed += 1;
+            let names = std::fs::read_dir(dir).ok().map(|d| d.flatten().filter_map(|e| e.file_name().into_string().ok()).collect());
+            self.names.insert(dir.to_path_buf(), names);
+        }
+        let Some(names) = &self.names[dir] else {
+            let exact = dir.join(name);
+            return exact.exists().then_some(exact);
+        };
+        let lower = name.to_lowercase();
+        let found = names.iter().find(|n| *n == name).or_else(|| names.iter().find(|n| n.to_lowercase() == lower))?;
+        Some(dir.join(found))
+    }
+}
+
 /// The file a reference (`$(MD_MACROS)\Vendor\Group\x.ema`) names below `dir`, its path
 /// compared without case; only files with one of the `extensions`. The folders that end
 /// `dir` and begin the reference are skipped (`Vendor/Group` for a catalog in
-/// `…/Vendor/Group`), so the file found is always below `dir`.
-fn below(dir: &Path, reference: &str, prefix: &str, extensions: &[&str]) -> Option<PathBuf> {
+/// `…/Vendor/Group`), so the file found is always below `dir`. The folders are listed
+/// through `listings`.
+fn below(dir: &Path, reference: &str, prefix: &str, extensions: &[&str], listings: &mut Listings) -> Option<PathBuf> {
     let normalized = reference.replace('\\', "/");
     let relative = normalized.get(..prefix.len()).filter(|p| p.eq_ignore_ascii_case(prefix)).map_or(normalized.as_str(), |_| &normalized[prefix.len()..]);
     let names: Vec<&str> = relative.split('/').collect();
-    if names.iter().any(|n| n.is_empty() || *n == "." || *n == "..") {
+    if !names.iter().all(|n| plain(n)) {
         return None;
     }
     let extension = Path::new(names.last()?).extension()?.to_str()?;
     if !extensions.iter().any(|e| e.eq_ignore_ascii_case(extension)) {
         return None;
     }
-    let child = |dir: &Path, name: &str| {
-        let exact = dir.join(name);
-        if exact.exists() {
-            return Some(exact);
-        }
-        std::fs::read_dir(dir).ok()?.flatten().map(|e| e.path()).find(|p| p.file_name().and_then(|n| n.to_str()).is_some_and(|n| n.eq_ignore_ascii_case(name)))
-    };
     let folders: Vec<&str> = dir
         .components()
         .filter_map(|c| match c {
@@ -120,7 +151,7 @@ fn below(dir: &Path, reference: &str, prefix: &str, extensions: &[&str]) -> Opti
     (0..names.len().min(folders.len() + 1))
         .rev()
         .filter(|&skip| folders[folders.len() - skip..].iter().zip(&names[..skip]).all(|(f, n)| f.eq_ignore_ascii_case(n)))
-        .find_map(|skip| names[skip..].iter().try_fold(dir.to_path_buf(), |at, name| child(&at, name)).filter(|p| p.is_file()))
+        .find_map(|skip| names[skip..].iter().try_fold(dir.to_path_buf(), |at, name| listings.child(&at, name)).filter(|p| p.is_file()))
 }
 
 /// Whether `path` ends with the lowercase path `relative`.
@@ -131,13 +162,13 @@ fn ends_with(path: &Path, relative: &str) -> bool {
 /// Adds the file a reference names [`below`] `dir` to `files`, unless one of them has its
 /// path already. A file of the same name elsewhere doesn't count: `A\x.ema` and
 /// `B\x.ema` are different macros.
-fn add_below(files: &mut Vec<PathBuf>, dir: &Path, reference: &str, prefix: &str, extensions: &[&str]) {
+fn add_below(files: &mut Vec<PathBuf>, dir: &Path, reference: &str, prefix: &str, extensions: &[&str], listings: &mut Listings) {
     let normalized = reference.replace('\\', "/").to_lowercase();
     let relative = normalized.strip_prefix(prefix).unwrap_or(&normalized);
     if files.iter().any(|p| ends_with(p, relative)) {
         return;
     }
-    if let Some(file) = below(dir, reference, prefix, extensions).filter(|f| !files.contains(f)) {
+    if let Some(file) = below(dir, reference, prefix, extensions, listings).filter(|f| !files.contains(f)) {
         files.push(file);
     }
 }
@@ -206,7 +237,27 @@ pub struct Article {
     catalog: Folder,
     pictures: Vec<(String, String)>,
     models: Vec<(String, String)>,
+    /// Macros read and decoded by [`Article::load`], the last used at the end: the parts
+    /// of a family that share one macro, loaded one number at a time, decode it once.
+    macros: std::cell::RefCell<Macros>,
 }
+
+/// The macros [`Article::load`] keeps and the symbol mappings they were decoded with.
+#[derive(Default)]
+struct Macros {
+    mappings: Vec<openecraft_core::symlib::UserSymbol>,
+    decoded: Vec<Macro>,
+}
+
+/// A macro file, the reference that named it (normalised as the identity of its
+/// symbols), its bytes and its decoded variants.
+type Macro = (PathBuf, String, Vec<u8>, Vec<openecraft_parts::Shared<serde_json::Value>>);
+/// Most macros [`Article::load`] keeps decoded between calls.
+const CACHED_MACROS: usize = 8;
+/// Most bytes of the macro files [`Article::load`] keeps between calls (the last one
+/// is always kept). The decoded variants are not counted: as JSON they can be several
+/// times larger, which [`CACHED_MACROS`] bounds.
+const CACHED_BYTES: usize = 16 * 1024 * 1024;
 
 impl Article {
     /// The parts of a parts XML file (`path`, `data`). Loose catalogs resolve companion
@@ -245,23 +296,33 @@ impl Article {
                         }
                     }
                 }
-                // A catalog of several folders names files in the folders below it.
+                // A catalog of several folders names files in the folders below it: each
+                // folder is listed once, each reference looked for once (the parts of a
+                // family share theirs).
+                let mut listings = Listings::default();
+                let key = |r: &str| r.replace('\\', "/").to_ascii_lowercase();
+                let mut seen = HashSet::new();
                 let macros = parts.iter().map(|p| p.eplan_macro.as_str()).chain(models.iter().map(|(_, r)| r.as_str()));
-                for reference in macros.filter(|r| !r.is_empty()) {
-                    add_below(&mut catalog.macros, parent, reference, "$(md_macros)/", &["ema"]);
+                for reference in macros.filter(|r| !r.is_empty() && seen.insert(key(r))) {
+                    add_below(&mut catalog.macros, parent, reference, "$(md_macros)/", &["ema"], &mut listings);
                 }
-                for (_, reference) in &pictures {
-                    add_below(&mut catalog.pictures, parent, reference, "$(md_img)/", &["png", "jpg", "jpeg"]);
+                let mut seen = HashSet::new();
+                for (_, reference) in pictures.iter().filter(|(_, r)| seen.insert(key(r))) {
+                    add_below(&mut catalog.pictures, parent, reference, "$(md_img)/", &["png", "jpg", "jpeg"], &mut listings);
                 }
             }
         }
-        let article = Article { path: path.to_path_buf(), parts, catalog, pictures, models };
+        let article = Article { path: path.to_path_buf(), parts, catalog, pictures, models, macros: Default::default() };
         // The macros and models are read later: one too large to read fails now.
         let macros = article.parts.iter().map(|p| p.eplan_macro.as_str()).filter(|m| !m.is_empty());
         let models = article.models.iter().filter(|(n, _)| article.parts.iter().any(|p| &p.number == n)).map(|(_, r)| r.as_str());
+        // Each file once: the parts of a family share their macro.
+        let mut checked = std::collections::HashSet::new();
         for reference in macros.chain(models) {
             if let Ok(file) = article.catalog.resolve(reference, path) {
-                readable(file)?;
+                if checked.insert(file) {
+                    readable(file)?;
+                }
             }
         }
         Ok(article)
@@ -269,6 +330,7 @@ impl Article {
 
     /// The parts `indices` of [`Article::parts`] (in this order, all parts of a number
     /// at once) with their pictures, 3D models and decoded macros, and their files.
+    /// The decoded macros are kept between calls with the same `mappings`.
     pub fn load(&self, indices: &[usize], mappings: &[openecraft_core::symlib::UserSymbol]) -> Result<Edz, String> {
         let (path, catalog) = (self.path.as_path(), &self.catalog);
         let mut parts: Vec<Part> = indices.iter().map(|&i| self.parts[i].clone()).collect();
@@ -292,7 +354,11 @@ impl Article {
                 Err(error) => part.eplan_variants.push(serde_json::json!({"source": reference, "error": error}).into()),
             }
         }
-        let mut cache = std::collections::BTreeMap::new();
+        let mut macros = self.macros.borrow_mut();
+        if macros.mappings != mappings {
+            *macros = Macros { mappings: mappings.to_vec(), decoded: Vec::new() };
+        }
+        let cache = &mut macros.decoded;
         for part in parts.iter_mut().filter(|p| !p.eplan_macro.is_empty()) {
             let source = match catalog.resolve(&part.eplan_macro, path) {
                 Ok(source) => source,
@@ -301,15 +367,25 @@ impl Article {
                     continue;
                 }
             };
-            if !cache.contains_key(source) {
-                let data = bytes(source)?;
-                let converted = match ema::decode_source(&text(&data), Some(&part.eplan_macro), mappings) {
-                    Ok(v) => v.iter().map(|v| openecraft_parts::Shared::new(serde_json::json!(v))).collect(),
-                    Err(e) => vec![serde_json::json!({"source":source,"error":e}).into()],
-                };
-                cache.insert(source, (data, converted));
+            let identity = part.eplan_macro.replace('\\', "/").to_lowercase();
+            match cache.iter().position(|m| m.0 == source && m.1 == identity) {
+                Some(i) => {
+                    let used = cache.remove(i);
+                    cache.push(used);
+                }
+                None => {
+                    let data = bytes(source)?;
+                    let converted = match ema::decode_source(&text(&data), Some(&part.eplan_macro), mappings) {
+                        Ok(v) => v.iter().map(|v| openecraft_parts::Shared::new(serde_json::json!(v))).collect(),
+                        Err(e) => vec![serde_json::json!({"source":source,"error":e}).into()],
+                    };
+                    cache.push((source.to_path_buf(), identity, data, converted));
+                    while cache.len() > 1 && (cache.len() > CACHED_MACROS || cache.iter().map(|m| m.2.len()).sum::<usize>() > CACHED_BYTES) {
+                        cache.remove(0);
+                    }
+                }
             }
-            let (data, variants) = &cache[source];
+            let (_, _, data, variants) = cache.last().expect("the macro just used");
             part.eplan_variants.clone_from(variants);
             part.mounting_data.rail = part.effective_rail_mount();
             files.push(EdzFile {

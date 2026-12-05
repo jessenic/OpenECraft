@@ -5,7 +5,7 @@ fn state_colours_reach_4_5_to_1_on_the_panel_background() {
     for dark in [false, true] {
         let bg = if dark { egui::Visuals::dark() } else { egui::Visuals::light() }.panel_fill;
         let c = colors(dark);
-        for (name, col) in [("error", c.error), ("warning", c.warning), ("ok", c.ok), ("lock", c.lock)] {
+        for (name, col) in [("error", c.error), ("warning", c.warning), ("ok", c.ok), ("lock", c.lock), ("snap", c.snap)] {
             let ratio = contrast(col, bg);
             assert!(ratio >= 4.5, "{name} on {} background: {ratio:.2}", if dark { "dark" } else { "light" });
         }

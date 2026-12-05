@@ -291,7 +291,7 @@ quadratischen Griff an diesem Ende ziehen: Nur dieses Ende bewegt sich, es verbi
 mit dem, worauf es abgelegt wird, und die Leitung bleibt rechtwinklig. Befehle:
 `move_items` (`keep_connections`), `move_wire_end`.
 
-Bearbeitungshilfen: Rastergrößen 1, 2, 4, 8 und 16 mm (Ansicht);
+Bearbeitungshilfen: *Bearbeiten › Objektfang* hat sechs Schalter (Endpunkt, Mittelpunkt, Schnittpunkt, Zentrum, Senkrecht, Tangente) und zeigt eine Markierung am gefangenen Punkt; Senkrecht und Tangente gehen vom letzten Punkt aus; Rastergrößen 1, 2, 4, 8 und 16 mm (Ansicht);
 Anschlusspunkte und Leitungsenden abseits dieses Rasters (importierte Zeichnungen,
 Geräteboxen beliebiger Größe) fügen unsichtbare Rasterlinien durch sie hinzu, sodass der
 Mauszeiger dort an ihnen fängt, wo sie näher sind als das Raster, Leitungen an solchen
@@ -301,7 +301,7 @@ Symbol, das platziert oder verschoben wird, fängt von seinen eigenen Anschlussp
 Autoverbinden sie
 verbindet; ein
 Koordinatenfeld in der Werkzeugleiste (`x y` absolut oder `@dx dy` relativ zum letzten
-Punkt, die Eingabetaste wirkt wie ein Klick des aktuellen Werkzeugs); *Start ›
+Punkt, `@Länge<Winkel` in Grad, die Eingabetaste wirkt wie ein Klick des aktuellen Werkzeugs); *Start ›
 Ausrichten* (Kanten oder Mitten), *Verteilen* (gleichmäßig, horizontal oder vertikal),
 *Auswahl verschieben um…* und *Mehrfach kopieren…* (n Kopien in festem Abstand, neue
 Kennzeichen und Klemmennummern);

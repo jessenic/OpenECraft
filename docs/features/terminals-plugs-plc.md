@@ -178,7 +178,8 @@ tools, the tag table of **Siemens TIA Portal** (Excel sheet *PLC Tags*), the tag
 import of **Rockwell Studio 5000** (aliases of the module channels), the symbol table
 of **Siemens STEP 7 classic** (SDF), a global variable list for **Beckhoff TwinCAT 3**
 (TcGVL, `AT %I*` / `AT %Q*`), variables for **Schneider Control Expert** (XSY, `EBOOL`
-with topological addresses), device comments for **Mitsubishi GX Works** (CSV, `X` / `Y`
+with topological addresses), variables for **Phoenix Contact PLCnext Engineer**
+(PLCopen XML, `%IX` / `%QX`), device comments for **Mitsubishi GX Works** (CSV, `X` / `Y`
 in octal) and IEC 61131-3 global variables (CODESYS); addresses
 used on several cards are reported.
 

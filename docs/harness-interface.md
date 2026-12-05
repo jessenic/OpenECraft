@@ -7,6 +7,7 @@ OpenECraft hands harnesses to manufacturing and to other tools in three ways:
 | KBL (VDA 4964) | `kbl` (one harness), `kbl_zip` (all) | The harness as KBL 2.4 SR-1 container |
 | Harness interface | `harness_json`, command `harness_data` | The complete harness data as JSON (format `openecraft.harness`) |
 | Wire processing list | `harness_processing` | One CSV row per wire for cutting, stripping and crimping machines |
+| Wire machine formats | `wire_komax`, `wire_schleuniger`, `wire_rittal` | The processing list as Komax CSV, Schleuniger XML and Rittal Wire Terminal CSV |
 | Bundle in 3D | `harness_gltf`, `harness_jt` | Segments as tubes of their bundle diameter, protections, fixings, connectors |
 
 All of them are exporters of the built-in plugin `project_exports`, so they are in
@@ -89,6 +90,25 @@ seals of both ends (fewest changeovers), longest wire first. Terminals and strip
 lengths come from the end treatment of the harness (`set_harness_end`, harness window
 › *End treatment of the connectors*); device ends without one get the ferrule of
 their cross-section when the panel layout uses ferrules.
+
+## Wire machine formats
+
+The same rows in the order of the processing list, with the column and element names
+commonly documented for these machines (the vendors publish no complete
+specification, so map them in the machine's import profile). Wire numbers repeat (a
+connection looped through several devices, harnesses that reuse numbers, wires without
+a number), so every row names its harness and both ends; the Komax and Schleuniger
+formats also give each row a unique name, its harness and number in the list
+(`-WH1-3`), and carry the wire number as the marking.
+
+| Exporter | Format | Columns |
+| --- | --- | --- |
+| `wire_komax` | CSV (`;`), first row the column names | `Nr;Wire;Harness;From;To;Color;CrossSection;Length;StripLeft;TerminalLeft;SealLeft;StripRight;TerminalRight;SealRight;Marking` |
+| `wire_schleuniger` | XML | `<WireProcessingList>` with a `<Wire Nr Name Harness From To Color CrossSection Length Marking>` per wire, holding `<Left Strip Terminal Seal/>` and `<Right Strip Terminal Seal/>` |
+| `wire_rittal` | CSV (`;`), first row the column names | `Nr;Wire;Color;CrossSection;Length;From;FerruleFrom;To;FerruleTo;Marking` |
+
+`Left` / `From` is the `from` end of the processing list, `Right` / `To` its `to` end;
+`Length` is the cut length in mm, `CrossSection` in mm².
 
 ## KBL
 

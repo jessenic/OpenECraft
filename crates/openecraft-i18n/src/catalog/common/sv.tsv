@@ -66,6 +66,7 @@ Catalog	Katalog
 Catalog id	Katalog-ID
 Category	Kategori
 Category, e.g. Motors	Kategori, t.ex. Motorer
+Centre point	Centrum
 Centred	Centrerad
 Certificates	Certifikat
 Change	Ändring
@@ -219,6 +220,7 @@ Fluid device	Fluidapparat
 Fluid device groups	Fluidapparatgrupper
 Fluid netlist	Fluidnätlista
 Format	Format
+Frequency	Frekvens
 Frequency converter	Frekvensomriktare
 From	Från
 Full page name	Fullständigt sidnamn
@@ -731,6 +733,7 @@ Undo	Ångra
 Unexpected argument: {}	Oväntat argument: {}
 Unit	Enhet
 Unknown column: {}	Okänd kolumn: {}
+Unknown command: {}	Okänt kommando: {}
 Unknown connector: {}	Okänd anslutning: {}
 Unknown device: {}	Okänd enhet: {}
 Unknown enclosure system: {}	Okänt kapslingssystem: {}

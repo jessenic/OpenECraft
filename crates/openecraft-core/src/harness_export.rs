@@ -171,6 +171,21 @@ type ProcessingRow = (f32, String, (String, String, String, String), f32, Vec<St
 /// The wire processing list: one row per wire for cutting, stripping and crimping
 /// machines, in processing order (cross-section, colour, terminals, longest first).
 pub fn processing_list(prj: &Project, an: &Analysis, tag: Option<&str>) -> Result<String, String> {
+    let mut out = PROCESSING_COLUMNS.join(";") + "\n";
+    for (i, row) in processing_rows(prj, an, tag)?.iter().enumerate() {
+        out.push_str(&(i + 1).to_string());
+        for f in row {
+            out.push(';');
+            out.push_str(&openecraft_parts::csv_escape(f));
+        }
+        out.push('\n');
+    }
+    Ok(out)
+}
+
+/// The fields of [`PROCESSING_COLUMNS`] after `sequence`, one row per wire in processing
+/// order; the wire machine formats ([`crate::wire_machines`]) are built on them.
+pub fn processing_rows(prj: &Project, an: &Analysis, tag: Option<&str>) -> Result<Vec<Vec<String>>, String> {
     let mut rows: Vec<ProcessingRow> = Vec::new();
     for h in selected(prj, tag)? {
         for w in harness::wires(prj, an, &h.tag) {
@@ -201,16 +216,7 @@ pub fn processing_list(prj: &Project, an: &Analysis, tag: Option<&str>) -> Resul
         }
     }
     rows.sort_by(|x, y| x.0.total_cmp(&y.0).then_with(|| natural_cmp(&x.1, &y.1)).then_with(|| x.2.cmp(&y.2)).then(y.3.total_cmp(&x.3)).then_with(|| natural_cmp(&x.4[1], &y.4[1])));
-    let mut out = PROCESSING_COLUMNS.join(";") + "\n";
-    for (i, row) in rows.iter().enumerate() {
-        out.push_str(&(i + 1).to_string());
-        for f in &row.4 {
-            out.push(';');
-            out.push_str(&openecraft_parts::csv_escape(f));
-        }
-        out.push('\n');
-    }
-    Ok(out)
+    Ok(rows.into_iter().map(|r| r.4).collect())
 }
 
 // ---------------------------------------------------------------------- 3D

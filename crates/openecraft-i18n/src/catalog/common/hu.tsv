@@ -66,6 +66,7 @@ Catalog	Katalógus
 Catalog id	Katalógusazonosító
 Category	Kategória
 Category, e.g. Motors	Kategória, pl. Motorok
+Centre point	Középpont
 Centred	Középre igazítva
 Certificates	Tanúsítványok
 Change	Változás
@@ -219,6 +220,7 @@ Fluid device	Fluidkészülék
 Fluid device groups	Fluid-készülékcsoportok
 Fluid netlist	Fluid-hálózatlista
 Format	Formátum
+Frequency	Frekvencia
 Frequency converter	Frekvenciaváltó
 From	Forrás
 Full page name	Teljes oldalnév
@@ -731,6 +733,7 @@ Undo	Visszavonás
 Unexpected argument: {}	Váratlan argumentum: {}
 Unit	Egység
 Unknown column: {}	Ismeretlen oszlop: {}
+Unknown command: {}	Ismeretlen parancs: {}
 Unknown connector: {}	Ismeretlen összekötő: {}
 Unknown device: {}	Ismeretlen készülék: {}
 Unknown enclosure system: {}	Ismeretlen szekrényrendszer: {}

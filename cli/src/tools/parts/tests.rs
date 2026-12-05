@@ -425,18 +425,20 @@ fn a_refusal_of_cloudflare_access_says_how_to_sign_in() {
     assert!(found["server_error"].as_str().unwrap_or_default().contains("parts_sign_in_access"), "{found}");
 }
 
+/// An EPLAN macro of one symbol.
+fn ema(name: &str) -> String {
+    format!(
+        r#"<EplanPxfRoot Name="{name}" Type="WindowMacro"><MacroVariant MacroFuncType="1" VariantId="0" ReferencePoint="0/0/0">
+        <ESymLib ID="0" Name="SPECIAL"/><O4><O26>
+        <O17 A1261="0" A1262="13" A1263="0" A1381="300" A1382="1" A1383="4" A185="1" A186="U1+"><S61x183 A1061="1"/><P11 P20405="INT" P20407="AI Standard Channel 1.Value"/></O17>
+        </O26></O4></MacroVariant></EplanPxfRoot>"#
+    )
+}
+
 /// A folder with an EPLAN parts XML of several parts, each with its macro (two share
 /// one): `known` (order number, manufacturer) is a part of a shipped catalog under
 /// another number, one number is listed twice.
 fn article(dir: &std::path::Path, known: (&str, &str)) -> std::path::PathBuf {
-    let ema = |name: &str| {
-        format!(
-            r#"<EplanPxfRoot Name="{name}" Type="WindowMacro"><MacroVariant MacroFuncType="1" VariantId="0" ReferencePoint="0/0/0">
-            <ESymLib ID="0" Name="SPECIAL"/><O4><O26>
-            <O17 A1261="0" A1262="13" A1263="0" A1381="300" A1382="1" A1383="4" A185="1" A186="U1+"><S61x183 A1061="1"/><P11 P20405="INT" P20407="AI Standard Channel 1.Value"/></O17>
-            </O26></O4></MacroVariant></EplanPxfRoot>"#
-        )
-    };
     for name in ["a", "b", "c"] {
         std::fs::write(dir.join(format!("{name}.ema")), ema(name)).unwrap();
     }
@@ -500,4 +502,28 @@ fn an_article_is_imported_in_pieces_as_it_was_at_once() {
     assert_eq!((&pieces["imported"], &pieces["merged"], &pieces["renamed"]), (&whole["imported"], &whole["merged"], &whole["renamed"]));
     assert_eq!(in_pieces, parts);
     assert_eq!(pieces_files, files);
+}
+
+#[test]
+fn a_catalog_of_many_small_parts_is_imported_with_few_requests() {
+    // A family of parts sharing one macro, as vendor catalogs list them.
+    let dir = temp_dir("parts-family");
+    // 100 kB: the macros of the family come to more than a piece of the parts.
+    std::fs::write(dir.join("family.ema"), ema("family") + &format!("<!--{}-->", "x".repeat(100_000))).unwrap();
+    let xml: String = (0..300)
+        .map(|i| format!(r#"<part P_ARTICLE_PARTNR="FAM.{i:03}" P_ARTICLE_ORDERNR="FAMILY-{i:03}" P_ARTICLE_MANUFACTURER="ACME" P_ARTICLE_GROUPSYMBOLMACRO="$(MD_MACROS)\family.ema"/>"#))
+        .collect();
+    let file = std::path::absolute(dir.join("Article_Data.xml")).unwrap();
+    std::fs::write(&file, format!(r#"<?xml version="1.0" encoding="utf-8"?><EplanPxfRoot><partsmanagement>{xml}</partsmanagement></EplanPxfRoot>"#)).unwrap();
+    let srv = server();
+    let mut s = session_with(&srv);
+    let article = openecraft_edz::folder::Article::new(&file, &std::fs::read(&file).unwrap()).unwrap();
+    let r = import_article(&mut s, article, PIECE).unwrap();
+    assert_eq!(r["imported"], 300);
+    let requests = srv.requests.borrow();
+    let count = |what: &str| requests.iter().filter(|r| r.contains(what)).count();
+    // One search for the server's copies, one upload of the parts, a file for each part.
+    assert_eq!((count("POST /search"), count("POST /import"), count("GET /parts")), (1, 1, 0), "{requests:?}");
+    assert_eq!(count("/attachments"), 300);
+    assert_eq!(requests.len(), 302);
 }

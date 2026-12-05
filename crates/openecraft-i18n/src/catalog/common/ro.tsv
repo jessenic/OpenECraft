@@ -66,6 +66,7 @@ Catalog	Catalog
 Catalog id	ID catalog
 Category	Categorie
 Category, e.g. Motors	Categorie, de ex. Motoare
+Centre point	Centru
 Centred	Centrat
 Certificates	Certificate
 Change	Modificare
@@ -219,6 +220,7 @@ Fluid device	Dispozitiv de fluid
 Fluid device groups	Grupuri de dispozitive de fluid
 Fluid netlist	Listă de rețele de fluid
 Format	Format
+Frequency	Frecvență
 Frequency converter	Convertizor de frecvență
 From	De la
 Full page name	Nume complet al paginii
@@ -731,6 +733,7 @@ Undo	Anulare acțiune
 Unexpected argument: {}	Argument neașteptat: {}
 Unit	Unitate
 Unknown column: {}	Coloană necunoscută: {}
+Unknown command: {}	Comandă necunoscută: {}
 Unknown connector: {}	Conector necunoscut: {}
 Unknown device: {}	Aparat necunoscut: {}
 Unknown enclosure system: {}	Sistem de carcase necunoscut: {}

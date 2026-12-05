@@ -64,6 +64,7 @@ Catalog	카탈로그
 Catalog id	카탈로그 ID
 Category	범주
 Category, e.g. Motors	범주, 예: 모터
+Centre point	중심
 Centred	가운데
 Certificates	인증서
 Change	변경
@@ -215,6 +216,7 @@ Fluid device	유체 장치
 Fluid device groups	유체 장치 그룹
 Fluid netlist	유체 네트 목록
 Format	형식
+Frequency	주파수
 Frequency converter	주파수 변환기
 From	시작
 Full page name	전체 페이지 이름
@@ -726,6 +728,7 @@ Undo	실행 취소
 Unexpected argument: {}	예기치 않은 인수: {}
 Unit	단위
 Unknown column: {}	알 수 없는 열: {}
+Unknown command: {}	알 수 없는 명령: {}
 Unknown connector: {}	알 수 없는 커넥터: {}
 Unknown device: {}	알 수 없는 장치: {}
 Unknown enclosure system: {}	알 수 없는 외함 시스템: {}

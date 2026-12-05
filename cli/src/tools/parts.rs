@@ -793,9 +793,14 @@ fn import(s: &mut Session, a: &Args) -> Result<Value, String> {
     import_package(s, openecraft_edz::read(&content)?)
 }
 
-/// What the parts and files of an import held in memory at once come to before they
-/// are uploaded (the JSON of the parts and the bytes of the files).
+/// What the JSON of the parts of an import held in memory at once comes to before they
+/// are uploaded (one request); their files may come to [`FILES_PER_PIECE`] times that.
 const PIECE: usize = openecraft_parts::api::IMPORT_BATCH;
+
+/// The bytes of the files held before an upload, in pieces of the parts' JSON: the
+/// files go one request each anyway, and a macro shared by a family of parts would
+/// otherwise send its parts a few at a time.
+const FILES_PER_PIECE: usize = 8;
 
 /// Part numbers asked for in one search for the server's copies of imported parts.
 const NUMBERS_PER_SEARCH: usize = 500;
@@ -884,11 +889,14 @@ fn import_parts(
         }
         matches.push(k);
     }
+    // The numbers of a family that share one macro one after the other: it is read and
+    // decoded once for them.
+    groups.sort_by_cached_key(|(_, indices)| parts[indices[0]].eplan_macro.to_lowercase());
     let numbers = |n: &str| renamed.iter().find(|(from, _)| from == n).map_or(n.to_string(), |(_, to)| to.clone());
     let mut result = openecraft_parts::api::ImportResult::default();
     let (mut attached, mut skipped) = (Vec::new(), Vec::new());
     // The JSON of the parts to upload (each part is serialized once) and their files.
-    let (mut pending, mut files, mut size): (Vec<Vec<u8>>, _, _) = (Vec::new(), Vec::new(), 0);
+    let (mut pending, mut files, mut size, mut file_size): (Vec<Vec<u8>>, _, _, _) = (Vec::new(), Vec::new(), 0, 0);
     let mut upload = |s: &mut Session, pending: Vec<Vec<u8>>, files: Vec<openecraft_edz::EdzFile>| -> Result<(), String> {
         // In batches below the server's limit: the models of an EDZ file make it large.
         for body in openecraft_parts::api::import_bodies(pending) {
@@ -926,11 +934,11 @@ fn import_parts(
             size += json.len();
             pending.push(json);
         }
-        size += edz.files.iter().map(|f| f.data.len()).sum::<usize>();
+        file_size += edz.files.iter().map(|f| f.data.len()).sum::<usize>();
         files.extend(edz.files);
-        if size >= piece {
+        if size >= piece || file_size >= piece.saturating_mul(FILES_PER_PIECE) {
             upload(s, std::mem::take(&mut pending), std::mem::take(&mut files))?;
-            size = 0;
+            (size, file_size) = (0, 0);
         }
     }
     files.extend(load(&[], &parts)?.files);

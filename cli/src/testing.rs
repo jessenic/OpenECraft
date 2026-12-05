@@ -27,6 +27,8 @@ pub struct FakeServer {
     /// Libraries by name (JSON text).
     pub libraries: Rc<RefCell<std::collections::BTreeMap<String, String>>>,
     pub registration: Rc<RefCell<Registration>>,
+    /// The requests made, as "METHOD /path" below the API prefix.
+    pub requests: Rc<RefCell<Vec<String>>>,
 }
 
 /// Attachment file: id, name and content.
@@ -72,6 +74,7 @@ impl Transport for FakeServer {
         let rest = req.url.strip_prefix(URL).ok_or("host not found")?;
         let (path, query) = rest.split_once('?').unwrap_or((rest, ""));
         let path = path.strip_prefix(API_PREFIX).ok_or("no API path")?;
+        self.requests.borrow_mut().push(format!("{:?} {path}", req.method));
         let authorized = req.headers.get("Authorization") == Some(format!("Bearer {TOKEN}").as_str());
         let write = !matches!(req.method, ehttp::Method::GET) && path != "/login" && path != "/search";
         if write && !authorized {

@@ -66,6 +66,7 @@ Catalog	Catálogo
 Catalog id	ID do catálogo
 Category	Categoria
 Category, e.g. Motors	Categoria, p. ex. Motores
+Centre point	Centro
 Centred	Centralizado
 Certificates	Certificados
 Change	Alteração
@@ -219,6 +220,7 @@ Fluid device	Dispositivo de fluido
 Fluid device groups	Grupos de dispositivos de fluido
 Fluid netlist	Lista de redes de fluido
 Format	Formato
+Frequency	Frequência
 Frequency converter	Inversor de frequência
 From	De
 Full page name	Nome completo da página
@@ -731,6 +733,7 @@ Undo	Desfazer
 Unexpected argument: {}	Argumento inesperado: {}
 Unit	Unidade
 Unknown column: {}	Coluna desconhecida: {}
+Unknown command: {}	Comando desconhecido: {}
 Unknown connector: {}	Conector desconhecido: {}
 Unknown device: {}	Dispositivo desconhecido: {}
 Unknown enclosure system: {}	Sistema de gabinete desconhecido: {}

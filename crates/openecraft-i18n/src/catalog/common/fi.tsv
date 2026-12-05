@@ -66,6 +66,7 @@ Catalog	Luettelo
 Catalog id	Luettelon ID
 Category	Luokka
 Category, e.g. Motors	Luokka, esim. Moottorit
+Centre point	Keskipiste
 Centred	Keskitetty
 Certificates	Sertifikaatit
 Change	Muutos
@@ -219,6 +220,7 @@ Fluid device	Fluidilaite
 Fluid device groups	Fluidilaiteryhmät
 Fluid netlist	Fluidiverkkoluettelo
 Format	Muoto
+Frequency	Taajuus
 Frequency converter	Taajuusmuuttaja
 From	Mistä
 Full page name	Sivun koko nimi
@@ -732,6 +734,7 @@ Unexpected argument: {}	Odottamaton argumentti: {}
 Unit	Yksikkö
 Unknown	Tuntematon
 Unknown column: {}	Tuntematon sarake: {}
+Unknown command: {}	Tuntematon komento: {}
 Unknown connector: {}	Tuntematon konnektori: {}
 Unknown device: {}	Tuntematon laite: {}
 Unknown enclosure system: {}	Tuntematon kotelojärjestelmä: {}
