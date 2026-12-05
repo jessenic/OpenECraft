@@ -11,6 +11,8 @@ pub(super) enum PaneRequest {
     Float(Pane),
     Close(Pane),
     Help(Pane),
+    /// A closed pane (the second) as a tab beside the pane.
+    AddNew(Pane, Pane),
     /// Beside its tabs: on the right (`Horizontal`) or below.
     Split(Pane, egui_tiles::LinearDir),
     /// Into a window of its own.
@@ -131,6 +133,23 @@ impl egui_tiles::Behavior<Pane> for Docked<'_> {
         let closable = self.host.is_some() || (pane != Pane::Page && (!pane.is_document() || self.documents > 1));
         let own_windows = self.app.own_windows;
         egui::Popup::menu(&r).show(|ui| {
+            // Closed panes as tabs beside this one, in the sections of View › Panes.
+            let groups = dock::closed_groups(tiles, |p| self.app.pane_shown(p));
+            if !groups.is_empty() {
+                ui.menu_button(tr("Add pane"), |ui| {
+                    for (title, panes) in groups {
+                        ui.menu_button(tr(title), |ui| {
+                            for p in panes {
+                                if ui.button(self.app.pane_title(p)).clicked() {
+                                    self.request = Some(PaneRequest::AddNew(pane, p));
+                                    ui.close();
+                                }
+                            }
+                        });
+                    }
+                });
+                ui.separator();
+            }
             if tabs.children.len() > 1 {
                 if icons::text_button(ui, Icon::SplitRight, tr("Split right")).on_hover_text(tr("Show the pane beside its tabs")).clicked() {
                     self.request = Some(PaneRequest::Split(pane, egui_tiles::LinearDir::Horizontal));
@@ -265,6 +284,15 @@ impl App {
             PaneRequest::Close(p) if host.is_some() => self.shell.windows.remove(p),
             PaneRequest::Close(p) => dock::close(&mut self.dock, p),
             PaneRequest::Help(p) => self.help_for(p),
+            PaneRequest::AddNew(p, new) => {
+                let tree = match host {
+                    None => Some(&mut self.dock),
+                    Some(id) => self.shell.windows.get_mut(id).map(|w| &mut w.tree),
+                };
+                if let Some(tree) = tree {
+                    dock::add_beside(tree, p, new);
+                }
+            }
             PaneRequest::Split(p, dir) => {
                 let tree = match host {
                     None => Some(&mut self.dock),

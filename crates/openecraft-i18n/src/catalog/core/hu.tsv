@@ -75,6 +75,7 @@ All devices of page {} are in the schematic already	A(z) {} oldal összes kész�
 All symbols of the library instead of those the project uses	A könyvtár összes szimbóluma a projekt által használtak helyett
 Ammeter	Árammérő
 Ammeter, reactive current	Árammérő, meddő áram
+Ampere	Amper
 Ampere-hour meter	Amperóra-számláló
 An address expected instead of {}	{} helyett cím várható
 An option cannot hide all pages	Egy opció nem rejtheti el az összes oldalt
@@ -84,6 +85,7 @@ Analysis	Analízis
 Another section here has this number	Egy másik szakasznak itt már ez a száma
 Antenna outlet	Antennaaljzat
 Anticlockwise	Balra forgás
+Apparent power	Látszólagos teljesítmény
 Apparent power (kVA)	Látszólagos teljesítmény (kVA)
 Applied directives	Alkalmazott irányelvek
 Approval date	Jóváhagyás dátuma
@@ -109,6 +111,7 @@ Auxiliary function: main contact	Segédfunkció: főérintkező
 Auxiliary relay coil R (JIS)	Segédrelé tekercse R (JIS)
 B10d	B10d
 Ball valve	Golyóscsap
+Bar	Bar
 Bare conductor	Csupaszított vezető
 Bars needed	Szükséges szálak
 Basis	Alap
@@ -211,6 +214,7 @@ Capacitor	Kondenzátor
 Capacitor, polarized	Kondenzátor, polarizált
 Ceiling	Mennyezet
 Cell temperatures: {} °C (U max), {} °C (U mean), {} °C (U min)	Cellahőmérsékletek: {} °C (U max.), {} °C (U átl.), {} °C (U min.)
+Centimetre	Centiméter
 Centre horizontally	Vízszintes középre igazítás
 Centre vertically	Függőleges középre igazítás
 Centrifugal pump	Centrifugálszivattyú
@@ -355,6 +359,8 @@ Creation date	Létrehozás dátuma
 Cross-section of the motor circuit	A motoráramkör keresztmetszete
 Cross-section {} carries {} A, less than the {} A of {}	A(z) {} keresztmetszet {} A-t visel el, kevesebbet, mint a(z) {} A ({})
 Crossing on page {} does not fit its wires: it needs a wire in all four directions and no connection point there	A(z) {}. lapon lévő kereszteződés nem illik a vezetékeihez: mind a négy irányban vezeték kell, és nem lehet ott csatlakozási pont
+Cubic metre per hour	Köbméter óránként
+Cubic metre per second	Köbméter másodpercenként
 Current capacity (A)	Áramterhelhetőség (A)
 Current consumption	Áramfelvétel
 Current of the mains and delta contactor	A hálózati és a delta mágneskapcsoló árama
@@ -390,6 +396,9 @@ Data sheet	Adatlap
 Date of the approval of the last revision	Az utolsó revízió jóváhagyásának dátuma
 Date of the last revision	Az utolsó revízió dátuma
 Default {} ({})	Alapértelmezés {} ({})
+Degree	Fok
+Degree Celsius	Celsius-fok
+Degree Fahrenheit	Fahrenheit-fok
 Degree of protection	Védettségi fokozat
 Delete projects	Projektek törlése
 Delivery date	Szállítási határidő
@@ -538,6 +547,7 @@ End of a suite, wall mounted	Sor vége, falra szerelt
 End plate	Zárófedél
 End sleeve	Kábelvéghüvely
 End treatment	Végkezelés
+Energy	Energia
 Energy limitation class	Energiakorlátozási osztály
 Engineered	Megtervezve
 Engineering unit	Fizikai egység
@@ -691,6 +701,7 @@ Generic digital module 8 inputs / 8 outputs	Általános digitális modul, 8 beme
 Generic digital output module 16 channels	Általános digitális kimeneti modul, 16 csatorna
 Generic digital output module 8 channels	Általános digitális kimeneti modul, 8 csatorna
 Generic function	Általános funkció
+Gram	Gramm
 Graphics A4 portrait	Grafika, A4 álló
 Greenline	Greenline
 Grid and system protection relay (voltage and frequency)	Hálózat- és rendszervédelmi relé (feszültség és frekvencia)
@@ -713,6 +724,7 @@ Heating (W)	Fűtés (W)
 Heating element	Fűtőelem
 Heating element three-phase	Háromfázisú fűtőelem
 Heating, ventilation and air conditioning	Fűtés, szellőzés és légkondicionálás
+Hertz	Hertz
 Higher-level product (-)	Felettes termék (-)
 Higher-level product of the page	Az oldal felettes terméke
 Highest (°C)	Legfeljebb (°C)
@@ -730,6 +742,7 @@ Horn / buzzer	Kürt / berregő
 Horn / buzzer HA (GB)	Kürt / zümmer HA (GB)
 Horn / buzzer HA (GOST)	Kürt / zümmer HA (GOST)
 Horn, buzzer, bell	Kürt, zümmer, csengő
+Horsepower	Lóerő (mechanikus)
 Hose	Tömlő
 Hose configuration	Tömlőkonfiguráció
 Hose defaults	Tömlő-alapértékek
@@ -741,6 +754,7 @@ Hose {}: different nominal sizes on its wires ({})	{} tömlő: különböző né
 Hose {}: length {} m shorter than its 3D route of {} m	{} tömlő: a(z) {} m hossz rövidebb a(z) {} m-es 3D nyomvonalánál
 Hose {}: pressure line {} connected to return / exhaust {}	{} tömlő: a(z) {} nyomóvezeték a(z) {} visszafolyóval / kipufogóval van összekötve
 Hose {}: rated for {} bar, operating pressure {} bar	{} tömlő: {} bar névleges nyomásra méretezve, üzemi nyomás {} bar
+Hour	Óra
 Hour meter	Üzemóra-számláló
 House connection box	Csatlakozószekrény
 Housing colour	Ház színe
@@ -771,6 +785,7 @@ In engineering	Tervezés alatt
 In production	Gyártás alatt
 In the ceiling, along the walls	A mennyezetben, a falak mentén
 In the floor, along the walls	A padlóban, a falak mentén
+Inch	Hüvelyk
 Incoming supply	Betáp
 Indicator lamp	Jelzőlámpa
 Indicator lamp HL (GB)	Jelzőlámpa HL (GB)
@@ -814,6 +829,7 @@ Intermediate relay coil KA (GB)	Segédrelé tekercse KA (GB)
 Intermediate switch, manually operated	Keresztkapcsoló, kézi működtetésű
 Internal	Belső
 Internal target	Belső cél
+International foot	Nemzetközi láb
 Interruption point '{}' has no counterpart	A(z) '{}' megszakítási pontnak nincs párja
 Invalid bend {}	Érvénytelen hajlítás: {}
 Invalid configuration: {}	Érvénytelen konfiguráció: {}
@@ -829,9 +845,11 @@ Item	Elem
 Item ID	Tételazonosító
 Items	Elemek
 JIS (JIS C 0617)	JIS (JIS C 0617)
+Joule	Joule
 Jumpers	Áthidalások
 Junction box	Kötődoboz
 Keep free	Szabadon tartás
+Kelvin	Kelvin
 Key switch NC	Kulcsos kapcsoló, nyitóérintkező
 Key switch NC, latching	Kulcsos kapcsoló, nyitóérintkező, reteszelő
 Key switch NO	Kulcsos kapcsoló, záróérintkező
@@ -840,6 +858,17 @@ Keywords	Kulcsszavak
 KiCad netlist (.net)	KiCad hálózati lista (.net)
 KiCad netlist of the devices and potentials (.net)	A készülékek és potenciálok KiCad hálózati listája (.net)
 KiCad symbol library (.kicad_sym)	KiCad szimbólumkönyvtár (.kicad_sym)
+Kiloampere	Kiloamper
+Kilogram	Kilogramm
+Kilohertz	Kilohertz
+Kilojoule	Kilojoule
+Kilometre	Kilométer
+Kiloohm	Kiloohm
+Kilopascal	Kilopascal
+Kilovolt	Kilovolt
+Kilovolt-ampere	Kilovoltamper
+Kilowatt	Kilowatt
+Kilowatt-hour	Kilowattóra
 LED	LED
 Labeling scheme (default: the scheme selected in the project)	Feliratozási séma (alapértelmezés: a projektben kiválasztott séma)
 Lamp voltage	Lámpafeszültség
@@ -875,6 +904,8 @@ Limit switch NO (NFPA)	Végálláskapcsoló, záróérintkező (NFPA)
 Line reactor	Hálózati fojtó
 Linear motor 3-phase	Lineáris motor, háromfázisú
 Literal braces	Kapcsos zárójelek (szó szerint)
+Litre per minute	Liter percenként
+Litre per second	Liter másodpercenként
 Load calculation	Terhelésszámítás
 Loads and power supplies	Fogyasztók és tápellátás
 Loads behind it: {}	Utána kapcsolt fogyasztók: {}
@@ -934,6 +965,7 @@ Manufacturer's table	Gyártói táblázat
 Manufacturing line (stations as levels)	Gyártósor (állomások mint szintek)
 Marking (CSV)	Feliratozás (CSV)
 Marking (Excel)	Feliratozás (Excel)
+Mass	Tömeg
 Mating faces	Csatlakozó felületek
 Max. pressure (bar)	Max. nyomás (bar)
 Maximum ambient temperature	Maximális környezeti hőmérséklet
@@ -955,15 +987,28 @@ Mechanical endurance (operating cycles)	Mechanikai élettartam (kapcsolási cikl
 Medium temperature range	Közeg hőmérséklet-tartománya
 Medium voltage	Középfeszültség
 Medium voltage switchgear	Középfeszültségű kapcsolóberendezés
+Megahertz	Megahertz
+Megaohm	Megaohm
+Megavolt-ampere	Megavoltamper
+Megawatt	Megawatt
+Megawatt-hour	Megawattóra
 Message levels	Üzenetszintek
 Metal cable carrier	Fém kábeltartó
 Meter	Fogyasztásmérő
 Meters, current transformers and drives in the main circuit	Mérőműszerek, áramváltók és hajtások a főáramkörben
+Metre	Méter
+Metric horsepower	Lóerő (metrikus)
+Milliampere	Milliamper
+Millibar	Millibar
+Millimetre	Milliméter
+Millisecond	Milliszekundum
+Millivolt	Millivolt
 Minimum ambient temperature	Minimális környezeti hőmérséklet
 Minimum bending radius	Minimális hajlítási sugár
 Minimum clearance	Minimális távolság
 Minimum conductor cross-section	Minimális vezető-keresztmetszet
 Minimum operating temperature	Minimális üzemi hőmérséklet
+Minute	Perc
 Mirror contacts	Tükörérintkezők
 Mirrored	Tükrözött
 Mission time	Használati idő
@@ -1114,6 +1159,7 @@ Number of switch positions	Kapcsolóállások száma
 Number of symbols	Szimbólumok száma
 Numbers (1, 2, 3)	Számok (1, 2, 3)
 OK, Not OK or Not applicable	OK, Nem OK vagy Nem alkalmazható
+Ohm	Ohm
 Ohmmeter	Ellenállásmérő
 Oil resistant	Olajálló
 One number per connection (shared by its wires)	Összeköttetésenként egy szám (közös a vezetékeinek)
@@ -1207,6 +1253,7 @@ PLC symbol table (CSV)	PLC-szimbólumtábla (CSV)
 PLC symbol table for Siemens STEP 7 classic (SDF)	PLC-szimbólumtábla a Siemens STEP 7 classic programhoz (SDF)
 PLC tag table for Siemens TIA Portal (Excel)	PLC-változótábla a Siemens TIA Portalhoz (Excel)
 PLC tags for Rockwell Studio 5000 (CSV)	PLC-tagek a Rockwell Studio 5000-hez (CSV)
+PLC variables for Phoenix Contact PLCnext Engineer (PLCopen XML)	PLC-változók a Phoenix Contact PLCnext Engineerhez (PLCopen XML)
 PLC variables for Schneider Control Expert (XSY)	PLC-változók a Schneider Control Experthez (XSY)
 PLM	PLM
 PLM engineering BOM (JSON)	PLM tervezési anyagjegyzék (JSON)
@@ -1251,6 +1298,7 @@ Part {} is {} in the PLM system (used by {})	A(z) {} alkatrész állapota a PLM-
 Partial	Részleges
 Partition {}	Válaszfal {}
 Parts need power-loss data for the temperature-rise verification (IEC 61439-1, 10.10)	A melegedés igazolásához az alkatrészeknek veszteségi teljesítmény adatokra van szükségük (IEC 61439-1, 10.10)
+Pascal	Pascal
 Passing NO contact, both directions	Impulzus-záróérintkező, mindkét irányban
 Passing NO contact, on actuation	Impulzus-záróérintkező, működtetéskor
 Passing NO contact, on release	Impulzus-záróérintkező, elengedéskor
@@ -1327,6 +1375,8 @@ Potential {} defined {} times	A(z) {} potenciál {}-szor van definiálva
 Potentials / Connectors	Potenciálok / csatlakozók
 Potentials, interruption points	Potenciálok, megszakítási pontok
 Potentiometer	Potenciométer
+Pound	Font
+Pound per square inch	Font per négyzethüvelyk
 Power (kWp)	Teljesítmény (kWp)
 Power and control circuit on several pages: main switch, motor protection, three contactors with interlocks, on-delay timer, interruption points, potentials with wire colours, motor cable and cable reports.	Fő- és vezérlőáramkör több oldalon: főkapcsoló, motorvédelem, három mágneskapcsoló reteszeléssel, meghúzáskésleltetett időrelé, megszakítási pontok, potenciálok érszínekkel, motorkábel és kábelkimutatások.
 Power circuit {}	Főáramkör {}
@@ -1427,6 +1477,7 @@ Pyramid roof	Sátortető
 QR code	QR-kód
 Qty	Menny.
 RCD {} mA	RCD {} mA
+Radian	Radián
 Radiation	Sugárzás
 Rails, ducts and busbars	Sínek, csatornák és gyűjtősínek
 Ramp-down time	Lefutási idő
@@ -1484,6 +1535,7 @@ Residual current device 2-pole	Áram-védőkapcsoló, 2 pólusú
 Residual current device 3-pole	Áram-védőkapcsoló, 3 pólusú
 Residual current device 4-pole	Áram-védőkapcsoló, 4 pólusú
 Residual current type	Hibaáram-típus
+Resistance	Ellenállás
 Response time	Reakcióidő
 Return / exhaust line	Visszafolyó / kipufogó vezeték
 Revision overview (changes)	Revízió-áttekintés (változások)
@@ -1547,6 +1599,7 @@ Scenario	Forgatókönyv
 Scenario step	Forgatókönyv lépése
 Schematic (multi-line)	Kapcsolási rajz (többvonalas)
 Schematic A4 portrait	Kapcsolási rajz, A4 álló
+Second	Másodperc
 Second end only	Csak a második vég
 Secondary voltage	Szekunder feszültség
 Segregation: {} run together with power conductors over {} mm	Elkülönítés: {} {} mm hosszon erősáramú vezetőkkel együtt halad
@@ -1670,6 +1723,9 @@ Spare part	Pótalkatrész
 Spare terminal	Tartalék sorkapocs
 Speed	Fordulatszám
 Spiral	Csigalépcső
+Square centimetre	Négyzetcentiméter
+Square metre	Négyzetméter
+Square millimetre	Négyzetmilliméter
 Stainless steel	Rozsdamentes acél
 Stainless steel V4A	Rozsdamentes acél V4A
 Star	Csillag
@@ -1729,6 +1785,7 @@ Supply network	Hálózattípus
 Supply voltage	Tápfeszültség
 Supply {} V / 50 Hz, TN-S	Betáplálás {} V / 50 Hz, TN-S
 Surface (m²)	Felület (m²)
+Surface area	Felület
 Surface-mounted	Falon kívüli
 Surge protection type	Túlfeszültség-védelem típusa
 Surge protection where required	Túlfeszültség-védelem, ahol előírt
@@ -1904,6 +1961,7 @@ Timer relay coil, off-delay	Időrelé tekercse, elengedéskésleltetett
 Timer relay coil, on-delay	Időrelé tekercse, meghúzáskésleltetett
 Title blocks and report forms	Szövegmezők és kimutatás-űrlapok
 To order	Rendelendő
+Tonne	Tonna
 Total length (m)	Teljes hossz (m)
 Total length (mm)	Teljes hossz (mm)
 Total price	Összár
@@ -2003,6 +2061,8 @@ Vibration	Rezgés
 Vibration resistance	Rezgésállóság
 View projects	Projektek megtekintése
 Violations	Megsértések
+Volt	Volt
+Volt-ampere	Voltamper
 Voltage drop (V)	Feszültségesés (V)
 Voltage protection level	Feszültségvédelmi szint
 Voltage range	Feszültségtartomány
@@ -2015,6 +2075,8 @@ Wall {} is shorter than {} mm	A(z) {}. fal rövidebb {} mm-nél
 Walls {} and {} cross	A(z) {}. és {}. fal keresztezi egymást
 Warranty until	Garancia lejárata
 Water	Víz
+Watt	Watt
+Watt-hour	Wattóra
 Watt-hour meter	Hatásosenergia-mérő
 Watt-hour meter with maximum demand indicator	Hatásosenergia-mérő maximumjelzővel
 Watt-hour meter with maximum demand recorder	Hatásosenergia-mérő maximumíróval

@@ -66,6 +66,7 @@ Catalog	Каталог
 Catalog id	Ідентифікатор каталогу
 Category	Категорія
 Category, e.g. Motors	Категорія, напр. Двигуни
+Centre point	Центр
 Centred	По центру
 Certificates	Сертифікати
 Change	Зміна
@@ -219,6 +220,7 @@ Fluid device	Гідропневматичний пристрій
 Fluid device groups	Групи гідропневматичних пристроїв
 Fluid netlist	Список гідропневматичних мереж
 Format	Формат
+Frequency	Частота
 Frequency converter	Перетворювач частоти
 From	Від
 Full page name	Повна назва сторінки
@@ -731,6 +733,7 @@ Undo	Скасувати
 Unexpected argument: {}	Неочікуваний аргумент: {}
 Unit	Одиниця
 Unknown column: {}	Невідомий стовпець: {}
+Unknown command: {}	Невідома команда: {}
 Unknown connector: {}	Невідомий конектор: {}
 Unknown device: {}	Невідомий пристрій: {}
 Unknown enclosure system: {}	Невідома система корпусів: {}

@@ -111,6 +111,7 @@ Add filter	필터 추가
 Add folder…	폴더 추가…
 Add group	그룹 추가
 Add missing parts of the example catalog	예제 카탈로그의 누락된 부품 추가
+Add pane	창 추가
 Add part…	부품 추가…
 Add profile for this connector	이 커넥터에 대한 프로필 추가
 Add rule	규칙 추가
@@ -461,6 +462,8 @@ Columns × rows	열 × 행
 Columns, filter, sort order and rows of the report pages	보고서 페이지의 열, 필터, 정렬 순서 및 행
 Columns: {}	열: {}
 Comma	쉼표
+Command line	명령줄
+Command…	명령…
 Comment #{} – {} {}	주석 #{} – {} {}
 Comment on the current page	현재 페이지에 주석
 Comments ({} open)	주석(미해결 {}개)
@@ -936,7 +939,6 @@ Freestanding PV array {}: {} modules, {} kWp	지상형 태양광 어레이 {}: �
 Freestanding PV arrays	지상형 태양광 어레이
 Freeze all routes	모든 경로 고정
 Freeze route	경로 고정
-Frequency	주파수
 From / to	시작 / 끝
 From a template file…	템플릿 파일에서…
 From row to row; 0: free of shade in winter	열에서 열까지; 0: 겨울에 그늘 없음
@@ -1508,7 +1510,7 @@ Node	노드
 None – draw it with the redline / greenline tools of the toolbar.	없음 – 도구 모음의 레드라인 / 그린라인 도구로 그리세요.
 None – editing a page or the project data locks it.	없음 – 페이지나 프로젝트 데이터를 편집하면 잠깁니다.
 Not a page template file: {}	페이지 템플릿 파일이 아님: {}
-Not a point: type x y or @dx dy	점이 아닙니다. x y 또는 @dx dy를 입력하세요
+Not a point: type x y, @dx dy or @length<angle	점이 아닙니다. x y, @dx dy 또는 @길이<각도를 입력하세요
 Not a symbol library: {}	심볼 라이브러리가 아님: {}
 Not changed, the lock was refused: {}. Your version is kept in the Project server pane.	잠금이 거부되어 변경되지 않음: {}. 내 버전은 프로젝트 서버 창에 보관됩니다.
 Not changed: {}	변경되지 않음: {}
@@ -2567,7 +2569,8 @@ Twin ferrules where two wires share a connection point	두 전선이 연결 지�
 Two fingers	두 손가락
 Two leaves, each hinged at its outer edge; devices on the door go with the leaf under their middle	두 날개, 각각 바깥쪽 가장자리에 경첩. 도어의 장치는 중심 아래의 날개와 함께 움직입니다
 Two wires must meet here at a right angle. With Auto-connect on, connection points facing its arms are wired to it.	여기에서 두 연결선이 직각으로 만나야 합니다. 자동 연결이 켜져 있으면 그 가지를 마주하는 접속점이 여기에 배선됩니다.
-Type a point and press Enter: x y in mm, or @dx dy relative to the last point; it acts like a click of the current tool	점을 입력하고 Enter 키를 누르세요: x y(mm) 또는 마지막 점 기준 상대 좌표 @dx dy. 현재 도구로 클릭한 것과 같이 동작합니다
+Type a command of the editor or of a plugin by its name or a short alias (l line, rec rectangle, sa save) in the status bar and press Enter	상태 표시줄에 편집기 또는 플러그인의 명령을 이름이나 짧은 별칭(l 선, rec 사각형, sa 저장)으로 입력하고 Enter 키를 누르세요
+Type a point and press Enter: x y in mm, @dx dy relative to the last point, or @length<angle (degrees); it acts like a click of the current tool	점을 입력하고 Enter 키를 누르세요: x y(mm), 마지막 점 기준 상대 좌표 @dx dy 또는 @길이<각도(도). 현재 도구로 클릭한 것과 같이 동작합니다
 U {} / {} / {} V, I {} A, {} kWp	U {} / {} / {} V, I {} A, {} kWp
 UI scale	UI 배율
 Understood	확인
@@ -2943,6 +2946,7 @@ x y	x y
 {} is in the schematic: cable {} from {}	{}은(는) 회로도에 있습니다: 케이블 {}, 시작점 {}
 {} is neither in the parts database nor on the parts server	{}은(는) 부품 데이터베이스와 부품 서버 어디에도 없습니다
 {} is not an enclosure: only enclosures can be dropped here	{}은(는) 외함이 아닙니다. 여기에는 외함만 놓을 수 있습니다
+{} is not available now	{}은(는) 지금 사용할 수 없습니다
 {} is not in the disk image	디스크 이미지에 {}이(가) 없습니다
 {} is not in the parts database yet: import it, then drag it here	{}이(가) 아직 부품 데이터베이스에 없습니다. 가져온 후 여기로 드래그하세요
 {} is set off by hand; the next click lets it go	{}이(가) 수동으로 꺼짐으로 설정되어 있습니다. 다음 클릭으로 해제됩니다

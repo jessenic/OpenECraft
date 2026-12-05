@@ -14,6 +14,7 @@ openecraft-i18n = { path = "../openecraft-i18n" }
 openecraft-fonts = { path = "../openecraft-fonts" }
 openecraft-jt = { path = "../openecraft-jt" }
 openecraft-xt = { path = "../openecraft-xt" }
+rstar = "0.12"
 miniz_oxide = "0.8"
 sha2 = "0.10"
 png = "0.18"

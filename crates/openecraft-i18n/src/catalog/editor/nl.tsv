@@ -112,6 +112,7 @@ Add filter	Filter toevoegen
 Add folder…	Map toevoegen…
 Add group	Groep toevoegen
 Add missing parts of the example catalog	Ontbrekende artikelen van de voorbeeldcatalogus toevoegen
+Add pane	Paneel toevoegen
 Add part…	Artikel toevoegen…
 Add profile for this connector	Profiel voor deze connector toevoegen
 Add rule	Regel toevoegen
@@ -469,6 +470,8 @@ Columns × rows	Kolommen × rijen
 Columns, filter, sort order and rows of the report pages	Kolommen, filter, sorteervolgorde en rijen van de rapportpagina's
 Columns: {}	Kolommen: {}
 Comma	Komma
+Command line	Opdrachtregel
+Command…	Opdracht…
 Comment #{} – {} {}	Opmerking #{} – {} {}
 Comment on the current page	Opmerking op de huidige pagina
 Comments ({} open)	Opmerkingen ({} open)
@@ -951,7 +954,6 @@ Freestanding PV array {}: {} modules, {} kWp	Vrijstaand PV-veld {}: {} modules, 
 Freestanding PV arrays	Vrijstaande PV-velden
 Freeze all routes	Alle routes bevriezen
 Freeze route	Route bevriezen
-Frequency	Frequentie
 From / to	Van / naar
 From a template file…	Uit een sjabloonbestand…
 From row to row; 0: free of shade in winter	Van rij tot rij; 0: schaduwvrij in de winter
@@ -1535,7 +1537,7 @@ Node	Knooppunt
 None – draw it with the redline / greenline tools of the toolbar.	Geen – teken ze met de redline- / greenline-gereedschappen van de werkbalk.
 None – editing a page or the project data locks it.	Geen – als je een pagina of de projectgegevens bewerkt, worden die vergrendeld.
 Not a page template file: {}	Geen paginasjabloonbestand: {}
-Not a point: type x y or @dx dy	Geen punt: typ x y of @dx dy
+Not a point: type x y, @dx dy or @length<angle	Geen punt: typ x y, @dx dy of @lengte<hoek
 Not a symbol library: {}	Geen symboolbibliotheek: {}
 Not changed, the lock was refused: {}. Your version is kept in the Project server pane.	Niet gewijzigd, de vergrendeling is geweigerd: {}. Je versie blijft bewaard in het deelvenster Projectserver.
 Not changed: {}	Niet gewijzigd: {}
@@ -2611,7 +2613,8 @@ Twin ferrules where two wires share a connection point	Dubbele adereindhulzen wa
 Two fingers	Twee vingers
 Two leaves, each hinged at its outer edge; devices on the door go with the leaf under their middle	Twee vleugels, elk aan de buitenrand scharnierend; apparaten op de deur gaan mee met de vleugel onder hun midden
 Two wires must meet here at a right angle. With Auto-connect on, connection points facing its arms are wired to it.	Hier moeten twee draden in een rechte hoek samenkomen. Met Auto-connect aan worden aansluitpunten tegenover zijn armen ermee verbonden.
-Type a point and press Enter: x y in mm, or @dx dy relative to the last point; it acts like a click of the current tool	Typ een punt en druk op Enter: x y in mm, of @dx dy ten opzichte van het laatste punt; dit werkt als een klik met het huidige gereedschap
+Type a command of the editor or of a plugin by its name or a short alias (l line, rec rectangle, sa save) in the status bar and press Enter	Typ in de statusbalk een opdracht van de editor of van een plug-in met de naam of een korte alias (l lijn, rec rechthoek, sa opslaan) en druk op Enter
+Type a point and press Enter: x y in mm, @dx dy relative to the last point, or @length<angle (degrees); it acts like a click of the current tool	Typ een punt en druk op Enter: x y in mm, @dx dy ten opzichte van het laatste punt of @lengte<hoek (graden); dit werkt als een klik met het huidige gereedschap
 U {} / {} / {} V, I {} A, {} kWp	U {} / {} / {} V, I {} A, {} kWp
 UI scale	Schaal van de interface
 Understood	Begrepen
@@ -2995,6 +2998,7 @@ x y	x y
 {} is in the schematic: cable {} from {}	{} staat in het schema: kabel {} van {}
 {} is neither in the parts database nor on the parts server	{} staat niet in de artikeldatabase en niet op de artikelserver
 {} is not an enclosure: only enclosures can be dropped here	{} is geen behuizing: hier kunnen alleen behuizingen worden neergezet
+{} is not available now	{} is nu niet beschikbaar
 {} is not in the disk image	{} staat niet in de schijfkopie
 {} is not in the parts database yet: import it, then drag it here	{} staat nog niet in de artikeldatabase: importeer het en sleep het dan hierheen
 {} is not made for wall mounting: place it on a mounting rail	{} is niet bedoeld voor wandmontage: plaats het op een rail

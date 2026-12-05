@@ -12,6 +12,8 @@ pub struct StateColors {
     pub warning: Color32,
     pub ok: Color32,
     pub lock: Color32,
+    /// Marker of the object snap the pointer is on.
+    pub snap: Color32,
 }
 
 /// The theme shown (set by the app every frame, read by the colour functions below).
@@ -39,6 +41,11 @@ pub fn lock() -> Color32 {
     colors(DARK.load(Ordering::Relaxed)).lock
 }
 
+/// Marker of the object snap the pointer is on.
+pub fn snap() -> Color32 {
+    colors(DARK.load(Ordering::Relaxed)).snap
+}
+
 /// The state colours for a light or a dark theme.
 pub fn colors(dark: bool) -> StateColors {
     if dark {
@@ -47,6 +54,7 @@ pub fn colors(dark: bool) -> StateColors {
             warning: Color32::from_rgb(235, 175, 60),
             ok: Color32::from_rgb(110, 200, 130),
             lock: Color32::from_rgb(235, 165, 70),
+            snap: Color32::from_rgb(90, 200, 235),
         }
     } else {
         StateColors {
@@ -54,6 +62,7 @@ pub fn colors(dark: bool) -> StateColors {
             warning: Color32::from_rgb(150, 95, 0),
             ok: Color32::from_rgb(30, 120, 55),
             lock: Color32::from_rgb(160, 90, 0),
+            snap: Color32::from_rgb(0, 105, 150),
         }
     }
 }

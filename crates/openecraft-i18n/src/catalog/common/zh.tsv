@@ -64,6 +64,7 @@ Catalog	目录
 Catalog id	目录 ID
 Category	类别
 Category, e.g. Motors	类别，例如电机
+Centre point	圆心
 Centred	居中
 Certificates	证书
 Change	更改
@@ -215,6 +216,7 @@ Fluid device	流体设备
 Fluid device groups	流体设备组
 Fluid netlist	流体网络表
 Format	格式
+Frequency	频率
 Frequency converter	变频器
 From	从
 Full page name	完整页名
@@ -726,6 +728,7 @@ Undo	撤销
 Unexpected argument: {}	意外的参数：{}
 Unit	单位
 Unknown column: {}	未知列：{}
+Unknown command: {}	未知命令：{}
 Unknown connector: {}	未知接口：{}
 Unknown device: {}	未知设备：{}
 Unknown enclosure system: {}	未知机柜系统：{}

@@ -743,6 +743,35 @@ fn window_from_the_right_selects_what_it_crosses() {
 }
 
 #[test]
+fn window_and_crossing_selection_edge_cases() {
+    let window = R::from_points(p(10.0, 10.0), p(50.0, 50.0));
+    // A window larger than the item contains it; an item larger than the window is only crossed.
+    let big = R::from_points(p(0.0, 0.0), p(100.0, 100.0));
+    assert!(!box_selects(window, false, big) && box_selects(window, true, big));
+    assert!(box_selects(big, false, window));
+    // An item touching the edge counts as crossed, and an item above the window is not.
+    let touching = R::from_points(p(50.0, 20.0), p(70.0, 30.0));
+    assert!(box_selects(window, true, touching) && !box_selects(window, false, touching));
+    let above = R::from_points(p(20.0, 0.0), p(30.0, 9.0));
+    assert!(!box_selects(window, true, above));
+
+    // Shift adds the window to the selection, otherwise it replaces it.
+    let mut prj = Project::default();
+    prj.pages[0].wires.push(Wire { id: 5, a: p(40.0, 60.0), b: p(60.0, 60.0), ..Default::default() });
+    prj.pages[0].wires.push(Wire { id: 6, a: p(40.0, 160.0), b: p(60.0, 160.0), ..Default::default() });
+    prj.fix_next_id();
+    let ctx = egui::Context::default();
+    let mut ed = Editor::default();
+    ready(&mut ed, &ctx, &mut prj);
+    drag(&mut ed, &ctx, &mut prj, 0, p(30.0, 40.0), p(70.0, 80.0));
+    assert_eq!(ed.selection, BTreeSet::from([5]));
+    drag(&mut ed, &ctx, &mut prj, 0, p(30.0, 140.0), p(70.0, 180.0));
+    assert_eq!(ed.selection, BTreeSet::from([6]));
+    drag_with(&mut ed, &ctx, &mut prj, 0, p(30.0, 40.0), p(70.0, 80.0), Modifiers::SHIFT);
+    assert_eq!(ed.selection, BTreeSet::from([5, 6]));
+}
+
+#[test]
 fn hints_name_the_device_and_the_users_keys() {
     let mut ed = Editor::default();
     ed.set_tool(Tool::Place("coil"));
@@ -1655,6 +1684,92 @@ fn devices_and_walls_are_dragged_on_an_installation_plan_page() {
     let (a, b) = (on_page(&prj, at), on_page(&prj, plant(&prj, [2000.0, 1500.0])));
     drag(&mut ed, &ctx, &mut prj, page, a, b);
     assert_eq!(socket_at(&prj), at);
+}
+
+#[test]
+fn object_snaps_pull_the_pointer_onto_points_of_the_drawing_when_on() {
+    let mut prj = Project::default();
+    prj.pages[0].wires.push(Wire { id: 1, a: p(10.3, 20.7), b: p(50.3, 20.7), ..Default::default() });
+    let mut ed = Editor::default();
+    let grid_point = ed.snap_pointer(&prj, 0, 1, p(30.9, 40.1), None);
+    assert_eq!(grid_point, p(32.0, 40.0), "off by default: the grid");
+    assert_eq!(ed.snap_found, None);
+    ed.snap_kinds = ed.snap_kinds.toggled(SnapKind::Endpoint).toggled(SnapKind::Midpoint);
+    assert_eq!(ed.snap_pointer(&prj, 0, 1, p(10.9, 21.1), None), p(10.3, 20.7));
+    assert_eq!(ed.snap_found.map(|s| s.kind), Some(SnapKind::Endpoint));
+    assert_eq!(ed.snap_pointer(&prj, 0, 1, p(30.0, 21.0), None), p(30.3, 20.7));
+    assert_eq!(ed.snap_found.map(|s| s.kind), Some(SnapKind::Midpoint));
+    assert_eq!(ed.snap_pointer(&prj, 0, 1, p(100.0, 100.0), None), p(100.0, 100.0), "nothing near: the grid");
+}
+
+/// Review of #429: a symbol being placed snaps from its connection points (they land on
+/// the grid and on the snap lines of wire ends); object snaps do not move its origin.
+#[test]
+fn object_snaps_leave_the_pin_snap_of_a_symbol_being_placed() {
+    let mut prj = Project::default();
+    prj.pages[0].wires.push(Wire { id: 1, a: p(10.3, 20.7), b: p(50.3, 20.7), ..Default::default() });
+    let mut ed = Editor::default();
+    let near_midpoint = p(30.0, 21.0);
+    let by_pins = ed.snap_pointer(&prj, 0, 1, near_midpoint, Some(("coil", true)));
+    ed.snap_kinds = SnapKinds::default().toggled(SnapKind::Midpoint).toggled(SnapKind::Endpoint).toggled(SnapKind::Intersection);
+    for placing in [Some(("coil", true)), Some(("coil", false)), Some(("no", true))] {
+        let off = { let mut plain = Editor::default(); plain.snap_pointer(&prj, 0, 1, near_midpoint, placing) };
+        assert_eq!(ed.snap_pointer(&prj, 0, 1, near_midpoint, placing), off, "{placing:?}");
+        assert_eq!(ed.snap_found, None, "no snap marker while placing");
+    }
+    assert_eq!(ed.snap_pointer(&prj, 0, 1, near_midpoint, Some(("coil", true))), by_pins);
+    assert_ne!(by_pins, p(30.3, 20.7), "the origin is not pulled onto the midpoint");
+    // Without a symbol the snap still applies.
+    assert_eq!(ed.snap_pointer(&prj, 0, 1, near_midpoint, None), p(30.3, 20.7));
+}
+
+/// Review of #429: an edit that is not committed yet keeps the analysis (the pointer is
+/// down or a field has the focus); hits still find the items where they are now.
+#[test]
+fn hits_follow_an_edit_not_committed_yet() {
+    let ctx = egui::Context::default();
+    let mut prj = Project::default();
+    prj.pages[0].wires.push(Wire { id: 1, a: p(10.0, 10.0), b: p(50.0, 10.0), ..Default::default() });
+    let idx = Index::build(&prj);
+    let an = Analysis::build(&prj);
+    let mut ed = Editor::default();
+    let run = |ed: &mut Editor, prj: &mut Project, events: Vec<Event>| {
+        let input = RawInput { screen_rect: Some(Rect::from_min_size(Pos2::ZERO, vec2(1200.0, 800.0))), events, ..Default::default() };
+        let mut out = ctx.run_ui(input, |ui| {
+            ed.ui(ui, prj, 0, &idx, &an);
+        });
+        out.textures_delta.clear();
+    };
+    run(&mut ed, &mut prj, vec![]);
+    assert_eq!(ed.hit(&prj, 0, p(30.0, 10.0)), Some(1));
+    // The pointer goes down; meanwhile the wire moves (as a field of the properties
+    // would move it) without a new analysis.
+    run(&mut ed, &mut prj, vec![Event::PointerMoved(pos2(1190.0, 790.0)), button(pos2(1190.0, 790.0), true)]);
+    prj.pages[0].wires[0].a = p(10.0, 80.0);
+    prj.pages[0].wires[0].b = p(50.0, 80.0);
+    run(&mut ed, &mut prj, vec![]);
+    assert_eq!(ed.hit(&prj, 0, p(30.0, 80.0)), Some(1), "found where it is now");
+    assert_eq!(ed.hit(&prj, 0, p(30.0, 10.0)), None, "not where it was");
+}
+
+#[test]
+fn hit_test_on_a_page_of_50000_objects_stays_under_1_ms() {
+    let mut prj = Project::default();
+    prj.pages[0].wires = (0..50_000u64).map(|i| {
+        let a = p((i % 250) as f32 * 8.0, (i / 250) as f32 * 8.0);
+        Wire { id: i + 1, a, b: a + p(4.0, 0.0), ..Default::default() }
+    }).collect();
+    let ed = Editor { index_analysis: Some(1), ..Default::default() };
+    assert_eq!(ed.hit(&prj, 0, p(2.0, 0.0)), Some(1));
+    let started = std::time::Instant::now();
+    let mut hits = 0;
+    for i in 0..1000u64 {
+        hits += ed.hit(&prj, 0, p((i % 250) as f32 * 8.0 + 2.0, (i / 250) as f32 * 8.0 + 0.2)).is_some() as usize;
+    }
+    let each = started.elapsed().as_secs_f64(); // 1000 hits: seconds in total are ms each
+    assert_eq!(hits, 1000);
+    let limit = if cfg!(debug_assertions) { 25.0 } else { 1.0 };
+    assert!(each < limit, "{each} ms per hit test");
 }
 
 #[test]

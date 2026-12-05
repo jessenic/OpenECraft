@@ -10,6 +10,36 @@ its GitHub release ([docs/releasing.md](docs/releasing.md)).
   the parts no longer make it send the parts a few at a time. Each folder of a catalog
   is listed once when looking for the macros and pictures of its parts, which makes an
   import from a network share or a mounted folder several times faster.
+- **Faster 3D view of large layouts:** both the processor and the graphics card draw
+  only the equipment in view, and a click searches only it for what it picks; zoomed out
+  on 10,000 boxes the processor drawing takes about 11 ms instead of 420 ms. Nothing
+  looks different.
+- **PLCnext export:** *File › Export* writes the PLC points as global variables of a
+  PLCopen XML file (IEC 61131-10) with their `%IX` / `%QX` addresses, which Phoenix
+  Contact PLCnext Engineer imports (exporter `plc_plcnext`); analog points have their
+  data type, an elementary one of PLCopen or else a derived type of that name.
+- **Object snaps and a spatial index per page:** *Edit > Object snap* snaps the pointer to
+  endpoints, midpoints, intersections, perpendicular feet, tangent points and centres of
+  wires, lines, polylines, circles, arcs and the connection points of symbols, with a marker
+  and the name of the snap at the pointer (perpendicular and tangent start from the last
+  point of the wire or graphic being drawn); a symbol being placed or a part dragged in
+  keeps the snap of its connection points and the grid. Selecting and snapping look only
+  at the items near the pointer through an R-tree of the page, so both stay under 1 ms on
+  a page of 50,000 objects.
+- **Command line (roadmap 1.17):** the status bar has a command line (Ctrl+Shift+K or
+  Home › Find › Command line). Type the name of any command of the editor or of a plugin
+  (`save_as`, `zoom in`, `align_items`) or a short alias (`l` line, `rec` rectangle, `c` circle, `m` move, `sa`
+  save, `u` undo, and more) or a word of its title in your language, and press Enter;
+  the best match is shown while you type, Esc clears. Typed points of the status bar
+  also take a length and an angle: `@50<30` is 50 mm from the last point at 30 degrees,
+  counter-clockwise from the right. Window selection (drag from left to right: items
+  inside) and crossing selection (from right to left: items touched) were already in the
+  page editor and are covered by more tests. Still open: dynamic input at the cursor.
+- **Arrow keys in the ribbon:** with the key tips on (Alt or F10), the left and right
+  arrow keys move through every ribbon tab, wrapping around at the ends.
+- **Add pane in the pane menu:** the three-dot menu of a pane lists the closed panes
+  (tools, navigators, Insert center, properties, layout panes), by area as in
+  *View › Panes*, and adds the one picked as a tab beside the pane.
 
 ## [0.1.5] - 2026-12-04
 

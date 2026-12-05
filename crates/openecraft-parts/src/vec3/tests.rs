@@ -319,3 +319,69 @@ fn polylines_are_split_along_their_length() {
     let (head, tail) = split_at(&path, 30.0);
     assert_eq!((head, tail), (path.to_vec(), vec![[10.0, 10.0, 0.0]]));
 }
+
+/// The order of the greedy pick over all pairs that `paint_order` had before it used heaps.
+fn paint_order_reference(boxes: &[(V3, V3)], eye: V3) -> Vec<usize> {
+    let n = boxes.len();
+    let mut after: Vec<Vec<usize>> = vec![Vec::new(); n];
+    let mut before = vec![0usize; n];
+    for i in 0..n {
+        for j in i + 1..n {
+            match (may_hide(&boxes[i], &boxes[j], eye), may_hide(&boxes[j], &boxes[i], eye)) {
+                (true, false) => {
+                    after[j].push(i);
+                    before[i] += 1;
+                }
+                (false, true) => {
+                    after[i].push(j);
+                    before[j] += 1;
+                }
+                _ => {}
+            }
+        }
+    }
+    let far: Vec<f32> = boxes
+        .iter()
+        .map(|b| {
+            let c = [0, 1, 2].map(|k| (b.0[k] + b.1[k]) / 2.0);
+            dot(sub(c, eye), sub(c, eye))
+        })
+        .collect();
+    let mut done = vec![false; n];
+    let mut order = Vec::with_capacity(n);
+    for _ in 0..n {
+        let farthest = |ready: bool| (0..n).filter(|&i| !done[i] && (!ready || before[i] == 0)).max_by(|&a, &b| far[a].total_cmp(&far[b]));
+        let Some(i) = farthest(true).or_else(|| farthest(false)) else { break };
+        done[i] = true;
+        order.push(i);
+        for &j in &after[i] {
+            before[j] = before[j].saturating_sub(1);
+        }
+    }
+    order
+}
+
+#[test]
+fn paint_order_equals_the_greedy_pick_over_all_pairs() {
+    let mut seed = 12345u64;
+    let mut rnd = move |m: f32| {
+        seed = seed.wrapping_mul(6364136223846793005).wrapping_add(1442695040888963407);
+        (seed >> 40) as f32 / (1u64 << 24) as f32 * m
+    };
+    for round in 0..200 {
+        // Few distinct sizes and positions: ties, overlaps and cycles occur.
+        let n = 2 + round % 40;
+        let boxes: Vec<(V3, V3)> = (0..n)
+            .map(|_| {
+                let lo = [0, 1, 2].map(|_| (rnd(8.0) as i32 * 10) as f32);
+                (lo, [0, 1, 2].map(|k| lo[k] + 5.0 + (rnd(3.0) as i32 * 10) as f32))
+            })
+            .collect();
+        let eye = [rnd(120.0) - 20.0, rnd(120.0) - 20.0, rnd(120.0) - 20.0];
+        let order = paint_order(&boxes, eye);
+        assert_eq!(order, paint_order_reference(&boxes, eye), "round {round}");
+        let mut sorted = order.clone();
+        sorted.sort();
+        assert_eq!(sorted, (0..n).collect::<Vec<_>>());
+    }
+}

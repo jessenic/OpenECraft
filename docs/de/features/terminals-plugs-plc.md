@@ -206,7 +206,8 @@ die Variablentabelle von **Siemens TIA Portal** (Excel-Blatt *PLC Tags*), der
 Tag-Import von **Rockwell Studio 5000** (Aliase der Modulkanäle), die Symboltabelle
 von **Siemens STEP 7 classic** (SDF), eine globale Variablenliste für **Beckhoff TwinCAT 3**
 (TcGVL, `AT %I*` / `AT %Q*`), Variablen für **Schneider Control Expert** (XSY, `EBOOL`
-mit topologischen Adressen), Operandenkommentare für **Mitsubishi GX Works** (CSV, `X` /
+mit topologischen Adressen), Variablen für **Phoenix Contact PLCnext Engineer**
+(PLCopen XML, `%IX` / `%QX`), Operandenkommentare für **Mitsubishi GX Works** (CSV, `X` /
 `Y`
 oktal) und globale Variablen nach IEC 61131-3 (CODESYS); Adressen,
 die auf mehreren Karten verwendet werden, werden gemeldet.

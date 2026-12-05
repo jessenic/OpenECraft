@@ -66,6 +66,7 @@ Catalog	Katalog
 Catalog id	Identyfikator katalogu
 Category	Kategoria
 Category, e.g. Motors	Kategoria, np. Silniki
+Centre point	Środek
 Centred	Wyśrodkowane
 Certificates	Certyfikaty
 Change	Zmiana
@@ -219,6 +220,7 @@ Fluid device	Urządzenie płynowe
 Fluid device groups	Grupy urządzeń płynowych
 Fluid netlist	Lista sieci płynowych
 Format	Format
+Frequency	Częstotliwość
 Frequency converter	Przemiennik częstotliwości
 From	Od
 Full page name	Pełna nazwa strony
@@ -731,6 +733,7 @@ Undo	Cofnij
 Unexpected argument: {}	Nieoczekiwany argument: {}
 Unit	Jednostka
 Unknown column: {}	Nieznana kolumna: {}
+Unknown command: {}	Nieznane polecenie: {}
 Unknown connector: {}	Nieznany konektor: {}
 Unknown device: {}	Nieznane urządzenie: {}
 Unknown enclosure system: {}	Nieznany system obudów: {}

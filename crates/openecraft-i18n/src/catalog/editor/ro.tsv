@@ -112,6 +112,7 @@ Add filter	Adăugare filtru
 Add folder…	Adăugare folder…
 Add group	Adăugare grup
 Add missing parts of the example catalog	Adăugare articole lipsă din catalogul exemplu
+Add pane	Adăugare panou
 Add part…	Adăugare articol…
 Add profile for this connector	Adăugare profil pentru acest conector
 Add rule	Adăugare regulă
@@ -469,6 +470,8 @@ Columns × rows	Coloane × rânduri
 Columns, filter, sort order and rows of the report pages	Coloanele, filtrul, ordinea de sortare și rândurile paginilor de raport
 Columns: {}	Coloane: {}
 Comma	Virgulă
+Command line	Linie de comandă
+Command…	Comandă…
 Comment #{} – {} {}	Comentariul #{} – {} {}
 Comment on the current page	Comentariu pe pagina curentă
 Comments ({} open)	Comentarii ({} deschise)
@@ -951,7 +954,6 @@ Freestanding PV array {}: {} modules, {} kWp	Câmp PV la sol {}: {} module, {} k
 Freestanding PV arrays	Câmpuri PV la sol
 Freeze all routes	Fixare toate traseele
 Freeze route	Fixare traseu
-Frequency	Frecvență
 From / to	De la / la
 From a template file…	Dintr-un fișier șablon…
 From row to row; 0: free of shade in winter	De la rând la rând; 0: fără umbrire iarna
@@ -1535,7 +1537,7 @@ Node	Nod
 None – draw it with the redline / greenline tools of the toolbar.	Niciuna – desenați-le cu instrumentele redline / greenline din bara de instrumente.
 None – editing a page or the project data locks it.	Niciuna – editarea unei pagini sau a datelor proiectului le blochează.
 Not a page template file: {}	Nu este un fișier de șabloane de pagină: {}
-Not a point: type x y or @dx dy	Nu este un punct: introduceți x y sau @dx dy
+Not a point: type x y, @dx dy or @length<angle	Nu este un punct: introduceți x y, @dx dy sau @lungime<unghi
 Not a symbol library: {}	Nu este o bibliotecă de simboluri: {}
 Not changed, the lock was refused: {}. Your version is kept in the Project server pane.	Nemodificat, blocarea a fost refuzată: {}. Versiunea dvs. este păstrată în panoul Server de proiecte.
 Not changed: {}	Nemodificat: {}
@@ -2611,7 +2613,8 @@ Twin ferrules where two wires share a connection point	Manșoane duble unde dou�
 Two fingers	Două degete
 Two leaves, each hinged at its outer edge; devices on the door go with the leaf under their middle	Două canaturi, fiecare cu balamale pe marginea exterioară; aparatele de pe ușă merg cu canatul de sub mijlocul lor
 Two wires must meet here at a right angle. With Auto-connect on, connection points facing its arms are wired to it.	Aici trebuie să se întâlnească două fire în unghi drept. Cu conectarea automată activă, punctele de conexiune aflate în fața brațelor sale sunt cablate la el.
-Type a point and press Enter: x y in mm, or @dx dy relative to the last point; it acts like a click of the current tool	Introduceți un punct și apăsați Enter: x y în mm sau @dx dy relativ la ultimul punct; acționează ca un clic al instrumentului curent
+Type a command of the editor or of a plugin by its name or a short alias (l line, rec rectangle, sa save) in the status bar and press Enter	Introduceți în bara de stare o comandă a editorului sau a unui plugin după nume sau după un alias scurt (l linie, rec dreptunghi, sa salvare) și apăsați Enter
+Type a point and press Enter: x y in mm, @dx dy relative to the last point, or @length<angle (degrees); it acts like a click of the current tool	Introduceți un punct și apăsați Enter: x y în mm, @dx dy relativ la ultimul punct sau @lungime<unghi (grade); acționează ca un clic al instrumentului curent
 U {} / {} / {} V, I {} A, {} kWp	U {} / {} / {} V, I {} A, {} kWp
 UI scale	Scara interfeței
 Understood	Am înțeles
@@ -2995,6 +2998,7 @@ x y	x y
 {} is in the schematic: cable {} from {}	{} este în schemă: cablul {} de la {}
 {} is neither in the parts database nor on the parts server	{} nu se află nici în baza de date de articole, nici pe serverul de articole
 {} is not an enclosure: only enclosures can be dropped here	{} nu este o carcasă: aici se pot plasa doar carcase
+{} is not available now	{} nu este disponibil acum
 {} is not in the disk image	{} nu este în imaginea de disc
 {} is not in the parts database yet: import it, then drag it here	{} nu este încă în baza de date a pieselor: importați-l, apoi trageți-l aici
 {} is not made for wall mounting: place it on a mounting rail	{} nu este destinat montajului pe perete: așezați-l pe o șină

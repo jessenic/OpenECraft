@@ -75,6 +75,20 @@ fn typed_points() {
     assert_eq!(parse_point("@8 -4", Some(p(40.0, 80.0))), Some(p(48.0, 76.0)));
     assert_eq!(parse_point("@8 -4", None), None);
     assert_eq!(parse_point("12.5;3", None), Some(p(12.5, 3.0)));
+    let near = |a: Option<P>, b: P| a.is_some_and(|a| (a.x - b.x).abs() < 1e-3 && (a.y - b.y).abs() < 1e-3);
+    assert!(near(parse_point("@10<0", Some(p(5.0, 5.0))), p(15.0, 5.0)));
+    assert!(near(parse_point("@10<90", Some(p(5.0, 5.0))), p(5.0, -5.0)));
+    assert!(near(parse_point("20<180", None), p(-20.0, 0.0)));
+    assert_eq!(parse_point("@10<x", Some(p(0.0, 0.0))), None);
+    assert_eq!(parse_point("@10<30", None), None);
     assert_eq!(parse_point("12", None), None);
     assert_eq!(parse_point("a b", None), None);
+    // Review of #428: `nan` and `inf` parse as numbers but give no point (a NaN point
+    // would be saved as null and the project could not be read again).
+    assert_eq!(parse_point("inf<0", None), None);
+    assert_eq!(parse_point("@nan<30", Some(p(0.0, 0.0))), None);
+    assert_eq!(parse_point("10<inf", None), None);
+    assert_eq!(parse_point("nan 1", None), None);
+    assert_eq!(parse_point("@1 infinity", Some(p(0.0, 0.0))), None);
+    assert_eq!(parse_point("@1e38 0", Some(p(f32::MAX, 0.0))), None, "an overflow too");
 }

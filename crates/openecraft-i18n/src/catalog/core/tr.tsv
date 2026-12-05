@@ -75,6 +75,7 @@ All devices of page {} are in the schematic already	{} sayfasının tüm cihazla
 All symbols of the library instead of those the project uses	Projenin kullandıkları yerine kütüphanenin tüm sembolleri
 Ammeter	Ampermetre
 Ammeter, reactive current	Ampermetre, reaktif akım
+Ampere	Amper
 Ampere-hour meter	Amper-saat sayacı
 An address expected instead of {}	{} yerine bir adres bekleniyor
 An option cannot hide all pages	Bir seçenek tüm sayfaları gizleyemez
@@ -84,6 +85,7 @@ Analysis	Analiz
 Another section here has this number	Buradaki başka bir bölüm bu numaraya sahip
 Antenna outlet	Anten prizi
 Anticlockwise	Sola dönüş
+Apparent power	Görünür güç
 Apparent power (kVA)	Görünür güç (kVA)
 Applied directives	Uygulanan direktifler
 Approval date	Onay tarihi
@@ -109,6 +111,7 @@ Auxiliary function: main contact	Yardımcı fonksiyon: ana kontak
 Auxiliary relay coil R (JIS)	Yardımcı röle bobini R (JIS)
 B10d	B10d
 Ball valve	Küresel vana
+Bar	Bar
 Bare conductor	Çıplak iletken
 Bars needed	Gereken çubuk
 Basis	Dayanak
@@ -211,6 +214,7 @@ Capacitor	Kondansatör
 Capacitor, polarized	Kondansatör, polarize
 Ceiling	Tavan
 Cell temperatures: {} °C (U max), {} °C (U mean), {} °C (U min)	Hücre sıcaklıkları: {} °C (U maks.), {} °C (U ort.), {} °C (U min.)
+Centimetre	Santimetre
 Centre horizontally	Yatay ortala
 Centre vertically	Dikey ortala
 Centrifugal pump	Santrifüj pompa
@@ -355,6 +359,8 @@ Creation date	Oluşturma tarihi
 Cross-section of the motor circuit	Motor devresinin kesiti
 Cross-section {} carries {} A, less than the {} A of {}	{} kesiti {} A taşıyor, {} A gerektiren {} için yetersiz
 Crossing on page {} does not fit its wires: it needs a wire in all four directions and no connection point there	Sayfa {} üzerindeki kesişme tellerine uymuyor: dört yönde de tel gerekir ve orada bağlantı noktası olmamalı
+Cubic metre per hour	Saatte metreküp
+Cubic metre per second	Saniyede metreküp
 Current capacity (A)	Akım taşıma kapasitesi (A)
 Current consumption	Akım tüketimi
 Current of the mains and delta contactor	Şebeke ve üçgen kontaktörünün akımı
@@ -390,6 +396,9 @@ Data sheet	Veri sayfası
 Date of the approval of the last revision	Son revizyonun onay tarihi
 Date of the last revision	Son revizyonun tarihi
 Default {} ({})	Varsayılan {} ({})
+Degree	Derece
+Degree Celsius	Santigrat derece
+Degree Fahrenheit	Fahrenheit derece
 Degree of protection	Koruma derecesi
 Delete projects	Projeleri sil
 Delivery date	Teslim tarihi
@@ -538,6 +547,7 @@ End of a suite, wall mounted	Dizinin sonu, duvara monte
 End plate	Uç kapağı
 End sleeve	Kablo yüksüğü
 End treatment	Uç işlemi
+Energy	Enerji
 Energy limitation class	Enerji sınırlama sınıfı
 Engineered	Projelendirildi
 Engineering unit	Fiziksel birim
@@ -691,6 +701,7 @@ Generic digital module 8 inputs / 8 outputs	Genel dijital modül 8 giriş / 8 ç
 Generic digital output module 16 channels	Genel dijital çıkış modülü 16 kanal
 Generic digital output module 8 channels	Genel dijital çıkış modülü 8 kanal
 Generic function	Genel fonksiyon
+Gram	Gram
 Graphics A4 portrait	Grafik A4 dikey
 Greenline	Greenline
 Grid and system protection relay (voltage and frequency)	Şebeke ve tesis koruma rölesi (gerilim ve frekans)
@@ -713,6 +724,7 @@ Heating (W)	Isıtma (W)
 Heating element	Isıtıcı eleman
 Heating element three-phase	Üç fazlı ısıtıcı eleman
 Heating, ventilation and air conditioning	Isıtma, havalandırma ve iklimlendirme
+Hertz	Hertz
 Higher-level product (-)	Üst düzey ürün (-)
 Higher-level product of the page	Sayfanın üst düzey ürünü
 Highest (°C)	En yüksek (°C)
@@ -730,6 +742,7 @@ Horn / buzzer	Korna / buzzer
 Horn / buzzer HA (GB)	Korna / buzzer HA (GB)
 Horn / buzzer HA (GOST)	Korna / buzzer HA (GOST)
 Horn, buzzer, bell	Korna, buzzer, zil
+Horsepower	Beygir gücü (mekanik)
 Hose	Hortum
 Hose configuration	Hortum yapılandırması
 Hose defaults	Hortum varsayılanları
@@ -741,6 +754,7 @@ Hose {}: different nominal sizes on its wires ({})	Hortum {}: tellerinde farklı
 Hose {}: length {} m shorter than its 3D route of {} m	Hortum {}: {} m uzunluk, {} m'lik 3D güzergâhından kısa
 Hose {}: pressure line {} connected to return / exhaust {}	Hortum {}: basınç hattı {}, dönüş / egzoz {} ile bağlı
 Hose {}: rated for {} bar, operating pressure {} bar	Hortum {}: {} bar için derecelendirilmiş, çalışma basıncı {} bar
+Hour	Saat
 Hour meter	Çalışma saati sayacı
 House connection box	Bina bağlantı kutusu
 Housing colour	Gövde rengi
@@ -771,6 +785,7 @@ In engineering	Projelendiriliyor
 In production	Üretimde
 In the ceiling, along the walls	Tavanda, duvarlar boyunca
 In the floor, along the walls	Zeminde, duvarlar boyunca
+Inch	İnç
 Incoming supply	Besleme girişi
 Indicator lamp	Sinyal lambası
 Indicator lamp HL (GB)	Sinyal lambası HL (GB)
@@ -814,6 +829,7 @@ Intermediate relay coil KA (GB)	Ara röle bobini KA (GB)
 Intermediate switch, manually operated	Ara anahtar, el ile kumandalı
 Internal	Dahili
 Internal target	Dahili hedef
+International foot	Uluslararası fit
 Interruption point '{}' has no counterpart	Kesinti noktası '{}' için karşılık yok
 Invalid bend {}	Geçersiz büküm {}
 Invalid configuration: {}	Geçersiz yapılandırma: {}
@@ -829,9 +845,11 @@ Item	Öğe
 Item ID	Öğe kimliği
 Items	Öğeler
 JIS (JIS C 0617)	JIS (JIS C 0617)
+Joule	Joule
 Jumpers	Köprüler
 Junction box	Buat
 Keep free	Boş tut
+Kelvin	Kelvin
 Key switch NC	Anahtarlı şalter NK
 Key switch NC, latching	Anahtarlı şalter NK, kalıcı
 Key switch NO	Anahtarlı şalter NA
@@ -840,6 +858,17 @@ Keywords	Anahtar sözcükler
 KiCad netlist (.net)	KiCad net listesi (.net)
 KiCad netlist of the devices and potentials (.net)	Cihazların ve potansiyellerin KiCad net listesi (.net)
 KiCad symbol library (.kicad_sym)	KiCad sembol kütüphanesi (.kicad_sym)
+Kiloampere	Kiloamper
+Kilogram	Kilogram
+Kilohertz	Kilohertz
+Kilojoule	Kilojoule
+Kilometre	Kilometre
+Kiloohm	Kiloohm
+Kilopascal	Kilopaskal
+Kilovolt	Kilovolt
+Kilovolt-ampere	Kilovolt-amper
+Kilowatt	Kilovat
+Kilowatt-hour	Kilovatsaat
 LED	LED
 Labeling scheme (default: the scheme selected in the project)	Etiketleme şeması (varsayılan: projede seçili şema)
 Lamp voltage	Lamba gerilimi
@@ -875,6 +904,8 @@ Limit switch NO (NFPA)	Limit şalteri NA (NFPA)
 Line reactor	Şebeke reaktörü
 Linear motor 3-phase	Lineer motor 3 fazlı
 Literal braces	Süslü parantezler (değişmez)
+Litre per minute	Dakikada litre
+Litre per second	Saniyede litre
 Load calculation	Yük hesabı
 Loads and power supplies	Yükler ve güç kaynakları
 Loads behind it: {}	Arkasındaki yükler: {}
@@ -934,6 +965,7 @@ Manufacturer's table	Üretici tablosu
 Manufacturing line (stations as levels)	Üretim hattı (seviye olarak istasyonlar)
 Marking (CSV)	Etiketleme (CSV)
 Marking (Excel)	Etiketleme (Excel)
+Mass	Kütle
 Mating faces	Eşleşme yüzleri
 Max. pressure (bar)	Maks. basınç (bar)
 Maximum ambient temperature	Maksimum ortam sıcaklığı
@@ -955,15 +987,28 @@ Mechanical endurance (operating cycles)	Mekanik ömür (anahtarlama çevrimi)
 Medium temperature range	Akışkan sıcaklığı aralığı
 Medium voltage	Orta gerilim
 Medium voltage switchgear	Orta gerilim şalt tesisi
+Megahertz	Megahertz
+Megaohm	Megaohm
+Megavolt-ampere	Megavolt-amper
+Megawatt	Megavat
+Megawatt-hour	Megavatsaat
 Message levels	Mesaj seviyeleri
 Metal cable carrier	Metal kablo taşıyıcı
 Meter	Sayaç
 Meters, current transformers and drives in the main circuit	Ana akım devresindeki ölçü aletleri, akım trafoları ve sürücüler
+Metre	Metre
+Metric horsepower	Beygir gücü (metrik)
+Milliampere	Miliamper
+Millibar	Milibar
+Millimetre	Milimetre
+Millisecond	Milisaniye
+Millivolt	Milivolt
 Minimum ambient temperature	Minimum ortam sıcaklığı
 Minimum bending radius	Minimum bükülme yarıçapı
 Minimum clearance	Minimum mesafe
 Minimum conductor cross-section	Minimum iletken kesiti
 Minimum operating temperature	Minimum çalışma sıcaklığı
+Minute	Dakika
 Mirror contacts	Ayna kontaklar
 Mirrored	Yansıtılmış
 Mission time	Görev süresi
@@ -1114,6 +1159,7 @@ Number of switch positions	Şalter konumu sayısı
 Number of symbols	Sembol sayısı
 Numbers (1, 2, 3)	Sayılar (1, 2, 3)
 OK, Not OK or Not applicable	OK, Not OK veya Uygulanamaz
+Ohm	Ohm
 Ohmmeter	Ohmmetre
 Oil resistant	Yağa dayanıklı
 One number per connection (shared by its wires)	Bağlantı başına bir numara (tellerinde ortak)
@@ -1207,6 +1253,7 @@ PLC symbol table (CSV)	PLC sembol tablosu (CSV)
 PLC symbol table for Siemens STEP 7 classic (SDF)	Siemens STEP 7 classic için PLC sembol tablosu (SDF)
 PLC tag table for Siemens TIA Portal (Excel)	Siemens TIA Portal için PLC etiket tablosu (Excel)
 PLC tags for Rockwell Studio 5000 (CSV)	Rockwell Studio 5000 için PLC etiketleri (CSV)
+PLC variables for Phoenix Contact PLCnext Engineer (PLCopen XML)	Phoenix Contact PLCnext Engineer için PLC değişkenleri (PLCopen XML)
 PLC variables for Schneider Control Expert (XSY)	Schneider Control Expert için PLC değişkenleri (XSY)
 PLM	PLM
 PLM engineering BOM (JSON)	PLM mühendislik malzeme listesi (JSON)
@@ -1251,6 +1298,7 @@ Part {} is {} in the PLM system (used by {})	{0} parçası PLM sisteminde {1} du
 Partial	Kısmi
 Partition {}	Bölme {}
 Parts need power-loss data for the temperature-rise verification (IEC 61439-1, 10.10)	Parçalar sıcaklık artışı doğrulaması için güç kaybı verisine ihtiyaç duyar (IEC 61439-1, 10.10)
+Pascal	Paskal
 Passing NO contact, both directions	Darbeli NA kontak, her iki yönde
 Passing NO contact, on actuation	Darbeli NA kontak, çalıştırmada
 Passing NO contact, on release	Darbeli NA kontak, bırakmada
@@ -1327,6 +1375,8 @@ Potential {} defined {} times	Potansiyel {} {} kez tanımlandı
 Potentials / Connectors	Potansiyeller / Konnektörler
 Potentials, interruption points	Potansiyeller, kesme noktaları
 Potentiometer	Potansiyometre
+Pound	Libre
+Pound per square inch	İnç kare başına libre
 Power (kWp)	Güç (kWp)
 Power and control circuit on several pages: main switch, motor protection, three contactors with interlocks, on-delay timer, interruption points, potentials with wire colours, motor cable and cable reports.	Birkaç sayfada güç ve kumanda devresi: ana şalter, motor koruma, kilitlemeli üç kontaktör, çekmede gecikmeli zaman rölesi, kesinti noktaları, kablo renkli potansiyeller, motor kablosu ve kablo raporları.
 Power circuit {}	Güç devresi {}
@@ -1427,6 +1477,7 @@ Pyramid roof	Piramit çatı
 QR code	QR kodu
 Qty	Miktar
 RCD {} mA	RCD {} mA
+Radian	Radyan
 Radiation	Radyasyon
 Rails, ducts and busbars	Raylar, kanallar ve baralar
 Ramp-down time	Yavaşlama süresi
@@ -1484,6 +1535,7 @@ Residual current device 2-pole	Kaçak akım koruma cihazı 2 kutuplu
 Residual current device 3-pole	Kaçak akım koruma cihazı 3 kutuplu
 Residual current device 4-pole	Kaçak akım koruma cihazı 4 kutuplu
 Residual current type	Kaçak akım tipi
+Resistance	Direnç
 Response time	Tepki süresi
 Return / exhaust line	Dönüş / egzoz hattı
 Revision overview (changes)	Revizyon genel bakışı (değişiklikler)
@@ -1547,6 +1599,7 @@ Scenario	Senaryo
 Scenario step	Senaryo adımı
 Schematic (multi-line)	Şema (çok hatlı)
 Schematic A4 portrait	Şema A4 dikey
+Second	Saniye
 Second end only	Yalnızca ikinci uç
 Secondary voltage	Sekonder gerilim
 Segregation: {} run together with power conductors over {} mm	Ayırma: {}, {} mm boyunca güç iletkenleriyle birlikte geçiyor
@@ -1669,6 +1722,9 @@ Spare part	Yedek parça
 Spare terminal	Yedek klemens
 Speed	Hız
 Spiral	Döner
+Square centimetre	Santimetrekare
+Square metre	Metrekare
+Square millimetre	Milimetrekare
 Stainless steel	Paslanmaz çelik
 Stainless steel V4A	Paslanmaz çelik V4A
 Star	Yıldız
@@ -1728,6 +1784,7 @@ Supply network	Şebeke tipi
 Supply voltage	Besleme gerilimi
 Supply {} V / 50 Hz, TN-S	Besleme {} V / 50 Hz, TN-S
 Surface (m²)	Yüzey (m²)
+Surface area	Yüzey alanı
 Surface-mounted	Sıva üstü
 Surge protection type	Aşırı gerilim koruma tipi
 Surge protection where required	Gerekli yerlerde aşırı gerilim koruması
@@ -1903,6 +1960,7 @@ Timer relay coil, off-delay	Zaman rölesi bobini, düşmede gecikmeli
 Timer relay coil, on-delay	Zaman rölesi bobini, çekmede gecikmeli
 Title blocks and report forms	Antetler ve rapor formları
 To order	Sipariş edilecek
+Tonne	Ton
 Total length (m)	Toplam uzunluk (m)
 Total length (mm)	Toplam uzunluk (mm)
 Total price	Toplam fiyat
@@ -2002,6 +2060,8 @@ Vibration	Titreşim
 Vibration resistance	Titreşim dayanımı
 View projects	Projeleri görüntüle
 Violations	İhlaller
+Volt	Volt
+Volt-ampere	Volt-amper
 Voltage drop (V)	Gerilim düşümü (V)
 Voltage protection level	Gerilim koruma seviyesi
 Voltage range	Gerilim aralığı
@@ -2014,6 +2074,8 @@ Wall {} is shorter than {} mm	Duvar {}, {} mm'den kısa
 Walls {} and {} cross	{} ve {} duvarları kesişiyor
 Warranty until	Garanti bitişi
 Water	Su
+Watt	Vat
+Watt-hour	Vatsaat
 Watt-hour meter	Aktif enerji sayacı
 Watt-hour meter with maximum demand indicator	Maksimum talep göstergeli aktif enerji sayacı
 Watt-hour meter with maximum demand recorder	Maksimum talep kaydedicili aktif enerji sayacı

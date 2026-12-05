@@ -75,6 +75,7 @@ All devices of page {} are in the schematic already	Všechny přístroje stránk
 All symbols of the library instead of those the project uses	Všechny symboly knihovny místo těch, které projekt používá
 Ammeter	Ampérmetr
 Ammeter, reactive current	Ampérmetr, jalový proud
+Ampere	Ampér
 Ampere-hour meter	Elektroměr ampérhodin
 An address expected instead of {}	Místo {} se očekává adresa
 An option cannot hide all pages	Volba nemůže skrýt všechny stránky
@@ -84,6 +85,7 @@ Analysis	Analýza
 Another section here has this number	Jiný oddíl zde už má toto číslo
 Antenna outlet	Anténní zásuvka
 Anticlockwise	Chod vlevo
+Apparent power	Zdánlivý výkon
 Apparent power (kVA)	Zdánlivý výkon (kVA)
 Applied directives	Použité směrnice
 Approval date	Datum schválení
@@ -109,6 +111,7 @@ Auxiliary function: main contact	Pomocná funkce: hlavní kontakt
 Auxiliary relay coil R (JIS)	Cívka pomocného relé R (JIS)
 B10d	B10d
 Ball valve	Kulový kohout
+Bar	Bar
 Bare conductor	Odizolovaný vodič
 Bars needed	Potřebné tyče
 Basis	Základ
@@ -211,6 +214,7 @@ Capacitor	Kondenzátor
 Capacitor, polarized	Kondenzátor, polarizovaný
 Ceiling	Strop
 Cell temperatures: {} °C (U max), {} °C (U mean), {} °C (U min)	Teploty článků: {} °C (U max), {} °C (U stř.), {} °C (U min)
+Centimetre	Centimetr
 Centre horizontally	Zarovnat vodorovně na střed
 Centre vertically	Zarovnat svisle na střed
 Centrifugal pump	Odstředivé čerpadlo
@@ -355,6 +359,8 @@ Creation date	Datum vytvoření
 Cross-section of the motor circuit	Průřez obvodu motoru
 Cross-section {} carries {} A, less than the {} A of {}	Průřez {} snese {} A, méně než {} A z {}
 Crossing on page {} does not fit its wires: it needs a wire in all four directions and no connection point there	Křížení na straně {} neodpovídá svým vodičům: potřebuje vodič ve všech čtyřech směrech a žádný připojovací bod v místě
+Cubic metre per hour	Metr krychlový za hodinu
+Cubic metre per second	Metr krychlový za sekundu
 Current capacity (A)	Proudová zatížitelnost (A)
 Current consumption	Odběr proudu
 Current of the mains and delta contactor	Proud síťového a trojúhelníkového stykače
@@ -390,6 +396,9 @@ Data sheet	Katalogový list
 Date of the approval of the last revision	Datum schválení poslední revize
 Date of the last revision	Datum poslední revize
 Default {} ({})	Výchozí {} ({})
+Degree	Stupeň
+Degree Celsius	Stupeň Celsia
+Degree Fahrenheit	Stupeň Fahrenheita
 Degree of protection	Stupeň krytí
 Delete projects	Odstraňovat projekty
 Delivery date	Termín dodání
@@ -538,6 +547,7 @@ End of a suite, wall mounted	Krajní v řadě, montáž na stěnu
 End plate	Koncový kryt
 End sleeve	Dutinka
 End treatment	Úprava konců
+Energy	Energie
 Energy limitation class	Třída omezení energie
 Engineered	Projektováno
 Engineering unit	Fyzikální jednotka
@@ -691,6 +701,7 @@ Generic digital module 8 inputs / 8 outputs	Obecný digitální modul 8 vstupů 
 Generic digital output module 16 channels	Obecný modul digitálních výstupů 16 kanálů
 Generic digital output module 8 channels	Obecný modul digitálních výstupů 8 kanálů
 Generic function	Obecná funkce
+Gram	Gram
 Graphics A4 portrait	Grafika A4 na výšku
 Greenline	Greenline
 Grid and system protection relay (voltage and frequency)	Relé ochrany sítě a zařízení (napětí a frekvence)
@@ -713,6 +724,7 @@ Heating (W)	Topení (W)
 Heating element	Topné těleso
 Heating element three-phase	Topné těleso třífázové
 Heating, ventilation and air conditioning	Vytápění, větrání a klimatizace
+Hertz	Hertz
 Higher-level product (-)	Nadřazený produkt (-)
 Higher-level product of the page	Nadřazený produkt stránky
 Highest (°C)	Nejvýše (°C)
@@ -730,6 +742,7 @@ Horn / buzzer	Houkačka / bzučák
 Horn / buzzer HA (GB)	Houkačka / bzučák HA (GB)
 Horn / buzzer HA (GOST)	Houkačka / bzučák HA (GOST)
 Horn, buzzer, bell	Houkačka, bzučák, zvonek
+Horsepower	Koňská síla (mechanická)
 Hose	Hadice
 Hose configuration	Konfigurace hadic
 Hose defaults	Výchozí hodnoty hadic
@@ -741,6 +754,7 @@ Hose {}: different nominal sizes on its wires ({})	Hadice {}: různé jmenovité
 Hose {}: length {} m shorter than its 3D route of {} m	Hadice {}: délka {} m je kratší než její 3D trasa {} m
 Hose {}: pressure line {} connected to return / exhaust {}	Hadice {}: tlakové vedení {} spojeno se zpětným vedením / odfukem {}
 Hose {}: rated for {} bar, operating pressure {} bar	Hadice {}: dimenzována na {} bar, provozní tlak {} bar
+Hour	Hodina
 Hour meter	Počítadlo provozních hodin
 House connection box	Přípojková skříň
 Housing colour	Barva pouzdra
@@ -771,6 +785,7 @@ In engineering	V projektování
 In production	Ve výrobě
 In the ceiling, along the walls	Ve stropě, podél stěn
 In the floor, along the walls	V podlaze, podél stěn
+Inch	Palec
 Incoming supply	Napájecí přívod
 Indicator lamp	Signálka
 Indicator lamp HL (GB)	Signálka HL (GB)
@@ -814,6 +829,7 @@ Intermediate relay coil KA (GB)	Cívka pomocného relé KA (GB)
 Intermediate switch, manually operated	Křížový přepínač, ovládaný ručně
 Internal	Interní
 Internal target	Interní cíl
+International foot	Mezinárodní stopa
 Interruption point '{}' has no counterpart	Bod přerušení '{}' nemá protějšek
 Invalid bend {}	Neplatný ohyb {}
 Invalid configuration: {}	Neplatná konfigurace: {}
@@ -829,9 +845,11 @@ Item	Prvek
 Item ID	ID položky
 Items	Prvky
 JIS (JIS C 0617)	JIS (JIS C 0617)
+Joule	Joule
 Jumpers	Propojky
 Junction box	Odbočná krabice
 Keep free	Ponechat volné
+Kelvin	Kelvin
 Key switch NC	Spínač na klíč, rozpínací
 Key switch NC, latching	Spínač na klíč, rozpínací, s aretací
 Key switch NO	Klíčový spínač spínací
@@ -840,6 +858,17 @@ Keywords	Klíčová slova
 KiCad netlist (.net)	Seznam sítí KiCad (.net)
 KiCad netlist of the devices and potentials (.net)	Seznam sítí KiCad přístrojů a potenciálů (.net)
 KiCad symbol library (.kicad_sym)	Knihovna symbolů KiCad (.kicad_sym)
+Kiloampere	Kiloampér
+Kilogram	Kilogram
+Kilohertz	Kilohertz
+Kilojoule	Kilojoule
+Kilometre	Kilometr
+Kiloohm	Kiloohm
+Kilopascal	Kilopascal
+Kilovolt	Kilovolt
+Kilovolt-ampere	Kilovoltampér
+Kilowatt	Kilowatt
+Kilowatt-hour	Kilowatthodina
 LED	LED
 Labeling scheme (default: the scheme selected in the project)	Schéma popisování (výchozí: schéma vybrané v projektu)
 Lamp voltage	Napětí žárovky
@@ -875,6 +904,8 @@ Limit switch NO (NFPA)	Koncový spínač spínací (NFPA)
 Line reactor	Síťová tlumivka
 Linear motor 3-phase	Lineární motor 3fázový
 Literal braces	Složené závorky (doslovně)
+Litre per minute	Litr za minutu
+Litre per second	Litr za sekundu
 Load calculation	Výpočet zatížení
 Loads and power supplies	Spotřebiče a napájecí zdroje
 Loads behind it: {}	Následné spotřebiče: {}
@@ -934,6 +965,7 @@ Manufacturer's table	Tabulka výrobce
 Manufacturing line (stations as levels)	Výrobní linka (stanice jako úrovně)
 Marking (CSV)	Popisování (CSV)
 Marking (Excel)	Popisování (Excel)
+Mass	Hmotnost
 Mating faces	Čelní strany
 Max. pressure (bar)	Max. tlak (bar)
 Maximum ambient temperature	Maximální okolní teplota
@@ -955,15 +987,28 @@ Mechanical endurance (operating cycles)	Mechanická životnost (spínací cykly)
 Medium temperature range	Rozsah teploty média
 Medium voltage	Vysoké napětí
 Medium voltage switchgear	Rozváděč vysokého napětí
+Megahertz	Megahertz
+Megaohm	Megaohm
+Megavolt-ampere	Megavoltampér
+Megawatt	Megawatt
+Megawatt-hour	Megawatthodina
 Message levels	Úrovně hlášení
 Metal cable carrier	Kovová kabelová nosná konstrukce
 Meter	Elektroměr
 Meters, current transformers and drives in the main circuit	Měřicí přístroje, transformátory proudu a pohony v silovém obvodu
+Metre	Metr
+Metric horsepower	Koňská síla (metrická)
+Milliampere	Miliampér
+Millibar	Milibar
+Millimetre	Milimetr
+Millisecond	Milisekunda
+Millivolt	Milivolt
 Minimum ambient temperature	Minimální okolní teplota
 Minimum bending radius	Minimální poloměr ohybu
 Minimum clearance	Minimální odstup
 Minimum conductor cross-section	Minimální průřez vodiče
 Minimum operating temperature	Minimální provozní teplota
+Minute	Minuta
 Mirror contacts	Zrcadlové kontakty
 Mirrored	Zrcadleno
 Mission time	Doba mise
@@ -1114,6 +1159,7 @@ Number of switch positions	Počet spínacích poloh
 Number of symbols	Počet symbolů
 Numbers (1, 2, 3)	Čísla (1, 2, 3)
 OK, Not OK or Not applicable	OK, Nevyhovuje nebo Nehodí se
+Ohm	Ohm
 Ohmmeter	Ohmmetr
 Oil resistant	Odolný proti oleji
 One number per connection (shared by its wires)	Jedno číslo na spojení (společné pro jeho vodiče)
@@ -1207,6 +1253,7 @@ PLC symbol table (CSV)	Tabulka symbolů PLC (CSV)
 PLC symbol table for Siemens STEP 7 classic (SDF)	Tabulka symbolů PLC pro Siemens STEP 7 classic (SDF)
 PLC tag table for Siemens TIA Portal (Excel)	Tabulka proměnných PLC pro Siemens TIA Portal (Excel)
 PLC tags for Rockwell Studio 5000 (CSV)	Tagy PLC pro Rockwell Studio 5000 (CSV)
+PLC variables for Phoenix Contact PLCnext Engineer (PLCopen XML)	Proměnné PLC pro Phoenix Contact PLCnext Engineer (PLCopen XML)
 PLC variables for Schneider Control Expert (XSY)	Proměnné PLC pro Schneider Control Expert (XSY)
 PLM	PLM
 PLM engineering BOM (JSON)	Konstrukční kusovník PLM (JSON)
@@ -1251,6 +1298,7 @@ Part {} is {} in the PLM system (used by {})	Artikl {} je v systému PLM ve stav
 Partial	Částečně
 Partition {}	Přepážka {}
 Parts need power-loss data for the temperature-rise verification (IEC 61439-1, 10.10)	Artikly potřebují údaje o ztrátovém výkonu pro ověření oteplení (IEC 61439-1, 10.10)
+Pascal	Pascal
 Passing NO contact, both directions	Průchozí spínací kontakt, v obou směrech
 Passing NO contact, on actuation	Průchozí spínací kontakt, při ovládání
 Passing NO contact, on release	Průchozí spínací kontakt, při uvolnění
@@ -1327,6 +1375,8 @@ Potential {} defined {} times	Potenciál {} je definován {}krát
 Potentials / Connectors	Potenciály / konektory
 Potentials, interruption points	Potenciály, body přerušení
 Potentiometer	Potenciometr
+Pound	Libra
+Pound per square inch	Libra na čtvereční palec
 Power (kWp)	Výkon (kWp)
 Power and control circuit on several pages: main switch, motor protection, three contactors with interlocks, on-delay timer, interruption points, potentials with wire colours, motor cable and cable reports.	Silový a řídicí obvod na několika stránkách: hlavní vypínač, ochrana motoru, tři stykače s blokováním, časové relé se zpožděným přítahem, body přerušení, potenciály s barvami vodičů, kabel motoru a výkazy kabelů.
 Power circuit {}	Silový obvod {}
@@ -1427,6 +1477,7 @@ Pyramid roof	Stanová střecha
 QR code	QR kód
 Qty	Mn.
 RCD {} mA	RCD {} mA
+Radian	Radián
 Radiation	Záření
 Rails, ducts and busbars	Lišty, kanály a přípojnice
 Ramp-down time	Doba doběhu
@@ -1484,6 +1535,7 @@ Residual current device 2-pole	Proudový chránič 2pólový
 Residual current device 3-pole	Proudový chránič 3pólový
 Residual current device 4-pole	Proudový chránič 4pólový
 Residual current type	Typ reziduálního proudu
+Resistance	Odpor
 Response time	Doba odezvy
 Return / exhaust line	Zpětné / odfukové vedení
 Revision overview (changes)	Přehled revizí (změny)
@@ -1547,6 +1599,7 @@ Scenario	Scénář
 Scenario step	Krok scénáře
 Schematic (multi-line)	Schéma (vícepólové)
 Schematic A4 portrait	Schéma A4 na výšku
+Second	Sekunda
 Second end only	Jen druhý konec
 Secondary voltage	Sekundární napětí
 Segregation: {} run together with power conductors over {} mm	Oddělení: {} vede se silovými vodiči v délce {} mm
@@ -1670,6 +1723,9 @@ Spare part	Náhradní díl
 Spare terminal	Rezervní svorka
 Speed	Otáčky
 Spiral	Točité
+Square centimetre	Čtvereční centimetr
+Square metre	Čtvereční metr
+Square millimetre	Čtvereční milimetr
 Stainless steel	Nerezová ocel
 Stainless steel V4A	Nerezová ocel V4A
 Star	Hvězda
@@ -1729,6 +1785,7 @@ Supply network	Typ sítě
 Supply voltage	Napájecí napětí
 Supply {} V / 50 Hz, TN-S	Napájení {} V / 50 Hz, TN-S
 Surface (m²)	Plocha (m²)
+Surface area	Plocha
 Surface-mounted	Na omítce
 Surge protection type	Typ přepěťové ochrany
 Surge protection where required	Přepěťová ochrana, kde je požadována
@@ -1904,6 +1961,7 @@ Timer relay coil, off-delay	Cívka časového relé, zpožděný odpad
 Timer relay coil, on-delay	Cívka časového relé, zpožděný přítah
 Title blocks and report forms	Rohová razítka a formuláře výkazů
 To order	K objednání
+Tonne	Tuna
 Total length (m)	Celková délka (m)
 Total length (mm)	Celková délka (mm)
 Total price	Celková cena
@@ -2003,6 +2061,8 @@ Vibration	Vibrace
 Vibration resistance	Odolnost proti vibracím
 View projects	Prohlížet projekty
 Violations	Porušení
+Volt	Volt
+Volt-ampere	Voltampér
 Voltage drop (V)	Úbytek napětí (V)
 Voltage protection level	Ochranná napěťová hladina
 Voltage range	Rozsah napětí
@@ -2015,6 +2075,8 @@ Wall {} is shorter than {} mm	Stěna {} je kratší než {} mm
 Walls {} and {} cross	Stěny {} a {} se kříží
 Warranty until	Záruka do
 Water	Voda
+Watt	Watt
+Watt-hour	Watthodina
 Watt-hour meter	Elektroměr činné energie
 Watt-hour meter with maximum demand indicator	Elektroměr činné energie s ukazatelem maxima
 Watt-hour meter with maximum demand recorder	Elektroměr činné energie se zapisovačem maxima

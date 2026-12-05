@@ -112,6 +112,7 @@ Add filter	Добавить фильтр
 Add folder…	Добавить папку…
 Add group	Добавить группу
 Add missing parts of the example catalog	Добавить недостающие изделия из примера каталога
+Add pane	Добавить панель
 Add part…	Добавить изделие…
 Add profile for this connector	Добавить профиль для этого коннектора
 Add rule	Добавить правило
@@ -468,6 +469,8 @@ Columns × rows	Столбцы × строки
 Columns, filter, sort order and rows of the report pages	Столбцы, фильтр, порядок сортировки и строки листов отчётов
 Columns: {}	Столбцы: {}
 Comma	Запятая
+Command line	Командная строка
+Command…	Команда…
 Comment #{} – {} {}	Комментарий №{} – {} {}
 Comment on the current page	Комментарий на текущем листе
 Comments ({} open)	Комментарии (открыто: {})
@@ -950,7 +953,6 @@ Freestanding PV array {}: {} modules, {} kWp	Наземное фотоэлект
 Freestanding PV arrays	Наземные фотоэлектрические поля
 Freeze all routes	Зафиксировать все трассы
 Freeze route	Зафиксировать трассу
-Frequency	Частота
 From / to	От / к
 From a template file…	Из файла шаблона…
 From row to row; 0: free of shade in winter	От ряда к ряду; 0: без затенения зимой
@@ -1534,7 +1536,7 @@ Node	Узел
 None – draw it with the redline / greenline tools of the toolbar.	Нет – рисуйте их инструментами красной / зелёной правки на панели инструментов.
 None – editing a page or the project data locks it.	Нет – изменение листа или данных проекта блокирует их.
 Not a page template file: {}	Не файл шаблонов листов: {}
-Not a point: type x y or @dx dy	Не точка: введите x y или @dx dy
+Not a point: type x y, @dx dy or @length<angle	Не точка: введите x y, @dx dy или @длина<угол
 Not a symbol library: {}	Не библиотека символов: {}
 Not changed, the lock was refused: {}. Your version is kept in the Project server pane.	Не изменено, блокировка отклонена: {}. Ваша версия сохранена на панели «Сервер проектов».
 Not changed: {}	Не изменено: {}
@@ -2610,7 +2612,8 @@ Twin ferrules where two wires share a connection point	Двойные након
 Two fingers	Два пальца
 Two leaves, each hinged at its outer edge; devices on the door go with the leaf under their middle	Две створки, каждая на петлях у своей внешней кромки; приборы на двери движутся со створкой под их серединой
 Two wires must meet here at a right angle. With Auto-connect on, connection points facing its arms are wired to it.	Здесь должны сходиться два провода под прямым углом. При включённом автосоединении точки подключения напротив его плеч соединяются с ним.
-Type a point and press Enter: x y in mm, or @dx dy relative to the last point; it acts like a click of the current tool	Введите точку и нажмите Enter: x y в мм или @dx dy относительно последней точки; действует как щелчок текущим инструментом
+Type a command of the editor or of a plugin by its name or a short alias (l line, rec rectangle, sa save) in the status bar and press Enter	Введите в строке состояния команду редактора или плагина по имени или по короткому псевдониму (l линия, rec прямоугольник, sa сохранить) и нажмите Enter
+Type a point and press Enter: x y in mm, @dx dy relative to the last point, or @length<angle (degrees); it acts like a click of the current tool	Введите точку и нажмите Enter: x y в мм, @dx dy относительно последней точки или @длина<угол (градусы); действует как щелчок текущим инструментом
 U {} / {} / {} V, I {} A, {} kWp	U {} / {} / {} В, I {} А, {} кВт пик
 UI scale	Масштаб интерфейса
 Understood	Понятно
@@ -2994,6 +2997,7 @@ x y	x y
 {} is in the schematic: cable {} from {}	{} на схеме: кабель {} от {}
 {} is neither in the parts database nor on the parts server	{} нет ни в базе данных изделий, ни на сервере изделий
 {} is not an enclosure: only enclosures can be dropped here	{} не является корпусом: сюда можно перетаскивать только корпуса
+{} is not available now	{} сейчас недоступно
 {} is not in the disk image	{} нет в образе диска
 {} is not in the parts database yet: import it, then drag it here	{} ещё нет в базе изделий: импортируйте его, затем перетащите сюда
 {} is not made for wall mounting: place it on a mounting rail	{} не предназначен для настенного монтажа: установите его на рейку

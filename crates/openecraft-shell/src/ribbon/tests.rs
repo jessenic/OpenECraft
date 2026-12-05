@@ -127,3 +127,20 @@ fn the_view_settings_of_the_panel_layout_fold_into_an_eye() {
     assert_eq!(show.icon, Some(openecraft_ui::icons::Icon::Eye));
     assert!(tab(TabId::Insert).groups.iter().all(|g| g.icon.is_none()), "tool groups show the tool that is on");
 }
+
+#[test]
+fn arrow_keys_reach_every_tab_and_wrap() {
+    let all: Vec<TabId> = TABS.iter().map(|t| t.id).collect();
+    let mut seen = vec![all[0]];
+    let mut at = all[0];
+    for _ in 1..all.len() {
+        at = step_tab(&all, at, 1).unwrap();
+        seen.push(at);
+    }
+    assert_eq!(seen, all);
+    assert_eq!(step_tab(&all, at, 1), Some(all[0]));
+    assert_eq!(step_tab(&all, all[0], -1), Some(*all.last().unwrap()));
+    // A hidden current tab starts at the first shown one.
+    assert_eq!(step_tab(&[TabId::Home, TabId::Insert], TabId::Wiring, 1), Some(TabId::Home));
+    assert_eq!(step_tab(&[], TabId::Home, 1), None);
+}

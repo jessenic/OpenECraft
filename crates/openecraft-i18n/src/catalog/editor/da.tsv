@@ -112,6 +112,7 @@ Add filter	Tilføj filter
 Add folder…	Tilføj mappe…
 Add group	Tilføj gruppe
 Add missing parts of the example catalog	Tilføj manglende artikler fra eksempelkataloget
+Add pane	Tilføj panel
 Add part…	Tilføj artikel…
 Add profile for this connector	Tilføj profil til denne connector
 Add rule	Tilføj regel
@@ -469,6 +470,8 @@ Columns × rows	Kolonner × rækker
 Columns, filter, sort order and rows of the report pages	Kolonner, filter, sorteringsrækkefølge og rækker på rapportsiderne
 Columns: {}	Kolonner: {}
 Comma	Komma
+Command line	Kommandolinje
+Command…	Kommando…
 Comment #{} – {} {}	Kommentar #{} – {} {}
 Comment on the current page	Kommentar på den aktuelle side
 Comments ({} open)	Kommentarer ({} åbne)
@@ -951,7 +954,6 @@ Freestanding PV array {}: {} modules, {} kWp	Jordmonteret solcellefelt {}: {} mo
 Freestanding PV arrays	Jordmonterede solcellefelter
 Freeze all routes	Fastlås alle føringer
 Freeze route	Fastlås føring
-Frequency	Frekvens
 From / to	Fra / til
 From a template file…	Fra en skabelonfil…
 From row to row; 0: free of shade in winter	Fra række til række; 0: skyggefrit om vinteren
@@ -1535,7 +1537,7 @@ Node	Knude
 None – draw it with the redline / greenline tools of the toolbar.	Ingen – tegn dem med redline- / greenline-værktøjerne på værktøjslinjen.
 None – editing a page or the project data locks it.	Ingen – når du redigerer en side eller projektdataene, låses de.
 Not a page template file: {}	Ikke en sideskabelonfil: {}
-Not a point: type x y or @dx dy	Ikke et punkt: skriv x y eller @dx dy
+Not a point: type x y, @dx dy or @length<angle	Ikke et punkt: skriv x y, @dx dy eller @længde<vinkel
 Not a symbol library: {}	Ikke et symbolbibliotek: {}
 Not changed, the lock was refused: {}. Your version is kept in the Project server pane.	Ikke ændret, låsen blev afvist: {}. Din version gemmes i ruden Projektserver.
 Not changed: {}	Ikke ændret: {}
@@ -2611,7 +2613,8 @@ Twin ferrules where two wires share a connection point	Dobbelte terminalrør hvo
 Two fingers	To fingre
 Two leaves, each hinged at its outer edge; devices on the door go with the leaf under their middle	To fløje, hver hængslet i sin yderkant; udstyr på døren følger fløjen under dets midte
 Two wires must meet here at a right angle. With Auto-connect on, connection points facing its arms are wired to it.	Her skal to ledere mødes i ret vinkel. Med automatisk forbindelse slået til forbindes tilslutningspunkter over for dets arme med det.
-Type a point and press Enter: x y in mm, or @dx dy relative to the last point; it acts like a click of the current tool	Skriv et punkt, og tryk på Enter: x y i mm eller @dx dy i forhold til det sidste punkt; det virker som et klik med det aktuelle værktøj
+Type a command of the editor or of a plugin by its name or a short alias (l line, rec rectangle, sa save) in the status bar and press Enter	Skriv en kommando fra editoren eller et plugin med dens navn eller et kort alias (l linje, rec rektangel, sa gem) i statuslinjen, og tryk på Enter
+Type a point and press Enter: x y in mm, @dx dy relative to the last point, or @length<angle (degrees); it acts like a click of the current tool	Skriv et punkt, og tryk på Enter: x y i mm, @dx dy i forhold til det sidste punkt eller @længde<vinkel (grader); det virker som et klik med det aktuelle værktøj
 U {} / {} / {} V, I {} A, {} kWp	U {} / {} / {} V, I {} A, {} kWp
 UI scale	Skalering af brugerfladen
 Understood	Forstået
@@ -2995,6 +2998,7 @@ x y	x y
 {} is in the schematic: cable {} from {}	{} er i diagrammet: kabel {} fra {}
 {} is neither in the parts database nor on the parts server	{} findes hverken i artikeldatabasen eller på artikelserveren
 {} is not an enclosure: only enclosures can be dropped here	{} er ikke en kapsling: her kan kun kapslinger slippes
+{} is not available now	{} er ikke tilgængelig nu
 {} is not in the disk image	{} er ikke i diskbilledet
 {} is not in the parts database yet: import it, then drag it here	{} er ikke i artikeldatabasen endnu: importér den, og træk den så herhen
 {} is not made for wall mounting: place it on a mounting rail	{} er ikke beregnet til vægmontage: placer den på en skinne

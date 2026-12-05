@@ -112,6 +112,7 @@ Add filter	Lägg till filter
 Add folder…	Lägg till mapp…
 Add group	Lägg till grupp
 Add missing parts of the example catalog	Lägg till saknade artiklar från exempelkatalogen
+Add pane	Lägg till panel
 Add part…	Lägg till artikel…
 Add profile for this connector	Lägg till profil för den här anslutningen
 Add rule	Lägg till regel
@@ -469,6 +470,8 @@ Columns × rows	Kolumner × rader
 Columns, filter, sort order and rows of the report pages	Kolumner, filter, sorteringsordning och rader på rapportsidorna
 Columns: {}	Kolumner: {}
 Comma	Kommatecken
+Command line	Kommandorad
+Command…	Kommando…
 Comment #{} – {} {}	Kommentar #{} – {} {}
 Comment on the current page	Kommentera aktuell sida
 Comments ({} open)	Kommentarer ({} öppna)
@@ -951,7 +954,6 @@ Freestanding PV array {}: {} modules, {} kWp	Markmonterat solcellsfält {}: {} m
 Freestanding PV arrays	Markmonterade solcellsfält
 Freeze all routes	Frys alla dragningar
 Freeze route	Frys dragning
-Frequency	Frekvens
 From / to	Från / till
 From a template file…	Från en mallfil…
 From row to row; 0: free of shade in winter	Från rad till rad; 0: skuggfritt på vintern
@@ -1535,7 +1537,7 @@ Node	Nod
 None – draw it with the redline / greenline tools of the toolbar.	Inga – rita dem med redline- / greenline-verktygen i verktygsfältet.
 None – editing a page or the project data locks it.	Inga – när du redigerar en sida eller projektdata låses den.
 Not a page template file: {}	Inte en sidmallsfil: {}
-Not a point: type x y or @dx dy	Ingen punkt: skriv x y eller @dx dy
+Not a point: type x y, @dx dy or @length<angle	Ingen punkt: skriv x y, @dx dy eller @längd<vinkel
 Not a symbol library: {}	Inte ett symbolbibliotek: {}
 Not changed, the lock was refused: {}. Your version is kept in the Project server pane.	Inte ändrad, låset nekades: {}. Din version sparas i fönstret Projektserver.
 Not changed: {}	Inte ändrad: {}
@@ -2611,7 +2613,8 @@ Twin ferrules where two wires share a connection point	Dubbla ändhylsor där tv
 Two fingers	Två fingrar
 Two leaves, each hinged at its outer edge; devices on the door go with the leaf under their middle	Två blad, vart och ett med gångjärn i sin ytterkant; utrustning på dörren följer bladet under dess mitt
 Two wires must meet here at a right angle. With Auto-connect on, connection points facing its arms are wired to it.	Här måste två ledare mötas i rät vinkel. Med automatisk anslutning på kopplas anslutningspunkter som är vända mot dess armar till det.
-Type a point and press Enter: x y in mm, or @dx dy relative to the last point; it acts like a click of the current tool	Skriv en punkt och tryck på Retur: x y i mm, eller @dx dy relativt till den senaste punkten; det fungerar som ett klick med det aktuella verktyget
+Type a command of the editor or of a plugin by its name or a short alias (l line, rec rectangle, sa save) in the status bar and press Enter	Skriv ett kommando från redigeraren eller en plugin med dess namn eller ett kort alias (l linje, rec rektangel, sa spara) i statusfältet och tryck på Retur
+Type a point and press Enter: x y in mm, @dx dy relative to the last point, or @length<angle (degrees); it acts like a click of the current tool	Skriv en punkt och tryck på Retur: x y i mm, @dx dy relativt till den senaste punkten eller @längd<vinkel (grader); det fungerar som ett klick med det aktuella verktyget
 U {} / {} / {} V, I {} A, {} kWp	U {} / {} / {} V, I {} A, {} kWp
 UI scale	Gränssnittets skala
 Understood	Uppfattat
@@ -2995,6 +2998,7 @@ x y	x y
 {} is in the schematic: cable {} from {}	{} finns i schemat: kabel {} från {}
 {} is neither in the parts database nor on the parts server	{} finns varken i artikeldatabasen eller på artikelservern
 {} is not an enclosure: only enclosures can be dropped here	{} är ingen kapsling: här kan bara kapslingar släppas
+{} is not available now	{} är inte tillgängligt nu
 {} is not in the disk image	{} finns inte i skivavbilden
 {} is not in the parts database yet: import it, then drag it here	{} finns inte i artikeldatabasen än: importera den och dra den sedan hit
 {} is not made for wall mounting: place it on a mounting rail	{} är inte avsedd för väggmontage: placera den på en skena

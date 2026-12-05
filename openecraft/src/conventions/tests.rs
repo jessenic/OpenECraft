@@ -182,6 +182,7 @@ const CORE_RULES: &[(&str, &[&str])] = &[
     ("ttf", &[]),
     ("parallel", &[]),
     ("qr", &[]),
+    ("units", &[]),
     ("raster", &[]),
     ("wallscan", &["raster"]),
     // 2 symbols
@@ -246,6 +247,7 @@ const CORE_RULES: &[(&str, &[&str])] = &[
     ("singleline", &["fluid", "geom", "index", "issue", "model", "netlist", "ops", "structure", "symbols"]),
     ("simulation", &["analysis", "electrical", "functions", "geom", "issue", "loads", "model", "netlist", "params", "parts", "pdf", "plc", "production", "properties", "protection", "render", "sizing", "svg", "symbols", "table", "electrofluid", "fluid", "wirenum"]),
     ("snap_lines", &["geom", "model", "symbols"]),
+    ("spatial", &["geom", "graphics", "model", "render"]),
     ("cabledef", &["geom", "issue", "model", "ops", "structure"]),
     ("structure_boxes", &["device_boxes", "geom", "issue", "model", "ops", "structure", "symbols"]),
     ("conndef", &["geom", "issue", "model", "netlist", "wirenum"]),

@@ -75,6 +75,7 @@ All devices of page {} are in the schematic already	Todos os dispositivos da pá
 All symbols of the library instead of those the project uses	Todos os símbolos da biblioteca em vez dos que o projeto usa
 Ammeter	Amperímetro
 Ammeter, reactive current	Amperímetro, corrente reativa
+Ampere	Ampère
 Ampere-hour meter	Medidor de ampère-hora
 An address expected instead of {}	Um endereço é esperado em vez de {}
 An option cannot hide all pages	Uma opção não pode ocultar todas as páginas
@@ -84,6 +85,7 @@ Analysis	Análise
 Another section here has this number	Outra seção aqui já tem este número
 Antenna outlet	Tomada de antena
 Anticlockwise	Sentido anti-horário
+Apparent power	Potência aparente
 Apparent power (kVA)	Potência aparente (kVA)
 Applied directives	Diretivas aplicadas
 Approval date	Data de liberação
@@ -109,6 +111,7 @@ Auxiliary function: main contact	Função auxiliar: contato principal
 Auxiliary relay coil R (JIS)	Bobina de relé auxiliar R (JIS)
 B10d	B10d
 Ball valve	Válvula de esfera
+Bar	Bar
 Bare conductor	Condutor desencapado
 Bars needed	Barras necessárias
 Basis	Base
@@ -211,6 +214,7 @@ Capacitor	Capacitor
 Capacitor, polarized	Capacitor, polarizado
 Ceiling	Teto
 Cell temperatures: {} °C (U max), {} °C (U mean), {} °C (U min)	Temperaturas de célula: {} °C (U máx.), {} °C (U média), {} °C (U mín.)
+Centimetre	Centímetro
 Centre horizontally	Centralizar horizontalmente
 Centre vertically	Centralizar verticalmente
 Centrifugal pump	Bomba centrífuga
@@ -355,6 +359,8 @@ Creation date	Data de criação
 Cross-section of the motor circuit	Seção transversal do circuito do motor
 Cross-section {} carries {} A, less than the {} A of {}	A seção transversal {} conduz {} A, menos que os {} A de {}
 Crossing on page {} does not fit its wires: it needs a wire in all four directions and no connection point there	O cruzamento na página {} não corresponde aos seus fios: precisa de um fio nas quatro direções e nenhum ponto de conexão ali
+Cubic metre per hour	Metro cúbico por hora
+Cubic metre per second	Metro cúbico por segundo
 Current capacity (A)	Capacidade de corrente (A)
 Current consumption	Consumo de corrente
 Current of the mains and delta contactor	Corrente do contator de rede e de triângulo
@@ -390,6 +396,9 @@ Data sheet	Folha de dados
 Date of the approval of the last revision	Data da aprovação da última revisão
 Date of the last revision	Data da última revisão
 Default {} ({})	Padrão {} ({})
+Degree	Grau
+Degree Celsius	Grau Celsius
+Degree Fahrenheit	Grau Fahrenheit
 Degree of protection	Grau de proteção
 Delete projects	Excluir projetos
 Delivery date	Data de entrega
@@ -538,6 +547,7 @@ End of a suite, wall mounted	Extremidade de uma fileira, montado na parede
 End plate	Tampa final
 End sleeve	Terminal tubular
 End treatment	Tratamento da extremidade
+Energy	Energia
 Energy limitation class	Classe de limitação de energia
 Engineered	Projetado
 Engineering unit	Unidade de engenharia
@@ -691,6 +701,7 @@ Generic digital module 8 inputs / 8 outputs	Módulo digital genérico 8 entradas
 Generic digital output module 16 channels	Módulo de saída digital genérico 16 canais
 Generic digital output module 8 channels	Módulo de saída digital genérico 8 canais
 Generic function	Função genérica
+Gram	Grama
 Graphics A4 portrait	Gráficos A4 retrato
 Greenline	Greenline
 Grid and system protection relay (voltage and frequency)	Relé de proteção de rede e instalação (tensão e frequência)
@@ -713,6 +724,7 @@ Heating (W)	Aquecimento (W)
 Heating element	Elemento de aquecimento
 Heating element three-phase	Elemento de aquecimento trifásico
 Heating, ventilation and air conditioning	Aquecimento, ventilação e ar-condicionado
+Hertz	Hertz
 Higher-level product (-)	Produto de nível superior (-)
 Higher-level product of the page	Produto de nível superior da página
 Highest (°C)	Máximo (°C)
@@ -730,6 +742,7 @@ Horn / buzzer	Buzina / campainha
 Horn / buzzer HA (GB)	Buzina / cigarra HA (GB)
 Horn / buzzer HA (GOST)	Buzina / cigarra HA (GOST)
 Horn, buzzer, bell	Buzina, cigarra, campainha
+Horsepower	Cavalo-vapor (mecânico)
 Hose	Mangueira
 Hose configuration	Configuração de mangueiras
 Hose defaults	Padrões de mangueira
@@ -741,6 +754,7 @@ Hose {}: different nominal sizes on its wires ({})	Mangueira {}: diâmetros nomi
 Hose {}: length {} m shorter than its 3D route of {} m	Mangueira {}: comprimento {} m menor que sua rota 3D de {} m
 Hose {}: pressure line {} connected to return / exhaust {}	Mangueira {}: linha de pressão {} conectada ao retorno / escape {}
 Hose {}: rated for {} bar, operating pressure {} bar	Mangueira {}: especificada para {} bar, pressão de operação {} bar
+Hour	Hora
 Hour meter	Horímetro
 House connection box	Caixa de entrada de energia
 Housing colour	Cor do invólucro
@@ -771,6 +785,7 @@ In engineering	Em projeto
 In production	Em produção
 In the ceiling, along the walls	No teto, ao longo das paredes
 In the floor, along the walls	No piso, ao longo das paredes
+Inch	Polegada
 Incoming supply	Alimentação de entrada
 Indicator lamp	Lâmpada de sinalização
 Indicator lamp HL (GB)	Sinaleiro HL (GB)
@@ -814,6 +829,7 @@ Intermediate relay coil KA (GB)	Bobina de relé auxiliar KA (GB)
 Intermediate switch, manually operated	Interruptor intermediário, acionado manualmente
 Internal	Interno
 Internal target	Destino interno
+International foot	Pé internacional
 Interruption point '{}' has no counterpart	O ponto de interrupção '{}' não tem contraparte
 Invalid bend {}	Dobra inválida {}
 Invalid configuration: {}	Configuração inválida: {}
@@ -829,9 +845,11 @@ Item	Item
 Item ID	ID do item
 Items	Itens
 JIS (JIS C 0617)	JIS (JIS C 0617)
+Joule	Joule
 Jumpers	Pontes
 Junction box	Caixa de derivação
 Keep free	Manter livre
+Kelvin	Kelvin
 Key switch NC	Chave com fechadura NF
 Key switch NC, latching	Chave com fechadura NF, com retenção
 Key switch NO	Chave com fechadura NA
@@ -840,6 +858,17 @@ Keywords	Palavras-chave
 KiCad netlist (.net)	Netlist do KiCad (.net)
 KiCad netlist of the devices and potentials (.net)	Netlist do KiCad dos dispositivos e potenciais (.net)
 KiCad symbol library (.kicad_sym)	Biblioteca de símbolos do KiCad (.kicad_sym)
+Kiloampere	Quiloampère
+Kilogram	Quilograma
+Kilohertz	Quilohertz
+Kilojoule	Quilojoule
+Kilometre	Quilômetro
+Kiloohm	Quilo-ohm
+Kilopascal	Quilopascal
+Kilovolt	Quilovolt
+Kilovolt-ampere	Quilovolt-ampère
+Kilowatt	Quilowatt
+Kilowatt-hour	Quilowatt-hora
 LED	LED
 Labeling scheme (default: the scheme selected in the project)	Esquema de etiquetagem (padrão: o esquema selecionado no projeto)
 Lamp voltage	Tensão da lâmpada
@@ -875,6 +904,8 @@ Limit switch NO (NFPA)	Chave fim de curso NA (NFPA)
 Line reactor	Reator de linha
 Linear motor 3-phase	Motor linear trifásico
 Literal braces	Chaves literais
+Litre per minute	Litro por minuto
+Litre per second	Litro por segundo
 Load calculation	Cálculo de carga
 Loads and power supplies	Cargas e fontes de alimentação
 Loads behind it: {}	Cargas a jusante: {}
@@ -934,6 +965,7 @@ Manufacturer's table	Tabela do fabricante
 Manufacturing line (stations as levels)	Linha de produção (estações como níveis)
 Marking (CSV)	Marcação (CSV)
 Marking (Excel)	Marcação (Excel)
+Mass	Massa
 Mating faces	Faces de acoplamento
 Max. pressure (bar)	Pressão máx. (bar)
 Maximum ambient temperature	Temperatura ambiente máxima
@@ -955,15 +987,28 @@ Mechanical endurance (operating cycles)	Vida útil mecânica (ciclos de manobra)
 Medium temperature range	Faixa de temperatura do meio
 Medium voltage	Média tensão
 Medium voltage switchgear	Painel de média tensão
+Megahertz	Megahertz
+Megaohm	Megaohm
+Megavolt-ampere	Megavolt-ampère
+Megawatt	Megawatt
+Megawatt-hour	Megawatt-hora
 Message levels	Níveis de mensagem
 Metal cable carrier	Suporte metálico de cabos
 Meter	Medidor
 Meters, current transformers and drives in the main circuit	Medidores, transformadores de corrente e acionamentos no circuito de potência
+Metre	Metro
+Metric horsepower	Cavalo-vapor (métrico)
+Milliampere	Miliampère
+Millibar	Milibar
+Millimetre	Milímetro
+Millisecond	Milissegundo
+Millivolt	Milivolt
 Minimum ambient temperature	Temperatura ambiente mínima
 Minimum bending radius	Raio de curvatura mínimo
 Minimum clearance	Distância mínima
 Minimum conductor cross-section	Seção transversal mínima do condutor
 Minimum operating temperature	Temperatura de operação mínima
+Minute	Minuto
 Mirror contacts	Contatos espelho
 Mirrored	Espelhado
 Mission time	Tempo de missão
@@ -1114,6 +1159,7 @@ Number of switch positions	Número de posições de comutação
 Number of symbols	Número de símbolos
 Numbers (1, 2, 3)	Números (1, 2, 3)
 OK, Not OK or Not applicable	OK, Não OK ou Não aplicável
+Ohm	Ohm
 Ohmmeter	Ohmímetro
 Oil resistant	Resistente a óleo
 One number per connection (shared by its wires)	Um número por conexão (comum aos seus fios)
@@ -1207,6 +1253,7 @@ PLC symbol table (CSV)	Tabela de símbolos do CLP (CSV)
 PLC symbol table for Siemens STEP 7 classic (SDF)	Tabela de símbolos do CLP para Siemens STEP 7 clássico (SDF)
 PLC tag table for Siemens TIA Portal (Excel)	Tabela de tags do CLP para Siemens TIA Portal (Excel)
 PLC tags for Rockwell Studio 5000 (CSV)	Tags do CLP para Rockwell Studio 5000 (CSV)
+PLC variables for Phoenix Contact PLCnext Engineer (PLCopen XML)	Variáveis do CLP para Phoenix Contact PLCnext Engineer (PLCopen XML)
 PLC variables for Schneider Control Expert (XSY)	Variáveis do CLP para Schneider Control Expert (XSY)
 PLM	PLM
 PLM engineering BOM (JSON)	BOM de engenharia do PLM (JSON)
@@ -1251,6 +1298,7 @@ Part {} is {} in the PLM system (used by {})	A peça {} está {} no sistema PLM 
 Partial	Parcial
 Partition {}	Divisória {}
 Parts need power-loss data for the temperature-rise verification (IEC 61439-1, 10.10)	As peças precisam de dados de perda de potência para a verificação da elevação de temperatura (IEC 61439-1, 10.10)
+Pascal	Pascal
 Passing NO contact, both directions	Contato de passagem NA, em ambos os sentidos
 Passing NO contact, on actuation	Contato de passagem NA, ao acionar
 Passing NO contact, on release	Contato de passagem NA, ao liberar
@@ -1327,6 +1375,8 @@ Potential {} defined {} times	Potencial {} definido {} vezes
 Potentials / Connectors	Potenciais / conectores
 Potentials, interruption points	Potenciais, pontos de interrupção
 Potentiometer	Potenciômetro
+Pound	Libra
+Pound per square inch	Libra por polegada quadrada
 Power (kWp)	Potência (kWp)
 Power and control circuit on several pages: main switch, motor protection, three contactors with interlocks, on-delay timer, interruption points, potentials with wire colours, motor cable and cable reports.	Circuito de potência e de comando em várias páginas: chave geral, proteção do motor, três contatores com intertravamentos, temporizador com retardo na energização, pontos de interrupção, potenciais com cores de fios, cabo do motor e relatórios de cabos.
 Power circuit {}	Circuito de potência {}
@@ -1427,6 +1477,7 @@ Pyramid roof	Telhado piramidal
 QR code	Código QR
 Qty	Qtd.
 RCD {} mA	DR {} mA
+Radian	Radiano
 Radiation	Radiação
 Rails, ducts and busbars	Trilhos, canaletas e barramentos
 Ramp-down time	Tempo de desaceleração
@@ -1484,6 +1535,7 @@ Residual current device 2-pole	Dispositivo DR bipolar
 Residual current device 3-pole	Dispositivo DR tripolar
 Residual current device 4-pole	Dispositivo DR 4 polos
 Residual current type	Tipo de corrente residual
+Resistance	Resistência
 Response time	Tempo de resposta
 Return / exhaust line	Linha de retorno / escape
 Revision overview (changes)	Visão geral de revisões (alterações)
@@ -1547,6 +1599,7 @@ Scenario	Cenário
 Scenario step	Passo do cenário
 Schematic (multi-line)	Esquema elétrico (multifilar)
 Schematic A4 portrait	Esquema elétrico A4 retrato
+Second	Segundo
 Second end only	Somente a segunda extremidade
 Secondary voltage	Tensão secundária
 Segregation: {} run together with power conductors over {} mm	Segregação: {} passam junto com condutores de potência ao longo de {} mm
@@ -1670,6 +1723,9 @@ Spare part	Peça de reposição
 Spare terminal	Borne de reserva
 Speed	Velocidade
 Spiral	Caracol
+Square centimetre	Centímetro quadrado
+Square metre	Metro quadrado
+Square millimetre	Milímetro quadrado
 Stainless steel	Aço inoxidável
 Stainless steel V4A	Aço inoxidável V4A
 Star	Estrela
@@ -1729,6 +1785,7 @@ Supply network	Sistema de alimentação
 Supply voltage	Tensão de alimentação
 Supply {} V / 50 Hz, TN-S	Alimentação {} V / 50 Hz, TN-S
 Surface (m²)	Superfície (m²)
+Surface area	Área
 Surface-mounted	Aparente
 Surge protection type	Tipo de proteção contra surtos
 Surge protection where required	Proteção contra surtos onde exigido
@@ -1904,6 +1961,7 @@ Timer relay coil, off-delay	Bobina de relé temporizador, retardo na desenergiza
 Timer relay coil, on-delay	Bobina de relé temporizador, retardo na energização
 Title blocks and report forms	Selos e formulários de relatório
 To order	A pedir
+Tonne	Tonelada
 Total length (m)	Comprimento total (m)
 Total length (mm)	Comprimento total (mm)
 Total price	Preço total
@@ -2003,6 +2061,8 @@ Vibration	Vibração
 Vibration resistance	Resistência a vibrações
 View projects	Visualizar projetos
 Violations	Violações
+Volt	Volt
+Volt-ampere	Volt-ampère
 Voltage drop (V)	Queda de tensão (V)
 Voltage protection level	Nível de proteção de tensão
 Voltage range	Faixa de tensão
@@ -2015,6 +2075,8 @@ Wall {} is shorter than {} mm	A parede {} é mais curta que {} mm
 Walls {} and {} cross	As paredes {} e {} se cruzam
 Warranty until	Garantia até
 Water	Água
+Watt	Watt
+Watt-hour	Watt-hora
 Watt-hour meter	Medidor de watt-hora
 Watt-hour meter with maximum demand indicator	Medidor de watt-hora com indicador de demanda máxima
 Watt-hour meter with maximum demand recorder	Medidor de watt-hora com registrador de demanda máxima

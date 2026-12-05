@@ -75,6 +75,7 @@ All devices of page {} are in the schematic already	Alle enheder på side {} er 
 All symbols of the library instead of those the project uses	Alle bibliotekets symboler i stedet for dem, projektet bruger
 Ammeter	Amperemeter
 Ammeter, reactive current	Amperemeter, reaktiv strøm
+Ampere	Ampere
 Ampere-hour meter	Amperetimetæller
 An address expected instead of {}	Der forventes en adresse i stedet for {}
 An option cannot hide all pages	En option kan ikke skjule alle sider
@@ -84,6 +85,7 @@ Analysis	Analyse
 Another section here has this number	Et andet afsnit her har allerede dette nummer
 Antenna outlet	Antennestik
 Anticlockwise	Mod uret
+Apparent power	Tilsyneladende effekt
 Apparent power (kVA)	Tilsyneladende effekt (kVA)
 Applied directives	Anvendte direktiver
 Approval date	Godkendelsesdato
@@ -109,6 +111,7 @@ Auxiliary function: main contact	Hjælpefunktion: hovedkontakt
 Auxiliary relay coil R (JIS)	Hjælperelæspole R (JIS)
 B10d	B10d
 Ball valve	Kugleventil
+Bar	Bar
 Bare conductor	Afisoleret leder
 Bars needed	Nødvendige stænger
 Basis	Grundlag
@@ -211,6 +214,7 @@ Capacitor	Kondensator
 Capacitor, polarized	Kondensator, polariseret
 Ceiling	Loft
 Cell temperatures: {} °C (U max), {} °C (U mean), {} °C (U min)	Celletemperaturer: {} °C (U maks.), {} °C (U middel), {} °C (U min.)
+Centimetre	Centimeter
 Centre horizontally	Centrer vandret
 Centre vertically	Centrer lodret
 Centrifugal pump	Centrifugalpumpe
@@ -355,6 +359,8 @@ Creation date	Oprettelsesdato
 Cross-section of the motor circuit	Motorkredsens tværsnit
 Cross-section {} carries {} A, less than the {} A of {}	Tværsnittet {} kan bære {} A, mindre end de {} A for {}
 Crossing on page {} does not fit its wires: it needs a wire in all four directions and no connection point there	Krydsningen på side {} passer ikke til sine ledere: den kræver en leder i alle fire retninger og intet tilslutningspunkt der
+Cubic metre per hour	Kubikmeter pr. time
+Cubic metre per second	Kubikmeter pr. sekund
 Current capacity (A)	Strømbelastningsevne (A)
 Current consumption	Strømforbrug
 Current of the mains and delta contactor	Strøm for net- og trekantkontaktoren
@@ -390,6 +396,9 @@ Data sheet	Datablad
 Date of the approval of the last revision	Dato for godkendelsen af den seneste revision
 Date of the last revision	Dato for den seneste revision
 Default {} ({})	Standard {} ({})
+Degree	Grad
+Degree Celsius	Grad Celsius
+Degree Fahrenheit	Grad Fahrenheit
 Degree of protection	Kapslingsklasse
 Delete projects	Slet projekter
 Delivery date	Leveringsdato
@@ -538,6 +547,7 @@ End of a suite, wall mounted	Ende af en række, vægmonteret
 End plate	Endeplade
 End sleeve	Terminalrør
 End treatment	Endebehandling
+Energy	Energi
 Energy limitation class	Energibegrænsningsklasse
 Engineered	Projekteret
 Engineering unit	Fysisk enhed
@@ -691,6 +701,7 @@ Generic digital module 8 inputs / 8 outputs	Generisk digitalt modul 8 indgange /
 Generic digital output module 16 channels	Generisk digitalt udgangsmodul 16 kanaler
 Generic digital output module 8 channels	Generisk digitalt udgangsmodul 8 kanaler
 Generic function	Generisk funktion
+Gram	Gram
 Graphics A4 portrait	Grafik A4 stående
 Greenline	Greenline
 Grid and system protection relay (voltage and frequency)	Net- og anlægsbeskyttelsesrelæ (spænding og frekvens)
@@ -713,6 +724,7 @@ Heating (W)	Opvarmning (W)
 Heating element	Varmelegeme
 Heating element three-phase	Varmelegeme trefaset
 Heating, ventilation and air conditioning	Varme, ventilation og aircondition
+Hertz	Hertz
 Higher-level product (-)	Overordnet produkt (-)
 Higher-level product of the page	Sidens overordnede produkt
 Highest (°C)	Højst (°C)
@@ -730,6 +742,7 @@ Horn / buzzer	Horn / summer
 Horn / buzzer HA (GB)	Horn / summer HA (GB)
 Horn / buzzer HA (GOST)	Horn / summer HA (GOST)
 Horn, buzzer, bell	Horn, summer, klokke
+Horsepower	Hestekraft (mekanisk)
 Hose	Slange
 Hose configuration	Slangekonfiguration
 Hose defaults	Slangestandarder
@@ -741,6 +754,7 @@ Hose {}: different nominal sizes on its wires ({})	Slange {}: forskellige nomine
 Hose {}: length {} m shorter than its 3D route of {} m	Slange {}: Længden {} m er kortere end dens 3D-føring på {} m
 Hose {}: pressure line {} connected to return / exhaust {}	Slange {}: Trykledningen {} er forbundet med retur / udluftning {}
 Hose {}: rated for {} bar, operating pressure {} bar	Slange {}: dimensioneret til {} bar, driftstryk {} bar
+Hour	Time
 Hour meter	Timetæller
 House connection box	Stikledningsskab
 Housing colour	Kapslingsfarve
@@ -771,6 +785,7 @@ In engineering	Under projektering
 In production	I produktion
 In the ceiling, along the walls	I loftet, langs væggene
 In the floor, along the walls	I gulvet, langs væggene
+Inch	Tomme
 Incoming supply	Indgående forsyning
 Indicator lamp	Signallampe
 Indicator lamp HL (GB)	Signallampe HL (GB)
@@ -814,6 +829,7 @@ Intermediate relay coil KA (GB)	Hjælperelæspole KA (GB)
 Intermediate switch, manually operated	Krydsomskifter, manuelt aktiveret
 Internal	Intern
 Internal target	Internt mål
+International foot	International fod
 Interruption point '{}' has no counterpart	Afbrydelsespunktet '{}' har ingen modpart
 Invalid bend {}	Ugyldig bukning {}
 Invalid configuration: {}	Ugyldig konfiguration: {}
@@ -829,9 +845,11 @@ Item	Element
 Item ID	Vare-id
 Items	Elementer
 JIS (JIS C 0617)	JIS (JIS C 0617)
+Joule	Joule
 Jumpers	Broer
 Junction box	Samledåse
 Keep free	Hold fri
+Kelvin	Kelvin
 Key switch NC	Nøgleafbryder, bryde
 Key switch NC, latching	Nøgleafbryder, bryde, låsende
 Key switch NO	Nøgleafbryder sluttekontakt
@@ -840,6 +858,17 @@ Keywords	Nøgleord
 KiCad netlist (.net)	KiCad-netliste (.net)
 KiCad netlist of the devices and potentials (.net)	KiCad-netliste over enhederne og potentialerne (.net)
 KiCad symbol library (.kicad_sym)	KiCad-symbolbibliotek (.kicad_sym)
+Kiloampere	Kiloampere
+Kilogram	Kilogram
+Kilohertz	Kilohertz
+Kilojoule	Kilojoule
+Kilometre	Kilometer
+Kiloohm	Kiloohm
+Kilopascal	Kilopascal
+Kilovolt	Kilovolt
+Kilovolt-ampere	Kilovoltampere
+Kilowatt	Kilowatt
+Kilowatt-hour	Kilowatttime
 LED	LED
 Labeling scheme (default: the scheme selected in the project)	Mærkningsskema (standard: det skema, der er valgt i projektet)
 Lamp voltage	Lampespænding
@@ -875,6 +904,8 @@ Limit switch NO (NFPA)	Endestopkontakt sluttekontakt (NFPA)
 Line reactor	Netdrossel
 Linear motor 3-phase	Lineærmotor 3-faset
 Literal braces	Krøllede parenteser (bogstaveligt)
+Litre per minute	Liter pr. minut
+Litre per second	Liter pr. sekund
 Load calculation	Belastningsberegning
 Loads and power supplies	Belastninger og strømforsyninger
 Loads behind it: {}	Efterfølgende belastninger: {}
@@ -934,6 +965,7 @@ Manufacturer's table	Producenttabel
 Manufacturing line (stations as levels)	Produktionslinje (stationer som niveauer)
 Marking (CSV)	Mærkater (CSV)
 Marking (Excel)	Mærkater (Excel)
+Mass	Masse
 Mating faces	Stiksider
 Max. pressure (bar)	Maks. tryk (bar)
 Maximum ambient temperature	Maksimal omgivelsestemperatur
@@ -955,15 +987,28 @@ Mechanical endurance (operating cycles)	Mekanisk levetid (koblingscyklusser)
 Medium temperature range	Medietemperaturområde
 Medium voltage	Mellemspænding
 Medium voltage switchgear	Mellemspændingsanlæg
+Megahertz	Megahertz
+Megaohm	Megaohm
+Megavolt-ampere	Megavoltampere
+Megawatt	Megawatt
+Megawatt-hour	Megawatttime
 Message levels	Meddelelsesniveauer
 Metal cable carrier	Metallisk kabelbærer
 Meter	Måler
 Meters, current transformers and drives in the main circuit	Målere, strømtransformere og drev i hovedkredsen
+Metre	Meter
+Metric horsepower	Hestekraft (metrisk)
+Milliampere	Milliampere
+Millibar	Millibar
+Millimetre	Millimeter
+Millisecond	Millisekund
+Millivolt	Millivolt
 Minimum ambient temperature	Minimal omgivelsestemperatur
 Minimum bending radius	Minimal bøjningsradius
 Minimum clearance	Minimumsafstand
 Minimum conductor cross-section	Minimalt ledertværsnit
 Minimum operating temperature	Minimal driftstemperatur
+Minute	Minut
 Mirror contacts	Spejlkontakter
 Mirrored	Spejlvendt
 Mission time	Brugstid
@@ -1114,6 +1159,7 @@ Number of switch positions	Antal koblingsstillinger
 Number of symbols	Antal symboler
 Numbers (1, 2, 3)	Tal (1, 2, 3)
 OK, Not OK or Not applicable	OK, Ikke OK eller Ikke relevant
+Ohm	Ohm
 Ohmmeter	Ohmmeter
 Oil resistant	Oliebestandig
 One number per connection (shared by its wires)	Ét nummer pr. forbindelse (fælles for dens ledninger)
@@ -1207,6 +1253,7 @@ PLC symbol table (CSV)	PLC-symboltabel (CSV)
 PLC symbol table for Siemens STEP 7 classic (SDF)	PLC-symboltabel til Siemens STEP 7 classic (SDF)
 PLC tag table for Siemens TIA Portal (Excel)	PLC-tagtabel til Siemens TIA Portal (Excel)
 PLC tags for Rockwell Studio 5000 (CSV)	PLC-tags til Rockwell Studio 5000 (CSV)
+PLC variables for Phoenix Contact PLCnext Engineer (PLCopen XML)	PLC-variabler til Phoenix Contact PLCnext Engineer (PLCopen XML)
 PLC variables for Schneider Control Expert (XSY)	PLC-variabler til Schneider Control Expert (XSY)
 PLM	PLM
 PLM engineering BOM (JSON)	PLM-konstruktionsstykliste (JSON)
@@ -1251,6 +1298,7 @@ Part {} is {} in the PLM system (used by {})	Artikel {} er {} i PLM-systemet (br
 Partial	Delvis
 Partition {}	Skillevæg {}
 Parts need power-loss data for the temperature-rise verification (IEC 61439-1, 10.10)	Artikler kræver data for effekttab til verifikation af temperaturstigning (IEC 61439-1, 10.10)
+Pascal	Pascal
 Passing NO contact, both directions	Impulssluttekontakt, begge retninger
 Passing NO contact, on actuation	Impulssluttekontakt, ved aktivering
 Passing NO contact, on release	Impulssluttekontakt, ved frigivelse
@@ -1327,6 +1375,8 @@ Potential {} defined {} times	Potentialet {} er defineret {} gange
 Potentials / Connectors	Potentialer / stik
 Potentials, interruption points	Potentialer, afbrydelsespunkter
 Potentiometer	Potentiometer
+Pound	Pund
+Pound per square inch	Pund pr. kvadrattomme
 Power (kWp)	Effekt (kWp)
 Power and control circuit on several pages: main switch, motor protection, three contactors with interlocks, on-delay timer, interruption points, potentials with wire colours, motor cable and cable reports.	Hoved- og styrekreds på flere sider: hovedafbryder, motorværn, tre kontaktorer med forriglinger, tiltrækningsforsinket tidsrelæ, afbrydelsespunkter, potentialer med lederfarver, motorkabel og kabelrapporter.
 Power circuit {}	Kraftkreds {}
@@ -1427,6 +1477,7 @@ Pyramid roof	Pyramidetag
 QR code	QR-kode
 Qty	Antal
 RCD {} mA	RCD {} mA
+Radian	Radian
 Radiation	Stråling
 Rails, ducts and busbars	Skinner, kanaler og samleskinner
 Ramp-down time	Nedrampningstid
@@ -1484,6 +1535,7 @@ Residual current device 2-pole	Fejlstrømsafbryder 2-polet
 Residual current device 3-pole	Fejlstrømsafbryder 3-polet
 Residual current device 4-pole	Fejlstrømsafbryder 4-polet
 Residual current type	Fejlstrømstype
+Resistance	Modstand
 Response time	Reaktionstid
 Return / exhaust line	Retur- / udluftningsledning
 Revision overview (changes)	Revisionsoversigt (ændringer)
@@ -1547,6 +1599,7 @@ Scenario	Scenarie
 Scenario step	Scenarietrin
 Schematic (multi-line)	Diagram (flerstreget)
 Schematic A4 portrait	Diagram A4 stående
+Second	Sekund
 Second end only	Kun anden ende
 Secondary voltage	Sekundærspænding
 Segregation: {} run together with power conductors over {} mm	Adskillelse: {} løber sammen med kraftledere over {} mm
@@ -1670,6 +1723,9 @@ Spare part	Reservedel
 Spare terminal	Reserveklemme
 Speed	Hastighed
 Spiral	Spindeltrappe
+Square centimetre	Kvadratcentimeter
+Square metre	Kvadratmeter
+Square millimetre	Kvadratmillimeter
 Stainless steel	Rustfrit stål
 Stainless steel V4A	Rustfrit stål V4A
 Star	Stjerne
@@ -1729,6 +1785,7 @@ Supply network	Netsystem
 Supply voltage	Forsyningsspænding
 Supply {} V / 50 Hz, TN-S	Forsyning {} V / 50 Hz, TN-S
 Surface (m²)	Overflade (m²)
+Surface area	Areal
 Surface-mounted	Udvendig
 Surge protection type	Type af overspændingsbeskyttelse
 Surge protection where required	Overspændingsbeskyttelse, hvor det kræves
@@ -1904,6 +1961,7 @@ Timer relay coil, off-delay	Spole til tidsrelæ, frafaldsforsinket
 Timer relay coil, on-delay	Spole til tidsrelæ, tiltrækningsforsinket
 Title blocks and report forms	Tegningshoveder og rapportformularer
 To order	Skal bestilles
+Tonne	Ton
 Total length (m)	Samlet længde (m)
 Total length (mm)	Samlet længde (mm)
 Total price	Samlet pris
@@ -2002,6 +2060,8 @@ Vibration	Vibration
 Vibration resistance	Vibrationsbestandighed
 View projects	Se projekter
 Violations	Overtrædelser
+Volt	Volt
+Volt-ampere	Voltampere
 Voltage drop (V)	Spændingsfald (V)
 Voltage protection level	Beskyttelsesniveau
 Voltage range	Spændingsområde
@@ -2014,6 +2074,8 @@ Wall {} is shorter than {} mm	Væg {} er kortere end {} mm
 Walls {} and {} cross	Væggene {} og {} krydser hinanden
 Warranty until	Garanti til
 Water	Vand
+Watt	Watt
+Watt-hour	Watttime
 Watt-hour meter	Aktiv energimåler
 Watt-hour meter with maximum demand indicator	Aktiv energimåler med maksimumsviser
 Watt-hour meter with maximum demand recorder	Aktiv energimåler med maksimumsskriver

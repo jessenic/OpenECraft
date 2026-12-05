@@ -49,7 +49,7 @@ impl App {
     pub(super) fn coordinate_field(&mut self, ui: &mut egui::Ui) {
         let r = ui
             .add(egui::TextEdit::singleline(&mut self.arrange_ui.coord).desired_width(80.0).hint_text(tr("x y")))
-            .on_hover_text(tr("Type a point and press Enter: x y in mm, or @dx dy relative to the last point; it acts like a click of the current tool"));
+            .on_hover_text(tr("Type a point and press Enter: x y in mm, @dx dy relative to the last point, or @length<angle (degrees); it acts like a click of the current tool"));
         if r.lost_focus() && ui.input(|i| i.key_pressed(egui::Key::Enter)) {
             match arrange::parse_point(&self.arrange_ui.coord, self.editor.last_point) {
                 Some(q) => {
@@ -58,7 +58,7 @@ impl App {
                 }
                 None => {
                     let ctx = ui.ctx().clone();
-                    self.notify(&ctx, tr("Not a point: type x y or @dx dy"));
+                    self.notify(&ctx, tr("Not a point: type x y, @dx dy or @length<angle"));
                 }
             }
         }

@@ -75,6 +75,7 @@ All devices of page {} are in the schematic already	Kaikki sivun {} laitteet ova
 All symbols of the library instead of those the project uses	Kaikki kirjaston symbolit projektin käyttämien sijaan
 Ammeter	Virtamittari
 Ammeter, reactive current	Virtamittari, loisvirta
+Ampere	Ampeeri
 Ampere-hour meter	Ampeerituntimittari
 An address expected instead of {}	Odotetaan osoitetta eikä {}
 An option cannot hide all pages	Vaihtoehto ei voi piilottaa kaikkia sivuja
@@ -84,6 +85,7 @@ Analysis	Analyysi
 Another section here has this number	Toisella osiolla tässä on jo tämä numero
 Antenna outlet	Antennirasia
 Anticlockwise	Vastapäivään
+Apparent power	Näennäisteho
 Apparent power (kVA)	Näennäisteho (kVA)
 Applied directives	Sovelletut direktiivit
 Approval date	Hyväksymispäivä
@@ -109,6 +111,7 @@ Auxiliary function: main contact	Aputoiminto: pääkosketin
 Auxiliary relay coil R (JIS)	Apureleen kela R (JIS)
 B10d	B10d
 Ball valve	Palloventtiili
+Bar	Baari
 Bare conductor	Kuorittu johdin
 Bars needed	Tarvittavat tangot
 Basis	Peruste
@@ -211,6 +214,7 @@ Capacitor	Kondensaattori
 Capacitor, polarized	Kondensaattori, polarisoitu
 Ceiling	Katto
 Cell temperatures: {} °C (U max), {} °C (U mean), {} °C (U min)	Kennolämpötilat: {} °C (U maks.), {} °C (U keski), {} °C (U min.)
+Centimetre	Senttimetri
 Centre horizontally	Keskitä vaakasuunnassa
 Centre vertically	Keskitä pystysuunnassa
 Centrifugal pump	Keskipakopumppu
@@ -355,6 +359,8 @@ Creation date	Luontipäivä
 Cross-section of the motor circuit	Moottoripiirin poikkipinta-ala
 Cross-section {} carries {} A, less than the {} A of {}	Poikkipinta-ala {0} kestää {1} A, vähemmän kuin kohteen {3} {2} A
 Crossing on page {} does not fit its wires: it needs a wire in all four directions and no connection point there	Sivun {} risteys ei sovi johtimiinsa: se tarvitsee johtimen kaikkiin neljään suuntaan eikä liitäntäpistettä siinä
+Cubic metre per hour	Kuutiometri tunnissa
+Cubic metre per second	Kuutiometri sekunnissa
 Current capacity (A)	Virrankestoisuus (A)
 Current consumption	Virrankulutus
 Current of the mains and delta contactor	Verkko- ja kolmiokontaktorin virta
@@ -390,6 +396,9 @@ Data sheet	Tietolehti
 Date of the approval of the last revision	Viimeisimmän revision hyväksymispäivä
 Date of the last revision	Viimeisimmän revision päivämäärä
 Default {} ({})	Oletus {} ({})
+Degree	Aste
+Degree Celsius	Celsiusaste
+Degree Fahrenheit	Fahrenheitaste
 Degree of protection	Kotelointiluokka
 Delete projects	Poista projekteja
 Delivery date	Toimituspäivä
@@ -538,6 +547,7 @@ End of a suite, wall mounted	Rivin pääty, seinäasennus
 End plate	Päätylevy
 End sleeve	Pääteholkki
 End treatment	Pään käsittely
+Energy	Energia
 Energy limitation class	Energianrajoitusluokka
 Engineered	Suunnittelu valmis
 Engineering unit	Fysikaalinen yksikkö
@@ -691,6 +701,7 @@ Generic digital module 8 inputs / 8 outputs	Yleinen digitaalimoduuli 8 tuloa / 8
 Generic digital output module 16 channels	Yleinen digitaalilähtömoduuli 16 kanavaa
 Generic digital output module 8 channels	Yleinen digitaalilähtömoduuli 8 kanavaa
 Generic function	Yleinen toiminto
+Gram	Gramma
 Graphics A4 portrait	Grafiikka A4 pysty
 Greenline	Greenline
 Grid and system protection relay (voltage and frequency)	Verkko- ja laitossuojarele (jännite ja taajuus)
@@ -713,6 +724,7 @@ Heating (W)	Lämmitys (W)
 Heating element	Lämmitysvastus
 Heating element three-phase	Lämmitysvastus kolmivaiheinen
 Heating, ventilation and air conditioning	Lämmitys, ilmanvaihto ja ilmastointi
+Hertz	Hertsi
 Higher-level product (-)	Ylemmän tason tuote (-)
 Higher-level product of the page	Sivun ylemmän tason tuote
 Highest (°C)	Enintään (°C)
@@ -730,6 +742,7 @@ Horn / buzzer	Äänimerkinantolaite / summeri
 Horn / buzzer HA (GB)	Torvi / summeri HA (GB)
 Horn / buzzer HA (GOST)	Torvi / summeri HA (GOST)
 Horn, buzzer, bell	Torvi, summeri, kello
+Horsepower	Hevosvoima (mekaaninen)
 Hose	Letku
 Hose configuration	Letkukokoonpano
 Hose defaults	Letkujen oletukset
@@ -741,6 +754,7 @@ Hose {}: different nominal sizes on its wires ({})	Letku {}: eri nimelliskokoja 
 Hose {}: length {} m shorter than its 3D route of {} m	Letku {}: pituus {} m lyhyempi kuin sen {} m:n 3D-reitti
 Hose {}: pressure line {} connected to return / exhaust {}	Letku {}: painelinja {} yhdistetty paluuseen / poistoon {}
 Hose {}: rated for {} bar, operating pressure {} bar	Letku {}: mitoitettu {} barille, käyttöpaine {} bar
+Hour	Tunti
 Hour meter	Käyttötuntimittari
 House connection box	Liittymiskaappi
 Housing colour	Kotelon väri
@@ -771,6 +785,7 @@ In engineering	Suunnittelussa
 In production	Tuotannossa
 In the ceiling, along the walls	Katossa, seinien vierellä
 In the floor, along the walls	Lattiassa, seinien vierellä
+Inch	Tuuma
 Incoming supply	Syöttö
 Indicator lamp	Merkkivalo
 Indicator lamp HL (GB)	Merkkivalo HL (GB)
@@ -814,6 +829,7 @@ Intermediate relay coil KA (GB)	Apureleen kela KA (GB)
 Intermediate switch, manually operated	Ristikytkin, käsiohjattu
 Internal	Sisäinen
 Internal target	Sisäinen kohde
+International foot	Kansainvälinen jalka
 Interruption point '{}' has no counterpart	Katkospisteellä '{}' ei ole vastinetta
 Invalid bend {}	Virheellinen taivutus {}
 Invalid configuration: {}	Virheellinen konfiguraatio: {}
@@ -829,9 +845,11 @@ Item	Kohde
 Item ID	Nimikkeen ID
 Items	Kohteet
 JIS (JIS C 0617)	JIS (JIS C 0617)
+Joule	Joule
 Jumpers	Sillat
 Junction box	Jakorasia
 Keep free	Pidä vapaana
+Kelvin	Kelvin
 Key switch NC	Avainkytkin, avautuva
 Key switch NC, latching	Avainkytkin, avautuva, lukittuva
 Key switch NO	Avainkytkin sulkeutuva
@@ -840,6 +858,17 @@ Keywords	Avainsanat
 KiCad netlist (.net)	KiCad-netlista (.net)
 KiCad netlist of the devices and potentials (.net)	Laitteiden ja potentiaalien KiCad-netlista (.net)
 KiCad symbol library (.kicad_sym)	KiCad-symbolikirjasto (.kicad_sym)
+Kiloampere	Kiloampeeri
+Kilogram	Kilogramma
+Kilohertz	Kilohertsi
+Kilojoule	Kilojoule
+Kilometre	Kilometri
+Kiloohm	Kilo-ohmi
+Kilopascal	Kilopascal
+Kilovolt	Kilovoltti
+Kilovolt-ampere	Kilovolttiampeeri
+Kilowatt	Kilowatti
+Kilowatt-hour	Kilowattitunti
 LED	LED
 Labeling scheme (default: the scheme selected in the project)	Merkintäskeema (oletus: projektissa valittu skeema)
 Lamp voltage	Lampun jännite
@@ -875,6 +904,8 @@ Limit switch NO (NFPA)	Rajakytkin sulkeutuva (NFPA)
 Line reactor	Verkkokuristin
 Linear motor 3-phase	Lineaarimoottori, 3-vaiheinen
 Literal braces	Aaltosulkeet (kirjaimellisesti)
+Litre per minute	Litra minuutissa
+Litre per second	Litra sekunnissa
 Load calculation	Kuormituslaskenta
 Loads and power supplies	Kuormat ja virtalähteet
 Loads behind it: {}	Sen jälkeiset kuormat: {}
@@ -934,6 +965,7 @@ Manufacturer's table	Valmistajan taulukko
 Manufacturing line (stations as levels)	Tuotantolinja (asemat tasoina)
 Marking (CSV)	Merkinnät (CSV)
 Marking (Excel)	Merkinnät (Excel)
+Mass	Massa
 Mating faces	Liitinpinnat
 Max. pressure (bar)	Enimmäispaine (bar)
 Maximum ambient temperature	Suurin ympäristön lämpötila
@@ -955,15 +987,28 @@ Mechanical endurance (operating cycles)	Mekaaninen kestoikä (kytkentäjaksot)
 Medium temperature range	Väliaineen lämpötila-alue
 Medium voltage	Keskijännite
 Medium voltage switchgear	Keskijännitekojeisto
+Megahertz	Megahertsi
+Megaohm	Megaohmi
+Megavolt-ampere	Megavolttiampeeri
+Megawatt	Megawatti
+Megawatt-hour	Megawattitunti
 Message levels	Ilmoitustasot
 Metal cable carrier	Metallinen kaapelinkannatin
 Meter	Mittari
 Meters, current transformers and drives in the main circuit	Mittarit, virtamuuntajat ja käytöt pääpiirissä
+Metre	Metri
+Metric horsepower	Hevosvoima (metrinen)
+Milliampere	Milliampeeri
+Millibar	Millibaari
+Millimetre	Millimetri
+Millisecond	Millisekunti
+Millivolt	Millivoltti
 Minimum ambient temperature	Pienin ympäristön lämpötila
 Minimum bending radius	Pienin taivutussäde
 Minimum clearance	Vähimmäisetäisyys
 Minimum conductor cross-section	Pienin johdinpoikkipinta-ala
 Minimum operating temperature	Pienin käyttölämpötila
+Minute	Minuutti
 Mirror contacts	Peilikoskettimet
 Mirrored	Peilattu
 Mission time	Käyttöaika
@@ -1114,6 +1159,7 @@ Number of switch positions	Kytkinasentojen määrä
 Number of symbols	Symbolien määrä
 Numbers (1, 2, 3)	Numerot (1, 2, 3)
 OK, Not OK or Not applicable	OK, Ei OK tai Ei sovellu
+Ohm	Ohmi
 Ohmmeter	Resistanssimittari
 Oil resistant	Öljynkestävä
 One number per connection (shared by its wires)	Yksi numero yhteyttä kohden (yhteinen sen johdoille)
@@ -1207,6 +1253,7 @@ PLC symbol table (CSV)	PLC-symbolitaulukko (CSV)
 PLC symbol table for Siemens STEP 7 classic (SDF)	PLC-symbolitaulukko Siemens STEP 7 classicille (SDF)
 PLC tag table for Siemens TIA Portal (Excel)	PLC-tagitaulukko Siemens TIA Portalille (Excel)
 PLC tags for Rockwell Studio 5000 (CSV)	PLC-tagit Rockwell Studio 5000:lle (CSV)
+PLC variables for Phoenix Contact PLCnext Engineer (PLCopen XML)	PLC-muuttujat Phoenix Contact PLCnext Engineerille (PLCopen XML)
 PLC variables for Schneider Control Expert (XSY)	PLC-muuttujat Schneider Control Expertille (XSY)
 PLM	PLM
 PLM engineering BOM (JSON)	PLM-suunnitteluosaluettelo (JSON)
@@ -1251,6 +1298,7 @@ Part {} is {} in the PLM system (used by {})	Osa {} on PLM-järjestelmässä til
 Partial	Osittainen
 Partition {}	Väliseinä {}
 Parts need power-loss data for the temperature-rise verification (IEC 61439-1, 10.10)	Osat tarvitsevat häviötehotiedot lämpenemän todentamista varten (IEC 61439-1, 10.10)
+Pascal	Pascal
 Passing NO contact, both directions	Pyyhkäisevä sulkeutuva kosketin, molempiin suuntiin
 Passing NO contact, on actuation	Pyyhkäisevä sulkeutuva kosketin, ohjattaessa
 Passing NO contact, on release	Pyyhkäisevä sulkeutuva kosketin, palautuessa
@@ -1327,6 +1375,8 @@ Potential {} defined {} times	Potentiaali {} määritetty {} kertaa
 Potentials / Connectors	Potentiaalit / liittimet
 Potentials, interruption points	Potentiaalit, katkoskohdat
 Potentiometer	Potentiometri
+Pound	Pauna
+Pound per square inch	Pauna neliötuumaa kohti
 Power (kWp)	Teho (kWp)
 Power and control circuit on several pages: main switch, motor protection, three contactors with interlocks, on-delay timer, interruption points, potentials with wire colours, motor cable and cable reports.	Pää- ja ohjauspiiri usealla sivulla: pääkytkin, moottorinsuoja, kolme kontaktoria lukituksineen, vetohidasteinen aikarele, katkaisukohdat, potentiaalit johdinväreineen, moottorikaapeli ja kaapeliraportit.
 Power circuit {}	Pääpiiri {}
@@ -1427,6 +1477,7 @@ Pyramid roof	Telttakatto
 QR code	QR-koodi
 Qty	Määrä
 RCD {} mA	Vikavirtasuoja {} mA
+Radian	Radiaani
 Radiation	Säteily
 Rails, ducts and busbars	Kiskot, kourut ja kokoojakiskot
 Ramp-down time	Hidastusaika
@@ -1484,6 +1535,7 @@ Residual current device 2-pole	Vikavirtasuoja, 2-napainen
 Residual current device 3-pole	Vikavirtasuoja, 3-napainen
 Residual current device 4-pole	Vikavirtasuojakytkin 4-napainen
 Residual current type	Vikavirtatyyppi
+Resistance	Resistanssi
 Response time	Vasteaika
 Return / exhaust line	Paluu- / poistolinja
 Revision overview (changes)	Revisioiden yleiskatsaus (muutokset)
@@ -1547,6 +1599,7 @@ Scenario	Skenaario
 Scenario step	Skenaarion askel
 Schematic (multi-line)	Piirikaavio (moninapainen)
 Schematic A4 portrait	Piirikaavio A4 pysty
+Second	Sekunti
 Second end only	Vain toinen pää
 Secondary voltage	Toisiojännite
 Segregation: {} run together with power conductors over {} mm	Erottelu: {} kulkevat teholinjojen kanssa {} mm:n matkalla
@@ -1670,6 +1723,9 @@ Spare part	Varaosa
 Spare terminal	Varariviliitin
 Speed	Pyörimisnopeus
 Spiral	Kierreportaat
+Square centimetre	Neliösenttimetri
+Square metre	Neliömetri
+Square millimetre	Neliömillimetri
 Stainless steel	Ruostumaton teräs
 Stainless steel V4A	Ruostumaton teräs V4A
 Star	Tähti
@@ -1729,6 +1785,7 @@ Supply network	Jakelujärjestelmä
 Supply voltage	Syöttöjännite
 Supply {} V / 50 Hz, TN-S	Syöttö {} V / 50 Hz, TN-S
 Surface (m²)	Pinta-ala (m²)
+Surface area	Pinta-ala
 Surface-mounted	Pinta-asennus
 Surge protection type	Ylijännitesuojan tyyppi
 Surge protection where required	Ylijännitesuojaus, missä vaaditaan
@@ -1906,6 +1963,7 @@ Timer relay coil, off-delay	Aikareleen kela, poiskytkentäviive
 Timer relay coil, on-delay	Aikareleen kela, vetoviive
 Title blocks and report forms	Nimiöt ja raporttilomakkeet
 To order	Tilattava
+Tonne	Tonni
 Total length (m)	Kokonaispituus (m)
 Total length (mm)	Kokonaispituus (mm)
 Total price	Kokonaishinta
@@ -2005,6 +2063,8 @@ Vibration	Värähtely
 Vibration resistance	Värähtelynkesto
 View projects	Katsele projekteja
 Violations	Rikkomukset
+Volt	Voltti
+Volt-ampere	Volttiampeeri
 Voltage drop (V)	Jännitteenalenema (V)
 Voltage protection level	Jännitesuojaustaso
 Voltage range	Jännitealue
@@ -2017,6 +2077,8 @@ Wall {} is shorter than {} mm	Seinä {} on lyhyempi kuin {} mm
 Walls {} and {} cross	Seinät {} ja {} risteävät
 Warranty until	Takuu päättyy
 Water	Vesi
+Watt	Watti
+Watt-hour	Wattitunti
 Watt-hour meter	Pätöenergiamittari
 Watt-hour meter with maximum demand indicator	Pätöenergiamittari maksimitehon osoittimella
 Watt-hour meter with maximum demand recorder	Pätöenergiamittari maksimitehon piirturilla

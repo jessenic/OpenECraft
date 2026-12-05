@@ -267,6 +267,25 @@ build_appimage() {
     [ -z "$update" ] || [ -f "$file.zsync" ] || die "appimagetool wrote no $file.zsync"
 }
 
+# Flathub's CDN answers 503 for some objects at times (after a purge of its cache): the
+# runtime and the SDK are installed before flatpak-builder with retries, the later ones
+# without static deltas, which fetch other objects.
+install_flatpak_runtime() {
+    local branch attempt deltas=""
+    branch="$(sed -n "s/^runtime-version: *'\{0,1\}\([^']*\)'\{0,1\} *$/\1/p" "$here/flatpak/$id.yml")"
+    [ -n "$branch" ] || die "no runtime-version in flatpak/$id.yml"
+    for attempt in 1 2 3 4; do
+        # deltas is empty or one option.
+        # shellcheck disable=SC2086
+        flatpak --user install -y --noninteractive --or-update $deltas flathub \
+            "org.freedesktop.Platform//$branch" "org.freedesktop.Sdk//$branch" && return 0
+        echo "installing the Flatpak runtime $branch failed (try $attempt of 4)" >&2
+        deltas="--no-static-deltas"
+        [ "$attempt" = 4 ] || sleep $((attempt * 30))
+    done
+    die "could not install the Flatpak runtime $branch from Flathub"
+}
+
 build_flatpak() {
     need flatpak flatpak
     need flatpak-builder flatpak
@@ -275,6 +294,7 @@ build_flatpak() {
     stage "$dir/files"
     cp "$here/flatpak/$id.yml" "$dir/$id.yml"
     flatpak remote-add --user --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
+    install_flatpak_runtime
     flatpak-builder --user --force-clean --disable-rofiles-fuse --install-deps-from=flathub \
         --state-dir="$dir/.flatpak-builder" --repo="$dir/repo" "$dir/build" "$dir/$id.yml"
     flatpak build-bundle --runtime-repo=https://dl.flathub.org/repo/flathub.flatpakrepo \

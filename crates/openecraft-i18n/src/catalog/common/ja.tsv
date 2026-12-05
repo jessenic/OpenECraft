@@ -64,6 +64,7 @@ Catalog	カタログ
 Catalog id	カタログ ID
 Category	カテゴリ
 Category, e.g. Motors	カテゴリ、例: モーター
+Centre point	中心
 Centred	中央
 Certificates	証明書
 Change	変更
@@ -215,6 +216,7 @@ Fluid device	流体デバイス
 Fluid device groups	流体デバイスグループ
 Fluid netlist	流体ネットリスト
 Format	書式
+Frequency	周波数
 Frequency converter	インバーター
 From	接続元
 Full page name	完全なページ名
@@ -726,6 +728,7 @@ Undo	元に戻す
 Unexpected argument: {}	予期しない引数: {}
 Unit	単位
 Unknown column: {}	不明な列: {}
+Unknown command: {}	不明なコマンド：{}
 Unknown connector: {}	不明なコネクター: {}
 Unknown device: {}	不明な機器: {}
 Unknown enclosure system: {}	不明なエンクロージャーシステム: {}

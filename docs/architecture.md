@@ -87,7 +87,7 @@ exceptions, to be removed over time.
 Layers, bottom up (a module may use its own layer and the layers below):
 
 1. Foundations without dependencies: `geom`, `xml`, `zip`, `sexpr` (S-expressions of KiCad's files), `xlsx` (Excel workbooks), `qr`
-   (QR codes), `raster` (grey images, PNG, morphology), `wallscan` (walls, doors,
+   (QR codes), `units` (physical units: conversion, parsing, formatting), `raster` (grey images, PNG, morphology), `wallscan` (walls, doors,
    windows and rooms found in a floor plan on paper; uses `raster`),
    `ttf` (TrueType reader and
    subsetter for PDF fonts), `params` (typed parameters and
